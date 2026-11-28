@@ -128,7 +128,7 @@ def gh_get_file():
     return None
 
 
-def gh_put_file(data, sha):
+def gh_put_file(data, sha, _retry=0):
     url = f"{GH_API}/repos/{GH_OWNER}/{GH_REPO}/contents/{GH_PATH}"
     blob = json.dumps(data, ensure_ascii=False, indent=2)
     body = {
@@ -139,10 +139,16 @@ def gh_put_file(data, sha):
     if sha:
         body["sha"] = sha
     r = s.put(url, headers=GH_HEADERS, json=body, timeout=15)
+    if r.status_code in (409, 422) and _retry < 4:
+        # 다른 실행(5분 크론·백필)이 먼저 저장함 → 최신 sha를 다시 받아 재시도
+        print(f"[info] market.json 저장 충돌({r.status_code}) → 최신 sha로 재시도 {_retry + 1}/4", file=sys.stderr)
+        time.sleep(3 * (_retry + 1))
+        return gh_put_file(data, gh_get_file(), _retry + 1)
     if r.status_code in (200, 201):
         print("[ok] market.json push 완료")
-    else:
-        print(f"[err] push 실패: {r.status_code}", file=sys.stderr)
+        return True
+    print(f"[err] push 실패: {r.status_code} {r.text[:200]}", file=sys.stderr)
+    return False
 
 
 def main():
@@ -176,7 +182,8 @@ def main():
         "quotes": quotes,
         "history": history,
     }
-    gh_put_file(payload, sha)
+    if not gh_put_file(payload, sha):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

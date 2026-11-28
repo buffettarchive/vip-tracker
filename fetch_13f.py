@@ -400,8 +400,10 @@ def gh_put(data, sha):
         "content": base64.b64encode(blob.encode("utf-8")).decode("ascii"),
         "branch": GH_BRANCH,
     }
-    # 업로드 직전에 최신 sha를 다시 받고, 충돌(409)이면 최대 3번 재시도
-    for attempt in range(3):
+    # 업로드 직전에 최신 sha를 다시 받고, 충돌(409)이면 최대 5번 재시도
+    # (5분 크론·백필이 같은 순간에 main을 고칠 수 있어서 한 번으론 부족하다)
+    r = None
+    for attempt in range(5):
         sha = gh_get_sha() or sha
         if sha: body["sha"] = sha
         r = requests.put(url, headers=GH_HEADERS, json=body, timeout=120)
@@ -409,9 +411,11 @@ def gh_put(data, sha):
         if r.status_code in (200, 201):
             return
         print(r.text[:300])
-        if r.status_code != 409:
+        if r.status_code not in (409, 422):
             break
-        time.sleep(5)
+        wait = 5 * (attempt + 1)
+        print(f"[업로드] sha 충돌 → {wait}초 대기 후 재시도 ({attempt + 1}/5)")
+        time.sleep(wait)
     sys.exit(1)
 
 # ══════════════════════════════════════════════════════════════════

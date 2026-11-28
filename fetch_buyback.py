@@ -141,7 +141,7 @@ def gh_get_file():
         return json.loads(content), j["sha"]
     return {"entries": [], "last_seen": ""}, None
 
-def gh_put_file(data, sha):
+def gh_put_file(data, sha, _retry=0):
     url = f"{GH_API}/repos/{GH_OWNER}/{GH_REPO}/contents/{GH_PATH}"
     blob = json.dumps(data, ensure_ascii=False, indent=2)
     body = {
@@ -150,7 +150,27 @@ def gh_put_file(data, sha):
         "branch": GH_BRANCH,
     }
     if sha: body["sha"] = sha
-    s.put(url, headers=GH_HEADERS, json=body, timeout=15)
+    r = s.put(url, headers=GH_HEADERS, json=body, timeout=15)
+    if r.status_code in (409, 422) and _retry < 4:
+        # 실행 도중 다른 실행(5분 크론·백필)이 먼저 저장함 → 최신본과 합쳐서 다시 저장
+        print(f"[info] buyback.json 저장 충돌({r.status_code}) → 최신본과 합쳐서 재시도 {_retry + 1}/4", file=sys.stderr)
+        time.sleep(3 * (_retry + 1))
+        latest, new_sha = gh_get_file()
+        merged = {e["rcept_no"]: e for e in latest.get("entries", []) if e.get("rcept_no")}
+        for e in data.get("entries", []):
+            key = e.get("rcept_no")
+            if not key:
+                continue
+            base = merged.get(key)
+            merged[key] = {**base, **e} if base else e
+        entries = sorted(merged.values(), key=lambda x: x.get("rcept_no", ""), reverse=True)
+        last_seen = max([x for x in (data.get("last_seen", ""), latest.get("last_seen", "")) if x] or [""])
+        return gh_put_file({**data, "entries": entries, "last_seen": last_seen}, new_sha, _retry + 1)
+    if r.status_code in (200, 201):
+        print(f"[ok] buyback.json push 완료 ({len(data.get('entries', []))}건)")
+        return True
+    print(f"[ERR] buyback.json push {r.status_code}: {r.text[:300]}", file=sys.stderr)
+    return False
 
 def main():
     data, sha = gh_get_file()
@@ -248,7 +268,9 @@ def main():
         data["entries"].sort(key=lambda e: e.get("rcept_no", ""), reverse=True)
         all_rcepts = [e["rcept_no"] for e in data["entries"] if e.get("rcept_no")]
         if all_rcepts: data["last_seen"] = max(all_rcepts)
-        gh_put_file(data, sha)
+        if not gh_put_file(data, sha):
+            print("[ERR] buyback.json GitHub 반영 실패", file=sys.stderr)
+            sys.exit(1)
 
 if __name__ == "__main__":
     main()

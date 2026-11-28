@@ -259,7 +259,7 @@ def gh_get():
     return {"disclosures": [], "last_seen": ""}, None
 
 
-def gh_put(payload, sha, _retry=True):
+def gh_put(payload, sha, _retry=0):
     url = f"{GH_API}/repos/{GH_OWNER}/{GH_REPO}/contents/{GH_PATH}"
     body = {
         "message": f"data: auto update {payload['updated_at']}",
@@ -271,9 +271,10 @@ def gh_put(payload, sha, _retry=True):
     if sha:
         body["sha"] = sha
     r = s.put(url, headers=GH_HEADERS, data=json.dumps(body), timeout=30)
-    if r.status_code in (409, 422) and _retry:
-        # 실행 도중 다른 실행(5분 크론)이 먼저 저장함 → 최신본과 합쳐서 다시 저장
-        print("[info] 저장 충돌 → 최신 data.json과 합쳐서 재시도", file=sys.stderr)
+    if r.status_code in (409, 422) and _retry < 4:
+        # 실행 도중 다른 실행(5분 크론·15분 빌드·백필)이 먼저 저장함 → 최신본과 합쳐서 다시 저장
+        print(f"[info] data.json 저장 충돌({r.status_code}) → 최신본과 합쳐서 재시도 {_retry + 1}/4", file=sys.stderr)
+        time.sleep(3 * (_retry + 1))
         latest, new_sha = gh_get()
         merged = {d["rcept_no"]: d for d in latest.get("disclosures", [])}
         for d in payload.get("disclosures", []):
@@ -281,7 +282,7 @@ def gh_put(payload, sha, _retry=True):
         payload = {**payload,
                    "disclosures": sorted(merged.values(), key=lambda x: x.get("rcept_no", ""), reverse=True),
                    "last_seen": max(payload.get("last_seen", "") or "", latest.get("last_seen", "") or "")}
-        return gh_put(payload, new_sha, _retry=False)
+        return gh_put(payload, new_sha, _retry + 1)
     if r.status_code not in (200, 201):
         print(f"[ERR] github push {r.status_code}: {r.text}", file=sys.stderr)
         return False

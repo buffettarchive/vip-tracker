@@ -205,23 +205,43 @@ def fill_pdf_urls(existing):
     return changed
 
 
-def gh_get():
+def gh_get(_attempt=1):
+    """insider.json 읽기. 연결이 끊기는 일이 잦아(Blob 다운로드) 재시도하고,
+    끝내 실패하면 예외를 올려 기존 데이터를 빈 파일로 덮어쓰는 일을 막는다."""
     url = f"{GH_API}/repos/{GH_OWNER}/{GH_REPO}/contents/{GH_PATH}?ref={GH_BRANCH}"
-    r = s.get(url, headers=GH_HEADERS, timeout=20)
-    if r.status_code == 200:
+    try:
+        r = s.get(url, headers=GH_HEADERS, timeout=20)
+        if r.status_code == 404:
+            return {"disclosures": [], "last_seen": ""}, None  # 파일이 아직 없음
+        if r.status_code != 200:
+            raise RuntimeError(f"insider.json 읽기 실패 HTTP {r.status_code}")
         j = r.json()
         # 1MB 이상 파일은 content가 비어옴 → Git Blob API 사용
         if j.get("content"):
             return json.loads(base64.b64decode(j["content"]).decode("utf-8")), j["sha"]
-        elif j.get("git_url"):
-            br = s.get(j["git_url"], headers=GH_HEADERS, timeout=30)
-            if br.status_code == 200:
-                bj = br.json()
-                return json.loads(base64.b64decode(bj["content"]).decode("utf-8")), j["sha"]
-    return {"disclosures": [], "last_seen": ""}, None
+        if j.get("git_url"):
+            last_err = None
+            for blob_try in range(3):
+                try:
+                    br = s.get(j["git_url"], headers=GH_HEADERS, timeout=60)
+                    if br.status_code == 200:
+                        return json.loads(base64.b64decode(br.json()["content"]).decode("utf-8")), j["sha"]
+                    last_err = f"HTTP {br.status_code}"
+                except requests.exceptions.RequestException as e:
+                    last_err = f"{e.__class__.__name__}: {e}"
+                print(f"[warn] insider.json blob 다운로드 실패({last_err}) → 재시도 {blob_try + 1}/3", file=sys.stderr)
+                time.sleep(5 * (blob_try + 1))
+            raise RuntimeError(f"insider.json blob 다운로드 실패: {last_err}")
+        raise RuntimeError("insider.json 응답에 content/git_url이 없음")
+    except requests.exceptions.RequestException as e:
+        if _attempt >= 3:
+            raise
+        print(f"[warn] insider.json 읽기 연결 오류({e.__class__.__name__}) → 재시도 {_attempt}/3", file=sys.stderr)
+        time.sleep(5 * _attempt)
+        return gh_get(_attempt + 1)
 
 
-def gh_put(payload, sha):
+def gh_put(payload, sha, _retry=0):
     url = f"{GH_API}/repos/{GH_OWNER}/{GH_REPO}/contents/{GH_PATH}"
     body = {
         "message": f"insider: auto update {payload['updated_at']}",
@@ -233,6 +253,22 @@ def gh_put(payload, sha):
     if sha:
         body["sha"] = sha
     r = s.put(url, headers=GH_HEADERS, data=json.dumps(body), timeout=20)
+    if r.status_code in (409, 422) and _retry < 4:
+        # 실행 도중 다른 실행(5분 크론·백필)이 먼저 저장함 → 최신본과 합쳐서 다시 저장
+        print(f"[info] insider.json 저장 충돌({r.status_code}) → 최신본과 합쳐서 재시도 {_retry + 1}/4", file=sys.stderr)
+        time.sleep(3 * (_retry + 1))
+        try:
+            latest, new_sha = gh_get()
+        except Exception as e:
+            print(f"[ERR] 재시도 중 insider.json 읽기 실패: {e}", file=sys.stderr)
+            return False
+        merged = {d["rcept_no"]: d for d in latest.get("disclosures", [])}
+        for d in payload.get("disclosures", []):
+            merged[d["rcept_no"]] = d
+        payload = {**payload,
+                   "disclosures": sorted(merged.values(), key=lambda x: x.get("rcept_no", ""), reverse=True),
+                   "last_seen": max(payload.get("last_seen", "") or "", latest.get("last_seen", "") or "")}
+        return gh_put(payload, new_sha, _retry + 1)
     if r.status_code not in (200, 201):
         print(f"[ERR] github push {r.status_code}: {r.text}", file=sys.stderr)
         return False
@@ -240,7 +276,12 @@ def gh_put(payload, sha):
 
 
 def main():
-    data, sha = gh_get()
+    try:
+        data, sha = gh_get()
+    except Exception as e:
+        # 읽지 못한 채로 빈 목록을 업로드하면 기존 기록이 날아간다 → 중단하고 다음 실행에 맡김
+        print(f"[ERR] insider.json을 읽지 못해 중단 (기존 데이터 보호): {e}", file=sys.stderr)
+        sys.exit(1)
     existing = {d["rcept_no"]: d for d in data.get("disclosures", [])}
     last_seen = data.get("last_seen", "") or (max(existing) if existing else "")
     print(f"[info] 기존 {len(existing)}건, 마지막 본 번호={last_seen or '없음'}")
@@ -408,6 +449,9 @@ def main():
     }
     if gh_put(payload, sha):
         print(f"[info] 신규 매수 {added}건 추가, PDF 주소 갱신 {pdf_changed}건 → 총 {len(merged)}건, GitHub 반영 완료")
+    else:
+        print("[ERR] insider.json GitHub 반영 실패", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
