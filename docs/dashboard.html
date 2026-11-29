@@ -133,28 +133,19 @@
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-h" id="dlg">
     <button class="x" type="button" aria-label="Close" data-close-alerts><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <form id="alerts-form" novalidate>
-      <h2 id="dlg-h">Subscribe to email alerts</h2>
-      <p class="intro">To receive notifications by email, enter your email address and select at least one alert below.</p>
+      <h2 id="dlg-h">Join the email alert list</h2>
+      <p class="intro">Email alerts for Korean insider buying, fund filings and buybacks are launching soon. Leave your email address and we will write to you when they start.</p>
       <div class="field">
         <label for="alert-email">Email address <span class="req">*</span></label>
         <input id="alert-email" name="email" type="email" autocomplete="email" required />
       </div>
-      <fieldset class="field">
-        <legend>Alert options <span class="req">*</span></legend>
-        <div class="checks">
-          <label><input type="checkbox" name="tag" value="insider-buying" checked /> Insider buying</label>
-          <label><input type="checkbox" name="tag" value="fund-filings" checked /> Fund filings</label>
-          <label><input type="checkbox" name="tag" value="buybacks" checked /> Buybacks</label>
-          <label><input type="checkbox" name="tag" value="guru-13f" /> Guru 13F updates</label>
-        </div>
-      </fieldset>
-      <button class="btn fill" type="submit">Subscribe</button>
+      <button class="btn fill" type="submit">Join the list</button>
       <p class="msg" id="alerts-msg" role="status"></p>
-      <p class="fine">After submitting, you will receive an email. Click the link in it to activate your subscription. You can unsubscribe at any time.</p>
+      <p class="fine">We will send one email to confirm your address. You can unsubscribe at any time.</p>
     </form>
     <div class="done">
       <h2>Check your inbox</h2>
-      <p class="intro">We have sent a confirmation link to <strong id="done-email"></strong>. Your alerts start once you click it.</p>
+      <p class="intro">We have sent a confirmation link to <strong id="done-email"></strong>. Once you confirm, you are on the list and we will email you when alerts begin.</p>
       <button class="btn line" type="button" data-close-alerts style="margin-top:32px">Close</button>
     </div>
   </div>

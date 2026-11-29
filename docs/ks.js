@@ -2,9 +2,9 @@
    Used by dashboard.html and guru.html; index.html carries the same code inline. */
 (function(){
   /* Email alerts.
-     ALERTS_ENDPOINT receives a form POST with the fields email and tag (one per alert type).
-     It is left empty until a mailing service account is connected. */
-  var ALERTS_ENDPOINT = "";
+     Sign-ups go to the Kit form 10258300 (account koreanstocks), which sends one confirmation email.
+     Filing alerts are not sent yet; the list is collected ahead of launch. */
+  var ALERTS_ENDPOINT = "https://app.kit.com/forms/10258300/subscriptions";
   var PROMPT_KEY = "ks_alert_prompt";
   var PROMPT_DELAY_MS = 6000;
   var PROMPT_QUIET_DAYS = 30;
@@ -44,16 +44,14 @@
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var email = emailInput.value.trim();
-    var tags = [].slice.call(form.querySelectorAll('input[name="tag"]:checked')).map(function(c){ return c.value; });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Please enter a valid email address."; emailInput.focus(); return; }
-    if (!tags.length) { msg.textContent = "Please select at least one alert."; return; }
     if (!ALERTS_ENDPOINT) { msg.textContent = "Email alerts are being set up. Please try again soon."; return; }
-    var body = new URLSearchParams(); body.append("email", email); tags.forEach(function(t){ body.append("tag", t); });
+    var body = new URLSearchParams(); body.append("email_address", email);
     msg.textContent = "Sending";
     fetch(ALERTS_ENDPOINT, { method: "POST", mode: "no-cors", body: body }).then(function(){
       document.getElementById("done-email").textContent = email;
       dlg.classList.add("sent");
-      if (window.gtag) gtag("event", "alerts_subscribe", { alert_types: tags.join(",") });
+      if (window.gtag) gtag("event", "alerts_subscribe");
     }).catch(function(){ msg.textContent = "Something went wrong. Please try again."; });
   });
 
