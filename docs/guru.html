@@ -1,238 +1,239 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-<meta name="naver-site-verification" content="6a07b5913b5ed5318875354c39e3d21ce086e524" />
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=1260" />
-<title>버핏아카이브 구루 포트폴리오</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gurus | Korean Stocks</title>
+<meta name="description" content="Quarterly 13F holdings of Warren Buffett, Seth Klarman, Li Lu, Mohnish Pabrai and more than eighty other investors, with quarterly changes and history since 2020." />
 <link rel="canonical" href="https://www.buffettarchive.co.kr/guru.html" />
-<style>html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}</style>
-<meta name="description" content="미국 투자거장 13F 포트폴리오 트래커" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="버핏아카이브" />
-<meta property="og:title" content="버핏아카이브 구루 포트폴리오" />
-<meta property="og:description" content="미국 투자거장 13F 포트폴리오 트래커" />
-<meta property="og:image" content="https://www.buffettarchive.co.kr/og-image-v2.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:url" content="https://www.buffettarchive.co.kr/guru.html" />
-<meta property="og:locale" content="ko_KR" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="버핏아카이브 구루 포트폴리오" />
-<meta name="twitter:description" content="미국 투자거장 13F 포트폴리오 트래커" />
-<meta name="twitter:image" content="https://www.buffettarchive.co.kr/og-image-v2.png" />
-<link rel="icon" href="favicon.ico" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/css/SpoqaHanSansNeo.css" />
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-
+<link rel="icon" href="ks-mark.png" type="image/png" />
+<link rel="apple-touch-icon" href="ks-mark.png" />
+<meta name="theme-color" content="#162b4b" />
+<link rel="preload" as="font" type="font/woff2" href="fonts/roboto-latin-400-normal.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="fonts/roboto-latin-700-normal.woff2" crossorigin />
+<link rel="stylesheet" href="ks.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6B17RZ2E78');
+</script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --cobalt:#0047FF; --cobalt-d:#0034c2;
-  --bg:#F8F7F4; --card:#ffffff; --ink:#16181d; --muted:#74767c;
-  --line:#ecebe5; --line-2:#f3f3ef;
-  --green:#16a34a; --green-bg:#f0fdf4;
-  --blue:#2563eb; --blue-bg:#eff6ff;
-  --amber:#d97706; --amber-bg:#fffbeb;
-  --red:#dc2626; --red-bg:#fef2f2;
+/* Gurus: an index of investors on the left and a profile with data tables on the right,
+   in the style of the markets data pages on ft.com and wsj.com. */
+.g-body{display:grid;grid-template-columns:300px 1fr;gap:0;margin-top:0;border-top:1px solid #000}
+.index{position:sticky;top:68px;align-self:start;max-height:calc(100vh - 68px);overflow:auto;padding:16px 24px 40px 0;border-right:1px solid #dcdcdc}
+.index ol{list-style:none}
+.index li button{display:block;width:100%;text-align:left;padding:10px 12px;border-bottom:1px solid #eee}
+.index li button:hover b{text-decoration:underline;text-underline-offset:3px}
+.index b{display:block;font-size:15px;font-weight:700;line-height:20px}
+.index span{display:block;font-size:13px;line-height:18px;color:#333;margin-top:2px}
+.index li button[aria-current="true"]{background:#f2f2f2;box-shadow:inset 3px 0 0 #000}
+.profile{padding:28px 0 120px 40px;min-width:0}
+.profile h2{font-size:38px;font-weight:700;line-height:42px;letter-spacing:-.7px}
+.profile .firm{font-size:20px;line-height:26px;margin-top:6px}
+.profile .sum{font-size:18px;line-height:27px;color:#333;margin-top:16px;max-width:820px}
+.top{display:grid;grid-template-columns:1fr 520px;gap:48px;align-items:start}
+.mix{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center}
+.mix svg{width:180px;height:180px;transform:rotate(-90deg)}
+.mix circle{transition:opacity .2s ease}
+.mix ol{list-style:none;font-size:14px;line-height:18px}
+.mix li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #eee}
+.mix li i{width:12px;height:12px}
+.mix li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mix li b{font-weight:700;font-variant-numeric:tabular-nums}
+.mix.hl circle{opacity:.25}.mix.hl circle.on{opacity:1}
+.mix.hl li{opacity:.45}.mix.hl li.on{opacity:1}
+.tabs-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:28px;border-bottom:1px solid #000}
+.tabs-row .subnav{margin:0;border:0;padding-bottom:14px}
+.q{font:inherit;font-size:15px;padding:6px 26px 6px 0;margin-bottom:8px;border:0;border-bottom:1px solid #000;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='m5 9 7 7 7-7' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 4px center;-webkit-appearance:none;appearance:none;cursor:pointer}
+.q[hidden]{display:none}
+.data{width:100%;border-collapse:collapse;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}
+.data th{padding:14px 0 10px 16px;text-align:right;font-size:14px;font-weight:700;border-bottom:1px solid #000;white-space:nowrap}
+.data td{padding:13px 0 13px 16px;text-align:right;border-bottom:1px solid #dcdcdc;white-space:nowrap}
+.data th:first-child,.data td:first-child{text-align:left;padding-left:0;white-space:normal}
+.data td:first-child b{font-weight:700}
+.data td:first-child small{font-size:13px;color:#333;margin-left:8px}
+.data tbody tr:hover td{background:#f7f7f7}
+.data .up{color:#007a33}
+.data .down{color:#c8102e}
+.data .na{color:#999;cursor:help}
+.data .act{font-weight:700}
+.showall{margin-top:20px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.note{font-size:14px;line-height:20px;color:#333;margin-top:18px}
+@media (max-width:1100px){
+  .primary{display:none}
+  .g-body{grid-template-columns:1fr}
+  .index{position:static;max-height:320px;border-right:0;border-bottom:1px solid #000;padding-right:0}
+  .profile{padding-left:0}
+  .top{grid-template-columns:1fr;gap:24px}
+  .data .opt{display:none}
 }
-body{
-  background:var(--bg); color:var(--ink);
-  font-family:'Spoqa Han Sans Neo', sans-serif;
-  font-weight:400; line-height:1.5; -webkit-font-smoothing:antialiased;
-  min-height:100vh;
+@media (max-width:640px){
+  .header{padding:0 16px}
+  .secondary .alert-link,.secondary .sep{display:none}
+  .page{padding:0 16px}
+  .page-head h1{font-size:34px;line-height:38px}
+  .page-head .rule{display:block}
+  .search{width:100%;margin-top:20px}
 }
-a{color:inherit;text-decoration:none}
-::selection{background:rgba(0,71,255,.16)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px 60px}
-
-
-
-
-
-
-
-
-
-
-.guru-selector-wrap{margin:36px 0 24px}
-.guru-select{
-  appearance:none;background-color:var(--card);border:1px solid var(--line);
-  border-radius:14px;padding:14px 40px 14px 20px;
-  font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);
-  cursor:pointer;box-shadow:0 4px 12px rgba(22,24,29,.04);
-  width:100%;max-width:480px;outline:none;transition:all .2s;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2374767c' viewBox='0 0 256 256'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'%3E%3C/path%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 16px center;
-}
-.guru-select:hover{border-color:#d9d8d1}
-.guru-select:focus{border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(0,71,255,.15)}
-
-.tab-bar{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:24px}
-.tab-btn{padding:12px 28px;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;font-family:inherit}
-.tab-btn:hover{color:var(--ink)}
-.tab-btn.active{color:var(--cobalt);border-bottom-color:var(--cobalt)}
-
-.quarter-selector{margin-bottom:20px;display:none}
-.quarter-selector.show{display:block}
-.quarter-select{appearance:none;background-color:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 36px 10px 16px;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%2374767c' viewBox='0 0 256 256'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'%3E%3C/path%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-
-.summary-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 4px 20px rgba(22,24,29,.04);display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:center;margin-bottom:20px}
-.guru-title{font-size:32px;font-weight:700;letter-spacing:-1px;margin-bottom:8px}
-.guru-meta{font-size:15px;color:var(--muted);font-weight:500;margin-bottom:24px}
-.val-title{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
-.val-amount{font-size:36px;font-weight:700;color:var(--ink);letter-spacing:-.5px}
-.holding-count{font-size:14px;color:var(--muted);font-weight:500;margin-top:8px}
-.chart-container{position:relative;height:240px;width:100%;display:flex;justify-content:center}
-
-/* ── 테이블 ── */
-.holdings-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow-x:auto;box-shadow:0 4px 20px rgba(22,24,29,.04)}
-.holdings-table{width:100%;border-collapse:collapse;font-size:14px;font-family:'Spoqa Han Sans Neo',sans-serif}
-.holdings-table thead{background:#faf9f6;border-bottom:2px solid var(--line)}
-.holdings-table th{padding:14px 14px;text-align:center;font-weight:700;font-size:12px;color:var(--muted);letter-spacing:.3px;white-space:nowrap}
-.holdings-table th:nth-child(1){text-align:center}
-.holdings-table td{padding:14px 14px;text-align:center;border-bottom:1px solid var(--line-2);font-weight:500;white-space:nowrap}
-.holdings-table td:nth-child(1){text-align:center;font-weight:700;letter-spacing:-.2px}
-.holdings-table tbody tr:hover{background:#faf9f6}
-.holdings-table tbody tr:last-child td{border-bottom:none}
-.holdings-table .pct{color:var(--cobalt);font-weight:700}
-.holdings-table .up{color:var(--green);font-weight:700}
-.holdings-table .down{color:var(--red);font-weight:700}
-.holdings-table .dim{color:var(--muted)}
-
-.empty{padding:64px 0;text-align:center;color:var(--muted);font-size:15px}
-
-/* ── 매매변동 ── */
-/* 매매변동 테이블 */
-.changes-table{width:100%;border-collapse:collapse;font-size:14px;font-family:'Spoqa Han Sans Neo',sans-serif}
-.changes-table thead{background:#faf9f6;border-bottom:2px solid var(--line)}
-.changes-table th{padding:14px 14px;text-align:center;font-weight:700;font-size:12px;color:var(--muted);letter-spacing:.3px;white-space:nowrap}
-.changes-table td{padding:14px 14px;text-align:center;border-bottom:1px solid var(--line-2);font-weight:500;white-space:nowrap}
-.changes-table td:nth-child(2){font-weight:700;letter-spacing:-.2px}
-.changes-table tbody tr:hover{background:#faf9f6}
-.changes-table tbody tr:last-child td{border-bottom:none}
-.changes-table .tag{display:inline-block;padding:4px 12px;border-radius:6px;font-size:12px;font-weight:700}
-.changes-table .tag-buy{background:#f0f4ff;color:#3366cc;border:1px solid #d0dcf0;font-size:12px;padding:3px 10px;border-radius:20px}
-.changes-table .tag-sell{background:#fff2f1;color:#cc4d4d;border:1px solid #f0d0d0;font-size:12px;padding:3px 10px;border-radius:20px}
-.change-summary{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
-.change-chip{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:700}
-.change-chip.c-buy{background:#f0f4ff;color:#3366cc;border:1px solid #d0dcf0}
-.change-chip.c-sell{background:#fff2f1;color:#cc4d4d;border:1px solid #f0d0d0}
-
-.price-updated{font-size:12px;color:var(--muted);text-align:right;padding:10px 14px;border-top:1px solid var(--line)}
-
-
-
-.nav-links{margin-left:auto;display:flex;gap:28px;font-size:16px;font-weight:700;align-items:center}
-.nav-links a{color:#74767c;transition:0.2s}
-.nav-links a:hover{color:#16181d}
-.nav-links a.active{color:#0047FF}
-.more-row td{text-align:center;padding:16px}
-.more-btn{font-family:inherit;font-size:13px;font-weight:700;color:#0047FF;background:#e9eeff;border:none;border-radius:999px;padding:9px 18px;cursor:pointer}
-</style>
-<style>
-/* ── 공통 푸터 ── */
-.ba-footer{background:#141518;color:#8b8d93;margin-top:80px;font-family:'Spoqa Han Sans Neo',-apple-system,BlinkMacSystemFont,sans-serif}
-.ba-footer a{color:inherit;text-decoration:none;opacity:1}
-.ba-footer a:hover{color:#fff;opacity:1}
-.ba-f-in{max-width:1200px;margin:0 auto;padding:40px 20px 44px}
-.ba-f-info{font-size:13.5px;line-height:1.9;white-space:nowrap}
-.ba-f-info b{color:#e6e7ea;font-weight:700}
-.ba-f-legal{text-align:left;font-size:12px;line-height:1.9;color:#8b8d93}
-.ba-f-legal p{margin:0}
 </style>
 </head>
-<body>
-<header style="position:sticky;top:0;z-index:100;background:#F8F7F4;border-bottom:1px solid #ecebe5">
-  <nav style="max-width:1200px;margin:0 auto;height:74px;display:flex;align-items:center;padding:0 20px;">
-    <a href="index.html" style="display:flex;align-items:center"><img src="logo.png" alt="Buffett Archive" style="height:32px;width:auto"></a>
-    <div class="nav-links">
-      <a href="ko/dashboard.html?view=insider">내부자매수</a>
-      <a href="ko/dashboard.html?view=firm">운용사 지분공시</a>
-      <a href="ko/dashboard.html?view=buyback">자사주매입</a>
-      <a href="guru.html" class="active">구루 포트폴리오</a>
-    </div>
+<body id="top">
+
+<header class="header solid">
+  <a class="brand" href="./" aria-label="Korean Stocks home"><img src="ks-logo-navy.png" alt="Korean Stocks" width="1086" height="202" /></a>
+  <nav class="primary" aria-label="Main">
+    <a href="dashboard.html?view=insider">Insider Buying</a>
+    <a href="dashboard.html?view=firm">Fund Filings</a>
+    <a href="dashboard.html?view=buyback">Buybacks</a>
+    <a href="guru.html" aria-current="page">Gurus</a>
   </nav>
+  <div class="secondary">
+    <a class="alert-link" href="./#about">About us</a>
+    <button class="alert-link" type="button" data-open-alerts>Email alerts</button>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="lang" id="lang">
+      <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.4"/></svg>Language<svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="lang-menu" id="lang-menu" role="menu">
+        <a role="menuitem" href="guru.html" data-lang="en" aria-current="true">English</a>
+        <a role="menuitem" href="ko/guru.html" data-lang="ko" lang="ko">한국어</a>
+      </div>
+    </div>
+  </div>
 </header>
 
-
-
-
-
-
-<div class="wrap">
-  <div class="guru-selector-wrap" id="guruTabs"></div>
-  <div class="tab-bar" id="tabBar">
-    <button class="tab-btn active" data-tab="portfolio">포트폴리오</button>
-    <button class="tab-btn" data-tab="changes">매매변동</button>
-    <button class="tab-btn" data-tab="history">히스토리</button>
-  </div>
-  <div class="quarter-selector" id="quarterSelector"><select class="quarter-select" id="quarterSelect"></select></div>
-
-  <div id="view-portfolio">
-    <div class="summary-box"><div>
-      <div class="guru-title" id="guruName">로딩 중...</div>
-      <div class="guru-meta" id="guruMeta">SEC 13F 공시 기준</div>
-      <div class="val-title">포트폴리오 총 운용 자산 (USD)</div>
-      <div class="val-amount" id="guruTotalVal">$0</div>
-      <div class="holding-count" id="holdingCount"></div>
-    </div><div class="chart-container"><canvas id="portfolioChart"></canvas></div></div>
-    <div class="holdings-card"><table class="holdings-table" id="holdingsTable"></table></div>
-  </div>
-
-  <div id="view-changes" style="display:none">
-    <div class="change-summary" id="changeSummary"></div>
-    <div class="holdings-card"><table class="changes-table" id="changesFeed"></table></div>
-  </div>
-
-  <div id="view-history" style="display:none">
-    <div class="summary-box"><div>
-      <div class="guru-title" id="histGuruName">-</div>
-      <div class="guru-meta" id="histGuruMeta">-</div>
-      <div class="val-title">포트폴리오 총 운용 자산 (USD)</div>
-      <div class="val-amount" id="histTotalVal">$0</div>
-      <div class="holding-count" id="histHoldingCount"></div>
-    </div><div class="chart-container"><canvas id="histChart"></canvas></div></div>
-    <div class="holdings-card"><table class="holdings-table" id="histTable"></table></div>
-  </div>
-</div>
-
-<footer class="ba-footer">
-  <div class="ba-f-in">
-    <div class="ba-f-legal">
-      <p>※ 국내 공시는 보고의무발생일로부터 5영업일 이내 제출되므로 실제 매매 시점보다 늦을 수 있습니다.</p>
-      <p>※ 13F 보고서는 분기 종료 후 45일 이내 제출되며, 보고 대상 증권의 매수 포지션만 포함합니다.</p>
-      <p>※ 본 사이트는 공시 사실을 정리해 전달할 뿐이며, 특정 종목의 매수 및 매도를 권유하지 않습니다.</p>
-      <p>※ 투자판단과 그에 따른 책임은 이용자 본인에게 있습니다.</p>
+<main class="page">
+  <section class="page-head">
+    <div class="rule">
+      <h1>Gurus</h1>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="1.6"/></svg><input type="search" id="q" placeholder="Search investors" autocomplete="off" spellcheck="false" aria-label="Search investors" /></label>
     </div>
+    <p class="dek" id="dek">Quarterly 13F holdings filed with the US Securities and Exchange Commission, with the changes each quarter and every portfolio since 2020.</p>
+  </section>
+  <div class="g-body" style="margin-top:28px">
+    <nav class="index" aria-label="Investors"><ol id="index"></ol></nav>
+    <section class="profile" aria-live="polite">
+      <div class="top">
+        <div>
+          <h2 id="name">Loading</h2>
+          <p class="firm" id="firm"></p>
+          <p class="sum" id="sum"></p>
+        </div>
+        <figure class="mix" id="mix" hidden></figure>
+      </div>
+      <div class="tabs-row">
+        <div class="subnav" role="tablist" aria-label="View">
+          <button type="button" role="tab" data-t="holdings" aria-selected="true">Holdings</button>
+          <button type="button" role="tab" data-t="changes" aria-selected="false">Changes</button>
+          <button type="button" role="tab" data-t="history" aria-selected="false">History</button>
+        </div>
+        <select class="q" id="quarter" aria-label="Quarter" hidden></select>
+      </div>
+      <table class="data" id="table"></table>
+      <div id="after"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="grid">
+    <a class="brand" href="./" aria-label="Korean Stocks home"><img src="ks-logo-white.png" alt="Korean Stocks" width="1086" height="202" /></a>
+    <div>
+      <h4>Data</h4>
+      <ul>
+        <li><a href="dashboard.html?view=insider">Insider Buying</a></li>
+        <li><a href="dashboard.html?view=firm">Fund Filings</a></li>
+        <li><a href="dashboard.html?view=buyback">Buybacks</a></li>
+        <li><a href="guru.html">Gurus</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Korean Stocks</h4>
+      <ul>
+        <li><a href="./#about">About us</a></li>
+        <li><button type="button" data-open-alerts>Email alerts</button></li>
+        <li><a href="https://www.instagram.com/buffettarchive" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Language</h4>
+      <ul>
+        <li><a href="./" data-lang="en">English</a></li>
+        <li><a href="ko/dashboard.html?view=insider" data-lang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+    <a class="totop" href="#top">Back to top <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke="currentColor" stroke-width="2"/></svg></span></a>
   </div>
 </footer>
 
+<div class="modal" id="alerts-modal" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-h" id="dlg">
+    <button class="x" type="button" aria-label="Close" data-close-alerts><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <form id="alerts-form" novalidate>
+      <h2 id="dlg-h">Subscribe to email alerts</h2>
+      <p class="intro">To receive notifications by email, enter your email address and select at least one alert below.</p>
+      <div class="field">
+        <label for="alert-email">Email address <span class="req">*</span></label>
+        <input id="alert-email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <fieldset class="field">
+        <legend>Alert options <span class="req">*</span></legend>
+        <div class="checks">
+          <label><input type="checkbox" name="tag" value="insider-buying" checked /> Insider buying</label>
+          <label><input type="checkbox" name="tag" value="fund-filings" checked /> Fund filings</label>
+          <label><input type="checkbox" name="tag" value="buybacks" checked /> Buybacks</label>
+          <label><input type="checkbox" name="tag" value="guru-13f" /> Guru 13F updates</label>
+        </div>
+      </fieldset>
+      <button class="btn fill" type="submit">Subscribe</button>
+      <p class="msg" id="alerts-msg" role="status"></p>
+      <p class="fine">After submitting, you will receive an email. Click the link in it to activate your subscription. You can unsubscribe at any time.</p>
+    </form>
+    <div class="done">
+      <h2>Check your inbox</h2>
+      <p class="intro">We have sent a confirmation link to <strong id="done-email"></strong>. Your alerts start once you click it.</p>
+      <button class="btn line" type="button" data-close-alerts style="margin-top:32px">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="ks.js"></script>
 <script>
+(function(){
 const $ = s => document.querySelector(s);
-const $$ = s => document.querySelectorAll(s);
-let VIPS={}, CHANGES={}, MANIFEST={archive_quarters:[],changes_quarters:[]}, PRICES={}, TICKER_CACHE={};
+const NAMES = {"마이클 버리 (사이언 에셋)": ["Michael Burry", "Scion Asset Management"], "워런 버핏 (버크셔 해서웨이)": ["Warren Buffett", "Berkshire Hathaway"], "빌 애크먼 (퍼싱 스퀘어)": ["Bill Ackman", "Pershing Square"], "세스 클라만 (바우포스트 그룹)": ["Seth Klarman", "Baupost Group"], "리 루 (히말라야 캐피탈)": ["Li Lu", "Himalaya Capital"], "넬슨 펠츠 (트리안 펀드)": ["Nelson Peltz", "Trian Fund Management"], "바이킹 글로벌 (안드레아스 할보센)": ["Andreas Halvorsen", "Viking Global"], "칼 아이칸 (아이칸 캐피탈)": ["Carl Icahn", "Icahn Capital"], "단 롭 (서드 포인트)": ["Dan Loeb", "Third Point"], "빌 밀러 (밀러 밸류 파트너스)": ["Bill Miller", "Miller Value Partners"], "프렘 왓사 (페어팩스)": ["Prem Watsa", "Fairfax Financial"], "토마스 게이너 (마켈 그룹)": ["Thomas Gayner", "Markel Group"], "모니시 파브라이 (파브라이 인베스트먼트)": ["Mohnish Pabrai", "Pabrai Investments"], "데이비드 테퍼 (아팔루사)": ["David Tepper", "Appaloosa"], "스탠리 드러켄밀러 (듀케인)": ["Stanley Druckenmiller", "Duquesne Family Office"], "하워드 막스 (오크트리)": ["Howard Marks", "Oaktree Capital"], "데이비드 아인혼 (그린라이트)": ["David Einhorn", "Greenlight Capital"], "밸류액트 캐피탈": ["ValueAct Capital", ""], "빌 & 멀린다 게이츠 재단 (캐스케이드)": ["Bill and Melinda Gates Foundation Trust", ""], "체이스 콜먼 (타이거 글로벌)": ["Chase Coleman", "Tiger Global"], "스티븐 맨델 (론 파인)": ["Stephen Mandel", "Lone Pine Capital"], "브루스 버코위츠 (페어홈)": ["Bruce Berkowitz", "Fairholme"], "메이슨 호킨스 (사우스이스턴)": ["Mason Hawkins", "Southeastern Asset Management"], "척 아크레 (아크레 캐피탈)": ["Chuck Akre", "Akre Capital Management"], "도지 앤 콕스": ["Dodge and Cox", ""], "크리스 혼 (TCI 펀드)": ["Chris Hohn", "TCI Fund Management"], "퍼스트 이글 인베스트먼트": ["First Eagle Investment Management", ""], "데이비드 에이브럼스 (아브람스 캐피탈)": ["David Abrams", "Abrams Capital"], "트위디 브라운": ["Tweedy Browne", ""], "리 애인슬리 (매버릭 캐피탈)": ["Lee Ainslie", "Maverick Capital"], "빌 니그렌 (해리스 어소시에이츠)": ["Bill Nygren", "Harris Associates"], "글렌 그린버그 (브레이브 워리어)": ["Glenn Greenberg", "Brave Warrior Advisors"], "존 로저스 (아리엘 인베스트먼트)": ["John Rogers", "Ariel Investments"], "크리스토퍼 데이비스 (데이비스 어드바이저스)": ["Christopher Davis", "Davis Advisors"], "토마스 루소 (가드너 루소)": ["Thomas Russo", "Gardner Russo and Quinn"], "데이비드 롤프 (웨지우드)": ["David Rolfe", "Wedgewood Partners"], "윌리엄 폰 뮈플링 (칸티용)": ["William von Mueffling", "Cantillon Capital"], "퍼스트 퍼시픽 어드바이저스": ["First Pacific Advisors", ""], "레온 쿠퍼만 (오메가)": ["Leon Cooperman", "Omega Advisors"], "헨리 엘렌보겐 (듀러블 캐피탈)": ["Henry Ellenbogen", "Durable Capital Partners"], "데니스 홍 (쇼스프링)": ["Dennis Hong", "ShawSpring Partners"], "데이비드 카츠 (매트릭스)": ["David Katz", "Matrix Asset Advisors"], "크리스토퍼 블룸스트란 (셈퍼 아우구스투스)": ["Christopher Bloomstran", "Semper Augustus"], "루안 커니프 (세쿼이아)": ["Ruane Cunniff", "Sequoia Fund"], "알타록 파트너스": ["AltaRock Partners", ""], "폴렌 캐피탈": ["Polen Capital", ""], "써드 애비뉴 매니지먼트": ["Third Avenue Management", ""], "스티븐 체크 (체크 캐피탈)": ["Steven Check", "Check Capital"], "토레이 펀드": ["Torray Funds", ""], "얙트먼 에셋 매니지먼트": ["Yacktman Asset Management", ""], "로버트 올스타인 (올스타인)": ["Robert Olstein", "Olstein Capital"], "그린헤이븐 어소시에이츠": ["Greenhaven Associates", ""], "뮬렌캠프": ["Muhlenkamp and Company", ""], "브라이언 로렌스 (오크클리프)": ["Bryan Lawrence", "Oakcliff Capital"], "팻 도시 (도시 애셋)": ["Pat Dorsey", "Dorsey Asset Management"], "힐만 캐피탈": ["Hillman Capital Management", ""], "톰 밴크로프트 (마카이라)": ["Tom Bancroft", "Makaira Partners"], "사만다 맥레모어 (페이션트)": ["Samantha McLemore", "Patient Capital"], "클리포드 소신 (CAS)": ["Clifford Sosin", "CAS Investment Partners"], "글렌 웰링 (인게이지드)": ["Glenn Welling", "Engaged Capital"], "밸리 포지 캐피탈": ["Valley Forge Capital", ""], "린셀 트레인": ["Lindsell Train", ""], "프란시스 추 (추 어소시에이츠)": ["Francis Chou", "Chou Associates"], "리차드 프제나 (프제나)": ["Richard Pzena", "Pzena Investment Management"], "가이 스피어 (아쿠아마린)": ["Guy Spier", "Aquamarine Capital"], "단 용핑 (H&H)": ["Duan Yongping", "H&H International"], "아브람스 바이슨": ["Abrams Bison Investments", ""], "노버트 루 (펀치 카드)": ["Norbert Lou", "Punch Card Management"], "트리플 프론드 파트너스": ["Triple Frond Partners", ""], "프랑수아 로숑 (지베르니)": ["François Rochon", "Giverny Capital"], "존 아미티지 (에저턴)": ["John Armitage", "Egerton Capital"], "테리 스미스 (펀드스미스)": ["Terry Smith", "Fundsmith"], "알렉스 뢰퍼스 (아틀란틱)": ["Alex Roepers", "Atlantic Investment Management"], "사라 케터러 (코즈웨이)": ["Sarah Ketterer", "Causeway Capital"], "월러스 웨이츠 (웨이츠)": ["Wallace Weitz", "Weitz Investment Management"], "메이어스 & 파워": ["Mairs and Power", ""], "벌칸 밸류 파트너스": ["Vulcan Value Partners", ""], "칸 브라더스": ["Kahn Brothers", ""], "해리 번 (사운드 쇼어)": ["Harry Burn", "Sound Shore Management"], "젠슨 인베스트먼트": ["Jensen Investment Management", ""], "AKO 캐피탈": ["AKO Capital", ""], "아놀드 반 덴 버그 (센추리 매니지먼트)": ["Arnold Van Den Berg", "Century Management"], "도널드 스미스 앤 코": ["Donald Smith and Co", ""], "그렉 알렉산더 (코니퍼)": ["Greg Alexander", "Conifer Management"], "하이 그라운드 인베스트먼트": ["High Ground Investment Management", ""], "조시 타라소프 (그린리 레인)": ["Josh Tarasoff", "Greenlea Lane Capital"], "로버트 비널 (RV 캐피탈)": ["Robert Vinall", "RV Capital"], "샌더스 캐피탈": ["Sanders Capital", ""], "터틀 크릭 애셋 매니지먼트": ["Turtle Creek Asset Management", ""]};
+const PRIORITY = ["워런 버핏 (버크셔 해서웨이)","모니시 파브라이 (파브라이 인베스트먼트)","리 루 (히말라야 캐피탈)","세스 클라만 (바우포스트 그룹)","하워드 막스 (오크트리)","척 아크레 (아크레 캐피탈)","칼 아이칸 (아이칸 캐피탈)","스탠리 드러켄밀러 (듀케인)","마이클 버리 (사이언 에셋)","빌 애크먼 (퍼싱 스퀘어)","테리 스미스 (펀드스미스)","가이 스피어 (아쿠아마린)","단 용핑 (H&H)"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+let VIPS={}, MANIFEST={archive_quarters:[],changes_quarters:[]}, PRICES={}, TICKER_CACHE={};
 let archiveCache={}, changesCache={};
-let activeGuru="", activeTab="portfolio", activeChangeQ="", activeHistQ="";
-let chartInstance=null, histChartInstance=null;
-let pricesUpdatedAt = "";
+let active="", tab="holdings", changeQ="", histQ="", showAll=false, gq="";
 const CACHE_BUST = Math.floor(Date.now()/3600000);
-const TABLE_PAGE = 150;
-const TABLE_EXPANDED = {};
 
-function fmtUSD(v){if(v>=1e9)return"$"+(v/1e9).toFixed(2)+"B";if(v>=1e6)return"$"+(v/1e6).toFixed(2)+"M";if(v>=1e3)return"$"+(v/1e3).toFixed(0)+"K";return"$"+v.toLocaleString()}
-function fmtPrice(v){if(!v||!isFinite(v))return'<span class="dim">-</span>';return"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function fmtShares(v){return v?v.toLocaleString():"0"}
-function fmtPctChange(reported,current){
-  if(!reported||!current||!isFinite(reported)||!isFinite(current))return'<span class="dim">-</span>';
-  const pct=((current-reported)/reported*100);
-  const cls=pct>=0?"up":"down";
-  const sign=pct>=0?"+":"";
-  return`<span class="${cls}">${sign}${pct.toFixed(2)}%</span>`;
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function en(k){ return NAMES[k] || [k,""]; }
+function longDate(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-"); return (+d)+" "+MONTHS[+m-1]+" "+y; }
+function qLabel(q){ const [y,n]=q.split("_"); return n+" "+y; }
+function usd(v){ if(v>=1e9) return "USD "+(v/1e9).toFixed(2)+"bn"; if(v>=1e6) return "USD "+(v/1e6).toFixed(1)+"m"; if(v>=1e3) return "USD "+Math.round(v/1e3)+"k"; return "USD "+Math.round(v); }
+function money(v){ return v>=1e9 ? "$"+(v/1e9).toFixed(2)+"bn" : v>=1e6 ? "$"+(v/1e6).toFixed(1)+"m" : v>=1e3 ? "$"+Math.round(v/1e3)+"k" : "$"+Math.round(v); }
+function price(v){ return v&&isFinite(v) ? "$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}) : ""; }
+const SMALL = {OF:"of",THE:"the",AND:"and",CO:"Co",DE:"de",DEL:"Del",IN:"In",HLDGS:"Holdings",INTL:"Intl",COM:"Com",CORP:"Corp",INC:"Inc",LTD:"Ltd",GRP:"Group"};
+function proper(name){
+  let s = String(name||"").replace(/&AMP;/gi,"&").trim(), tag = "";
+  const m = s.match(/\s*\((PUT|CALL)\)$/i); if(m){ tag = m[1].toUpperCase()==="PUT" ? " (put)" : " (call)"; s = s.slice(0, m.index); }
+  s = s.split(/\s+/).map((w,i)=>{
+    const u = w.toUpperCase();
+    if(SMALL[u]!==undefined) return i===0 ? SMALL[u].charAt(0).toUpperCase()+SMALL[u].slice(1) : SMALL[u];
+    if(/[0-9]/.test(w) || w.length<=2 || !/[AEIOUY]/.test(u) || /[&.\-]/.test(w) && w.length<=4) return u;
+    return u.charAt(0)+u.slice(1).toLowerCase().replace(/-([a-z])/g,(a,b)=>"-"+b.toUpperCase());
+  }).join(" ");
+  return s + tag;
 }
-function quarterLabel(q){return q.replace("_"," ")}
 
-// ── 수익률 검증: 비교할 수 없는 가격은 표시하지 않음 ──
+
 let TITLE_BY_CUSIP={};
 function buildTitleIndex(){
   TITLE_BY_CUSIP={};
@@ -240,19 +241,19 @@ function buildTitleIndex(){
 }
 const NON_COMMON_RE=/(\*W\b|WARRANT|\bWTS?\b|\bRIGHTS?\b|\bRTS?\b|PFD|PREF|\bNOTES?\b|DEP SHS|DEPOSITARY SH|DEBT|BOND|\bCONV|\bMAND)/;
 function priceCheck(h,rp,pd){
-  // 반환값: null이면 정상, 문자열이면 비교 불가 사유
+  
   const title=((h.title||TITLE_BY_CUSIP[h.cusip]||"")+"").toUpperCase();
-  if((h.type||"").toUpperCase()==="PRN")return "채권 또는 전환사채(원금 기준 보유)라 주가와 비교할 수 없습니다";
-  if(title&&NON_COMMON_RE.test(title))return "보통주가 아닌 증권("+title+")이라 보통주 가격과 비교할 수 없습니다";
+  if((h.type||"").toUpperCase()==="PRN")return "A bond or convertible held at principal, so it cannot be compared with the share price";
+  if(title&&NON_COMMON_RE.test(title))return "Not common stock ("+title+"), so it cannot be compared with the common share price";
   if(!pd||!rp||!pd.current_price)return null;
   const tk=(pd.ticker||"");
-  if(h.cusip&&/^[A-Z]/.test(h.cusip)&&/^[A-Z]{4}[YF]$/.test(tk))return "해외 원주와 미국 ADR("+tk+")의 교환비율이 달라 비교할 수 없습니다";
+  if(h.cusip&&/^[A-Z]/.test(h.cusip)&&/^[A-Z]{4}[YF]$/.test(tk))return "The ADR ("+tk+") trades at a different ratio from the foreign share";
   const ageDays=h._rd?(Date.now()-new Date(h._rd).getTime())/864e5:9999;
   if(ageDays<330&&pd.week52_low&&pd.week52_high){
-    if(rp<pd.week52_low*0.67||rp>pd.week52_high*1.5)return "공시 기준가가 최근 52주 가격 범위를 벗어나 종목 매칭 또는 금액 단위 오류가 의심됩니다";
+    if(rp<pd.week52_low*0.67||rp>pd.week52_high*1.5)return "The reported price sits outside the 52 week range, which suggests a matching or unit error";
   }
   const r=pd.current_price/rp;
-  if(r>50||r<0.02)return "공시 기준가와 현재가 차이가 비정상적으로 커서 표시하지 않습니다";
+  if(r>50||r<0.02)return "The gap between the reported and current price is too large to be reliable";
   return null;
 }
 
@@ -260,7 +261,7 @@ let PRICE_BY_NAME={};
 let PRICE_BY_NORM={};
 let PRICE_BY_TICKER={};
 let TICKER_BY_NAME={};
-// 수동 매핑: 자동 매칭 실패하는 대형주
+
 const MANUAL_TICKERS_MAP={
   "COCA COLA CO":"KO","KROGER CO":"KR","S&P GLOBAL INC":"SPGI",
   "BLOCK H & R INC":"HRB","TENCENT MUSIC ENTMT GROUP":"TME",
@@ -300,7 +301,7 @@ function normName(n){
 }
 function buildPriceIndex(){
   PRICE_BY_NAME={};PRICE_BY_NORM={};PRICE_BY_TICKER={};TICKER_BY_NAME={};
-  // 수동 매핑 먼저 등록
+  
   for(const[name,ticker]of Object.entries(MANUAL_TICKERS_MAP)){
     TICKER_BY_NAME[name.toUpperCase()]=ticker;
     TICKER_BY_NAME[normName(name)]=ticker;
@@ -334,7 +335,7 @@ function findByName(name){
   if(PRICE_BY_NAME[key])return PRICE_BY_NAME[key];
   const nk=normName(name);
   if(PRICE_BY_NORM[nk])return PRICE_BY_NORM[nk];
-  // 티커 역매칭
+  
   const tk=TICKER_BY_NAME[key]||TICKER_BY_NAME[nk];
   if(tk&&PRICE_BY_TICKER[tk])return PRICE_BY_TICKER[tk];
   return null;
@@ -345,7 +346,7 @@ function getTicker(cusip,name){
   if(cusip&&TICKER_CACHE[cusip])return TICKER_CACHE[cusip];
   if(name){
     const key=name.toUpperCase().trim();
-    // 수동 매핑 우선
+    
     if(MANUAL_TICKERS_MAP[key])return MANUAL_TICKERS_MAP[key];
     if(TICKER_BY_NAME[key])return TICKER_BY_NAME[key];
     const nk=normName(name);
@@ -356,7 +357,7 @@ function getTicker(cusip,name){
   return null;
 }
 function getPriceData(cusip,name){
-  // CUSIP이 있으면 CUSIP 또는 정확한 종목명으로만 찾음 (비슷한 이름의 다른 종목 가격이 붙는 것 방지)
+  
   if(cusip){
     if(PRICES[cusip])return PRICES[cusip];
     if(name){
@@ -366,16 +367,16 @@ function getPriceData(cusip,name){
     return null;
   }
   if(name){
-    // 이름 키로 직접 조회 (v10: stock_prices.json이 이름 기반)
+    
     const key=name.toUpperCase().trim();
     if(PRICES[key])return PRICES[key];
-    // HTML entity 디코딩 버전
+    
     const decoded=key.replace(/&AMP;/g,"&").replace(/&amp;/gi,"&");
     if(decoded!==key&&PRICES[decoded])return PRICES[decoded];
-    // 정규화 매칭
+    
     const p=findByName(name);
     if(p)return p;
-    // 수동 매핑 → 티커 → 가격
+    
     const mt=MANUAL_TICKERS_MAP[key]||MANUAL_TICKERS_MAP[decoded];
     if(mt&&PRICE_BY_TICKER[mt])return PRICE_BY_TICKER[mt];
   }
@@ -383,209 +384,150 @@ function getPriceData(cusip,name){
   return null;
 }
 
-async function init(){
-  try{
-    const [vR,cR,mR,pR,tcR]=await Promise.all([
-      fetch("us_vips.json?ts="+CACHE_BUST).then(r=>r.ok?r.json():null),
-      fetch("us_vips_changes.json?ts="+CACHE_BUST).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch("us_vips_manifest.json?ts="+CACHE_BUST).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch("stock_prices.json?ts="+CACHE_BUST).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch("ticker_cache.json?ts="+CACHE_BUST).then(r=>r.ok?r.json():null).catch(()=>null),
-    ]);
-    if(vR&&vR.portfolios)VIPS=vR.portfolios;else if(vR)VIPS=vR;
-    if(cR){CHANGES=cR;activeChangeQ=cR.period||"";if(cR.changes)changesCache[activeChangeQ]=cR.changes}
-    if(mR)MANIFEST=mR;
-    if(!activeChangeQ&&MANIFEST.changes_quarters.length>0)activeChangeQ=MANIFEST.changes_quarters[MANIFEST.changes_quarters.length-1];
-    if(pR&&pR.prices){PRICES=pR.prices;pricesUpdatedAt=pR.updated_at||"";buildPriceIndex()}
-    if(tcR)TICKER_CACHE=tcR;
-    buildTitleIndex();
-    const PRIORITY=[
-      "워런 버핏 (버크셔 해서웨이)",
-      "모니시 파브라이 (파브라이 인베스트먼트)",
-      "리 루 (히말라야 캐피탈)",
-      "빌 애크먼 (퍼싱 스퀘어)",
-      "칼 아이칸 (아이칸 캐피탈)",
-      "세스 클라만 (바우포스트 그룹)",
-      "하워드 막스 (오크트리)",
-      "척 아크레 (아크레 캐피탈)",
-      "스탠리 드러켄밀러 (듀케인)",
-    ];
-    const allGurus=Object.keys(VIPS);
-    const top=PRIORITY.filter(g=>allGurus.includes(g));
-    const rest=allGurus.filter(g=>!PRIORITY.includes(g));
-    const gurus=[...top,...rest];
-    if(gurus.length>0){activeGuru=gurus[0];renderGuruSelect(gurus);renderGuru()}
-    setupTabs();
-  }catch(e){console.error(e)}
+
+
+function pctCell(rp,cp,why){
+  if(why) return `<span class="na" title="${esc(why)}">n/a</span>`;
+  if(!rp||!cp) return "";
+  const p=(cp-rp)/rp*100; return `<span class="${p>=0?"up":"down"}">${p>=0?"+":""}${p.toFixed(1)}%</span>`;
+}
+function rowName(h){ const tk=getTicker(h.cusip,h.name); return `<b>${esc(proper(h.name))}</b>${tk?`<small>${esc(tk)}</small>`:""}`; }
+
+function holdingsTable(hs){
+  const tbl=$("#table");
+  if(!hs.length){ tbl.innerHTML=""; $("#after").innerHTML='<p class="empty">No holdings were reported for this quarter.</p>'; return; }
+  const lim = showAll ? hs.length : Math.min(hs.length, 50);
+  const head = '<thead><tr><th>Company</th><th>Weight</th><th class="opt">Shares</th><th>Value</th><th class="opt">Price at filing</th><th>Price now</th><th>Since filing</th></tr></thead>';
+  const body = hs.slice(0,lim).map(h=>{
+    let val = h.value_x1000!==undefined ? h.value_x1000*1000 : (h.value||0)/(h._divisor||1);
+    let rp = h.shares>0 ? val/h.shares : 0;
+    const pd0 = getPriceData(h.cusip,h.name);
+    if(rp&&pd0&&pd0.splits&&h._rd){ for(const [d,r] of pd0.splits){ if(d>h._rd&&r>0) rp=rp/r; } }
+    const why = priceCheck(h,rp,pd0), prn=(h.type||"").toUpperCase()==="PRN";
+    if(prn) rp=0;
+    const pd = why?null:pd0, cp = pd?pd.current_price:null;
+    return `<tr><td>${rowName(h)}</td><td>${h.weight.toFixed(2)}%</td><td class="opt">${(h.shares||0).toLocaleString("en-US")}${prn?" principal":""}</td><td>${money(val)}</td><td class="opt">${price(rp)}</td><td>${price(cp)}</td><td>${pctCell(rp,cp,why)}</td></tr>`;
+  }).join("");
+  tbl.innerHTML = head+"<tbody>"+body+"</tbody>";
+  const rest = hs.length-lim;
+  $("#after").innerHTML = (rest>0?`<button type="button" class="showall" id="showall">Show all ${hs.length.toLocaleString("en-US")} holdings</button>`:"") +
+    '<p class="note">Values are as reported in the 13F filing. Current prices are the latest close; where a price cannot be matched reliably the change is marked n/a.</p>';
+  const b=$("#showall"); if(b) b.onclick=()=>{ showAll=true; holdingsTable(hs); };
 }
 
-function renderGuruSelect(gurus){
-  $("#guruTabs").innerHTML=`<select class="guru-select" id="guruSelect">${gurus.map(n=>`<option value="${n}"${n===activeGuru?' selected':''}>${n}</option>`).join("")}</select>`;
-  $("#guruSelect").addEventListener("change",e=>{activeGuru=e.target.value;for(const k in TABLE_EXPANDED)delete TABLE_EXPANDED[k];renderCurrentTab()});
+// Portfolio mix: top seven holdings by weight and the rest, as an SVG ring
+const SHADES=["#162b4b","#2d4569","#4a6287","#6b81a3","#8f9fbb","#b3bfd2","#d3dae5","#e9ecf1"];
+function renderMix(hs){
+  const fig=$("#mix");
+  if(!hs||!hs.length){ fig.hidden=true; return; }
+  const top=hs.slice(0,7).map(h=>({n:proper(h.name),w:h.weight}));
+  const rest=hs.slice(7).reduce((a,h)=>a+h.weight,0);
+  if(rest>0.005) top.push({n:"Other holdings",w:rest});
+  const total=top.reduce((a,x)=>a+x.w,0)||1, R=70, C=2*Math.PI*R;
+  let off=0;
+  const arcs=top.map((x,i)=>{ const len=x.w/total*C, gap=top.length>1?1.5:0;
+    const c=`<circle data-i="${i}" cx="90" cy="90" r="${R}" fill="none" stroke="${SHADES[i]}" stroke-width="34" stroke-dasharray="${Math.max(len-gap,0.1)} ${C}" stroke-dashoffset="${-off}"><title>${esc(x.n)} ${x.w.toFixed(1)}%</title></circle>`;
+    off+=len; return c; }).join("");
+  fig.innerHTML=`<svg viewBox="0 0 180 180" role="img" aria-label="Portfolio weights">${arcs}</svg><ol>${top.map((x,i)=>`<li data-i="${i}"><i style="background:${SHADES[i]}"></i><span>${esc(x.n)}</span><b>${x.w.toFixed(1)}%</b></li>`).join("")}</ol>`;
+  fig.hidden=false;
+  const set=i=>{ fig.classList.toggle("hl",i!=null); fig.querySelectorAll("[data-i]").forEach(e=>e.classList.toggle("on",e.dataset.i===String(i))); };
+  fig.querySelectorAll("[data-i]").forEach(e=>{ e.onmouseenter=()=>set(e.dataset.i); e.onmouseleave=()=>set(null); });
 }
+function setHead(name, firm, sum){ $("#name").textContent=name; $("#firm").textContent=firm; $("#firm").hidden=!firm; $("#sum").textContent=sum; }
 
-function setupTabs(){$$(".tab-btn").forEach(b=>{b.addEventListener("click",()=>{$$(".tab-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeTab=b.dataset.tab;renderCurrentTab()})})}
-
-function renderCurrentTab(){
-  $("#view-portfolio").style.display=activeTab==="portfolio"?"":"none";
-  $("#view-changes").style.display=activeTab==="changes"?"":"none";
-  $("#view-history").style.display=activeTab==="history"?"":"none";
-  const qs=$("#quarterSelector");
-  if(activeTab==="changes"){
-    if(MANIFEST.changes_quarters.length>1){qs.classList.add("show");renderQSel(MANIFEST.changes_quarters,activeChangeQ,q=>{activeChangeQ=q;renderChanges()})}else qs.classList.remove("show");
-    renderChanges();
-  }else if(activeTab==="history"){
-    if(MANIFEST.archive_quarters.length>0){qs.classList.add("show");if(!activeHistQ)activeHistQ=MANIFEST.archive_quarters[MANIFEST.archive_quarters.length-1];renderQSel(MANIFEST.archive_quarters,activeHistQ,q=>{activeHistQ=q;renderHistory()})}else qs.classList.remove("show");
-    renderHistory();
-  }else{qs.classList.remove("show");renderGuru()}
-}
-
-function renderQSel(qs,active,onChange){const s=$("#quarterSelect");s.innerHTML=qs.slice().reverse().map(q=>`<option value="${q}"${q===active?' selected':''}>${quarterLabel(q)}</option>`).join("");s.onchange=e=>onChange(e.target.value)}
-
-function renderGuru(){
-  const d=VIPS[activeGuru];if(!d)return;
-  $("#guruName").textContent=activeGuru;
-  $("#guruMeta").textContent="최근 SEC 공시 보고일: "+(d.report_date||"-");
-
-  // total_value_usd로 스케일 자동 감지
-  // 종목당 평균 $20B 이상이면 1000배 과대 → /1000 보정
-  const rawTotal = d.total_value_usd||0;
-  const holdingCount = (d.holdings||[]).length || 1;
-  const avgPerHolding = rawTotal / holdingCount;
-  const divisor = avgPerHolding > 2e10 ? 1000 : 1;
-  const correctedTotal = rawTotal / divisor;
-
-  $("#guruTotalVal").textContent=fmtUSD(correctedTotal);
-  const h=(d.holdings||[]).map(x=>({...x, _divisor: divisor, _rd: d.report_date}));
-  $("#holdingCount").textContent=h.length+"개 종목 보유";
-  renderChart(h,"portfolioChart",c=>{chartInstance=c},chartInstance);
-  renderTable(h,"holdingsTable",true);
+function renderHoldings(){
+  const d=VIPS[active]; if(!d) return;
+  const raw=d.total_value_usd||0, n=(d.holdings||[]).length||1, div=raw/n>2e10?1000:1, total=raw/div;
+  const [nm,fm]=en(active);
+  setHead(nm, fm, `13F for the quarter ending ${longDate(d.report_date)}. Portfolio value ${usd(total)} across ${(d.holdings||[]).length} holdings.`);
+  const hs=(d.holdings||[]).map(x=>({...x,_divisor:div,_rd:d.report_date}));
+  renderMix(hs); holdingsTable(hs);
 }
 
 async function renderHistory(){
-  const tbl=$("#histTable");
-  if(!activeHistQ||MANIFEST.archive_quarters.length===0){
-    $("#histGuruName").textContent="-";$("#histGuruMeta").textContent="-";$("#histTotalVal").textContent="$0";$("#histHoldingCount").textContent="";
-    tbl.innerHTML='<tr><td class="empty" colspan="9">아직 수집된 히스토리 데이터가 없습니다.</td></tr>';
-    if(histChartInstance){histChartInstance.destroy();histChartInstance=null}return;
-  }
-  let ar=archiveCache[activeHistQ];
-  if(!ar){try{const r=await fetch(`us_vips_archive/${activeHistQ}.json?ts=${CACHE_BUST}`);if(r.ok){ar=await r.json();archiveCache[activeHistQ]=ar}}catch(e){}}
-  if(!ar||!ar.portfolios){tbl.innerHTML='<tr><td class="empty" colspan="9">데이터를 불러오지 못했습니다.</td></tr>';return}
-  const gd=ar.portfolios[activeGuru];
-  if(!gd){$("#histGuruName").textContent=activeGuru;$("#histGuruMeta").textContent=quarterLabel(activeHistQ);$("#histTotalVal").textContent="$0";$("#histHoldingCount").textContent="";
-    tbl.innerHTML='<tr><td class="empty" colspan="9">이 분기에 해당 구루의 데이터가 없습니다.</td></tr>';if(histChartInstance){histChartInstance.destroy();histChartInstance=null}return}
-  // 2023년 이후 제출분(2022-12-31 기준일부터)은 SEC 규정 변경으로 금액이 천 달러가 아닌 달러 단위
-  // value_mult: 수집 단계에서 1주당 금액 중앙값으로 검증한 배수 (천 달러 단위 오기재 공시 보정)
+  const [nm,fm]=en(active);
+  let ar=archiveCache[histQ];
+  if(!ar){ try{ const r=await fetch(`us_vips_archive/${histQ}.json?ts=${CACHE_BUST}`); if(r.ok){ ar=await r.json(); archiveCache[histQ]=ar; } }catch(e){} }
+  const gd = ar && ar.portfolios ? ar.portfolios[active] : null;
+  if(!gd){ renderMix(null); setHead(nm,fm,`No 13F on record for ${qLabel(histQ)}.`); $("#table").innerHTML=""; $("#after").innerHTML=""; return; }
   const mult=(gd.value_mult!==undefined&&gd.value_mult!==null)?gd.value_mult:((gd.report_date||"")>="2022-12-31"?1:1000);
   const tv=(gd.total_value_x1000||0)*mult;
-  const hs=(gd.holdings||[]).map(h=>{const v=(h.value_x1000||0)*mult;return{name:h.name,cusip:h.cusip||"",shares:h.shares||0,value:v,weight:tv>0?(v/tv)*100:0,type:h.type||"",title:h.title||"",put_call:h.put_call||"",_rd:gd.report_date}}).sort((a,b)=>b.value-a.value);
-  $("#histGuruName").textContent=activeGuru;
-  $("#histGuruMeta").textContent="보고일: "+(gd.report_date||quarterLabel(activeHistQ));
-  $("#histTotalVal").textContent=fmtUSD(tv);
-  $("#histHoldingCount").textContent=hs.length+"개 종목 보유";
-  renderChart(hs,"histChart",c=>{histChartInstance=c},histChartInstance);
-  renderTable(hs,"histTable",true);
+  const hs=(gd.holdings||[]).map(h=>{ const v=(h.value_x1000||0)*mult; return {name:h.name,cusip:h.cusip||"",shares:h.shares||0,value:v,weight:tv>0?v/tv*100:0,type:h.type||"",title:h.title||"",put_call:h.put_call||"",_rd:gd.report_date}; }).sort((a,b)=>b.value-a.value);
+  setHead(nm,fm,`13F for the quarter ending ${longDate(gd.report_date)}. Portfolio value ${usd(tv)} across ${hs.length} holdings.`);
+  renderMix(hs); holdingsTable(hs);
 }
 
 async function renderChanges(){
-  const tbl=$("#changesFeed"),summary=$("#changeSummary");
-  if(!activeChangeQ){summary.innerHTML="";tbl.innerHTML='<tr><td class="empty" colspan="5">아직 수집된 변동 데이터가 없습니다.</td></tr>';return}
-  let ch=changesCache[activeChangeQ];
-  if(!ch){try{const r=await fetch(`us_vips_changes/${activeChangeQ}.json?ts=${CACHE_BUST}`);if(r.ok){const d=await r.json();ch=d.changes||{};changesCache[activeChangeQ]=ch}}catch(e){}}
-  if(!ch){summary.innerHTML="";tbl.innerHTML='<tr><td class="empty" colspan="5">변동 데이터를 불러오지 못했습니다.</td></tr>';return}
-  const gc=ch[activeGuru];
-  if(!gc||gc.length===0){summary.innerHTML="";tbl.innerHTML='<tr><td class="empty" colspan="5">이 분기에 매매변동이 없습니다.</td></tr>';return}
-  const buyCount=gc.filter(c=>c.action==="NEW"||c.action==="ADD").length;
-  const sellCount=gc.filter(c=>c.action==="REDUCE"||c.action==="EXIT").length;
-  summary.innerHTML=(buyCount?`<span class="change-chip c-buy">매수 ${buyCount}</span>`:'')+
-                     (sellCount?`<span class="change-chip c-sell">매도 ${sellCount}</span>`:'');
-  const label={NEW:'Buy',ADD:'Buy',REDUCE:'Sell',EXIT:'Sell'};
-  const tagCls={NEW:'tag-buy',ADD:'tag-buy',REDUCE:'tag-sell',EXIT:'tag-sell'};
-  const thead='<thead><tr><th>구분</th><th>종목</th><th>변동 전</th><th>변동 후</th><th>변동률</th></tr></thead>';
-  const tbody=gc.map(c=>{
-    const prev=c.prev_shares||0;
-    const curr=c.shares||0;
-    let pctHtml='<span class="dim">-</span>';
-    if(c.action==="NEW")pctHtml='<span style="color:#3366cc;font-weight:600">신규</span>';
-    else if(c.action==="EXIT")pctHtml='<span style="color:#dc2626;font-weight:700">전량</span>';
-    else if(c.change_pct!=null){
-      const cls=c.change_pct>=0?"color:#0047FF":"color:#e8453c";
-      const sign=c.change_pct>=0?"+":"";
-      pctHtml=`<span style="${cls};font-weight:700">${sign}${c.change_pct.toFixed(1)}%</span>`;
-    }
-    return`<tr>
-      <td><span class="tag ${tagCls[c.action]}">${label[c.action]}</span></td>
-      <td>${c.name}${(()=>{const tk=getTicker(c.cusip,c.name);return tk?'<span style="color:var(--muted);font-weight:500;margin-left:6px;font-size:12px">'+tk+'</span>':'';})()}</td>
-      <td>${prev>0?fmtShares(prev):'<span class="dim">-</span>'}</td>
-      <td>${curr>0?fmtShares(curr):'<span class="dim">-</span>'}</td>
-      <td>${pctHtml}</td>
-    </tr>`;
+  const [nm,fm]=en(active);
+  let ch=changesCache[changeQ];
+  if(!ch){ try{ const r=await fetch(`us_vips_changes/${changeQ}.json?ts=${CACHE_BUST}`); if(r.ok){ ch=(await r.json()).changes||{}; changesCache[changeQ]=ch; } }catch(e){} }
+  const gc = ch ? ch[active] : null;
+  renderMix(null);
+  if(!gc||!gc.length){ setHead(nm,fm,`No changes reported in ${qLabel(changeQ)}.`); $("#table").innerHTML=""; $("#after").innerHTML=""; return; }
+  const buys=gc.filter(c=>c.action==="NEW"||c.action==="ADD").length, sells=gc.length-buys;
+  setHead(nm,fm,`${qLabel(changeQ)} against the previous quarter: ${buys} purchases and ${sells} sales.`);
+  const LBL={NEW:"New position",ADD:"Added",REDUCE:"Reduced",EXIT:"Sold out"};
+  const head='<thead><tr><th>Company</th><th>Action</th><th>Shares before</th><th>Shares after</th><th>Change</th></tr></thead>';
+  const body=gc.map(c=>{
+    let p=""; if(c.action==="NEW") p='<span class="up">New</span>'; else if(c.action==="EXIT") p='<span class="down">All</span>'; else if(c.change_pct!=null) p=`<span class="${c.change_pct>=0?"up":"down"}">${c.change_pct>=0?"+":""}${c.change_pct.toFixed(1)}%</span>`;
+    return `<tr><td>${rowName(c)}</td><td class="act">${LBL[c.action]||c.action}</td><td>${c.prev_shares?c.prev_shares.toLocaleString("en-US"):""}</td><td>${c.shares?c.shares.toLocaleString("en-US"):""}</td><td>${p}</td></tr>`;
   }).join("");
-  tbl.innerHTML=thead+'<tbody>'+tbody+'</tbody>';
+  $("#table").innerHTML=head+"<tbody>"+body+"</tbody>"; $("#after").innerHTML="";
 }
 
-function renderChart(holdings,canvasId,setter,existing){
-  const ctx=document.getElementById(canvasId).getContext('2d');
-  if(existing)existing.destroy();
-  let labels=[],data=[],other=0;
-  holdings.forEach((h,i)=>{if(i<7){labels.push(h.name.length>14?h.name.substring(0,14)+"…":h.name);data.push(parseFloat(h.weight.toFixed(2)))}else other+=h.weight});
-  if(other>0){labels.push("기타");data.push(parseFloat(other.toFixed(2)))}
-  setter(new Chart(ctx,{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:['#0047FF','#336CFF','#6691FF','#99B6FF','#CCDFFF','#E6EEFF','#F3F7FF','#e4e2db'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{family:"'Spoqa Han Sans Neo',sans-serif"},boxWidth:12}},tooltip:{callbacks:{label:c=>c.label+': '+c.raw+'%'}}},cutout:'65%'}}));
+function quarterSelect(){
+  const s=$("#quarter");
+  if(tab==="holdings"){ s.hidden=true; return; }
+  const qs = tab==="changes" ? MANIFEST.changes_quarters : MANIFEST.archive_quarters, cur = tab==="changes" ? changeQ : histQ;
+  s.innerHTML = qs.slice().reverse().map(q=>`<option value="${q}"${q===cur?" selected":""}>${qLabel(q)}</option>`).join("");
+  s.hidden = !qs.length;
+  s.onchange = e=>{ if(tab==="changes") changeQ=e.target.value; else histQ=e.target.value; showAll=false; render(); };
 }
-
-function renderTable(holdings,tableId,showPrices){
-  const tbl=document.getElementById(tableId);
-  if(!holdings||holdings.length===0){tbl.innerHTML='<tr><td class="empty" colspan="9">포트폴리오 정보가 없습니다.</td></tr>';return}
-  const hasPrices=Object.keys(PRICES).length>0;
-  const thead=`<thead><tr>
-    <th>종목</th><th>비중</th><th>보유주식수</th>
-    <th>기준가</th><th>보유가치</th>
-    <th>현재가</th><th>등락률</th><th>52주 저가</th><th>52주 고가</th>
-  </tr></thead>`;
-
-  const limit=TABLE_EXPANDED[tableId]?holdings.length:Math.min(holdings.length,TABLE_PAGE);
-  const tbody=holdings.slice(0,limit).map((h,i)=>{
-    // value 보정: archive(value_x1000) vs us_vips.json(value)
-    // us_vips.json은 구루마다 값 스케일이 다름 → renderTable 호출 시 divisor 전달
-    let val;
-    if(h.value_x1000!==undefined){val=h.value_x1000*1000;}
-    else{val=(h.value||0)/(h._divisor||1);}
-    let rp=h.shares>0?val/h.shares:0;
-    const pd0=getPriceData(h.cusip,h.name);
-    // 공시 기준일 이후 액면분할이 있었으면 기준가를 분할 후 기준으로 환산 (예: 50대 1 분할이면 기준가 / 50)
-    if(rp&&pd0&&pd0.splits&&h._rd){for(const [d,r] of pd0.splits){if(d>h._rd&&r>0)rp=rp/r}}
-    const why=priceCheck(h,rp,pd0);
-    const isPrn=(h.type||"").toUpperCase()==="PRN";
-    if(isPrn)rp=0;
-    const pd=why?null:pd0;
-    const cp=pd?pd.current_price:null;
-    const staleTip=pd&&pd.stale?` title="마지막 거래일 ${pd.last_trade||"-"} (상장폐지 또는 인수합병 추정, 마지막 거래가 표시)" style="color:var(--muted)"`:"";
-    const w52l=pd?pd.week52_low:null;
-    const w52h=pd?pd.week52_high:null;
-    const pctCell=why?`<span class="dim" title="${why}" style="cursor:help">-</span>`:fmtPctChange(rp,cp);
-
-    return`<tr>
-      <td>${h.name}${(()=>{const tk=getTicker(h.cusip,h.name);return tk?'<span style="color:var(--muted);font-weight:500;margin-left:6px;font-size:12px">'+tk+'</span>':'';})()}</td>
-      <td class="pct">${h.weight.toFixed(2)}%</td>
-      <td>${fmtShares(h.shares)}${isPrn?'<span style="color:var(--muted);font-size:11px;margin-left:4px">원금</span>':''}</td>
-      <td>${rp?fmtPrice(rp):'<span class="dim">-</span>'}</td>
-      <td>${fmtUSD(val)}</td>
-      <td${staleTip}>${cp?fmtPrice(cp):'<span class="dim">-</span>'}</td>
-      <td>${pctCell}</td>
-      <td>${w52l?fmtPrice(w52l):'<span class="dim">-</span>'}</td>
-      <td>${w52h?fmtPrice(w52h):'<span class="dim">-</span>'}</td>
-    </tr>`;
-  }).join("");
-
-  const rest=holdings.length-limit;
-  const more=rest>0?`<tr class="more-row"><td colspan="9"><button class="more-btn">나머지 ${rest.toLocaleString()}개 종목 더 보기</button></td></tr>`:'';
-  tbl.innerHTML=thead+'<tbody>'+tbody+more+'</tbody>';
-  const btn=tbl.querySelector('.more-btn');
-  if(btn)btn.onclick=()=>{TABLE_EXPANDED[tableId]=true;renderTable(holdings,tableId,showPrices);};
+function render(){
+  quarterSelect();
+  if(tab==="changes") renderChanges(); else if(tab==="history") renderHistory(); else renderHoldings();
 }
+document.querySelectorAll(".tabs-row [data-t]").forEach(b=>b.onclick=()=>{
+  tab=b.dataset.t; showAll=false;
+  document.querySelectorAll(".tabs-row [data-t]").forEach(x=>x.setAttribute("aria-selected", x===b));
+  render();
+});
 
-init();
+function slug(k){ return en(k)[0].toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+let ORDER=[];
+function indexList(){
+  const q=gq.toLowerCase();
+  $("#index").innerHTML = ORDER.filter(k=>{ const [a,b]=en(k); return !q || (a+" "+b).toLowerCase().includes(q); }).map(k=>{
+    const [a,b]=en(k); return `<li><button type="button" data-k="${esc(k)}" aria-current="${k===active}"><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:""}</button></li>`;
+  }).join("") || '<li class="empty" style="padding:16px 0;font-size:15px">No investor matches.</li>';
+  document.querySelectorAll("#index button").forEach(b=>b.onclick=()=>choose(b.dataset.k,true));
+}
+function choose(k, push){
+  active=k; showAll=false; indexList();
+  if(push) history.replaceState(null,"","guru.html#"+slug(k));
+  render();
+  if(push && window.innerWidth<1100) $(".profile").scrollIntoView({behavior:"smooth"});
+}
+$("#q").addEventListener("input", e=>{ gq=e.target.value.trim(); indexList(); });
+
+(async function init(){
+  const get=u=>fetch(u+"?ts="+CACHE_BUST).then(r=>r.ok?r.json():null).catch(()=>null);
+  const [v,c,m,p,t]=await Promise.all([get("us_vips.json"),get("us_vips_changes.json"),get("us_vips_manifest.json"),get("stock_prices.json"),get("ticker_cache.json")]);
+  VIPS = v&&v.portfolios ? v.portfolios : (v||{});
+  if(c){ changeQ=c.period||""; if(c.changes) changesCache[changeQ]=c.changes; }
+  if(m) MANIFEST=m;
+  if(!changeQ && MANIFEST.changes_quarters.length) changeQ=MANIFEST.changes_quarters[MANIFEST.changes_quarters.length-1];
+  histQ = MANIFEST.archive_quarters[MANIFEST.archive_quarters.length-1] || "";
+  if(p&&p.prices){ PRICES=p.prices; buildPriceIndex(); }
+  if(t) TICKER_CACHE=t;
+  buildTitleIndex();
+  const all=Object.keys(VIPS);
+  ORDER=[...PRIORITY.filter(k=>all.includes(k)), ...all.filter(k=>!PRIORITY.includes(k)).sort((a,b)=>en(a)[0].localeCompare(en(b)[0]))];
+  $("#dek").textContent = `Quarterly 13F holdings of ${all.length} investors filed with the US Securities and Exchange Commission, with the changes each quarter and every portfolio since 2020.`;
+  const want = location.hash.slice(1), hit = ORDER.find(k=>slug(k)===want);
+  choose(hit || ORDER[0], false);
+})();
+})();
 </script>
 </body>
 </html>
