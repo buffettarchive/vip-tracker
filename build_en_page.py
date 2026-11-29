@@ -1,9 +1,11 @@
 """
 build_en_page.py - 대시보드 원본(src/dashboard.html)에서 언어별 페이지 생성
 
-  docs/dashboard.html     영어판 (기본 주소)
   docs/ko/dashboard.html  한국어판
   docs/en/dashboard.html  예전 영어판 주소 → 기본 주소로 이동
+
+영어판 docs/dashboard.html은 2026-11-29 Korean Stocks 개편 이후 직접 관리하는 파일이라
+이 스크립트가 더 이상 만들지 않습니다. build_en()은 참고용으로만 남겨둡니다.
 
 화면 로직은 원본 하나를 공유하고, 언어별로 다른 부분만 바꿉니다.
 대시보드를 고칠 때는 src/dashboard.html만 수정하세요. docs 쪽 파일은 덮어써집니다.
@@ -34,13 +36,13 @@ REDIRECT = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Buffett Archive</title>
-<link rel="canonical" href="https://www.buffettarchive.co.kr/dashboard.html" />
+<title>Korean Stocks</title>
+<link rel="canonical" href="https://koreanstocks.net/dashboard.html" />
 <meta name="robots" content="noindex" />
 <script>location.replace("/dashboard.html" + location.search);</script>
 <meta http-equiv="refresh" content="0; url=/dashboard.html" />
 </head>
-<body><a href="/dashboard.html">Buffett Archive</a></body>
+<body><a href="/dashboard.html">Korean Stocks</a></body>
 </html>
 """
 
@@ -104,7 +106,6 @@ def write(path, content):
 
 def main():
     src = open(SRC, encoding="utf-8").read()
-    write(OUT_EN, build_en(src))
     write(OUT_KO, build_ko(src))
     write(OUT_OLD_EN, REDIRECT)
 

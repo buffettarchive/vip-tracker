@@ -13,7 +13,7 @@
   var en=document.documentElement.getAttribute("data-lang")==="en";
   // 영어판(기본 주소)인데 예전에 한국어를 고른 방문자면 한국어판으로 이동
   try{ if(en && localStorage.getItem("ba_lang_pref")==="ko"){ location.replace("/ko/dashboard.html"+location.search); return; } }catch(e){}
-  var base="https://www.buffettarchive.co.kr/";
+  var base="https://koreanstocks.net/";
   var urls={ko:base+"ko/dashboard.html?view="+v, en:base+"dashboard.html?view="+v};
   var l=document.createElement("link");
   l.rel="canonical";
@@ -30,15 +30,15 @@
 <meta property="og:site_name" content="버핏아카이브" />
 <meta property="og:title" content="버핏아카이브" />
 <meta property="og:description" content="내부자 매수, 운용사 지분공시, 자사주 매입 트래커" />
-<meta property="og:image" content="https://www.buffettarchive.co.kr/og-image-v2.png" />
+<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:url" content="https://www.buffettarchive.co.kr/dashboard.html?view=insider" />
+<meta property="og:url" content="https://koreanstocks.net/dashboard.html?view=insider" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="버핏아카이브" />
 <meta name="twitter:description" content="내부자 매수, 운용사 지분공시, 자사주 매입 트래커" />
-<meta name="twitter:image" content="https://www.buffettarchive.co.kr/og-image-v2.png" />
+<meta name="twitter:image" content="https://koreanstocks.net/og-image-v2.png" />
 
 <!-- 폰트: Spoqa Han Sans Neo v3.3.0 고정 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/css/SpoqaHanSansNeo.css" />
@@ -261,7 +261,7 @@ footer#footer{margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line)}
         <a href="ko/dashboard.html?view=insider" id="nav-insider">내부자매수</a>
         <a href="ko/dashboard.html?view=firm" id="nav-firm">운용사 지분공시</a>
         <a href="ko/dashboard.html?view=buyback" id="nav-buyback">자사주매입</a>
-        <a href="guru.html" id="nav-guru">구루 포트폴리오</a>
+        <a href="ko/guru.html" id="nav-guru">구루 포트폴리오</a>
         <a href="dashboard.html?view=insider" id="langToggle" class="lang-toggle" hreflang="en">English</a>
       </div>
     </nav>
