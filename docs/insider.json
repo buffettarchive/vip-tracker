@@ -1,8 +1,27 @@
 {
-  "updated_at": "2026-11-30T15:44+09:00",
+  "updated_at": "2026-11-30T15:49+09:00",
   "market": "KOSPI+KOSDAQ",
   "last_seen": "20261127000021",
   "disclosures": [
+    {
+      "rcept_no": "20261130000928",
+      "rcept_dt": "2026-11-30",
+      "corp_name": "서울식품공업",
+      "stock_code": "004410",
+      "market": "KOSPI",
+      "corp_code": "00130879",
+      "repror": "정필문",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "60,605",
+      "total_cnt": "5,471,877",
+      "irds_rate": "0.15",
+      "hold_rate": "13.79",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261130000928&dcm_no=11682488",
+      "dcm_no": "11682488"
+    },
     {
       "rcept_no": "20261130000910",
       "rcept_dt": "2026-11-30",
