@@ -21,9 +21,9 @@ OUT_OLD_EN = "docs/en/dashboard.html"
 
 GEN_NOTE = "<!-- 자동 생성 파일입니다. 수정은 src/dashboard.html에서 하세요 (build_en_page.py) -->"
 
-TITLE = "Buffett Archive | Korean Insider Buying, 5% Stake Filings and Buybacks"
-DESC = ("Track Korean stock market signals in English: insider open-market purchases, "
-        "5% stake filings by asset managers, and share buyback decisions from DART filings, updated every few minutes.")
+TITLE = "Insider Buying | Korean Stocks"
+DESC = ("Insider purchases, 5%+ asset manager stakes and treasury share buybacks from Korean listed "
+        "companies, read from DART filings and published in English.")
 
 FOOTER_EN = """    <div class="ba-f-legal">
       <p>※ Korean ownership filings are due within 5 business days of the trigger date, so they can lag the actual trade.</p>
@@ -38,6 +38,10 @@ REDIRECT = """<!DOCTYPE html>
 <meta charset="UTF-8" />
 <title>Korean Stocks</title>
 <link rel="canonical" href="https://koreanstocks.net/dashboard.html" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/ks-mark-48.png" type="image/png" sizes="48x48" />
+<link rel="icon" href="/ks-mark.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/ks-mark.png" />
 <meta name="robots" content="noindex" />
 <script>location.replace("/dashboard.html" + location.search);</script>
 <meta http-equiv="refresh" content="0; url=/dashboard.html" />
@@ -62,7 +66,11 @@ def common(s):
 
 
 def build_ko(src):
-    return common(src)
+    s = common(src)
+    s = s.replace(
+        '<meta property="og:url" content="https://koreanstocks.net/dashboard.html?view=insider" />',
+        '<meta property="og:url" content="https://koreanstocks.net/ko/dashboard.html?view=insider" />')
+    return s
 
 
 def build_en(src):
