@@ -1,8 +1,27 @@
 {
-  "updated_at": "2026-12-01T11:52+09:00",
+  "updated_at": "2026-12-01T12:00+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261201000121",
+  "last_seen": "20261201000129",
   "disclosures": [
+    {
+      "rcept_no": "20261201000125",
+      "rcept_dt": "2026-12-01",
+      "corp_name": "이노시뮬레이션",
+      "stock_code": "274400",
+      "market": "KOSDAQ",
+      "corp_code": "00965318",
+      "repror": "성인제",
+      "ofcps": "상무이사",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "961",
+      "total_cnt": "4,446",
+      "irds_rate": "0.01",
+      "hold_rate": "0.05",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261201000125&dcm_no=11684880",
+      "dcm_no": "11684880"
+    },
     {
       "rcept_no": "20261201000121",
       "rcept_dt": "2026-12-01",
