@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T11:49+09:00",
+  "updated_at": "2026-12-02T13:39+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -13,8 +13,23 @@
     "Pzena",
     "Dalton"
   ],
-  "last_seen": "20261202000102",
+  "last_seen": "20261202000146",
   "disclosures": [
+    {
+      "rcept_no": "20261202000146",
+      "rcept_dt": "2026-12-02",
+      "firm": "Miri",
+      "corp_name": "이엔에프테크놀로지",
+      "stock_code": "102710",
+      "corp_code": "00530185",
+      "stkrt": "",
+      "stkrt_prev": "",
+      "stkqy": "",
+      "report_resn": "",
+      "purpose": "",
+      "report_nm": "주식등의대량보유상황보고서(약식)",
+      "kind": "기타"
+    },
     {
       "rcept_no": "20261201000138",
       "rcept_dt": "2026-12-01",
