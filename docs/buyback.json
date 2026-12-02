@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "rcept_no": "20261202000148",
+      "rcept_dt": "20261202",
+      "corp_code": "00862853",
+      "corp_name": "플레이디",
+      "corp_cls": "K",
+      "report_nm": "주요사항보고서(자기주식취득결정)",
+      "type": "취득",
+      "shares_common": null,
+      "amount_common": null,
+      "acq_purpose": null,
+      "acq_method": null,
+      "acq_period_start": null,
+      "acq_period_end": null,
+      "total_shares": null,
+      "ratio_pct": null,
+      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000148"
+    },
+    {
       "rcept_no": "20261201000223",
       "rcept_dt": "20261201",
       "corp_code": "00155319",
@@ -9067,5 +9085,5 @@
       "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250610000225"
     }
   ],
-  "last_seen": "20261201000223"
+  "last_seen": "20261202000148"
 }
