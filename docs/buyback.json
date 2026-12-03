@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "rcept_no": "20261202000448",
+      "rcept_dt": "20261203",
+      "corp_code": "01381391",
+      "corp_name": "에스피소프트",
+      "corp_cls": "K",
+      "report_nm": "주요사항보고서(자기주식취득결정)",
+      "type": "취득",
+      "shares_common": 709220,
+      "amount_common": 4000000800,
+      "acq_purpose": "임직원 주식보상",
+      "acq_method": "코스닥시장을 통한 직접 취득",
+      "acq_period_start": null,
+      "acq_period_end": null,
+      "total_shares": null,
+      "ratio_pct": null,
+      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000448"
+    },
+    {
       "rcept_no": "20261202000168",
       "rcept_dt": "20261202",
       "corp_code": "00668600",
@@ -9103,5 +9121,5 @@
       "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250610000225"
     }
   ],
-  "last_seen": "20261202000168"
+  "last_seen": "20261202000448"
 }
