@@ -1,8 +1,27 @@
 {
-  "updated_at": "2026-12-04T13:59+09:00",
+  "updated_at": "2026-12-04T14:09+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261204000202",
+  "last_seen": "20261204000220",
   "disclosures": [
+    {
+      "rcept_no": "20261204000212",
+      "rcept_dt": "2026-12-04",
+      "corp_name": "동양",
+      "stock_code": "001520",
+      "market": "KOSPI",
+      "corp_code": "00117337",
+      "repror": "이종면",
+      "ofcps": "상무보",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "2,000",
+      "total_cnt": "41,946",
+      "irds_rate": "0.00",
+      "hold_rate": "0.04",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261204000212&dcm_no=11690440",
+      "dcm_no": "11690440"
+    },
     {
       "rcept_no": "20261204000184",
       "rcept_dt": "2026-12-04",
