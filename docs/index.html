@@ -468,6 +468,16 @@ fieldset.field{border:0}
     a.addEventListener("click", function(){ try { localStorage.setItem("ba_lang_pref", a.getAttribute("data-lang")); } catch(_){} });
   });
 
+  // Fallback while a new company waits for its official English name (build_i18n.py adds it within minutes)
+  var CHO=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"],JUNG=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"],JONG=["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+  function romanKo(s){
+    if (!/[\uac00-\ud7a3]/.test(s || "")) return s || "";
+    var out = String(s).replace(/\(주\)|주식회사/g, "").trim().replace(/[\uac00-\ud7a3]+/g, function(w){
+      var r = ""; for (var i = 0; i < w.length; i++){ var c = w.charCodeAt(i) - 0xAC00; r += CHO[Math.floor(c / 588)] + JUNG[Math.floor((c % 588) / 28)] + JONG[c % 28]; }
+      return r.charAt(0).toUpperCase() + r.slice(1);
+    });
+    return out;
+  }
   // Helpers
   var FIRM_EN = {"브이아이피자산운용":"VIP Asset Management","얼라인파트너스자산운용":"Align Partners","라이프자산운용":"Life Asset Management","에셋플러스자산운용":"Asset Plus","트러스톤자산운용":"Truston Asset Management","피델리티":"Fidelity","Miri":"Miri Capital"};
   var KIND_VERB = {"매수":"adds to","매수(신규)":"takes a new stake in","매도":"trims","기타":"reports a change in"};
@@ -633,7 +643,7 @@ fieldset.field{border:0}
     Promise.all([j("insider.json"), j("data.json"), j("buyback.json"), j("i18n_en.json")]).then(function(r){
       var EN = r[3]; EN.roles = EN.roles || {}; EN.names = EN.names || {};
       data = { ins: r[0].disclosures, fund: r[1].disclosures, bb: r[2].entries, EN: EN,
-               corp: function(code, ko){ return (EN.corp && EN.corp[code]) || ko; } };
+               corp: function(code, ko){ return (EN.corp && EN.corp[code]) || romanKo(ko); } };
       data.buys = data.ins.filter(function(d){ return d.method === "장내매수"; });
       renderSlides(renderNews());
     }).catch(function(){});

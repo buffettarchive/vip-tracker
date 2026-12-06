@@ -1,6 +1,14 @@
 name: 영어판 번역 사전 갱신
 
 on:
+  # 새 공시가 커밋되면 바로 번역 (수집 스크립트가 GH_TOKEN으로 커밋하므로 push 이벤트가 생김)
+  push:
+    branches: [main]
+    paths:
+      - 'docs/insider.json'
+      - 'docs/data.json'
+      - 'docs/archive.json'
+      - 'docs/buyback.json'
   schedule:
     # 15분마다 (다른 수집 작업과 겹치지 않게 7분, 22분, 37분, 52분)
     - cron: '7,22,37,52 * * * *'

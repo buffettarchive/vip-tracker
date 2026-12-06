@@ -189,7 +189,17 @@
   function dayTitle(d){ d = ymd(d); var dt = new Date(+d.slice(0,4), +d.slice(4,6)-1, +d.slice(6,8)); return DAYS[dt.getDay()] + " " + (+d.slice(6,8)) + " " + MONTHS[+d.slice(4,6)-1] + " " + d.slice(0,4); }
   function n0(x){ var v = typeof x === "number" ? x : parseFloat(String(x).replace(/,/g, "")); return isNaN(v) ? "" : v.toLocaleString("en-US"); }
   function pct(x){ var v = parseFloat(x); return isNaN(v) ? "" : v.toFixed(2) + "%"; }
-  function corp(x){ return EN.corp[x.corp_code] || x.corp_name || ""; }
+  // Fallback while a new company waits for its official English name (build_i18n.py adds it within minutes)
+  var CHO=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"],JUNG=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"],JONG=["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+  function romanKo(s){
+    if (!/[\uac00-\ud7a3]/.test(s || "")) return s || "";
+    var out = String(s).replace(/\(주\)|주식회사/g, "").trim().replace(/[\uac00-\ud7a3]+/g, function(w){
+      var r = ""; for (var i = 0; i < w.length; i++){ var c = w.charCodeAt(i) - 0xAC00; r += CHO[Math.floor(c / 588)] + JUNG[Math.floor((c % 588) / 28)] + JONG[c % 28]; }
+      return r.charAt(0).toUpperCase() + r.slice(1);
+    });
+    return out;
+  }
+  function corp(x){ return EN.corp[x.corp_code] || romanKo(x.corp_name); }
   function person(s){ return EN.names[s] || s || ""; }
   function role(x){
     var r = x.ofcps && x.ofcps !== "-" ? (EN.roles[x.ofcps] || EN.roles[" " + x.ofcps] || "") : "";
