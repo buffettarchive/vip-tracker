@@ -43,9 +43,13 @@
 .pick span.on{background:#000}
 .pick span.on:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 .item.picked{background:#f6f6f6}
+.subnav .all{margin-left:auto;font-weight:400;text-decoration:none}
+.subnav .all:hover{text-decoration:underline;text-underline-offset:4px}
 .more{padding:28px 0;font-size:15px;color:#333}
 .dl{position:fixed;right:32px;bottom:32px;z-index:30;padding:14px 22px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;line-height:20px;box-shadow:0 6px 20px rgba(0,0,0,.18);transform:translateY(120px);transition:transform .25s ease}
 .dl.on{transform:none}
+body.sweeping .dl{pointer-events:none}
+body.sweeping{user-select:none}
 .dl:disabled{opacity:.8;cursor:default}
 @media (max-width:900px){
   .primary{display:none}
@@ -279,7 +283,7 @@
     var on = r.r && PICKED[r.r];
     var a = r.href ? '<a href="' + esc(r.href) + '" target="_blank" rel="noopener">' : '<a>';
     out += '<li class="item' + (on ? ' picked' : '') + '"' + (r.r ? ' data-r="' + esc(r.r) + '"' : '') + '>' +
-      (view === "insider" ? '<span class="pick" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="Select filing"><span' + (on ? ' class="on"' : '') + '></span></span>' : '') +
+      (view === "insider" ? '<span class="pick" role="checkbox" tabindex="0" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="Select filing"><span' + (on ? ' class="on"' : '') + '></span></span>' : '') +
       a + '<h3>' + esc(r.h) + '</h3><p>' + esc(r.d) + '</p></a></li>';
     return out;
   }
@@ -307,8 +311,11 @@
 
   function subnav(){
     var opts = VIEWS[view].filters || (view === "firm" ? [["ALL","All"]].concat(FIRMS.map(function(f){ return [f, FIRM_EN[f] || f]; })) : []);
-    $("#subnav").innerHTML = opts.map(function(o){ return '<button type="button" role="tab" data-f="' + esc(o[0]) + '" aria-selected="' + (o[0] === filter) + '">' + esc(o[1]) + '</button>'; }).join("");
-    [].forEach.call($("#subnav").children, function(b){ b.onclick = function(){ filter = b.getAttribute("data-f"); subnav(); render(); }; });
+    $("#subnav").innerHTML = opts.map(function(o){ return '<button type="button" role="tab" data-f="' + esc(o[0]) + '" aria-selected="' + (o[0] === filter) + '">' + esc(o[1]) + '</button>'; }).join("") +
+      (view === "insider" ? '<button type="button" class="all" id="all">Select all</button>' : "");
+    [].forEach.call($("#subnav").querySelectorAll("[data-f]"), function(b){ b.onclick = function(){ filter = b.getAttribute("data-f"); subnav(); render(); }; });
+    var all = document.getElementById("all");
+    if (all){ all.onclick = function(){ var on = !allPicked(); loaded().forEach(function(x){ setPick(x.rcept_no, on); }); lastIdx = -1; updateDl(); }; updateDl(); }
   }
 
   function setView(v, push){
@@ -342,17 +349,63 @@
     var li = document.querySelector('.item[data-r="' + CSS.escape(r) + '"]');
     if (li){ li.classList.toggle("picked", on); var s = li.querySelector(".pick"); s.setAttribute("aria-checked", on); s.firstElementChild.classList.toggle("on", on); }
   }
-  function clearPicks(){ Object.keys(PICKED).forEach(function(r){ setPick(r, false); }); updateDl(); }
+  function clearPicks(){ Object.keys(PICKED).forEach(function(r){ setPick(r, false); }); lastIdx = -1; updateDl(); }
+  // Filings rendered so far, in list order; Select all and range picks act on these
+  function loaded(){ return list.slice(0, shown).filter(function(x){ return x.rcept_no; }); }
+  function allPicked(){ var l = loaded(); return l.length > 0 && l.every(function(x){ return PICKED[x.rcept_no]; }); }
   function updateDl(){
     var b = $("#dl");
     $("#wire").classList.toggle("picking", picking > 0);
     b.classList.toggle("on", picking > 0 || busy);
     if (!busy) b.textContent = picking === 1 ? "Download 1 filing" : "Download " + picking + " filings";
+    var all = document.getElementById("all"); if (all) all.textContent = allPicked() ? "Clear selection" : "Select all";
   }
-  $("#wire").addEventListener("click", function(e){
+
+  // Ticking boxes: click one, Shift+click to fill the range from the last box,
+  // or press and drag down the column to sweep many (scrolls at the screen edge)
+  var lastIdx = -1, drag = null, mouse = null, eatClick = false;
+  function idxOf(r){ for (var i = 0; i < shown; i++) if (list[i].rcept_no === r) return i; return -1; }
+  function rowAt(x, y){ var el = document.elementFromPoint(x, y), li = el && el.closest && el.closest("#wire .item[data-r]"); return li ? li.getAttribute("data-r") : null; }
+  function sweep(){
+    var r = rowAt(mouse.x, mouse.y);
+    if (r && !!PICKED[r] !== drag.on){
+      var i = idxOf(r);
+      if (i >= 0 && drag.from >= 0){ var a = Math.min(i, drag.from), z = Math.max(i, drag.from); for (var k = a; k <= z; k++) if (list[k].rcept_no) setPick(list[k].rcept_no, drag.on); }
+      else setPick(r, drag.on);
+      if (i >= 0){ drag.from = i; lastIdx = i; }
+      updateDl();
+    }
+  }
+  function tick(){
+    if (!drag) return;
+    var h = window.innerHeight, dy = 0;
+    if (mouse.y > h - 70) dy = Math.ceil((mouse.y - (h - 70)) / 3);
+    else if (mouse.y < 140) dy = -Math.ceil((140 - mouse.y) / 3);
+    if (dy){ window.scrollBy(0, dy); sweep(); }
+    requestAnimationFrame(tick);
+  }
+  $("#wire").addEventListener("mousedown", function(e){
+    if (e.button !== 0) return;
     var p = e.target.closest(".pick"); if (!p) return;
     e.preventDefault();
-    var r = p.parentNode.getAttribute("data-r"); setPick(r, !PICKED[r]); updateDl();
+    var r = p.parentNode.getAttribute("data-r"); if (!r) return;
+    var i = idxOf(r), on = !PICKED[r];
+    if (e.shiftKey && lastIdx >= 0 && i >= 0){
+      var a = Math.min(i, lastIdx), z = Math.max(i, lastIdx);
+      for (var k = a; k <= z; k++) if (list[k].rcept_no) setPick(list[k].rcept_no, on);
+    } else setPick(r, on);
+    lastIdx = i;
+    drag = { on: on, from: i }; mouse = { x: e.clientX, y: e.clientY };
+    document.body.classList.add("sweeping"); updateDl(); requestAnimationFrame(tick);
+  });
+  document.addEventListener("mousemove", function(e){ if (!drag) return; mouse = { x: e.clientX, y: e.clientY }; sweep(); });
+  document.addEventListener("mouseup", function(){ if (!drag) return; drag = null; document.body.classList.remove("sweeping"); eatClick = true; setTimeout(function(){ eatClick = false; }, 0); });
+  // A tick, or the click that ends a sweep, never opens the filing link
+  $("#wire").addEventListener("click", function(e){ if (e.target.closest(".pick") || eatClick){ e.preventDefault(); e.stopPropagation(); } }, true);
+  // Keyboard: Space or Enter on a focused box
+  $("#wire").addEventListener("keydown", function(e){
+    var p = e.target.closest && e.target.closest(".pick"); if (!p || (e.key !== " " && e.key !== "Enter")) return;
+    e.preventDefault(); var r = p.parentNode.getAttribute("data-r"); setPick(r, !PICKED[r]); lastIdx = idxOf(r); updateDl();
   });
   function dcm(x){ if (x.dcm_no) return String(x.dcm_no); var m = String(x.pdf_url || "").match(/dcm_no=(\d+)/); return m ? m[1] : ""; }
   function fname(x){ return ("[" + corp(x) + "] " + person(x.repror) + " " + (x.rcept_dt || "")).replace(/[~|\\/:*?"<>]/g, " ").replace(/\s+/g, " ").trim(); }
