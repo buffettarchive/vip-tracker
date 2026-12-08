@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T13:14+09:00",
+  "updated_at": "2026-12-08T13:29+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -13,8 +13,23 @@
     "Pzena",
     "Dalton"
   ],
-  "last_seen": "20261208000101",
+  "last_seen": "20261208000121",
   "disclosures": [
+    {
+      "rcept_no": "20261208000113",
+      "rcept_dt": "2026-12-08",
+      "firm": "피델리티",
+      "corp_name": "달바글로벌",
+      "stock_code": "483650",
+      "corp_code": "01649204",
+      "stkrt": "6.30",
+      "stkrt_prev": "5.08",
+      "stkqy": "790129",
+      "report_resn": "장내매수",
+      "purpose": "단순투자",
+      "report_nm": "주식등의대량보유상황보고서(약식)",
+      "kind": "매수"
+    },
     {
       "rcept_no": "20261202000339",
       "rcept_dt": "2026-12-02",
