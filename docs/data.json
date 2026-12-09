@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T09:54+09:00",
+  "updated_at": "2026-12-09T10:04+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -13,8 +13,23 @@
     "Pzena",
     "Dalton"
   ],
-  "last_seen": "20261209000027",
+  "last_seen": "20261209000033",
   "disclosures": [
+    {
+      "rcept_no": "20261209000033",
+      "rcept_dt": "2026-12-09",
+      "firm": "브이아이피자산운용",
+      "corp_name": "LF",
+      "stock_code": "093050",
+      "corp_code": "00593032",
+      "stkrt": "9.67",
+      "stkrt_prev": "8.84",
+      "stkqy": "2826232",
+      "report_resn": "장내매수",
+      "purpose": "변경",
+      "report_nm": "주식등의대량보유상황보고서(일반)",
+      "kind": "매수"
+    },
     {
       "rcept_no": "20261209000023",
       "rcept_dt": "2026-12-09",
