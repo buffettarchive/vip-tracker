@@ -1,8 +1,25 @@
 {
-  "updated_at": "2026-12-09T14:39+09:00",
+  "updated_at": "2026-12-09T15:09+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261209000199",
+  "last_seen": "20261209000227",
   "disclosures": [
+    {
+      "rcept_no": "20261209000227",
+      "rcept_dt": "2026-12-09",
+      "corp_name": "버넥트",
+      "stock_code": "438700",
+      "market": "KOSDAQ",
+      "corp_code": "01605529",
+      "repror": "박종화",
+      "ofcps": "상무이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "1,000",
+      "total_cnt": "1,000",
+      "irds_rate": "0.01",
+      "hold_rate": "0.01",
+      "method": "장내매수"
+    },
     {
       "rcept_no": "20261209000198",
       "rcept_dt": "2026-12-09",
@@ -18,7 +35,9 @@
       "total_cnt": "2,201,857",
       "irds_rate": "10.01",
       "hold_rate": "10.01",
-      "method": "장내매수"
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261209000198&dcm_no=11695565",
+      "dcm_no": "11695565"
     },
     {
       "rcept_no": "20261209000196",
