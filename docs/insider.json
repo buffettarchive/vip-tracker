@@ -1,8 +1,42 @@
 {
-  "updated_at": "2026-12-14T15:30+09:00",
+  "updated_at": "2026-12-14T15:55+09:00",
   "market": "KOSPI+KOSDAQ",
   "last_seen": "20261211000671",
   "disclosures": [
+    {
+      "rcept_no": "20261214000276",
+      "rcept_dt": "2026-12-14",
+      "corp_name": "삼립",
+      "stock_code": "005610",
+      "market": "KOSPI",
+      "corp_code": "00125530",
+      "repror": "최미로",
+      "ofcps": "전무",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "347",
+      "total_cnt": "597",
+      "irds_rate": "0.01",
+      "hold_rate": "0.01",
+      "method": "장내매수"
+    },
+    {
+      "rcept_no": "20261214000264",
+      "rcept_dt": "2026-12-14",
+      "corp_name": "대원강업",
+      "stock_code": "000430",
+      "market": "KOSPI",
+      "corp_code": "00111847",
+      "repror": "현대지에프홀딩스",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "216,500",
+      "total_cnt": "25,185,768",
+      "irds_rate": "0.35",
+      "hold_rate": "40.62",
+      "method": "장내매수"
+    },
     {
       "rcept_no": "20261214000252",
       "rcept_dt": "2026-12-14",
