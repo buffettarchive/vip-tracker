@@ -27,7 +27,7 @@ WATCH_FIRMS = [
     "에셋플러스자산운용",
     "트러스톤자산운용",
     "피델리티",
-    "Miri",
+    "미리캐피탈",
     "Orbis",
     "Pzena",
 ]
@@ -54,7 +54,7 @@ def dart(endpoint, **params):
     return {"status": "999", "list": []}
 
 
-FIRM_ALIAS = {"FIL": "피델리티", "미리": "Miri", "오비스": "Orbis", "Orbis": "Orbis", "Pzena": "Pzena"}
+FIRM_ALIAS = {"FIL": "피델리티", "미리": "미리캐피탈", "Miri": "미리캐피탈", "오비스": "Orbis", "Orbis": "Orbis", "Pzena": "Pzena"}
 
 def firm_in(name):
     if not name:
