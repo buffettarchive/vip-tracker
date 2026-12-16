@@ -12,6 +12,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests
-      - run: python debug_screener.py
+      - run: python debug_flr.py
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}

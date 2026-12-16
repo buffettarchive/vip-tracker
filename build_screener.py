@@ -63,18 +63,18 @@ def save(name, obj):
 
 
 def dart(endpoint, **params):
-    """DART 호출. 한도 초과(020)면 None, 데이터 없음(013)이면 {}"""
+    """DART 호출. 정상이면 응답, 데이터 없음(013)이면 {}, 한도 초과나 통신 실패면 None (None은 캐시하지 않음)"""
     global _calls
     if _calls >= DART_BUDGET or (time.time() - T0) / 60 > DART_MINUTES:
         return None
     if _calls and _calls % 500 == 0:
         log(f"DART 호출 {_calls}건, {(time.time() - T0) / 60:.0f}분 경과")
     params["crtfc_key"] = DART_KEY
-    for i in range(3):
+    for i in range(4):
         try:
             _calls += 1
-            time.sleep(0.06)
-            j = S.get(f"{DART}/{endpoint}", params=params, timeout=25).json()
+            time.sleep(0.1)
+            j = S.get(f"{DART}/{endpoint}", params=params, timeout=60).json()
             st = j.get("status")
             if st == "000":
                 return j
@@ -85,10 +85,12 @@ def dart(endpoint, **params):
                 globals()["_calls"] = DART_BUDGET
                 return None
             log(f"DART {endpoint} status={st} {j.get('message')}")
-            return {}
+            return None
         except Exception as e:
-            time.sleep(1.5 * (i + 1))
-    return {}
+            if i == 3:
+                log(f"DART {endpoint} 실패: {type(e).__name__}")
+            time.sleep(3 * (i + 1))
+    return None
 
 
 def num(v):
@@ -190,15 +192,15 @@ def company_info(corps):
     """시장 구분과 업종. 30일마다 갱신"""
     info = load("company.json", {})
     stale = (TODAY - dt.timedelta(days=30)).isoformat()
-    todo = [c for c in corps if c not in info or info[c].get("at", "") < stale]
+    todo = [c for c in corps if c not in info or not info[c].get("cls") or info[c].get("at", "") < stale]
     log(f"기업개황 조회 {len(todo)}곳")
     def one(c):
         j = dart("company.json", corp_code=c)
-        if j is None:
+        if not j or not j.get("corp_cls"):
             return c, None
         return c, {"cls": j.get("corp_cls", ""), "ind": j.get("induty_code", ""), "en": (j.get("corp_name_eng") or "").strip(),
                    "acc": j.get("acc_mt", ""), "at": TODAY.isoformat()}
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(2) as ex:
         for i, (c, v) in enumerate(ex.map(one, todo)):
             if v:
                 info[c] = v
@@ -234,11 +236,13 @@ def financials(codes, year, rcode):
     name = f"fin_{year}_{rcode}.json"
     cache = load(name, {})
     todo = [c for c in codes if c not in cache]
-    for i in range(0, len(todo), 100):
-        chunk = todo[i:i + 100]
+    for i in range(0, len(todo), 20):
+        chunk = todo[i:i + 20]
         j = dart("fnlttMultiAcnt.json", corp_code=",".join(chunk), bsns_year=str(year), reprt_code=rcode)
         if j is None:
-            break
+            if _calls >= DART_BUDGET or (time.time() - T0) / 60 > DART_MINUTES:
+                break
+            continue
         got = parse_multi(j.get("list", []) or [])
         for c in chunk:
             cache[c] = got.get(c, {})     # 빈 dict = 아직 제출 전, 다음 실행에서 다시 보지 않도록 날짜를 남김
@@ -273,7 +277,7 @@ def per_company(endpoint, name, codes, year, rcode, parse):
         if j is None:
             return c, None
         return c, parse(j.get("list", []) or [])
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(2) as ex:
         for i, (c, v) in enumerate(ex.map(one, todo)):
             if v is not None:
                 cache[c] = v
@@ -479,10 +483,17 @@ def main():
     for c, (y, rc, label) in recent_label.items():
         by_period.setdefault((y, rc), []).append(c)
     shares, holder = {}, {}
+    order = [(y, rc) for y, rc, _ in cands]
     for (y, rc), cs in by_period.items():
-        shares.update(per_company("stockTotqySttus.json", "shares", cs, y, rc, parse_shares))
-        holder.update(per_company("hyslrSttus.json", "holder", cs, y, rc, parse_holder))
+        shares.update({c: v for c, v in per_company("stockTotqySttus.json", "shares", cs, y, rc, parse_shares).items() if v.get("issued")})
+    # 최근 보고서에 주식 총수가 비어 있으면 그 앞 보고서(반기, 사업보고서)에서 가져옴
+    for y, rc in order:
+        miss = [c for c in recent_label if c not in shares and order.index((y, rc)) > order.index(recent_label[c][:2])]
+        if miss:
+            shares.update({c: v for c, v in per_company("stockTotqySttus.json", "shares", miss, y, rc, parse_shares).items() if v.get("issued")})
     divs = per_company("alotMatter.json", "div", codes, fy, "11011", parse_div)
+    for (y, rc), cs in by_period.items():
+        holder.update(per_company("hyslrSttus.json", "holder", cs, y, rc, parse_holder))
     log(f"DART 호출 {_calls}건")
 
     # 시세

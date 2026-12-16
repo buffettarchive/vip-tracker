@@ -2,8 +2,8 @@ name: 스크리너 데이터
 
 on:
   schedule:
-    # 평일 16:20 KST (장 마감 뒤 일봉 확정)
-    - cron: '20 7 * * 1-5'
+    # 화~토 05:20 KST: 전날 종가가 확정된 뒤이면서, 자정에 새로 생긴 DART 하루 호출 한도를 다른 수집보다 먼저 씀
+    - cron: '20 20 * * 1-5'
   workflow_dispatch:
     inputs:
       dart_budget:
