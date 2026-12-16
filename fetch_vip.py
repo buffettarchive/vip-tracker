@@ -215,6 +215,10 @@ def _parse_plain(plain):
                     out["report_resn"] = val
                     break
 
+    # ── 보고구분: 신규 (직전 보고서에 5% 미만 보유분이 적혀 있어도 이번이 첫 5% 보고) ──
+    if re.search(r"보고구분\s*신규", plain):
+        out["is_new"] = True
+
     # ── 보유목적 ──
     for pat in [
         r"보유목적\s*([가-힣A-Za-z]+투자)",
@@ -412,7 +416,7 @@ def main():
 
                 doc = parse_document(rcept_no)
                 time.sleep(0.3)
-                kind = classify(doc.get("stkrt"), doc.get("stkrt_prev"), doc.get("report_resn", ""))
+                kind = "매수(신규)" if doc.get("is_new") else classify(doc.get("stkrt"), doc.get("stkrt_prev"), doc.get("report_resn", ""))
                 rdt = row.get("rcept_dt", "")
 
                 ok = "✓" if doc.get("stkrt") else "✗"
