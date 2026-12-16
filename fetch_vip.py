@@ -3,6 +3,7 @@ fetch_vip.py  (v9, Dalton 추가 및 운용사별 백필 수정)
 ─────────────────────────────────────────────────────────────
 v10 변경 (2026-12-17):
 - Asset Value Investors(에셋밸류인베스터스) 추적 추가
+- 해외 행동주의 운용사 Palliser, Flashlight, Terton, Safkhet 추적 추가
 
 v9 변경:
 - Dalton Investments(달튼 인베스트먼트) 추적 추가
@@ -44,6 +45,10 @@ WATCH_FIRMS = [
     "Pzena",
     "Dalton",
     "Asset Value Investors",   # 영국 Asset Value Investors Limited (DART 제출인명 에셋밸류인베스터스리미티드), 2026-12 글로벌텍스프리 신규 5%
+    "Palliser",                # 영국 Palliser Capital (팰리서캐피탈)
+    "Flashlight",              # 싱가포르 Flashlight Capital Partners (플래쉬라이트캐피탈)
+    "Terton",                  # 미국 Terton Capital (터톤캐피탈)
+    "Safkhet",                 # 미국 Safkhet Capital, Safkhet Sentinel (사프켓캐피탈)
 ]
 
 SCAN_DAYS = 3
@@ -71,7 +76,12 @@ def dart(endpoint, **params):
 # FIL Limited, FIL Investment Management 등은 피델리티 계열
 FIRM_ALIAS = {"FIL": "피델리티", "미리": "미리캐피탈", "Miri": "미리캐피탈", "오비스": "Orbis", "Orbis": "Orbis", "Pzena": "Pzena",
               "Dalton": "Dalton", "달튼": "Dalton",
-              "에셋밸류": "Asset Value Investors", "AssetValueInvestors": "Asset Value Investors"}
+              "에셋밸류": "Asset Value Investors", "AssetValueInvestors": "Asset Value Investors",
+              # 해외 행동주의 운용사: DART 제출인명이 영문이든 한글이든 이름 일부만 들어 있으면 잡히도록
+              "Palliser": "Palliser", "팰리서": "Palliser",
+              "Flashlight": "Flashlight", "플래쉬라이트": "Flashlight", "플래시라이트": "Flashlight",
+              "Terton": "Terton", "터톤": "Terton",
+              "Safkhet": "Safkhet", "사프켓": "Safkhet"}
 
 def firm_in(name):
     if not name:
