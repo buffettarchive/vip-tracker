@@ -252,14 +252,17 @@ fieldset.field{border:0}
   .checks{grid-template-columns:1fr}
 }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300&display=swap" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-/* 한국어판: 본문 한글은 Pretendard, 영문판이 Crimson Pro Light를 쓰는 큰 제목의 한글은 Noto Serif KR Light */
-:root{--sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--serif:'Crimson Pro','Noto Serif KR',serif}
+/* 한국어판: 모든 글자를 Pretendard 하나로. 영문판의 얇은 세리프 제목(Crimson Pro Light)은 한글에서 어색하므로
+   큰 제목은 국내 금융사 홈페이지처럼 Pretendard 굵은 획과 좁은 자간으로 바꿈 */
+:root{--sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--serif:var(--sans)}
 body{word-break:keep-all}
+.hero h1{font-weight:700;font-size:50px;line-height:68px;letter-spacing:-1.5px;max-width:980px}
+.hero .by{font-weight:500;font-size:22px;line-height:30px;letter-spacing:-.3px;margin-top:24px}
+.slide h2{font-weight:700;font-size:38px;line-height:48px;letter-spacing:-1.2px}
+.dialog h2{font-weight:700;font-size:30px;line-height:38px;letter-spacing:-.8px}
+.most li a:before{font-weight:300}
 </style>
 <script>
 /* 기준 주소가 사이트 루트라서 #top 같은 페이지 안 링크가 영문 홈으로 가지 않도록, 같은 페이지 안에서 스크롤만 함 */
@@ -287,7 +290,7 @@ document.addEventListener("click", function(e){
     <span class="sep" aria-hidden="true"></span>
     <div class="lang" id="lang">
       <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.4"/></svg>Language<svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.4"/></svg>한국어<svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="lang-menu" id="lang-menu" role="menu">
         <a role="menuitem" href="./" data-lang="en">English</a>
@@ -301,18 +304,18 @@ document.addEventListener("click", function(e){
   <section class="hero">
     <img src="hero-palace.webp" alt="해 질 녘 경복궁과 북악산" width="2200" height="1467" />
     <div class="title">
-      <h1>내부자가 주식을 파는 이유는 여러 가지일 수 있지만, 사는 이유는 단 하나다. 주가가 오를 것이라고 생각하기 때문이다.</h1>
+      <h1>내부자들이 주식을 파는 이유는 수천 가지가 넘지만,<br />그들이 주식을 사는 이유는 단 하나뿐이다.<br />가격이 오를 것이라고 믿기 때문이다.</h1>
       <p class="by">- 피터 린치</p>
     </div>
   </section>
 
   <section class="news" id="about" aria-labelledby="news-h">
-    <div class="news-head"><h2 id="news-h">국내 공시</h2></div>
+    <div class="news-head"><h2 id="news-h">주요 공시</h2></div>
     <div class="news-grid">
       <div class="lead" id="lead">
         <a href="ko/dashboard.html?view=insider">
           <figure><img src="img/yeouido-cool.webp" alt="밤의 여의도 금융가" width="1400" height="1050" loading="lazy" /></figure>
-          <h3>최신 공시를 불러오는 중입니다</h3>
+          <h3>최신 공시를 불러오고 있습니다</h3>
         </a>
         <div class="pair" id="pair"></div>
       </div>
@@ -320,11 +323,11 @@ document.addEventListener("click", function(e){
     </div>
     <div class="lists">
       <div>
-        <h4>최신</h4>
+        <h4>최신 공시</h4>
         <ol id="rail"></ol>
       </div>
       <div>
-        <h4>내부자 매수 상위</h4>
+        <h4>내부자 매수가 많은 기업</h4>
         <ol class="most" id="most"></ol>
       </div>
     </div>
@@ -334,36 +337,36 @@ document.addEventListener("click", function(e){
     <div class="slide on" aria-roledescription="slide" aria-label="1 of 5">
       <img src="img/seoul-cool.webp" alt="서울의 밤" width="1400" height="1050" />
       <div class="cap">
-        <h2>국내 내부자가 사들이는 종목</h2>
-        <div><p class="sub">내부자 매수</p><p id="s-ins">회장, 대표이사, 주요주주가 자기 회사 주식을 장내에서 사들인 공시입니다.</p><a class="btn ghost" href="ko/dashboard.html?view=insider">내부자 매수 보기</a></div>
+        <h2>내부자가 사들이는 종목</h2>
+        <div><p class="sub">내부자 매수</p><p id="s-ins">회장, 대표이사, 주요주주가 자기 회사 주식을 사들인 공시를 모았습니다.</p><a class="btn ghost" href="ko/dashboard.html?view=insider">내부자 매수 보기</a></div>
       </div>
     </div>
     <div class="slide" aria-roledescription="slide" aria-label="2 of 5">
       <img src="img/yeouido-cool.webp" alt="밤의 여의도 금융가" width="1400" height="1050" loading="lazy" />
       <div class="cap">
-        <h2>국내 운용사의 지분 이동</h2>
-        <div><p class="sub">운용사 지분공시</p><p id="s-fund">국내 가치투자 운용사가 5% 이상 보유한 종목의 지분을 바꿀 때 낸 공시입니다.</p><a class="btn ghost" href="ko/dashboard.html?view=firm">운용사 지분공시 보기</a></div>
+        <h2>운용사의 지분 변동</h2>
+        <div><p class="sub">운용사 지분공시</p><p id="s-fund">가치투자 운용사와 해외 행동주의 펀드가 5% 이상 보유한 종목의 지분 변동 공시입니다.</p><a class="btn ghost" href="ko/dashboard.html?view=firm">운용사 지분공시 보기</a></div>
       </div>
     </div>
     <div class="slide" aria-roledescription="slide" aria-label="3 of 5">
       <img src="img/hanriver-cool.webp" alt="밤의 한강과 서울 스카이라인" width="1400" height="933" loading="lazy" />
       <div class="cap">
-        <h2>자기 회사 주식을 사들이는 기업</h2>
-        <div><p class="sub">자사주</p><p id="s-bb">자사주 취득 금액, 주식 수, 목적을 담은 이사회 결정입니다.</p><a class="btn ghost" href="ko/dashboard.html?view=buyback">자사주 보기</a></div>
+        <h2>자사주를 사들이는 기업</h2>
+        <div><p class="sub">자사주</p><p id="s-bb">자사주 매입 금액과 주식 수, 목적을 담은 이사회 결정입니다.</p><a class="btn ghost" href="ko/dashboard.html?view=buyback">자사주 보기</a></div>
       </div>
     </div>
     <div class="slide" aria-roledescription="slide" aria-label="4 of 5">
       <img src="img/omaha_dusk-cool.webp" alt="해 질 녘 오마하 스카이라인" width="2000" height="1333" loading="lazy" />
       <div class="cap">
         <h2>투자거장의 포트폴리오</h2>
-        <div><p class="sub">투자거장</p><p>워런 버핏, 세스 클라만, 리 루, 모니시 파브라이를 비롯한 투자자 80여 명의 13F 분기 보유 내역입니다.</p><a class="btn ghost" href="ko/guru.html">포트폴리오 보기</a></div>
+        <div><p class="sub">투자거장</p><p>워런 버핏, 세스 클라만, 리 루, 모니시 파브라이 등 투자자 80여 명의 분기별 13F 보유 내역입니다.</p><a class="btn ghost" href="ko/guru.html">포트폴리오 보기</a></div>
       </div>
     </div>
     <div class="slide" aria-roledescription="slide" aria-label="5 of 5">
       <img src="img/gate-cool.webp" alt="밤의 광화문" width="1400" height="787" loading="lazy" />
       <div class="cap">
-        <h2>국내 공시를 메일로</h2>
-        <div><p class="sub">이메일 알림</p><p>내부자 매수, 운용사 지분공시, 자사주 공시 이메일 알림을 곧 시작합니다. 명단에 등록해 두시면 시작할 때 알려 드리겠습니다.</p><button class="btn ghost" type="button" data-open-alerts>알림 신청하기</button></div>
+        <h2>공시 알림을 메일로</h2>
+        <div><p class="sub">이메일 알림</p><p>내부자 매수, 운용사 지분공시, 자사주 공시를 메일로 알려 드리는 서비스를 곧 시작합니다. 미리 신청해 두시면 시작할 때 안내해 드리겠습니다.</p><button class="btn ghost" type="button" data-open-alerts>알림 신청</button></div>
       </div>
     </div>
     <div class="rule" aria-hidden="true"><i></i></div>
@@ -408,18 +411,18 @@ document.addEventListener("click", function(e){
     <button class="x" type="button" aria-label="닫기" data-close-alerts><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <form id="alerts-form" novalidate>
       <h2 id="dlg-h">이메일 알림 신청</h2>
-      <p class="intro">내부자 매수, 운용사 지분공시, 자사주 공시를 알려 드리는 이메일 알림을 곧 시작합니다. 이메일 주소를 남겨 주시면 시작할 때 알려 드리겠습니다.</p>
+      <p class="intro">내부자 매수, 운용사 지분공시, 자사주 공시 알림 메일을 곧 시작합니다. 이메일 주소를 남겨 주시면 시작할 때 가장 먼저 알려 드리겠습니다.</p>
       <div class="field">
         <label for="alert-email">이메일 주소 <span class="req">*</span></label>
         <input id="alert-email" name="email" type="email" autocomplete="email" required />
       </div>
       <button class="btn fill" type="submit">신청하기</button>
       <p class="msg" id="alerts-msg" role="status"></p>
-      <p class="fine">주소 확인을 위해 이메일을 한 번 보내 드립니다. 언제든 수신을 거부할 수 있습니다.</p>
+      <p class="fine">주소 확인 메일을 한 번 보내 드립니다. 수신 거부는 언제든 가능합니다.</p>
     </form>
     <div class="done">
       <h2>메일함을 확인해 주세요</h2>
-      <p class="intro"><strong id="done-email"></strong>로 확인 링크를 보냈습니다. 확인을 마치면 명단에 등록되며, 알림이 시작될 때 이메일로 알려 드리겠습니다.</p>
+      <p class="intro"><strong id="done-email"></strong> 주소로 확인 메일을 보냈습니다. 메일 속 링크를 누르면 신청이 끝나며, 알림이 시작될 때 안내해 드리겠습니다.</p>
       <button class="btn line" type="button" data-close-alerts style="margin-top:32px">닫기</button>
     </div>
   </div>
@@ -519,6 +522,9 @@ document.addEventListener("click", function(e){
   function trim0(v){ return String(v).replace(/\.0$/, ""); }
   function won(a){ return !a ? "" : a >= 1e12 ? trim0((a/1e12).toFixed(1)) + "조 원" : a >= 1e9 ? Math.round(a/1e8).toLocaleString("ko-KR") + "억 원" : a >= 1e8 ? trim0((a/1e8).toFixed(1)) + "억 원" : Math.round(a/1e4).toLocaleString("ko-KR") + "만 원"; }
   var FIRM_KO = {"Miri":"미리캐피탈","Dalton":"달튼인베스트먼트","Asset Value Investors":"에셋밸류인베스터스","Palliser":"팰리서캐피탈","Flashlight":"플래쉬라이트캐피탈","Terton":"터톤캐피탈","Safkhet":"사프켓캐피탈"};
+  // 받침에 맞는 조사: josa("동양", "이", "가") -> 동양이
+  function josa(w, a, b){ w = String(w); var c = w.charCodeAt(w.length - 1); return w + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? a : b); }
+  function md(d){ d = ymd(d); return (+d.slice(4,6)) + "월 " + (+d.slice(6,8)) + "일"; }
   function firmName(f){ return KO ? FIRM_KO[f] || f : FIRM_EN[f] || f; }
   function krw(n){ if (KO) return won(n); if (!n) return ""; return n >= 1e12 ? "KRW " + (n/1e12).toFixed(2) + "tn" : "KRW " + (n/1e9).toFixed(1) + "bn"; }
   function j(u){ return fetch(u).then(function(r){ return r.json(); }); }
@@ -578,18 +584,19 @@ document.addEventListener("click", function(e){
     if (KO){
       var f = firmName(d.firm), c = data.corp(d.corp_code, d.corp_name), st = d.stkrt ? pct(d.stkrt) : "", h;
       if (d.stkrt !== "" && parseFloat(d.stkrt) === 0) h = f + ", " + c + " 지분 전량 매도";
-      else if (d.kind === "매수(신규)") h = f + ", " + c + " 지분 " + (st ? st + " " : "") + "신규 취득";
+      else if (d.kind === "매수(신규)") h = f + ", " + c + " 지분 " + (st ? st + " " : "") + "확보";
       else if (d.kind === "매수") h = f + ", " + c + " 지분 " + (st ? st + "로 " : "") + "확대";
       else if (d.kind === "매도") h = f + ", " + c + " 지분 " + (st ? st + "로 " : "") + "축소";
       else h = f + ", " + c + " 지분 변동 보고";
-      return { href: dart(d.rcept_no), h: h, dek: (d.stkrt_prev ? "지분율이 " + pct(d.stkrt_prev) + "에서 " + st + "로 바뀌었습니다. " : "현재 지분율은 " + st + "입니다. ") + longDate(d.rcept_dt) + " 공시 기준입니다." };
+      var up = parseFloat(d.stkrt) >= parseFloat(d.stkrt_prev);
+      return { href: dart(d.rcept_no), h: h, dek: md(d.rcept_dt) + " 공시에 따르면 " + (d.stkrt !== "" && parseFloat(d.stkrt) === 0 ? (d.stkrt_prev ? pct(d.stkrt_prev) + " 지분을 모두 처분했다." : "보유 지분을 모두 처분했다.") : d.stkrt_prev ? "지분율이 " + pct(d.stkrt_prev) + "에서 " + st + "로 " + (up ? "높아졌다." : "낮아졌다.") : "보유 지분은 " + st + "다.") };
     }
     return { href: dart(d.rcept_no), h: firmName(d.firm) + " " + (KIND_VERB[d.kind] || "reports a change in") + " " + data.corp(d.corp_code, d.corp_name),
       dek: (d.stkrt_prev ? "The holding moved from " + pct(d.stkrt_prev) + " to " + pct(d.stkrt) : "The holding now stands at " + pct(d.stkrt)) + ", according to a filing on " + longDate(d.rcept_dt) + "." };
   }
   function bbStory(d, largest){
-    if (KO) return { href: d.dart_url, h: data.corp(d.corp_code, d.corp_name) + ", " + won(d.amount_common) + " 규모 자사주 취득 결정",
-      dek: "보통주 " + n0(d.shares_common) + "주를 사들이는 이사회 결정입니다." + (largest ? " 최근 한 달 가운데 가장 큰 규모입니다." : "") + (d.acq_purpose ? " 취득 목적은 " + d.acq_purpose + "입니다." : "") };
+    if (KO) return { href: d.dart_url, h: data.corp(d.corp_code, d.corp_name) + ", " + won(d.amount_common) + " 규모 자사주 매입 결정",
+      dek: "이사회가 보통주 " + n0(d.shares_common) + "주를 사들이기로 했다." + (largest ? " 최근 한 달 가운데 가장 큰 규모다." : "") + (d.acq_purpose ? " 목적은 " + d.acq_purpose + "이다." : "") };
     var why = (data.EN.text && data.EN.text[d.acq_purpose]) || "";
     return { href: d.dart_url, h: data.corp(d.corp_code, d.corp_name) + " approves " + krw(d.amount_common) + " share buyback",
       dek: "The board decision" + (largest ? ", the largest of the past month," : "") + " covers " + n0(d.shares_common) + " common shares" + (why ? " for " + why.toLowerCase().replace(/, ([^,]*)$/, " and $1") : "") + "." };
@@ -611,21 +618,21 @@ document.addEventListener("click", function(e){
     var t = ranked[0];
     if (t){
       var lead = document.querySelector("#lead>a");
-      lead.querySelector("h3").textContent = KO ? data.corp(t.d.corp_code, t.d.corp_name) + " 내부자 " + ppl(t) + "명, 최근 한 달간 자기 회사 주식 매수" : cap(WORDS[ppl(t)] || String(ppl(t))) + " " + data.corp(t.d.corp_code, t.d.corp_name) + " insiders bought shares in the past month";
+      lead.querySelector("h3").textContent = KO ? data.corp(t.d.corp_code, t.d.corp_name) + " 내부자 " + ppl(t) + "명, 한 달 새 잇따라 장내매수" : cap(WORDS[ppl(t)] || String(ppl(t))) + " " + data.corp(t.d.corp_code, t.d.corp_name) + " insiders bought shares in the past month";
       var dek = document.createElement("p"); dek.className = "dek";
-      dek.textContent = KO ? longDate(cut) + "부터 " + longDate(lastDay) + "까지 " + t.n + "차례에 걸쳐 모두 " + n0(t.sh) + "주를 장내에서 사들였습니다. 같은 기간 국내 상장사 가운데 매수한 내부자가 가장 많습니다." : "They reported " + t.n + " open market purchases totalling " + n0(t.sh) + " shares between " + longDate(cut) + " and " + longDate(lastDay) + ", more insiders than at any other Korean listed company over the period.";
+      dek.textContent = KO ? md(cut) + "부터 " + md(lastDay) + "까지 " + t.n + "차례에 걸쳐 모두 " + n0(t.sh) + "주를 사들였다. 같은 기간 상장사 가운데 주식을 산 내부자가 가장 많다." : "They reported " + t.n + " open market purchases totalling " + n0(t.sh) + " shares between " + longDate(cut) + " and " + longDate(lastDay) + ", more insiders than at any other Korean listed company over the period.";
       lead.appendChild(dek);
     }
 
     // Two stories beneath the lead
     var pair = [];
     var boss = data.buys.filter(function(d){ return KO ? /대표|회장/.test(roleOf(d)) : /CEO|Chair/i.test(roleOf(d)); })[0];
-    if (boss && KO) pair.push({ href: dart(boss.rcept_no), h: data.corp(boss.corp_code, boss.corp_name) + " " + roleOf(boss) + ", " + n0(boss.irds_cnt) + "주 장내매수",
-      dek: boss.repror + "의 지분율은 공시 기준 " + pct(boss.hold_rate) + "입니다." });
+    if (boss && KO) pair.push({ href: dart(boss.rcept_no), h: data.corp(boss.corp_code, boss.corp_name) + " " + roleOf(boss) + " " + boss.repror + ", " + n0(boss.irds_cnt) + "주 장내매수",
+      dek: "매수 후 지분율은 " + pct(boss.hold_rate) + "다. " + md(boss.rcept_dt) + " 공시." });
     else if (boss) pair.push({ href: dart(boss.rcept_no), h: data.corp(boss.corp_code, boss.corp_name) + " " + roleOf(boss) + " buys " + n0(boss.irds_cnt) + " shares",
       dek: (data.EN.names[boss.repror] || boss.repror) + " now holds " + pct(boss.hold_rate) + " of the company, the filing shows." });
-    if (ranked[1] && ranked[2] && KO) pair.push({ href: "ko/dashboard.html?view=insider", h: data.corp(ranked[1].d.corp_code, ranked[1].d.corp_name) + ", " + data.corp(ranked[2].d.corp_code, ranked[2].d.corp_name) + "에도 내부자 매수 몰려",
-      dek: "같은 30일 동안 각각 " + ppl(ranked[1]) + "명, " + ppl(ranked[2]) + "명의 내부자가 매수를 보고했습니다." });
+    if (ranked[1] && ranked[2] && KO) pair.push({ href: "ko/dashboard.html?view=insider", h: josa(data.corp(ranked[1].d.corp_code, ranked[1].d.corp_name), "과", "와") + " " + data.corp(ranked[2].d.corp_code, ranked[2].d.corp_name) + "에도 내부자 매수 잇따라",
+      dek: "같은 기간 두 회사에서 각각 " + ppl(ranked[1]) + "명, " + ppl(ranked[2]) + "명의 내부자가 주식을 샀다." });
     else if (ranked[1] && ranked[2]) pair.push({ href: "dashboard.html?view=insider", h: data.corp(ranked[1].d.corp_code, ranked[1].d.corp_name) + " and " + data.corp(ranked[2].d.corp_code, ranked[2].d.corp_name) + " also draw clusters of insider buying",
       dek: ppl(ranked[1]) + " and " + ppl(ranked[2]) + " insiders respectively reported purchases over the same 30 days." });
     document.getElementById("pair").innerHTML = pair.map(art).join("");
@@ -646,7 +653,7 @@ document.addEventListener("click", function(e){
     // Rail: Latest, skipping anything already shown as a story
     var picked = [], seen = {};
     data.buys.forEach(function(d){
-      var h = KO ? data.corp(d.corp_code, d.corp_name) + " " + roleOf(d) + ", " + n0(d.irds_cnt) + "주 매수" : data.corp(d.corp_code, d.corp_name) + " " + roleOf(d) + " buys " + n0(d.irds_cnt) + " shares";
+      var h = KO ? data.corp(d.corp_code, d.corp_name) + " " + roleOf(d) + " " + d.repror + ", " + n0(d.irds_cnt) + "주 매수" : data.corp(d.corp_code, d.corp_name) + " " + roleOf(d) + " buys " + n0(d.irds_cnt) + " shares";
       if (picked.length < 5 && d !== boss && !seen[h]){ seen[h] = 1; picked.push({ dt: d.rcept_dt, href: dart(d.rcept_no), h: h }); }
     });
     picked.sort(function(x, y){ return ymd(y.dt) - ymd(x.dt); });
@@ -672,18 +679,18 @@ document.addEventListener("click", function(e){
     var top = Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return Object.keys(b.people).length - Object.keys(a.people).length || b.shares - a.shares; }).slice(0, 3);
     if (top.length === 3){
       var nm = function(o){ return data.corp(o.d.corp_code, o.d.corp_name); };
-      document.getElementById("s-ins").textContent = KO ? "최근 30일 동안 " + nm(top[0]) + "에서 내부자 " + Object.keys(top[0].people).length + "명이 장내에서 " + n0(top[0].shares) + "주를 사들여 가장 많았습니다. 뒤이어 " + nm(top[1]) + ", " + nm(top[2]) + " 순입니다." : nm(top[0]) + " leads the last 30 days, with " + Object.keys(top[0].people).length + " insiders buying " + n0(top[0].shares) + " shares on the open market. " + nm(top[1]) + " and " + nm(top[2]) + " follow.";
+      document.getElementById("s-ins").textContent = KO ? "최근 30일 동안 " + nm(top[0]) + " 내부자 " + Object.keys(top[0].people).length + "명이 " + n0(top[0].shares) + "주를 사들여 가장 많았다. " + josa(nm(top[1]), "과", "와") + " " + josa(nm(top[2]), "이", "가") + " 뒤를 이었다." : nm(top[0]) + " leads the last 30 days, with " + Object.keys(top[0].people).length + " insiders buying " + n0(top[0].shares) + " shares on the open market. " + nm(top[1]) + " and " + nm(top[2]) + " follow.";
     }
     // Slide two: latest fund filing
     var fd = data.fund[0];
     if (fd){
       var fund30 = data.fund.filter(function(d){ return ymd(d.rcept_dt) >= f.cut; }).length;
-      document.getElementById("s-fund").textContent = KO ? fundStory(fd).h + ". 최근 30일 동안 국내 가치투자 운용사의 지분 변동 공시는 " + fund30 + "건입니다." : firmName(fd.firm) + " " + (KIND_VERB[fd.kind] || "reports a change in") + " " + data.corp(fd.corp_code, fd.corp_name) + ", now holding " + pct(fd.stkrt) + ". Korean value managers filed " + fund30 + " stake changes in the last 30 days.";
+      document.getElementById("s-fund").textContent = KO ? fundStory(fd).h + ". 최근 30일 동안 운용사 지분 변동 공시는 " + fund30 + "건이다." : firmName(fd.firm) + " " + (KIND_VERB[fd.kind] || "reports a change in") + " " + data.corp(fd.corp_code, fd.corp_name) + ", now holding " + pct(fd.stkrt) + ". Korean value managers filed " + fund30 + " stake changes in the last 30 days.";
     }
     // Slide three: largest buyback in the window
     var big = f.bb30.filter(function(d){ return d.amount_common > 0 && d.amount_common < 1e15; }).sort(function(a,b){ return (b.amount_common || 0) - (a.amount_common || 0); })[0];
     if (big){
-      document.getElementById("s-bb").textContent = KO ? "최근 30일 최대 규모는 " + data.corp(big.corp_code, big.corp_name) + "의 " + won(big.amount_common) + " 자사주 취득 결정입니다. 같은 기간 자사주 취득 결정 공시는 " + f.bb30.length + "건입니다." : data.corp(big.corp_code, big.corp_name) + " approved the largest repurchase of the last 30 days at " + krw(big.amount_common) + ". " + f.bb30.length + " buyback decisions were filed over the same period.";
+      document.getElementById("s-bb").textContent = KO ? "최근 30일 최대 규모는 " + data.corp(big.corp_code, big.corp_name) + "의 " + won(big.amount_common) + " 자사주 매입이다. 같은 기간 자사주 매입 결정은 " + f.bb30.length + "건이다." : data.corp(big.corp_code, big.corp_name) + " approved the largest repurchase of the last 30 days at " + krw(big.amount_common) + ". " + f.bb30.length + " buyback decisions were filed over the same period.";
     }
   }
 

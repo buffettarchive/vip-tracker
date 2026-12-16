@@ -70,14 +70,17 @@ body.sweeping{user-select:none}
   .pick{display:none}
 }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300&display=swap" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-/* 한국어판: 본문 한글은 Pretendard, 영문판이 Crimson Pro Light를 쓰는 큰 제목의 한글은 Noto Serif KR Light */
-:root{--sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--serif:'Crimson Pro','Noto Serif KR',serif}
+/* 한국어판: 모든 글자를 Pretendard 하나로. 영문판의 얇은 세리프 제목(Crimson Pro Light)은 한글에서 어색하므로
+   큰 제목은 국내 금융사 홈페이지처럼 Pretendard 굵은 획과 좁은 자간으로 바꿈 */
+:root{--sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--serif:var(--sans)}
 body{word-break:keep-all}
+.hero h1{font-weight:700;font-size:50px;line-height:68px;letter-spacing:-1.5px;max-width:980px}
+.hero .by{font-weight:500;font-size:22px;line-height:30px;letter-spacing:-.3px;margin-top:24px}
+.slide h2{font-weight:700;font-size:38px;line-height:48px;letter-spacing:-1.2px}
+.dialog h2{font-weight:700;font-size:30px;line-height:38px;letter-spacing:-.8px}
+.most li a:before{font-weight:300}
 </style>
 <script>
 /* 기준 주소가 사이트 루트라서 #top 같은 페이지 안 링크가 영문 홈으로 가지 않도록, 같은 페이지 안에서 스크롤만 함 */
@@ -105,7 +108,7 @@ document.addEventListener("click", function(e){
     <span class="sep" aria-hidden="true"></span>
     <div class="lang" id="lang">
       <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.4"/></svg>Language<svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.4"/></svg>한국어<svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="lang-menu" id="lang-menu" role="menu">
         <a role="menuitem" href="dashboard.html?view=insider" data-lang="en">English</a>
@@ -124,7 +127,7 @@ document.addEventListener("click", function(e){
     <p class="dek" id="dek"></p>
     <div class="subnav" id="subnav" role="tablist" aria-label="필터"></div>
   </section>
-  <ol class="wire" id="wire"><li class="empty">공시를 불러오는 중입니다</li></ol>
+  <ol class="wire" id="wire"><li class="empty">공시를 불러오고 있습니다</li></ol>
 </main>
 <button type="button" class="dl" id="dl">받기</button>
 
@@ -163,18 +166,18 @@ document.addEventListener("click", function(e){
     <button class="x" type="button" aria-label="닫기" data-close-alerts><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <form id="alerts-form" novalidate>
       <h2 id="dlg-h">이메일 알림 신청</h2>
-      <p class="intro">내부자 매수, 운용사 지분공시, 자사주 공시를 알려 드리는 이메일 알림을 곧 시작합니다. 이메일 주소를 남겨 주시면 시작할 때 알려 드리겠습니다.</p>
+      <p class="intro">내부자 매수, 운용사 지분공시, 자사주 공시 알림 메일을 곧 시작합니다. 이메일 주소를 남겨 주시면 시작할 때 가장 먼저 알려 드리겠습니다.</p>
       <div class="field">
         <label for="alert-email">이메일 주소 <span class="req">*</span></label>
         <input id="alert-email" name="email" type="email" autocomplete="email" required />
       </div>
       <button class="btn fill" type="submit">신청하기</button>
       <p class="msg" id="alerts-msg" role="status"></p>
-      <p class="fine">주소 확인을 위해 이메일을 한 번 보내 드립니다. 언제든 수신을 거부할 수 있습니다.</p>
+      <p class="fine">주소 확인 메일을 한 번 보내 드립니다. 수신 거부는 언제든 가능합니다.</p>
     </form>
     <div class="done">
       <h2>메일함을 확인해 주세요</h2>
-      <p class="intro"><strong id="done-email"></strong>로 확인 링크를 보냈습니다. 확인을 마치면 명단에 등록되며, 알림이 시작될 때 이메일로 알려 드리겠습니다.</p>
+      <p class="intro"><strong id="done-email"></strong> 주소로 확인 메일을 보냈습니다. 메일 속 링크를 누르면 신청이 끝나며, 알림이 시작될 때 안내해 드리겠습니다.</p>
       <button class="btn line" type="button" data-close-alerts style="margin-top:32px">닫기</button>
     </div>
   </div>
@@ -206,13 +209,13 @@ document.addEventListener("click", function(e){
   };
   if (KO) VIEWS = {
     insider: { title:"내부자 매수", doc:"내부자 매수 | Korean Stocks",
-      dek:function(n){ return "국내 상장사 임원과 주요주주가 자기 회사 주식을 사들인 공시입니다. 총 " + n + "건, 최신순입니다. 공시를 체크하면 원문 PDF를 한 번에 받을 수 있습니다."; },
+      dek:function(n){ return "상장사 임원과 주요주주가 자기 회사 주식을 사들인 공시를 최신순으로 모았습니다. 모두 " + n + "건이며, 체크한 공시는 원문 PDF로 한 번에 받을 수 있습니다."; },
       filters:[["ALL","전체"],["KOSPI","코스피"],["KOSDAQ","코스닥"]] },
     firm: { title:"운용사 지분공시", doc:"운용사 지분공시 | Korean Stocks",
-      dek:function(n){ return "국내 가치투자 운용사가 제출한 5% 대량보유 보고입니다. 신규 편입부터 1% 이상의 지분 변동까지 담았습니다. 총 " + n + "건, 최신순입니다."; } },
-    buyback: { title:"자사주", doc:"자사주 취득 및 소각 | Korean Stocks",
-      dek:function(n){ return "국내 상장사 이사회의 자기주식 취득과 소각 결정 공시입니다. 총 " + n + "건, 최신순입니다."; },
-      filters:[["ALL","전체"],["취득","취득"],["소각","소각"]] }
+      dek:function(n){ return "가치투자 운용사와 해외 행동주의 펀드의 5% 대량보유 보고를 최신순으로 모았습니다. 신규 편입부터 1% 이상 지분 변동까지 모두 " + n + "건입니다."; } },
+    buyback: { title:"자사주", doc:"자사주 매입과 소각 | Korean Stocks",
+      dek:function(n){ return "상장사 이사회의 자사주 매입과 소각 결정을 최신순으로 모았습니다. 모두 " + n + "건입니다."; },
+      filters:[["ALL","전체"],["취득","매입"],["소각","소각"]] }
   };
 
   var params = new URLSearchParams(location.search);
@@ -294,6 +297,8 @@ document.addEventListener("click", function(e){
   var MK_KO = {KOSPI:"코스피", KOSDAQ:"코스닥", Y:"코스피", K:"코스닥"};
   var FIRM_KO = {"Miri":"미리캐피탈", "Dalton":"달튼인베스트먼트", "Asset Value Investors":"에셋밸류인베스터스", "Palliser":"팰리서캐피탈", "Flashlight":"플래쉬라이트캐피탈", "Terton":"터톤캐피탈", "Safkhet":"사프켓캐피탈"};
   function firmKo(f){ return FIRM_KO[f] || f; }
+  // 받침에 맞는 조사: josa("동양", "이", "가") -> 동양이
+  function josa(w, a, b){ w = String(w); var c = w.charCodeAt(w.length - 1); return w + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? a : b); }
   function trim0(v){ return String(v).replace(/\.0$/, ""); }
   function won(a){ return !a ? "" : a >= 1e12 ? trim0((a/1e12).toFixed(1)) + "조 원" : a >= 1e9 ? Math.round(a/1e8).toLocaleString("ko-KR") + "억 원" : a >= 1e8 ? trim0((a/1e8).toFixed(1)) + "억 원" : Math.round(a/1e4).toLocaleString("ko-KR") + "만 원"; }
   function roleKo(x){
@@ -303,24 +308,24 @@ document.addEventListener("click", function(e){
   function rowInsiderKo(x){
     var m = x.method || "", how = m.indexOf("장외") >= 0 ? "장외매수" : m.indexOf("시간외") >= 0 ? "시간외매수" : "장내매수";
     var h = corp(x) + " " + roleKo(x) + " " + person(x.repror) + ", " + n0(x.irds_cnt) + "주 " + how;
-    var d = [x.stock_code + (MK_KO[x.market] ? " " + MK_KO[x.market] : ""), parseFloat(x.hold_rate) > 0 ? "매수 후 지분율 " + pct(x.hold_rate) : ""].filter(Boolean).join(". ") + ".";
+    var d = [(MK_KO[x.market] ? MK_KO[x.market] + " " : "") + x.stock_code, parseFloat(x.hold_rate) > 0 ? "매수 후 지분율 " + pct(x.hold_rate) : ""].filter(Boolean).join(". ") + ".";
     return { h: h, d: d, href: dart(x.rcept_no), r: x.rcept_no };
   }
   function rowFirmKo(x){
     var c = corp(x), st = x.stkrt ? pct(x.stkrt) : "", h;
     var f = firmKo(x.firm);
     if (x.stkrt !== "" && parseFloat(x.stkrt) === 0) h = f + ", " + c + " 지분 전량 매도";
-    else if (x.kind === "매수(신규)") h = f + ", " + c + " 지분 " + (st ? st + " " : "") + "신규 취득";
+    else if (x.kind === "매수(신규)") h = f + ", " + c + " 지분 " + (st ? st + " " : "") + "확보";
     else if (x.kind === "매수") h = f + ", " + c + " 지분 " + (st ? st + "로 " : "") + "확대";
     else if (x.kind === "매도") h = f + ", " + c + " 지분 " + (st ? st + "로 " : "") + "축소";
     else h = f + ", " + c + " 지분 변동 보고";
-    var move = x.stkrt_prev && x.stkrt ? "지분율 " + pct(x.stkrt_prev) + "에서 " + pct(x.stkrt) + "로 변동" : "";
+    var move = x.stkrt !== "" && parseFloat(x.stkrt) === 0 ? (x.stkrt_prev ? pct(x.stkrt_prev) + " 지분 모두 처분" : "") : x.stkrt_prev && x.stkrt ? "지분율 " + pct(x.stkrt_prev) + "에서 " + pct(x.stkrt) + "로" + (parseFloat(x.stkrt) >= parseFloat(x.stkrt_prev) ? " 상승" : " 하락") : "";
     var d = [x.stock_code, move, x.report_resn ? "보고 사유: " + x.report_resn : ""].filter(Boolean).join(". ") + ".";
     return { h: h, d: d, href: dart(x.rcept_no) };
   }
   function rowBuybackKo(x){
     var c = corp(x), acq = x.type === "취득", h;
-    if (acq) h = x.amount_common ? c + ", " + won(x.amount_common) + " 규모 자사주 취득 결정" : c + ", 자사주 취득 결정";
+    if (acq) h = x.amount_common ? c + ", " + won(x.amount_common) + " 규모 자사주 매입 결정" : c + ", 자사주 매입 결정";
     else h = x.shares_common ? c + ", 자사주 " + n0(x.shares_common) + "주 소각 결정" : c + ", 자사주 소각 결정";
     var parts = [MK_KO[x.corp_cls] || ""];
     if (acq && x.shares_common) parts.push("보통주 " + n0(x.shares_common) + "주" + (x.amount_common ? ", " + won(x.amount_common) : ""));
@@ -436,7 +441,7 @@ document.addEventListener("click", function(e){
     var b = $("#dl");
     $("#wire").classList.toggle("picking", picking > 0);
     b.classList.toggle("on", picking > 0 || busy);
-    if (!busy) b.textContent = KO ? "공시 " + picking + "건 받기" : picking === 1 ? "Download 1 filing" : "Download " + picking + " filings";
+    if (!busy) b.textContent = KO ? "PDF " + picking + "건 받기" : picking === 1 ? "Download 1 filing" : "Download " + picking + " filings";
     var all = document.getElementById("all"); if (all) all.textContent = allPicked() ? T("Clear selection", "선택 해제") : T("Select all", "전체 선택");
   }
 

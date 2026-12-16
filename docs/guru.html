@@ -411,7 +411,7 @@ function holdingsTable(hs){
   tbl.innerHTML = head+"<tbody>"+body+"</tbody>";
   const rest = hs.length-lim;
   $("#after").innerHTML = (rest>0?`<button type="button" class="showall" id="showall">${T("Show all "+hs.length.toLocaleString("en-US")+" holdings","보유 종목 "+hs.length.toLocaleString("ko-KR")+"개 모두 보기")}</button>`:"") +
-    '<p class="note">'+T("Values are as reported in the 13F filing. Current prices are the latest close; where a price cannot be matched reliably the change is marked n/a.","평가액은 13F 보고서에 기재된 값입니다. 현재 주가는 최근 종가이며, 종목을 정확히 대응할 수 없는 경우 수익률을 확인 불가로 표시합니다.")+'</p>';
+    '<p class="note">'+T("Values are as reported in the 13F filing. Current prices are the latest close; where a price cannot be matched reliably the change is marked n/a.","평가액은 13F 보고서에 적힌 금액입니다. 현재 주가는 최근 종가이며, 종목을 정확히 맞출 수 없을 때는 수익률을 확인 불가로 표시합니다.")+'</p>';
   const b=$("#showall"); if(b) b.onclick=()=>{ showAll=true; holdingsTable(hs); };
 }
 
@@ -439,7 +439,7 @@ function renderHoldings(){
   const d=VIPS[active]; if(!d) return;
   const raw=d.total_value_usd||0, n=(d.holdings||[]).length||1, div=raw/n>2e10?1000:1, total=raw/div;
   const [nm,fm]=en(active);
-  setHead(nm, fm, T(`13F for the quarter ending ${longDate(d.report_date)}. Portfolio value ${usd(total)} across ${(d.holdings||[]).length} holdings.`, `${longDate(d.report_date)} 분기 말 기준 13F입니다. 총 평가액 ${usd(total)}, 보유 종목 ${(d.holdings||[]).length}개.`));
+  setHead(nm, fm, T(`13F for the quarter ending ${longDate(d.report_date)}. Portfolio value ${usd(total)} across ${(d.holdings||[]).length} holdings.`, `${longDate(d.report_date)} 기준 보유 종목은 ${(d.holdings||[]).length}개, 평가액은 ${usd(total)}입니다.`));
   const hs=(d.holdings||[]).map(x=>({...x,_divisor:div,_rd:d.report_date}));
   renderMix(hs); holdingsTable(hs);
 }
@@ -449,11 +449,11 @@ async function renderHistory(){
   let ar=archiveCache[histQ];
   if(!ar){ try{ const r=await fetch(`us_vips_archive/${histQ}.json?ts=${CACHE_BUST}`); if(r.ok){ ar=await r.json(); archiveCache[histQ]=ar; } }catch(e){} }
   const gd = ar && ar.portfolios ? ar.portfolios[active] : null;
-  if(!gd){ renderMix(null); setHead(nm,fm,T(`No 13F on record for ${qLabel(histQ)}.`,`${qLabel(histQ)}에 제출된 13F가 없습니다.`)); $("#table").innerHTML=""; $("#after").innerHTML=""; return; }
+  if(!gd){ renderMix(null); setHead(nm,fm,T(`No 13F on record for ${qLabel(histQ)}.`,`${qLabel(histQ)}에는 제출한 13F가 없습니다.`)); $("#table").innerHTML=""; $("#after").innerHTML=""; return; }
   const mult=(gd.value_mult!==undefined&&gd.value_mult!==null)?gd.value_mult:((gd.report_date||"")>="2022-12-31"?1:1000);
   const tv=(gd.total_value_x1000||0)*mult;
   const hs=(gd.holdings||[]).map(h=>{ const v=(h.value_x1000||0)*mult; return {name:h.name,cusip:h.cusip||"",shares:h.shares||0,value:v,weight:tv>0?v/tv*100:0,type:h.type||"",title:h.title||"",put_call:h.put_call||"",_rd:gd.report_date}; }).sort((a,b)=>b.value-a.value);
-  setHead(nm,fm,T(`13F for the quarter ending ${longDate(gd.report_date)}. Portfolio value ${usd(tv)} across ${hs.length} holdings.`,`${longDate(gd.report_date)} 분기 말 기준 13F입니다. 총 평가액 ${usd(tv)}, 보유 종목 ${hs.length}개.`));
+  setHead(nm,fm,T(`13F for the quarter ending ${longDate(gd.report_date)}. Portfolio value ${usd(tv)} across ${hs.length} holdings.`,`${longDate(gd.report_date)} 기준 보유 종목은 ${hs.length}개, 평가액은 ${usd(tv)}입니다.`));
   renderMix(hs); holdingsTable(hs);
 }
 
@@ -463,9 +463,9 @@ async function renderChanges(){
   if(!ch){ try{ const r=await fetch(`us_vips_changes/${changeQ}.json?ts=${CACHE_BUST}`); if(r.ok){ ch=(await r.json()).changes||{}; changesCache[changeQ]=ch; } }catch(e){} }
   const gc = ch ? ch[active] : null;
   renderMix(null);
-  if(!gc||!gc.length){ setHead(nm,fm,T(`No changes reported in ${qLabel(changeQ)}.`,`${qLabel(changeQ)}에 보고된 변동이 없습니다.`)); $("#table").innerHTML=""; $("#after").innerHTML=""; return; }
+  if(!gc||!gc.length){ setHead(nm,fm,T(`No changes reported in ${qLabel(changeQ)}.`,`${qLabel(changeQ)}에는 보유 종목 변동이 없습니다.`)); $("#table").innerHTML=""; $("#after").innerHTML=""; return; }
   const buys=gc.filter(c=>c.action==="NEW"||c.action==="ADD").length, sells=gc.length-buys;
-  setHead(nm,fm,T(`${qLabel(changeQ)} against the previous quarter: ${buys} purchases and ${sells} sales.`,`${qLabel(changeQ)} 직전 분기 대비 매수 ${buys}건, 매도 ${sells}건입니다.`));
+  setHead(nm,fm,T(`${qLabel(changeQ)} against the previous quarter: ${buys} purchases and ${sells} sales.`,`${qLabel(changeQ)}에는 직전 분기보다 ${buys}종목을 사들이고 ${sells}종목을 팔았습니다.`));
   const LBL=KO?{NEW:"신규 편입",ADD:"추가 매수",REDUCE:"일부 매도",EXIT:"전량 매도"}:{NEW:"New position",ADD:"Added",REDUCE:"Reduced",EXIT:"Sold out"};
   const head=KO?'<thead><tr><th>종목</th><th>구분</th><th>변동 전 주식 수</th><th>변동 후 주식 수</th><th>변동률</th></tr></thead>':'<thead><tr><th>Company</th><th>Action</th><th>Shares before</th><th>Shares after</th><th>Change</th></tr></thead>';
   const body=gc.map(c=>{
@@ -523,7 +523,7 @@ $("#q").addEventListener("input", e=>{ gq=e.target.value.trim(); indexList(); })
   buildTitleIndex();
   const all=Object.keys(VIPS);
   ORDER=[...PRIORITY.filter(k=>all.includes(k)), ...all.filter(k=>!PRIORITY.includes(k)).sort((a,b)=>en(a)[0].localeCompare(en(b)[0]))];
-  $("#dek").textContent = T(`Quarterly 13F holdings of ${all.length} investors filed with the US Securities and Exchange Commission, with the changes each quarter and every portfolio since 2020.`, `미국 증권거래위원회에 제출된 투자자 ${all.length}명의 13F 분기 보유 내역입니다. 분기별 변동과 2020년 이후 모든 포트폴리오를 담았습니다.`);
+  $("#dek").textContent = T(`Quarterly 13F holdings of ${all.length} investors filed with the US Securities and Exchange Commission, with the changes each quarter and every portfolio since 2020.`, `투자자 ${all.length}명이 미국 SEC에 제출한 13F 분기 보유 내역입니다. 분기별 매매와 2020년 이후 포트폴리오를 모두 볼 수 있습니다.`);
   const want = location.hash.slice(1), hit = ORDER.find(k=>slug(k)===want);
   choose(hit || ORDER[0], false);
 })();

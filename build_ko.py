@@ -17,14 +17,17 @@ import os, re, sys
 
 GEN_NOTE = "<!-- 자동 생성 파일입니다. 수정은 영문 원본에서 하고 build_ko.py를 실행하세요 -->"
 
-FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300&display=swap" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+FONTS = """<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-/* 한국어판: 본문 한글은 Pretendard, 영문판이 Crimson Pro Light를 쓰는 큰 제목의 한글은 Noto Serif KR Light */
-:root{--sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--serif:'Crimson Pro','Noto Serif KR',serif}
+/* 한국어판: 모든 글자를 Pretendard 하나로. 영문판의 얇은 세리프 제목(Crimson Pro Light)은 한글에서 어색하므로
+   큰 제목은 국내 금융사 홈페이지처럼 Pretendard 굵은 획과 좁은 자간으로 바꿈 */
+:root{--sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--serif:var(--sans)}
 body{word-break:keep-all}
+.hero h1{font-weight:700;font-size:50px;line-height:68px;letter-spacing:-1.5px;max-width:980px}
+.hero .by{font-weight:500;font-size:22px;line-height:30px;letter-spacing:-.3px;margin-top:24px}
+.slide h2{font-weight:700;font-size:38px;line-height:48px;letter-spacing:-1.2px}
+.dialog h2{font-weight:700;font-size:30px;line-height:38px;letter-spacing:-.8px}
+.most li a:before{font-weight:300}
 </style>
 <script>
 /* 기준 주소가 사이트 루트라서 #top 같은 페이지 안 링크가 영문 홈으로 가지 않도록, 같은 페이지 안에서 스크롤만 함 */
@@ -53,20 +56,21 @@ COMMON = [
     ('<a class="brand" href="./" aria-label="Korean Stocks home">', '<a class="brand" href="ko/" aria-label="Korean Stocks 홈">'),
     ('data-open-alerts>Email alerts</button>', 'data-open-alerts>이메일 알림</button>'),
     ('aria-label="Main"', 'aria-label="주요 메뉴"'),
+    ('stroke-width="1.4"/></svg>Language<svg class="chev"', 'stroke-width="1.4"/></svg>한국어<svg class="chev"'),
     ('<h4>Data</h4>', '<h4>데이터</h4>'),
     ('<h4>Language</h4>', '<h4>언어</h4>'),
     ('Back to top <span>', '맨 위로 <span>'),
     ('aria-label="Close" data-close-alerts', 'aria-label="닫기" data-close-alerts'),
     ('<h2 id="dlg-h">Join the email alert list</h2>', '<h2 id="dlg-h">이메일 알림 신청</h2>'),
     ('<p class="intro">Email alerts for Korean insider buying, fund filings and buybacks are launching soon. Leave your email address and we will write to you when they start.</p>',
-     '<p class="intro">내부자 매수, 운용사 지분공시, 자사주 공시를 알려 드리는 이메일 알림을 곧 시작합니다. 이메일 주소를 남겨 주시면 시작할 때 알려 드리겠습니다.</p>'),
+     '<p class="intro">내부자 매수, 운용사 지분공시, 자사주 공시 알림 메일을 곧 시작합니다. 이메일 주소를 남겨 주시면 시작할 때 가장 먼저 알려 드리겠습니다.</p>'),
     ('<label for="alert-email">Email address <span class="req">*</span></label>', '<label for="alert-email">이메일 주소 <span class="req">*</span></label>'),
     ('<button class="btn fill" type="submit">Join the list</button>', '<button class="btn fill" type="submit">신청하기</button>'),
     ('<p class="fine">We will send one email to confirm your address. You can unsubscribe at any time.</p>',
-     '<p class="fine">주소 확인을 위해 이메일을 한 번 보내 드립니다. 언제든 수신을 거부할 수 있습니다.</p>'),
+     '<p class="fine">주소 확인 메일을 한 번 보내 드립니다. 수신 거부는 언제든 가능합니다.</p>'),
     ('<h2>Check your inbox</h2>', '<h2>메일함을 확인해 주세요</h2>'),
     ('<p class="intro">We have sent a confirmation link to <strong id="done-email"></strong>. Once you confirm, you are on the list and we will email you when alerts begin.</p>',
-     '<p class="intro"><strong id="done-email"></strong>로 확인 링크를 보냈습니다. 확인을 마치면 명단에 등록되며, 알림이 시작될 때 이메일로 알려 드리겠습니다.</p>'),
+     '<p class="intro"><strong id="done-email"></strong> 주소로 확인 메일을 보냈습니다. 메일 속 링크를 누르면 신청이 끝나며, 알림이 시작될 때 안내해 드리겠습니다.</p>'),
     ('data-close-alerts style="margin-top:32px">Close</button>', 'data-close-alerts style="margin-top:32px">닫기</button>'),
 ]
 
@@ -81,7 +85,7 @@ DASH = [
     ('placeholder="Search company, ticker or name"', 'placeholder="기업명, 종목코드, 이름 검색"'),
     ('aria-label="Search filings"', 'aria-label="공시 검색"'),
     ('aria-label="Filter"', 'aria-label="필터"'),
-    ('<li class="empty">Loading filings</li>', '<li class="empty">공시를 불러오는 중입니다</li>'),
+    ('<li class="empty">Loading filings</li>', '<li class="empty">공시를 불러오고 있습니다</li>'),
     ('<button type="button" class="dl" id="dl">Download</button>', '<button type="button" class="dl" id="dl">받기</button>'),
     (re.compile(r'<a role="menuitem" href="\./" data-lang="en" aria-current="true">English</a>(\s*)<a role="menuitem" href="ko/dashboard\.html\?view=insider" data-lang="ko" lang="ko">한국어</a>'),
      r'<a role="menuitem" href="dashboard.html?view=insider" data-lang="en">English</a>\1<a role="menuitem" href="ko/dashboard.html?view=insider" data-lang="ko" lang="ko" aria-current="true">한국어</a>'),
@@ -95,7 +99,7 @@ GURU = [
     ('placeholder="Search investors"', 'placeholder="투자자 검색"'),
     ('aria-label="Search investors"', 'aria-label="투자자 검색"'),
     ('<p class="dek" id="dek">Quarterly 13F holdings filed with the US Securities and Exchange Commission, with the changes each quarter and every portfolio since 2020.</p>',
-     '<p class="dek" id="dek">미국 증권거래위원회에 제출된 13F 분기 보유 내역입니다. 분기별 변동과 2020년 이후 모든 포트폴리오를 담았습니다.</p>'),
+     '<p class="dek" id="dek">미국 SEC에 제출된 13F 분기 보유 내역입니다. 분기별 매매와 2020년 이후 포트폴리오를 모두 볼 수 있습니다.</p>'),
     ('aria-label="Investors"', 'aria-label="투자자 목록"'),
     ('<h2 id="name">Loading</h2>', '<h2 id="name">불러오는 중</h2>'),
     ('aria-label="View"', 'aria-label="보기"'),
@@ -126,45 +130,45 @@ INDEX = [
     (re.compile(r'("url": "https://koreanstocks.net/",\s*"description": )"[^"]*"'), r'"url": "https://koreanstocks.net/ko/",\n  "inLanguage": "ko",\n  "description": "' + INDEX_DESC + '"'),
     ('alt="Gyeongbokgung Palace and Bugaksan at dusk, Seoul"', 'alt="해 질 녘 경복궁과 북악산"'),
     ('<h1>&ldquo;Insiders might sell their shares for any number of reasons, but they buy them for only one: they think the price will rise.&rdquo;</h1>',
-     '<h1>내부자가 주식을 파는 이유는 여러 가지일 수 있지만, 사는 이유는 단 하나다. 주가가 오를 것이라고 생각하기 때문이다.</h1>'),
+     '<h1>내부자들이 주식을 파는 이유는 수천 가지가 넘지만,<br />그들이 주식을 사는 이유는 단 하나뿐이다.<br />가격이 오를 것이라고 믿기 때문이다.</h1>'),
     ('<p class="by">- Peter Lynch</p>', '<p class="by">- 피터 린치</p>'),
-    ('<h2 id="news-h">Korea Filings</h2>', '<h2 id="news-h">국내 공시</h2>'),
+    ('<h2 id="news-h">Korea Filings</h2>', '<h2 id="news-h">주요 공시</h2>'),
     ('<a href="dashboard.html?view=insider">\n          <figure>', '<a href="ko/dashboard.html?view=insider">\n          <figure>'),
     ('alt="Yeouido, Seoul\'s financial district, at night"', 'alt="밤의 여의도 금융가"'),
-    ('<h3>Loading the latest filings</h3>', '<h3>최신 공시를 불러오는 중입니다</h3>'),
-    ('<h4>Latest</h4>', '<h4>최신</h4>'),
-    ('<h4>Most insiders buying</h4>', '<h4>내부자 매수 상위</h4>'),
+    ('<h3>Loading the latest filings</h3>', '<h3>최신 공시를 불러오고 있습니다</h3>'),
+    ('<h4>Latest</h4>', '<h4>최신 공시</h4>'),
+    ('<h4>Most insiders buying</h4>', '<h4>내부자 매수가 많은 기업</h4>'),
     ('aria-label="Featured"', 'aria-label="주요 서비스"'),
     ('alt="Seoul at night"', 'alt="서울의 밤"'),
-    ('<h2>What Korean insiders are buying</h2>', '<h2>국내 내부자가 사들이는 종목</h2>'),
+    ('<h2>What Korean insiders are buying</h2>', '<h2>내부자가 사들이는 종목</h2>'),
     ('<p class="sub">Insider buying</p>', '<p class="sub">내부자 매수</p>'),
     ("<p id=\"s-ins\">Chairmen, chief executives and major shareholders reporting open market purchases of their own company's shares.</p>",
-     '<p id="s-ins">회장, 대표이사, 주요주주가 자기 회사 주식을 장내에서 사들인 공시입니다.</p>'),
+     '<p id="s-ins">회장, 대표이사, 주요주주가 자기 회사 주식을 사들인 공시를 모았습니다.</p>'),
     ('<a class="btn ghost" href="dashboard.html?view=insider">View insider buying</a>', '<a class="btn ghost" href="ko/dashboard.html?view=insider">내부자 매수 보기</a>'),
     ('alt="Yeouido financial district at night"', 'alt="밤의 여의도 금융가"'),
-    ('<h2>Where Korean funds are moving</h2>', '<h2>국내 운용사의 지분 이동</h2>'),
+    ('<h2>Where Korean funds are moving</h2>', '<h2>운용사의 지분 변동</h2>'),
     ('<p class="sub">Fund filings</p>', '<p class="sub">운용사 지분공시</p>'),
     ('<p id="s-fund">Stake changes filed by Korean value managers once a holding crosses five per cent.</p>',
-     '<p id="s-fund">국내 가치투자 운용사가 5% 이상 보유한 종목의 지분을 바꿀 때 낸 공시입니다.</p>'),
+     '<p id="s-fund">가치투자 운용사와 해외 행동주의 펀드가 5% 이상 보유한 종목의 지분 변동 공시입니다.</p>'),
     ('<a class="btn ghost" href="dashboard.html?view=firm">View fund filings</a>', '<a class="btn ghost" href="ko/dashboard.html?view=firm">운용사 지분공시 보기</a>'),
     ('alt="Han River and the Seoul skyline at night"', 'alt="밤의 한강과 서울 스카이라인"'),
-    ('<h2>Companies buying back their own shares</h2>', '<h2>자기 회사 주식을 사들이는 기업</h2>'),
+    ('<h2>Companies buying back their own shares</h2>', '<h2>자사주를 사들이는 기업</h2>'),
     ('<p class="sub">Buybacks</p>', '<p class="sub">자사주</p>'),
     ('<p id="s-bb">Board decisions to repurchase shares, with the amount, the share count and the stated purpose.</p>',
-     '<p id="s-bb">자사주 취득 금액, 주식 수, 목적을 담은 이사회 결정입니다.</p>'),
+     '<p id="s-bb">자사주 매입 금액과 주식 수, 목적을 담은 이사회 결정입니다.</p>'),
     ('<a class="btn ghost" href="dashboard.html?view=buyback">View buybacks</a>', '<a class="btn ghost" href="ko/dashboard.html?view=buyback">자사주 보기</a>'),
     ('alt="Omaha skyline at dusk"', 'alt="해 질 녘 오마하 스카이라인"'),
     ('<h2>What the great investors own</h2>', '<h2>투자거장의 포트폴리오</h2>'),
     ('<p class="sub">Gurus</p>', '<p class="sub">투자거장</p>'),
     ('<p>Quarterly 13F holdings of Warren Buffett, Seth Klarman, Li Lu, Mohnish Pabrai and more than eighty other investors.</p>',
-     '<p>워런 버핏, 세스 클라만, 리 루, 모니시 파브라이를 비롯한 투자자 80여 명의 13F 분기 보유 내역입니다.</p>'),
+     '<p>워런 버핏, 세스 클라만, 리 루, 모니시 파브라이 등 투자자 80여 명의 분기별 13F 보유 내역입니다.</p>'),
     ('<a class="btn ghost" href="guru.html">See the portfolios</a>', '<a class="btn ghost" href="ko/guru.html">포트폴리오 보기</a>'),
     ('alt="Gwanghwamun Gate at night"', 'alt="밤의 광화문"'),
-    ('<h2>Korean filings in your inbox</h2>', '<h2>국내 공시를 메일로</h2>'),
+    ('<h2>Korean filings in your inbox</h2>', '<h2>공시 알림을 메일로</h2>'),
     ('<p class="sub">Email alerts</p>', '<p class="sub">이메일 알림</p>'),
     ('<p>Email alerts for new insider purchases, fund filings and buybacks are launching soon. Join the list and we will write to you when they start.</p>',
-     '<p>내부자 매수, 운용사 지분공시, 자사주 공시 이메일 알림을 곧 시작합니다. 명단에 등록해 두시면 시작할 때 알려 드리겠습니다.</p>'),
-    ('<button class="btn ghost" type="button" data-open-alerts>Join the list</button>', '<button class="btn ghost" type="button" data-open-alerts>알림 신청하기</button>'),
+     '<p>내부자 매수, 운용사 지분공시, 자사주 공시를 메일로 알려 드리는 서비스를 곧 시작합니다. 미리 신청해 두시면 시작할 때 안내해 드리겠습니다.</p>'),
+    ('<button class="btn ghost" type="button" data-open-alerts>Join the list</button>', '<button class="btn ghost" type="button" data-open-alerts>알림 신청</button>'),
     ('aria-label="Choose slide"', 'aria-label="슬라이드 선택"'),
     (re.compile(r'<a role="menuitem" href="\./" data-lang="en" aria-current="true">English</a>(\s*)<a role="menuitem" href="ko/" data-lang="ko" lang="ko">한국어</a>'),
      r'<a role="menuitem" href="./" data-lang="en">English</a>\1<a role="menuitem" href="ko/" data-lang="ko" lang="ko" aria-current="true">한국어</a>'),

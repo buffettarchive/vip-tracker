@@ -497,6 +497,9 @@ fieldset.field{border:0}
   function trim0(v){ return String(v).replace(/\.0$/, ""); }
   function won(a){ return !a ? "" : a >= 1e12 ? trim0((a/1e12).toFixed(1)) + "조 원" : a >= 1e9 ? Math.round(a/1e8).toLocaleString("ko-KR") + "억 원" : a >= 1e8 ? trim0((a/1e8).toFixed(1)) + "억 원" : Math.round(a/1e4).toLocaleString("ko-KR") + "만 원"; }
   var FIRM_KO = {"Miri":"미리캐피탈","Dalton":"달튼인베스트먼트","Asset Value Investors":"에셋밸류인베스터스","Palliser":"팰리서캐피탈","Flashlight":"플래쉬라이트캐피탈","Terton":"터톤캐피탈","Safkhet":"사프켓캐피탈"};
+  // 받침에 맞는 조사: josa("동양", "이", "가") -> 동양이
+  function josa(w, a, b){ w = String(w); var c = w.charCodeAt(w.length - 1); return w + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? a : b); }
+  function md(d){ d = ymd(d); return (+d.slice(4,6)) + "월 " + (+d.slice(6,8)) + "일"; }
   function firmName(f){ return KO ? FIRM_KO[f] || f : FIRM_EN[f] || f; }
   function krw(n){ if (KO) return won(n); if (!n) return ""; return n >= 1e12 ? "KRW " + (n/1e12).toFixed(2) + "tn" : "KRW " + (n/1e9).toFixed(1) + "bn"; }
   function j(u){ return fetch(u).then(function(r){ return r.json(); }); }
@@ -556,18 +559,19 @@ fieldset.field{border:0}
     if (KO){
       var f = firmName(d.firm), c = data.corp(d.corp_code, d.corp_name), st = d.stkrt ? pct(d.stkrt) : "", h;
       if (d.stkrt !== "" && parseFloat(d.stkrt) === 0) h = f + ", " + c + " 지분 전량 매도";
-      else if (d.kind === "매수(신규)") h = f + ", " + c + " 지분 " + (st ? st + " " : "") + "신규 취득";
+      else if (d.kind === "매수(신규)") h = f + ", " + c + " 지분 " + (st ? st + " " : "") + "확보";
       else if (d.kind === "매수") h = f + ", " + c + " 지분 " + (st ? st + "로 " : "") + "확대";
       else if (d.kind === "매도") h = f + ", " + c + " 지분 " + (st ? st + "로 " : "") + "축소";
       else h = f + ", " + c + " 지분 변동 보고";
-      return { href: dart(d.rcept_no), h: h, dek: (d.stkrt_prev ? "지분율이 " + pct(d.stkrt_prev) + "에서 " + st + "로 바뀌었습니다. " : "현재 지분율은 " + st + "입니다. ") + longDate(d.rcept_dt) + " 공시 기준입니다." };
+      var up = parseFloat(d.stkrt) >= parseFloat(d.stkrt_prev);
+      return { href: dart(d.rcept_no), h: h, dek: md(d.rcept_dt) + " 공시에 따르면 " + (d.stkrt !== "" && parseFloat(d.stkrt) === 0 ? (d.stkrt_prev ? pct(d.stkrt_prev) + " 지분을 모두 처분했다." : "보유 지분을 모두 처분했다.") : d.stkrt_prev ? "지분율이 " + pct(d.stkrt_prev) + "에서 " + st + "로 " + (up ? "높아졌다." : "낮아졌다.") : "보유 지분은 " + st + "다.") };
     }
     return { href: dart(d.rcept_no), h: firmName(d.firm) + " " + (KIND_VERB[d.kind] || "reports a change in") + " " + data.corp(d.corp_code, d.corp_name),
       dek: (d.stkrt_prev ? "The holding moved from " + pct(d.stkrt_prev) + " to " + pct(d.stkrt) : "The holding now stands at " + pct(d.stkrt)) + ", according to a filing on " + longDate(d.rcept_dt) + "." };
   }
   function bbStory(d, largest){
-    if (KO) return { href: d.dart_url, h: data.corp(d.corp_code, d.corp_name) + ", " + won(d.amount_common) + " 규모 자사주 취득 결정",
-      dek: "보통주 " + n0(d.shares_common) + "주를 사들이는 이사회 결정입니다." + (largest ? " 최근 한 달 가운데 가장 큰 규모입니다." : "") + (d.acq_purpose ? " 취득 목적은 " + d.acq_purpose + "입니다." : "") };
+    if (KO) return { href: d.dart_url, h: data.corp(d.corp_code, d.corp_name) + ", " + won(d.amount_common) + " 규모 자사주 매입 결정",
+      dek: "이사회가 보통주 " + n0(d.shares_common) + "주를 사들이기로 했다." + (largest ? " 최근 한 달 가운데 가장 큰 규모다." : "") + (d.acq_purpose ? " 목적은 " + d.acq_purpose + "이다." : "") };
     var why = (data.EN.text && data.EN.text[d.acq_purpose]) || "";
     return { href: d.dart_url, h: data.corp(d.corp_code, d.corp_name) + " approves " + krw(d.amount_common) + " share buyback",
       dek: "The board decision" + (largest ? ", the largest of the past month," : "") + " covers " + n0(d.shares_common) + " common shares" + (why ? " for " + why.toLowerCase().replace(/, ([^,]*)$/, " and $1") : "") + "." };
@@ -589,21 +593,21 @@ fieldset.field{border:0}
     var t = ranked[0];
     if (t){
       var lead = document.querySelector("#lead>a");
-      lead.querySelector("h3").textContent = KO ? data.corp(t.d.corp_code, t.d.corp_name) + " 내부자 " + ppl(t) + "명, 최근 한 달간 자기 회사 주식 매수" : cap(WORDS[ppl(t)] || String(ppl(t))) + " " + data.corp(t.d.corp_code, t.d.corp_name) + " insiders bought shares in the past month";
+      lead.querySelector("h3").textContent = KO ? data.corp(t.d.corp_code, t.d.corp_name) + " 내부자 " + ppl(t) + "명, 한 달 새 잇따라 장내매수" : cap(WORDS[ppl(t)] || String(ppl(t))) + " " + data.corp(t.d.corp_code, t.d.corp_name) + " insiders bought shares in the past month";
       var dek = document.createElement("p"); dek.className = "dek";
-      dek.textContent = KO ? longDate(cut) + "부터 " + longDate(lastDay) + "까지 " + t.n + "차례에 걸쳐 모두 " + n0(t.sh) + "주를 장내에서 사들였습니다. 같은 기간 국내 상장사 가운데 매수한 내부자가 가장 많습니다." : "They reported " + t.n + " open market purchases totalling " + n0(t.sh) + " shares between " + longDate(cut) + " and " + longDate(lastDay) + ", more insiders than at any other Korean listed company over the period.";
+      dek.textContent = KO ? md(cut) + "부터 " + md(lastDay) + "까지 " + t.n + "차례에 걸쳐 모두 " + n0(t.sh) + "주를 사들였다. 같은 기간 상장사 가운데 주식을 산 내부자가 가장 많다." : "They reported " + t.n + " open market purchases totalling " + n0(t.sh) + " shares between " + longDate(cut) + " and " + longDate(lastDay) + ", more insiders than at any other Korean listed company over the period.";
       lead.appendChild(dek);
     }
 
     // Two stories beneath the lead
     var pair = [];
     var boss = data.buys.filter(function(d){ return KO ? /대표|회장/.test(roleOf(d)) : /CEO|Chair/i.test(roleOf(d)); })[0];
-    if (boss && KO) pair.push({ href: dart(boss.rcept_no), h: data.corp(boss.corp_code, boss.corp_name) + " " + roleOf(boss) + ", " + n0(boss.irds_cnt) + "주 장내매수",
-      dek: boss.repror + "의 지분율은 공시 기준 " + pct(boss.hold_rate) + "입니다." });
+    if (boss && KO) pair.push({ href: dart(boss.rcept_no), h: data.corp(boss.corp_code, boss.corp_name) + " " + roleOf(boss) + " " + boss.repror + ", " + n0(boss.irds_cnt) + "주 장내매수",
+      dek: "매수 후 지분율은 " + pct(boss.hold_rate) + "다. " + md(boss.rcept_dt) + " 공시." });
     else if (boss) pair.push({ href: dart(boss.rcept_no), h: data.corp(boss.corp_code, boss.corp_name) + " " + roleOf(boss) + " buys " + n0(boss.irds_cnt) + " shares",
       dek: (data.EN.names[boss.repror] || boss.repror) + " now holds " + pct(boss.hold_rate) + " of the company, the filing shows." });
-    if (ranked[1] && ranked[2] && KO) pair.push({ href: "ko/dashboard.html?view=insider", h: data.corp(ranked[1].d.corp_code, ranked[1].d.corp_name) + ", " + data.corp(ranked[2].d.corp_code, ranked[2].d.corp_name) + "에도 내부자 매수 몰려",
-      dek: "같은 30일 동안 각각 " + ppl(ranked[1]) + "명, " + ppl(ranked[2]) + "명의 내부자가 매수를 보고했습니다." });
+    if (ranked[1] && ranked[2] && KO) pair.push({ href: "ko/dashboard.html?view=insider", h: josa(data.corp(ranked[1].d.corp_code, ranked[1].d.corp_name), "과", "와") + " " + data.corp(ranked[2].d.corp_code, ranked[2].d.corp_name) + "에도 내부자 매수 잇따라",
+      dek: "같은 기간 두 회사에서 각각 " + ppl(ranked[1]) + "명, " + ppl(ranked[2]) + "명의 내부자가 주식을 샀다." });
     else if (ranked[1] && ranked[2]) pair.push({ href: "dashboard.html?view=insider", h: data.corp(ranked[1].d.corp_code, ranked[1].d.corp_name) + " and " + data.corp(ranked[2].d.corp_code, ranked[2].d.corp_name) + " also draw clusters of insider buying",
       dek: ppl(ranked[1]) + " and " + ppl(ranked[2]) + " insiders respectively reported purchases over the same 30 days." });
     document.getElementById("pair").innerHTML = pair.map(art).join("");
@@ -624,7 +628,7 @@ fieldset.field{border:0}
     // Rail: Latest, skipping anything already shown as a story
     var picked = [], seen = {};
     data.buys.forEach(function(d){
-      var h = KO ? data.corp(d.corp_code, d.corp_name) + " " + roleOf(d) + ", " + n0(d.irds_cnt) + "주 매수" : data.corp(d.corp_code, d.corp_name) + " " + roleOf(d) + " buys " + n0(d.irds_cnt) + " shares";
+      var h = KO ? data.corp(d.corp_code, d.corp_name) + " " + roleOf(d) + " " + d.repror + ", " + n0(d.irds_cnt) + "주 매수" : data.corp(d.corp_code, d.corp_name) + " " + roleOf(d) + " buys " + n0(d.irds_cnt) + " shares";
       if (picked.length < 5 && d !== boss && !seen[h]){ seen[h] = 1; picked.push({ dt: d.rcept_dt, href: dart(d.rcept_no), h: h }); }
     });
     picked.sort(function(x, y){ return ymd(y.dt) - ymd(x.dt); });
@@ -650,18 +654,18 @@ fieldset.field{border:0}
     var top = Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return Object.keys(b.people).length - Object.keys(a.people).length || b.shares - a.shares; }).slice(0, 3);
     if (top.length === 3){
       var nm = function(o){ return data.corp(o.d.corp_code, o.d.corp_name); };
-      document.getElementById("s-ins").textContent = KO ? "최근 30일 동안 " + nm(top[0]) + "에서 내부자 " + Object.keys(top[0].people).length + "명이 장내에서 " + n0(top[0].shares) + "주를 사들여 가장 많았습니다. 뒤이어 " + nm(top[1]) + ", " + nm(top[2]) + " 순입니다." : nm(top[0]) + " leads the last 30 days, with " + Object.keys(top[0].people).length + " insiders buying " + n0(top[0].shares) + " shares on the open market. " + nm(top[1]) + " and " + nm(top[2]) + " follow.";
+      document.getElementById("s-ins").textContent = KO ? "최근 30일 동안 " + nm(top[0]) + " 내부자 " + Object.keys(top[0].people).length + "명이 " + n0(top[0].shares) + "주를 사들여 가장 많았다. " + josa(nm(top[1]), "과", "와") + " " + josa(nm(top[2]), "이", "가") + " 뒤를 이었다." : nm(top[0]) + " leads the last 30 days, with " + Object.keys(top[0].people).length + " insiders buying " + n0(top[0].shares) + " shares on the open market. " + nm(top[1]) + " and " + nm(top[2]) + " follow.";
     }
     // Slide two: latest fund filing
     var fd = data.fund[0];
     if (fd){
       var fund30 = data.fund.filter(function(d){ return ymd(d.rcept_dt) >= f.cut; }).length;
-      document.getElementById("s-fund").textContent = KO ? fundStory(fd).h + ". 최근 30일 동안 국내 가치투자 운용사의 지분 변동 공시는 " + fund30 + "건입니다." : firmName(fd.firm) + " " + (KIND_VERB[fd.kind] || "reports a change in") + " " + data.corp(fd.corp_code, fd.corp_name) + ", now holding " + pct(fd.stkrt) + ". Korean value managers filed " + fund30 + " stake changes in the last 30 days.";
+      document.getElementById("s-fund").textContent = KO ? fundStory(fd).h + ". 최근 30일 동안 운용사 지분 변동 공시는 " + fund30 + "건이다." : firmName(fd.firm) + " " + (KIND_VERB[fd.kind] || "reports a change in") + " " + data.corp(fd.corp_code, fd.corp_name) + ", now holding " + pct(fd.stkrt) + ". Korean value managers filed " + fund30 + " stake changes in the last 30 days.";
     }
     // Slide three: largest buyback in the window
     var big = f.bb30.filter(function(d){ return d.amount_common > 0 && d.amount_common < 1e15; }).sort(function(a,b){ return (b.amount_common || 0) - (a.amount_common || 0); })[0];
     if (big){
-      document.getElementById("s-bb").textContent = KO ? "최근 30일 최대 규모는 " + data.corp(big.corp_code, big.corp_name) + "의 " + won(big.amount_common) + " 자사주 취득 결정입니다. 같은 기간 자사주 취득 결정 공시는 " + f.bb30.length + "건입니다." : data.corp(big.corp_code, big.corp_name) + " approved the largest repurchase of the last 30 days at " + krw(big.amount_common) + ". " + f.bb30.length + " buyback decisions were filed over the same period.";
+      document.getElementById("s-bb").textContent = KO ? "최근 30일 최대 규모는 " + data.corp(big.corp_code, big.corp_name) + "의 " + won(big.amount_common) + " 자사주 매입이다. 같은 기간 자사주 매입 결정은 " + f.bb30.length + "건이다." : data.corp(big.corp_code, big.corp_name) + " approved the largest repurchase of the last 30 days at " + krw(big.amount_common) + ". " + f.bb30.length + " buyback decisions were filed over the same period.";
     }
   }
 
