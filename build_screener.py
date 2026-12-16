@@ -37,6 +37,8 @@ TODAY = dt.datetime.now(KST).date()
 DART_BUDGET = int(os.environ.get("DART_BUDGET", "9000"))   # 한 번 실행에 쓰는 DART 호출 상한 (하루 한도 2만 건을 다른 수집과 나눠 씀)
 YF_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
+T0 = time.time()
+DART_MINUTES = float(os.environ.get("DART_MINUTES", "70"))    # DART 단계에 쓰는 최대 시간. 넘으면 캐시를 남기고 다음 실행에서 이어서
 S = requests.Session()
 S.headers.update({"User-Agent": YF_UA})
 _calls = 0
@@ -63,8 +65,10 @@ def save(name, obj):
 def dart(endpoint, **params):
     """DART 호출. 한도 초과(020)면 None, 데이터 없음(013)이면 {}"""
     global _calls
-    if _calls >= DART_BUDGET:
+    if _calls >= DART_BUDGET or (time.time() - T0) / 60 > DART_MINUTES:
         return None
+    if _calls and _calls % 500 == 0:
+        log(f"DART 호출 {_calls}건, {(time.time() - T0) / 60:.0f}분 경과")
     params["crtfc_key"] = DART_KEY
     for i in range(3):
         try:
@@ -195,9 +199,11 @@ def company_info(corps):
         return c, {"cls": j.get("corp_cls", ""), "ind": j.get("induty_code", ""), "en": (j.get("corp_name_eng") or "").strip(),
                    "acc": j.get("acc_mt", ""), "at": TODAY.isoformat()}
     with ThreadPoolExecutor(4) as ex:
-        for c, v in ex.map(one, todo):
+        for i, (c, v) in enumerate(ex.map(one, todo)):
             if v:
                 info[c] = v
+            if i % 300 == 299:
+                save("company.json", info)
     save("company.json", info)
     return info
 
@@ -268,9 +274,11 @@ def per_company(endpoint, name, codes, year, rcode, parse):
             return c, None
         return c, parse(j.get("list", []) or [])
     with ThreadPoolExecutor(4) as ex:
-        for c, v in ex.map(one, todo):
+        for i, (c, v) in enumerate(ex.map(one, todo)):
             if v is not None:
                 cache[c] = v
+            if i % 300 == 299:
+                save(fname, cache)
     save(fname, cache)
     return cache
 
@@ -303,20 +311,31 @@ def parse_holder(rows):
 
 
 # ── 4. 시세 (Yahoo 일봉 1년) ─────────────────────────────────────
+YF_STATS = {"ok": 0, "429": 0, "404": 0, "err": 0}
+YF_DEADLINE = [None]
+
+
 def yahoo(sym):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
+    hosts = ("query1", "query2")
     for i in range(4):
+        if YF_DEADLINE[0] and time.time() > YF_DEADLINE[0]:
+            return None
+        url = f"https://{hosts[i % 2]}.finance.yahoo.com/v8/finance/chart/{sym}"
         try:
             r = S.get(url, params={"range": "1y", "interval": "1d", "includePrePost": "false"}, timeout=20)
             if r.status_code == 404:
+                YF_STATS["404"] += 1
                 return None
             if r.status_code == 429:
-                time.sleep(4 * (i + 1)); continue
+                YF_STATS["429"] += 1
+                time.sleep(2 * (i + 1)); continue
             j = r.json()["chart"]["result"][0]
             q = j["indicators"]["quote"][0]
             rows = [(t, o, h, l, c, v) for t, o, h, l, c, v in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]) if c]
+            YF_STATS["ok"] += 1
             return rows
         except Exception:
+            YF_STATS["err"] += 1
             time.sleep(1.5 * (i + 1))
     return None
 
@@ -472,7 +491,9 @@ def main():
             fx = (json.load(f).get("quotes", {}).get("USD/KRW") or {}).get("price")
     except Exception:
         fx = None
+    YF_DEADLINE[0] = time.time() + float(os.environ.get("YAHOO_MINUTES", "35")) * 60
     bench = {"Y": yahoo("^KS11"), "K": yahoo("^KQ11")}
+    log(f"지수 시세 {'있음' if bench['Y'] else '없음'}, {YF_STATS}")
     syms = {c: listed[c]["stock"] + (".KS" if info[c]["cls"] == "Y" else ".KQ") for c in codes}
     tech = {}
     t0 = time.time()
@@ -483,7 +504,9 @@ def main():
             rows = f.result()
             if rows:
                 tech[c] = technicals(rows, bench.get(info[c]["cls"]))
-    log(f"시세 {len(tech)}/{len(codes)}곳, {time.time() - t0:.0f}초")
+            if len(tech) % 400 == 1:
+                log(f"시세 진행 {len(tech)}곳, {YF_STATS}, {time.time() - t0:.0f}초")
+    log(f"시세 {len(tech)}/{len(codes)}곳, {YF_STATS}, {time.time() - t0:.0f}초")
 
     sig = site_signals()
     out_rows = []
