@@ -15,6 +15,8 @@
   var msg = document.getElementById("alerts-msg");
   var emailInput = document.getElementById("alert-email");
   var lastFocus = null;
+  var KO = document.documentElement.lang === "ko";
+  function T(en, ko){ return KO ? ko : en; }
 
   function remember(){ try { localStorage.setItem(PROMPT_KEY, String(Date.now())); } catch(_){} }
   function openAlerts(){
@@ -44,15 +46,15 @@
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var email = emailInput.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Please enter a valid email address."; emailInput.focus(); return; }
-    if (!ALERTS_ENDPOINT) { msg.textContent = "Email alerts are being set up. Please try again soon."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = T("Please enter a valid email address.", "올바른 이메일 주소를 입력해 주세요."); emailInput.focus(); return; }
+    if (!ALERTS_ENDPOINT) { msg.textContent = T("Email alerts are being set up. Please try again soon.", "이메일 알림을 준비하고 있습니다. 잠시 후 다시 시도해 주세요."); return; }
     var body = new URLSearchParams(); body.append("email_address", email);
-    msg.textContent = "Sending";
+    msg.textContent = T("Sending", "보내는 중");
     fetch(ALERTS_ENDPOINT, { method: "POST", mode: "no-cors", body: body }).then(function(){
       document.getElementById("done-email").textContent = email;
       dlg.classList.add("sent");
       if (window.gtag) gtag("event", "alerts_subscribe");
-    }).catch(function(){ msg.textContent = "Something went wrong. Please try again."; });
+    }).catch(function(){ msg.textContent = T("Something went wrong. Please try again.", "오류가 발생했습니다. 다시 시도해 주세요."); });
   });
 
   // Language menu

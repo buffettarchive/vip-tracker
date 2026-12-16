@@ -36,13 +36,15 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
         run: python build_i18n.py
-      - name: 대시보드 언어별 페이지 생성 (src/dashboard.html → 영어 기본, ko 한국어)
+      - name: 예전 영어판 주소 이동 페이지 생성
         run: python build_en_page.py
+      - name: 한국어판 생성 (영문 dashboard.html, guru.html 복제)
+        run: python build_ko.py
       - name: 커밋 & 푸시
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/i18n_en.json docs/dashboard.html docs/ko/dashboard.html docs/en/dashboard.html
+          git add docs/i18n_en.json docs/ko/dashboard.html docs/ko/guru.html docs/en/dashboard.html
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

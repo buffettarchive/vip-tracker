@@ -113,8 +113,8 @@ def write(path, content):
 
 
 def main():
-    src = open(SRC, encoding="utf-8").read()
-    write(OUT_KO, build_ko(src))
+    # 2026-12-17부터 한국어판(docs/ko/dashboard.html)은 영문판을 복제하는 build_ko.py가 만듭니다.
+    # src/dashboard.html과 build_ko()는 예전 한국어판 참고용으로만 남겨둡니다.
     write(OUT_OLD_EN, REDIRECT)
 
 

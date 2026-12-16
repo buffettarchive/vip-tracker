@@ -163,6 +163,9 @@ body.sweeping{user-select:none}
 <script>
 (function(){
   var $ = function(s){ return document.querySelector(s); };
+  // One script for both languages: ko/dashboard.html is built from this file by build_ko.py
+  var KO = document.documentElement.lang === "ko", PATH = KO ? "ko/dashboard.html" : "dashboard.html";
+  function T(en, ko){ return KO ? ko : en; }
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   var FIRM_EN = {"브이아이피자산운용":"VIP Asset Management","얼라인파트너스자산운용":"Align Partners","라이프자산운용":"Life Asset Management","에셋플러스자산운용":"Asset Plus","트러스톤자산운용":"Truston Asset Management","피델리티":"Fidelity","Miri":"Miri Capital"};
@@ -180,6 +183,16 @@ body.sweeping{user-select:none}
       dek:function(n){ return "Share repurchase and cancellation decisions by the boards of Korean listed companies. " + n + " filings, newest first."; },
       filters:[["ALL","All"],["취득","Buybacks"],["소각","Cancellations"]] }
   };
+  if (KO) VIEWS = {
+    insider: { title:"내부자 매수", doc:"내부자 매수 | Korean Stocks",
+      dek:function(n){ return "국내 상장사 임원과 주요주주가 자기 회사 주식을 사들인 공시입니다. 총 " + n + "건, 최신순입니다. 공시를 체크하면 원문 PDF를 한 번에 받을 수 있습니다."; },
+      filters:[["ALL","전체"],["KOSPI","코스피"],["KOSDAQ","코스닥"]] },
+    firm: { title:"운용사 지분공시", doc:"운용사 지분공시 | Korean Stocks",
+      dek:function(n){ return "국내 가치투자 운용사가 제출한 5% 대량보유 보고입니다. 신규 편입부터 1% 이상의 지분 변동까지 담았습니다. 총 " + n + "건, 최신순입니다."; } },
+    buyback: { title:"자사주", doc:"자사주 취득 및 소각 | Korean Stocks",
+      dek:function(n){ return "국내 상장사 이사회의 자기주식 취득과 소각 결정 공시입니다. 총 " + n + "건, 최신순입니다."; },
+      filters:[["ALL","전체"],["취득","취득"],["소각","소각"]] }
+  };
 
   var params = new URLSearchParams(location.search);
   var view = VIEWS[params.get("view")] ? params.get("view") : "insider";
@@ -192,7 +205,9 @@ body.sweeping{user-select:none}
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function norm(s){ return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, ""); }
   function ymd(d){ return String(d || "").replace(/-/g, ""); }
-  function dayTitle(d){ d = ymd(d); var dt = new Date(+d.slice(0,4), +d.slice(4,6)-1, +d.slice(6,8)); return DAYS[dt.getDay()] + " " + (+d.slice(6,8)) + " " + MONTHS[+d.slice(4,6)-1] + " " + d.slice(0,4); }
+  function dayTitle(d){ d = ymd(d); var dt = new Date(+d.slice(0,4), +d.slice(4,6)-1, +d.slice(6,8));
+    if (KO) return d.slice(0,4) + "년 " + (+d.slice(4,6)) + "월 " + (+d.slice(6,8)) + "일 " + "일월화수목금토".charAt(dt.getDay()) + "요일";
+    return DAYS[dt.getDay()] + " " + (+d.slice(6,8)) + " " + MONTHS[+d.slice(4,6)-1] + " " + d.slice(0,4); }
   function n0(x){ var v = typeof x === "number" ? x : parseFloat(String(x).replace(/,/g, "")); return isNaN(v) ? "" : v.toLocaleString("en-US"); }
   function pct(x){ var v = parseFloat(x); return isNaN(v) ? "" : v.toFixed(2) + "%"; }
   // Fallback while a new company waits for its official English name (build_i18n.py adds it within minutes)
@@ -205,8 +220,8 @@ body.sweeping{user-select:none}
     });
     return out;
   }
-  function corp(x){ return EN.corp[x.corp_code] || romanKo(x.corp_name); }
-  function person(s){ return EN.names[s] || s || ""; }
+  function corp(x){ return KO ? String(x.corp_name || "").replace(/\(주\)|주식회사/g, "").trim() : EN.corp[x.corp_code] || romanKo(x.corp_name); }
+  function person(s){ return KO ? s || "" : EN.names[s] || s || ""; }
   function role(x){
     var r = x.ofcps && x.ofcps !== "-" ? (EN.roles[x.ofcps] || EN.roles[" " + x.ofcps] || "") : "";
     if (!r && x.ofcps && x.ofcps !== "-"){ for (var i = 0; i < ROLE_EN.length; i++){ if (x.ofcps.indexOf(ROLE_EN[i][0]) >= 0){ r = ROLE_EN[i][1]; break; } } }
@@ -253,7 +268,42 @@ body.sweeping{user-select:none}
     var d = [mk].concat(parts).filter(Boolean).join(". ") + ".";
     return { h: h, d: d, href: dart(x.rcept_no) || x.dart_url || "" };
   }
-  var ROW = { insider: rowInsider, firm: rowFirm, buyback: rowBuyback };
+
+  // Korean headlines, in the style of Korean wire filing briefs
+  var MK_KO = {KOSPI:"코스피", KOSDAQ:"코스닥", Y:"코스피", K:"코스닥"};
+  function trim0(v){ return String(v).replace(/\.0$/, ""); }
+  function won(a){ return !a ? "" : a >= 1e12 ? trim0((a/1e12).toFixed(1)) + "조 원" : a >= 1e9 ? Math.round(a/1e8).toLocaleString("ko-KR") + "억 원" : a >= 1e8 ? trim0((a/1e8).toFixed(1)) + "억 원" : Math.round(a/1e4).toLocaleString("ko-KR") + "만 원"; }
+  function roleKo(x){
+    if (x.ofcps && x.ofcps.trim() && x.ofcps.trim() !== "-") return x.ofcps.trim();
+    return {"10%이상주주":"10% 이상 주주","사실상지배주주":"사실상 지배주주"}[x.main_shrholdr] || "주요주주";
+  }
+  function rowInsiderKo(x){
+    var m = x.method || "", how = m.indexOf("장외") >= 0 ? "장외매수" : m.indexOf("시간외") >= 0 ? "시간외매수" : "장내매수";
+    var h = corp(x) + " " + roleKo(x) + " " + person(x.repror) + ", " + n0(x.irds_cnt) + "주 " + how;
+    var d = [x.stock_code + (MK_KO[x.market] ? " " + MK_KO[x.market] : ""), parseFloat(x.hold_rate) > 0 ? "매수 후 지분율 " + pct(x.hold_rate) : ""].filter(Boolean).join(". ") + ".";
+    return { h: h, d: d, href: dart(x.rcept_no), r: x.rcept_no };
+  }
+  function rowFirmKo(x){
+    var c = corp(x), st = x.stkrt ? pct(x.stkrt) : "", h;
+    if (x.kind === "매수(신규)") h = x.firm + ", " + c + " 지분 " + (st ? st + " " : "") + "신규 취득";
+    else if (x.kind === "매수") h = x.firm + ", " + c + " 지분 " + (st ? st + "로 " : "") + "확대";
+    else if (x.kind === "매도") h = x.firm + ", " + c + " 지분 " + (st ? st + "로 " : "") + "축소";
+    else h = x.firm + ", " + c + " 지분 변동 보고";
+    var move = x.stkrt_prev && x.stkrt ? "지분율 " + pct(x.stkrt_prev) + "에서 " + pct(x.stkrt) + "로 변동" : "";
+    var d = [x.stock_code, move, x.report_resn ? "보고 사유: " + x.report_resn : ""].filter(Boolean).join(". ") + ".";
+    return { h: h, d: d, href: dart(x.rcept_no) };
+  }
+  function rowBuybackKo(x){
+    var c = corp(x), acq = x.type === "취득", h;
+    if (acq) h = x.amount_common ? c + ", " + won(x.amount_common) + " 규모 자사주 취득 결정" : c + ", 자사주 취득 결정";
+    else h = x.shares_common ? c + ", 자사주 " + n0(x.shares_common) + "주 소각 결정" : c + ", 자사주 소각 결정";
+    var parts = [MK_KO[x.corp_cls] || ""];
+    if (acq && x.shares_common) parts.push("보통주 " + n0(x.shares_common) + "주" + (x.amount_common ? ", " + won(x.amount_common) : ""));
+    if (x.acq_purpose) parts.push("목적: " + x.acq_purpose);
+    if (x.acq_method) parts.push("방법: " + x.acq_method);
+    return { h: h, d: parts.filter(Boolean).join(". ") + ".", href: dart(x.rcept_no) || x.dart_url || "" };
+  }
+  var ROW = KO ? { insider: rowInsiderKo, firm: rowFirmKo, buyback: rowBuybackKo } : { insider: rowInsider, firm: rowFirm, buyback: rowBuyback };
 
   function build(I, F, A, B){
     var byNo = function(a, b){ return String(b.rcept_no || "").localeCompare(String(a.rcept_no || "")); };
@@ -285,7 +335,7 @@ body.sweeping{user-select:none}
     var on = r.r && PICKED[r.r];
     var a = r.href ? '<a href="' + esc(r.href) + '" target="_blank" rel="noopener">' : '<a>';
     out += '<li class="item' + (on ? ' picked' : '') + '"' + (r.r ? ' data-r="' + esc(r.r) + '"' : '') + '>' +
-      (view === "insider" ? '<span class="pick" role="checkbox" tabindex="0" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="Select filing"><span' + (on ? ' class="on"' : '') + '></span></span>' : '') +
+      (view === "insider" ? '<span class="pick" role="checkbox" tabindex="0" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + T("Select filing", "공시 선택") + '"><span' + (on ? ' class="on"' : '') + '></span></span>' : '') +
       a + '<h3>' + esc(r.h) + '</h3><p>' + esc(r.d) + '</p></a></li>';
     return out;
   }
@@ -295,7 +345,7 @@ body.sweeping{user-select:none}
     var w = $("#wire");
     w.classList.toggle("no-pick", view !== "insider");
     $("#dek").textContent = VIEWS[view].dek(list.length.toLocaleString("en-US"));
-    if (!list.length){ w.innerHTML = '<li class="empty">' + (query ? "No filings match " + esc(query) + "." : "No filings to show.") + '</li>'; return; }
+    if (!list.length){ w.innerHTML = '<li class="empty">' + (query ? T("No filings match " + esc(query) + ".", esc(query) + "에 해당하는 공시가 없습니다.") : T("No filings to show.", "표시할 공시가 없습니다.")) + '</li>'; return; }
     w.innerHTML = ""; more();
   }
   function more(){
@@ -304,7 +354,7 @@ body.sweeping{user-select:none}
     var next = list.slice(shown, shown + PAGE); shown += next.length;
     w.insertAdjacentHTML("beforeend", next.map(itemHtml).join(""));
     if (shown < list.length){
-      w.insertAdjacentHTML("beforeend", '<li class="more" id="more">Showing ' + shown.toLocaleString("en-US") + ' of ' + list.length.toLocaleString("en-US") + '</li>');
+      w.insertAdjacentHTML("beforeend", '<li class="more" id="more">' + T("Showing " + shown.toLocaleString("en-US") + " of " + list.length.toLocaleString("en-US"), "전체 " + list.length.toLocaleString("ko-KR") + "건 중 " + shown.toLocaleString("ko-KR") + "건 표시") + '</li>');
       if (io) io.disconnect();
       io = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ io.disconnect(); more(); } }, {rootMargin:"800px 0px"});
       io.observe(document.getElementById("more"));
@@ -312,9 +362,9 @@ body.sweeping{user-select:none}
   }
 
   function subnav(){
-    var opts = VIEWS[view].filters || (view === "firm" ? [["ALL","All"]].concat(FIRMS.map(function(f){ return [f, FIRM_EN[f] || f]; })) : []);
+    var opts = VIEWS[view].filters || (view === "firm" ? [["ALL", T("All", "전체")]].concat(FIRMS.map(function(f){ return [f, KO ? f : FIRM_EN[f] || f]; })) : []);
     $("#subnav").innerHTML = opts.map(function(o){ return '<button type="button" role="tab" data-f="' + esc(o[0]) + '" aria-selected="' + (o[0] === filter) + '">' + esc(o[1]) + '</button>'; }).join("") +
-      (view === "insider" ? '<button type="button" class="all" id="all">Select all</button>' : "");
+      (view === "insider" ? '<button type="button" class="all" id="all">' + T("Select all", "전체 선택") + '</button>' : "");
     [].forEach.call($("#subnav").querySelectorAll("[data-f]"), function(b){ b.onclick = function(){ filter = b.getAttribute("data-f"); subnav(); render(); }; });
     var all = document.getElementById("all");
     if (all){ all.onclick = function(){ var on = !allPicked(); loaded().forEach(function(x){ setPick(x.rcept_no, on); }); lastIdx = -1; updateDl(); }; updateDl(); }
@@ -323,10 +373,10 @@ body.sweeping{user-select:none}
   function setView(v, push){
     view = v; filter = "ALL";
     $("#h1").textContent = VIEWS[v].title; document.title = VIEWS[v].doc;
-    document.querySelectorAll(".primary a").forEach(function(a){ var on = a.getAttribute("href") === "dashboard.html?view=" + v; on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+    document.querySelectorAll(".primary a").forEach(function(a){ var on = a.getAttribute("href") === PATH + "?view=" + v; on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     var ko = document.querySelector('.lang-menu a[data-lang="ko"]'); if (ko) ko.href = "ko/dashboard.html?view=" + v;
     var en = document.querySelector('.lang-menu a[data-lang="en"]'); if (en) en.href = "dashboard.html?view=" + v;
-    if (push) history.replaceState(null, "", "dashboard.html?view=" + v);
+    if (push) history.replaceState(null, "", PATH + "?view=" + v);
     clearPicks(); subnav(); render(); window.scrollTo(0, 0);
   }
   document.querySelectorAll(".primary a").forEach(function(a){
@@ -359,8 +409,8 @@ body.sweeping{user-select:none}
     var b = $("#dl");
     $("#wire").classList.toggle("picking", picking > 0);
     b.classList.toggle("on", picking > 0 || busy);
-    if (!busy) b.textContent = picking === 1 ? "Download 1 filing" : "Download " + picking + " filings";
-    var all = document.getElementById("all"); if (all) all.textContent = allPicked() ? "Clear selection" : "Select all";
+    if (!busy) b.textContent = KO ? "공시 " + picking + "건 받기" : picking === 1 ? "Download 1 filing" : "Download " + picking + " filings";
+    var all = document.getElementById("all"); if (all) all.textContent = allPicked() ? T("Clear selection", "선택 해제") : T("Select all", "전체 선택");
   }
 
   // Ticking boxes: click one, Shift+click to fill the range from the last box,
@@ -403,7 +453,7 @@ body.sweeping{user-select:none}
   document.addEventListener("mousemove", function(e){ if (!drag) return; mouse = { x: e.clientX, y: e.clientY }; sweep(); });
   document.addEventListener("mouseup", function(){ if (!drag) return; drag = null; document.body.classList.remove("sweeping"); eatClick = true; setTimeout(function(){ eatClick = false; }, 0); });
   // Opening a filing on DART counts as use of the wire
-  $("#wire").addEventListener("click", function(e){ var a = e.target.closest(".item>a[href]"); if (a && !eatClick) track("filing_open", { view: view, lang: "en" }); });
+  $("#wire").addEventListener("click", function(e){ var a = e.target.closest(".item>a[href]"); if (a && !eatClick) track("filing_open", { view: view, lang: KO ? "ko" : "en" }); });
   // A tick, or the click that ends a sweep, never opens the filing link
   $("#wire").addEventListener("click", function(e){ if (e.target.closest(".pick") || eatClick){ e.preventDefault(); e.stopPropagation(); } }, true);
   // Keyboard: Space or Enter on a focused box
@@ -421,27 +471,29 @@ body.sweeping{user-select:none}
     if (busy || !picking) return;
     var ready = SORTED.insider.filter(function(x){ return PICKED[x.rcept_no] && dcm(x); }), b = $("#dl");
     busy = true; b.disabled = true;
-    if (!ready.length){ finish("PDF not ready yet", true); return; }
+    if (!ready.length){ finish(T("PDF not ready yet", "PDF 준비 전입니다"), true); return; }
     var res = new Array(ready.length), done = 0, next = 0;
-    b.textContent = "0 of " + ready.length;
+    b.textContent = T("0 of " + ready.length, ready.length + "건 중 0건");
     function worker(){
       if (next >= ready.length) return Promise.resolve();
       var i = next++, x = ready[i];
       return fetch(PDF_PROXY + "/?rcp=" + x.rcept_no + "&dcm=" + dcm(x) + "&name=" + encodeURIComponent(fname(x)))
         .then(function(r){ if (!r.ok) throw 0; return r.blob(); })
         .then(function(bl){ res[i] = bl.size > 500 ? bl : null; }, function(){ res[i] = null; })
-        .then(function(){ done++; b.textContent = done + " of " + ready.length; return worker(); });
+        .then(function(){ done++; b.textContent = T(done + " of " + ready.length, ready.length + "건 중 " + done + "건"); return worker(); });
     }
     Promise.all([worker(), worker(), worker()]).then(function(){
       var ok = ready.map(function(x, i){ return { x: x, b: res[i] }; }).filter(function(o){ return o.b; });
-      track(ok.length ? "pdf_download" : "pdf_download_failed", { filings: ready.length, saved: ok.length, lang: "en" });
-      if (!ok.length){ finish("Download failed, try again", true); return; }
-      if (ok.length === 1){ save(ok[0].b, fname(ok[0].x) + ".pdf"); finish("Done"); return; }
+      track(ok.length ? "pdf_download" : "pdf_download_failed", { filings: ready.length, saved: ok.length, lang: KO ? "ko" : "en" });
+      if (!ok.length){ finish(T("Download failed, try again", "받지 못했습니다. 다시 시도해 주세요"), true); return; }
+      if (ok.length === 1){ save(ok[0].b, fname(ok[0].x) + ".pdf"); finish(T("Done", "완료")); return; }
       zipLib().then(function(Z){
         var z = new Z(), used = {};
         ok.forEach(function(o){ var n = fname(o.x), k = 2; while (used[n]) n = fname(o.x) + " (" + (k++) + ")"; used[n] = 1; z.file(n + ".pdf", o.b); });
-        return z.generateAsync({type:"blob"}).then(function(blob){ save(blob, "Korean Stocks insider filings " + new Date().toISOString().slice(0,10) + " (" + ok.length + ").zip"); finish(ok.length === ready.length ? "Done" : ok.length + " of " + ready.length + " saved"); });
-      }).catch(function(){ ok.forEach(function(o, i){ setTimeout(function(){ save(o.b, fname(o.x) + ".pdf"); }, i * 400); }); finish("Done"); });
+        return z.generateAsync({type:"blob"}).then(function(blob){ var day = new Date().toISOString().slice(0,10);
+          save(blob, T("Korean Stocks insider filings " + day + " (" + ok.length + ").zip", "Korean Stocks 내부자 매수 공시 " + day + " (" + ok.length + "건).zip"));
+          finish(ok.length === ready.length ? T("Done", "완료") : T(ok.length + " of " + ready.length + " saved", ready.length + "건 중 " + ok.length + "건 저장")); });
+      }).catch(function(){ ok.forEach(function(o, i){ setTimeout(function(){ save(o.b, fname(o.x) + ".pdf"); }, i * 400); }); finish(T("Done", "완료")); });
     });
   });
 
