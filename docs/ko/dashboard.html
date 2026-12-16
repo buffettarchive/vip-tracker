@@ -280,6 +280,8 @@ body{word-break:keep-all}
 
   // Korean headlines, in the style of Korean wire filing briefs
   var MK_KO = {KOSPI:"코스피", KOSDAQ:"코스닥", Y:"코스피", K:"코스닥"};
+  var FIRM_KO = {"Miri":"미리캐피탈"};
+  function firmKo(f){ return FIRM_KO[f] || f; }
   function trim0(v){ return String(v).replace(/\.0$/, ""); }
   function won(a){ return !a ? "" : a >= 1e12 ? trim0((a/1e12).toFixed(1)) + "조 원" : a >= 1e9 ? Math.round(a/1e8).toLocaleString("ko-KR") + "억 원" : a >= 1e8 ? trim0((a/1e8).toFixed(1)) + "억 원" : Math.round(a/1e4).toLocaleString("ko-KR") + "만 원"; }
   function roleKo(x){
@@ -294,10 +296,11 @@ body{word-break:keep-all}
   }
   function rowFirmKo(x){
     var c = corp(x), st = x.stkrt ? pct(x.stkrt) : "", h;
-    if (x.kind === "매수(신규)") h = x.firm + ", " + c + " 지분 " + (st ? st + " " : "") + "신규 취득";
-    else if (x.kind === "매수") h = x.firm + ", " + c + " 지분 " + (st ? st + "로 " : "") + "확대";
-    else if (x.kind === "매도") h = x.firm + ", " + c + " 지분 " + (st ? st + "로 " : "") + "축소";
-    else h = x.firm + ", " + c + " 지분 변동 보고";
+    var f = firmKo(x.firm);
+    if (x.kind === "매수(신규)") h = f + ", " + c + " 지분 " + (st ? st + " " : "") + "신규 취득";
+    else if (x.kind === "매수") h = f + ", " + c + " 지분 " + (st ? st + "로 " : "") + "확대";
+    else if (x.kind === "매도") h = f + ", " + c + " 지분 " + (st ? st + "로 " : "") + "축소";
+    else h = f + ", " + c + " 지분 변동 보고";
     var move = x.stkrt_prev && x.stkrt ? "지분율 " + pct(x.stkrt_prev) + "에서 " + pct(x.stkrt) + "로 변동" : "";
     var d = [x.stock_code, move, x.report_resn ? "보고 사유: " + x.report_resn : ""].filter(Boolean).join(". ") + ".";
     return { h: h, d: d, href: dart(x.rcept_no) };
@@ -320,7 +323,7 @@ body{word-break:keep-all}
     SORTED.insider.forEach(function(x){ x._k = [x.corp_name, x.stock_code, x.repror, corp(x), person(x.repror)].map(norm).join("|"); });
     var merged = ((A && A.disclosures) || []).concat((F && F.disclosures) || []), seen = {};
     SORTED.firm = merged.filter(function(x){ if (seen[x.rcept_no]) return false; seen[x.rcept_no] = 1; return true; }).sort(byNo);
-    SORTED.firm.forEach(function(x){ x._k = [x.corp_name, x.stock_code, x.firm, FIRM_EN[x.firm], corp(x)].map(norm).join("|"); });
+    SORTED.firm.forEach(function(x){ x._k = [x.corp_name, x.stock_code, x.firm, FIRM_EN[x.firm], FIRM_KO[x.firm], corp(x)].map(norm).join("|"); });
     SORTED.buyback = ((B && B.entries) || []).filter(function(x){ return String(x.report_nm || "").indexOf("신탁계약") < 0; }).sort(byNo);
     SORTED.buyback.forEach(function(x){ x._k = [x.corp_name, x.stock_code, corp(x)].map(norm).join("|"); });
     var fs = {}; FIRMS = [];
@@ -371,7 +374,7 @@ body{word-break:keep-all}
   }
 
   function subnav(){
-    var opts = VIEWS[view].filters || (view === "firm" ? [["ALL", T("All", "전체")]].concat(FIRMS.map(function(f){ return [f, KO ? f : FIRM_EN[f] || f]; })) : []);
+    var opts = VIEWS[view].filters || (view === "firm" ? [["ALL", T("All", "전체")]].concat(FIRMS.map(function(f){ return [f, KO ? firmKo(f) : FIRM_EN[f] || f]; })) : []);
     $("#subnav").innerHTML = opts.map(function(o){ return '<button type="button" role="tab" data-f="' + esc(o[0]) + '" aria-selected="' + (o[0] === filter) + '">' + esc(o[1]) + '</button>'; }).join("") +
       (view === "insider" ? '<button type="button" class="all" id="all">' + T("Select all", "전체 선택") + '</button>' : "");
     [].forEach.call($("#subnav").querySelectorAll("[data-f]"), function(b){ b.onclick = function(){ filter = b.getAttribute("data-f"); subnav(); render(); }; });
