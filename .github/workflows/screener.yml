@@ -1,0 +1,49 @@
+name: 스크리너 데이터
+
+on:
+  schedule:
+    # 평일 16:20 KST (장 마감 뒤 일봉 확정)
+    - cron: '20 7 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      dart_budget:
+        description: 'DART 호출 상한 (하루 한도 2만 건을 다른 수집과 나눠 씀)'
+        type: string
+        default: '9000'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screener
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: 스크리너 데이터 생성
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          DART_BUDGET: ${{ inputs.dart_budget || '9000' }}
+        run: python build_screener.py
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/screener.json screener_cache
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "screener: data update"
+            for i in 1 2 3 4; do
+              git pull --rebase origin main && git push && break
+              sleep 7
+            done
+          fi

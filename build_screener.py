@@ -1,0 +1,561 @@
+"""
+build_screener.py - Korean Stocks 스크리너 데이터 (docs/screener.json)
+
+finviz.com 스크리너를 그대로 옮긴 영문 스크리너용 데이터. 매일 장 마감 뒤 GitHub Actions가 실행.
+
+데이터 출처 (모두 공시 또는 시세 원값, 추정치 없음)
+  - 상장사 목록, 영문명      : DART 고유번호 목록 (corpCode.xml)
+  - 시장, 업종(KSIC)          : DART 기업개황 (company.json)      한 달에 한 번 갱신
+  - 재무                      : DART 다중회사 주요계정 (fnlttMultiAcnt), 연결 우선 없으면 별도
+                                 연간 = 최근 사업보고서, 최근 = 가장 최근 분기, 반기보고서
+  - 발행주식수, 자기주식       : DART 주식의 총수 현황 (stockTotqySttus)   최근 보고서 기준
+  - 주당 현금배당금            : DART 배당에 관한 사항 (alotMatter)        최근 사업보고서 기준
+  - 최대주주 등 지분율         : DART 최대주주 현황 (hyslrSttus)            최근 보고서 기준
+  - 주가, 거래량               : Yahoo Finance 일봉 1년치 (chart API)
+  - 내부자 매수, 운용사 지분, 자사주: 이 사이트가 모은 insider.json, data.json, archive.json, buyback.json
+
+계산 기준 (화면에도 같은 설명을 둠)
+  - 시가총액 = 종가 x 보통주 발행주식총수 (자기주식 포함, 한국거래소 방식)
+  - P/E, P/S = 시가총액 / 최근 사업연도 당기순이익, 매출액 (지배주주 몫으로 나누지 않은 연결 당기순이익)
+  - P/B = 시가총액 / 최근 분기말 자본총계
+  - 최근 4분기 합산(TTM)은 4분기 단독 실적이 공시되지 않아 만들지 않음
+
+DART 호출은 보고서 기간별로 캐시(screener_cache/)에 남겨, 새 보고서가 나온 회사만 다시 부른다.
+"""
+
+import os, io, re, sys, json, time, math, zipfile, datetime as dt
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import requests
+
+DART_KEY = os.environ.get("DART_API_KEY", "")
+DART = "https://opendart.fss.or.kr/api"
+CACHE_DIR = "screener_cache"
+OUT = "docs/screener.json"
+KST = dt.timezone(dt.timedelta(hours=9))
+TODAY = dt.datetime.now(KST).date()
+DART_BUDGET = int(os.environ.get("DART_BUDGET", "9000"))   # 한 번 실행에 쓰는 DART 호출 상한 (하루 한도 2만 건을 다른 수집과 나눠 씀)
+YF_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+S = requests.Session()
+S.headers.update({"User-Agent": YF_UA})
+_calls = 0
+
+
+def log(*a):
+    print("[screener]", *a, flush=True)
+
+
+def load(name, default):
+    p = os.path.join(CACHE_DIR, name)
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def save(name, obj):
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    with open(os.path.join(CACHE_DIR, name), "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def dart(endpoint, **params):
+    """DART 호출. 한도 초과(020)면 None, 데이터 없음(013)이면 {}"""
+    global _calls
+    if _calls >= DART_BUDGET:
+        return None
+    params["crtfc_key"] = DART_KEY
+    for i in range(3):
+        try:
+            _calls += 1
+            time.sleep(0.06)
+            j = S.get(f"{DART}/{endpoint}", params=params, timeout=25).json()
+            st = j.get("status")
+            if st == "000":
+                return j
+            if st == "013":
+                return {}
+            if st == "020":
+                log("DART 호출 한도 초과, 이번 실행에서 중단")
+                globals()["_calls"] = DART_BUDGET
+                return None
+            log(f"DART {endpoint} status={st} {j.get('message')}")
+            return {}
+        except Exception as e:
+            time.sleep(1.5 * (i + 1))
+    return {}
+
+
+def num(v):
+    if v is None:
+        return None
+    s = str(v).replace(",", "").strip()
+    if s in ("", "-"):
+        return None
+    neg = s.startswith("(") and s.endswith(")")
+    s = s.strip("()")
+    try:
+        x = float(s)
+    except ValueError:
+        return None
+    return -x if neg else x
+
+
+# ── 보고서 기간 ────────────────────────────────────────────────
+def periods():
+    """(최근 사업연도, [최근 보고서 후보 (연도, 보고서코드, 이름)]) 새 것부터"""
+    y = TODAY.year
+    fy = y - 1 if TODAY >= dt.date(y, 4, 5) else y - 2
+    cands = []
+    if TODAY >= dt.date(y, 11, 20): cands.append((y, "11014", f"Q3 {y}"))
+    if TODAY >= dt.date(y, 8, 20): cands.append((y, "11012", f"H1 {y}"))
+    if TODAY >= dt.date(y, 5, 20): cands.append((y, "11013", f"Q1 {y}"))
+    cands.append((fy, "11011", f"FY{fy}"))
+    return fy, cands
+
+
+# ── 업종: KSIC 대분류(2자리) → Finviz 섹터와 영문 업종명 ─────────────
+KSIC = {
+    "01": ("Consumer Defensive", "Agriculture"), "02": ("Basic Materials", "Forestry"), "03": ("Consumer Defensive", "Fishing"),
+    "05": ("Energy", "Coal Mining"), "06": ("Energy", "Oil & Gas Extraction"), "07": ("Basic Materials", "Metal Ore Mining"),
+    "08": ("Basic Materials", "Non-Metallic Mineral Mining"),
+    "10": ("Consumer Defensive", "Food Products"), "11": ("Consumer Defensive", "Beverages"), "12": ("Consumer Defensive", "Tobacco"),
+    "13": ("Consumer Cyclical", "Textiles"), "14": ("Consumer Cyclical", "Apparel"), "15": ("Consumer Cyclical", "Leather & Footwear"),
+    "16": ("Basic Materials", "Wood Products"), "17": ("Basic Materials", "Pulp & Paper"), "18": ("Industrials", "Printing"),
+    "19": ("Energy", "Oil Refining"), "20": ("Basic Materials", "Chemicals"), "21": ("Healthcare", "Pharmaceuticals"),
+    "22": ("Basic Materials", "Rubber & Plastics"), "23": ("Basic Materials", "Building Materials"), "24": ("Basic Materials", "Steel & Metals"),
+    "25": ("Industrials", "Metal Fabrication"), "26": ("Technology", "Electronic Components"), "27": ("Technology", "Scientific & Technical Instruments"),
+    "28": ("Industrials", "Electrical Equipment"), "29": ("Industrials", "Industrial Machinery"), "30": ("Consumer Cyclical", "Auto Parts"),
+    "31": ("Industrials", "Transport Equipment"), "32": ("Consumer Cyclical", "Furnishings"), "33": ("Consumer Cyclical", "Other Manufacturing"),
+    "35": ("Utilities", "Utilities"), "36": ("Utilities", "Water Utilities"), "37": ("Industrials", "Waste Management"),
+    "38": ("Industrials", "Waste Management"), "39": ("Industrials", "Waste Management"),
+    "41": ("Industrials", "Engineering & Construction"), "42": ("Industrials", "Engineering & Construction"),
+    "45": ("Consumer Cyclical", "Auto Dealerships"), "46": ("Industrials", "Wholesale Distribution"), "47": ("Consumer Cyclical", "Retail"),
+    "49": ("Industrials", "Land Transport"), "50": ("Industrials", "Marine Shipping"), "51": ("Industrials", "Airlines"),
+    "52": ("Industrials", "Logistics"), "55": ("Consumer Cyclical", "Lodging"), "56": ("Consumer Cyclical", "Restaurants"),
+    "58": ("Communication Services", "Publishing"), "59": ("Communication Services", "Entertainment"),
+    "60": ("Communication Services", "Broadcasting"), "61": ("Communication Services", "Telecom Services"),
+    "62": ("Technology", "IT Services"), "63": ("Communication Services", "Internet Content & Information"),
+    "64": ("Financial", "Financial Services"), "65": ("Financial", "Insurance"), "66": ("Financial", "Capital Markets"),
+    "68": ("Real Estate", "Real Estate"), "70": ("Healthcare", "Research & Development"), "71": ("Industrials", "Consulting Services"),
+    "72": ("Industrials", "Engineering Services"), "73": ("Industrials", "Specialty Business Services"),
+    "74": ("Industrials", "Facility Services"), "75": ("Industrials", "Business Support Services"), "76": ("Industrials", "Rental & Leasing"),
+    "85": ("Consumer Defensive", "Education"), "86": ("Healthcare", "Healthcare Services"), "87": ("Healthcare", "Social Services"),
+    "90": ("Consumer Cyclical", "Arts & Entertainment"), "91": ("Consumer Cyclical", "Leisure & Gaming"),
+    "94": ("Industrials", "Associations"), "95": ("Consumer Cyclical", "Repair Services"), "96": ("Consumer Cyclical", "Personal Services"),
+}
+# 3자리 이상으로 더 정확히 갈리는 업종
+KSIC_FINE = [
+    ("2611", ("Technology", "Semiconductors")), ("2612", ("Technology", "Semiconductors")), ("261", ("Technology", "Semiconductors")),
+    ("263", ("Technology", "Computer Hardware")), ("264", ("Technology", "Communication Equipment")),
+    ("265", ("Technology", "Consumer Electronics")), ("2042", ("Consumer Defensive", "Household & Personal Products")),
+    ("271", ("Healthcare", "Medical Devices")), ("301", ("Consumer Cyclical", "Auto Manufacturers")),
+    ("311", ("Industrials", "Shipbuilding")), ("313", ("Industrials", "Aerospace & Defense")), ("282", ("Industrials", "Batteries")),
+    ("582", ("Technology", "Software")), ("64992", ("Industrials", "Conglomerates")), ("641", ("Financial", "Banks")),
+    ("6420", ("Financial", "Financial Holding Companies")), ("701", ("Healthcare", "Biotechnology")),
+]
+
+
+def sector_of(code, name):
+    if "기업인수목적" in (name or "") or "스팩" in (name or ""):
+        return ("Financial", "Shell Companies (SPAC)")
+    c = str(code or "")
+    for pre, v in KSIC_FINE:
+        if c.startswith(pre):
+            return v
+    return KSIC.get(c[:2], ("Industrials", "Other"))
+
+
+# ── 1. 상장사 목록 ─────────────────────────────────────────────
+def corp_list():
+    r = S.get(f"{DART}/corpCode.xml", params={"crtfc_key": DART_KEY}, timeout=90)
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    root = ET.fromstring(z.read(z.namelist()[0]))
+    out = {}
+    for el in root.iter("list"):
+        sc = (el.findtext("stock_code") or "").strip()
+        if sc:
+            out[(el.findtext("corp_code") or "").strip()] = {
+                "stock": sc, "ko": (el.findtext("corp_name") or "").strip(), "en": (el.findtext("corp_eng_name") or "").strip()}
+    log(f"상장 종목코드가 있는 회사 {len(out)}곳")
+    return out
+
+
+def company_info(corps):
+    """시장 구분과 업종. 30일마다 갱신"""
+    info = load("company.json", {})
+    stale = (TODAY - dt.timedelta(days=30)).isoformat()
+    todo = [c for c in corps if c not in info or info[c].get("at", "") < stale]
+    log(f"기업개황 조회 {len(todo)}곳")
+    def one(c):
+        j = dart("company.json", corp_code=c)
+        if j is None:
+            return c, None
+        return c, {"cls": j.get("corp_cls", ""), "ind": j.get("induty_code", ""), "en": (j.get("corp_name_eng") or "").strip(),
+                   "acc": j.get("acc_mt", ""), "at": TODAY.isoformat()}
+    with ThreadPoolExecutor(4) as ex:
+        for c, v in ex.map(one, todo):
+            if v:
+                info[c] = v
+    save("company.json", info)
+    return info
+
+
+# ── 2. 재무 (다중회사 주요계정, 100곳씩) ─────────────────────────
+ACC = {"sales": ("매출액", "수익(매출액)", "영업수익"), "op": ("영업이익",), "pbt": ("법인세차감전",), "ni": ("당기순이익",),
+       "assets": ("자산총계",), "liab": ("부채총계",), "equity": ("자본총계",), "ca": ("유동자산",), "cl": ("유동부채",)}
+
+
+def parse_multi(rows):
+    """회사별로 {연결/별도: {항목: {th, fr, bf, th_add, fr_add}}}"""
+    out = {}
+    for r in rows:
+        c, fs = r.get("corp_code"), r.get("fs_div")
+        nm = (r.get("account_nm") or "").replace(" ", "")
+        for key, names in ACC.items():
+            if any(nm.startswith(n.replace(" ", "")) for n in names):
+                d = out.setdefault(c, {}).setdefault(fs, {})
+                if key not in d:
+                    d[key] = {"th": num(r.get("thstrm_amount")), "fr": num(r.get("frmtrm_amount")), "bf": num(r.get("bfefrmtrm_amount")),
+                              "th_add": num(r.get("thstrm_add_amount")), "fr_add": num(r.get("frmtrm_add_amount"))}
+                break
+    return out
+
+
+def financials(codes, year, rcode):
+    """보고서 하나(연도, 보고서코드)의 주요계정. 이미 받은 회사는 캐시"""
+    name = f"fin_{year}_{rcode}.json"
+    cache = load(name, {})
+    todo = [c for c in codes if c not in cache]
+    for i in range(0, len(todo), 100):
+        chunk = todo[i:i + 100]
+        j = dart("fnlttMultiAcnt.json", corp_code=",".join(chunk), bsns_year=str(year), reprt_code=rcode)
+        if j is None:
+            break
+        got = parse_multi(j.get("list", []) or [])
+        for c in chunk:
+            cache[c] = got.get(c, {})     # 빈 dict = 아직 제출 전, 다음 실행에서 다시 보지 않도록 날짜를 남김
+            if not got.get(c):
+                cache[c] = {"_empty": TODAY.isoformat()}
+    # 제출 전이라 비어 있던 회사는 3일 지나면 다시 조회
+    for c, v in list(cache.items()):
+        if v.get("_empty") and v["_empty"] < (TODAY - dt.timedelta(days=3)).isoformat():
+            del cache[c]
+    save(name, cache)
+    return cache
+
+
+def pick_fs(d):
+    if not d or d.get("_empty"):
+        return None, None
+    if d.get("CFS"):
+        return d["CFS"], "CFS"
+    if d.get("OFS"):
+        return d["OFS"], "OFS"
+    return None, None
+
+
+# ── 3. 회사별 조회 (발행주식수, 배당, 최대주주) ─────────────────────
+def per_company(endpoint, name, codes, year, rcode, parse):
+    fname = f"{name}_{year}_{rcode}.json"
+    cache = load(fname, {})
+    todo = [c for c in codes if c not in cache]
+    log(f"{endpoint} {year} {rcode}: 조회 {len(todo)}곳")
+    def one(c):
+        j = dart(endpoint, corp_code=c, bsns_year=str(year), reprt_code=rcode)
+        if j is None:
+            return c, None
+        return c, parse(j.get("list", []) or [])
+    with ThreadPoolExecutor(4) as ex:
+        for c, v in ex.map(one, todo):
+            if v is not None:
+                cache[c] = v
+    save(fname, cache)
+    return cache
+
+
+def parse_shares(rows):
+    for r in rows:
+        if (r.get("se") or "").strip() in ("보통주",):
+            return {"issued": num(r.get("istc_totqy")), "treasury": num(r.get("tesstk_co")), "float": num(r.get("distb_stock_co"))}
+    return {}
+
+
+def parse_div(rows):
+    for r in rows:
+        se = (r.get("se") or "").replace(" ", "")
+        if se.startswith("주당현금배당금") and (r.get("stock_knd") or "").strip() in ("보통주", ""):
+            return {"dps": num(r.get("thstrm")), "dps_prev": num(r.get("frmtrm"))}
+    return {"dps": None}
+
+
+def parse_holder(rows):
+    tot = None
+    for r in rows:
+        if (r.get("nm") or "").strip() == "계" and "보통" in (r.get("stock_knd") or ""):
+            tot = num(r.get("trmend_posesn_stock_qota_rt"))
+    if tot is None:
+        s = [num(r.get("trmend_posesn_stock_qota_rt")) for r in rows if "보통" in (r.get("stock_knd") or "") and (r.get("nm") or "").strip() != "계"]
+        s = [x for x in s if x is not None]
+        tot = round(sum(s), 2) if s else None
+    return {"pct": tot}
+
+
+# ── 4. 시세 (Yahoo 일봉 1년) ─────────────────────────────────────
+def yahoo(sym):
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
+    for i in range(4):
+        try:
+            r = S.get(url, params={"range": "1y", "interval": "1d", "includePrePost": "false"}, timeout=20)
+            if r.status_code == 404:
+                return None
+            if r.status_code == 429:
+                time.sleep(4 * (i + 1)); continue
+            j = r.json()["chart"]["result"][0]
+            q = j["indicators"]["quote"][0]
+            rows = [(t, o, h, l, c, v) for t, o, h, l, c, v in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]) if c]
+            return rows
+        except Exception:
+            time.sleep(1.5 * (i + 1))
+    return None
+
+
+def technicals(rows, bench=None):
+    if not rows or len(rows) < 2:
+        return {}
+    closes = [r[4] for r in rows]
+    c, p = closes[-1], closes[-2]
+    t, o, h, l, _, v = rows[-1]
+    out = {"price": c, "chg": (c / p - 1) * 100, "vol": v or 0, "open_chg": (c / o - 1) * 100 if o else None,
+           "gap": (o / p - 1) * 100 if o else None}
+    def perf(n):
+        return (c / closes[-1 - n] - 1) * 100 if len(closes) > n else None
+    out.update({"pw": perf(5), "pm": perf(21), "pq": perf(63), "ph": perf(126), "py": (c / closes[0] - 1) * 100 if len(closes) > 240 else None})
+    y0 = dt.datetime.fromtimestamp(t, KST).year
+    prev_year = [r[4] for r in rows if dt.datetime.fromtimestamp(r[0], KST).year < y0]
+    out["pytd"] = (c / prev_year[-1] - 1) * 100 if prev_year else None
+    vols = [r[5] or 0 for r in rows[-63:]]
+    out["avgvol"] = sum(vols) / len(vols) if vols else None
+    out["relvol"] = (v / out["avgvol"]) if out["avgvol"] else None
+    for n, k in ((20, "sma20"), (50, "sma50"), (200, "sma200")):
+        out[k] = (c / (sum(closes[-n:]) / n) - 1) * 100 if len(closes) >= n else None
+    hi, lo = max(r[2] or r[4] for r in rows), min(r[3] or r[4] for r in rows)
+    out["hi52"], out["lo52"] = (c / hi - 1) * 100, (c / lo - 1) * 100
+    # RSI 14 (Wilder)
+    if len(closes) > 15:
+        g = [max(closes[i] - closes[i - 1], 0) for i in range(1, len(closes))]
+        d = [max(closes[i - 1] - closes[i], 0) for i in range(1, len(closes))]
+        ag, ad = sum(g[:14]) / 14, sum(d[:14]) / 14
+        for i in range(14, len(g)):
+            ag, ad = (ag * 13 + g[i]) / 14, (ad * 13 + d[i]) / 14
+        out["rsi"] = 100 if ad == 0 else 100 - 100 / (1 + ag / ad)
+    # ATR 14, 변동성 (하루 고저 폭의 평균, %)
+    trs = []
+    for i in range(1, len(rows)):
+        hh, ll, pc = rows[i][2] or rows[i][4], rows[i][3] or rows[i][4], rows[i - 1][4]
+        trs.append(max(hh - ll, abs(hh - pc), abs(ll - pc)))
+    out["atr"] = sum(trs[-14:]) / min(14, len(trs)) if trs else None
+    rng = [((r[2] or r[4]) - (r[3] or r[4])) / r[4] * 100 for r in rows]
+    out["volw"], out["volm"] = sum(rng[-5:]) / len(rng[-5:]), sum(rng[-21:]) / len(rng[-21:])
+    # 베타: 최근 1년 일간 수익률, 같은 시장 지수 대비
+    if bench and len(rows) > 120:
+        bm = {dt.datetime.fromtimestamp(r[0], KST).date(): r[4] for r in bench}
+        pts = [(dt.datetime.fromtimestamp(r[0], KST).date(), r[4]) for r in rows]
+        pairs = [(pts[i][1] / pts[i - 1][1] - 1, bm[pts[i][0]] / bm[pts[i - 1][0]] - 1)
+                 for i in range(1, len(pts)) if pts[i][0] in bm and pts[i - 1][0] in bm]
+        if len(pairs) > 100:
+            mx, my = sum(p[1] for p in pairs) / len(pairs), sum(p[0] for p in pairs) / len(pairs)
+            cov = sum((p[1] - mx) * (p[0] - my) for p in pairs)
+            var = sum((p[1] - mx) ** 2 for p in pairs)
+            out["beta"] = cov / var if var else None
+    return out
+
+
+# ── 5. 이 사이트의 공시 신호 ───────────────────────────────────────
+def site_signals():
+    """회사 고유번호(corp_code)별 내부자 매수, 운용사 보유, 자사주 신호"""
+    def rj(p):
+        try:
+            with open(p, encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+    def day(v):
+        v = str(v or "")[:10].replace("-", "")
+        return f"{v[:4]}-{v[4:6]}-{v[6:8]}" if len(v) >= 8 else ""
+    d30, d90 = (TODAY - dt.timedelta(days=30)).isoformat(), (TODAY - dt.timedelta(days=90)).isoformat()
+    sig = {}
+    new = lambda: {"i30": set(), "i90": set(), "sh90": 0}
+    for x in (rj("docs/insider.json").get("disclosures") or []):
+        c, d = x.get("corp_code"), day(x.get("rcept_dt"))
+        if not c or d < d90:
+            continue
+        s = sig.setdefault(c, new())
+        s["i90"].add(x.get("repror"))
+        s["sh90"] += num(x.get("irds_cnt")) or 0
+        if d >= d30:
+            s["i30"].add(x.get("repror"))
+    latest = {}
+    for src in ("docs/archive.json", "docs/data.json"):
+        for x in (rj(src).get("disclosures") or []):
+            k = (x.get("corp_code"), x.get("firm"))
+            if k[0] and (k not in latest or x.get("rcept_no", "") > latest[k].get("rcept_no", "")):
+                latest[k] = x
+    for (c, firm), x in latest.items():
+        st = num(x.get("stkrt"))
+        if st and st > 0:
+            sig.setdefault(c, new()).setdefault("funds", []).append([firm, st])
+    for x in (rj("docs/buyback.json").get("entries") or []):
+        c, d = x.get("corp_code"), day(x.get("rcept_dt"))
+        if not c or d < d90 or "신탁" in (x.get("report_nm") or ""):
+            continue
+        s = sig.setdefault(c, new())
+        if x.get("type") == "취득":
+            amt = num(x.get("amount_common")) or 0
+            if amt < 1e15:     # 원문 숫자가 붙어 들어간 비정상 금액은 제외
+                s["bb90"] = s.get("bb90", 0) + amt
+        elif x.get("type") == "소각":
+            s["cx90"] = 1
+    return sig
+
+
+# ── 조립 ─────────────────────────────────────────────────────────
+FIELDS = ["t", "name", "ko", "x", "sec", "ind", "mcap", "mcap_usd", "price", "chg", "vol", "avgvol", "relvol",
+          "pe", "ps", "pb", "dy", "roe", "roa", "om", "nm", "cur", "le", "sg", "nig", "sg3", "sg_ytd", "opg_ytd",
+          "sales", "op", "ni", "eq", "fs",
+          "shs", "tsy", "hold", "i30", "i90", "ish90", "funds", "bb90", "cx90",
+          "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg"]
+
+
+def rnd(v, n=2):
+    if v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v))):
+        return None
+    return round(v, n)
+
+
+def main():
+    if not DART_KEY:
+        sys.exit("DART_API_KEY 없음")
+    fy, cands = periods()
+    corps = corp_list()
+    info = company_info(list(corps))
+    listed = {c: v for c, v in corps.items() if info.get(c, {}).get("cls") in ("Y", "K")}
+    codes = sorted(listed)
+    log(f"코스피, 코스닥 상장사 {len(codes)}곳 / 사업연도 FY{fy} / 최근 보고서 후보 {[x[2] for x in cands]}")
+
+    annual = financials(codes, fy, "11011")
+    recent = {}   # 회사별 가장 최근 보고서의 재무
+    recent_label = {}
+    for y, rc, label in cands:
+        if rc == "11011":
+            src = annual
+        else:
+            src = financials(codes, y, rc)
+        for c in codes:
+            if c not in recent and pick_fs(src.get(c))[0]:
+                recent[c], recent_label[c] = src[c], (y, rc, label)
+    # 최근 보고서 기준 발행주식수, 최대주주 (그 보고서를 낸 회사만)
+    by_period = {}
+    for c, (y, rc, label) in recent_label.items():
+        by_period.setdefault((y, rc), []).append(c)
+    shares, holder = {}, {}
+    for (y, rc), cs in by_period.items():
+        shares.update(per_company("stockTotqySttus.json", "shares", cs, y, rc, parse_shares))
+        holder.update(per_company("hyslrSttus.json", "holder", cs, y, rc, parse_holder))
+    divs = per_company("alotMatter.json", "div", codes, fy, "11011", parse_div)
+    log(f"DART 호출 {_calls}건")
+
+    # 시세
+    try:
+        with open("docs/market.json", encoding="utf-8") as f:
+            fx = (json.load(f).get("quotes", {}).get("USD/KRW") or {}).get("price")
+    except Exception:
+        fx = None
+    bench = {"Y": yahoo("^KS11"), "K": yahoo("^KQ11")}
+    syms = {c: listed[c]["stock"] + (".KS" if info[c]["cls"] == "Y" else ".KQ") for c in codes}
+    tech = {}
+    t0 = time.time()
+    with ThreadPoolExecutor(6) as ex:
+        futs = {ex.submit(yahoo, s): c for c, s in syms.items()}
+        for f in as_completed(futs):
+            c = futs[f]
+            rows = f.result()
+            if rows:
+                tech[c] = technicals(rows, bench.get(info[c]["cls"]))
+    log(f"시세 {len(tech)}/{len(codes)}곳, {time.time() - t0:.0f}초")
+
+    sig = site_signals()
+    out_rows = []
+    for c in codes:
+        tc = tech.get(c)
+        if not tc or not tc.get("price"):
+            continue      # 시세가 없으면 거래정지 또는 상장폐지로 보고 뺌
+        v, ifo = listed[c], info[c]
+        sec, ind = sector_of(ifo.get("ind"), v["ko"])
+        a, afs = pick_fs(annual.get(c))
+        r, rfs = pick_fs(recent.get(c))
+        g = lambda d, k, f="th": (d or {}).get(k, {}).get(f) if d else None
+        sh = shares.get(c) or {}
+        issued = sh.get("issued")
+        price = tc["price"]
+        mcap = price * issued if issued else None
+        sales, op, ni = g(a, "sales"), g(a, "op"), g(a, "ni")
+        eq, assets, liab = g(r, "equity"), g(r, "assets"), g(r, "liab")
+        ca, cl = g(r, "ca"), g(r, "cl")
+        def ratio(x, y):
+            return x / y if (x is not None and y) else None
+        def growth(x, y):
+            return (x / y - 1) * 100 if (x is not None and y and y > 0) else None
+        rl = recent_label.get(c)
+        ytd_sales = ytd_op = None
+        if r and rl and rl[1] != "11011":
+            th = lambda k: g(r, k, "th_add") if g(r, k, "th_add") is not None else g(r, k, "th")
+            fr = lambda k: g(r, k, "fr_add") if g(r, k, "fr_add") is not None else g(r, k, "fr")
+            ytd_sales, ytd_op = growth(th("sales"), fr("sales")), growth(th("op"), fr("op"))
+        s3 = g(a, "sales", "bf")
+        dps = (divs.get(c) or {}).get("dps")
+        sg = sig.get(c, {})
+        row = {
+            "t": v["stock"], "name": ifo.get("en") or v["en"] or v["ko"], "ko": v["ko"], "x": "KOSPI" if ifo["cls"] == "Y" else "KOSDAQ",
+            "sec": sec, "ind": ind, "mcap": mcap, "mcap_usd": mcap / fx if (mcap and fx) else None,
+            "price": price, "chg": tc.get("chg"), "vol": tc.get("vol"), "avgvol": tc.get("avgvol"), "relvol": tc.get("relvol"),
+            "pe": ratio(mcap, ni) if (ni and ni > 0) else None, "ps": ratio(mcap, sales) if (sales and sales > 0) else None,
+            "pb": ratio(mcap, eq) if (eq and eq > 0) else None, "dy": (dps / price * 100) if (dps and price) else None,
+            "roe": ratio(ni, eq) * 100 if (ni is not None and eq and eq > 0) else None,
+            "roa": ratio(ni, assets) * 100 if (ni is not None and assets) else None,
+            "om": ratio(op, sales) * 100 if (op is not None and sales and sales > 0) else None,
+            "nm": ratio(ni, sales) * 100 if (ni is not None and sales and sales > 0) else None,
+            "cur": ratio(ca, cl), "le": ratio(liab, eq) if (eq and eq > 0) else None,
+            "sg": growth(sales, g(a, "sales", "fr")), "nig": growth(ni, g(a, "ni", "fr")),
+            "sg3": ((sales / s3) ** 0.5 - 1) * 100 if (sales and s3 and s3 > 0 and sales > 0) else None,
+            "sg_ytd": ytd_sales, "opg_ytd": ytd_op,
+            "sales": sales, "op": op, "ni": ni, "eq": eq, "fs": afs or rfs,
+            "shs": issued, "tsy": ratio(sh.get("treasury"), issued) * 100 if (sh.get("treasury") is not None and issued) else None,
+            "hold": (holder.get(c) or {}).get("pct"),
+            "i30": len(sg.get("i30", ())), "i90": len(sg.get("i90", ())), "ish90": sg.get("sh90", 0),
+            "funds": sorted(sg.get("funds", []), key=lambda f: -f[1]), "bb90": sg.get("bb90", 0), "cx90": sg.get("cx90", 0),
+        }
+        for k in ("pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg"):
+            row[k] = tc.get(k)
+        out_rows.append([rnd(row[k]) if isinstance(row[k], float) else row[k] for k in FIELDS])
+
+    # 최근 보고서 이름 (가장 많은 회사가 쓰는 것)
+    cnt = {}
+    for c, (y, rc, label) in recent_label.items():
+        cnt[label] = cnt.get(label, 0) + 1
+    meta = {"updated": dt.datetime.now(KST).isoformat(timespec="minutes"), "fy": fy,
+            "recent": max(cnt, key=cnt.get) if cnt else None, "fx": fx, "count": len(out_rows), "fields": FIELDS}
+    os.makedirs("docs", exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump({"meta": meta, "rows": out_rows}, f, ensure_ascii=False, separators=(",", ":"))
+    log(f"저장 {OUT}: {len(out_rows)}종목, DART 호출 {_calls}건")
+    # 확인용 표본
+    for t in ("005930", "000660", "035420", "204620"):
+        for rr in out_rows:
+            if rr[0] == t:
+                log("표본", json.dumps(dict(zip(FIELDS, rr)), ensure_ascii=False)[:900])
+
+
+if __name__ == "__main__":
+    main()
