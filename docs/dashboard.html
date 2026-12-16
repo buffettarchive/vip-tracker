@@ -318,7 +318,9 @@ body.sweeping{user-select:none}
     SORTED.buyback = ((B && B.entries) || []).filter(function(x){ return String(x.report_nm || "").indexOf("신탁계약") < 0; }).sort(byNo);
     SORTED.buyback.forEach(function(x){ x._k = [x.corp_name, x.stock_code, corp(x)].map(norm).join("|"); });
     var fs = {}; FIRMS = [];
-    ((A && A.firms) || []).concat((F && F.firms) || []).forEach(function(f){ if (!fs[f]){ fs[f] = 1; FIRMS.push(f); } });
+    // A tab only for managers with at least one filing; tracked activists below 5% stay hidden until they file
+    var has = {}; SORTED.firm.forEach(function(x){ has[x.firm] = 1; });
+    ((A && A.firms) || []).concat((F && F.firms) || []).forEach(function(f){ if (!fs[f] && has[f]){ fs[f] = 1; FIRMS.push(f); } });
   }
 
   function filtered(){
