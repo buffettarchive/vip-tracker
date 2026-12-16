@@ -177,7 +177,7 @@ body{word-break:keep-all}
   function T(en, ko){ return KO ? ko : en; }
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  var FIRM_EN = {"브이아이피자산운용":"VIP Asset Management","얼라인파트너스자산운용":"Align Partners","라이프자산운용":"Life Asset Management","에셋플러스자산운용":"Asset Plus","트러스톤자산운용":"Truston Asset Management","피델리티":"Fidelity","미리캐피탈":"Miri Capital","Miri":"Miri Capital"};
+  var FIRM_EN = {"브이아이피자산운용":"VIP Asset Management","얼라인파트너스자산운용":"Align Partners","라이프자산운용":"Life Asset Management","에셋플러스자산운용":"Asset Plus","트러스톤자산운용":"Truston Asset Management","피델리티":"Fidelity","미리캐피탈":"Miri Capital","Miri":"Miri Capital","Dalton":"Dalton Investments","Asset Value Investors":"Asset Value Investors"};
   var ROLE_EN = [["대표이사 회장","Chairman and CEO"],["대표이사 사장","President and CEO"],["대표이사","CEO"],["부회장","Vice Chairman"],["회장","Chairman"],["사장","President"],["부사장","Executive Vice President"],["전무이사","Senior Managing Director"],["전무","Senior Managing Director"],["상무이사","Managing Director"],["상무대우","Managing Director"],["상무","Managing Director"],["사내이사","Inside Director"],["사외이사","Independent Director"],["기타비상무이사","Non-Executive Director"],["등기임원","Registered Officer"],["비등기임원","Unregistered Officer"],["이사","Director"]];
   var HOLDER_EN = {"10%이상주주":"10%+ shareholder","사실상지배주주":"Controlling shareholder"};
   var RESN_EN = [["신규","New five per cent filing"],["1% 이상 변동","Change of one per cent or more"],["1%이상 변동","Change of one per cent or more"],["보유 목적 변경","Change of purpose"],["보유목적변경","Change of purpose"]];
@@ -280,7 +280,7 @@ body{word-break:keep-all}
 
   // Korean headlines, in the style of Korean wire filing briefs
   var MK_KO = {KOSPI:"코스피", KOSDAQ:"코스닥", Y:"코스피", K:"코스닥"};
-  var FIRM_KO = {"Miri":"미리캐피탈"};
+  var FIRM_KO = {"Miri":"미리캐피탈", "Dalton":"달튼인베스트먼트", "Asset Value Investors":"에셋밸류인베스터스"};
   function firmKo(f){ return FIRM_KO[f] || f; }
   function trim0(v){ return String(v).replace(/\.0$/, ""); }
   function won(a){ return !a ? "" : a >= 1e12 ? trim0((a/1e12).toFixed(1)) + "조 원" : a >= 1e9 ? Math.round(a/1e8).toLocaleString("ko-KR") + "억 원" : a >= 1e8 ? trim0((a/1e8).toFixed(1)) + "억 원" : Math.round(a/1e4).toLocaleString("ko-KR") + "만 원"; }

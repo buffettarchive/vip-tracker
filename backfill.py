@@ -30,6 +30,8 @@ WATCH_FIRMS = [
     "미리캐피탈",
     "Orbis",
     "Pzena",
+    "Dalton",
+    "Asset Value Investors",
 ]
 
 BACKFILL_DAYS = 365
@@ -54,7 +56,8 @@ def dart(endpoint, **params):
     return {"status": "999", "list": []}
 
 
-FIRM_ALIAS = {"FIL": "피델리티", "미리": "미리캐피탈", "Miri": "미리캐피탈", "오비스": "Orbis", "Orbis": "Orbis", "Pzena": "Pzena"}
+FIRM_ALIAS = {"FIL": "피델리티", "미리": "미리캐피탈", "Miri": "미리캐피탈", "오비스": "Orbis", "Orbis": "Orbis", "Pzena": "Pzena",
+              "Dalton": "Dalton", "달튼": "Dalton", "에셋밸류": "Asset Value Investors", "AssetValueInvestors": "Asset Value Investors"}
 
 def firm_in(name):
     if not name:

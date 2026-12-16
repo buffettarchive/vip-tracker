@@ -1,6 +1,9 @@
 """
 fetch_vip.py  (v9, Dalton 추가 및 운용사별 백필 수정)
 ─────────────────────────────────────────────────────────────
+v10 변경 (2026-12-17):
+- Asset Value Investors(에셋밸류인베스터스) 추적 추가
+
 v9 변경:
 - Dalton Investments(달튼 인베스트먼트) 추적 추가
 - --firm 옵션이 실제로 해당 운용사만 수집하도록 수정 (이전에는 무시됨)
@@ -40,6 +43,7 @@ WATCH_FIRMS = [
     "Orbis",
     "Pzena",
     "Dalton",
+    "Asset Value Investors",   # 영국 Asset Value Investors Limited (DART 제출인명 에셋밸류인베스터스리미티드), 2026-12 글로벌텍스프리 신규 5%
 ]
 
 SCAN_DAYS = 3
@@ -66,7 +70,8 @@ def dart(endpoint, **params):
 
 # FIL Limited, FIL Investment Management 등은 피델리티 계열
 FIRM_ALIAS = {"FIL": "피델리티", "미리": "미리캐피탈", "Miri": "미리캐피탈", "오비스": "Orbis", "Orbis": "Orbis", "Pzena": "Pzena",
-              "Dalton": "Dalton", "달튼": "Dalton"}
+              "Dalton": "Dalton", "달튼": "Dalton",
+              "에셋밸류": "Asset Value Investors", "AssetValueInvestors": "Asset Value Investors"}
 
 def firm_in(name):
     if not name:
