@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T17:59+09:00",
+  "updated_at": "2026-12-17T06:19+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -11,7 +11,8 @@
     "미리캐피탈",
     "Orbis",
     "Pzena",
-    "Dalton"
+    "Dalton",
+    "Asset Value Investors"
   ],
   "last_seen": "20261216000466",
   "disclosures": [
@@ -89,6 +90,21 @@
       "purpose": "단순투자",
       "report_nm": "주식등의대량보유상황보고서(약식)",
       "kind": "매도"
+    },
+    {
+      "rcept_no": "20261210000515",
+      "rcept_dt": "2026-12-10",
+      "firm": "Asset Value Investors",
+      "corp_name": "글로벌텍스프리",
+      "stock_code": "204620",
+      "corp_code": "01042711",
+      "stkrt": "5.15",
+      "stkrt_prev": "",
+      "stkqy": "3623100",
+      "report_resn": "장내매수",
+      "purpose": "일반투자",
+      "report_nm": "주식등의대량보유상황보고서(약식)",
+      "kind": "매수(신규)"
     },
     {
       "rcept_no": "20261210000402",
