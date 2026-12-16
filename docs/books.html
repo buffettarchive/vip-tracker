@@ -44,6 +44,15 @@ a{color:inherit;text-decoration:none}
 .nav-links a{color:#74767c;transition:0.2s}
 .nav-links a:hover{color:#16181d}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Owner devices: open any page once with ?internal=1 (undo with ?internal=0); GA then drops those visits
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
+  gtag('js', new Date());
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
+</script>
 </head>
 <body>
 <header style="position:sticky;top:0;z-index:100;background:rgba(248,247,244,.82);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px)">

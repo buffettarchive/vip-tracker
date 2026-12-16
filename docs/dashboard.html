@@ -18,8 +18,10 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Owner devices: open any page once with ?internal=1 (undo with ?internal=0); GA then drops those visits
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
   gtag('js', new Date());
-  gtag('config', 'G-6B17RZ2E78');
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
 </script>
 <style>
 /* Filings pages: a news wire layout, grouped by filing day, in the style of the
@@ -400,6 +402,8 @@ body.sweeping{user-select:none}
   });
   document.addEventListener("mousemove", function(e){ if (!drag) return; mouse = { x: e.clientX, y: e.clientY }; sweep(); });
   document.addEventListener("mouseup", function(){ if (!drag) return; drag = null; document.body.classList.remove("sweeping"); eatClick = true; setTimeout(function(){ eatClick = false; }, 0); });
+  // Opening a filing on DART counts as use of the wire
+  $("#wire").addEventListener("click", function(e){ var a = e.target.closest(".item>a[href]"); if (a && !eatClick) track("filing_open", { view: view, lang: "en" }); });
   // A tick, or the click that ends a sweep, never opens the filing link
   $("#wire").addEventListener("click", function(e){ if (e.target.closest(".pick") || eatClick){ e.preventDefault(); e.stopPropagation(); } }, true);
   // Keyboard: Space or Enter on a focused box
@@ -411,6 +415,7 @@ body.sweeping{user-select:none}
   function fname(x){ return ("[" + corp(x) + "] " + person(x.repror) + " " + (x.rcept_dt || "")).replace(/[~|\\/:*?"<>]/g, " ").replace(/\s+/g, " ").trim(); }
   function save(blob, name){ var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 15000); }
   function zipLib(){ return window.JSZip ? Promise.resolve(window.JSZip) : new Promise(function(ok, no){ var s = document.createElement("script"); s.src = JSZIP_SRC; s.onload = function(){ ok(window.JSZip); }; s.onerror = no; document.head.appendChild(s); }); }
+  function track(name, p){ if (window.gtag) gtag("event", name, p || {}); }
   function finish(text, keep){ var b = $("#dl"); b.textContent = text; setTimeout(function(){ busy = false; b.disabled = false; if (!keep) clearPicks(); updateDl(); }, 2200); }
   $("#dl").addEventListener("click", function(){
     if (busy || !picking) return;
@@ -429,6 +434,7 @@ body.sweeping{user-select:none}
     }
     Promise.all([worker(), worker(), worker()]).then(function(){
       var ok = ready.map(function(x, i){ return { x: x, b: res[i] }; }).filter(function(o){ return o.b; });
+      track(ok.length ? "pdf_download" : "pdf_download_failed", { filings: ready.length, saved: ok.length, lang: "en" });
       if (!ok.length){ finish("Download failed, try again", true); return; }
       if (ok.length === 1){ save(ok[0].b, fname(ok[0].x) + ".pdf"); finish("Done"); return; }
       zipLib().then(function(Z){

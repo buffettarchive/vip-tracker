@@ -18,8 +18,10 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Owner devices: open any page once with ?internal=1 (undo with ?internal=0); GA then drops those visits
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
   gtag('js', new Date());
-  gtag('config', 'G-6B17RZ2E78');
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
 </script>
 <style>
 /* Gurus: an index of investors on the left and a profile with data tables on the right,
