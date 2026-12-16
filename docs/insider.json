@@ -1,8 +1,42 @@
 {
-  "updated_at": "2026-12-16T18:25+09:00",
+  "updated_at": "2026-12-16T18:30+09:00",
   "market": "KOSPI+KOSDAQ",
   "last_seen": "20261215000257",
   "disclosures": [
+    {
+      "rcept_no": "20261216000347",
+      "rcept_dt": "2026-12-16",
+      "corp_name": "한솔홀딩스",
+      "stock_code": "004150",
+      "market": "KOSPI",
+      "corp_code": "00171636",
+      "repror": "조성민",
+      "ofcps": "부사장",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "1,156",
+      "total_cnt": "1,693,307",
+      "irds_rate": "0.01",
+      "hold_rate": "4.13",
+      "method": "장내매수"
+    },
+    {
+      "rcept_no": "20261216000332",
+      "rcept_dt": "2026-12-16",
+      "corp_name": "애드바이오텍",
+      "stock_code": "179530",
+      "market": "KOSDAQ",
+      "corp_code": "01022902",
+      "repror": "비케이파트너스투자조합1호",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "53,866",
+      "total_cnt": "9,449,503",
+      "irds_rate": "-4.5",
+      "hold_rate": "30.36",
+      "method": "장내매수"
+    },
     {
       "rcept_no": "20261216000318",
       "rcept_dt": "2026-12-16",
