@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T06:19+09:00",
+  "updated_at": "2026-12-17T06:27+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -12,7 +12,11 @@
     "Orbis",
     "Pzena",
     "Dalton",
-    "Asset Value Investors"
+    "Asset Value Investors",
+    "Palliser",
+    "Flashlight",
+    "Terton",
+    "Safkhet"
   ],
   "last_seen": "20261216000466",
   "disclosures": [
@@ -630,6 +634,21 @@
       "purpose": "단순투자",
       "report_nm": "주식등의대량보유상황보고서(약식)",
       "kind": "매수(신규)"
+    },
+    {
+      "rcept_no": "20261113001428",
+      "rcept_dt": "2026-11-13",
+      "firm": "Asset Value Investors",
+      "corp_name": "월덱스",
+      "stock_code": "101160",
+      "corp_code": "00580065",
+      "stkrt": "5.31",
+      "stkrt_prev": "4.99",
+      "stkqy": "876870",
+      "report_resn": "장내매수",
+      "purpose": "일반투자",
+      "report_nm": "주식등의대량보유상황보고서(약식)",
+      "kind": "매수"
     },
     {
       "rcept_no": "20261113000375",
