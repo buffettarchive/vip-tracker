@@ -288,7 +288,8 @@ body.sweeping{user-select:none}
   function rowFirmKo(x){
     var c = corp(x), st = x.stkrt ? pct(x.stkrt) : "", h;
     var f = firmKo(x.firm);
-    if (x.kind === "매수(신규)") h = f + ", " + c + " 지분 " + (st ? st + " " : "") + "신규 취득";
+    if (x.stkrt !== "" && parseFloat(x.stkrt) === 0) h = f + ", " + c + " 지분 전량 매도";
+    else if (x.kind === "매수(신규)") h = f + ", " + c + " 지분 " + (st ? st + " " : "") + "신규 취득";
     else if (x.kind === "매수") h = f + ", " + c + " 지분 " + (st ? st + "로 " : "") + "확대";
     else if (x.kind === "매도") h = f + ", " + c + " 지분 " + (st ? st + "로 " : "") + "축소";
     else h = f + ", " + c + " 지분 변동 보고";

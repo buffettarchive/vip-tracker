@@ -87,17 +87,29 @@
   .search{width:100%;margin-top:20px}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300&display=swap" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-/* 한국어판: 한글은 Pretendard (영문 숫자는 영문판과 같은 Crimson Pro가 있는 곳은 그대로) */
-:root{--sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--serif:'Crimson Pro','Pretendard Variable',Pretendard,serif}
+/* 한국어판: 본문 한글은 Pretendard, 영문판이 Crimson Pro Light를 쓰는 큰 제목의 한글은 Noto Serif KR Light */
+:root{--sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--serif:'Crimson Pro','Noto Serif KR',serif}
 body{word-break:keep-all}
 </style>
+<script>
+/* 기준 주소가 사이트 루트라서 #top 같은 페이지 안 링크가 영문 홈으로 가지 않도록, 같은 페이지 안에서 스크롤만 함 */
+document.addEventListener("click", function(e){
+  var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+  e.preventDefault();
+  var id = a.getAttribute("href").slice(1), t = id && document.getElementById(id);
+  if (t && t.tagName !== "BODY") t.scrollIntoView({behavior:"smooth"}); else window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
 </head>
 <body id="top">
 
 <header class="header solid">
-  <a class="brand" href="./" aria-label="Korean Stocks home"><img src="ks-logo-navy.png" alt="Korean Stocks" width="1086" height="202" /></a>
+  <a class="brand" href="ko/" aria-label="Korean Stocks 홈"><img src="ks-logo-navy.png" alt="Korean Stocks" width="1086" height="202" /></a>
   <nav class="primary" aria-label="주요 메뉴">
     <a href="ko/dashboard.html?view=insider">내부자 매수</a>
     <a href="ko/dashboard.html?view=firm">운용사 지분공시</a>
@@ -105,7 +117,7 @@ body{word-break:keep-all}
     <a href="ko/guru.html" aria-current="page">투자거장</a>
   </nav>
   <div class="secondary">
-    <a class="alert-link" href="./#about">소개</a>
+    <a class="alert-link" href="ko/#about">소개</a>
     <button class="alert-link" type="button" data-open-alerts>이메일 알림</button>
     <span class="sep" aria-hidden="true"></span>
     <div class="lang" id="lang">
@@ -155,7 +167,7 @@ body{word-break:keep-all}
 
 <footer class="footer">
   <div class="grid">
-    <a class="brand" href="./" aria-label="Korean Stocks home"><img src="ks-logo-white.png" alt="Korean Stocks" width="1086" height="202" /></a>
+    <a class="brand" href="ko/" aria-label="Korean Stocks 홈"><img src="ks-logo-white.png" alt="Korean Stocks" width="1086" height="202" /></a>
     <div>
       <h4>데이터</h4>
       <ul>
@@ -168,7 +180,7 @@ body{word-break:keep-all}
     <div>
       <h4>Korean Stocks</h4>
       <ul>
-        <li><a href="./#about">소개</a></li>
+        <li><a href="ko/#about">소개</a></li>
         <li><button type="button" data-open-alerts>이메일 알림</button></li>
       </ul>
     </div>
