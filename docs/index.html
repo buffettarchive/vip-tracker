@@ -699,11 +699,8 @@ fieldset.field{border:0}
       renderSlides(renderNews());
     }).catch(function(){});
   }
-  var el = document.querySelector(".news");
-  if ("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ io.disconnect(); loadFilings(); } }, {rootMargin:"900px 0px"});
-    io.observe(el);
-  } else { loadFilings(); }
+  // The data files are small now, so load them straight away: the news is ready before the reader scrolls to it
+  loadFilings();
 })();
 </script>
 </body>
