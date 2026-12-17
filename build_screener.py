@@ -175,7 +175,21 @@ def sector_of(code, name):
 
 # ── 1. 상장사 목록 ─────────────────────────────────────────────
 def corp_list():
-    r = S.get(f"{DART}/corpCode.xml", params={"crtfc_key": DART_KEY}, timeout=90)
+    """상장 종목코드가 있는 회사. DART에 닿지 않으면 지난번 목록을 씀"""
+    r = None
+    for i in range(3):
+        try:
+            r = S.get(f"{DART}/corpCode.xml", params={"crtfc_key": DART_KEY}, timeout=60)
+            break
+        except Exception as e:
+            log(f"고유번호 목록 실패 {i + 1}/3: {type(e).__name__}")
+            time.sleep(10)
+    if r is None:
+        cached = load("corps.json", {})
+        if not cached:
+            sys.exit("DART 고유번호 목록을 받지 못했고 캐시도 없음")
+        log(f"지난번 고유번호 목록 사용 {len(cached)}곳")
+        return cached
     z = zipfile.ZipFile(io.BytesIO(r.content))
     root = ET.fromstring(z.read(z.namelist()[0]))
     out = {}
@@ -185,6 +199,7 @@ def corp_list():
             out[(el.findtext("corp_code") or "").strip()] = {
                 "stock": sc, "ko": (el.findtext("corp_name") or "").strip(), "en": (el.findtext("corp_eng_name") or "").strip()}
     log(f"상장 종목코드가 있는 회사 {len(out)}곳")
+    save("corps.json", out)
     return out
 
 
