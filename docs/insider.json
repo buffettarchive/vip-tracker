@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T16:34+09:00",
+  "updated_at": "2026-12-17T16:56+09:00",
   "market": "KOSPI+KOSDAQ",
   "last_seen": "20261216000168",
   "done": [
@@ -45,9 +45,45 @@
     "20261217000438",
     "20261217000445",
     "20261217000453",
-    "20261217000454"
+    "20261217000454",
+    "20261217000510",
+    "20261217000522"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261217000472",
+      "rcept_dt": "2026-12-17",
+      "corp_name": "부방",
+      "stock_code": "014470",
+      "market": "KOSDAQ",
+      "corp_code": "00243067",
+      "repror": "이동건",
+      "ofcps": "회장",
+      "rgist": "등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "465,000",
+      "total_cnt": "1,498,952",
+      "irds_rate": "0.86",
+      "hold_rate": "2.79",
+      "method": "장내매수"
+    },
+    {
+      "rcept_no": "20261217000452",
+      "rcept_dt": "2026-12-17",
+      "corp_name": "오공",
+      "stock_code": "045060",
+      "market": "KOSDAQ",
+      "corp_code": "00220969",
+      "repror": "김세준",
+      "ofcps": "이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "4,296",
+      "total_cnt": "286,221",
+      "irds_rate": "0.02",
+      "hold_rate": "1.69",
+      "method": "장내매수"
+    },
     {
       "rcept_no": "20261217000429",
       "rcept_dt": "2026-12-17",
