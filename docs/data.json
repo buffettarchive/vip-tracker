@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T10:04+09:00",
+  "updated_at": "2026-12-17T10:09+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -18,8 +18,23 @@
     "Terton",
     "Safkhet"
   ],
-  "last_seen": "20261217000076",
+  "last_seen": "20261217000088",
   "disclosures": [
+    {
+      "rcept_no": "20261217000088",
+      "rcept_dt": "2026-12-17",
+      "firm": "미리캐피탈",
+      "corp_name": "매커스",
+      "stock_code": "093520",
+      "corp_code": "00596677",
+      "stkrt": "12.04",
+      "stkrt_prev": "11.73",
+      "stkqy": "1432688",
+      "report_resn": "장내매수",
+      "purpose": "",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "kind": "매수"
+    },
     {
       "rcept_no": "20261217000076",
       "rcept_dt": "2026-12-17",
@@ -27,13 +42,13 @@
       "corp_name": "지어소프트",
       "stock_code": "051160",
       "corp_code": "00389110",
-      "stkrt": "",
-      "stkrt_prev": "",
-      "stkqy": "",
-      "report_resn": "",
+      "stkrt": "18.57",
+      "stkrt_prev": "17.87",
+      "stkqy": "2327619",
+      "report_resn": "장내매수",
       "purpose": "",
       "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
-      "kind": "기타"
+      "kind": "매수"
     },
     {
       "rcept_no": "20261215000074",
