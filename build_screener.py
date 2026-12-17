@@ -556,8 +556,9 @@ def main():
             "price": price, "chg": tc.get("chg"), "vol": tc.get("vol"), "avgvol": tc.get("avgvol"), "relvol": tc.get("relvol"),
             "pe": ratio(mcap, ni) if (ni and ni > 0) else None, "ps": ratio(mcap, sales) if (sales and sales > 0) else None,
             "pb": ratio(mcap, eq) if (eq and eq > 0) else None, "dy": (dps / price * 100) if (dps and price) else None,
-            "roe": ratio(ni, eq) * 100 if (ni is not None and eq and eq > 0) else None,
-            "roa": ratio(ni, assets) * 100 if (ni is not None and assets) else None,
+            # ROE, ROA: 같은 사업연도 순이익과 그해 말 자본, 자산 (기간을 섞지 않음)
+            "roe": ratio(ni, g(a, "equity")) * 100 if (ni is not None and g(a, "equity") and g(a, "equity") > 0) else None,
+            "roa": ratio(ni, g(a, "assets")) * 100 if (ni is not None and g(a, "assets")) else None,
             "om": ratio(op, sales) * 100 if (op is not None and sales and sales > 0) else None,
             "nm": ratio(ni, sales) * 100 if (ni is not None and sales and sales > 0) else None,
             "cur": ratio(ca, cl), "le": ratio(liab, eq) if (eq and eq > 0) else None,
