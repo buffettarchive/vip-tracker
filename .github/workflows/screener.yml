@@ -10,6 +10,10 @@ on:
         description: 'DART 호출 상한 (하루 한도 2만 건을 다른 수집과 나눠 씀)'
         type: string
         default: '9000'
+      dart_minutes:
+        description: 'DART 단계 최대 시간(분)'
+        type: string
+        default: '70'
 
 permissions:
   contents: write
@@ -21,7 +25,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 140
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,10 +33,11 @@ jobs:
           python-version: '3.12'
       - run: pip install requests
       - name: 스크리너 데이터 생성
-        timeout-minutes: 110
+        timeout-minutes: 125
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DART_BUDGET: ${{ inputs.dart_budget || '9000' }}
+          DART_MINUTES: ${{ inputs.dart_minutes || '70' }}
         run: python build_screener.py
       - name: 커밋 & 푸시 (중간에 멈춰도 캐시는 남김)
         if: always()
