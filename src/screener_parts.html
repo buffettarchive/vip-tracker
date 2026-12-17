@@ -237,7 +237,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
         return k.indexOf("sma") === 0 || k === "hi52" || k === "lo52" ? pc(r[k]) : pn(r[k]);
       case "vol": case "avgvol": case "shs": case "ish90": return r[k] == null ? "-" : big(r[k]);
       case "sales": case "op": case "ni": case "eq": return krwbn(r[k]);
-      case "bb90": return r.bb90 ? krwbn(r.bb90) : "-";
+      case "bb90": return r.bb90 ? (r.bb90 < 1e10 ? f2(r.bb90 / 1e9) : krwbn(r.bb90)) : "-";
       case "i30": case "i90": return r[k] ? String(r[k]) : "-";
       case "funds": return r.funds && r.funds.length ? esc(r.funds.map(function(f){ return firm(f[0]) + " " + f[1].toFixed(2) + "%"; }).join(", ")) : "-";
       default: return r[k] == null ? "-" : f2(r[k]);
@@ -391,14 +391,15 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   }
 
   function notes(){
-    var up = META.updated ? new Date(META.updated) : null;
+    var up = META.updated ? new Date(META.updated) : null, ad = META.asof ? new Date(META.asof + "T00:00:00+09:00") : up;
+    var dstr = function(d){ return d.toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Seoul"}); };
     $("#dek").textContent = "All " + META.count.toLocaleString("en-US") + " KOSPI and KOSDAQ stocks, filtered the way Finviz filters US stocks, with filters built on Korean insider, fund and buyback filings." +
-      (up ? " Prices as of the close on " + up.toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"}) + "." : "");
+      (META.intraday && up ? " Prices as of " + up.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit", timeZone:"Asia/Seoul"}) + " Seoul time on " + dstr(up) + ", during trading." : ad ? " Prices as of the close on " + dstr(ad) + "." : "");
     $("#notes").innerHTML = [
       "Sources: financial statements, share counts, dividends and largest shareholder stakes are taken as filed on DART. Prices and volumes are daily closes from Yahoo Finance. Insider buying, fund holdings and buybacks come from the filings collected on this site.",
       "P/E, P/S, dividend yield, margins, ROE, ROA and full year growth use FY" + META.fy + " annual reports. Equity, liabilities and current ratio use each company's latest report (mostly " + (META.recent || "the latest quarter") + "), and YTD growth compares that report's year to date figures with the same period a year earlier. Consolidated statements are used where filed, otherwise separate statements.",
       "Market cap is the closing price times common shares issued, treasury shares included, as the Korea Exchange calculates it. Dollar values use USD/KRW " + (META.fx ? f2(META.fx) : "-") + ". Net income is before minority interests. Trailing twelve month figures are not shown because DART periodic reports carry no separate fourth quarter.",
-      "Sector and industry follow the Korean Standard Industrial Classification code each company files with DART, so a company is grouped by its main registered business. Largest Holder is the combined stake of the largest shareholder and related parties. Beta is measured against the KOSPI or KOSDAQ index on daily returns over the past year. Volatility is the average daily high to low range."
+      "Sector and industry follow the Korean Standard Industrial Classification code each company files with DART, so a company is grouped by its main registered business. Stocks suspended from trading for the last ten sessions are left out. Companies that report in a currency other than the won are shown without financial ratios, and so is any company whose filed share count gives a market cap above one hundred times its equity, which points to an error in the filing. Fund Holders lists managers whose latest filing shows five per cent or more. Largest Holder is the combined stake of the largest shareholder and related parties. Beta is measured against the KOSPI or KOSDAQ index on daily returns over the past year. Volatility is the average daily high to low range."
     ].map(function(t){ return "<p>" + esc(t) + "</p>"; }).join("");
   }
 
