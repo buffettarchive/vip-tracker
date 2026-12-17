@@ -34,7 +34,9 @@ CACHE_DIR = "screener_cache"
 OUT = "docs/screener.json"
 KST = dt.timezone(dt.timedelta(hours=9))
 TODAY = dt.datetime.now(KST).date()
-DART_BUDGET = int(os.environ.get("DART_BUDGET", "9000"))   # 한 번 실행에 쓰는 DART 호출 상한 (하루 한도 2만 건을 다른 수집과 나눠 씀)
+# price 모드: DART는 부르지 않고 캐시된 재무, 배당, 지분만 써서 시세와 시세 연동 지표(시총, PER, PBR, 배당수익률, 기술지표)만 새로 계산
+PRICE_ONLY = os.environ.get("SCREENER_MODE", "full") == "price"
+DART_BUDGET = 0 if PRICE_ONLY else int(os.environ.get("DART_BUDGET", "9000"))   # 한 번 실행에 쓰는 DART 호출 상한 (하루 한도 2만 건을 다른 수집과 나눠 씀)
 YF_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 T0 = time.time()
@@ -176,6 +178,10 @@ def sector_of(code, name):
 # ── 1. 상장사 목록 ─────────────────────────────────────────────
 def corp_list():
     """상장 종목코드가 있는 회사. DART에 닿지 않으면 지난번 목록을 씀"""
+    if PRICE_ONLY:
+        cached = load("corps.json", {})
+        if cached:
+            return cached
     r = None
     for i in range(3):
         try:
@@ -208,6 +214,8 @@ def company_info(corps):
     info = load("company.json", {})
     stale = (TODAY - dt.timedelta(days=30)).isoformat()
     todo = [c for c in corps if c not in info or not info[c].get("cls") or info[c].get("at", "") < stale]
+    if PRICE_ONLY:
+        return info
     log(f"기업개황 조회 {len(todo)}곳")
     def one(c):
         j = dart("company.json", corp_code=c)
@@ -251,7 +259,7 @@ def financials(codes, year, rcode):
     """보고서 하나(연도, 보고서코드)의 주요계정. 이미 받은 회사는 캐시"""
     name = f"fin3_{year}_{rcode}.json"     # fin3: 통화 단위를 함께 저장 (달러로 보고하는 상장사를 걸러내기 위해)
     cache = load(name, {})
-    todo = [c for c in codes if c not in cache]
+    todo = [] if PRICE_ONLY else [c for c in codes if c not in cache]
     for i in range(0, len(todo), 20):
         chunk = todo[i:i + 20]
         j = dart("fnlttMultiAcnt.json", corp_code=",".join(chunk), bsns_year=str(year), reprt_code=rcode)
@@ -264,6 +272,8 @@ def financials(codes, year, rcode):
             cache[c] = got.get(c, {})     # 빈 dict = 아직 제출 전, 다음 실행에서 다시 보지 않도록 날짜를 남김
             if not got.get(c):
                 cache[c] = {"_empty": TODAY.isoformat()}
+    if PRICE_ONLY:
+        return cache
     # 제출 전이라 비어 있던 회사는 3일 지나면 다시 조회
     for c, v in list(cache.items()):
         if v.get("_empty") and v["_empty"] < (TODAY - dt.timedelta(days=3)).isoformat():
@@ -289,8 +299,9 @@ def pick_fs(d):
 def per_company(endpoint, name, codes, year, rcode, parse):
     fname = f"{name}_{year}_{rcode}.json"
     cache = load(fname, {})
-    todo = [c for c in codes if c not in cache]
-    log(f"{endpoint} {year} {rcode}: 조회 {len(todo)}곳")
+    todo = [] if PRICE_ONLY else [c for c in codes if c not in cache]
+    if todo:
+        log(f"{endpoint} {year} {rcode}: 조회 {len(todo)}곳")
     def one(c):
         j = dart(endpoint, corp_code=c, bsns_year=str(year), reprt_code=rcode)
         if j is None:
