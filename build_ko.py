@@ -56,6 +56,9 @@ COMMON = [
     ('<a class="brand" href="./" aria-label="Korean Stocks home">', '<a class="brand" href="ko/" aria-label="Korean Stocks 홈">'),
     ('data-open-alerts>Email alerts</button>', 'data-open-alerts>이메일 알림</button>'),
     ('aria-label="Main"', 'aria-label="주요 메뉴"'),
+    # 스크리너는 아직 영문판만 있으므로 한국어판 메뉴에서는 뺌
+    (re.compile(r'\n\s*<a href="screener\.html">Screener</a>'), ''),
+    (re.compile(r'\n\s*<li><a href="screener\.html">Screener</a></li>'), ''),
     ('stroke-width="1.4"/></svg>Language<svg class="chev"', 'stroke-width="1.4"/></svg>한국어<svg class="chev"'),
     ('<h4>Data</h4>', '<h4>데이터</h4>'),
     ('<h4>Language</h4>', '<h4>언어</h4>'),
