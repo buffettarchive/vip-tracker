@@ -226,8 +226,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   ];
   function cell(k, r){
     switch(k){
-      case "t": return '<a href="https://finance.yahoo.com/quote/' + r.t + (r.x === "KOSPI" ? ".KS" : ".KQ") + '" target="_blank" rel="noopener">' + r.t + '</a>';
-      case "name": return esc(r.name);
+      case "t": return '<a href="/stock/' + r.t + '/">' + r.t + '</a>';
+      case "name": return '<a href="/stock/' + r.t + '/">' + esc(r.name) + '</a>';
       case "sec": case "ind": case "x": return esc(r[k]);
       case "fs": return r.fs === "CFS" ? "Consolidated" : r.fs === "OFS" ? "Separate" : "-";
       case "mcap_usd": return big(r.mcap_usd);

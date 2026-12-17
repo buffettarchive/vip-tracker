@@ -341,7 +341,10 @@ def parse_holder(rows):
         s = [num(r.get("trmend_posesn_stock_qota_rt")) for r in rows if "보통" in (r.get("stock_knd") or "") and (r.get("nm") or "").strip() != "계"]
         s = [x for x in s if x is not None]
         tot = round(sum(s), 2) if s else None
-    return {"pct": tot}
+    # 최대주주 본인 (특수관계인 합계 지분은 pct)
+    me = [r for r in rows if "본인" in (r.get("relate") or "") and (r.get("nm") or "").strip() != "계"]
+    name = (me[0].get("nm") or "").strip() if me else None
+    return {"pct": tot, "name": name}
 
 
 # ── 4. 시세 (Yahoo 일봉 1년) ─────────────────────────────────────
@@ -383,7 +386,10 @@ def technicals(rows, bench=None):
     if sum((r[5] or 0) for r in rows[-10:]) == 0:
         return {"halted": True}
     out = {"price": c, "chg": (c / p - 1) * 100, "vol": v or 0, "open_chg": (c / o - 1) * 100 if o else None,
-           "gap": (o / p - 1) * 100 if o else None}
+           "gap": (o / p - 1) * 100 if o else None,
+           # 종목 페이지 시세표용: 전일 종가, 당일 시가, 고가, 저가, 52주 최고가와 최저가 (원)
+           "prev": p, "open": o, "high": h, "low": l,
+           "h52": max((r[2] or r[4]) for r in rows[-252:]), "l52": min((r[3] or r[4]) for r in rows[-252:])}
     def perf(n):
         return (c / closes[-1 - n] - 1) * 100 if len(closes) > n else None
     out.update({"pw": perf(5), "pm": perf(21), "pq": perf(63), "ph": perf(126), "py": (c / closes[0] - 1) * 100 if len(closes) > 240 else None})
@@ -482,7 +488,8 @@ FIELDS = ["t", "name", "ko", "x", "sec", "ind", "mcap", "mcap_usd", "price", "ch
           "pe", "ps", "pb", "dy", "roe", "roa", "om", "nm", "cur", "le", "sg", "nig", "sg3", "sg_ytd", "opg_ytd",
           "sales", "op", "ni", "eq", "fs",
           "shs", "tsy", "hold", "i30", "i90", "ish90", "funds", "bb90", "cx90",
-          "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg"]
+          "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg",
+          "prev", "open", "high", "low", "h52", "l52"]
 
 
 # 영문 회사명: 사이트 번역 사전(i18n_en.json)의 이름을 먼저 쓰고, 없으면 DART 영문명을 build_i18n.py와 같은 방식으로 다듬음
@@ -558,6 +565,10 @@ def main():
     divs = per_company("alotMatter.json", "div", codes, fy, "11011", parse_div)
     for (y, rc), cs in by_period.items():
         holder.update(per_company("hyslrSttus.json", "holder", cs, y, rc, parse_holder))
+    # 종목 페이지의 분기 실적표용: 올해 1분기, 반기 보고서도 전 종목 캐시 (한 번 받으면 다시 부르지 않음, 남은 시간 안에서만)
+    for y, rc, label in cands:
+        if rc in ("11013", "11012") and not PRICE_ONLY:
+            financials(codes, y, rc)
     log(f"DART 호출 {_calls}건")
 
     # 시세
@@ -637,7 +648,8 @@ def main():
             "i30": len(sg.get("i30", ())), "i90": len(sg.get("i90", ())), "ish90": sg.get("sh90", 0),
             "funds": sorted(sg.get("funds", []), key=lambda f: -f[1]), "bb90": sg.get("bb90", 0), "cx90": sg.get("cx90", 0),
         }
-        for k in ("pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg"):
+        for k in ("pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg",
+                  "prev", "open", "high", "low", "h52", "l52"):
             row[k] = tc.get(k)
         # 공시 원문의 주식수나 단위가 잘못 적힌 경우를 거름: 시가총액이 자본의 100배를 넘으면 시가총액과 배수를 비움
         if row["mcap"] and eq and eq > 0 and row["mcap"] / eq > 100:

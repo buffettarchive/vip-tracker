@@ -1,0 +1,79 @@
+/* Stock pages: layout follows the Naver Finance stock main page (company line, quote table, chart,
+   section tabs, earnings table with annual and quarterly columns, peer comparison, key statistics in a right column).
+   Type, colours and table density reuse the Korean Stocks tokens and the screener tables. */
+.stock{--t-line:#dedfe5;--t-soft:#f0f0f3;--t-muted:#4c5263;--t-text:#22262f;color:var(--t-text)}
+.stock .co{padding-top:40px}
+.stock .name{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}
+.stock h1{font-size:34px;line-height:42px;font-weight:700;letter-spacing:-.6px;color:#000}
+.stock .code,.stock .mk,.stock .ko{font-size:16px;line-height:22px;color:#333}
+.stock .mk{padding:0 8px;border:1px solid var(--t-line);border-radius:4px;font-size:13px;line-height:20px}
+.stock .cls{display:flex;justify-content:space-between;gap:24px;margin-top:6px;font-size:15px;line-height:22px;color:#333}
+.stock .asof{color:var(--t-muted);font-size:13px}
+.stock .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:20px;padding-top:20px;border-top:2px solid #000}
+
+.quote{display:flex;align-items:center;gap:40px}
+.quote .now{min-width:300px}
+.quote .now b{display:block;font-size:40px;line-height:46px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.quote .now span{display:block;font-size:17px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.qt{flex:1;border-collapse:collapse;font-size:13px;line-height:30px;font-variant-numeric:tabular-nums}
+.qt th{font-weight:400;color:var(--t-muted);text-align:left;padding-right:10px;white-space:nowrap}
+.qt td{text-align:right;padding-right:24px;font-weight:500;white-space:nowrap}
+.qt td:last-child{padding-right:0}
+.qt tr+tr th,.qt tr+tr td{border-top:1px solid var(--t-soft)}
+.up{color:var(--up)}.dn{color:var(--down)}
+
+.chart{margin-top:24px;border:1px solid var(--t-line);border-radius:6px;padding:10px 12px 6px}
+.chart[hidden]{display:none}
+.ctabs{display:flex;gap:4px}
+.ctabs button{height:24px;padding:0 10px;border:1px solid var(--t-line);border-radius:6px;background:#fff;font:500 12px var(--sans);color:var(--t-muted);cursor:pointer}
+.ctabs button[aria-selected="true"]{border-color:var(--navy);background:#eef2f8;color:var(--t-text)}
+.plot{position:relative;height:300px;margin-top:8px}
+.plot svg{display:block;width:100%;height:100%}
+.plot .tip{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--t-line);border-radius:4px;padding:2px 6px;font-size:12px;line-height:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.snav{position:sticky;top:0;z-index:5;display:flex;gap:28px;margin-top:28px;background:#fff;border-bottom:1px solid var(--t-line)}
+.snav a{font-size:15px;line-height:44px;font-weight:500;color:#333;border-bottom:2px solid transparent}
+.snav a:hover{color:#000;border-bottom-color:#000}
+.blk{scroll-margin-top:56px}
+.blk h2{font-size:20px;line-height:28px;font-weight:700;color:#000;margin:36px 0 12px}
+.about{font-size:15px;line-height:24px;color:#333;max-width:860px}
+.stock .empty{padding:0;font-size:14px;line-height:22px;color:var(--t-muted)}
+.src{font-size:12px;line-height:18px;color:var(--t-muted);margin-top:10px;max-width:860px}
+
+.perf{display:grid;grid-template-columns:repeat(6,1fr);margin-top:18px;border:1px solid var(--t-line);border-radius:6px}
+.perf div{padding:10px 12px;text-align:center}
+.perf div+div{border-left:1px solid var(--t-line)}
+.perf span{display:block;font-size:12px;line-height:16px;color:var(--t-muted)}
+.perf b{display:block;font-size:16px;line-height:24px;margin-top:2px;font-variant-numeric:tabular-nums}
+
+.tw{overflow-x:auto}
+.fin,.lst{width:100%;border-collapse:collapse;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+.fin th,.lst th{height:30px;padding:0 8px;font-weight:500;color:var(--t-muted);text-align:right;white-space:nowrap;border-bottom:1px solid var(--t-line)}
+.fin thead tr:first-child th,.lst thead th{border-top:1px solid #000}
+.fin th.grp{text-align:center;color:var(--t-text)}
+.fin td,.lst td{height:32px;padding:0 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--t-soft)}
+.fin tbody th{font-weight:400;color:var(--t-text);border-bottom:1px solid var(--t-soft)}
+.fin .l,.lst .l{text-align:left}
+.fin .sep{border-left:1px solid var(--t-line)}
+.fin td.neg{color:var(--down)}
+.lst td a{color:var(--navy)}
+.lst td a:hover{text-decoration:underline}
+.lst td.why{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.peers tr.me td{background:#eef2f8;font-weight:500}
+
+.side{position:sticky;top:16px;align-self:start;border:1px solid var(--t-line);border-radius:6px;padding:16px 18px}
+.side h2{font-size:16px;line-height:22px;font-weight:700;color:#000;margin-bottom:4px}
+.kv{width:100%;border-collapse:collapse;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+.kv+.kv{border-top:1px solid var(--t-line);margin-top:6px}
+.kv+.kv tr:first-child>*{padding-top:11px}
+.kv th{font-weight:400;color:var(--t-muted);text-align:left;padding:5px 0}
+.kv td{text-align:right;font-weight:500;padding:5px 0 5px 10px}
+.kv td small{display:block;font-weight:400;color:var(--t-muted);font-size:12px;line-height:16px}
+.side .links{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--t-line);font-size:13px}
+.side .links a{color:var(--navy)}
+.side .links a:hover{text-decoration:underline}
+.stock .notes{font-size:12px;line-height:18px;color:var(--t-muted);margin:40px 0 100px;max-width:1100px}
+.lst.cut tr.more{display:none}
+.lst.open tr.more{display:table-row}
+.showall{margin-top:12px;height:32px;padding:0 14px;border:1px solid var(--t-line);border-radius:6px;background:#fff;font:500 13px var(--sans);color:var(--t-text);cursor:pointer}
+.showall:hover{background:var(--t-soft)}

@@ -49,12 +49,15 @@ jobs:
           DART_BUDGET: ${{ inputs.dart_budget || '9000' }}
           DART_MINUTES: ${{ inputs.dart_minutes || '70' }}
         run: python build_screener.py
+      - name: 종목 페이지와 업종별 시세 묶음
+        if: always()
+        run: python build_stocks.py
       - name: 커밋 & 푸시 (중간에 멈춰도 캐시는 남김)
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/screener.json screener_cache
+          git add docs/screener.json screener_cache docs/stock docs/sitemap.xml
           if git diff --cached --quiet; then
             echo "변경 없음"
           else
