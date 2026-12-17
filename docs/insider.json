@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T16:19+09:00",
+  "updated_at": "2026-12-17T16:30+09:00",
   "market": "KOSPI+KOSDAQ",
   "last_seen": "20261216000168",
   "done": [
@@ -43,9 +43,45 @@
     "20261217000431",
     "20261217000437",
     "20261217000438",
-    "20261217000445"
+    "20261217000445",
+    "20261217000453",
+    "20261217000454"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261217000429",
+      "rcept_dt": "2026-12-17",
+      "corp_name": "벡트로보틱스",
+      "stock_code": "457600",
+      "market": "KOSDAQ",
+      "corp_code": "01453944",
+      "repror": "이수연",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "1,000",
+      "total_cnt": "1,000",
+      "irds_rate": "0.01",
+      "hold_rate": "0.01",
+      "method": "장내매수"
+    },
+    {
+      "rcept_no": "20261217000419",
+      "rcept_dt": "2026-12-17",
+      "corp_name": "팬스타엔터프라이즈",
+      "stock_code": "054300",
+      "market": "KOSDAQ",
+      "corp_code": "00339072",
+      "repror": "김현겸",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "118,500",
+      "total_cnt": "11,471,755",
+      "irds_rate": "0.20",
+      "hold_rate": "19.44",
+      "method": "장내매수"
+    },
     {
       "rcept_no": "20261217000366",
       "rcept_dt": "2026-12-17",
