@@ -235,6 +235,7 @@ def parse_multi(rows):
     out = {}
     for r in rows:
         c, fs = r.get("corp_code"), r.get("fs_div")
+        out.setdefault(c, {}).setdefault(fs, {}).setdefault("_cur", (r.get("currency") or "KRW").strip() or "KRW")
         nm = (r.get("account_nm") or "").replace(" ", "")
         for key, names in ACC.items():
             if any(nm.startswith(n.replace(" ", "")) for n in names):
@@ -248,7 +249,7 @@ def parse_multi(rows):
 
 def financials(codes, year, rcode):
     """보고서 하나(연도, 보고서코드)의 주요계정. 이미 받은 회사는 캐시"""
-    name = f"fin_{year}_{rcode}.json"
+    name = f"fin3_{year}_{rcode}.json"     # fin3: 통화 단위를 함께 저장 (달러로 보고하는 상장사를 걸러내기 위해)
     cache = load(name, {})
     todo = [c for c in codes if c not in cache]
     for i in range(0, len(todo), 20):
@@ -272,12 +273,15 @@ def financials(codes, year, rcode):
 
 
 def pick_fs(d):
+    """연결 우선, 없으면 별도. 원화가 아닌 통화(미국 달러 등)로 보고한 재무는 쓰지 않음"""
     if not d or d.get("_empty"):
         return None, None
-    if d.get("CFS"):
-        return d["CFS"], "CFS"
-    if d.get("OFS"):
-        return d["OFS"], "OFS"
+    for fs in ("CFS", "OFS"):
+        v = d.get(fs)
+        if v and len(v) > 1:
+            if v.get("_cur", "KRW") != "KRW":
+                return None, None
+            return v, fs
     return None, None
 
 
@@ -365,6 +369,8 @@ def technicals(rows, bench=None):
     closes = [r[4] for r in rows]
     c, p = closes[-1], closes[-2]
     t, o, h, l, _, v = rows[-1]
+    if sum((r[5] or 0) for r in rows[-10:]) == 0:
+        return {"halted": True}
     out = {"price": c, "chg": (c / p - 1) * 100, "vol": v or 0, "open_chg": (c / o - 1) * 100 if o else None,
            "gap": (o / p - 1) * 100 if o else None}
     def perf(n):
@@ -387,7 +393,7 @@ def technicals(rows, bench=None):
         ag, ad = sum(g[:14]) / 14, sum(d[:14]) / 14
         for i in range(14, len(g)):
             ag, ad = (ag * 13 + g[i]) / 14, (ad * 13 + d[i]) / 14
-        out["rsi"] = 100 if ad == 0 else 100 - 100 / (1 + ag / ad)
+        out["rsi"] = None if (ag == 0 and ad == 0) else 100 if ad == 0 else 100 - 100 / (1 + ag / ad)
     # ATR 14, 변동성 (하루 고저 폭의 평균, %)
     trs = []
     for i in range(1, len(rows)):
@@ -442,7 +448,7 @@ def site_signals():
                 latest[k] = x
     for (c, firm), x in latest.items():
         st = num(x.get("stkrt"))
-        if st and st > 0:
+        if st and st >= 5:      # 5% 밑으로 내려간 보고는 그 뒤 보유량을 알 수 없으므로 제외
             sig.setdefault(c, new()).setdefault("funds", []).append([firm, st])
     for x in (rj("docs/buyback.json").get("entries") or []):
         c, d = x.get("corp_code"), day(x.get("rcept_dt"))
@@ -523,6 +529,7 @@ def main():
         fx = None
     YF_DEADLINE[0] = time.time() + float(os.environ.get("YAHOO_MINUTES", "35")) * 60
     bench = {"Y": yahoo("^KS11"), "K": yahoo("^KQ11")}
+    asof = dt.datetime.fromtimestamp(bench["Y"][-1][0], KST).date().isoformat() if bench.get("Y") else None
     log(f"지수 시세 {'있음' if bench['Y'] else '없음'}, {YF_STATS}")
     syms = {c: listed[c]["stock"] + (".KS" if info[c]["cls"] == "Y" else ".KQ") for c in codes}
     tech = {}
@@ -539,11 +546,11 @@ def main():
     log(f"시세 {len(tech)}/{len(codes)}곳, {YF_STATS}, {time.time() - t0:.0f}초")
 
     sig = site_signals()
-    out_rows = []
+    out_rows, suspect = [], 0
     for c in codes:
         tc = tech.get(c)
         if not tc or not tc.get("price"):
-            continue      # 시세가 없으면 거래정지 또는 상장폐지로 보고 뺌
+            continue      # 시세가 없거나 최근 10거래일 거래량이 0이면 거래정지로 보고 뺌 (정지 종목은 Yahoo 시세가 틀어지는 경우가 있음)
         v, ifo = listed[c], info[c]
         sec, ind = sector_of(ifo.get("ind"), v["ko"])
         a, afs = pick_fs(annual.get(c))
@@ -592,13 +599,22 @@ def main():
         }
         for k in ("pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg"):
             row[k] = tc.get(k)
+        # 공시 원문의 주식수나 단위가 잘못 적힌 경우를 거름: 시가총액이 자본의 100배를 넘으면 시가총액과 배수를 비움
+        if row["mcap"] and eq and eq > 0 and row["mcap"] / eq > 100:
+            log(f"시가총액 의심 {v['ko']} {v['stock']}: 주가 {price} x 주식 {issued}, 자본 {eq}")
+            for k in ("mcap", "mcap_usd", "pe", "ps", "pb"):
+                row[k] = None
+            suspect += 1
         out_rows.append([rnd(row[k]) if isinstance(row[k], float) else row[k] for k in FIELDS])
 
     # 최근 보고서 이름 (가장 많은 회사가 쓰는 것)
     cnt = {}
     for c, (y, rc, label) in recent_label.items():
         cnt[label] = cnt.get(label, 0) + 1
-    meta = {"updated": dt.datetime.now(KST).isoformat(timespec="minutes"), "fy": fy,
+    now = dt.datetime.now(KST)
+    # 장중(평일 9시~15시 30분)에 만든 데이터면 종가가 아니라 그 시각의 시세임을 표시
+    intraday = now.weekday() < 5 and dt.time(9, 0) <= now.time() < dt.time(15, 40) and asof == now.date().isoformat()
+    meta = {"updated": now.isoformat(timespec="minutes"), "fy": fy, "asof": asof, "intraday": intraday,
             "recent": max(cnt, key=cnt.get) if cnt else None, "fx": fx, "count": len(out_rows), "fields": FIELDS}
     os.makedirs("docs", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
