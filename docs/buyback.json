@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "rcept_no": "20261217000343",
+      "rcept_dt": "20261217",
+      "corp_code": "00296290",
+      "corp_name": "키움증권",
+      "corp_cls": "Y",
+      "report_nm": "주요사항보고서(자기주식취득결정)",
+      "type": "취득",
+      "shares_common": null,
+      "amount_common": null,
+      "acq_purpose": null,
+      "acq_method": null,
+      "acq_period_start": null,
+      "acq_period_end": null,
+      "total_shares": null,
+      "ratio_pct": null,
+      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000343"
+    },
+    {
       "rcept_no": "20261217000247",
       "rcept_dt": "20261217",
       "corp_code": "01182578",
@@ -9391,5 +9409,5 @@
       "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250610000225"
     }
   ],
-  "last_seen": "20261217000247"
+  "last_seen": "20261217000343"
 }
