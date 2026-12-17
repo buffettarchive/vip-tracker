@@ -327,7 +327,7 @@ document.addEventListener("click", function(e){
         <ol id="rail"></ol>
       </div>
       <div>
-        <h4>내부자 매수가 많은 기업</h4>
+        <h4 id="mostH">내부자 매수가 많은 기업</h4>
         <ol class="most" id="most"></ol>
       </div>
     </div>
@@ -661,9 +661,26 @@ document.addEventListener("click", function(e){
       return '<li><a href="' + esc(r.href) + '" target="_blank" rel="noopener"><time>' + dm(r.dt) + '</time><b>' + esc(r.h) + '</b></a></li>';
     }).join("");
 
-    // Rail: Most insiders buying
-    document.getElementById("most").innerHTML = ranked.slice(0, 5).map(function(o){
-      return '<li><a href="' + dart(o.d.rcept_no) + '" target="_blank" rel="noopener"><b>' + esc(data.corp(o.d.corp_code, o.d.corp_name)) + '</b><span>' + T(ppl(o) + ' insiders', '내부자 ' + ppl(o) + '명') + '</span></a></li>';
+    // Rail: Most insiders buying, ranked on the latest filing day (falls back to an earlier day until 5 companies appear)
+    var days = [], seen = {};
+    data.buys.forEach(function(d){ var k = ymd(d.rcept_dt); if (!seen[k]) { seen[k] = 1; days.push(k); } });
+    var day = days[0], daily = [];
+    for (var i = 0; i < days.length && i < 10; i++) {
+      var g = {};
+      data.buys.forEach(function(d){
+        if (ymd(d.rcept_dt) !== days[i]) return;
+        var o = g[d.corp_code] || (g[d.corp_code] = { d: d, p: {}, n: 0, rt: 0 });
+        o.p[d.repror] = 1; o.n++; o.rt += toNum(d.irds_rate) || 0;
+      });
+      daily = Object.keys(g).map(function(k){ return g[k]; });
+      day = days[i];
+      if (daily.length >= 5) break;
+    }
+    daily.sort(function(a,b){ return ppl(b) - ppl(a) || b.n - a.n || b.rt - a.rt; });
+    document.getElementById("mostH").textContent = T("Most insiders buying, " + dm(day), dm(day) + " 내부자 매수가 많은 기업");
+    document.getElementById("most").innerHTML = daily.slice(0, 5).map(function(o){
+      var k = ppl(o);
+      return '<li><a href="' + dart(o.d.rcept_no) + '" target="_blank" rel="noopener"><b>' + esc(data.corp(o.d.corp_code, o.d.corp_name)) + '</b><span>' + T(k + (k === 1 ? ' insider' : ' insiders'), '내부자 ' + k + '명') + '</span></a></li>';
     }).join("");
 
     return { cut: cut, b30: b30, bb30: bb30 };

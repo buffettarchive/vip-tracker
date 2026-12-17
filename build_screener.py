@@ -474,6 +474,32 @@ FIELDS = ["t", "name", "ko", "x", "sec", "ind", "mcap", "mcap_usd", "price", "ch
           "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg"]
 
 
+# 영문 회사명: 사이트 번역 사전(i18n_en.json)의 이름을 먼저 쓰고, 없으면 DART 영문명을 build_i18n.py와 같은 방식으로 다듬음
+LEGAL_SUFFIX = re.compile(r"[\s,]*(CO\.?\s*,?\s*LTD\.?|CORPORATION|CORP\.?|INC\.?|LIMITED|LTD\.?|CO\.?)\s*$", re.I)
+
+
+def tidy_latin(name):
+    if name.upper() == name and re.search(r"[A-Z]{4,}", name):
+        return " ".join(w if w.isalpha() and (len(w) <= 3 or (len(w) <= 5 and not re.search(r"[AEIOUY]", w)))
+                        else w.capitalize() for w in name.split())
+    return name
+
+
+def tidy_company(eng):
+    e = re.sub(r"\s+", " ", (eng or "").replace("\u00a0", " ")).strip()
+    for _ in range(2):
+        e = LEGAL_SUFFIX.sub("", e).strip(" ,.")
+    return tidy_latin(e)
+
+
+def english_names():
+    try:
+        with open("docs/i18n_en.json", encoding="utf-8") as f:
+            return json.load(f).get("corp", {}) or {}
+    except Exception:
+        return {}
+
+
 def rnd(v, n=2):
     if v is None or (isinstance(v, float) and (math.isnan(v) or math.isinf(v))):
         return None
@@ -548,6 +574,7 @@ def main():
     log(f"시세 {len(tech)}/{len(codes)}곳, {YF_STATS}, {time.time() - t0:.0f}초")
 
     sig = site_signals()
+    EN = english_names()
     out_rows, suspect = [], 0
     for c in codes:
         tc = tech.get(c)
@@ -579,7 +606,7 @@ def main():
         dps = (divs.get(c) or {}).get("dps")
         sg = sig.get(c, {})
         row = {
-            "t": v["stock"], "name": ifo.get("en") or v["en"] or v["ko"], "ko": v["ko"], "x": "KOSPI" if ifo["cls"] == "Y" else "KOSDAQ",
+            "t": v["stock"], "name": EN.get(c) or tidy_company(ifo.get("en") or v["en"]) or v["ko"], "ko": v["ko"], "x": "KOSPI" if ifo["cls"] == "Y" else "KOSDAQ",
             "sec": sec, "ind": ind, "mcap": mcap, "mcap_usd": mcap / fx if (mcap and fx) else None,
             "price": price, "chg": tc.get("chg"), "vol": tc.get("vol"), "avgvol": tc.get("avgvol"), "relvol": tc.get("relvol"),
             "pe": ratio(mcap, ni) if (ni and ni > 0) else None, "ps": ratio(mcap, sales) if (sales and sales > 0) else None,

@@ -140,7 +140,7 @@ INDEX = [
     ('alt="Yeouido, Seoul\'s financial district, at night"', 'alt="밤의 여의도 금융가"'),
     ('<h3>Loading the latest filings</h3>', '<h3>최신 공시를 불러오고 있습니다</h3>'),
     ('<h4>Latest</h4>', '<h4>최신 공시</h4>'),
-    ('<h4>Most insiders buying</h4>', '<h4>내부자 매수가 많은 기업</h4>'),
+    ('<h4 id="mostH">Most insiders buying</h4>', '<h4 id="mostH">내부자 매수가 많은 기업</h4>'),
     ('aria-label="Featured"', 'aria-label="주요 서비스"'),
     ('alt="Seoul at night"', 'alt="서울의 밤"'),
     ('<h2>What Korean insiders are buying</h2>', '<h2>내부자가 사들이는 종목</h2>'),
