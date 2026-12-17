@@ -267,7 +267,8 @@ def gh_put(payload, sha, _retry=0):
             merged[d["rcept_no"]] = d
         payload = {**payload,
                    "disclosures": sorted(merged.values(), key=lambda x: x.get("rcept_no", ""), reverse=True),
-                   "last_seen": max(payload.get("last_seen", "") or "", latest.get("last_seen", "") or "")}
+                   "last_seen": max(payload.get("last_seen", "") or "", latest.get("last_seen", "") or ""),
+                   "done": sorted(set(payload.get("done", []) or []) | set(latest.get("done", []) or []))}
         return gh_put(payload, new_sha, _retry + 1)
     if r.status_code not in (200, 201):
         print(f"[ERR] github push {r.status_code}: {r.text}", file=sys.stderr)
@@ -284,7 +285,9 @@ def main():
         sys.exit(1)
     existing = {d["rcept_no"]: d for d in data.get("disclosures", [])}
     last_seen = data.get("last_seen", "") or (max(existing) if existing else "")
-    print(f"[info] 기존 {len(existing)}건, 마지막 본 번호={last_seen or '없음'}")
+    # 이미 매수 아님으로 확정한 접수번호. 대기 건 때문에 last_seen이 멈춰도 같은 공시를 매번 다시 조회하지 않게 저장해 둔다
+    done = set(data.get("done", []) or [])
+    print(f"[info] 기존 {len(existing)}건, 마지막 본 번호={last_seen or '없음'}, 확정 제외 {len(done)}건")
 
     today = dt.date.today()
     bgn = (today - dt.timedelta(days=SCAN_DAYS)).strftime("%Y%m%d")
@@ -325,12 +328,16 @@ def main():
             page += 1
             time.sleep(0.2)
 
-    print(f"[info] 내부자 보고 후보 회사 {len(targets)}곳, 접수 {len(candidates)}건 (코스피+코스닥)")
+    # 이미 수집했거나 확정 제외한 건은 API를 다시 부르지 않는다
+    pre = {r for r in candidates if r in existing or r in done}
+    targets = {cc: rs - pre for cc, rs in targets.items() if rs - pre}
+    print(f"[info] 내부자 보고 후보 접수 {len(candidates)}건 중 새로 확인할 {len(candidates) - len(pre)}건, 회사 {len(targets)}곳 (코스피+코스닥)")
 
     # 2) 회사별 elestock 호출 → 매칭된 접수번호만 처리
     #    elestock 응답에 아직 없는 후보는 "미처리"로 남겨 last_seen 갱신에서 제외
     added = 0
-    resolved_rcepts = set()   # 완전히 처리(수집 or 확정 제외)된 접수번호
+    resolved_rcepts = set(pre)   # 완전히 처리(수집 or 확정 제외)된 접수번호
+    quota_hit = False
 
     def process_company(cc, rcept_set):
         """elestock 호출 후 매칭된 건을 처리.
@@ -338,8 +345,11 @@ def main():
         - elestock 있고 본문상 매수 아니면 → 제외하되 '완료' 표시(다시 안 봄)
         - elestock에 없거나 본문이 아직 없으면 → '미완료'(보류) → last_seen 안 올림
         """
-        nonlocal added
+        nonlocal added, quota_hit
         d = dart("elestock.json", corp_code=cc)
+        if d.get("status") == "020":
+            quota_hit = True
+            return 0
         if d.get("status") != "000":
             return 0   # elestock 호출 실패 → 전부 미완료(보류)
         elestock_map = {it.get("rcept_no",""): it for it in (d.get("list") or [])}
@@ -389,8 +399,12 @@ def main():
 
     # 1차 시도
     for cc, rcept_set in targets.items():
+        if quota_hit:
+            break
         process_company(cc, rcept_set)
         time.sleep(0.15)
+    if quota_hit:
+        print("[ERR] DART 일일 호출 한도 초과(020) → 이번 실행 중단, 한도가 풀리면 다음 실행에서 이어서 처리", file=sys.stderr)
 
     # 1차에서 처리 못한(미완료) 후보가 있으면 잠깐 대기 후 그 회사들만 재시도
     pending_after_first = [r for r in candidates if r not in resolved_rcepts]
@@ -403,7 +417,7 @@ def main():
                     break
         print(f"[info] 미반영(본문/elestock 대기) 후보 {len(pending_after_first)}건 — 15초 대기 후 1회 재시도")
         time.sleep(15)
-        for cc, rcept_set in retry_targets.items():
+        for cc, rcept_set in ({} if quota_hit else retry_targets).items():
             process_company(cc, rcept_set)
             time.sleep(0.15)
 
@@ -411,6 +425,14 @@ def main():
     #    "완전히 처리(resolved)된 건"만 기준으로 올린다.
     #    아직 본문/elestock가 안 올라온 미완료 건이 있으면, 그 최솟값을 절대 넘지 않게 해서
     #    다음 실행에서 반드시 다시 보도록 한다. (elestock엔 있지만 본문이 없는 경우 누락 방지)
+    # 전날까지 접수된 건 중 elestock이나 본문이 아직 안 잡히는 건은 더 기다리지 않는다(last_seen이 영원히 멈추는 것 방지)
+    stale_cut = (today - dt.timedelta(days=1)).strftime("%Y%m%d")
+    stale = [r for r in candidates if r not in resolved_rcepts and r[:8] < stale_cut]
+    if stale and not quota_hit:
+        print(f"[warn] 하루 넘게 확인 안 되는 {len(stale)}건은 대기 해제: {', '.join(sorted(stale))}")
+        resolved_rcepts.update(stale)
+    new_done = {r for r in resolved_rcepts if r not in existing} - done
+    done_keep = sorted(r for r in (done | new_done) if r[:8] >= bgn)
     pending = [r for r in candidates if r not in resolved_rcepts]
     if pending:
         print(f"[info] 본문/elestock 대기 {len(pending)}건 — 다음 실행에서 또 시도")
@@ -435,7 +457,7 @@ def main():
     # 4) 공시 PDF 다운로드 주소 수집 (신규 공시 + 과거 공시 백필)
     pdf_changed = fill_pdf_urls(existing)
 
-    if added == 0 and new_last_seen == last_seen and pdf_changed == 0:
+    if added == 0 and new_last_seen == last_seen and pdf_changed == 0 and not new_done:
         print("[info] 새 내부자 매수 없음, PDF 주소 변경 없음 → 변경 없이 종료")
         return
     max_seen = new_last_seen
@@ -445,6 +467,7 @@ def main():
         "updated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="minutes"),
         "market": "KOSPI+KOSDAQ",
         "last_seen": max_seen,
+        "done": done_keep,
         "disclosures": merged,
     }
     if gh_put(payload, sha):
