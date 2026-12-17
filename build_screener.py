@@ -474,7 +474,11 @@ def main():
         if rc == "11011":
             src = annual
         else:
-            src = financials(codes, y, rc)
+            # 더 최근 보고서가 이미 있는 회사는 옛 보고서를 부르지 않음 (다중회사 API는 한 번에 10초 넘게 걸림)
+            need = [c for c in codes if c not in recent]
+            if not need:
+                continue
+            src = financials(need, y, rc)
         for c in codes:
             if c not in recent and pick_fs(src.get(c))[0]:
                 recent[c], recent_label[c] = src[c], (y, rc, label)
