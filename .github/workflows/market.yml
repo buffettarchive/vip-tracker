@@ -1,0 +1,29 @@
+name: 환율과 지수
+
+on:
+  schedule:
+    # 매시 33분: 대시보드와 스크리너의 달러 환산에 쓰는 원/달러 환율 (스크리너 시세 갱신 :40 직전)
+    - cron: '33 * * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: market
+  cancel-in-progress: false
+
+jobs:
+  fetch-market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python fetch_market.py
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}

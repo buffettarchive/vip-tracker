@@ -527,7 +527,8 @@ document.addEventListener("click", function(e){
   function md(d){ d = ymd(d); return (+d.slice(4,6)) + "월 " + (+d.slice(6,8)) + "일"; }
   function firmName(f){ return KO ? FIRM_KO[f] || f : FIRM_EN[f] || f; }
   function krw(n){ if (KO) return won(n); if (!n) return ""; return n >= 1e12 ? "KRW " + (n/1e12).toFixed(2) + "tn" : "KRW " + (n/1e9).toFixed(1) + "bn"; }
-  function j(u){ return fetch(u).then(function(r){ return r.json(); }); }
+  var bust = "?ts=" + Math.floor(Date.now() / 300000);
+  function j(u){ return fetch(u + bust).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
 
   // Carousel: autoplay every seven seconds, pauses on hover and focus, dots and arrow keys
   (function(){
@@ -712,7 +713,8 @@ document.addEventListener("click", function(e){
   }
 
   function loadFilings(){
-    Promise.all([j("insider.json"), j("data.json"), j("buyback.json"), j("i18n_en.json")]).then(function(r){
+    // The home page only needs recent open market buys: a 60-day file (about 70 KB) instead of the full 3 MB history
+    Promise.all([j("insider_recent.json").catch(function(){ return j("insider.json"); }), j("data.json"), j("buyback.json"), j("i18n_en.json")]).then(function(r){
       var EN = r[3]; EN.roles = EN.roles || {}; EN.names = EN.names || {};
       data = { ins: r[0].disclosures, fund: r[1].disclosures, bb: r[2].entries, EN: EN,
                corp: function(code, ko){ return KO ? String(ko || "").replace(/\(주\)|주식회사/g, "").trim() : (EN.corp && EN.corp[code]) || romanKo(ko); } };

@@ -478,6 +478,16 @@ def main():
     if added == 0 and retried == 0 and max_seen == last_seen:
         print("[info] 새 공시 없음 — 변경 없이 종료")
         return
+    # 새 운용사 공시 없이 마지막 본 번호만 바뀐 경우에는 1시간에 한 번만 저장 (5분마다 커밋과 Pages 재배포가 생기는 것 방지)
+    if added == 0 and retried == 0:
+        try:
+            prev = dt.datetime.fromisoformat(data.get("updated_at", ""))
+            age = (dt.datetime.now(dt.timezone(dt.timedelta(hours=9))) - prev).total_seconds() / 60
+        except Exception:
+            age = 999
+        if age < 60:
+            print(f"[info] 새 운용사 공시 없음, 마지막 본 번호만 변경 → 저장 생략 (직전 저장 {age:.0f}분 전)")
+            return
 
     merged = sorted(existing.values(), key=lambda x: x.get("rcept_no", ""), reverse=True)
     payload = {

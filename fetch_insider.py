@@ -241,6 +241,31 @@ def gh_get(_attempt=1):
         return gh_get(_attempt + 1)
 
 
+def put_recent(payload):
+    """첫 화면용 가벼운 파일: 최근 60일 장내매수만 (insider.json 전체 3MB 대신 홈에서 읽음)"""
+    cut = (dt.date.today() - dt.timedelta(days=60)).isoformat()
+    recent = {"updated_at": payload["updated_at"],
+              "disclosures": [d for d in payload.get("disclosures", []) if d.get("method") == "장내매수" and d.get("rcept_dt", "") >= cut]}
+    path = "docs/insider_recent.json"
+    url = f"{GH_API}/repos/{GH_OWNER}/{GH_REPO}/contents/{path}"
+    blob = base64.b64encode(json.dumps(recent, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).decode("ascii")
+    for i in range(4):
+        try:
+            g = s.get(url + f"?ref={GH_BRANCH}", headers=GH_HEADERS, timeout=20)
+            body = {"message": f"insider: recent {payload['updated_at']}", "content": blob, "branch": GH_BRANCH}
+            if g.status_code == 200:
+                body["sha"] = g.json()["sha"]
+            r = s.put(url, headers=GH_HEADERS, data=json.dumps(body), timeout=20)
+            if r.status_code in (200, 201):
+                print(f"[info] insider_recent.json {len(recent['disclosures'])}건 저장")
+                return True
+            print(f"[warn] insider_recent.json 저장 {r.status_code} → 재시도 {i + 1}/4", file=sys.stderr)
+        except requests.exceptions.RequestException as e:
+            print(f"[warn] insider_recent.json 연결 오류({e.__class__.__name__}) → 재시도 {i + 1}/4", file=sys.stderr)
+        time.sleep(3 * (i + 1))
+    return False
+
+
 def gh_put(payload, sha, _retry=0):
     url = f"{GH_API}/repos/{GH_OWNER}/{GH_REPO}/contents/{GH_PATH}"
     body = {
@@ -472,6 +497,8 @@ def main():
     }
     if gh_put(payload, sha):
         print(f"[info] 신규 매수 {added}건 추가, PDF 주소 갱신 {pdf_changed}건 → 총 {len(merged)}건, GitHub 반영 완료")
+        if added:
+            put_recent(payload)
     else:
         print("[ERR] insider.json GitHub 반영 실패", file=sys.stderr)
         sys.exit(1)

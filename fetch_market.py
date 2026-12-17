@@ -233,17 +233,7 @@ def collect(name, symbol, quotes, history):
         return False
     quotes[name] = q
     print(f"  {name}: {q['price']} ({q['change_pct']:+.2f}%)")
-    # 일봉만 Yahoo에서 가져오고, 주봉/월봉은 직접 집계
-    daily = fetch_history(symbol, interval="1d", rng="2y")
-    if daily:
-        weekly = aggregate_candles(daily, "weekly")
-        monthly = aggregate_candles(daily, "monthly")
-        history[name] = {
-            "daily": daily,
-            "weekly": weekly,
-            "monthly": monthly,
-        }
-        print(f"    history {name}: 일봉 {len(daily)} / 주봉 {len(weekly)} / 월봉 {len(monthly)}")
+    # 차트용 일봉, 주봉, 월봉(history)은 사이트에서 쓰지 않아 더 받지 않음 (market.json 391KB → 수 KB)
     time.sleep(0.3)
     return True
 
@@ -266,7 +256,6 @@ def main():
     payload = {
         "updated_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "quotes": quotes,
-        "history": history,
     }
     if not gh_put_file(payload, sha):
         sys.exit(1)

@@ -38,6 +38,19 @@ def dart(endpoint, **params):
             time.sleep(1.5 * (i + 1))
     return {"status": "999", "list": []}
 
+def retry_now(rcept_dt, today):
+    """주식 수를 못 읽은 공시를 이번 실행에서 다시 볼지. 접수 하루 안은 매번, 그 뒤로는 6시간에 한 번만
+    (본문 형식이 특이해 끝내 못 읽는 공시를 5분마다 60일 동안 다시 받는 일을 막음)"""
+    try:
+        d = dt.datetime.strptime(str(rcept_dt).replace("-", ""), "%Y%m%d").date()
+    except Exception:
+        return False
+    if (today - d).days <= 1:
+        return True
+    now = dt.datetime.now(dt.UTC)
+    return now.hour % 6 == 0 and now.minute < 5
+
+
 def to_int(v):
     if v is None: return None
     try: return int(str(v).replace(",", "").replace(" ", "").replace("주", "").replace("원", "").strip())
@@ -181,10 +194,17 @@ def main():
     bgn = (today - dt.timedelta(days=SCAN_DAYS)).strftime("%Y%m%d")
     end = today.strftime("%Y%m%d")
     added = 0
+    seen_now = set()   # 이번 실행에서 이미 다시 받아 본 접수번호 (아래 재시도에서 또 받지 않음)
 
     for corp_cls, market in [("Y", "KOSPI"), ("K", "KOSDAQ")]:
-        d = dart("list.json", pblntf_ty="B", corp_cls=corp_cls, bgn_de=bgn, end_de=end, page_count=100)
-        items = d.get("list") or []
+        items, page = [], 1
+        while True:
+            d = dart("list.json", pblntf_ty="B", corp_cls=corp_cls, bgn_de=bgn, end_de=end, page_count=100, page_no=page)
+            items += d.get("list") or []
+            if page >= int(d.get("total_page", 1) or 1) or page >= 10:
+                break
+            page += 1
+            time.sleep(0.2)
 
         for item in items:
             rcept_no = item.get("rcept_no", "")
@@ -194,6 +214,9 @@ def main():
             existing_entry = existing_map.get(rcept_no)
             if existing_entry and existing_entry.get("shares_common"):
                 continue
+            if existing_entry and not retry_now(item.get("rcept_dt", ""), today):
+                continue
+            seen_now.add(rcept_no)
                 
             if "자기주식처분" in report_nm or "신탁계약" in report_nm: continue
             is_acq = "자기주식취득" in report_nm
@@ -252,8 +275,8 @@ def main():
         except: continue
         
         if (today - entry_date).days > 60: continue
-            
         rcept_no = entry.get("rcept_no", "")
+        if rcept_no in seen_now or not retry_now(rdt, today): continue
         text = fetch_document_text(rcept_no)
         time.sleep(0.3)
         
