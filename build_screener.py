@@ -456,8 +456,10 @@ def site_signals():
             continue
         s = sig.setdefault(c, new())
         if x.get("type") == "취득":
+            if "무상" in (x.get("acq_method") or ""):
+                continue       # 무상수증은 돈을 들인 매입이 아님
             amt = num(x.get("amount_common")) or 0
-            if amt < 1e15:     # 원문 숫자가 붙어 들어간 비정상 금액은 제외
+            if 1e7 <= amt < 1e15:     # 원문 숫자가 붙어 들어가거나 잘린 비정상 금액은 제외
                 s["bb90"] = s.get("bb90", 0) + amt
         elif x.get("type") == "소각":
             s["cx90"] = 1
