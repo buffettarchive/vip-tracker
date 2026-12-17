@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T17:40+09:00",
+  "updated_at": "2026-12-17T17:46+09:00",
   "market": "KOSPI+KOSDAQ",
   "last_seen": "20261216000168",
   "done": [
@@ -53,6 +53,23 @@
     "20261217000588"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261217000564",
+      "rcept_dt": "2026-12-17",
+      "corp_name": "한미사이언스",
+      "stock_code": "008930",
+      "market": "KOSPI",
+      "corp_code": "00161426",
+      "repror": "송영숙",
+      "ofcps": "회장",
+      "rgist": "비등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "312,120",
+      "total_cnt": "924,880",
+      "irds_rate": "0.46",
+      "hold_rate": "1.36",
+      "method": "장외매수"
+    },
     {
       "rcept_no": "20261217000515",
       "rcept_dt": "2026-12-17",
