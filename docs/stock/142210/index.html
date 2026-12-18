@@ -26,10 +26,11 @@
 <meta property="og:title" content="Unitrontech (142210.KQ) | Korean Stocks" />
 <meta property="og:description" content="Unitrontech (유니트론텍, KOSDAQ: 142210) share price, market cap, P/E, financial statements from DART, insider purchases, 5% fund stakes and buybacks, in English." />
 <meta property="og:url" content="https://koreanstocks.net/stock/142210/" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="/stock/stock.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Corporation", "name": "Unitrontech", "alternateName": "유니트론텍", "tickerSymbol": "KOSDAQ:142210", "url": "https://koreanstocks.net/stock/142210/"}</script>
 </head>
-<body id="top" data-t="142210" data-sym="142210.KQ" data-q="wholesale-distribution" data-ind="Wholesale Distribution" data-x="KOSDAQ">
+<body id="top" class="stockpage" data-t="142210" data-sym="142210.KQ" data-q="wholesale-distribution" data-ind="Wholesale Distribution" data-x="KOSDAQ">
 
 <header class="header solid">
   <a class="brand" href="/" aria-label="Korean Stocks home"><img src="/ks-logo-navy.png" alt="Korean Stocks" width="1086" height="202" /></a>
@@ -57,86 +58,97 @@
 </header>
 
 <main class="page stock">
-  <section class="co">
-    <div class="name">
+  <section class="top">
+    <div class="id">
       <h1>Unitrontech</h1>
-      <span class="code">142210</span><span class="mk">KOSDAQ</span><span class="ko" lang="ko">유니트론텍</span>
+      <p class="sub"><span>142210</span><span>KOSDAQ</span><span lang="ko">유니트론텍</span><span>Wholesale Distribution</span></p>
     </div>
-    <p class="cls">Industrials, Wholesale Distribution<span class="asof" id="asof"></span></p>
+    <div class="px">
+      <div class="now"><b id="price">&nbsp;</b><span id="chg"></span></div>
+      <p class="asof" id="asof"></p>
+    </div>
+    <dl class="qs">
+      <div><dt>Previous close</dt><dd id="q-prev">-</dd></div>
+      <div><dt>Open</dt><dd id="q-open">-</dd></div>
+      <div><dt>High</dt><dd id="q-high">-</dd></div>
+      <div><dt>Low</dt><dd id="q-low">-</dd></div>
+      <div><dt>Volume</dt><dd id="q-vol">-</dd></div>
+      <div><dt>Avg volume (3M)</dt><dd id="q-avg">-</dd></div>
+    </dl>
   </section>
 
-  <div class="wrap">
-    <div class="main">
-      <section class="quote" aria-label="Quote">
-        <div class="now"><b id="price">&nbsp;</b><span id="chg"></span></div>
-        <table class="qt"><tbody>
-          <tr><th>Previous close</th><td id="q-prev">-</td><th>High</th><td id="q-high">-</td><th>Volume</th><td id="q-vol">-</td></tr>
-          <tr><th>Open</th><td id="q-open">-</td><th>Low</th><td id="q-low">-</td><th>Average volume (3M)</th><td id="q-avg">-</td></tr>
-        </tbody></table>
-      </section>
-
-      <section class="chart" id="chart" hidden>
-        <div class="chead"><div class="ctabs" role="tablist"><button type="button" data-v="1d">1D</button><button type="button" data-v="5d">1W</button><button type="button" data-v="1m">1M</button><button type="button" data-v="3m">3M</button><button type="button" data-v="6m">6M</button><button type="button" data-v="1y">1Y</button><button type="button" data-v="3y">3Y</button><button type="button" data-v="10y">10Y</button></div><div class="clegend" id="clegend"></div></div>
+  <div class="grid">
+    <div class="col">
+      <section class="panel chart" id="chart" hidden>
+        <div class="phead"><h2>Chart</h2><div class="clegend" id="clegend"></div></div>
+        <div class="ctabs" role="tablist"><button type="button" data-v="1d">1D</button><button type="button" data-v="5d">1W</button><button type="button" data-v="1m">1M</button><button type="button" data-v="3m">3M</button><button type="button" data-v="6m">6M</button><button type="button" data-v="1y">1Y</button><button type="button" data-v="3y">3Y</button><button type="button" data-v="10y">10Y</button></div>
         <div class="plot" id="plot"></div>
       </section>
 
-      <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#insiders">Insider Buying</a><a href="#funds">Fund Filings</a><a href="#buybacks">Buybacks</a><a href="#peers">Peers</a></nav>
+      <section class="panel info">
+        <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#insiders">Insider Buying</a><a href="#funds">Fund Filings</a><a href="#buybacks">Buybacks</a><a href="#peers">Peers</a></nav>
+        <div class="body">
+          <section id="overview" class="blk">
+            <h2>Overview</h2>
+            <p class="about">Unitrontech (유니트론텍) is listed on KOSDAQ under ticker 142210. DART classifies it in Wholesale Distribution, part of the Industrials sector, and its fiscal year ends in December. In fiscal 2025 it reported revenue of KRW 769.0 billion and an operating profit of KRW 32.3 billion.</p>
+            <h3>Returns</h3>
+            <div class="perf" id="perf"></div>
+          </section>
 
-      <section id="overview" class="blk">
-        <h2>Overview</h2>
-        <p class="about">Unitrontech (유니트론텍) is listed on KOSDAQ under ticker 142210. DART classifies it in Wholesale Distribution, part of the Industrials sector, and its fiscal year ends in December. In fiscal 2025 it reported revenue of KRW 769.0 billion and an operating profit of KRW 32.3 billion.</p>
-        <div class="perf" id="perf"></div>
-      </section>
+          <section id="financials" class="blk">
+            <h2>Financials</h2>
+            <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="">Q3 2026</th></tr></thead><tbody><tr><th class="l" scope="row">Revenue</th><td class="">598.1</td><td class="">712.3</td><td class="">769.0</td><td class="sep">172.6</td><td class="">205.3</td><td class="">192.4</td><td class="">220.3</td><td class="">340.1</td><td class="">288.8</td></tr><tr><th class="l" scope="row">Operating profit</th><td class="">30.9</td><td class="">36.1</td><td class="">32.3</td><td class="sep">10.0</td><td class="">5.3</td><td class="">8.5</td><td class="">18.4</td><td class="">38.5</td><td class="">8.5</td></tr><tr><th class="l" scope="row">Net income</th><td class="">20.0</td><td class="">19.7</td><td class="">11.8</td><td class="sep">5.7</td><td class="neg">-4.8</td><td class="">5.6</td><td class="">16.5</td><td class="">17.8</td><td class="neg">-7.6</td></tr><tr><th class="l" scope="row">Operating margin (%)</th><td class="">5.2</td><td class="">5.1</td><td class="">4.2</td><td class="sep">5.8</td><td class="">2.6</td><td class="">4.4</td><td class="">8.4</td><td class="">11.3</td><td class="">2.9</td></tr><tr><th class="l" scope="row">Net margin (%)</th><td class="">3.4</td><td class="">2.8</td><td class="">1.5</td><td class="sep">3.3</td><td class="neg">-2.4</td><td class="">2.9</td><td class="">7.5</td><td class="">5.2</td><td class="neg">-2.6</td></tr><tr><th class="l" scope="row">Return on equity (%)</th><td class="">17.7</td><td class="">14.9</td><td class="">8.2</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><th class="l" scope="row">Debt to equity (%)</th><td class="">119.3</td><td class="">136.2</td><td class="">134.2</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">168.1</td><td class="">239.8</td><td class="">336.6</td></tr><tr><th class="l" scope="row">Current ratio (%)</th><td class="">172.4</td><td class="">186.6</td><td class="">158.6</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">183.8</td><td class="">129.7</td><td class="">101.6</td></tr><tr><th class="l" scope="row">Total equity</th><td class="">113.3</td><td class="">131.9</td><td class="">145.1</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">158.0</td><td class="">183.3</td><td class="">175.5</td></tr><tr><th class="l" scope="row">Dividend per share (KRW)</th><td class="">-</td><td class="">150</td><td class="">165</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div><p class="src">Source: DART filings, consolidated statements. Quarterly figures are for the three months of each quarter. Korean companies do not file a separate fourth quarter report, so the fourth quarter is left out rather than derived. Return on equity is annual net income over year end equity.</p>
+          </section>
 
-      <section id="financials" class="blk">
-        <h2>Financials</h2>
-        <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="">Q3 2026</th></tr></thead><tbody><tr><th class="l" scope="row">Revenue</th><td class="">598.1</td><td class="">712.3</td><td class="">769.0</td><td class="sep">172.6</td><td class="">205.3</td><td class="">192.4</td><td class="">220.3</td><td class="">340.1</td><td class="">288.8</td></tr><tr><th class="l" scope="row">Operating profit</th><td class="">30.9</td><td class="">36.1</td><td class="">32.3</td><td class="sep">10.0</td><td class="">5.3</td><td class="">8.5</td><td class="">18.4</td><td class="">38.5</td><td class="">8.5</td></tr><tr><th class="l" scope="row">Net income</th><td class="">20.0</td><td class="">19.7</td><td class="">11.8</td><td class="sep">5.7</td><td class="neg">-4.8</td><td class="">5.6</td><td class="">16.5</td><td class="">17.8</td><td class="neg">-7.6</td></tr><tr><th class="l" scope="row">Operating margin (%)</th><td class="">5.2</td><td class="">5.1</td><td class="">4.2</td><td class="sep">5.8</td><td class="">2.6</td><td class="">4.4</td><td class="">8.4</td><td class="">11.3</td><td class="">2.9</td></tr><tr><th class="l" scope="row">Net margin (%)</th><td class="">3.4</td><td class="">2.8</td><td class="">1.5</td><td class="sep">3.3</td><td class="neg">-2.4</td><td class="">2.9</td><td class="">7.5</td><td class="">5.2</td><td class="neg">-2.6</td></tr><tr><th class="l" scope="row">Return on equity (%)</th><td class="">17.7</td><td class="">14.9</td><td class="">8.2</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><th class="l" scope="row">Debt to equity (%)</th><td class="">119.3</td><td class="">136.2</td><td class="">134.2</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">168.1</td><td class="">239.8</td><td class="">336.6</td></tr><tr><th class="l" scope="row">Current ratio (%)</th><td class="">172.4</td><td class="">186.6</td><td class="">158.6</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">183.8</td><td class="">129.7</td><td class="">101.6</td></tr><tr><th class="l" scope="row">Total equity</th><td class="">113.3</td><td class="">131.9</td><td class="">145.1</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">158.0</td><td class="">183.3</td><td class="">175.5</td></tr><tr><th class="l" scope="row">Dividend per share (KRW)</th><td class="">-</td><td class="">150</td><td class="">165</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div><p class="src">Source: DART filings, consolidated statements. Quarterly figures are for the three months of each quarter. Korean companies do not file a separate fourth quarter report, so the fourth quarter is left out rather than derived. Return on equity is annual net income over year end equity.</p>
-      </section>
+          <section id="insiders" class="blk">
+            <h2>Insider Buying</h2>
+            <p class="empty">No open market purchases by insiders on record.</p>
+          </section>
 
-      <section id="insiders" class="blk">
-        <h2>Insider Buying</h2>
-        <p class="empty">No open market purchases by insiders on record.</p>
-      </section>
+          <section id="funds" class="blk">
+            <h2>Fund Filings</h2>
+            <p class="empty">None of the funds we track has filed a 5% stake report on this company.</p>
+          </section>
 
-      <section id="funds" class="blk">
-        <h2>Fund Filings</h2>
-        <p class="empty">None of the funds we track has filed a 5% stake report on this company.</p>
-      </section>
+          <section id="buybacks" class="blk">
+            <h2>Buybacks</h2>
+            <p class="empty">No share buyback decisions on record.</p>
+          </section>
 
-      <section id="buybacks" class="blk">
-        <h2>Buybacks</h2>
-        <p class="empty">No share buyback decisions on record.</p>
-      </section>
-
-      <section id="peers" class="blk">
-        <h2>Peers in Wholesale Distribution</h2>
-        <div class="tw"><table class="lst peers" id="peer-t"><thead><tr><th class="l">Company</th><th>Price (KRW)</th><th>Change</th><th>Market cap (KRW bn)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Operating margin</th><th>Dividend yield</th></tr></thead><tbody></tbody></table></div>
+          <section id="peers" class="blk">
+            <h2>Peers</h2>
+            <p class="meta">Largest companies in Wholesale Distribution by market cap</p>
+            <div class="tw"><table class="lst peers" id="peer-t"><thead><tr><th class="l">Company</th><th>Price (KRW)</th><th>Change</th><th>Market cap (KRW bn)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Operating margin</th><th>Dividend yield</th></tr></thead><tbody></tbody></table></div>
+          </section>
+        </div>
       </section>
     </div>
 
-    <aside class="side" aria-label="Key statistics">
-      <h2>Key Statistics</h2>
-      <table class="kv"><tbody>
-        <tr><th>Market cap</th><td id="k-mcap">-</td></tr>
-        <tr><th>Market cap rank</th><td id="k-rank">-</td></tr>
-        <tr><th>Shares outstanding</th><td id="k-shs">-</td></tr>
-        <tr><th>52-week high</th><td id="k-h52">-</td></tr>
-        <tr><th>52-week low</th><td id="k-l52">-</td></tr>
-      </tbody></table>
-      <table class="kv"><tbody>
-        <tr><th>P/E</th><td id="k-pe">-</td></tr>
-        <tr><th>P/B</th><td id="k-pb">-</td></tr>
-        <tr><th>P/S</th><td id="k-ps">-</td></tr>
-        <tr><th>Industry median P/E</th><td id="k-ipe">-</td></tr>
-        <tr><th>Dividend yield</th><td id="k-dy">-</td></tr>
-        <tr><th>Dividend per share (FY2025)</th><td>KRW 165</td></tr>
-      </tbody></table>
-      <table class="kv"><tbody>
-        <tr><th>Return on equity (FY2025)</th><td id="k-roe">-</td></tr>
-        <tr><th>Operating margin (FY2025)</th><td id="k-om">-</td></tr>
-        <tr><th>Beta (1Y)</th><td id="k-beta">-</td></tr>
-        <tr><th>Largest shareholder with related parties</th><td>16.28%</td></tr>
-      </tbody></table>
+    <aside class="panel side" aria-label="Key statistics">
+      <h2>Key statistics</h2>
+      <dl class="kv">
+        <div><dt>Market cap</dt><dd id="k-mcap">-</dd></div>
+        <div><dt>Market cap rank</dt><dd id="k-rank">-</dd></div>
+        <div><dt>Shares outstanding</dt><dd id="k-shs">-</dd></div>
+        <div><dt>52-week high</dt><dd id="k-h52">-</dd></div>
+        <div><dt>52-week low</dt><dd id="k-l52">-</dd></div>
+      </dl>
+      <h3>Valuation</h3>
+      <dl class="kv">
+        <div><dt>P/E</dt><dd id="k-pe">-</dd></div>
+        <div><dt>P/B</dt><dd id="k-pb">-</dd></div>
+        <div><dt>P/S</dt><dd id="k-ps">-</dd></div>
+        <div><dt>Industry median P/E</dt><dd id="k-ipe">-</dd></div>
+        <div><dt>Dividend yield</dt><dd id="k-dy">-</dd></div>
+        <div><dt>Dividend per share (FY2025)</dt><dd>KRW 165</dd></div>
+      </dl>
+      <h3>Profitability and risk</h3>
+      <dl class="kv">
+        <div><dt>Return on equity (FY2025)</dt><dd id="k-roe">-</dd></div>
+        <div><dt>Operating margin (FY2025)</dt><dd id="k-om">-</dd></div>
+        <div><dt>Beta (1Y)</dt><dd id="k-beta">-</dd></div>
+        <div><dt>Largest holder with related parties</dt><dd>16.28%</dd></div>
+      </dl>
       <p class="links"><a href="/screener.html?t=142210">Open in Screener</a><a href="/dashboard.html?view=insider">All insider buying</a></p>
     </aside>
   </div>

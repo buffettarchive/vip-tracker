@@ -341,8 +341,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     hold_row = ""
     if hold and hold.get("pct"):
         nm = person(hold.get("name")) if hold.get("name") else ""
-        hold_row = f'<tr><th>Largest shareholder with related parties</th><td>{esc(nm) + ", " if nm else ""}{pct(hold["pct"])}</td></tr>'
-    dps_row = f'<tr><th>Dividend per share (FY{fy})</th><td>KRW {n0(div["dps"])}</td></tr>' if (div and div.get("dps") and fy) else ""
+        hold_row = f'<div><dt>Largest holder with related parties</dt><dd>{pct(hold["pct"])}{"<small>" + esc(nm) + "</small>" if nm else ""}</dd></div>'
+    dps_row = f'<div><dt>Dividend per share (FY{fy})</dt><dd>KRW {n0(div["dps"])}</dd></div>' if (div and div.get("dps") and fy) else ""
     sections = [("overview", "Overview"), ("financials", "Financials"), ("insiders", "Insider Buying"),
                 ("funds", "Fund Filings"), ("buybacks", "Buybacks"), ("peers", "Peers")]
     nav = "".join(f'<a href="#{k}">{v}</a>' for k, v in sections)
@@ -354,94 +354,106 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <meta property="og:title" content="{esc(name)} ({esc(sym)}) | Korean Stocks" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{SITE}/stock/{t}/" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="/stock/stock.css" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body id="top" data-t="{t}" data-sym="{sym}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
+<body id="top" class="stockpage" data-t="{t}" data-sym="{sym}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
 
 {HEADER}
 
 <main class="page stock">
-  <section class="co">
-    <div class="name">
+  <section class="top">
+    <div class="id">
       <h1>{esc(name)}</h1>
-      <span class="code">{t}</span><span class="mk">{r['x']}</span><span class="ko" lang="ko">{esc(ko)}</span>
+      <p class="sub"><span>{t}</span><span>{r['x']}</span><span lang="ko">{esc(ko)}</span><span>{esc(r['ind'] or r['sec'] or '')}</span></p>
     </div>
-    <p class="cls">{esc(r['sec'] or '')}{', ' if r['sec'] and r['ind'] else ''}{esc(r['ind'] or '')}<span class="asof" id="asof"></span></p>
+    <div class="px">
+      <div class="now"><b id="price">&nbsp;</b><span id="chg"></span></div>
+      <p class="asof" id="asof"></p>
+    </div>
+    <dl class="qs">
+      <div><dt>Previous close</dt><dd id="q-prev">-</dd></div>
+      <div><dt>Open</dt><dd id="q-open">-</dd></div>
+      <div><dt>High</dt><dd id="q-high">-</dd></div>
+      <div><dt>Low</dt><dd id="q-low">-</dd></div>
+      <div><dt>Volume</dt><dd id="q-vol">-</dd></div>
+      <div><dt>Avg volume (3M)</dt><dd id="q-avg">-</dd></div>
+    </dl>
   </section>
 
-  <div class="wrap">
-    <div class="main">
-      <section class="quote" aria-label="Quote">
-        <div class="now"><b id="price">&nbsp;</b><span id="chg"></span></div>
-        <table class="qt"><tbody>
-          <tr><th>Previous close</th><td id="q-prev">-</td><th>High</th><td id="q-high">-</td><th>Volume</th><td id="q-vol">-</td></tr>
-          <tr><th>Open</th><td id="q-open">-</td><th>Low</th><td id="q-low">-</td><th>Average volume (3M)</th><td id="q-avg">-</td></tr>
-        </tbody></table>
-      </section>
-
-      <section class="chart" id="chart" hidden>
-        <div class="chead"><div class="ctabs" role="tablist">{''.join(f'<button type="button" data-v="{v}">{l}</button>' for v, l in (("1d", "1D"), ("5d", "1W"), ("1m", "1M"), ("3m", "3M"), ("6m", "6M"), ("1y", "1Y"), ("3y", "3Y"), ("10y", "10Y")))}</div><div class="clegend" id="clegend"></div></div>
+  <div class="grid">
+    <div class="col">
+      <section class="panel chart" id="chart" hidden>
+        <div class="phead"><h2>Chart</h2><div class="clegend" id="clegend"></div></div>
+        <div class="ctabs" role="tablist">{''.join(f'<button type="button" data-v="{v}">{l}</button>' for v, l in (("1d", "1D"), ("5d", "1W"), ("1m", "1M"), ("3m", "3M"), ("6m", "6M"), ("1y", "1Y"), ("3y", "3Y"), ("10y", "10Y")))}</div>
         <div class="plot" id="plot"></div>
       </section>
 
-      <nav class="snav" aria-label="Sections">{nav}</nav>
+      <section class="panel info">
+        <nav class="snav" aria-label="Sections">{nav}</nav>
+        <div class="body">
+          <section id="overview" class="blk">
+            <h2>Overview</h2>
+            <p class="about">{' '.join(facts)}</p>
+            <h3>Returns</h3>
+            <div class="perf" id="perf"></div>
+          </section>
 
-      <section id="overview" class="blk">
-        <h2>Overview</h2>
-        <p class="about">{' '.join(facts)}</p>
-        <div class="perf" id="perf"></div>
-      </section>
+          <section id="financials" class="blk">
+            <h2>Financials</h2>
+            {fin_html(ft, (div or {}).get('dps'), (div or {}).get('dps_prev'))}
+          </section>
 
-      <section id="financials" class="blk">
-        <h2>Financials</h2>
-        {fin_html(ft, (div or {}).get('dps'), (div or {}).get('dps_prev'))}
-      </section>
+          <section id="insiders" class="blk">
+            <h2>Insider Buying</h2>
+            {insider_html(ins)}
+          </section>
 
-      <section id="insiders" class="blk">
-        <h2>Insider Buying</h2>
-        {insider_html(ins)}
-      </section>
+          <section id="funds" class="blk">
+            <h2>Fund Filings</h2>
+            {fund_html(funds)}
+          </section>
 
-      <section id="funds" class="blk">
-        <h2>Fund Filings</h2>
-        {fund_html(funds)}
-      </section>
+          <section id="buybacks" class="blk">
+            <h2>Buybacks</h2>
+            {buyback_html(bbs)}
+          </section>
 
-      <section id="buybacks" class="blk">
-        <h2>Buybacks</h2>
-        {buyback_html(bbs)}
-      </section>
-
-      <section id="peers" class="blk">
-        <h2>Peers in {esc(r['ind'] or 'the same industry')}</h2>
-        <div class="tw"><table class="lst peers" id="peer-t"><thead><tr><th class="l">Company</th><th>Price (KRW)</th><th>Change</th><th>Market cap (KRW bn)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Operating margin</th><th>Dividend yield</th></tr></thead><tbody></tbody></table></div>
+          <section id="peers" class="blk">
+            <h2>Peers</h2>
+            <p class="meta">Largest companies in {esc(r['ind'] or 'the same industry')} by market cap</p>
+            <div class="tw"><table class="lst peers" id="peer-t"><thead><tr><th class="l">Company</th><th>Price (KRW)</th><th>Change</th><th>Market cap (KRW bn)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Operating margin</th><th>Dividend yield</th></tr></thead><tbody></tbody></table></div>
+          </section>
+        </div>
       </section>
     </div>
 
-    <aside class="side" aria-label="Key statistics">
-      <h2>Key Statistics</h2>
-      <table class="kv"><tbody>
-        <tr><th>Market cap</th><td id="k-mcap">-</td></tr>
-        <tr><th>Market cap rank</th><td id="k-rank">-</td></tr>
-        <tr><th>Shares outstanding</th><td id="k-shs">-</td></tr>
-        <tr><th>52-week high</th><td id="k-h52">-</td></tr>
-        <tr><th>52-week low</th><td id="k-l52">-</td></tr>
-      </tbody></table>
-      <table class="kv"><tbody>
-        <tr><th>P/E</th><td id="k-pe">-</td></tr>
-        <tr><th>P/B</th><td id="k-pb">-</td></tr>
-        <tr><th>P/S</th><td id="k-ps">-</td></tr>
-        <tr><th>Industry median P/E</th><td id="k-ipe">-</td></tr>
-        <tr><th>Dividend yield</th><td id="k-dy">-</td></tr>
+    <aside class="panel side" aria-label="Key statistics">
+      <h2>Key statistics</h2>
+      <dl class="kv">
+        <div><dt>Market cap</dt><dd id="k-mcap">-</dd></div>
+        <div><dt>Market cap rank</dt><dd id="k-rank">-</dd></div>
+        <div><dt>Shares outstanding</dt><dd id="k-shs">-</dd></div>
+        <div><dt>52-week high</dt><dd id="k-h52">-</dd></div>
+        <div><dt>52-week low</dt><dd id="k-l52">-</dd></div>
+      </dl>
+      <h3>Valuation</h3>
+      <dl class="kv">
+        <div><dt>P/E</dt><dd id="k-pe">-</dd></div>
+        <div><dt>P/B</dt><dd id="k-pb">-</dd></div>
+        <div><dt>P/S</dt><dd id="k-ps">-</dd></div>
+        <div><dt>Industry median P/E</dt><dd id="k-ipe">-</dd></div>
+        <div><dt>Dividend yield</dt><dd id="k-dy">-</dd></div>
         {dps_row}
-      </tbody></table>
-      <table class="kv"><tbody>
-        <tr><th>Return on equity (FY{fy or ''})</th><td id="k-roe">-</td></tr>
-        <tr><th>Operating margin (FY{fy or ''})</th><td id="k-om">-</td></tr>
-        <tr><th>Beta (1Y)</th><td id="k-beta">-</td></tr>
+      </dl>
+      <h3>Profitability and risk</h3>
+      <dl class="kv">
+        <div><dt>Return on equity (FY{fy or ''})</dt><dd id="k-roe">-</dd></div>
+        <div><dt>Operating margin (FY{fy or ''})</dt><dd id="k-om">-</dd></div>
+        <div><dt>Beta (1Y)</dt><dd id="k-beta">-</dd></div>
         {hold_row}
-      </tbody></table>
+      </dl>
       <p class="links"><a href="/screener.html?t={t}">Open in Screener</a><a href="/dashboard.html?view=insider">All insider buying</a></p>
     </aside>
   </div>

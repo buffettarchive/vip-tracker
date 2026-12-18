@@ -26,10 +26,11 @@
 <meta property="og:title" content="Shinhung (004080.KS) | Korean Stocks" />
 <meta property="og:description" content="Shinhung (신흥, KOSPI: 004080) share price, market cap, P/E, financial statements from DART, insider purchases, 5% fund stakes and buybacks, in English." />
 <meta property="og:url" content="https://koreanstocks.net/stock/004080/" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="/stock/stock.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Corporation", "name": "Shinhung", "alternateName": "신흥", "tickerSymbol": "KOSPI:004080", "url": "https://koreanstocks.net/stock/004080/"}</script>
 </head>
-<body id="top" data-t="004080" data-sym="004080.KS" data-q="wholesale-distribution" data-ind="Wholesale Distribution" data-x="KOSPI">
+<body id="top" class="stockpage" data-t="004080" data-sym="004080.KS" data-q="wholesale-distribution" data-ind="Wholesale Distribution" data-x="KOSPI">
 
 <header class="header solid">
   <a class="brand" href="/" aria-label="Korean Stocks home"><img src="/ks-logo-navy.png" alt="Korean Stocks" width="1086" height="202" /></a>
@@ -57,86 +58,97 @@
 </header>
 
 <main class="page stock">
-  <section class="co">
-    <div class="name">
+  <section class="top">
+    <div class="id">
       <h1>Shinhung</h1>
-      <span class="code">004080</span><span class="mk">KOSPI</span><span class="ko" lang="ko">신흥</span>
+      <p class="sub"><span>004080</span><span>KOSPI</span><span lang="ko">신흥</span><span>Wholesale Distribution</span></p>
     </div>
-    <p class="cls">Industrials, Wholesale Distribution<span class="asof" id="asof"></span></p>
+    <div class="px">
+      <div class="now"><b id="price">&nbsp;</b><span id="chg"></span></div>
+      <p class="asof" id="asof"></p>
+    </div>
+    <dl class="qs">
+      <div><dt>Previous close</dt><dd id="q-prev">-</dd></div>
+      <div><dt>Open</dt><dd id="q-open">-</dd></div>
+      <div><dt>High</dt><dd id="q-high">-</dd></div>
+      <div><dt>Low</dt><dd id="q-low">-</dd></div>
+      <div><dt>Volume</dt><dd id="q-vol">-</dd></div>
+      <div><dt>Avg volume (3M)</dt><dd id="q-avg">-</dd></div>
+    </dl>
   </section>
 
-  <div class="wrap">
-    <div class="main">
-      <section class="quote" aria-label="Quote">
-        <div class="now"><b id="price">&nbsp;</b><span id="chg"></span></div>
-        <table class="qt"><tbody>
-          <tr><th>Previous close</th><td id="q-prev">-</td><th>High</th><td id="q-high">-</td><th>Volume</th><td id="q-vol">-</td></tr>
-          <tr><th>Open</th><td id="q-open">-</td><th>Low</th><td id="q-low">-</td><th>Average volume (3M)</th><td id="q-avg">-</td></tr>
-        </tbody></table>
-      </section>
-
-      <section class="chart" id="chart" hidden>
-        <div class="chead"><div class="ctabs" role="tablist"><button type="button" data-v="1d">1D</button><button type="button" data-v="5d">1W</button><button type="button" data-v="1m">1M</button><button type="button" data-v="3m">3M</button><button type="button" data-v="6m">6M</button><button type="button" data-v="1y">1Y</button><button type="button" data-v="3y">3Y</button><button type="button" data-v="10y">10Y</button></div><div class="clegend" id="clegend"></div></div>
+  <div class="grid">
+    <div class="col">
+      <section class="panel chart" id="chart" hidden>
+        <div class="phead"><h2>Chart</h2><div class="clegend" id="clegend"></div></div>
+        <div class="ctabs" role="tablist"><button type="button" data-v="1d">1D</button><button type="button" data-v="5d">1W</button><button type="button" data-v="1m">1M</button><button type="button" data-v="3m">3M</button><button type="button" data-v="6m">6M</button><button type="button" data-v="1y">1Y</button><button type="button" data-v="3y">3Y</button><button type="button" data-v="10y">10Y</button></div>
         <div class="plot" id="plot"></div>
       </section>
 
-      <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#insiders">Insider Buying</a><a href="#funds">Fund Filings</a><a href="#buybacks">Buybacks</a><a href="#peers">Peers</a></nav>
+      <section class="panel info">
+        <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#insiders">Insider Buying</a><a href="#funds">Fund Filings</a><a href="#buybacks">Buybacks</a><a href="#peers">Peers</a></nav>
+        <div class="body">
+          <section id="overview" class="blk">
+            <h2>Overview</h2>
+            <p class="about">Shinhung (신흥) is listed on KOSPI under ticker 004080. DART classifies it in Wholesale Distribution, part of the Industrials sector, and its fiscal year ends in December. In fiscal 2025 it reported revenue of KRW 102.6 billion and an operating profit of KRW 7.1 billion. Insiders have filed 5 purchases since 26 May 2026, the latest on 31 Jul 2026.</p>
+            <h3>Returns</h3>
+            <div class="perf" id="perf"></div>
+          </section>
 
-      <section id="overview" class="blk">
-        <h2>Overview</h2>
-        <p class="about">Shinhung (신흥) is listed on KOSPI under ticker 004080. DART classifies it in Wholesale Distribution, part of the Industrials sector, and its fiscal year ends in December. In fiscal 2025 it reported revenue of KRW 102.6 billion and an operating profit of KRW 7.1 billion. Insiders have filed 5 purchases since 26 May 2026, the latest on 31 Jul 2026.</p>
-        <div class="perf" id="perf"></div>
-      </section>
+          <section id="financials" class="blk">
+            <h2>Financials</h2>
+            <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="">Q3 2026</th></tr></thead><tbody><tr><th class="l" scope="row">Revenue</th><td class="">112.4</td><td class="">101.8</td><td class="">102.6</td><td class="sep">23.6</td><td class="">24.5</td><td class="">24.1</td><td class="">25.2</td><td class="">26.3</td><td class="">25.3</td></tr><tr><th class="l" scope="row">Operating profit</th><td class="">11.4</td><td class="">6.3</td><td class="">7.1</td><td class="sep">0.7</td><td class="">1.7</td><td class="">1.5</td><td class="">0.8</td><td class="">3.6</td><td class="">1.8</td></tr><tr><th class="l" scope="row">Net income</th><td class="">9.2</td><td class="">5.2</td><td class="">2.9</td><td class="sep">0.3</td><td class="">1.9</td><td class="">1.0</td><td class="">0.8</td><td class="">4.0</td><td class="">3.3</td></tr><tr><th class="l" scope="row">Operating margin (%)</th><td class="">10.1</td><td class="">6.2</td><td class="">6.9</td><td class="sep">3.1</td><td class="">6.9</td><td class="">6.2</td><td class="">3.2</td><td class="">13.9</td><td class="">7.0</td></tr><tr><th class="l" scope="row">Net margin (%)</th><td class="">8.2</td><td class="">5.1</td><td class="">2.9</td><td class="sep">1.2</td><td class="">7.9</td><td class="">4.1</td><td class="">3.3</td><td class="">15.0</td><td class="">13.0</td></tr><tr><th class="l" scope="row">Return on equity (%)</th><td class="">8.1</td><td class="">4.5</td><td class="">2.5</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><th class="l" scope="row">Debt to equity (%)</th><td class="">23.2</td><td class="">21.8</td><td class="">29.0</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">34.9</td><td class="">34.0</td><td class="">34.3</td></tr><tr><th class="l" scope="row">Current ratio (%)</th><td class="">200.3</td><td class="">211.8</td><td class="">196.5</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">179.4</td><td class="">191.9</td><td class="">191.4</td></tr><tr><th class="l" scope="row">Total equity</th><td class="">113.9</td><td class="">116.2</td><td class="">116.0</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">114.0</td><td class="">117.4</td><td class="">118.0</td></tr><tr><th class="l" scope="row">Dividend per share (KRW)</th><td class="">-</td><td class="">290</td><td class="">330</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div><p class="src">Source: DART filings, consolidated statements. Quarterly figures are for the three months of each quarter. Korean companies do not file a separate fourth quarter report, so the fourth quarter is left out rather than derived. Return on equity is annual net income over year end equity.</p>
+          </section>
 
-      <section id="financials" class="blk">
-        <h2>Financials</h2>
-        <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="">Q3 2026</th></tr></thead><tbody><tr><th class="l" scope="row">Revenue</th><td class="">112.4</td><td class="">101.8</td><td class="">102.6</td><td class="sep">23.6</td><td class="">24.5</td><td class="">24.1</td><td class="">25.2</td><td class="">26.3</td><td class="">25.3</td></tr><tr><th class="l" scope="row">Operating profit</th><td class="">11.4</td><td class="">6.3</td><td class="">7.1</td><td class="sep">0.7</td><td class="">1.7</td><td class="">1.5</td><td class="">0.8</td><td class="">3.6</td><td class="">1.8</td></tr><tr><th class="l" scope="row">Net income</th><td class="">9.2</td><td class="">5.2</td><td class="">2.9</td><td class="sep">0.3</td><td class="">1.9</td><td class="">1.0</td><td class="">0.8</td><td class="">4.0</td><td class="">3.3</td></tr><tr><th class="l" scope="row">Operating margin (%)</th><td class="">10.1</td><td class="">6.2</td><td class="">6.9</td><td class="sep">3.1</td><td class="">6.9</td><td class="">6.2</td><td class="">3.2</td><td class="">13.9</td><td class="">7.0</td></tr><tr><th class="l" scope="row">Net margin (%)</th><td class="">8.2</td><td class="">5.1</td><td class="">2.9</td><td class="sep">1.2</td><td class="">7.9</td><td class="">4.1</td><td class="">3.3</td><td class="">15.0</td><td class="">13.0</td></tr><tr><th class="l" scope="row">Return on equity (%)</th><td class="">8.1</td><td class="">4.5</td><td class="">2.5</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><th class="l" scope="row">Debt to equity (%)</th><td class="">23.2</td><td class="">21.8</td><td class="">29.0</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">34.9</td><td class="">34.0</td><td class="">34.3</td></tr><tr><th class="l" scope="row">Current ratio (%)</th><td class="">200.3</td><td class="">211.8</td><td class="">196.5</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">179.4</td><td class="">191.9</td><td class="">191.4</td></tr><tr><th class="l" scope="row">Total equity</th><td class="">113.9</td><td class="">116.2</td><td class="">116.0</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">114.0</td><td class="">117.4</td><td class="">118.0</td></tr><tr><th class="l" scope="row">Dividend per share (KRW)</th><td class="">-</td><td class="">290</td><td class="">330</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div><p class="src">Source: DART filings, consolidated statements. Quarterly figures are for the three months of each quarter. Korean companies do not file a separate fourth quarter report, so the fourth quarter is left out rather than derived. Return on equity is annual net income over year end equity.</p>
-      </section>
+          <section id="insiders" class="blk">
+            <h2>Insider Buying</h2>
+            <div class="tw"><table class="lst cut"><thead><tr><th class="l">Date</th><th class="l">Insider</th><th class="l">Position</th><th class="l">Type</th><th>Shares bought</th><th>Stake after</th><th class="l">DART</th></tr></thead><tbody><tr><td class="l">31 Jul 2026</td><td class="l">Choi Cheon-su</td><td class="l">Senior Vice President</td><td class="l">Open market</td><td>27</td><td>0.38%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260731000192" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">31 Jul 2026</td><td class="l">Lee Jae-min</td><td class="l">Director</td><td class="l">After hours</td><td>1,166</td><td>1.62%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260731000189" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">29 May 2026</td><td class="l">Seo Jeong-in</td><td class="l">Director</td><td class="l">Off market</td><td>1,320</td><td>0.05%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260529000450" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">29 May 2026</td><td class="l">Ryu Jeong-geun</td><td class="l">Director</td><td class="l">After hours</td><td>1,040</td><td>0.04%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260529000433" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">29 May 2026</td><td class="l">Choi Cheon-su</td><td class="l">Senior Vice President</td><td class="l">After hours</td><td>1,780</td><td>0.38%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260529000421" target="_blank" rel="noopener">Filing</a></td></tr></tbody></table></div>
+          </section>
 
-      <section id="insiders" class="blk">
-        <h2>Insider Buying</h2>
-        <div class="tw"><table class="lst cut"><thead><tr><th class="l">Date</th><th class="l">Insider</th><th class="l">Position</th><th class="l">Type</th><th>Shares bought</th><th>Stake after</th><th class="l">DART</th></tr></thead><tbody><tr><td class="l">31 Jul 2026</td><td class="l">Choi Cheon-su</td><td class="l">Senior Vice President</td><td class="l">Open market</td><td>27</td><td>0.38%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260731000192" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">31 Jul 2026</td><td class="l">Lee Jae-min</td><td class="l">Director</td><td class="l">After hours</td><td>1,166</td><td>1.62%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260731000189" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">29 May 2026</td><td class="l">Seo Jeong-in</td><td class="l">Director</td><td class="l">Off market</td><td>1,320</td><td>0.05%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260529000450" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">29 May 2026</td><td class="l">Ryu Jeong-geun</td><td class="l">Director</td><td class="l">After hours</td><td>1,040</td><td>0.04%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260529000433" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">29 May 2026</td><td class="l">Choi Cheon-su</td><td class="l">Senior Vice President</td><td class="l">After hours</td><td>1,780</td><td>0.38%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260529000421" target="_blank" rel="noopener">Filing</a></td></tr></tbody></table></div>
-      </section>
+          <section id="funds" class="blk">
+            <h2>Fund Filings</h2>
+            <p class="empty">None of the funds we track has filed a 5% stake report on this company.</p>
+          </section>
 
-      <section id="funds" class="blk">
-        <h2>Fund Filings</h2>
-        <p class="empty">None of the funds we track has filed a 5% stake report on this company.</p>
-      </section>
+          <section id="buybacks" class="blk">
+            <h2>Buybacks</h2>
+            <div class="tw"><table class="lst cut"><thead><tr><th class="l">Date</th><th class="l">Decision</th><th>Common shares</th><th>Amount (KRW billion)</th><th class="l">Purpose</th><th class="l">DART</th></tr></thead><tbody><tr><td class="l">10 Dec 2026</td><td class="l">Buyback</td><td>100,000</td><td>1.4</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000109" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">18 Sep 2026</td><td class="l">Buyback</td><td>100,000</td><td>1.4</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000101" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">5 Jun 2026</td><td class="l">Buyback</td><td>100,000</td><td>1.4</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260605000222" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">20 Feb 2026</td><td class="l">Buyback</td><td>100,000</td><td>1.3</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260220000779" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">17 Oct 2025</td><td class="l">Buyback</td><td>100,000</td><td>1.4</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000107" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">17 Oct 2025</td><td class="l">Buyback</td><td>100,000</td><td>1.4</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000078" target="_blank" rel="noopener">Filing</a></td></tr></tbody></table></div>
+          </section>
 
-      <section id="buybacks" class="blk">
-        <h2>Buybacks</h2>
-        <div class="tw"><table class="lst cut"><thead><tr><th class="l">Date</th><th class="l">Decision</th><th>Common shares</th><th>Amount (KRW billion)</th><th class="l">Purpose</th><th class="l">DART</th></tr></thead><tbody><tr><td class="l">10 Dec 2026</td><td class="l">Buyback</td><td>100,000</td><td>1.4</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000109" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">18 Sep 2026</td><td class="l">Buyback</td><td>100,000</td><td>1.4</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260918000101" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">5 Jun 2026</td><td class="l">Buyback</td><td>100,000</td><td>1.4</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260605000222" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">20 Feb 2026</td><td class="l">Buyback</td><td>100,000</td><td>1.3</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260220000779" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">17 Oct 2025</td><td class="l">Buyback</td><td>100,000</td><td>1.4</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000107" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">17 Oct 2025</td><td class="l">Buyback</td><td>100,000</td><td>1.4</td><td class="l why">Shareholder value</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000078" target="_blank" rel="noopener">Filing</a></td></tr></tbody></table></div>
-      </section>
-
-      <section id="peers" class="blk">
-        <h2>Peers in Wholesale Distribution</h2>
-        <div class="tw"><table class="lst peers" id="peer-t"><thead><tr><th class="l">Company</th><th>Price (KRW)</th><th>Change</th><th>Market cap (KRW bn)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Operating margin</th><th>Dividend yield</th></tr></thead><tbody></tbody></table></div>
+          <section id="peers" class="blk">
+            <h2>Peers</h2>
+            <p class="meta">Largest companies in Wholesale Distribution by market cap</p>
+            <div class="tw"><table class="lst peers" id="peer-t"><thead><tr><th class="l">Company</th><th>Price (KRW)</th><th>Change</th><th>Market cap (KRW bn)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Operating margin</th><th>Dividend yield</th></tr></thead><tbody></tbody></table></div>
+          </section>
+        </div>
       </section>
     </div>
 
-    <aside class="side" aria-label="Key statistics">
-      <h2>Key Statistics</h2>
-      <table class="kv"><tbody>
-        <tr><th>Market cap</th><td id="k-mcap">-</td></tr>
-        <tr><th>Market cap rank</th><td id="k-rank">-</td></tr>
-        <tr><th>Shares outstanding</th><td id="k-shs">-</td></tr>
-        <tr><th>52-week high</th><td id="k-h52">-</td></tr>
-        <tr><th>52-week low</th><td id="k-l52">-</td></tr>
-      </tbody></table>
-      <table class="kv"><tbody>
-        <tr><th>P/E</th><td id="k-pe">-</td></tr>
-        <tr><th>P/B</th><td id="k-pb">-</td></tr>
-        <tr><th>P/S</th><td id="k-ps">-</td></tr>
-        <tr><th>Industry median P/E</th><td id="k-ipe">-</td></tr>
-        <tr><th>Dividend yield</th><td id="k-dy">-</td></tr>
-        <tr><th>Dividend per share (FY2025)</th><td>KRW 330</td></tr>
-      </tbody></table>
-      <table class="kv"><tbody>
-        <tr><th>Return on equity (FY2025)</th><td id="k-roe">-</td></tr>
-        <tr><th>Operating margin (FY2025)</th><td id="k-om">-</td></tr>
-        <tr><th>Beta (1Y)</th><td id="k-beta">-</td></tr>
-        <tr><th>Largest shareholder with related parties</th><td>이용익, 76.39%</td></tr>
-      </tbody></table>
+    <aside class="panel side" aria-label="Key statistics">
+      <h2>Key statistics</h2>
+      <dl class="kv">
+        <div><dt>Market cap</dt><dd id="k-mcap">-</dd></div>
+        <div><dt>Market cap rank</dt><dd id="k-rank">-</dd></div>
+        <div><dt>Shares outstanding</dt><dd id="k-shs">-</dd></div>
+        <div><dt>52-week high</dt><dd id="k-h52">-</dd></div>
+        <div><dt>52-week low</dt><dd id="k-l52">-</dd></div>
+      </dl>
+      <h3>Valuation</h3>
+      <dl class="kv">
+        <div><dt>P/E</dt><dd id="k-pe">-</dd></div>
+        <div><dt>P/B</dt><dd id="k-pb">-</dd></div>
+        <div><dt>P/S</dt><dd id="k-ps">-</dd></div>
+        <div><dt>Industry median P/E</dt><dd id="k-ipe">-</dd></div>
+        <div><dt>Dividend yield</dt><dd id="k-dy">-</dd></div>
+        <div><dt>Dividend per share (FY2025)</dt><dd>KRW 330</dd></div>
+      </dl>
+      <h3>Profitability and risk</h3>
+      <dl class="kv">
+        <div><dt>Return on equity (FY2025)</dt><dd id="k-roe">-</dd></div>
+        <div><dt>Operating margin (FY2025)</dt><dd id="k-om">-</dd></div>
+        <div><dt>Beta (1Y)</dt><dd id="k-beta">-</dd></div>
+        <div><dt>Largest holder with related parties</dt><dd>76.39%<small>이용익</small></dd></div>
+      </dl>
       <p class="links"><a href="/screener.html?t=004080">Open in Screener</a><a href="/dashboard.html?view=insider">All insider buying</a></p>
     </aside>
   </div>

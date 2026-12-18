@@ -45,6 +45,19 @@
     peers(rows, me, m);
   }).catch(function(){ set("asof", ""); });
 
+  // Section menu: mark the section in view
+  var links = [].slice.call(document.querySelectorAll(".snav a"));
+  if (links.length && "IntersectionObserver" in window){
+    var vis = {};
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ vis[e.target.id] = e.isIntersecting; });
+      var cur = links.filter(function(a){ return vis[a.getAttribute("href").slice(1)]; })[0];
+      if (cur) links.forEach(function(a){ a.classList.toggle("on", a === cur); });
+    }, {rootMargin: "-10% 0px -60% 0px"});
+    links.forEach(function(a){ var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) io.observe(t); });
+    links[0].classList.add("on");
+  }
+
   // Long filing lists open in full on request
   document.querySelectorAll(".showall").forEach(function(b){
     b.addEventListener("click", function(){

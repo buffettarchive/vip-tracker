@@ -26,10 +26,11 @@
 <meta property="og:title" content="Kumho Petro Chemical (011780.KS) | Korean Stocks" />
 <meta property="og:description" content="Kumho Petro Chemical (금호석유화학, KOSPI: 011780) share price, market cap, P/E, financial statements from DART, insider purchases, 5% fund stakes and buybacks, in English." />
 <meta property="og:url" content="https://koreanstocks.net/stock/011780/" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="/stock/stock.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Corporation", "name": "Kumho Petro Chemical", "alternateName": "금호석유화학", "tickerSymbol": "KOSPI:011780", "url": "https://koreanstocks.net/stock/011780/"}</script>
 </head>
-<body id="top" data-t="011780" data-sym="011780.KS" data-q="chemicals" data-ind="Chemicals" data-x="KOSPI">
+<body id="top" class="stockpage" data-t="011780" data-sym="011780.KS" data-q="chemicals" data-ind="Chemicals" data-x="KOSPI">
 
 <header class="header solid">
   <a class="brand" href="/" aria-label="Korean Stocks home"><img src="/ks-logo-navy.png" alt="Korean Stocks" width="1086" height="202" /></a>
@@ -57,86 +58,97 @@
 </header>
 
 <main class="page stock">
-  <section class="co">
-    <div class="name">
+  <section class="top">
+    <div class="id">
       <h1>Kumho Petro Chemical</h1>
-      <span class="code">011780</span><span class="mk">KOSPI</span><span class="ko" lang="ko">금호석유화학</span>
+      <p class="sub"><span>011780</span><span>KOSPI</span><span lang="ko">금호석유화학</span><span>Chemicals</span></p>
     </div>
-    <p class="cls">Basic Materials, Chemicals<span class="asof" id="asof"></span></p>
+    <div class="px">
+      <div class="now"><b id="price">&nbsp;</b><span id="chg"></span></div>
+      <p class="asof" id="asof"></p>
+    </div>
+    <dl class="qs">
+      <div><dt>Previous close</dt><dd id="q-prev">-</dd></div>
+      <div><dt>Open</dt><dd id="q-open">-</dd></div>
+      <div><dt>High</dt><dd id="q-high">-</dd></div>
+      <div><dt>Low</dt><dd id="q-low">-</dd></div>
+      <div><dt>Volume</dt><dd id="q-vol">-</dd></div>
+      <div><dt>Avg volume (3M)</dt><dd id="q-avg">-</dd></div>
+    </dl>
   </section>
 
-  <div class="wrap">
-    <div class="main">
-      <section class="quote" aria-label="Quote">
-        <div class="now"><b id="price">&nbsp;</b><span id="chg"></span></div>
-        <table class="qt"><tbody>
-          <tr><th>Previous close</th><td id="q-prev">-</td><th>High</th><td id="q-high">-</td><th>Volume</th><td id="q-vol">-</td></tr>
-          <tr><th>Open</th><td id="q-open">-</td><th>Low</th><td id="q-low">-</td><th>Average volume (3M)</th><td id="q-avg">-</td></tr>
-        </tbody></table>
-      </section>
-
-      <section class="chart" id="chart" hidden>
-        <div class="chead"><div class="ctabs" role="tablist"><button type="button" data-v="1d">1D</button><button type="button" data-v="5d">1W</button><button type="button" data-v="1m">1M</button><button type="button" data-v="3m">3M</button><button type="button" data-v="6m">6M</button><button type="button" data-v="1y">1Y</button><button type="button" data-v="3y">3Y</button><button type="button" data-v="10y">10Y</button></div><div class="clegend" id="clegend"></div></div>
+  <div class="grid">
+    <div class="col">
+      <section class="panel chart" id="chart" hidden>
+        <div class="phead"><h2>Chart</h2><div class="clegend" id="clegend"></div></div>
+        <div class="ctabs" role="tablist"><button type="button" data-v="1d">1D</button><button type="button" data-v="5d">1W</button><button type="button" data-v="1m">1M</button><button type="button" data-v="3m">3M</button><button type="button" data-v="6m">6M</button><button type="button" data-v="1y">1Y</button><button type="button" data-v="3y">3Y</button><button type="button" data-v="10y">10Y</button></div>
         <div class="plot" id="plot"></div>
       </section>
 
-      <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#insiders">Insider Buying</a><a href="#funds">Fund Filings</a><a href="#buybacks">Buybacks</a><a href="#peers">Peers</a></nav>
+      <section class="panel info">
+        <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#insiders">Insider Buying</a><a href="#funds">Fund Filings</a><a href="#buybacks">Buybacks</a><a href="#peers">Peers</a></nav>
+        <div class="body">
+          <section id="overview" class="blk">
+            <h2>Overview</h2>
+            <p class="about">Kumho Petro Chemical (금호석유화학) is listed on KOSPI under ticker 011780. DART classifies it in Chemicals, part of the Basic Materials sector, and its fiscal year ends in December. In fiscal 2025 it reported revenue of KRW 6.9 trillion and an operating profit of KRW 271.8 billion. Insiders have filed 22 purchases since 26 May 2026, the latest on 15 Dec 2026.</p>
+            <h3>Returns</h3>
+            <div class="perf" id="perf"></div>
+          </section>
 
-      <section id="overview" class="blk">
-        <h2>Overview</h2>
-        <p class="about">Kumho Petro Chemical (금호석유화학) is listed on KOSPI under ticker 011780. DART classifies it in Chemicals, part of the Basic Materials sector, and its fiscal year ends in December. In fiscal 2025 it reported revenue of KRW 6.9 trillion and an operating profit of KRW 271.8 billion. Insiders have filed 22 purchases since 26 May 2026, the latest on 15 Dec 2026.</p>
-        <div class="perf" id="perf"></div>
-      </section>
+          <section id="financials" class="blk">
+            <h2>Financials</h2>
+            <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="">Q3 2026</th></tr></thead><tbody><tr><th class="l" scope="row">Revenue</th><td class="">6,322.5</td><td class="">7,155.0</td><td class="">6,915.1</td><td class="sep">1,908.2</td><td class="">1,773.4</td><td class="">1,643.8</td><td class="">1,780.0</td><td class="">2,268.2</td><td class="">1,921.5</td></tr><tr><th class="l" scope="row">Operating profit</th><td class="">359.0</td><td class="">272.8</td><td class="">271.8</td><td class="sep">120.6</td><td class="">65.2</td><td class="">84.4</td><td class="">59.4</td><td class="">339.0</td><td class="neg">-20.8</td></tr><tr><th class="l" scope="row">Net income</th><td class="">447.0</td><td class="">348.6</td><td class="">290.9</td><td class="sep">124.8</td><td class="">57.7</td><td class="">106.9</td><td class="">96.3</td><td class="">300.4</td><td class="neg">-22.0</td></tr><tr><th class="l" scope="row">Operating margin (%)</th><td class="">5.7</td><td class="">3.8</td><td class="">3.9</td><td class="sep">6.3</td><td class="">3.7</td><td class="">5.1</td><td class="">3.3</td><td class="">14.9</td><td class="neg">-1.1</td></tr><tr><th class="l" scope="row">Net margin (%)</th><td class="">7.1</td><td class="">4.9</td><td class="">4.2</td><td class="sep">6.5</td><td class="">3.3</td><td class="">6.5</td><td class="">5.4</td><td class="">13.2</td><td class="neg">-1.1</td></tr><tr><th class="l" scope="row">Return on equity (%)</th><td class="">7.7</td><td class="">5.8</td><td class="">4.7</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><th class="l" scope="row">Debt to equity (%)</th><td class="">36.8</td><td class="">38.0</td><td class="">35.7</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">36.7</td><td class="">34.4</td><td class="">32.1</td></tr><tr><th class="l" scope="row">Current ratio (%)</th><td class="">168.1</td><td class="">176.7</td><td class="">200.6</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">198.7</td><td class="">214.9</td><td class="">206.2</td></tr><tr><th class="l" scope="row">Total equity</th><td class="">5,834.0</td><td class="">6,042.2</td><td class="">6,246.5</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">6,417.1</td><td class="">6,744.8</td><td class="">6,670.5</td></tr><tr><th class="l" scope="row">Dividend per share (KRW)</th><td class="">-</td><td class="">2,200</td><td class="">1,700</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div><p class="src">Source: DART filings, consolidated statements. Quarterly figures are for the three months of each quarter. Korean companies do not file a separate fourth quarter report, so the fourth quarter is left out rather than derived. Return on equity is annual net income over year end equity.</p>
+          </section>
 
-      <section id="financials" class="blk">
-        <h2>Financials</h2>
-        <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="">Q3 2026</th></tr></thead><tbody><tr><th class="l" scope="row">Revenue</th><td class="">6,322.5</td><td class="">7,155.0</td><td class="">6,915.1</td><td class="sep">1,908.2</td><td class="">1,773.4</td><td class="">1,643.8</td><td class="">1,780.0</td><td class="">2,268.2</td><td class="">1,921.5</td></tr><tr><th class="l" scope="row">Operating profit</th><td class="">359.0</td><td class="">272.8</td><td class="">271.8</td><td class="sep">120.6</td><td class="">65.2</td><td class="">84.4</td><td class="">59.4</td><td class="">339.0</td><td class="neg">-20.8</td></tr><tr><th class="l" scope="row">Net income</th><td class="">447.0</td><td class="">348.6</td><td class="">290.9</td><td class="sep">124.8</td><td class="">57.7</td><td class="">106.9</td><td class="">96.3</td><td class="">300.4</td><td class="neg">-22.0</td></tr><tr><th class="l" scope="row">Operating margin (%)</th><td class="">5.7</td><td class="">3.8</td><td class="">3.9</td><td class="sep">6.3</td><td class="">3.7</td><td class="">5.1</td><td class="">3.3</td><td class="">14.9</td><td class="neg">-1.1</td></tr><tr><th class="l" scope="row">Net margin (%)</th><td class="">7.1</td><td class="">4.9</td><td class="">4.2</td><td class="sep">6.5</td><td class="">3.3</td><td class="">6.5</td><td class="">5.4</td><td class="">13.2</td><td class="neg">-1.1</td></tr><tr><th class="l" scope="row">Return on equity (%)</th><td class="">7.7</td><td class="">5.8</td><td class="">4.7</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><th class="l" scope="row">Debt to equity (%)</th><td class="">36.8</td><td class="">38.0</td><td class="">35.7</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">36.7</td><td class="">34.4</td><td class="">32.1</td></tr><tr><th class="l" scope="row">Current ratio (%)</th><td class="">168.1</td><td class="">176.7</td><td class="">200.6</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">198.7</td><td class="">214.9</td><td class="">206.2</td></tr><tr><th class="l" scope="row">Total equity</th><td class="">5,834.0</td><td class="">6,042.2</td><td class="">6,246.5</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">6,417.1</td><td class="">6,744.8</td><td class="">6,670.5</td></tr><tr><th class="l" scope="row">Dividend per share (KRW)</th><td class="">-</td><td class="">2,200</td><td class="">1,700</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div><p class="src">Source: DART filings, consolidated statements. Quarterly figures are for the three months of each quarter. Korean companies do not file a separate fourth quarter report, so the fourth quarter is left out rather than derived. Return on equity is annual net income over year end equity.</p>
-      </section>
+          <section id="insiders" class="blk">
+            <h2>Insider Buying</h2>
+            <div class="tw"><table class="lst cut"><thead><tr><th class="l">Date</th><th class="l">Insider</th><th class="l">Position</th><th class="l">Type</th><th>Shares bought</th><th>Stake after</th><th class="l">DART</th></tr></thead><tbody><tr><td class="l">15 Dec 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>500</td><td>1.22%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000147" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">15 Dec 2026</td><td class="l">Lee Jung-chan</td><td class="l">Senior Vice President</td><td class="l">Open market</td><td>100</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000145" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">30 Nov 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>2,400</td><td>1.22%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000848" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">30 Nov 2026</td><td class="l">Kim Tae-hwan</td><td class="l">Vice President</td><td class="l">Open market</td><td>100</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000820" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">17 Nov 2026</td><td class="l">Lee Hyo-jung</td><td class="l">Vice President</td><td class="l">Open market</td><td>37</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000095" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">17 Nov 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>3,300</td><td>1.21%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000090" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">9 Nov 2026</td><td class="l">Kim Tae-hwan</td><td class="l">Vice President</td><td class="l">Open market</td><td>20</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000132" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">2 Nov 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>2,400</td><td>1.20%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102000111" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">22 Oct 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>400</td><td>1.19%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022000135" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">6 Aug 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>2,958</td><td>1.18%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260806000418" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">6 Aug 2026</td><td class="l">Kim Tae-hwan</td><td class="l">Vice President</td><td class="l">Open market</td><td>40</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260806000396" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">31 Jul 2026</td><td class="l">National Pension Service</td><td class="l">10%+ shareholder</td><td class="l">Open market</td><td>2,767,514</td><td>9.82%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260731000154" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">20 Jul 2026</td><td class="l">Kim Tae-hwan</td><td class="l">Vice President</td><td class="l">Open market</td><td>20</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260720000196" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">14 Jul 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>2,185</td><td>1.17%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260714000377" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">14 Jul 2026</td><td class="l">Yeo Myeong-gu</td><td class="l">Vice President</td><td class="l">Open market</td><td>100</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260714000366" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">9 Jul 2026</td><td class="l">Kim Dong-rak</td><td class="l">Vice President</td><td class="l">Open market</td><td>100</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000491" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">3 Jul 2026</td><td class="l">National Pension Service</td><td class="l">10%+ shareholder</td><td class="l">Open market</td><td>2,770,882</td><td>9.83%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260703000042" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">2 Jul 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>1,807</td><td>1.16%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260702000447" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">2 Jul 2026</td><td class="l">Kim Min-ho</td><td class="l">Senior Vice President</td><td class="l">Open market</td><td>300</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260702000428" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">22 Jun 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>600</td><td>1.15%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260622000271" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">11 Jun 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>1,469</td><td>1.15%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260611000512" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">1 Jun 2026</td><td class="l">National Pension Service</td><td class="l">10%+ shareholder</td><td class="l">Open market</td><td>2,772,299</td><td>9.84%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260601001457" target="_blank" rel="noopener">Filing</a></td></tr></tbody></table></div><button type="button" class="showall" data-n="22" data-w="purchases">Show all 22 purchases</button>
+          </section>
 
-      <section id="insiders" class="blk">
-        <h2>Insider Buying</h2>
-        <div class="tw"><table class="lst cut"><thead><tr><th class="l">Date</th><th class="l">Insider</th><th class="l">Position</th><th class="l">Type</th><th>Shares bought</th><th>Stake after</th><th class="l">DART</th></tr></thead><tbody><tr><td class="l">15 Dec 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>500</td><td>1.22%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000147" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">15 Dec 2026</td><td class="l">Lee Jung-chan</td><td class="l">Senior Vice President</td><td class="l">Open market</td><td>100</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000145" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">30 Nov 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>2,400</td><td>1.22%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000848" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">30 Nov 2026</td><td class="l">Kim Tae-hwan</td><td class="l">Vice President</td><td class="l">Open market</td><td>100</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000820" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">17 Nov 2026</td><td class="l">Lee Hyo-jung</td><td class="l">Vice President</td><td class="l">Open market</td><td>37</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000095" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">17 Nov 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>3,300</td><td>1.21%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000090" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">9 Nov 2026</td><td class="l">Kim Tae-hwan</td><td class="l">Vice President</td><td class="l">Open market</td><td>20</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000132" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">2 Nov 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>2,400</td><td>1.20%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102000111" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">22 Oct 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>400</td><td>1.19%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022000135" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">6 Aug 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>2,958</td><td>1.18%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260806000418" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">6 Aug 2026</td><td class="l">Kim Tae-hwan</td><td class="l">Vice President</td><td class="l">Open market</td><td>40</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260806000396" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">31 Jul 2026</td><td class="l">National Pension Service</td><td class="l">10%+ shareholder</td><td class="l">Open market</td><td>2,767,514</td><td>9.82%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260731000154" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">20 Jul 2026</td><td class="l">Kim Tae-hwan</td><td class="l">Vice President</td><td class="l">Open market</td><td>20</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260720000196" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">14 Jul 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>2,185</td><td>1.17%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260714000377" target="_blank" rel="noopener">Filing</a></td></tr><tr><td class="l">14 Jul 2026</td><td class="l">Yeo Myeong-gu</td><td class="l">Vice President</td><td class="l">Open market</td><td>100</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260714000366" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">9 Jul 2026</td><td class="l">Kim Dong-rak</td><td class="l">Vice President</td><td class="l">Open market</td><td>100</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000491" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">3 Jul 2026</td><td class="l">National Pension Service</td><td class="l">10%+ shareholder</td><td class="l">Open market</td><td>2,770,882</td><td>9.83%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260703000042" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">2 Jul 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>1,807</td><td>1.16%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260702000447" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">2 Jul 2026</td><td class="l">Kim Min-ho</td><td class="l">Senior Vice President</td><td class="l">Open market</td><td>300</td><td>-</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260702000428" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">22 Jun 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>600</td><td>1.15%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260622000271" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">11 Jun 2026</td><td class="l">Park Ju-hyeong</td><td class="l">Executive Vice President</td><td class="l">Open market</td><td>1,469</td><td>1.15%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260611000512" target="_blank" rel="noopener">Filing</a></td></tr><tr class="more"><td class="l">1 Jun 2026</td><td class="l">National Pension Service</td><td class="l">10%+ shareholder</td><td class="l">Open market</td><td>2,772,299</td><td>9.84%</td><td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260601001457" target="_blank" rel="noopener">Filing</a></td></tr></tbody></table></div><button type="button" class="showall" data-n="22" data-w="purchases">Show all 22 purchases</button>
-      </section>
+          <section id="funds" class="blk">
+            <h2>Fund Filings</h2>
+            <p class="empty">None of the funds we track has filed a 5% stake report on this company.</p>
+          </section>
 
-      <section id="funds" class="blk">
-        <h2>Fund Filings</h2>
-        <p class="empty">None of the funds we track has filed a 5% stake report on this company.</p>
-      </section>
+          <section id="buybacks" class="blk">
+            <h2>Buybacks</h2>
+            <p class="empty">No share buyback decisions on record.</p>
+          </section>
 
-      <section id="buybacks" class="blk">
-        <h2>Buybacks</h2>
-        <p class="empty">No share buyback decisions on record.</p>
-      </section>
-
-      <section id="peers" class="blk">
-        <h2>Peers in Chemicals</h2>
-        <div class="tw"><table class="lst peers" id="peer-t"><thead><tr><th class="l">Company</th><th>Price (KRW)</th><th>Change</th><th>Market cap (KRW bn)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Operating margin</th><th>Dividend yield</th></tr></thead><tbody></tbody></table></div>
+          <section id="peers" class="blk">
+            <h2>Peers</h2>
+            <p class="meta">Largest companies in Chemicals by market cap</p>
+            <div class="tw"><table class="lst peers" id="peer-t"><thead><tr><th class="l">Company</th><th>Price (KRW)</th><th>Change</th><th>Market cap (KRW bn)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Operating margin</th><th>Dividend yield</th></tr></thead><tbody></tbody></table></div>
+          </section>
+        </div>
       </section>
     </div>
 
-    <aside class="side" aria-label="Key statistics">
-      <h2>Key Statistics</h2>
-      <table class="kv"><tbody>
-        <tr><th>Market cap</th><td id="k-mcap">-</td></tr>
-        <tr><th>Market cap rank</th><td id="k-rank">-</td></tr>
-        <tr><th>Shares outstanding</th><td id="k-shs">-</td></tr>
-        <tr><th>52-week high</th><td id="k-h52">-</td></tr>
-        <tr><th>52-week low</th><td id="k-l52">-</td></tr>
-      </tbody></table>
-      <table class="kv"><tbody>
-        <tr><th>P/E</th><td id="k-pe">-</td></tr>
-        <tr><th>P/B</th><td id="k-pb">-</td></tr>
-        <tr><th>P/S</th><td id="k-ps">-</td></tr>
-        <tr><th>Industry median P/E</th><td id="k-ipe">-</td></tr>
-        <tr><th>Dividend yield</th><td id="k-dy">-</td></tr>
-        <tr><th>Dividend per share (FY2025)</th><td>KRW 1,700</td></tr>
-      </tbody></table>
-      <table class="kv"><tbody>
-        <tr><th>Return on equity (FY2025)</th><td id="k-roe">-</td></tr>
-        <tr><th>Operating margin (FY2025)</th><td id="k-om">-</td></tr>
-        <tr><th>Beta (1Y)</th><td id="k-beta">-</td></tr>
-        <tr><th>Largest shareholder with related parties</th><td>박철완, 29.81%</td></tr>
-      </tbody></table>
+    <aside class="panel side" aria-label="Key statistics">
+      <h2>Key statistics</h2>
+      <dl class="kv">
+        <div><dt>Market cap</dt><dd id="k-mcap">-</dd></div>
+        <div><dt>Market cap rank</dt><dd id="k-rank">-</dd></div>
+        <div><dt>Shares outstanding</dt><dd id="k-shs">-</dd></div>
+        <div><dt>52-week high</dt><dd id="k-h52">-</dd></div>
+        <div><dt>52-week low</dt><dd id="k-l52">-</dd></div>
+      </dl>
+      <h3>Valuation</h3>
+      <dl class="kv">
+        <div><dt>P/E</dt><dd id="k-pe">-</dd></div>
+        <div><dt>P/B</dt><dd id="k-pb">-</dd></div>
+        <div><dt>P/S</dt><dd id="k-ps">-</dd></div>
+        <div><dt>Industry median P/E</dt><dd id="k-ipe">-</dd></div>
+        <div><dt>Dividend yield</dt><dd id="k-dy">-</dd></div>
+        <div><dt>Dividend per share (FY2025)</dt><dd>KRW 1,700</dd></div>
+      </dl>
+      <h3>Profitability and risk</h3>
+      <dl class="kv">
+        <div><dt>Return on equity (FY2025)</dt><dd id="k-roe">-</dd></div>
+        <div><dt>Operating margin (FY2025)</dt><dd id="k-om">-</dd></div>
+        <div><dt>Beta (1Y)</dt><dd id="k-beta">-</dd></div>
+        <div><dt>Largest holder with related parties</dt><dd>29.81%<small>박철완</small></dd></div>
+      </dl>
       <p class="links"><a href="/screener.html?t=011780">Open in Screener</a><a href="/dashboard.html?view=insider">All insider buying</a></p>
     </aside>
   </div>
