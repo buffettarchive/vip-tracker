@@ -41,6 +41,9 @@ QF = ["t", "name", "x", "price", "chg", "prev", "open", "high", "low", "vol", "a
       "pe", "pb", "ps", "dy", "roe", "om", "h52", "l52", "beta", "pw", "pm", "pq", "ph", "py", "pytd", "shs"]
 
 
+CJ = {}
+
+
 def load(path, default=None):
     try:
         with open(path, encoding="utf-8") as f:
@@ -134,40 +137,130 @@ def report(c, year, rcode):
     return None
 
 
+RC = {1: "11013", 2: "11012", 3: "11014"}
+
+
+def cache_json(name):
+    if name not in CJ:
+        CJ[name] = load(f"{CACHE}/{name}.json", {}) or {}
+    return CJ[name]
+
+
 def financial_table(c, fy, acc):
+    """증권사(네이버 증권, FnGuide) 실적표 방식: 연간 3개년과 최근 6개 분기.
+    4분기는 사업보고서 연간 값에서 3분기 누적을 빼서 구함(증권사 방식). 분기 ROE는 연환산, 분기 PER은 최근 4개 분기 EPS 합 기준"""
     a, afs = pick(report(c, fy, "11011"))
     if not a:
         return None
-    # 연결과 별도를 섞지 않음: 분기도 연간과 같은 재무제표 종류만
+    dec = acc in ("12", None, "")
     def g(d, k, f):
         return ((d or {}).get(k) or {}).get(f)
-    dec = acc in ("12", None, "")
-    cols = []
-    for f, y in (("bf", fy - 2), ("fr", fy - 1), ("th", fy)):
-        cols.append({"label": f"FY{y}", "kind": "y", "d": {k: g(a, k, f) for k in ("sales", "op", "ni", "equity", "liab", "assets", "ca", "cl")}})
-    qs = []
-    for rc, qn in (("11013", 1), ("11012", 2), ("11014", 3)):
-        raw = report(c, fy + 1, rc)
+    def side(raw):
         q = (raw or {}).get(afs) if raw else None
-        if q and q.get("_cur") and q["_cur"] != "KRW":
-            q = None
-        qs.append((qn, q))
-    lab = (lambda y, qn: f"Q{qn} {y}") if dec else (lambda y, qn: f"Q{qn} FY{str(y)[2:]}")
-    # 지난해 분기: 그 분기 보고서가 있으면 그대로(재무상태표 포함), 없으면 올해 보고서의 전년 동기(fr, 손익만)
-    for (qn, q), rc in zip(qs, ("11013", "11012", "11014")):
-        own = report(c, fy, rc)
-        o = (own or {}).get(afs) if own else None
-        if o and o.get("_cur") and o["_cur"] != "KRW":
-            o = None
-        if o and g(o, "sales", "th") is not None:
-            d = {k: g(o, k, "th") for k in ("sales", "op", "ni", "equity", "liab", "ca", "cl")}
+        return None if (q and q.get("_cur") and q["_cur"] != "KRW") else q
+    full = lambda y, rc: cache_json(f"full_{y}_{rc}").get(c)
+    shares = lambda y, rc: cache_json(f"shares_{y}_{rc}").get(c) or {}
+    mc = cache_json("mclose").get(c) or {}
+    div = cache_json(f"div2_{fy}_11011").get(c) or {}
+    def sub(x, y):
+        return x - y if (x is not None and y is not None) else None
+    def nshares(sh):
+        i, t = sh.get("issued"), sh.get("treasury") or 0
+        return (i - t) if i else None
+
+    # 연간
+    cols = []
+    fa = full(fy, "11011") or {}
+    for k, (f, y) in enumerate((("bf", fy - 2), ("fr", fy - 1), ("th", fy))):
+        d = {x: g(a, x, f) for x in ("sales", "op", "ni", "equity", "liab", "assets", "ca", "cl")}
+        for x in ("inv", "cap", "csur", "re", "eq_own", "ni_own", "eps"):
+            d[x] = g(fa, x, f)
+        d["_full"] = bool(fa)
+        # 기초 지배지분(평균 ROE용): 전년 말
+        d["eq_own0"] = g(fa, "eq_own", {"th": "fr", "fr": "bf"}.get(f)) if f != "bf" else None
+        d["eq0"] = g(a, "equity", {"th": "fr", "fr": "bf"}.get(f)) if f != "bf" else None
+        d["shs"] = nshares(shares(y, "11011"))
+        d["px"] = mc.get(f"{y}-12") if dec else None
+        d["dps"], d["yld"], d["pay"] = [(div.get(x) or [None] * 3)[2 - k] for x in ("dps", "yld", "pay")]
+        d["eps_ttm"] = d["eps"]
+        cols.append({"label": f"FY{y}", "kind": "y", "d": d})
+
+    # 분기: (연도, 분기) 최근 6개
+    lab = (lambda y, q: f"Q{q} {y}") if dec else (lambda y, q: f"Q{q} FY{str(y)[2:]}")
+    qd = {}
+    for y in (fy, fy + 1):
+        for q in (1, 2, 3):
+            m = side(report(c, y, RC[q]))
+            fl = full(y, RC[q]) or {}
+            if not m or g(m, "sales", "th") is None:
+                continue
+            d = {x: g(m, x, "th") for x in ("sales", "op", "ni", "equity", "liab", "ca", "cl")}
+            d["cum"] = {x: (g(m, x, "th_add") if q > 1 else g(m, x, "th")) for x in ("sales", "op", "ni")}
+            d["cum_prev"] = {x: (g(m, x, "fr_add") if q > 1 else g(m, x, "fr")) for x in ("sales", "op", "ni")}
+            for x in ("inv", "cap", "csur", "re", "eq_own", "ni_own", "eps"):
+                d[x] = g(fl, x, "th")
+            d["_full"] = bool(fl)
+            for x in ("ni_own", "eps"):
+                d["cum_" + x] = g(fl, x, "th_add") if q > 1 else g(fl, x, "th")
+                d["cumprev_" + x] = g(fl, x, "fr_add") if q > 1 else g(fl, x, "fr_q") if g(fl, x, "fr_q") is not None else g(fl, x, "fr")
+            d["shs"] = nshares(shares(y, RC[q]))
+            qd[(y, q)] = d
+    # 지난해 분기 보고서가 없으면 올해 보고서의 전년 동기(손익만)
+    for q in (1, 2, 3):
+        if (fy, q) not in qd and (fy + 1, q) in qd:
+            m = side(report(c, fy + 1, RC[q])) or {}
+            fl = full(fy + 1, RC[q]) or {}
+            d = {x: g(m, x, "fr") for x in ("sales", "op", "ni")}
+            d["eps"] = g(fl, "eps", "fr_q") if g(fl, "eps", "fr_q") is not None else g(fl, "eps", "fr")
+            d["ni_own"] = g(fl, "ni_own", "fr_q") if g(fl, "ni_own", "fr_q") is not None else g(fl, "ni_own", "fr")
+            d["cum"] = qd[(fy + 1, q)]["cum_prev"]
+            d["cum_eps"] = qd[(fy + 1, q)].get("cumprev_eps")
+            d["cum_ni_own"] = qd[(fy + 1, q)].get("cumprev_ni_own")
+            qd[(fy, q)] = d
+    # 4분기 = 연간 - 3분기 누적
+    y3 = qd.get((fy, 3))
+    if y3:
+        ya = cols[2]["d"]
+        d = {x: sub(ya.get(x), (y3.get("cum") or {}).get(x)) for x in ("sales", "op", "ni")}
+        d["eps"] = sub(ya.get("eps"), y3.get("cum_eps"))
+        d["ni_own"] = sub(ya.get("ni_own"), y3.get("cum_ni_own"))
+        for x in ("equity", "liab", "ca", "cl", "inv", "cap", "csur", "re", "eq_own", "shs", "_full"):
+            d[x] = ya.get(x)
+        qd[(fy, 4)] = d
+    order = [(fy, 1), (fy, 2), (fy, 3), (fy, 4), (fy + 1, 1), (fy + 1, 2), (fy + 1, 3)]
+    have = [k for k in order if k in qd and qd[k].get("sales") is not None]
+    last6 = have[-6:]
+    eps_fy = {fy: cols[2]["d"].get("eps"), fy - 1: cols[1]["d"].get("eps")}
+    prev_key = None
+    for k in order:
+        if k not in qd:
+            prev_key = None
+            continue
+        d = qd[k]
+        y, q = k
+        # 기초 지배지분: 직전 분기 말 (1분기는 전년 말)
+        if q == 1:
+            d["eq_own0"] = cols[2]["d"].get("eq_own") if y == fy + 1 else cols[1]["d"].get("eq_own")
+            d["eq0"] = cols[2]["d"].get("equity") if y == fy + 1 else cols[1]["d"].get("equity")
+        elif prev_key and prev_key in qd:
+            d["eq_own0"], d["eq0"] = qd[prev_key].get("eq_own"), qd[prev_key].get("equity")
+        # 최근 4개 분기 EPS 합 = 직전 사업연도 EPS - 직전 연도 같은 기간 누적 + 올해 누적
+        if q == 4:
+            d["eps_ttm"] = eps_fy.get(y)
         else:
-            d = {k: g(q, k, "fr") for k in ("sales", "op", "ni")} if q else {}
-        cols.append({"label": lab(fy, qn), "kind": "q", "d": d})
-    for qn, q in qs:
-        cols.append({"label": lab(fy + 1, qn), "kind": "q", "d": {k: g(q, k, "th") for k in ("sales", "op", "ni", "equity", "liab", "ca", "cl")} if q else {}})
-    if not any(col["d"].get("sales") is not None for col in cols if col["kind"] == "q"):
-        cols = [col for col in cols if col["kind"] == "y"]
+            cur, prev = d.get("cum_eps"), (qd.get((y, q)) or {}).get("cumprev_eps")
+            if prev is None and y == fy + 1 and (fy, q) in qd:
+                prev = qd[(fy, q)].get("cum_eps")
+            d["eps_ttm"] = (eps_fy.get(y - 1) - prev + cur) if None not in (eps_fy.get(y - 1), prev, cur) else None
+        d["px"] = mc.get(f"{y}-{3 * q:02d}") if dec else None
+        d["annual"] = 4
+        prev_key = k
+    for k in last6:
+        cols.append({"label": lab(*k), "kind": "q", "d": qd[k]})
+    for col in cols:
+        col["d"]["_fs"] = afs
+        # 전체 재무제표를 받았는데 재고자산 계정이 없으면 재고가 없는 회사 (금융, 서비스업 등): 당좌비율 = 유동비율
+        col["d"]["_noinv"] = col["d"].get("inv") is None and bool(col["d"].get("_full"))
     return {"cols": cols, "fs": afs, "fy": fy}
 
 
@@ -175,23 +268,56 @@ def ratio(x, y, mul=100):
     return x / y * mul if (x is not None and y) else None
 
 
-def fin_html(ft, dps, dps_prev):
+def avg(a, b):
+    return (a + b) / 2 if (a is not None and b is not None) else a
+
+
+def metrics(d):
+    """증권사 실적표 지표 (네이버 증권 기업실적분석 항목 순서)"""
+    # 연결재무제표 회사는 지배주주 지분과 순이익으로만 (별도재무제표 회사는 전체가 곧 지배주주 몫)
+    sep = d.get("_fs") == "OFS"
+    eq_own = d.get("eq_own") if d.get("eq_own") is not None else (d.get("equity") if sep else None)
+    eq_own0 = d.get("eq_own0") if d.get("eq_own0") is not None else (d.get("eq0") if sep else None)
+    ni_own = d.get("ni_own") if d.get("ni_own") is not None else (d.get("ni") if sep else None)
+    roe_base = avg(eq_own, eq_own0)
+    roe = ratio(ni_own * d.get("annual", 1), roe_base) if (ni_own is not None and roe_base and roe_base > 0) else None
+    bps = eq_own / d["shs"] if (eq_own is not None and d.get("shs")) else None
+    eps = d.get("eps")
+    px = d.get("px")
+    ttm = d.get("eps_ttm")
+    return {
+        "sales": d.get("sales"), "op": d.get("op"), "ni": d.get("ni"), "ni_own": d.get("ni_own"),
+        "om": ratio(d.get("op"), d.get("sales")) if (d.get("sales") or 0) > 0 else None,
+        "nm": ratio(d.get("ni"), d.get("sales")) if (d.get("sales") or 0) > 0 else None,
+        "roe": roe,
+        "de": ratio(d.get("liab"), d.get("equity")) if (d.get("equity") or 0) > 0 else None,
+        "qr": ratio(sub2(d.get("ca"), d.get("inv")), d.get("cl")) if (d.get("ca") is not None and (d.get("inv") is not None or d.get("_noinv"))) else None,
+        "rr": ratio((d.get("csur") or 0) + (d.get("re") or 0), d.get("cap")) if (d.get("cap") and (d.get("csur") is not None or d.get("re") is not None)) else None,
+        "eps": eps, "per": (px / ttm if (px and ttm and ttm > 0) else ("N/A" if (px and ttm is not None and ttm <= 0) else None)),
+        "bps": bps, "pbr": (px / bps if (px and bps and bps > 0) else None),
+        "dps": d.get("dps"), "yld": d.get("yld"), "pay": d.get("pay"),
+    }
+
+
+def sub2(x, y):
+    return x - y if (x is not None and y is not None) else None
+
+
+def fin_html(ft, *_):
     if not ft:
         return '<p class="empty">DART has no annual financial statements in Korean won for this company yet.</p>'
     cols = ft["cols"]
     ny = sum(1 for c in cols if c["kind"] == "y")
     nq = len(cols) - ny
-    last_q = max((i for i, c in enumerate(cols) if c["kind"] == "q" and c["d"].get("sales") is not None), default=None)
+    M = [metrics(c["d"]) for c in cols]
+    last_q = len(cols) - 1 if nq else None
     rows = [
-        ("Revenue", lambda d: d.get("sales"), "bn", "key"),
-        ("Operating profit", lambda d: d.get("op"), "bn", "key"),
-        ("Net income", lambda d: d.get("ni"), "bn", "key"),
-        ("Operating margin (%)", lambda d: ratio(d.get("op"), d.get("sales")) if (d.get("sales") or 0) > 0 else None, "pct", "grp"),
-        ("Net margin (%)", lambda d: ratio(d.get("ni"), d.get("sales")) if (d.get("sales") or 0) > 0 else None, "pct", ""),
-        ("Return on equity (%)", lambda d: ratio(d.get("ni"), d.get("equity")) if ("assets" in d and (d.get("equity") or 0) > 0) else None, "pct", ""),
-        ("Debt to equity (%)", lambda d: ratio(d.get("liab"), d.get("equity")) if (d.get("equity") or 0) > 0 else None, "pct", "grp"),
-        ("Current ratio (%)", lambda d: ratio(d.get("ca"), d.get("cl")), "pct", ""),
-        ("Total equity", lambda d: d.get("equity"), "bn", ""),
+        ("Revenue", "sales", "bn", "key"), ("Operating profit", "op", "bn", "key"), ("Net income", "ni", "bn", "key"),
+        ("Net income to owners of the parent", "ni_own", "bn", ""),
+        ("Operating margin (%)", "om", "p1", "grp"), ("Net margin (%)", "nm", "p1", ""), ("Return on equity (%)", "roe", "p1", ""),
+        ("Debt to equity (%)", "de", "p1", "grp"), ("Quick ratio (%)", "qr", "p1", ""), ("Reserve ratio (%)", "rr", "p1", ""),
+        ("EPS (KRW)", "eps", "won", "grp"), ("P/E (x)", "per", "x", ""), ("BPS (KRW)", "bps", "won", ""), ("P/B (x)", "pbr", "x", ""),
+        ("Dividend per share (KRW)", "dps", "won", "grp"), ("Dividend yield (%)", "yld", "p2", ""), ("Payout ratio (%)", "pay", "p2", ""),
     ]
     def cls(i, extra=()):
         c = list(extra)
@@ -200,6 +326,12 @@ def fin_html(ft, dps, dps_prev):
         if i == last_q:
             c.append("last")
         return " ".join(c)
+    def fmt(v, kind):
+        if v is None:
+            return ""
+        if isinstance(v, str):
+            return v
+        return {"bn": lambda: bn(v), "p1": lambda: f"{v:,.1f}", "p2": lambda: f"{v:,.2f}", "won": lambda: f"{v:,.0f}", "x": lambda: f"{v:,.2f}"}[kind]()
     h = ['<div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th>',
          f'<th colspan="{ny}" class="grp">Annual</th>']
     if nq:
@@ -208,20 +340,17 @@ def fin_html(ft, dps, dps_prev):
     for i, c in enumerate(cols):
         h.append(f'<th class="{cls(i)}">{esc(c["label"])}</th>')
     h.append("</tr></thead><tbody>")
-    for name, fn, kind, tag in rows:
-        vals = [fn(c["d"]) for c in cols]
+    for name, key, kind, tag in rows:
+        vals = [m[key] for m in M]
         if all(v is None for v in vals):
             continue
+        # 배당은 사업보고서에만 있으므로 분기 칸은 비움
         h.append(f'<tr class="{tag}"><th class="l" scope="row">{name}</th>')
         for i, v in enumerate(vals):
-            txt = "" if v is None else (bn(v) if kind == "bn" else f"{v:,.1f}")
-            h.append(f'<td class="{cls(i, ["neg"] if (v is not None and v < 0) else [])}">{txt or "-"}</td>')
-        h.append("</tr>")
-    if dps is not None or dps_prev is not None:
-        h.append('<tr class="grp"><th class="l" scope="row">Dividend per share (KRW)</th>')
-        for i, c in enumerate(cols):
-            v = dps if c["label"] == f"FY{ft['fy']}" else dps_prev if c["label"] == f"FY{ft['fy'] - 1}" else None
-            h.append(f'<td class="{cls(i)}">{n0(v) if v else ("-" if c["kind"] == "y" else "")}</td>')
+            q_div = key in ("dps", "yld", "pay") and cols[i]["kind"] == "q"
+            txt = "" if q_div else (fmt(v, kind) or "-")
+            neg = (not isinstance(v, str)) and v is not None and v < 0
+            h.append(f'<td class="{cls(i, ["neg"] if neg else [])}">{txt}</td>')
         h.append("</tr>")
     h.append("</tbody></table></div>")
     return "".join(h)
@@ -562,7 +691,8 @@ def main():
                 seen.add(x["rcept_no"]); out.append(x)
         FUNDS[k] = out
     HEAD, HEADER, FOOTER = shell()
-    global KO2EN
+    global KO2EN, CJ
+    CJ = {}
     KO2EN = {}
     for x in rows:
         if x.get("ko") and x.get("name"):

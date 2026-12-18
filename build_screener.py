@@ -335,18 +335,99 @@ def parse_div(rows):
 
 
 def parse_holder(rows):
+    # 주식 종류가 보통주로 적히지 않고 의결권 있는 주식 등으로 적힌 회사도 있음
+    common = lambda r: any(k in (r.get("stock_knd") or "") for k in ("보통", "의결권")) or not (r.get("stock_knd") or "").strip()
     tot = None
     for r in rows:
-        if (r.get("nm") or "").strip() == "계" and "보통" in (r.get("stock_knd") or ""):
+        if (r.get("nm") or "").strip() in ("계", "합계") and common(r):
             tot = num(r.get("trmend_posesn_stock_qota_rt"))
+    people = [r for r in rows if common(r) and (r.get("nm") or "").strip() not in ("계", "합계", "")]
     if tot is None:
-        s = [num(r.get("trmend_posesn_stock_qota_rt")) for r in rows if "보통" in (r.get("stock_knd") or "") and (r.get("nm") or "").strip() != "계"]
+        s = [num(r.get("trmend_posesn_stock_qota_rt")) for r in people]
         s = [x for x in s if x is not None]
         tot = round(sum(s), 2) if s else None
-    # 최대주주 본인 (특수관계인 합계 지분은 pct)
-    me = [r for r in rows if "본인" in (r.get("relate") or "") and (r.get("nm") or "").strip() != "계"]
+    # 최대주주 본인 (특수관계인 합계 지분은 pct). 관계를 최대주주로 적은 회사도 있고, 없으면 지분이 가장 큰 주주
+    me = [r for r in people if any(k in (r.get("relate") or "") for k in ("본인", "최대주주"))]
+    if not me and people:
+        me = sorted(people, key=lambda r: -(num(r.get("trmend_posesn_stock_qota_rt")) or 0))[:1]
     name = (me[0].get("nm") or "").strip() if me else None
-    return {"pct": tot, "name": name}
+    return {"pct": tot, "name": name, "v": 2}
+
+
+def parse_div2(rows):
+    """배당: 주당 현금배당금, 현금배당수익률, 현금배당성향 (당기, 전기, 전전기)"""
+    out = {}
+    for r in rows:
+        se = (r.get("se") or "").replace(" ", "")
+        knd = (r.get("stock_knd") or "").strip()
+        key = None
+        if se.startswith("주당현금배당금") and knd in ("보통주", ""):
+            key = "dps"
+        elif "현금배당수익률" in se and knd in ("보통주", ""):
+            key = "yld"
+        elif "현금배당성향" in se:
+            key = "pay"
+        if key and key not in out:
+            out[key] = [num(r.get("thstrm")), num(r.get("frmtrm")), num(r.get("lwfr"))]
+    return out
+
+
+# 전체 재무제표에서 증권사 실적표에 필요한 항목 (계정 ID 우선, 없으면 계정명)
+FULL = {
+    "inv": ("BS", ("ifrs-full_Inventories",), ("재고자산",)),
+    "cap": ("BS", ("ifrs-full_IssuedCapital",), ("자본금",)),
+    "csur": ("BS", ("dart_CapitalSurplus", "ifrs-full_SharePremium"), ("자본잉여금",)),
+    "re": ("BS", ("ifrs-full_RetainedEarnings",), ("이익잉여금", "이익잉여금(결손금)")),
+    "eq_own": ("BS", ("ifrs-full_EquityAttributableToOwnersOfParent",), ("지배기업의소유주에게귀속되는자본", "지배기업소유주지분", "지배기업의소유지분")),
+    "eq": ("BS", ("ifrs-full_Equity",), ("자본총계",)),
+    "ni_own": ("IS", ("ifrs-full_ProfitLossAttributableToOwnersOfParent",), ("지배기업의소유주에게귀속되는당기순이익", "지배기업소유주지분", "지배기업의소유주지분")),
+    "ni": ("IS", ("ifrs-full_ProfitLoss",), ("당기순이익", "당기순이익(손실)", "분기순이익", "반기순이익")),
+    "eps": ("IS", ("ifrs-full_BasicEarningsLossPerShare",), ("기본주당이익", "기본주당순이익", "기본주당이익(손실)", "기본주당순이익(손실)")),
+}
+
+
+def parse_full(rows):
+    out = {}
+    for key, (sj, ids, names) in FULL.items():
+        cand = [r for r in rows if (r.get("sj_div") in (sj, "CIS") if sj == "IS" else r.get("sj_div") == sj)]
+        hit = next((r for r in cand if (r.get("account_id") or "") in ids), None)
+        if hit is None:
+            hit = next((r for r in cand if (r.get("account_nm") or "").replace(" ", "") in names), None)
+        if hit is not None:
+            out[key] = {"th": num(hit.get("thstrm_amount")), "th_add": num(hit.get("thstrm_add_amount")), "fr": num(hit.get("frmtrm_amount")),
+                        "fr_q": num(hit.get("frmtrm_q_amount")), "fr_add": num(hit.get("frmtrm_add_amount")), "bf": num(hit.get("bfefrmtrm_amount"))}
+    return out
+
+
+def full_statements(codes, year, rcode, fsmap):
+    """회사별 전체 재무제표(fnlttSinglAcntAll) 1건씩. 한 번 받으면 다시 부르지 않음"""
+    fname = f"full_{year}_{rcode}.json"
+    cache = load(fname, {})
+    todo = [] if PRICE_ONLY else [c for c in codes if c not in cache and fsmap.get(c)]
+    if not todo:
+        return cache
+    log(f"fnlttSinglAcntAll {year} {rcode}: 조회 {len(todo)}곳")
+    def one(c):
+        fs = fsmap[c]
+        j = dart("fnlttSinglAcntAll.json", corp_code=c, bsns_year=str(year), reprt_code=rcode, fs_div=fs)
+        if j is None:
+            return c, None
+        if not j.get("list") and fs == "CFS":
+            fs = "OFS"
+            j = dart("fnlttSinglAcntAll.json", corp_code=c, bsns_year=str(year), reprt_code=rcode, fs_div=fs)
+            if j is None:
+                return c, None
+        d = parse_full(j.get("list", []) or [])
+        d["_fs"] = fs
+        return c, d
+    with ThreadPoolExecutor(2) as ex:
+        for i, (c, v) in enumerate(ex.map(one, todo)):
+            if v is not None:
+                cache[c] = v
+            if i % 300 == 299:
+                save(fname, cache)
+    save(fname, cache)
+    return cache
 
 
 # ── 4. 시세 (Yahoo 일봉 1년) ─────────────────────────────────────
@@ -526,6 +607,59 @@ def rnd(v, n=2):
     return round(v, n)
 
 
+def deep(codes, fy, cands):
+    """종목 페이지 실적표를 증권사 표처럼 채우는 데이터. 하루 호출 한도 안에서 여러 날에 걸쳐 쌓이고, 한 번 받은 것은 다시 부르지 않음
+    순서: 배당 3개년, 최대주주 누락분, 전체 재무제표(연간, 올해 분기, 지난해 분기), 보고서별 주식 수"""
+    per_company("alotMatter.json", "div2", codes, fy, "11011", parse_div2)
+    hy, hrc = next(((y, rc) for y, rc, _ in cands), (fy, "11011"))
+    hold = load(f"holder_{hy}_{hrc}.json", {})
+    miss = [c for c, v in hold.items() if (not v or v.get("pct") is None or not v.get("name")) and (v or {}).get("v") != 2]
+    if miss:
+        for c in miss:
+            hold.pop(c, None)
+        save(f"holder_{hy}_{hrc}.json", hold)
+        per_company("hyslrSttus.json", "holder", codes, hy, hrc, parse_holder)
+    reports = [(fy, "11011")] + [(y, rc) for y, rc, _ in cands if rc != "11011"] + [(fy, rc) for rc in ("11014", "11012", "11013")]
+    for y, rc in reports:
+        multi = load(f"fin3_{y}_{rc}.json", {})
+        fsmap = {}
+        for c in codes:
+            m = multi.get(c) or {}
+            if m.get("_empty"):
+                continue
+            fsmap[c] = "CFS" if m.get("CFS") else ("OFS" if m.get("OFS") else None)
+        full_statements(codes, y, rc, fsmap)
+    for y, rc in reports + [(fy - 1, "11011"), (fy - 2, "11011")]:
+        per_company("stockTotqySttus.json", "shares", codes, y, rc, parse_shares)
+
+
+def month_closes(syms):
+    """월말 종가 5년 (증권사 실적표의 연말, 분기말 PER, PBR, 시가배당률 계산용)"""
+    out = {}
+    def one(item):
+        c, sym = item
+        for i in range(3):
+            try:
+                r = S.get(f"https://query{1 + i % 2}.finance.yahoo.com/v8/finance/chart/{sym}", params={"range": "5y", "interval": "1mo"}, timeout=20)
+                if r.status_code == 404:
+                    return c, None
+                j = r.json()["chart"]["result"][0]
+                cl = j["indicators"]["quote"][0]["close"]
+                m = {}
+                for t, v in zip(j["timestamp"], cl):
+                    if v:
+                        m[dt.datetime.fromtimestamp(t, KST).strftime("%Y-%m")] = round(v, 2)
+                return c, m
+            except Exception:
+                time.sleep(1.5 * (i + 1))
+        return c, None
+    with ThreadPoolExecutor(6) as ex:
+        for c, m in ex.map(one, syms.items()):
+            if m:
+                out[c] = m
+    return out
+
+
 def main():
     if not DART_KEY:
         sys.exit("DART_API_KEY 없음")
@@ -575,6 +709,7 @@ def main():
     if not PRICE_ONLY:
         for rc in ("11014", "11012", "11013"):
             financials(codes, fy, rc)
+        deep(codes, fy, cands)
     log(f"DART 호출 {_calls}건")
 
     # 시세
@@ -588,6 +723,11 @@ def main():
     asof = dt.datetime.fromtimestamp(bench["Y"][-1][0], KST).date().isoformat() if bench.get("Y") else None
     log(f"지수 시세 {'있음' if bench['Y'] else '없음'}, {YF_STATS}")
     syms = {c: listed[c]["stock"] + (".KS" if info[c]["cls"] == "Y" else ".KQ") for c in codes}
+    if not PRICE_ONLY:
+        mc = month_closes(syms)
+        if len(mc) > len(codes) * 0.8:
+            save("mclose.json", mc)
+        log(f"월말 종가 {len(mc)}곳")
     tech = {}
     t0 = time.time()
     with ThreadPoolExecutor(6) as ex:
