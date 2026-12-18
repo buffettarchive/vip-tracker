@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T17:29+09:00",
+  "updated_at": "2026-12-18T17:54+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261218000454",
+  "last_seen": "20261218000463",
   "done": [
     "20261215000265",
     "20261215000285",
@@ -92,6 +92,25 @@
     "20261218000454"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261218000463",
+      "rcept_dt": "2026-12-18",
+      "corp_name": "한세엠케이",
+      "stock_code": "069640",
+      "market": "KOSPI",
+      "corp_code": "00357360",
+      "repror": "조영수",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "60,703",
+      "total_cnt": "289,050",
+      "irds_rate": "0.19",
+      "hold_rate": "0.90",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261218000463&dcm_no=11714246",
+      "dcm_no": "11714246"
+    },
     {
       "rcept_no": "20261218000410",
       "rcept_dt": "2026-12-18",
