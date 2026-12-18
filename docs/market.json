@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-17T22:58:19Z",
+  "updated_at": "2026-12-18T02:37:21Z",
   "quotes": {
     "KOSPI": {
-      "price": 5153.66,
-      "prev_close": 5039.69,
-      "change": 113.97,
-      "change_pct": 2.26
+      "price": 5142.43,
+      "prev_close": 5153.66,
+      "change": -11.23,
+      "change_pct": -0.22
     },
     "KOSDAQ": {
-      "price": 743.46,
+      "price": 749.26,
       "prev_close": 732.52,
-      "change": 10.94,
-      "change_pct": 1.49
+      "change": 16.74,
+      "change_pct": 2.29
     },
     "S&P 500": {
       "price": 7196.6,
@@ -20,10 +20,10 @@
       "change_pct": 3.19
     },
     "USD/KRW": {
-      "price": 1339.88,
-      "prev_close": 1340.89,
-      "change": -1.01,
-      "change_pct": -0.08
+      "price": 1341.24,
+      "prev_close": 1353.2,
+      "change": -11.96,
+      "change_pct": -0.88
     }
   }
 }
