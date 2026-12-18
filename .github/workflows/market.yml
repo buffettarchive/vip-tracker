@@ -1,9 +1,7 @@
 name: 환율과 지수
 
+# 매시 33분 이후 crom.yml의 kick 작업이 실행함 (GitHub 예약 실행은 자주 밀려서 쓰지 않음)
 on:
-  schedule:
-    # 매시 33분: 대시보드와 스크리너의 달러 환산에 쓰는 원/달러 환율 (스크리너 시세 갱신 :40 직전)
-    - cron: '33 * * * *'
   workflow_dispatch: {}
 
 concurrency:
