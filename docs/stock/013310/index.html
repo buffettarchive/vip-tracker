@@ -86,34 +86,24 @@
       </section>
 
       <section class="panel info">
-        <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#insiders">Insider Buying</a><a href="#funds">Fund Filings</a><a href="#buybacks">Buybacks</a><a href="#peers">Peers</a></nav>
+        <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#peers">Peers</a></nav>
         <div class="body">
           <section id="overview" class="blk">
             <h2>Overview</h2>
-            <p class="about">A-jin Industry (아진산업) is listed on KOSDAQ under ticker 013310. DART classifies it in Auto Parts, part of the Consumer Cyclical sector, and its fiscal year ends in December. In fiscal 2025 it reported revenue of KRW 1.0 trillion and an operating profit of KRW 64.4 billion.</p>
+            <dl class="prof"><div><dt>Company</dt><dd>A-jin Industry <span lang="ko">아진산업</span></dd></div><div><dt>Listing</dt><dd>KOSDAQ: 013310</dd></div><div><dt>Industry</dt><dd>Consumer Cyclical, Auto Parts</dd></div><div><dt>Fiscal year end</dt><dd>December</dd></div><div><dt>Largest shareholder</dt><dd>31.27% with related parties</dd></div></dl>
             <h3>Returns</h3>
             <div class="perf" id="perf"></div>
           </section>
 
           <section id="financials" class="blk">
             <h2>Financials</h2>
-            <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="">Q3 2026</th></tr></thead><tbody><tr><th class="l" scope="row">Revenue</th><td class="">764.3</td><td class="">776.8</td><td class="">1,008.9</td><td class="sep">242.9</td><td class="">255.6</td><td class="">238.5</td><td class="">213.3</td><td class="">222.1</td><td class="">240.4</td></tr><tr><th class="l" scope="row">Operating profit</th><td class="">83.9</td><td class="">32.3</td><td class="">64.4</td><td class="sep">7.1</td><td class="">47.5</td><td class="neg">-6.9</td><td class="">17.6</td><td class="">5.9</td><td class="neg">-8.8</td></tr><tr><th class="l" scope="row">Net income</th><td class="">51.0</td><td class="">18.6</td><td class="">23.2</td><td class="sep neg">-0.3</td><td class="">22.9</td><td class="neg">-12.9</td><td class="">14.6</td><td class="neg">-2.6</td><td class="neg">-40.0</td></tr><tr><th class="l" scope="row">Operating margin (%)</th><td class="">11.0</td><td class="">4.2</td><td class="">6.4</td><td class="sep">2.9</td><td class="">18.6</td><td class="neg">-2.9</td><td class="">8.3</td><td class="">2.7</td><td class="neg">-3.6</td></tr><tr><th class="l" scope="row">Net margin (%)</th><td class="">6.7</td><td class="">2.4</td><td class="">2.3</td><td class="sep neg">-0.1</td><td class="">8.9</td><td class="neg">-5.4</td><td class="">6.9</td><td class="neg">-1.2</td><td class="neg">-16.6</td></tr><tr><th class="l" scope="row">Return on equity (%)</th><td class="">17.5</td><td class="">5.6</td><td class="">6.7</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><th class="l" scope="row">Debt to equity (%)</th><td class="">245.7</td><td class="">288.9</td><td class="">342.8</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">333.0</td><td class="">349.0</td><td class="">421.1</td></tr><tr><th class="l" scope="row">Current ratio (%)</th><td class="">117.6</td><td class="">88.2</td><td class="">105.8</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">107.3</td><td class="">93.7</td><td class="">86.8</td></tr><tr><th class="l" scope="row">Total equity</th><td class="">291.9</td><td class="">331.7</td><td class="">347.4</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">370.4</td><td class="">373.8</td><td class="">306.4</td></tr><tr><th class="l" scope="row">Dividend per share (KRW)</th><td class="">-</td><td class="">100</td><td class="">100</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div><p class="src">Source: DART filings, consolidated statements. Quarterly figures are for the three months of each quarter. Korean companies do not file a separate fourth quarter report, so the fourth quarter is left out rather than derived. Return on equity is annual net income over year end equity.</p>
+            <div class="fchart"><div class="fhead"><div class="ftabs2" role="tablist"><button type="button" data-k="q" aria-selected="true">Quarterly</button><button type="button" data-k="y">Annual</button></div><div class="flegend"><span class="s">Revenue</span><span class="o">Operating profit</span><span class="n">Net income</span></div></div><div class="fplot" id="fplot"></div><script type="application/json" id="fin-data">{"y":[{"l":"FY2023","s":764289803909.0,"o":83852404913.0,"n":51013403640.0},{"l":"FY2024","s":776834397585.0,"o":32271930442.0,"n":18609126718.0},{"l":"FY2025","s":1008867839227.0,"o":64357887312.0,"n":23188461595.0}],"q":[{"l":"Q1 2025","s":242906618746.0,"o":7068247112.0,"n":-322530189.0},{"l":"Q2 2025","s":255571712756.0,"o":47490146205.0,"n":22873356526.0},{"l":"Q3 2025","s":238451739485.0,"o":-6922001091.0,"n":-12885664339.0},{"l":"Q1 2026","s":213271019933.0,"o":17611521437.0,"n":14613611608.0},{"l":"Q2 2026","s":222117996369.0,"o":5899713845.0,"n":-2584248450.0},{"l":"Q3 2026","s":240406273588.0,"o":-8751330018.0,"n":-40008397794.0}]}</script></div>
+            <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp sep">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="last">Q3 2026</th></tr></thead><tbody><tr class="key"><th class="l" scope="row">Revenue</th><td class="">764.3</td><td class="">776.8</td><td class="">1,008.9</td><td class="sep">242.9</td><td class="">255.6</td><td class="">238.5</td><td class="">213.3</td><td class="">222.1</td><td class="last">240.4</td></tr><tr class="key"><th class="l" scope="row">Operating profit</th><td class="">83.9</td><td class="">32.3</td><td class="">64.4</td><td class="sep">7.1</td><td class="">47.5</td><td class="neg">-6.9</td><td class="">17.6</td><td class="">5.9</td><td class="neg last">-8.8</td></tr><tr class="key"><th class="l" scope="row">Net income</th><td class="">51.0</td><td class="">18.6</td><td class="">23.2</td><td class="neg sep">-0.3</td><td class="">22.9</td><td class="neg">-12.9</td><td class="">14.6</td><td class="neg">-2.6</td><td class="neg last">-40.0</td></tr><tr class="grp"><th class="l" scope="row">Operating margin (%)</th><td class="">11.0</td><td class="">4.2</td><td class="">6.4</td><td class="sep">2.9</td><td class="">18.6</td><td class="neg">-2.9</td><td class="">8.3</td><td class="">2.7</td><td class="neg last">-3.6</td></tr><tr class=""><th class="l" scope="row">Net margin (%)</th><td class="">6.7</td><td class="">2.4</td><td class="">2.3</td><td class="neg sep">-0.1</td><td class="">8.9</td><td class="neg">-5.4</td><td class="">6.9</td><td class="neg">-1.2</td><td class="neg last">-16.6</td></tr><tr class=""><th class="l" scope="row">Return on equity (%)</th><td class="">17.5</td><td class="">5.6</td><td class="">6.7</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="last">-</td></tr><tr class="grp"><th class="l" scope="row">Debt to equity (%)</th><td class="">245.7</td><td class="">288.9</td><td class="">342.8</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">333.0</td><td class="">349.0</td><td class="last">421.1</td></tr><tr class=""><th class="l" scope="row">Current ratio (%)</th><td class="">117.6</td><td class="">88.2</td><td class="">105.8</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">107.3</td><td class="">93.7</td><td class="last">86.8</td></tr><tr class=""><th class="l" scope="row">Total equity</th><td class="">291.9</td><td class="">331.7</td><td class="">347.4</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">370.4</td><td class="">373.8</td><td class="last">306.4</td></tr><tr class="grp"><th class="l" scope="row">Dividend per share (KRW)</th><td class="">-</td><td class="">100</td><td class="">100</td><td class="sep"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="last"></td></tr></tbody></table></div>
           </section>
 
-          <section id="insiders" class="blk">
-            <h2>Insider Buying</h2>
-            <p class="empty">No open market purchases by insiders on record.</p>
-          </section>
-
-          <section id="funds" class="blk">
-            <h2>Fund Filings</h2>
-            <p class="empty">None of the funds we track has filed a 5% stake report on this company.</p>
-          </section>
-
-          <section id="buybacks" class="blk">
-            <h2>Buybacks</h2>
-            <p class="empty">No share buyback decisions on record.</p>
-          </section>
+          
+          
+          
 
           <section id="peers" class="blk">
             <h2>Peers</h2>
@@ -147,13 +137,12 @@
         <div><dt>Return on equity (FY2025)</dt><dd id="k-roe">-</dd></div>
         <div><dt>Operating margin (FY2025)</dt><dd id="k-om">-</dd></div>
         <div><dt>Beta (1Y)</dt><dd id="k-beta">-</dd></div>
-        <div><dt>Largest holder with related parties</dt><dd>31.27%</dd></div>
       </dl>
       <p class="links"><a href="/screener.html?t=013310">Open in Screener</a><a href="/dashboard.html?view=insider">All insider buying</a></p>
     </aside>
   </div>
 
-  <p class="notes">Prices come from Yahoo Finance and can be delayed by about 15 minutes. Financial statements, dividends, insider purchases, fund stakes and buybacks come from filings on DART, the Korean regulator's disclosure system. P/E, P/B and P/S use the latest price, the latest reported share count and fiscal 2025 results. This page is for information only and is not investment advice.</p>
+  <div class="endpad"></div>
 </main>
 
 <footer class="footer">

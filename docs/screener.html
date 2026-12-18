@@ -89,7 +89,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 .bpager{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 0 6px;font-size:12px;line-height:20px;color:var(--fv-text)}
 .bpager button,.bpager select,.rbar button{font:inherit}
 .notes{font-size:12px;line-height:18px;color:var(--fv-muted);margin:18px 0 120px;max-width:1100px}
-.notes p+p{margin-top:6px}
+.endpad{height:80px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="app.css" />
@@ -162,7 +162,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     <select class="ctl" id="rows" aria-label="Rows per page"><option value="20">20 rows</option><option value="50">50 rows</option><option value="100">100 rows</option></select>
   </div>
   </section>
-  <div class="notes" id="notes"></div>
+  <div class="endpad"></div>
 </main>
 
 
@@ -504,12 +504,6 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     var dstr = function(d){ return d.toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Seoul"}); };
     $("#dek").textContent = "All " + META.count.toLocaleString("en-US") + " KOSPI and KOSDAQ stocks, filtered the way Finviz filters US stocks, with filters built on Korean insider, fund and buyback filings." +
       (META.intraday && up ? " Prices as of " + up.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit", timeZone:"Asia/Seoul"}) + " Seoul time on " + dstr(up) + ", during trading." : ad ? " Prices as of the close on " + dstr(ad) + "." : "");
-    $("#notes").innerHTML = [
-      "Sources: financial statements, share counts, dividends and largest shareholder stakes are taken as filed on DART. Prices and volumes are daily closes from Yahoo Finance. Insider buying, fund holdings and buybacks come from the filings collected on this site.",
-      "P/E, P/S, dividend yield, margins, ROE, ROA and full year growth use FY" + META.fy + " annual reports. Equity, liabilities and current ratio use each company's latest report (mostly " + (META.recent || "the latest quarter") + "), and YTD growth compares that report's year to date figures with the same period a year earlier. Consolidated statements are used where filed, otherwise separate statements.",
-      "Market cap is the closing price times common shares issued, treasury shares included, as the Korea Exchange calculates it. Dollar values use USD/KRW " + (META.fx ? f2(META.fx) : "-") + ". Net income is before minority interests. Trailing twelve month figures are not shown because DART periodic reports carry no separate fourth quarter.",
-      "Sector and industry follow the Korean Standard Industrial Classification code each company files with DART, so a company is grouped by its main registered business. Stocks suspended from trading for the last ten sessions are left out. Companies that report in a currency other than the won are shown without financial ratios, and so is any company whose filed share count gives a market cap above one hundred times its equity, which points to an error in the filing. Fund Holders lists managers whose latest filing shows five per cent or more. Largest Holder is the combined stake of the largest shareholder and related parties. Beta is measured against the KOSPI or KOSDAQ index on daily returns over the past year. Volatility is the average daily high to low range."
-    ].map(function(t){ return "<p>" + esc(t) + "</p>"; }).join("");
   }
 
   readUrl();

@@ -45,6 +45,55 @@
     peers(rows, me, m);
   }).catch(function(){ set("asof", ""); });
 
+  // Financial chart: grouped bars for revenue, operating profit and net income, values from DART filings in KRW
+  (function(){
+    var el = $("fin-data"), plot = $("fplot");
+    if (!el || !plot) return;
+    var D = JSON.parse(el.textContent), kind = D.q && D.q.length ? "q" : "y";
+    var tabs = document.querySelectorAll(".ftabs2 button");
+    if (!(D.q && D.q.length)) tabs.forEach(function(b){ if (b.dataset.k === "q") b.hidden = true; });
+    function fmt(v){ if (v == null) return "-"; var a = Math.abs(v); return "KRW " + (a >= 1e12 ? num(v / 1e12, 2) + "tn" : num(v / 1e9, 1) + "bn"); }
+    function draw(){
+      tabs.forEach(function(b){ b.setAttribute("aria-selected", b.dataset.k === kind); });
+      var P = D[kind] || [], n = P.length; if (!n) return;
+      var W = plot.clientWidth || 800, H = plot.clientHeight || 230, pad = {l: 4, r: 64, t: 10, b: 24};
+      var vals = []; P.forEach(function(p){ [p.s, p.o, p.n].forEach(function(v){ if (v != null) vals.push(v); }); });
+      var hi = Math.max.apply(null, vals.concat([0])), lo = Math.min.apply(null, vals.concat([0]));
+      var span = (hi - lo) || 1, step = Math.pow(10, Math.floor(Math.log(span / 4) / Math.LN10));
+      step = [1, 2, 2.5, 5, 10].map(function(f){ return f * step; }).filter(function(v){ return span / v <= 5; })[0] || step * 10;
+      hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
+      var ph = H - pad.t - pad.b, y = function(v){ return pad.t + (hi - v) / ((hi - lo) || 1) * ph; };
+      var gw = (W - pad.l - pad.r) / n, bw = Math.min(26, gw * 0.22), out = [], k;
+      for (k = lo; k <= hi + step / 2; k += step){
+        var yy = y(k).toFixed(1), a = Math.abs(k);
+        out.push('<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + (k === 0 ? "rgba(2,32,71,.25)" : "rgba(2,32,71,.06)") + '"/>' +
+          '<text x="' + (W - pad.r + 8) + '" y="' + (+yy + 4) + '" font-size="11" fill="rgba(18,31,51,.6)">' + (a >= 1e12 ? num(k / 1e12, step >= 1e12 ? 0 : 1) + "tn" : num(k / 1e9, step >= 1e9 ? 0 : 1) + "bn") + "</text>");
+      }
+      var C = [["s", "#b9c5d9"], ["o", "#162b4b"], ["n", "#5f7aa3"]];
+      P.forEach(function(p, i){
+        var cx = pad.l + gw * (i + 0.5);
+        C.forEach(function(c, j){
+          var v = p[c[0]]; if (v == null) return;
+          var x0 = cx + (j - 1.5) * bw + bw * 0.08, y0 = y(Math.max(v, 0)), h = Math.abs(y(v) - y(0));
+          out.push('<rect x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + (bw * 0.84).toFixed(1) + '" height="' + Math.max(1, h).toFixed(1) + '" rx="2" fill="' + c[1] + '"/>');
+        });
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - 6) + '" font-size="11" fill="rgba(18,31,51,.6)" text-anchor="middle">' + esc(p.l) + "</text>");
+      });
+      plot.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Revenue, operating profit and net income">' + out.join("") + '</svg><div class="tip" hidden></div>';
+      var svg = plot.firstChild, tip = plot.lastChild;
+      svg.onmousemove = function(e){
+        var r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - r.left) / r.width * W - pad.l) / gw))), p = P[i];
+        var m = p.s ? " (" + num(p.o / p.s * 100, 1) + "%)" : "";
+        tip.hidden = false; tip.innerHTML = "<b>" + esc(p.l) + "</b>Revenue " + fmt(p.s) + "<br>Operating profit " + fmt(p.o) + m + "<br>Net income " + fmt(p.n);
+        var X = (pad.l + gw * (i + 0.5)) / W * r.width; tip.style.left = Math.min(Math.max(0, X - tip.offsetWidth / 2), r.width - tip.offsetWidth) + "px";
+      };
+      svg.onmouseleave = function(){ tip.hidden = true; };
+    }
+    tabs.forEach(function(b){ b.addEventListener("click", function(){ kind = b.dataset.k; draw(); }); });
+    draw();
+    var t2; window.addEventListener("resize", function(){ clearTimeout(t2); t2 = setTimeout(draw, 150); });
+  })();
+
   // Section menu: mark the section in view
   var links = [].slice.call(document.querySelectorAll(".snav a"));
   if (links.length && "IntersectionObserver" in window){

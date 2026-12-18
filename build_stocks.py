@@ -11,6 +11,7 @@ build_stocks.py - 종목별 페이지 (docs/stock/<종목코드>/index.html) 와
 입력: docs/screener.json, screener_cache/*, docs/insider.json, docs/data.json, docs/archive.json, docs/buyback.json, docs/i18n_en.json
 """
 import os, re, json, html, datetime as dt
+from build_i18n import roman_person, roman_entity
 
 SITE = "https://koreanstocks.net"
 OUT_DIR = "docs/stock"
@@ -152,9 +153,17 @@ def financial_table(c, fy, acc):
             q = None
         qs.append((qn, q))
     lab = (lambda y, qn: f"Q{qn} {y}") if dec else (lambda y, qn: f"Q{qn} FY{str(y)[2:]}")
-    # 지난해 같은 분기(fr, 3개월)는 손익만 있음. 재무상태표의 fr은 직전 사업연도 말이라 쓰지 않음
-    for qn, q in qs:
-        cols.append({"label": lab(fy, qn), "kind": "q", "d": {k: g(q, k, "fr") for k in ("sales", "op", "ni")} if q else {}})
+    # 지난해 분기: 그 분기 보고서가 있으면 그대로(재무상태표 포함), 없으면 올해 보고서의 전년 동기(fr, 손익만)
+    for (qn, q), rc in zip(qs, ("11013", "11012", "11014")):
+        own = report(c, fy, rc)
+        o = (own or {}).get(afs) if own else None
+        if o and o.get("_cur") and o["_cur"] != "KRW":
+            o = None
+        if o and g(o, "sales", "th") is not None:
+            d = {k: g(o, k, "th") for k in ("sales", "op", "ni", "equity", "liab", "ca", "cl")}
+        else:
+            d = {k: g(q, k, "fr") for k in ("sales", "op", "ni")} if q else {}
+        cols.append({"label": lab(fy, qn), "kind": "q", "d": d})
     for qn, q in qs:
         cols.append({"label": lab(fy + 1, qn), "kind": "q", "d": {k: g(q, k, "th") for k in ("sales", "op", "ni", "equity", "liab", "ca", "cl")} if q else {}})
     if not any(col["d"].get("sales") is not None for col in cols if col["kind"] == "q"):
@@ -172,49 +181,63 @@ def fin_html(ft, dps, dps_prev):
     cols = ft["cols"]
     ny = sum(1 for c in cols if c["kind"] == "y")
     nq = len(cols) - ny
+    last_q = max((i for i, c in enumerate(cols) if c["kind"] == "q" and c["d"].get("sales") is not None), default=None)
     rows = [
-        ("Revenue", lambda d: d.get("sales"), "bn"),
-        ("Operating profit", lambda d: d.get("op"), "bn"),
-        ("Net income", lambda d: d.get("ni"), "bn"),
-        ("Operating margin (%)", lambda d: ratio(d.get("op"), d.get("sales")) if (d.get("sales") or 0) > 0 else None, "pct"),
-        ("Net margin (%)", lambda d: ratio(d.get("ni"), d.get("sales")) if (d.get("sales") or 0) > 0 else None, "pct"),
-        ("Return on equity (%)", lambda d: ratio(d.get("ni"), d.get("equity")) if ("assets" in d and (d.get("equity") or 0) > 0) else None, "pct"),
-        ("Debt to equity (%)", lambda d: ratio(d.get("liab"), d.get("equity")) if (d.get("equity") or 0) > 0 else None, "pct"),
-        ("Current ratio (%)", lambda d: ratio(d.get("ca"), d.get("cl")), "pct"),
-        ("Total equity", lambda d: d.get("equity"), "bn"),
+        ("Revenue", lambda d: d.get("sales"), "bn", "key"),
+        ("Operating profit", lambda d: d.get("op"), "bn", "key"),
+        ("Net income", lambda d: d.get("ni"), "bn", "key"),
+        ("Operating margin (%)", lambda d: ratio(d.get("op"), d.get("sales")) if (d.get("sales") or 0) > 0 else None, "pct", "grp"),
+        ("Net margin (%)", lambda d: ratio(d.get("ni"), d.get("sales")) if (d.get("sales") or 0) > 0 else None, "pct", ""),
+        ("Return on equity (%)", lambda d: ratio(d.get("ni"), d.get("equity")) if ("assets" in d and (d.get("equity") or 0) > 0) else None, "pct", ""),
+        ("Debt to equity (%)", lambda d: ratio(d.get("liab"), d.get("equity")) if (d.get("equity") or 0) > 0 else None, "pct", "grp"),
+        ("Current ratio (%)", lambda d: ratio(d.get("ca"), d.get("cl")), "pct", ""),
+        ("Total equity", lambda d: d.get("equity"), "bn", ""),
     ]
+    def cls(i, extra=()):
+        c = list(extra)
+        if i == ny:
+            c.append("sep")
+        if i == last_q:
+            c.append("last")
+        return " ".join(c)
     h = ['<div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th>',
          f'<th colspan="{ny}" class="grp">Annual</th>']
     if nq:
-        h.append(f'<th colspan="{nq}" class="grp">Quarterly</th>')
+        h.append(f'<th colspan="{nq}" class="grp sep">Quarterly</th>')
     h.append("</tr><tr>")
     for i, c in enumerate(cols):
-        h.append(f'<th class="{"sep" if i == ny else ""}">{esc(c["label"])}</th>')
+        h.append(f'<th class="{cls(i)}">{esc(c["label"])}</th>')
     h.append("</tr></thead><tbody>")
-    for name, fn, kind in rows:
+    for name, fn, kind, tag in rows:
         vals = [fn(c["d"]) for c in cols]
         if all(v is None for v in vals):
             continue
-        h.append(f'<tr><th class="l" scope="row">{name}</th>')
+        h.append(f'<tr class="{tag}"><th class="l" scope="row">{name}</th>')
         for i, v in enumerate(vals):
-            cls = ["sep"] if i == ny else []
-            if v is not None and v < 0:
-                cls.append("neg")
             txt = "" if v is None else (bn(v) if kind == "bn" else f"{v:,.1f}")
-            h.append(f'<td class="{" ".join(cls)}">{txt or "-"}</td>')
+            h.append(f'<td class="{cls(i, ["neg"] if (v is not None and v < 0) else [])}">{txt or "-"}</td>')
         h.append("</tr>")
     if dps is not None or dps_prev is not None:
-        h.append('<tr><th class="l" scope="row">Dividend per share (KRW)</th>')
+        h.append('<tr class="grp"><th class="l" scope="row">Dividend per share (KRW)</th>')
         for i, c in enumerate(cols):
             v = dps if c["label"] == f"FY{ft['fy']}" else dps_prev if c["label"] == f"FY{ft['fy'] - 1}" else None
-            h.append(f'<td class="{"sep" if i == ny else ""}">{n0(v) if v else "-"}</td>')
+            h.append(f'<td class="{cls(i)}">{n0(v) if v else ("-" if c["kind"] == "y" else "")}</td>')
         h.append("</tr>")
     h.append("</tbody></table></div>")
-    kind = "consolidated" if ft["fs"] == "CFS" else "separate (parent only)"
-    note = (f'<p class="src">Source: DART filings, {kind} statements. Quarterly figures are for the three months of each quarter. '
-            "Korean companies do not file a separate fourth quarter report, so the fourth quarter is left out rather than derived. "
-            "Return on equity is annual net income over year end equity.</p>")
-    return "".join(h) + note
+    return "".join(h)
+
+
+def fin_chart_data(ft):
+    """재무 차트용: 연간과 분기의 매출, 영업이익, 순이익 (원)"""
+    if not ft:
+        return None
+    out = {"y": [], "q": []}
+    for c in ft["cols"]:
+        d = c["d"]
+        if d.get("sales") is None:
+            continue
+        out[c["kind"]].append({"l": c["label"], "s": d.get("sales"), "o": d.get("op"), "n": d.get("ni")})
+    return out if (out["y"] or out["q"]) else None
 
 
 # ── 공시 목록 ───────────────────────────────────────────────────
@@ -322,9 +345,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     fy = ft["fy"] if ft else None
     a = {col["label"]: col["d"] for col in ft["cols"]} if ft else {}
     last = a.get(f"FY{fy}") or {}
-    # 개요 문장: 공시와 수집 기록으로 확인되는 사실만
-    facts = [f"{esc(name)} ({esc(ko)}) is listed on {r['x']} under ticker {t}."]
-    facts.append(f"DART classifies it in {esc(r['ind'] or 'an unclassified industry')}, part of the {esc(r['sec'] or 'unclassified')} sector" + (f", and its fiscal year ends in {fye}." if fye else "."))
+    # 개요 문장: 공시와 수집 기록으로 확인되는 사실만 (회사 정보 표에 있는 내용은 반복하지 않음)
+    facts = []
     if last.get("sales") is not None:
         s = f"In fiscal {fy} it reported revenue of {krw_words(last['sales'])}"
         if last.get("op") is not None:
@@ -338,13 +360,57 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     title = f"{name} ({sym}) Stock Price, Financials and Insider Buying | Korean Stocks"
     desc = (f"{name} ({ko}, {r['x']}: {t}) share price, market cap, P/E, financial statements from DART, insider purchases, "
             f"5% fund stakes and buybacks, in English.")
+    # 회사 정보 (토스 종목정보의 주요 정보처럼): DART 기업개황과 최대주주 현황
+    def ceo_en(x):
+        out = []
+        for p in re.split(r"[,/·\s]+", x or ""):
+            p = p.strip()
+            if re.fullmatch(r"[가-힣]{2,4}", p):
+                out.append(f'{esc(EN.get("names", {}).get(p) or roman_person(p))} <span lang="ko">{esc(p)}</span>')
+            elif p:
+                out.append(esc(p))
+        return ", ".join(out)
+    def holder_en(x):
+        """최대주주 영문: 사람은 로마자, 법인은 상장사 영문명과 맞을 때만 (억지 음역 대신 한글 그대로)"""
+        if not x:
+            return ""
+        if EN.get("names", {}).get(x):
+            return EN["names"][x]
+        if re.fullmatch(r"[가-힣]{2,4}", x):
+            return roman_person(x)
+        k = re.sub(r"\s+|㈜|\(주\)|주식회사", "", x)
+        best = max((ko for ko in KO2EN if len(ko) >= 2 and k.startswith(ko)), key=len, default=None)
+        return KO2EN[best] if best else x
+    est = (ifo or {}).get("est") or ""
+    hm = ((ifo or {}).get("hm") or "").strip()
+    if hm and not hm.startswith("http"):
+        hm = "http://" + hm
+    prof = [("Company", f'{esc(name)} <span lang="ko">{esc(ko)}</span>'), ("Listing", f"{r['x']}: {t}"),
+            ("Industry", esc(", ".join(x for x in (r["sec"], r["ind"]) if x)))]
+    if (ifo or {}).get("ceo"):
+        prof.append(("Chief executive", ceo_en(ifo["ceo"])))
+    if re.fullmatch(r"\d{8}", est):
+        prof.append(("Founded", date_en(est)))
+    if fye:
+        prof.append(("Fiscal year end", fye))
+    if hold and hold.get("pct"):
+        hn = holder_en(hold.get("name"))
+        prof.append(("Largest shareholder", (esc(hn) + (f' <span lang="ko">{esc(hold["name"])}</span>' if hold.get("name") and hn != hold.get("name") else "") + ", " if hn else "") + f'{pct(hold["pct"])} with related parties'))
+    if hm and re.match(r"https?://[\w.-]+", hm):
+        prof.append(("Website", f'<a href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(re.sub(r"^https?://(www\.)?", "", hm).rstrip("/"))}</a>'))
+    profile = '<dl class="prof">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in prof) + "</dl>"
+    fcd = fin_chart_data(ft)
+    fin_chart = (f'<div class="fchart"><div class="fhead"><div class="ftabs2" role="tablist"><button type="button" data-k="q" aria-selected="true">Quarterly</button><button type="button" data-k="y">Annual</button></div>'
+                 '<div class="flegend"><span class="s">Revenue</span><span class="o">Operating profit</span><span class="n">Net income</span></div></div>'
+                 f'<div class="fplot" id="fplot"></div><script type="application/json" id="fin-data">{json.dumps(fcd, separators=(",", ":"))}</script></div>') if fcd else ""
     hold_row = ""
     if hold and hold.get("pct"):
-        nm = person(hold.get("name")) if hold.get("name") else ""
+        nm = holder_en(hold.get("name")) if hold.get("name") else ""
         hold_row = f'<div><dt>Largest holder with related parties</dt><dd>{pct(hold["pct"])}{"<small>" + esc(nm) + "</small>" if nm else ""}</dd></div>'
     dps_row = f'<div><dt>Dividend per share (FY{fy})</dt><dd>KRW {n0(div["dps"])}</dd></div>' if (div and div.get("dps") and fy) else ""
-    sections = [("overview", "Overview"), ("financials", "Financials"), ("insiders", "Insider Buying"),
-                ("funds", "Fund Filings"), ("buybacks", "Buybacks"), ("peers", "Peers")]
+    # 기록이 없는 공시 섹션은 메뉴와 본문에서 모두 뺌
+    sections = [("overview", "Overview"), ("financials", "Financials")] + ([("insiders", "Insider Buying")] if ins else []) + \
+               ([("funds", "Fund Filings")] if funds else []) + ([("buybacks", "Buybacks")] if bbs else []) + [("peers", "Peers")]
     nav = "".join(f'<a href="#{k}">{v}</a>' for k, v in sections)
     ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": ko,
           "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/"}
@@ -395,30 +461,20 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         <div class="body">
           <section id="overview" class="blk">
             <h2>Overview</h2>
-            <p class="about">{' '.join(facts)}</p>
+            {profile}
             <h3>Returns</h3>
             <div class="perf" id="perf"></div>
           </section>
 
           <section id="financials" class="blk">
             <h2>Financials</h2>
+            {fin_chart}
             {fin_html(ft, (div or {}).get('dps'), (div or {}).get('dps_prev'))}
           </section>
 
-          <section id="insiders" class="blk">
-            <h2>Insider Buying</h2>
-            {insider_html(ins)}
-          </section>
-
-          <section id="funds" class="blk">
-            <h2>Fund Filings</h2>
-            {fund_html(funds)}
-          </section>
-
-          <section id="buybacks" class="blk">
-            <h2>Buybacks</h2>
-            {buyback_html(bbs)}
-          </section>
+          {('<section id="insiders" class="blk"><h2>Insider Buying</h2>' + insider_html(ins) + '</section>') if ins else ''}
+          {('<section id="funds" class="blk"><h2>Fund Filings</h2>' + fund_html(funds) + '</section>') if funds else ''}
+          {('<section id="buybacks" class="blk"><h2>Buybacks</h2>' + buyback_html(bbs) + '</section>') if bbs else ''}
 
           <section id="peers" class="blk">
             <h2>Peers</h2>
@@ -452,13 +508,12 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         <div><dt>Return on equity (FY{fy or ''})</dt><dd id="k-roe">-</dd></div>
         <div><dt>Operating margin (FY{fy or ''})</dt><dd id="k-om">-</dd></div>
         <div><dt>Beta (1Y)</dt><dd id="k-beta">-</dd></div>
-        {hold_row}
       </dl>
       <p class="links"><a href="/screener.html?t={t}">Open in Screener</a><a href="/dashboard.html?view=insider">All insider buying</a></p>
     </aside>
   </div>
 
-  <p class="notes">Prices come from Yahoo Finance and can be delayed by about 15 minutes. Financial statements, dividends, insider purchases, fund stakes and buybacks come from filings on DART, the Korean regulator's disclosure system. P/E, P/B and P/S use the latest price, the latest reported share count and fiscal {fy or ''} results. This page is for information only and is not investment advice.</p>
+  <div class="endpad"></div>
 </main>
 
 {FOOTER}
@@ -507,6 +562,11 @@ def main():
                 seen.add(x["rcept_no"]); out.append(x)
         FUNDS[k] = out
     HEAD, HEADER, FOOTER = shell()
+    global KO2EN
+    KO2EN = {}
+    for x in rows:
+        if x.get("ko") and x.get("name"):
+            KO2EN[re.sub(r"\s+", "", x["ko"])] = x["name"]
 
     # 1) 업종별 시세 묶음 (시장별 시가총액 순위, 업종 PER 중앙값 포함)
     rank = {}

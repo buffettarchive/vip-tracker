@@ -86,34 +86,24 @@
       </section>
 
       <section class="panel info">
-        <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#insiders">Insider Buying</a><a href="#funds">Fund Filings</a><a href="#buybacks">Buybacks</a><a href="#peers">Peers</a></nav>
+        <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#peers">Peers</a></nav>
         <div class="body">
           <section id="overview" class="blk">
             <h2>Overview</h2>
-            <p class="about">Ranix (라닉스) is listed on KOSDAQ under ticker 317120. DART classifies it in Semiconductors, part of the Technology sector, and its fiscal year ends in December. In fiscal 2025 it reported revenue of KRW 7.5 billion and an operating loss of KRW 6.1 billion.</p>
+            <dl class="prof"><div><dt>Company</dt><dd>Ranix <span lang="ko">라닉스</span></dd></div><div><dt>Listing</dt><dd>KOSDAQ: 317120</dd></div><div><dt>Industry</dt><dd>Technology, Semiconductors</dd></div><div><dt>Fiscal year end</dt><dd>December</dd></div><div><dt>Largest shareholder</dt><dd>Choi Seung-uk <span lang="ko">최승욱</span>, 18.93% with related parties</dd></div></dl>
             <h3>Returns</h3>
             <div class="perf" id="perf"></div>
           </section>
 
           <section id="financials" class="blk">
             <h2>Financials</h2>
-            <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="">Q3 2026</th></tr></thead><tbody><tr><th class="l" scope="row">Revenue</th><td class="">11.5</td><td class="">7.7</td><td class="">7.5</td><td class="sep">2.1</td><td class="">1.5</td><td class="">2.1</td><td class="">1.6</td><td class="">1.9</td><td class="">1.5</td></tr><tr><th class="l" scope="row">Operating profit</th><td class="neg">-3.0</td><td class="neg">-5.4</td><td class="neg">-6.1</td><td class="sep neg">-1.4</td><td class="neg">-1.9</td><td class="neg">-0.9</td><td class="neg">-1.6</td><td class="neg">-1.6</td><td class="neg">-0.7</td></tr><tr><th class="l" scope="row">Net income</th><td class="neg">-5.4</td><td class="neg">-6.7</td><td class="neg">-7.8</td><td class="sep neg">-1.8</td><td class="neg">-2.4</td><td class="neg">-1.4</td><td class="neg">-1.8</td><td class="neg">-2.1</td><td class="neg">-1.0</td></tr><tr><th class="l" scope="row">Operating margin (%)</th><td class="neg">-25.6</td><td class="neg">-70.3</td><td class="neg">-81.0</td><td class="sep neg">-69.6</td><td class="neg">-128.0</td><td class="neg">-44.3</td><td class="neg">-100.4</td><td class="neg">-80.1</td><td class="neg">-44.8</td></tr><tr><th class="l" scope="row">Net margin (%)</th><td class="neg">-46.5</td><td class="neg">-87.3</td><td class="neg">-104.1</td><td class="sep neg">-85.8</td><td class="neg">-161.2</td><td class="neg">-65.1</td><td class="neg">-116.0</td><td class="neg">-110.3</td><td class="neg">-64.5</td></tr><tr><th class="l" scope="row">Return on equity (%)</th><td class="neg">-50.5</td><td class="neg">-34.4</td><td class="neg">-36.5</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><th class="l" scope="row">Debt to equity (%)</th><td class="">174.9</td><td class="">120.3</td><td class="">103.9</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">113.7</td><td class="">134.7</td><td class="">149.5</td></tr><tr><th class="l" scope="row">Current ratio (%)</th><td class="">190.0</td><td class="">43.2</td><td class="">69.4</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">52.6</td><td class="">41.7</td><td class="">37.5</td></tr><tr><th class="l" scope="row">Total equity</th><td class="">10.6</td><td class="">19.6</td><td class="">21.3</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">19.5</td><td class="">17.4</td><td class="">16.4</td></tr></tbody></table></div><p class="src">Source: DART filings, consolidated statements. Quarterly figures are for the three months of each quarter. Korean companies do not file a separate fourth quarter report, so the fourth quarter is left out rather than derived. Return on equity is annual net income over year end equity.</p>
+            <div class="fchart"><div class="fhead"><div class="ftabs2" role="tablist"><button type="button" data-k="q" aria-selected="true">Quarterly</button><button type="button" data-k="y">Annual</button></div><div class="flegend"><span class="s">Revenue</span><span class="o">Operating profit</span><span class="n">Net income</span></div></div><div class="fplot" id="fplot"></div><script type="application/json" id="fin-data">{"y":[{"l":"FY2023","s":11543221600.0,"o":-2957186931.0,"n":-5369729462.0},{"l":"FY2024","s":7713262716.0,"o":-5419034462.0,"n":-6733850580.0},{"l":"FY2025","s":7467703331.0,"o":-6051812572.0,"n":-7772020734.0}],"q":[{"l":"Q1 2025","s":2074406182.0,"o":-1443300931.0,"n":-1778949717.0},{"l":"Q2 2025","s":1501318719.0,"o":-1920986648.0,"n":-2419846488.0},{"l":"Q3 2025","s":2106563138.0,"o":-933939427.0,"n":-1372098039.0},{"l":"Q1 2026","s":1563396745.0,"o":-1568941804.0,"n":-1813031082.0},{"l":"Q2 2026","s":1936491027.0,"o":-1550813526.0,"n":-2135183831.0},{"l":"Q3 2026","s":1490308002.0,"o":-667535411.0,"n":-961406545.0}]}</script></div>
+            <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp sep">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="last">Q3 2026</th></tr></thead><tbody><tr class="key"><th class="l" scope="row">Revenue</th><td class="">11.5</td><td class="">7.7</td><td class="">7.5</td><td class="sep">2.1</td><td class="">1.5</td><td class="">2.1</td><td class="">1.6</td><td class="">1.9</td><td class="last">1.5</td></tr><tr class="key"><th class="l" scope="row">Operating profit</th><td class="neg">-3.0</td><td class="neg">-5.4</td><td class="neg">-6.1</td><td class="neg sep">-1.4</td><td class="neg">-1.9</td><td class="neg">-0.9</td><td class="neg">-1.6</td><td class="neg">-1.6</td><td class="neg last">-0.7</td></tr><tr class="key"><th class="l" scope="row">Net income</th><td class="neg">-5.4</td><td class="neg">-6.7</td><td class="neg">-7.8</td><td class="neg sep">-1.8</td><td class="neg">-2.4</td><td class="neg">-1.4</td><td class="neg">-1.8</td><td class="neg">-2.1</td><td class="neg last">-1.0</td></tr><tr class="grp"><th class="l" scope="row">Operating margin (%)</th><td class="neg">-25.6</td><td class="neg">-70.3</td><td class="neg">-81.0</td><td class="neg sep">-69.6</td><td class="neg">-128.0</td><td class="neg">-44.3</td><td class="neg">-100.4</td><td class="neg">-80.1</td><td class="neg last">-44.8</td></tr><tr class=""><th class="l" scope="row">Net margin (%)</th><td class="neg">-46.5</td><td class="neg">-87.3</td><td class="neg">-104.1</td><td class="neg sep">-85.8</td><td class="neg">-161.2</td><td class="neg">-65.1</td><td class="neg">-116.0</td><td class="neg">-110.3</td><td class="neg last">-64.5</td></tr><tr class=""><th class="l" scope="row">Return on equity (%)</th><td class="neg">-50.5</td><td class="neg">-34.4</td><td class="neg">-36.5</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="last">-</td></tr><tr class="grp"><th class="l" scope="row">Debt to equity (%)</th><td class="">174.9</td><td class="">120.3</td><td class="">103.9</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">113.7</td><td class="">134.7</td><td class="last">149.5</td></tr><tr class=""><th class="l" scope="row">Current ratio (%)</th><td class="">190.0</td><td class="">43.2</td><td class="">69.4</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">52.6</td><td class="">41.7</td><td class="last">37.5</td></tr><tr class=""><th class="l" scope="row">Total equity</th><td class="">10.6</td><td class="">19.6</td><td class="">21.3</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">19.5</td><td class="">17.4</td><td class="last">16.4</td></tr></tbody></table></div>
           </section>
 
-          <section id="insiders" class="blk">
-            <h2>Insider Buying</h2>
-            <p class="empty">No open market purchases by insiders on record.</p>
-          </section>
-
-          <section id="funds" class="blk">
-            <h2>Fund Filings</h2>
-            <p class="empty">None of the funds we track has filed a 5% stake report on this company.</p>
-          </section>
-
-          <section id="buybacks" class="blk">
-            <h2>Buybacks</h2>
-            <p class="empty">No share buyback decisions on record.</p>
-          </section>
+          
+          
+          
 
           <section id="peers" class="blk">
             <h2>Peers</h2>
@@ -147,13 +137,12 @@
         <div><dt>Return on equity (FY2025)</dt><dd id="k-roe">-</dd></div>
         <div><dt>Operating margin (FY2025)</dt><dd id="k-om">-</dd></div>
         <div><dt>Beta (1Y)</dt><dd id="k-beta">-</dd></div>
-        <div><dt>Largest holder with related parties</dt><dd>18.93%<small>최승욱</small></dd></div>
       </dl>
       <p class="links"><a href="/screener.html?t=317120">Open in Screener</a><a href="/dashboard.html?view=insider">All insider buying</a></p>
     </aside>
   </div>
 
-  <p class="notes">Prices come from Yahoo Finance and can be delayed by about 15 minutes. Financial statements, dividends, insider purchases, fund stakes and buybacks come from filings on DART, the Korean regulator's disclosure system. P/E, P/B and P/S use the latest price, the latest reported share count and fiscal 2025 results. This page is for information only and is not investment advice.</p>
+  <div class="endpad"></div>
 </main>
 
 <footer class="footer">

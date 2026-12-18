@@ -86,34 +86,24 @@
       </section>
 
       <section class="panel info">
-        <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#insiders">Insider Buying</a><a href="#funds">Fund Filings</a><a href="#buybacks">Buybacks</a><a href="#peers">Peers</a></nav>
+        <nav class="snav" aria-label="Sections"><a href="#overview">Overview</a><a href="#financials">Financials</a><a href="#peers">Peers</a></nav>
         <div class="body">
           <section id="overview" class="blk">
             <h2>Overview</h2>
-            <p class="about">Unid (유니드) is listed on KOSPI under ticker 014830. DART classifies it in Chemicals, part of the Basic Materials sector, and its fiscal year ends in December. In fiscal 2025 it reported revenue of KRW 1.3 trillion and an operating profit of KRW 87.9 billion.</p>
+            <dl class="prof"><div><dt>Company</dt><dd>Unid <span lang="ko">유니드</span></dd></div><div><dt>Listing</dt><dd>KOSPI: 014830</dd></div><div><dt>Industry</dt><dd>Basic Materials, Chemicals</dd></div><div><dt>Fiscal year end</dt><dd>December</dd></div><div><dt>Largest shareholder</dt><dd>Unid <span lang="ko">(주)유니드글로벌상사</span>, 45.55% with related parties</dd></div></dl>
             <h3>Returns</h3>
             <div class="perf" id="perf"></div>
           </section>
 
           <section id="financials" class="blk">
             <h2>Financials</h2>
-            <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="">Q3 2026</th></tr></thead><tbody><tr><th class="l" scope="row">Revenue</th><td class="">1,133.7</td><td class="">1,111.6</td><td class="">1,338.8</td><td class="sep">322.5</td><td class="">340.9</td><td class="">329.0</td><td class="">384.4</td><td class="">399.8</td><td class="">378.0</td></tr><tr><th class="l" scope="row">Operating profit</th><td class="">32.1</td><td class="">95.4</td><td class="">87.9</td><td class="sep">28.7</td><td class="">32.8</td><td class="">18.8</td><td class="">25.5</td><td class="">24.2</td><td class="neg">-2.1</td></tr><tr><th class="l" scope="row">Net income</th><td class="">16.3</td><td class="">76.2</td><td class="">65.3</td><td class="sep">22.3</td><td class="">23.8</td><td class="">16.8</td><td class="">24.9</td><td class="">43.1</td><td class="neg">-4.4</td></tr><tr><th class="l" scope="row">Operating margin (%)</th><td class="">2.8</td><td class="">8.6</td><td class="">6.6</td><td class="sep">8.9</td><td class="">9.6</td><td class="">5.7</td><td class="">6.6</td><td class="">6.1</td><td class="neg">-0.6</td></tr><tr><th class="l" scope="row">Net margin (%)</th><td class="">1.4</td><td class="">6.9</td><td class="">4.9</td><td class="sep">6.9</td><td class="">7.0</td><td class="">5.1</td><td class="">6.5</td><td class="">10.8</td><td class="neg">-1.2</td></tr><tr><th class="l" scope="row">Return on equity (%)</th><td class="">1.8</td><td class="">7.5</td><td class="">6.0</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr><tr><th class="l" scope="row">Debt to equity (%)</th><td class="">39.4</td><td class="">34.8</td><td class="">40.8</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">48.0</td><td class="">42.6</td><td class="">37.3</td></tr><tr><th class="l" scope="row">Current ratio (%)</th><td class="">185.1</td><td class="">258.2</td><td class="">217.7</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">201.7</td><td class="">235.4</td><td class="">255.3</td></tr><tr><th class="l" scope="row">Total equity</th><td class="">903.1</td><td class="">1,012.3</td><td class="">1,081.9</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">1,158.1</td><td class="">1,214.0</td><td class="">1,148.6</td></tr><tr><th class="l" scope="row">Dividend per share (KRW)</th><td class="">-</td><td class="">1,800</td><td class="">2,000</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td></tr></tbody></table></div><p class="src">Source: DART filings, consolidated statements. Quarterly figures are for the three months of each quarter. Korean companies do not file a separate fourth quarter report, so the fourth quarter is left out rather than derived. Return on equity is annual net income over year end equity.</p>
+            <div class="fchart"><div class="fhead"><div class="ftabs2" role="tablist"><button type="button" data-k="q" aria-selected="true">Quarterly</button><button type="button" data-k="y">Annual</button></div><div class="flegend"><span class="s">Revenue</span><span class="o">Operating profit</span><span class="n">Net income</span></div></div><div class="fplot" id="fplot"></div><script type="application/json" id="fin-data">{"y":[{"l":"FY2023","s":1133715006136.0,"o":32068843108.0,"n":16264874026.0},{"l":"FY2024","s":1111631182007.0,"o":95444584358.0,"n":76234953850.0},{"l":"FY2025","s":1338757918765.0,"o":87908807724.0,"n":65259133113.0}],"q":[{"l":"Q1 2025","s":322506300009.0,"o":28658805305.0,"n":22301468655.0},{"l":"Q2 2025","s":340940040543.0,"o":32823667934.0,"n":23777024722.0},{"l":"Q3 2025","s":328977092126.0,"o":18845561388.0,"n":16829905360.0},{"l":"Q1 2026","s":384412394377.0,"o":25501918897.0,"n":24868206047.0},{"l":"Q2 2026","s":399849385224.0,"o":24243282160.0,"n":43059042208.0},{"l":"Q3 2026","s":378035788160.0,"o":-2136559343.0,"n":-4433681020.0}]}</script></div>
+            <div class="tw"><table class="fin"><thead><tr><th class="l" rowspan="2">KRW billion</th><th colspan="3" class="grp">Annual</th><th colspan="6" class="grp sep">Quarterly</th></tr><tr><th class="">FY2023</th><th class="">FY2024</th><th class="">FY2025</th><th class="sep">Q1 2025</th><th class="">Q2 2025</th><th class="">Q3 2025</th><th class="">Q1 2026</th><th class="">Q2 2026</th><th class="last">Q3 2026</th></tr></thead><tbody><tr class="key"><th class="l" scope="row">Revenue</th><td class="">1,133.7</td><td class="">1,111.6</td><td class="">1,338.8</td><td class="sep">322.5</td><td class="">340.9</td><td class="">329.0</td><td class="">384.4</td><td class="">399.8</td><td class="last">378.0</td></tr><tr class="key"><th class="l" scope="row">Operating profit</th><td class="">32.1</td><td class="">95.4</td><td class="">87.9</td><td class="sep">28.7</td><td class="">32.8</td><td class="">18.8</td><td class="">25.5</td><td class="">24.2</td><td class="neg last">-2.1</td></tr><tr class="key"><th class="l" scope="row">Net income</th><td class="">16.3</td><td class="">76.2</td><td class="">65.3</td><td class="sep">22.3</td><td class="">23.8</td><td class="">16.8</td><td class="">24.9</td><td class="">43.1</td><td class="neg last">-4.4</td></tr><tr class="grp"><th class="l" scope="row">Operating margin (%)</th><td class="">2.8</td><td class="">8.6</td><td class="">6.6</td><td class="sep">8.9</td><td class="">9.6</td><td class="">5.7</td><td class="">6.6</td><td class="">6.1</td><td class="neg last">-0.6</td></tr><tr class=""><th class="l" scope="row">Net margin (%)</th><td class="">1.4</td><td class="">6.9</td><td class="">4.9</td><td class="sep">6.9</td><td class="">7.0</td><td class="">5.1</td><td class="">6.5</td><td class="">10.8</td><td class="neg last">-1.2</td></tr><tr class=""><th class="l" scope="row">Return on equity (%)</th><td class="">1.8</td><td class="">7.5</td><td class="">6.0</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="">-</td><td class="last">-</td></tr><tr class="grp"><th class="l" scope="row">Debt to equity (%)</th><td class="">39.4</td><td class="">34.8</td><td class="">40.8</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">48.0</td><td class="">42.6</td><td class="last">37.3</td></tr><tr class=""><th class="l" scope="row">Current ratio (%)</th><td class="">185.1</td><td class="">258.2</td><td class="">217.7</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">201.7</td><td class="">235.4</td><td class="last">255.3</td></tr><tr class=""><th class="l" scope="row">Total equity</th><td class="">903.1</td><td class="">1,012.3</td><td class="">1,081.9</td><td class="sep">-</td><td class="">-</td><td class="">-</td><td class="">1,158.1</td><td class="">1,214.0</td><td class="last">1,148.6</td></tr><tr class="grp"><th class="l" scope="row">Dividend per share (KRW)</th><td class="">-</td><td class="">1,800</td><td class="">2,000</td><td class="sep"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="last"></td></tr></tbody></table></div>
           </section>
 
-          <section id="insiders" class="blk">
-            <h2>Insider Buying</h2>
-            <p class="empty">No open market purchases by insiders on record.</p>
-          </section>
-
-          <section id="funds" class="blk">
-            <h2>Fund Filings</h2>
-            <p class="empty">None of the funds we track has filed a 5% stake report on this company.</p>
-          </section>
-
-          <section id="buybacks" class="blk">
-            <h2>Buybacks</h2>
-            <p class="empty">No share buyback decisions on record.</p>
-          </section>
+          
+          
+          
 
           <section id="peers" class="blk">
             <h2>Peers</h2>
@@ -147,13 +137,12 @@
         <div><dt>Return on equity (FY2025)</dt><dd id="k-roe">-</dd></div>
         <div><dt>Operating margin (FY2025)</dt><dd id="k-om">-</dd></div>
         <div><dt>Beta (1Y)</dt><dd id="k-beta">-</dd></div>
-        <div><dt>Largest holder with related parties</dt><dd>45.55%<small>(주)유니드글로벌상사</small></dd></div>
       </dl>
       <p class="links"><a href="/screener.html?t=014830">Open in Screener</a><a href="/dashboard.html?view=insider">All insider buying</a></p>
     </aside>
   </div>
 
-  <p class="notes">Prices come from Yahoo Finance and can be delayed by about 15 minutes. Financial statements, dividends, insider purchases, fund stakes and buybacks come from filings on DART, the Korean regulator's disclosure system. P/E, P/B and P/S use the latest price, the latest reported share count and fiscal 2025 results. This page is for information only and is not investment advice.</p>
+  <div class="endpad"></div>
 </main>
 
 <footer class="footer">
