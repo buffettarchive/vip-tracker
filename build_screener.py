@@ -213,7 +213,8 @@ def company_info(corps):
     """시장 구분과 업종. 30일마다 갱신"""
     info = load("company.json", {})
     stale = (TODAY - dt.timedelta(days=30)).isoformat()
-    todo = [c for c in corps if c not in info or not info[c].get("cls") or info[c].get("at", "") < stale]
+    # ceo 항목이 없는 옛 캐시도 한 번 다시 받음 (종목 페이지 기업 정보: 대표이사, 설립일, 홈페이지)
+    todo = [c for c in corps if c not in info or not info[c].get("cls") or info[c].get("at", "") < stale or "ceo" not in info[c]]
     if PRICE_ONLY:
         return info
     log(f"기업개황 조회 {len(todo)}곳")
@@ -222,7 +223,8 @@ def company_info(corps):
         if not j or not j.get("corp_cls"):
             return c, None
         return c, {"cls": j.get("corp_cls", ""), "ind": j.get("induty_code", ""), "en": (j.get("corp_name_eng") or "").strip(),
-                   "acc": j.get("acc_mt", ""), "at": TODAY.isoformat()}
+                   "acc": j.get("acc_mt", ""), "ceo": (j.get("ceo_nm") or "").strip(), "est": j.get("est_dt", ""),
+                   "hm": (j.get("hm_url") or "").strip(), "at": TODAY.isoformat()}
     with ThreadPoolExecutor(2) as ex:
         for i, (c, v) in enumerate(ex.map(one, todo)):
             if v:
@@ -569,6 +571,10 @@ def main():
     for y, rc, label in cands:
         if rc in ("11013", "11012") and not PRICE_ONLY:
             financials(codes, y, rc)
+    # 지난해 같은 분기 보고서 (분기 재무상태표: 부채비율, 유동비율, 자본총계를 지난해 분기 칸에도 채움)
+    if not PRICE_ONLY:
+        for rc in ("11014", "11012", "11013"):
+            financials(codes, fy, rc)
     log(f"DART 호출 {_calls}건")
 
     # 시세
