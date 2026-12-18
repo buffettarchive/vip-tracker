@@ -70,54 +70,120 @@
     }).join("");
   }
 
-  // Price chart through the site's Cloudflare relay (Yahoo Finance does not allow browsers on other sites to read it directly).
-  // If the relay has no chart route the chart box simply stays hidden.
-  var box = $("chart"), plot = $("plot"), cache = {};
-  function load(range){
-    if (cache[range]) return draw(cache[range]);
-    fetch(CHART_API + "?s=" + encodeURIComponent(B.sym) + "&r=" + range).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(d){
+  // Price chart, laid out like the Naver Finance stock chart: intraday line for 1D and 1W, daily candles with 5, 20, 60 and 120 period
+  // moving averages for 1M to 1Y, weekly candles for 3Y and monthly candles for 10Y, volume underneath.
+  // Data comes through the site's Cloudflare relay because Yahoo Finance does not let browsers on other sites read it directly.
+  // If the relay is unavailable the chart box stays hidden.
+  var box = $("chart"), plot = $("plot"), legend = $("clegend"), cache = {}, view = null, timer = null;
+  var VIEWS = {
+    "1d": {src: "1d", kind: "line"}, "5d": {src: "5d", kind: "line"},
+    "1m": {src: "2y", kind: "candle", n: 22}, "3m": {src: "2y", kind: "candle", n: 64}, "6m": {src: "2y", kind: "candle", n: 126},
+    "1y": {src: "2y", kind: "candle", n: 250}, "3y": {src: "10y", kind: "candle", n: 157}, "10y": {src: "10y", kind: "candle", monthly: true}
+  };
+  var MA = [[5, "#e6a100"], [20, "#d4002a"], [60, "#2a7de1"], [120, "#7a3fc8"]];
+  function kst(ts){ return new Date((ts + 9 * 3600) * 1000); }   // Seoul time regardless of the reader's time zone
+  function marketOpen(){ var d = kst(Date.now() / 1000), m = d.getUTCHours() * 60 + d.getUTCMinutes(), w = d.getUTCDay(); return w >= 1 && w <= 5 && m >= 540 && m <= 935; }
+  function get(src){
+    var fresh = cache[src] && (Date.now() - cache[src].at < (src === "1d" ? 55e3 : 600e3));
+    if (fresh) return Promise.resolve(cache[src].d);
+    return fetch(CHART_API + "?s=" + encodeURIComponent(B.sym) + "&r=" + src).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(d){
       if (!d || !d.t || d.t.length < 2) throw 0;
-      d.r = range; cache[range] = d; box.hidden = false; draw(d);
+      cache[src] = {d: d, at: Date.now()}; return d;
+    });
+  }
+  function monthly(d){
+    var o = {t: [], o: [], h: [], l: [], c: [], v: []}, key = null;
+    for (var i = 0; i < d.t.length; i++){
+      var dt = kst(d.t[i]), k = dt.getUTCFullYear() * 12 + dt.getUTCMonth();
+      if (k !== key){ key = k; o.t.push(d.t[i]); o.o.push(d.o[i]); o.h.push(d.h[i]); o.l.push(d.l[i]); o.c.push(d.c[i]); o.v.push(d.v[i]); continue; }
+      var n = o.t.length - 1; o.h[n] = Math.max(o.h[n], d.h[i]); o.l[n] = Math.min(o.l[n], d.l[i]); o.c[n] = d.c[i]; o.v[n] += d.v[i];
+    }
+    return o;
+  }
+  function show(name){
+    view = name; clearTimeout(timer);
+    var V = VIEWS[name];
+    get(V.src).then(function(d){
+      if (view !== name) return;
+      box.hidden = false;
+      var s = V.monthly ? monthly(d) : d, from = V.n ? Math.max(0, s.t.length - V.n) : 0, ma = {};
+      if (V.kind === "candle") MA.forEach(function(m){
+        var p = m[0], out = [], sum = 0;
+        for (var i = 0; i < s.c.length; i++){ sum += s.c[i]; if (i >= p) sum -= s.c[i - p]; out.push(i >= p - 1 ? sum / p : null); }
+        ma[p] = out.slice(from);
+      });
+      var w = {t: s.t.slice(from), o: s.o.slice(from), h: s.h.slice(from), l: s.l.slice(from), c: s.c.slice(from), v: s.v.slice(from), prev: d.prev, i: d.i};
+      draw(w, V, ma);
+      if (name === "1d" && marketOpen()) timer = setTimeout(function(){ show("1d"); }, 60e3);   // keep the intraday line moving while the market is open
     }).catch(function(){ if (!Object.keys(cache).length) box.hidden = true; });
   }
-  function draw(d){
-    var W = plot.clientWidth || 800, H = plot.clientHeight || 300, pad = {l: 8, r: 64, t: 10, b: 22}, vh = 52;
-    var c = d.c, v = d.v || [], n = c.length, lo = Math.min.apply(null, c), hi = Math.max.apply(null, c);
-    if (hi === lo){ hi += 1; lo -= 1; }
-    var ph = H - pad.t - pad.b - vh - 8, x = function(i){ return pad.l + i * (W - pad.l - pad.r) / (n - 1); };
-    var y = function(p){ return pad.t + (hi - p) / (hi - lo) * ph; };
-    var vmax = Math.max.apply(null, v.concat([1])), vy0 = H - pad.b;
-    var up = c[n - 1] >= c[0], col = up ? "var(--up)" : "var(--down)";
-    var line = c.map(function(p, i){ return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p).toFixed(1); }).join(" ");
-    var area = line + " L" + x(n - 1).toFixed(1) + " " + (pad.t + ph) + " L" + x(0).toFixed(1) + " " + (pad.t + ph) + " Z";
-    var bw = Math.max(1, (W - pad.l - pad.r) / n * 0.7), bars = "";
-    for (var i = 0; i < v.length; i++){ var bh = (v[i] || 0) / vmax * vh; bars += '<rect x="' + (x(i) - bw / 2).toFixed(1) + '" y="' + (vy0 - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="#c9ccd6"/>'; }
-    var ticks = "", k;
-    for (k = 0; k <= 3; k++){ var p = lo + (hi - lo) * k / 3, yy = y(p); ticks += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="#f0f0f3"/><text x="' + (W - pad.r + 6) + '" y="' + (yy + 4).toFixed(1) + '" font-size="11" fill="#4c5263">' + num(p) + "</text>"; }
-    var dates = "", step = Math.max(1, Math.floor(n / 5));
-    for (k = 0; k < n; k += step){ var dd = new Date(d.t[k] * 1000); dates += '<text x="' + x(k).toFixed(1) + '" y="' + (H - 6) + '" font-size="11" fill="#4c5263" text-anchor="middle">' + MONTHS[dd.getMonth()] + (d.r === "1mo" || d.r === "3mo" ? " " + dd.getDate() : " " + String(dd.getFullYear()).slice(2)) + "</text>"; }
-    plot.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="Price chart">' + ticks + bars +
-      '<path d="' + area + '" fill="' + col + '" opacity=".08"/><path d="' + line + '" fill="none" stroke="' + col + '" stroke-width="1.6"/>' + dates +
-      '<line id="cx" y1="' + pad.t + '" y2="' + (H - pad.b) + '" stroke="#22262f" stroke-dasharray="2 3" visibility="hidden"/></svg><div class="tip" id="tip" hidden></div>';
+  function draw(d, V, ma){
+    var W = plot.clientWidth || 800, H = plot.clientHeight || 320, pad = {l: 6, r: 70, t: 12, b: 24}, vh = 60, gap = 10;
+    var n = d.c.length, candle = V.kind === "candle";
+    var lo = Math.min.apply(null, candle ? d.l : d.c), hi = Math.max.apply(null, candle ? d.h : d.c);
+    if (!candle && d.prev){ lo = Math.min(lo, d.prev); hi = Math.max(hi, d.prev); }
+    if (candle) MA.forEach(function(m){ ma[m[0]].forEach(function(x){ if (x != null){ lo = Math.min(lo, x); hi = Math.max(hi, x); } }); });
+    var span = (hi - lo) || hi * 0.01 || 1; lo -= span * 0.04; hi += span * 0.04;
+    var ph = H - pad.t - pad.b - vh - gap, cw = (W - pad.l - pad.r) / n;
+    var x = function(i){ return pad.l + cw * (i + 0.5); }, y = function(p){ return pad.t + (hi - p) / (hi - lo) * ph; };
+    var vmax = Math.max.apply(null, d.v.concat([1])), vb = H - pad.b;
+    var out = [], k, step = Math.pow(10, Math.floor(Math.log(span / 4) / Math.LN10)), nice = [1, 2, 2.5, 5, 10].map(function(f){ return f * step; }).filter(function(v){ return span / v <= 5; })[0] || step * 10;
+    for (k = Math.ceil(lo / nice) * nice; k <= hi; k += nice){
+      var yy = y(k).toFixed(1);
+      out.push('<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + yy + '" y2="' + yy + '" stroke="#eef0f3"/><text x="' + (W - pad.r + 8) + '" y="' + (+yy + 4) + '" font-size="11" fill="#4c5263">' + num(k, nice < 1 ? 2 : 0) + "</text>");
+    }
+    var bw = Math.max(1, cw * (candle ? 0.7 : 0.6));
+    for (k = 0; k < n; k++){
+      var upc = candle ? d.c[k] >= d.o[k] : (k ? d.c[k] >= d.c[k - 1] : true), col = upc ? "#009900" : "#d4002a", bh = d.v[k] / vmax * vh;
+      out.push('<rect x="' + (x(k) - bw / 2).toFixed(1) + '" y="' + (vb - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, bh).toFixed(1) + '" fill="' + (candle ? col : "#c9ccd6") + '" opacity="' + (candle ? .45 : 1) + '"/>');
+      if (candle){
+        var top = y(Math.max(d.o[k], d.c[k])), bot = y(Math.min(d.o[k], d.c[k]));
+        out.push('<line x1="' + x(k).toFixed(1) + '" x2="' + x(k).toFixed(1) + '" y1="' + y(d.h[k]).toFixed(1) + '" y2="' + y(d.l[k]).toFixed(1) + '" stroke="' + col + '"/>' +
+          '<rect x="' + (x(k) - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, bot - top).toFixed(1) + '" fill="' + col + '"/>');
+      }
+    }
+    if (candle) MA.forEach(function(m){
+      var path = "", pen = false;
+      ma[m[0]].forEach(function(v, i){ if (v == null){ pen = false; return; } path += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1) + " "; pen = true; });
+      if (path) out.push('<path d="' + path + '" fill="none" stroke="' + m[1] + '" stroke-width="1.2"/>');
+    });
+    else {
+      var base = d.prev || d.c[0], upLine = d.c[n - 1] >= base, lc = upLine ? "#009900" : "#d4002a";
+      var line = d.c.map(function(p, i){ return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p).toFixed(1); }).join(" ");
+      out.push('<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y(base).toFixed(1) + '" y2="' + y(base).toFixed(1) + '" stroke="#4c5263" stroke-dasharray="3 3"/>');
+      out.push('<path d="' + line + " L" + x(n - 1).toFixed(1) + " " + (pad.t + ph) + " L" + x(0).toFixed(1) + " " + (pad.t + ph) + ' Z" fill="' + lc + '" opacity=".07"/><path d="' + line + '" fill="none" stroke="' + lc + '" stroke-width="1.6"/>');
+    }
+    // time axis labels, about six of them
+    var lab = Math.max(1, Math.round(n / 6)), last = "";
+    for (k = 0; k < n; k += lab){
+      var dt = kst(d.t[k]), txt;
+      if (d.i === "5m") txt = ("0" + dt.getUTCHours()).slice(-2) + ":" + ("0" + dt.getUTCMinutes()).slice(-2);
+      else if (d.i === "15m") txt = dt.getUTCDate() + " " + MONTHS[dt.getUTCMonth()];
+      else if (V.monthly || V.src === "10y") txt = String(dt.getUTCFullYear());
+      else txt = MONTHS[dt.getUTCMonth()] + " " + dt.getUTCDate();
+      if (txt === last) continue; last = txt;
+      out.push('<text x="' + (k ? x(k) : pad.l).toFixed(1) + '" y="' + (H - 7) + '" font-size="11" fill="#4c5263" text-anchor="' + (k ? "middle" : "start") + '">' + txt + "</text>");
+    }
+    out.push('<line id="cx" y1="' + pad.t + '" y2="' + vb + '" stroke="#22262f" stroke-dasharray="2 3" visibility="hidden"/>');
+    plot.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Price chart">' + out.join("") + '</svg><div class="tip" id="tip" hidden></div>';
+    legend.innerHTML = candle ? MA.map(function(m){ return '<span style="color:' + m[1] + '">' + "MA" + m[0] + "</span>"; }).join("") : (d.prev ? "<span>Dashed line: previous close " + num(d.prev) + "</span>" : "");
     var svg = plot.firstChild, tip = $("tip"), cx = $("cx");
-    svg.onmousemove = function(e){
-      var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W;
-      var i = Math.max(0, Math.min(n - 1, Math.round((px - pad.l) / ((W - pad.l - pad.r) / (n - 1)))));
-      var dd = new Date(d.t[i] * 1000), X = x(i) / W * r.width;
+    function hover(e){
+      var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W, i = Math.max(0, Math.min(n - 1, Math.floor((px - pad.l) / cw)));
+      var dt = kst(d.t[i]), when = dt.getUTCDate() + " " + MONTHS[dt.getUTCMonth()] + " " + dt.getUTCFullYear() + (d.i === "5m" || d.i === "15m" ? " " + ("0" + dt.getUTCHours()).slice(-2) + ":" + ("0" + dt.getUTCMinutes()).slice(-2) : "");
       cx.setAttribute("x1", x(i)); cx.setAttribute("x2", x(i)); cx.setAttribute("visibility", "visible");
-      tip.hidden = false; tip.textContent = dd.getDate() + " " + MONTHS[dd.getMonth()] + " " + dd.getFullYear() + "  KRW " + num(c[i]);
-      tip.style.left = Math.min(Math.max(0, X - tip.offsetWidth / 2), r.width - tip.offsetWidth) + "px";
-    };
+      tip.hidden = false;
+      tip.innerHTML = "<b>" + when + "</b>" + (candle ? "  Open " + num(d.o[i]) + "  High " + num(d.h[i]) + "  Low " + num(d.l[i]) + "  Close " + num(d.c[i]) : "  " + num(d.c[i])) + "  Volume " + num(d.v[i]);
+      var X = x(i) / W * r.width; tip.style.left = Math.min(Math.max(0, X - tip.offsetWidth / 2), r.width - tip.offsetWidth) + "px";
+    }
+    svg.onmousemove = hover;
     svg.onmouseleave = function(){ tip.hidden = true; cx.setAttribute("visibility", "hidden"); };
   }
   if (box){
-    box.querySelectorAll(".ctabs button").forEach(function(b){
-      b.addEventListener("click", function(){
-        box.querySelectorAll(".ctabs button").forEach(function(o){ o.setAttribute("aria-selected", o === b); });
-        load(b.dataset.r);
-      });
-    });
-    load("1y");
-    var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ var s = box.querySelector('[aria-selected="true"]'); if (s && cache[s.dataset.r]) draw(cache[s.dataset.r]); }, 150); });
+    var tabs = box.querySelectorAll(".ctabs button");
+    function pick(name){ tabs.forEach(function(o){ o.setAttribute("aria-selected", o.dataset.v === name); }); show(name); }
+    tabs.forEach(function(b){ b.addEventListener("click", function(){ pick(b.dataset.v); }); });
+    pick(marketOpen() ? "1d" : "3m");
+    var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ if (view) show(view); }, 150); });
   }
 })();

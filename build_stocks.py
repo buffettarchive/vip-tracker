@@ -381,7 +381,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
       </section>
 
       <section class="chart" id="chart" hidden>
-        <div class="ctabs" role="tablist"><button type="button" data-r="1mo">1M</button><button type="button" data-r="3mo">3M</button><button type="button" data-r="6mo">6M</button><button type="button" data-r="1y" aria-selected="true">1Y</button><button type="button" data-r="5y">5Y</button></div>
+        <div class="chead"><div class="ctabs" role="tablist">{''.join(f'<button type="button" data-v="{v}">{l}</button>' for v, l in (("1d", "1D"), ("5d", "1W"), ("1m", "1M"), ("3m", "3M"), ("6m", "6M"), ("1y", "1Y"), ("3y", "3Y"), ("10y", "10Y")))}</div><div class="clegend" id="clegend"></div></div>
         <div class="plot" id="plot"></div>
       </section>
 
