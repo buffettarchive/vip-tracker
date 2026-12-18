@@ -91,8 +91,9 @@
 .kv{font-size:13px;line-height:20px}
 .kv div{display:flex;justify-content:space-between;gap:12px;padding:8px 0}
 .kv dt{font-weight:500;color:var(--ink2)}
-.kv dd{font-weight:600;color:var(--ink);text-align:right}
-.kv dd small{display:block;font-size:12px;line-height:16px;font-weight:500;color:var(--ink3)}
+.kv dd{font-weight:600;color:var(--ink);text-align:right;white-space:nowrap}
+.kv dt{min-width:0}
+.kv dd small{display:block;white-space:normal;max-width:130px;margin-left:auto;font-size:12px;line-height:16px;font-weight:500;color:var(--ink3)}
 .side .links{display:flex;flex-direction:column;gap:6px;margin-top:16px}
 .side .links a{display:block;padding:9px 12px;border-radius:10px;background:var(--chip);font-size:13px;line-height:18px;font-weight:600;color:var(--ink)}
 .side .links a:hover{background:rgba(7,25,76,.07)}
