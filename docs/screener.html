@@ -91,8 +91,10 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 .notes{font-size:12px;line-height:18px;color:var(--fv-muted);margin:18px 0 120px;max-width:1100px}
 .notes p+p{margin-top:6px}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="app.css" />
 </head>
-<body id="top">
+<body id="top" class="app">
 
 <header class="header solid">
   <a class="brand" href="./" aria-label="Korean Stocks home"><img src="ks-logo-navy.png" alt="Korean Stocks" width="1086" height="202" /></a>
@@ -147,6 +149,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     <div class="vtabs" role="tablist" aria-label="Views" id="vtabs"></div>
   </div>
 
+  <section class="rpanel">
   <div class="rbar">
     <span class="total" id="total">Loading</span>
     <span class="sp"></span>
@@ -158,6 +161,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     <div class="pager" id="pbot"></div>
     <select class="ctl" id="rows" aria-label="Rows per page"><option value="20">20 rows</option><option value="50">50 rows</option><option value="100">100 rows</option></select>
   </div>
+  </section>
   <div class="notes" id="notes"></div>
 </main>
 
