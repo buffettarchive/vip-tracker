@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T16:35+09:00",
+  "updated_at": "2026-12-18T16:39+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261218000336",
+  "last_seen": "20261218000363",
   "done": [
     "20261215000265",
     "20261215000285",
@@ -80,7 +80,9 @@
     "20261218000316",
     "20261218000318",
     "20261218000320",
-    "20261218000336"
+    "20261218000336",
+    "20261218000341",
+    "20261218000363"
   ],
   "disclosures": [
     {
@@ -98,7 +100,9 @@
       "total_cnt": "1,397,530",
       "irds_rate": "0.75",
       "hold_rate": "31.20",
-      "method": "장내매수"
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261218000335&dcm_no=11713652",
+      "dcm_no": "11713652"
     },
     {
       "rcept_no": "20261218000322",
@@ -115,7 +119,9 @@
       "total_cnt": "38,148,473",
       "irds_rate": "11.12",
       "hold_rate": "78.05",
-      "method": "장외매수"
+      "method": "장외매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261218000322&dcm_no=11713610",
+      "dcm_no": "11713610"
     },
     {
       "rcept_no": "20261218000321",
@@ -132,7 +138,9 @@
       "total_cnt": "1,311,595",
       "irds_rate": "11.06",
       "hold_rate": "11.06",
-      "method": "장외매수"
+      "method": "장외매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261218000321&dcm_no=11713606",
+      "dcm_no": "11713606"
     },
     {
       "rcept_no": "20261218000235",
