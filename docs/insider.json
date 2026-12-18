@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T11:09+09:00",
+  "updated_at": "2026-12-18T11:19+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261218000087",
+  "last_seen": "20261218000090",
   "done": [
     "20261215000265",
     "20261215000285",
@@ -68,6 +68,23 @@
     "20261218000083"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261218000090",
+      "rcept_dt": "2026-12-18",
+      "corp_name": "아이엘",
+      "stock_code": "307180",
+      "market": "KOSDAQ",
+      "corp_code": "01326279",
+      "repror": "송성근",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "13,495",
+      "total_cnt": "7,308,000",
+      "irds_rate": "-1.10",
+      "hold_rate": "18.66",
+      "method": "장내매수"
+    },
     {
       "rcept_no": "20261218000087",
       "rcept_dt": "2026-12-18",
