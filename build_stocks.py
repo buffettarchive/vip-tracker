@@ -341,7 +341,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     hold_row = ""
     if hold and hold.get("pct"):
         nm = person(hold.get("name")) if hold.get("name") else ""
-        hold_row = f'<tr><th>Largest shareholder</th><td>{esc(nm) + ", " if nm else ""}{pct(hold["pct"])}</td></tr>'
+        hold_row = f'<tr><th>Largest shareholder with related parties</th><td>{esc(nm) + ", " if nm else ""}{pct(hold["pct"])}</td></tr>'
     dps_row = f'<tr><th>Dividend per share (FY{fy})</th><td>KRW {n0(div["dps"])}</td></tr>' if (div and div.get("dps") and fy) else ""
     sections = [("overview", "Overview"), ("financials", "Financials"), ("insiders", "Insider Buying"),
                 ("funds", "Fund Filings"), ("buybacks", "Buybacks"), ("peers", "Peers")]
