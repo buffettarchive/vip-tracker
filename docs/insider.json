@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T16:19+09:00",
+  "updated_at": "2026-12-18T16:35+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261218000320",
+  "last_seen": "20261218000336",
   "done": [
     "20261215000265",
     "20261215000285",
@@ -83,6 +83,57 @@
     "20261218000336"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261218000335",
+      "rcept_dt": "2026-12-18",
+      "corp_name": "HS효성첨단소재",
+      "stock_code": "298050",
+      "market": "KOSPI",
+      "corp_code": "01316254",
+      "repror": "HS효성",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "33,539",
+      "total_cnt": "1,397,530",
+      "irds_rate": "0.75",
+      "hold_rate": "31.20",
+      "method": "장내매수"
+    },
+    {
+      "rcept_no": "20261218000322",
+      "rcept_dt": "2026-12-18",
+      "corp_name": "아주스틸",
+      "stock_code": "139990",
+      "market": "KOSPI",
+      "corp_code": "00486705",
+      "repror": "동국씨엠",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "5,431,250",
+      "total_cnt": "38,148,473",
+      "irds_rate": "11.12",
+      "hold_rate": "78.05",
+      "method": "장외매수"
+    },
+    {
+      "rcept_no": "20261218000321",
+      "rcept_dt": "2026-12-18",
+      "corp_name": "에넥스",
+      "stock_code": "011090",
+      "market": "KOSPI",
+      "corp_code": "00139764",
+      "repror": "이엑스마일스톤조합",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "1,311,595",
+      "total_cnt": "1,311,595",
+      "irds_rate": "11.06",
+      "hold_rate": "11.06",
+      "method": "장외매수"
+    },
     {
       "rcept_no": "20261218000235",
       "rcept_dt": "2026-12-18",
