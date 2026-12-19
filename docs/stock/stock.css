@@ -1,131 +1,110 @@
-/* Stock pages: tokens and layout cloned from the Toss Securities PC stock page (tossinvest.com, measured at 1440px, Dec 2026):
-   grey page (#f4f5f8), panels #fbfcfd with a 16px radius and a hairline inset shadow, Pretendard in place of Toss Product Sans,
-   13px rows 36px tall without rules, 18px and 16px bold section titles, a sticky section menu inside the info panel.
-   Information order follows the Naver Finance stock page. Gains stay green and losses red, as on the rest of the site. */
-.stockpage{background:#f4f5f8}
-.stock{--ink:rgba(26,31,41,.89);--ink2:rgba(22,31,46,.61);--ink3:rgba(18,31,51,.47);--panel:#fbfcfd;--line:rgba(2,32,71,.05);--soft:rgba(13,25,74,.02);--chip:rgba(7,25,76,.04);
-  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.stock.page{padding:0 32px}
+/* Stock pages: layout follows the Naver Finance stock main page (company line, quote table, chart,
+   section tabs, earnings table with annual and quarterly columns, peer comparison, key statistics in a right column).
+   Type, colours and table density reuse the Korean Stocks tokens and the screener tables. */
+.stock{--t-line:#dedfe5;--t-soft:#f0f0f3;--t-muted:#4c5263;--t-text:#22262f;color:var(--t-text)}
+.stock .co{padding-top:40px}
+.stock .name{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}
+.stock h1{font-size:34px;line-height:42px;font-weight:700;letter-spacing:-.6px;color:#000}
+.stock .code,.stock .mk,.stock .ko{font-size:16px;line-height:22px;color:#333}
+.stock .mk{padding:0 8px;border:1px solid var(--t-line);border-radius:4px;font-size:13px;line-height:20px}
+.stock .cls{display:flex;justify-content:space-between;gap:24px;margin-top:6px;font-size:15px;line-height:22px;color:#333}
+.stock .asof{color:var(--t-muted);font-size:13px}
+.stock .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:20px;padding-top:20px;border-top:2px solid #000}
+
+.quote{display:flex;align-items:center;gap:40px}
+.quote .now{min-width:300px}
+.quote .now b{display:block;font-size:40px;line-height:46px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.quote .now span{display:block;font-size:17px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.qt{flex:1;border-collapse:collapse;font-size:13px;line-height:30px;font-variant-numeric:tabular-nums}
+.qt th{font-weight:400;color:var(--t-muted);text-align:left;padding-right:10px;white-space:nowrap}
+.qt td{text-align:right;padding-right:24px;font-weight:500;white-space:nowrap}
+.qt td:last-child{padding-right:0}
+.qt tr+tr th,.qt tr+tr td{border-top:1px solid var(--t-soft)}
 .up{color:var(--up)}.dn{color:var(--down)}
 
-/* Top: name, price, quote line */
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id px" "qs qs";gap:14px 40px;padding:32px 0 18px}
-.top .id{grid-area:id}
-.top h1{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.4px;color:var(--ink)}
-.top .sub{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:4px;font-size:14px;line-height:20px;font-weight:500;color:var(--ink3)}
-.top .sub span+span::before{content:"";display:inline-block;width:1px;height:11px;background:rgba(18,31,51,.2);vertical-align:middle;margin-right:12px;position:relative;top:-1px}
-.top .px{grid-area:px;text-align:right}
-.top .now b{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.5px;color:var(--ink)}
-.top .now span{margin-left:10px;font-size:17px;line-height:24px;font-weight:600}
-.top .asof{font-size:13px;line-height:18px;font-weight:500;color:var(--ink3);margin-top:2px}
-.qs{grid-area:qs;display:flex;gap:28px;flex-wrap:wrap;font-size:13px;line-height:20px}
-.qs div{display:flex;gap:8px}
-.qs dt{font-weight:500;color:var(--ink2)}
-.qs dd{font-weight:600;color:var(--ink)}
-
-/* Panels */
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:10px;align-items:start}
-.col{display:flex;flex-direction:column;gap:10px;min-width:0}
-.panel{background:var(--panel);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
-.panel h2{font-size:18px;line-height:26px;font-weight:700;color:var(--ink)}
-.panel h3{font-size:16px;line-height:24px;font-weight:700;color:var(--ink);margin:28px 0 10px}
-.meta{font-size:13px;line-height:18px;font-weight:500;color:var(--ink3);margin:-4px 0 12px}
-
-/* Chart panel */
-.chart{padding:16px 20px 12px}
+.chart{margin-top:24px;border:1px solid var(--t-line);border-radius:6px;padding:10px 12px 6px}
 .chart[hidden]{display:none}
-.phead{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.chart h2{font-size:16px;line-height:24px}
-.ctabs{display:flex;gap:2px;margin-top:10px}
-.ctabs button{height:28px;padding:0 10px;border:0;border-radius:7px;background:transparent;font-family:inherit;font-size:13px;line-height:20px;font-weight:600;color:var(--ink3);cursor:pointer}
-.ctabs button:hover{color:var(--ink)}
-.ctabs button[aria-selected="true"]{background:var(--chip);color:var(--ink)}
-.clegend{display:flex;gap:14px;font-size:12px;line-height:18px;font-weight:600;color:var(--ink3)}
-.plot{position:relative;height:360px;margin-top:8px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ctabs{display:flex;gap:4px}
+.clegend{display:flex;gap:14px;font-size:12px;line-height:18px;font-weight:500;color:var(--t-muted)}
+.ctabs button{height:24px;padding:0 10px;border:1px solid var(--t-line);border-radius:6px;background:#fff;font:500 12px var(--sans);color:var(--t-muted);cursor:pointer}
+.ctabs button[aria-selected="true"]{border-color:var(--navy);background:#eef2f8;color:var(--t-text)}
+.plot{position:relative;height:340px;margin-top:8px}
 .plot svg{display:block;width:100%;height:100%}
-.plot .tip{position:absolute;top:0;pointer-events:none;background:#fff;box-shadow:0 2px 10px rgba(2,32,71,.12);border-radius:8px;padding:4px 8px;font-size:12px;line-height:18px;font-weight:500;color:var(--ink);white-space:nowrap}
+.plot .tip{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--t-line);border-radius:4px;padding:2px 6px;font-size:12px;line-height:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
 
-/* Info panel: section menu on the left, content on the right (Toss stock information tab) */
-.info{display:grid;grid-template-columns:140px minmax(0,1fr)}
-.snav{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;padding:14px 10px}
-.snav a{height:32px;padding:6px 10px;border-radius:8px;font-size:13px;line-height:20px;font-weight:600;color:var(--ink3)}
-.snav a:hover{color:var(--ink)}
-.snav a.on{background:var(--chip);color:var(--ink)}
-.body{padding:20px 20px 28px 4px;min-width:0}
-.blk{scroll-margin-top:16px}
-.blk+.blk{margin-top:44px}
-.blk h2{margin-bottom:12px}
-.about{font-size:14px;line-height:23px;font-weight:500;color:var(--ink2);max-width:820px}
-.empty{font-size:13px;line-height:20px;font-weight:500;color:var(--ink3);padding:14px 16px;border-radius:12px;background:var(--soft)}
-.src{font-size:12px;line-height:18px;font-weight:500;color:var(--ink3);margin-top:10px;max-width:820px}
+.snav{position:sticky;top:0;z-index:5;display:flex;gap:28px;margin-top:28px;background:#fff;border-bottom:1px solid var(--t-line)}
+.snav a{font-size:15px;line-height:44px;font-weight:500;color:#333;border-bottom:2px solid transparent}
+.snav a:hover{color:#000;border-bottom-color:#000}
+.blk{scroll-margin-top:56px}
+.blk h2{font-size:20px;line-height:28px;font-weight:700;color:#000;margin:36px 0 12px}
+.about{font-size:15px;line-height:24px;color:#333;max-width:860px}
+.stock .empty{padding:0;font-size:14px;line-height:22px;color:var(--t-muted)}
+.src{font-size:12px;line-height:18px;color:var(--t-muted);margin-top:10px;max-width:860px}
 
-.perf{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.perf div{padding:12px 14px;border-radius:12px;background:var(--soft)}
-.perf div>span{display:block;font-size:13px;line-height:18px;font-weight:500;color:var(--ink2)}
-.perf b{display:block;font-size:15px;line-height:22px;font-weight:700;margin-top:2px;color:var(--ink)}
+.perf{display:grid;grid-template-columns:repeat(6,1fr);margin-top:18px;border:1px solid var(--t-line);border-radius:6px}
+.perf div{padding:10px 12px;text-align:center}
+.perf div+div{border-left:1px solid var(--t-line)}
+.perf span{display:block;font-size:12px;line-height:16px;color:var(--t-muted)}
+.perf b{display:block;font-size:16px;line-height:24px;margin-top:2px;font-variant-numeric:tabular-nums}
 
-/* Tables: 13px, 36px rows, no rules (Toss) */
 .tw{overflow-x:auto}
-.fin,.lst{width:100%;border-collapse:collapse;font-size:13px;line-height:20px}
-.fin th,.lst th{height:36px;padding:8px 8px;font-weight:600;color:var(--ink3);text-align:right;white-space:nowrap}
-.fin td,.lst td{height:36px;padding:8px 8px;text-align:right;white-space:nowrap;font-weight:500;color:var(--ink)}
-.fin tbody th{font-weight:500;color:var(--ink);text-align:left}
-.fin th.grp{text-align:center;color:var(--ink2);height:28px;padding-bottom:0}
+.fin,.lst{width:100%;border-collapse:collapse;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+.fin th,.lst th{height:30px;padding:0 8px;font-weight:500;color:var(--t-muted);text-align:right;white-space:nowrap;border-bottom:1px solid var(--t-line)}
+.fin thead tr:first-child th,.lst thead th{border-top:1px solid #000}
+.fin th.grp{text-align:center;color:var(--t-text)}
+.fin td,.lst td{height:32px;padding:0 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--t-soft)}
+.fin tbody th{font-weight:400;color:var(--t-text);border-bottom:1px solid var(--t-soft)}
 .fin .l,.lst .l{text-align:left}
-.fin .sep{box-shadow:inset 1px 0 0 rgba(2,32,71,.08)}
+.fin .sep{border-left:1px solid var(--t-line)}
 .fin td.neg{color:var(--down)}
-.fin tbody tr:hover,.lst tbody tr:hover{background:var(--soft)}
-.lst td a{color:var(--ink);font-weight:600}
-.lst td a:hover{text-decoration:underline;text-underline-offset:3px}
-.lst td.why{max-width:260px;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
-.peers tr.me td{background:var(--chip);font-weight:700}
+.lst td a{color:var(--navy)}
+.lst td a:hover{text-decoration:underline}
+.lst td.why{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.peers tr.me td{background:#eef2f8;font-weight:500}
+
+.side{position:sticky;top:16px;align-self:start;border:1px solid var(--t-line);border-radius:6px;padding:16px 18px}
+.side h2{font-size:16px;line-height:22px;font-weight:700;color:#000;margin-bottom:4px}
+.kv{width:100%;border-collapse:collapse;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+.kv+.kv{border-top:1px solid var(--t-line);margin-top:6px}
+.kv+.kv tr:first-child>*{padding-top:11px}
+.kv th{font-weight:400;color:var(--t-muted);text-align:left;padding:5px 0}
+.kv td{text-align:right;font-weight:500;padding:5px 0 5px 10px}
+.kv td small{display:block;font-weight:400;color:var(--t-muted);font-size:12px;line-height:16px}
+.side .links{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--t-line);font-size:13px}
+.side .links a{color:var(--navy)}
+.side .links a:hover{text-decoration:underline}
+.stock .notes{font-size:12px;line-height:18px;color:var(--t-muted);margin:40px 0 100px;max-width:1100px}
 .lst.cut tr.more{display:none}
 .lst.open tr.more{display:table-row}
-.showall{margin-top:10px;height:36px;width:100%;border:0;border-radius:10px;background:var(--chip);font-family:inherit;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer}
-.showall:hover{color:var(--ink)}
+.showall{margin-top:12px;height:32px;padding:0 14px;border:1px solid var(--t-line);border-radius:6px;background:#fff;font:500 13px var(--sans);color:var(--t-text);cursor:pointer}
+.showall:hover{background:var(--t-soft)}
 
-/* Key statistics panel */
-.side{position:sticky;top:12px;padding:18px 20px 20px}
-.side h2{font-size:16px;line-height:24px}
-.side h3{font-size:13px;line-height:20px;font-weight:600;color:var(--ink3);margin:18px 0 2px}
-.kv{font-size:13px;line-height:20px}
-.kv div{display:flex;justify-content:space-between;gap:12px;padding:8px 0}
-.kv dt{font-weight:500;color:var(--ink2)}
-.kv dd{font-weight:600;color:var(--ink);text-align:right;white-space:nowrap}
-.kv dt{min-width:0}
-.kv dd small{display:block;white-space:normal;max-width:130px;margin-left:auto;font-size:12px;line-height:16px;font-weight:500;color:var(--ink3)}
-.side .links{display:flex;flex-direction:column;gap:6px;margin-top:16px}
-.side .links a{display:block;padding:9px 12px;border-radius:10px;background:var(--chip);font-size:13px;line-height:18px;font-weight:600;color:var(--ink)}
-.side .links a:hover{background:rgba(7,25,76,.07)}
-.stock .notes{font-size:12px;line-height:18px;font-weight:500;color:var(--ink3);margin:20px 0 80px;max-width:1100px}
+/* Company profile */
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-bottom:16px;font-size:14px;line-height:22px;border-top:1px solid #000}
+.prof div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--t-soft)}
+.prof dt{color:var(--t-muted)}
+.prof dd{color:var(--t-text);font-weight:500}
+.prof dd span{color:var(--t-muted);margin-left:4px;font-weight:400}
+.prof dd a{color:var(--navy)}
+.prof dd a:hover{text-decoration:underline}
 
-/* Company profile (Toss stock information, main facts) */
-.prof{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-bottom:14px;font-size:13px;line-height:20px}
-.prof div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:8px 0}
-.prof dt{font-weight:500;color:var(--ink2)}
-.prof dd{font-weight:500;color:var(--ink)}
-.prof dd span{color:var(--ink3);margin-left:4px}
-.prof dd a{color:var(--navy);font-weight:600}
-.prof dd a:hover{text-decoration:underline;text-underline-offset:3px}
-
-/* Financial chart: revenue, operating profit and net income bars, quarterly or annual */
-.fchart{padding:14px 16px 8px;margin-bottom:16px;border-radius:12px;background:var(--soft)}
+/* Financial chart */
+.fchart{margin-bottom:18px;border:1px solid var(--t-line);border-radius:6px;padding:10px 12px 6px}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.ftabs2{display:flex;gap:2px}
-.ftabs2 button{height:28px;padding:0 10px;border:0;border-radius:7px;background:transparent;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer}
-.ftabs2 button[aria-selected="true"]{background:var(--chip);color:var(--ink)}
-.flegend{display:flex;gap:14px;font-size:12px;line-height:18px;font-weight:600;color:var(--ink2)}
-.flegend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
+.ftabs2{display:flex;gap:4px}
+.ftabs2 button{height:24px;padding:0 10px;border:1px solid var(--t-line);border-radius:6px;background:#fff;font:500 12px var(--sans);color:var(--t-muted);cursor:pointer}
+.ftabs2 button[aria-selected="true"]{border-color:var(--navy);background:#eef2f8;color:var(--t-text)}
+.flegend{display:flex;gap:14px;font-size:12px;line-height:18px;font-weight:500;color:var(--t-muted)}
+.flegend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px}
 .flegend .s::before{background:#b9c5d9}.flegend .o::before{background:#162b4b}.flegend .n::before{background:#5f7aa3}
 .fplot{position:relative;height:230px;margin-top:6px}
 .fplot svg{display:block;width:100%;height:100%}
-.fplot .tip{position:absolute;top:0;pointer-events:none;background:#fff;box-shadow:0 2px 10px rgba(2,32,71,.12);border-radius:8px;padding:6px 10px;font-size:12px;line-height:18px;font-weight:500;color:var(--ink);white-space:nowrap}
-.fplot .tip b{display:block;font-weight:700}
+.fplot .tip{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--t-line);border-radius:4px;padding:4px 8px;font-size:12px;line-height:18px;white-space:nowrap}
+.fplot .tip b{display:block}
 
-/* Financial table emphasis */
+/* Earnings table emphasis */
 .fin tr.key th,.fin tr.key td{font-weight:700}
-.fin tr.grp th,.fin tr.grp td{box-shadow:inset 0 1px 0 rgba(2,32,71,.07)}
-.fin tr.grp td.sep{box-shadow:inset 0 1px 0 rgba(2,32,71,.07),inset 1px 0 0 rgba(2,32,71,.08)}
-.fin td.last,.fin th.last{background:rgba(22,43,75,.05)}
-.fin thead th.last{color:var(--ink);border-radius:8px 8px 0 0}
-.stock .endpad{height:80px}
+.fin tr.grp th,.fin tr.grp td{border-top:1px solid var(--t-line)}
+.fin td.last,.fin th.last{background:#f4f6fa}
+.stock .endpad{height:100px}
