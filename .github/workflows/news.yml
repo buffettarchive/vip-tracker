@@ -1,0 +1,38 @@
+name: 뉴스
+
+# 한국시간 7시~23시 매시 41분
+on:
+  schedule:
+    - cron: '41 22,23,0-14 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: 뉴스와 리포트
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: python fetch_news.py
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/news.json screener_cache/news_tr.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "news"
+            for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; sleep 9; done
+          fi
