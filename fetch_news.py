@@ -14,7 +14,7 @@ import time
 import requests
 
 DEEPL = os.environ.get("DEEPL_API_KEY", "")
-TR_MAX = int(os.environ.get("NEWS_TR_MAX", "60"))
+TR_MAX = int(os.environ.get("NEWS_TR_MAX", "300"))
 KST = dt.timezone(dt.timedelta(hours=9))
 S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
