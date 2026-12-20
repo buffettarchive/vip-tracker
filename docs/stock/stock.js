@@ -342,39 +342,83 @@
   };
   statements();
 
-  /* ── Revenue and expenses breakdown (Sankey) for a fiscal year ── */
+  /* ── Revenue and expenses breakdown (Sankey), laid out as on Finviz:
+        segments → Revenue → Gross Profit and Cost of Revenue (other income beside) → Net Income and Expenses → expense items.
+        Every flow balances on the reported accounts; whatever the accounts do not split is one "Other, net" item. ── */
+  var SKY = 0, SKM = "seg";
+  function sankeyModel(v, seg){
+    var nz = function(x){ return x != null && !isNaN(x) ? x : 0; }, pos = function(x){ return Math.max(0, nz(x)); }, neg = function(x){ return Math.max(0, -nz(x)); };
+    var rev = v.rev, ni = v.ni; if (!rev || ni == null) return null;
+    var cogs = v.cogs != null ? v.cogs : (v.gp != null ? rev - v.gp : null), gp = cogs != null ? rev - cogs : null;
+    var cols = [[], [], [], [], []], links = [], N = {};
+    var node = function(id, col, label, val, color, bold){ N[id] = {id: id, col: col, label: label, val: val, color: color, bold: bold, in: 0, out: 0}; cols[col].push(N[id]); };
+    var link = function(a, b, val, color){ if (val > 0) links.push({a: a, b: b, val: val, color: color}); };
+    var BLUE = "#2f91ef", GREEN = "#00a449", RED = "#fb5057";
+    if (seg && seg.length){ seg.forEach(function(x, i){ node("s" + i, 0, x[0], x[1], BLUE); link("s" + i, "rev", x[1], "rgba(47,145,239,.3)"); }); }
+    node("rev", 1, "Revenue", rev, BLUE, true);
+    // other income items (shown beside gross profit, flowing into the result)
+    var inc = [["oth", "Other Income", pos(v.oth_inc)], ["fin", "Finance Income", pos(v.fin_inc)], ["eqm", "Equity Method Income", pos(v.assoc)]].filter(function(x){ return x[2] > 0; });
+    inc.forEach(function(x){ node(x[0], 2, x[1], x[2], GREEN); });
+    var base;
+    if (gp != null){ node("gp", 2, gp >= 0 ? "Gross Profit" : "Gross Loss", Math.abs(gp), gp >= 0 ? GREEN : RED, true); node("cogs", 2, "Cost of Revenue", cogs, RED); link("rev", "gp", pos(gp), "rgba(0,164,73,.3)"); link("rev", "cogs", cogs - neg(gp), "rgba(251,80,87,.3)"); base = gp; }
+    else { node("gp", 2, "Revenue", rev, GREEN, true); link("rev", "gp", rev, "rgba(47,145,239,.3)"); base = rev; }
+    // expense items; the residual keeps the flows equal to net income exactly
+    var ex = [["sga", "Selling, General & Admin", pos(v.sga)], ["oex", "Other Expenses", pos(v.oth_exp)], ["fc", "Finance Costs", pos(v.fin_cost)], ["eql", "Equity Method Loss", neg(v.assoc)], ["tax", "Income Taxes", pos(v.tax)]];
+    if (gp == null) ex.unshift(["opx", "Operating Expenses", pos(rev - nz(v.op))]), ex[1][2] = 0;
+    var inflow = pos(base) + inc.reduce(function(a, x){ return a + x[2]; }, 0) + neg(ni), known = ex.reduce(function(a, x){ return a + x[2]; }, 0) + pos(ni) + neg(base);
+    var resid = inflow - known;
+    if (Math.abs(resid) > rev * 0.0005){ if (resid > 0) ex.push(["oth2", "Other, net", resid]); else { node("oin2", 2, "Other, net", -resid, GREEN); inc.push(["oin2", "Other, net", -resid]); } }
+    ex = ex.filter(function(x){ return x[2] > 0; });
+    var expTot = ex.reduce(function(a, x){ return a + x[2]; }, 0);
+    if (ni >= 0) node("ni", 3, "Net Income", ni, GREEN, true); else node("nl", 2, "Net Loss", -ni, RED, true);
+    node("exp", 3, "Expenses", expTot, RED, true);
+    ex.forEach(function(x){ node(x[0], 4, x[1], x[2], RED); link("exp", x[0], x[2], "rgba(251,80,87,.3)"); });
+    // into net income and expenses: gross profit first fills net income, the rest goes to expenses; other income and net loss go to expenses
+    var gpPos = pos(base), toNI = Math.min(gpPos, pos(ni));
+    link("gp", ni >= 0 ? "ni" : "exp", ni >= 0 ? toNI : 0, "rgba(0,164,73,.3)");
+    link("gp", "exp", gpPos - toNI, "rgba(251,80,87,.3)");
+    var restNI = pos(ni) - toNI;
+    inc.forEach(function(x){ var t = Math.min(x[2], restNI); if (t > 0){ link(x[0], "ni", t, "rgba(0,164,73,.3)"); restNI -= t; } link(x[0], "exp", x[2] - t, "rgba(251,80,87,.3)"); });
+    if (ni < 0) link("nl", "exp", -ni, "rgba(251,80,87,.3)");
+    return {cols: cols.filter(function(c){ return c.length; }), links: links, N: N};
+  }
   function sankey(){
-    var cv = $("skc"), sel = $("sky"); if (!cv || !ST || !ST.y.length) return;
-    if (!sel.options.length){ sel.innerHTML = ST.y.map(function(p, i){ return '<option value="' + i + '">' + p.p.replace("FY ", "") + '</option>'; }).join(""); sel.onchange = sankey; }
-    var v = ST.y[+sel.value || 0].v, c = canvas(cv), g = c.g, W = c.W, H = c.H;
-    var rev = v.rev, op = v.op, ni = v.ni;
-    if (!rev || op == null){ g.fillStyle = "#676f85"; g.font = FONT(400, 12); g.fillText("Revenue and operating income are not available for this year.", 10, 20); return; }
-    var cogs = v.cogs != null ? v.cogs : (v.gp != null ? rev - v.gp : null), gp = v.gp != null ? v.gp : (cogs != null ? rev - cogs : null);
-    var opex = gp != null ? gp - op : rev - op, nonop = ni != null ? (v.pbt != null ? v.pbt - op : null) : null, tax = v.tax;
-    // columns: revenue | cost of sales, gross profit | operating expenses, operating income or loss | taxes and other, net income or loss
-    var colX = [20, W * .36, W * .64, W - 36], top = 26, bot = H - 18, scale = (bot - top - 40) / rev, gap = 14;
-    var node = function(x, y, h, col, label, val){ g.fillStyle = col; g.fillRect(x, y, 12, Math.max(2, h)); g.font = FONT(600, 12); g.fillStyle = "#f3f3f5"; g.textAlign = x > W / 2 ? "right" : "left"; var lx = x > W / 2 ? x + 12 : x; if (x === colX[3]) lx = x + 12; g.fillText(label, lx, y - 18); g.font = FONT(400, 12); g.fillStyle = "#c3c6d0"; g.fillText("\u20a9" + num(val / 1e9, 1) + "B", lx, y - 4); };
-    var band = function(x0, y0, h0, x1, y1, h1, col){ g.fillStyle = col; g.beginPath(); var mx = (x0 + x1) / 2; g.moveTo(x0 + 12, y0); g.bezierCurveTo(mx, y0, mx, y1, x1, y1); g.lineTo(x1, y1 + h1); g.bezierCurveTo(mx, y1 + h1, mx, y0 + h0, x0 + 12, y0 + h0); g.closePath(); g.fill(); };
-    var GREEN = "rgba(52,192,98,.28)", RED = "rgba(251,80,87,.28)";
-    var yRev = top + 20, hRev = rev * scale;
-    node(colX[0], yRev, hRev, "#2f91ef", "Revenue", rev);
-    var y1 = yRev, mid = gp != null && cogs != null;
-    if (mid){
-      var hG = Math.max(0, gp) * scale, hC = Math.max(0, cogs) * scale;
-      band(colX[0], yRev, hG, colX[1], y1, hG, GREEN); node(colX[1], y1, hG, "#34c062", "Gross Profit", gp);
-      band(colX[0], yRev + hG, hC, colX[1], y1 + hG + gap, hC, RED); node(colX[1], y1 + hG + gap, hC, "#fb5057", "Cost of Revenue", cogs);
+    var cv = $("skc"); if (!cv || !ST || !ST.y.length) return;
+    var hd = document.querySelector("#sk .hd");
+    var prof = QD.seg || null;
+    var years = ST.y.filter(function(p){ return p.v.rev && p.v.ni != null; });
+    if (!years.length){ var c0 = canvas(cv); c0.g.fillStyle = "#676f85"; c0.g.font = FONT(400, 12); c0.g.fillText("Revenue and net income are not available yet.", 10, 20); return; }
+    if (!hd.querySelector(".yrs")){
+      var sel = $("sky"); if (sel) sel.parentNode.remove();
+      hd.insertAdjacentHTML("beforeend", '<div class="rt">' + (prof ? '<div class="seg"><p>Revenue by</p><button type="button" class="on" data-m="seg">Segment</button></div>' : '') + '<div class="seg yrs"><p>Fiscal Year</p>' + years.slice(0, 6).reverse().map(function(p, i, arr){ return '<button type="button" data-i="' + (arr.length - 1 - i) + '"' + (i === arr.length - 1 ? ' class="on"' : '') + '>' + p.p.replace("FY ", "") + '</button>'; }).join("") + '</div></div>');
+      [].forEach.call(hd.querySelectorAll(".yrs button"), function(b){ b.onclick = function(){ SKY = +b.getAttribute("data-i"); hd.querySelectorAll(".yrs button").forEach(function(x){ x.classList.toggle("on", x === b); }); sankey(); }; });
     }
-    var src = mid ? {y: y1, h: Math.max(0, gp) * scale, x: colX[1]} : {y: yRev, h: hRev, x: colX[0]};
-    var hO = Math.max(0, op) * scale, hX = Math.max(0, opex) * scale;
-    band(src.x, src.y, hO, colX[2], top + 20, hO, op >= 0 ? GREEN : RED); node(colX[2], top + 20, Math.max(2, Math.abs(op) * scale), op >= 0 ? "#34c062" : "#fb5057", op >= 0 ? "Operating Income" : "Operating Loss", op);
-    band(src.x, src.y + hO, hX, colX[2], top + 20 + hO + gap + 20, hX, RED); node(colX[2], top + 20 + hO + gap + 20, hX, "#fb5057", "Operating Expenses", opex);
-    if (ni != null){
-      var hN = Math.max(0, ni) * scale, oy = top + 20, other = op - ni;
-      if (ni >= 0 && op > 0){ band(colX[2], oy, Math.min(hN, hO), colX[3], oy, Math.min(hN, hO), GREEN); }
-      node(colX[3], oy, Math.max(2, Math.abs(ni) * scale), ni >= 0 ? "#34c062" : "#fb5057", ni >= 0 ? "Net Income" : "Net Loss", ni);
-      if (other > 0 && op > 0){ var ho = Math.min(other, op) * scale; band(colX[2], oy + Math.min(hN, hO), ho, colX[3], oy + hN + gap + 30, ho, RED); node(colX[3], oy + hN + gap + 30, ho, "#fb5057", tax != null ? "Taxes and Other" : "Non-Operating and Taxes", other); }
-      else if (other < 0){ node(colX[3], oy + hN + gap + 30, Math.max(2, -other * scale), "#34c062", "Non-Operating Gains", -other); }
-    }
+    var P = years[SKY] || years[0], v = P.v, yr = P.p.replace("FY ", "");
+    var seg = null;
+    if (prof && prof.year === yr && prof.items && prof.items.length > 1) seg = prof.items.map(function(x){ return [x[0], v.rev * x[1] / 100]; });
+    var m = sankeyModel(v, seg), c = canvas(cv), g = c.g, W = c.W, H = c.H;
+    if (!m) return;
+    var nc = m.cols.length, NW = 14, top = 40, bot = H - 10, gap = 34;
+    var colX = m.cols.map(function(_, i){ return 12 + i * (W - 24 - NW) / (nc - 1); });
+    var scale = Infinity;
+    m.cols.forEach(function(col){ var tot = col.reduce(function(a, n){ return a + n.val; }, 0); scale = Math.min(scale, (bot - top - gap * (col.length - 1)) / (tot || 1)); });
+    m.cols.forEach(function(col, ci){
+      var y = top; col.forEach(function(n){ n.x = colX[ci]; n.y = y; n.h = Math.max(2, n.val * scale); n.ci = ci; y += n.h + gap; });
+    });
+    // links: stack outgoing from the top of the source, incoming at the top of the target
+    m.links.forEach(function(l){
+      var A = m.N[l.a], Bn = m.N[l.b], h = l.val * scale, y0 = A.y + A.out, y1 = Bn.y + Bn.in; A.out += h; Bn.in += h;
+      var x0 = A.x + NW, x1 = Bn.x, mx = (x0 + x1) / 2;
+      g.fillStyle = l.color; g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(mx, y0, mx, y1, x1, y1); g.lineTo(x1, y1 + h); g.bezierCurveTo(mx, y1 + h, mx, y0 + h, x0, y0 + h); g.closePath(); g.fill();
+    });
+    var fmt = function(x){ var a = Math.abs(x); return "\u20a9" + (a >= 1e12 ? num(x / 1e12, 2) + "T" : a >= 1e9 ? num(x / 1e9, 2) + "B" : num(x / 1e6, 2) + "M"); };
+    Object.keys(m.N).forEach(function(k){
+      var n = m.N[k]; g.fillStyle = n.color; g.fillRect(n.x, n.y, NW, n.h);
+      var last = n.ci === nc - 1, first = n.ci === 0, lx = first ? n.x : last ? n.x + NW : n.x + NW / 2;
+      g.textAlign = first ? "left" : last ? "right" : "center"; g.textBaseline = "alphabetic";
+      g.font = FONT(n.bold ? 600 : 400, 13); g.fillStyle = "#f3f3f5"; g.fillText(n.label, lx, n.y - 22);
+      g.font = FONT(400, 13); g.fillStyle = "#c3c6d0"; g.fillText(fmt(n.val), lx, n.y - 6);
+    });
   }
   sankey();
 

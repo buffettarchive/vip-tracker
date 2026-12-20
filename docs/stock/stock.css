@@ -143,6 +143,10 @@
 .sk .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 12px}
 .sk .hd span{font-size:14px;line-height:30px;font-weight:500;color:var(--tx2)}
 .sk .hd label{font-size:12px;color:#868ea5;display:flex;align-items:center;gap:8px}
+.sk .hd .rt{display:flex;gap:16px}
+.sk .seg{border:.67px solid var(--line);border-radius:6px;padding:2px}
+.sk .seg p{padding:0 6px}
+.sk .seg button{height:28px;font-size:13px}
 .sk select{height:30px;background:#2c303b;color:var(--tx);border:.67px solid var(--line);border-radius:6px;font:inherit;font-size:13px;font-weight:600;padding:0 6px}
 .sk .cv{flex:1;position:relative;min-height:0}
 .sk canvas{position:absolute;left:8px;top:0;width:calc(100% - 16px);height:100%;display:block}

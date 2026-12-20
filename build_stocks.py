@@ -756,6 +756,10 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     data = {"st": sd, "ins": [[ymd(x["rcept_dt"]), float(str(x.get("irds_cnt") or 0).replace(",", "") or 0)] for x in ins[:300]],
             "fil": [[d, no, en] for d, no, nm, en, who in fl[:40]], "ed": [d for d, no, nm, en, who in fl if "잠정)실적" in nm.replace(" ", "")][:8],
             "rt": [[h["d"], h["act"]] for h in (cs.get("hist") or [])][:30]}
+    seg = (prof or {}).get("segments") or {}
+    yr = re.search(r"(20\d\d)", ((seg.get("basis") or {}).get("en") or ""))
+    if seg.get("items") and yr:
+        data["seg"] = {"year": yr.group(1), "items": [[x.get("en") or "", x.get("pct")] for x in seg["items"] if x.get("pct")]}
     ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": ko, "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/"}
     if tagline:
         ld["description"] = tagline

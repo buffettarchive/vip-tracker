@@ -133,8 +133,46 @@ def consensus():
             log(f"경고: {start}~{end} 결과가 1,000건에 닿음 (일부 누락 가능)")
         start = end + dt.timedelta(days=1)
     state["v"] = 2
-    save("consensus_state.json", state)
     log(f"한경 리포트 새로 {added}건, 1,000건 상한에 닿은 구간 {capped}개")
+    # 네이버페이 증권 리서치: 한경보다 많이 싣고(하루 20건 안팎) 상세 페이지에 목표가와 의견이 있음
+    nseen = state.setdefault("naver", {})
+    cut_d = (TODAY - dt.timedelta(days=400)).isoformat()
+    nnew = 0
+    for page in range(1, 200):
+        try:
+            res = S.get("https://m.stock.naver.com/front-api/research/list", params={"category": "company", "pageSize": 100, "page": page}, timeout=30).json().get("result") or []
+        except Exception as e:
+            log("네이버 리서치 목록 오류", e); break
+        if not res:
+            break
+        fresh = [x for x in res if str(x.get("researchId")) not in nseen and x.get("itemCode") and (x.get("writeDate") or "") >= cut_d]
+        for x in fresh:
+            rid = str(x["researchId"])
+            gp, op = None, ""
+            try:
+                t = S.get(f"https://m.stock.naver.com/research/company/{rid}", timeout=30).text
+                m1 = re.search(r'"goalPrice"\s*:\s*"?(\d+)', t); m2 = re.search(r'"opinion"\s*:\s*"([^"]*)"', t)
+                gp = int(m1.group(1)) if m1 and int(m1.group(1)) > 0 else None
+                op = m2.group(1).strip() if m2 else ""
+            except Exception:
+                continue
+            nseen[rid] = 1; nnew += 1
+            rows.append({"i": "n" + rid, "d": x["writeDate"], "t": x["itemCode"], "ti": (x.get("title") or "").strip(), "p": gp, "o": op, "a": "", "b": (x.get("brokerName") or "").strip(), "src": "naver"})
+            time.sleep(0.25)
+        save("consensus_state.json", state); save("consensus_rows.json", rows)
+        if min((x.get("writeDate") or "9") for x in res) < cut_d or (state.get("naver_full") and len(fresh) == 0):
+            break
+    state["naver_full"] = True
+    save("consensus_state.json", state)
+    log(f"네이버 리서치 새로 {nnew}건")
+    # 같은 날 같은 증권사의 같은 종목 리포트는 하나로 (목표가가 있는 쪽, 한경 우선)
+    best = {}
+    for r in rows:
+        k = (r["t"], r["b"].replace(" ", ""), r["d"])
+        cur = best.get(k)
+        if cur is None or (cur.get("p") is None and r.get("p") is not None):
+            best[k] = r
+    rows = list(best.values())
     cut = (TODAY - dt.timedelta(days=400)).isoformat()
     rows = sorted([r for r in rows if r["d"] >= cut], key=lambda r: (r["d"], r["i"]))
     save("consensus_rows.json", rows)
