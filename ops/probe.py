@@ -1,27 +1,25 @@
-"""ops/probe.py - ETF 스크리너용 자료 점검"""
-import json, requests
+"""ops/probe.py - 경제지표 일정 자료 점검"""
+import json, requests, re
 S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-def show(name, u, n=3000, **kw):
+def show(name, u, n=1500, method="get", **kw):
     try:
-        r = S.get(u, timeout=20, **kw)
-        print(f"\n== {name} {r.status_code} {len(r.text)}")
-        print(r.text[:n].replace("\n", " "))
+        r = getattr(S, method)(u, timeout=20, **kw)
+        t = r.text
+        print(f"\n== {name} {r.status_code} {len(t)}")
+        i = max(0, t.find(kw.pop("mark", "")) if False else 0)
+        print(t[:n].replace("\n", " "))
+        return t
     except Exception as e:
         print("==", name, "ERR", e)
-r = S.get("https://finance.naver.com/api/sise/etfItemList.nhn?etfType=0&targetColumn=market_sum&sortOrder=desc", timeout=20)
-j = r.json()["result"]
-L = j["etfItemList"]
-print("etf count", len(L), "keys", list(j.keys()))
-print(json.dumps(L[:2], ensure_ascii=False))
-import collections
-print(collections.Counter(x["etfTabCode"] for x in L))
-for code in ("069500", "122630", "305720"):
-    show("etfAnalysis " + code, f"https://m.stock.naver.com/api/stock/{code}/etfAnalysis", 4000)
-show("integration etf", "https://m.stock.naver.com/api/stock/069500/integration", 4000)
-show("basic etf", "https://m.stock.naver.com/api/stock/069500/basic", 2000)
-for p in ("etfComponent", "etfComponents", "etf/component", "etfConstituent", "etfPortfolio"):
-    show(p, f"https://m.stock.naver.com/api/stock/069500/{p}", 1500)
-show("etf front", "https://m.stock.naver.com/front-api/etf/component?itemCode=069500", 1500)
-show("etf front2", "https://m.stock.naver.com/front-api/stock/etf/069500/component", 1500)
-show("yahoo etf", "https://query1.finance.yahoo.com/v8/finance/chart/069500.KS?range=5d&interval=1d", 400)
+t = show("tradingeconomics kr", "https://tradingeconomics.com/south-korea/calendar", 300)
+if t:
+    i = t.find("<table"); print("TABLE AT", i); print(re.sub(r"\s+", " ", t[i:i+6000]))
+for u in ("https://m.stock.naver.com/front-api/calendar/economic?nationType=KOR",
+          "https://m.stock.naver.com/api/calendar/economic",
+          "https://m.stock.naver.com/front-api/economic/calendar",
+          "https://finance.naver.com/marketindex/economicCalendar.naver"):
+    show(u, u, 600)
+show("investing", "https://www.investing.com/economic-calendar/Service/getCalendarFilteredData", 600, method="post",
+     data={"country[]": "11", "timeZone": "88", "timeFilter": "timeRemain", "currentTab": "thisWeek", "limit_from": "0"},
+     headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://www.investing.com/economic-calendar/"})
