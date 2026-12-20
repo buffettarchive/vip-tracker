@@ -10,7 +10,7 @@
 }
 *{box-sizing:border-box}
 html{background:var(--bg);color-scheme:dark}
-body{min-width:1440px;margin:0;background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:400;-webkit-font-smoothing:antialiased}
+body{min-width:1200px;margin:0;background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:400;-webkit-font-smoothing:antialiased}
 html[lang=ko] body{font-family:"IBM Plex Sans","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -19,7 +19,7 @@ a:hover{text-decoration:underline}
 
 /* Header (logo, search) */
 .fv-header{background:var(--bar);height:46px;border-bottom:.67px solid var(--line2);display:flex;align-items:center}
-.fv-hc{width:100%;max-width:1359px;margin:0 auto;display:flex;align-items:center}
+.fv-hc{width:95%;margin:0 auto;display:flex;align-items:center}
 .fv-logo{display:flex;align-items:center;gap:10px;padding-right:27px;color:var(--tx);text-decoration:none!important;height:32px}
 .fv-logo b{font-size:29px;line-height:32px;font-weight:700;letter-spacing:-1.3px;color:#fff}
 .fv-logo i{font-style:normal;font-size:9.5px;line-height:10px;font-weight:600;letter-spacing:.6px;color:var(--mut);text-transform:uppercase}
@@ -43,7 +43,7 @@ a:hover{text-decoration:underline}
 
 /* Navigation bar */
 .fv-nav{background:var(--bar);min-height:34px;display:flex;align-items:center}
-.fv-nc{width:100%;max-width:1359px;margin:0 auto;display:flex;align-items:center;height:28px}
+.fv-nc{width:95%;margin:0 auto;display:flex;align-items:center;height:28px}
 .fv-nav a.nl{color:var(--tx);font-size:12px;line-height:16px;font-weight:500;padding:6px 8px;margin:0 2px;border-radius:4px;text-decoration:none}
 .fv-nav a.nl:first-child{margin-left:0}
 .fv-nav a.nl:hover{background:#4c5263}
@@ -107,3 +107,9 @@ table.st.bd th{padding:2px 1px}
 .hm-tip td.r{text-align:right}
 .hm-tip tr.me td{background:#3a3f4d}
 [hidden]{display:none!important}
+.ad{display:flex;justify-content:center;align-items:center}
+.adtop{height:110px;padding:10px 0}
+
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#4c5263;border-radius:5px;border:2px solid var(--bg)}

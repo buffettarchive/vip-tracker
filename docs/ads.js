@@ -1,0 +1,29 @@
+/* Google AdSense, placed where Finviz places its ads.
+   Fill in PUB (ca-pub-...) once AdSense approves the site, and the slot ids of the ad units made in AdSense.
+   Until PUB is set every ad box stays collapsed, so no empty boxes show. */
+(function(){
+  var PUB = "";                       // e.g. "ca-pub-1234567890123456"
+  var SLOTS = {                       // ad unit ids from AdSense > Ads > By ad unit (display ads)
+    leader: "",                       // 728x90, top of the page
+    rect: "",                         // 300x250, right column
+    wide: ""                          // 970x250, bottom of the quote page
+  };
+  window.KS_ADS = !!PUB;
+  if (!PUB) return;
+  try { if (localStorage.getItem("ks_internal") === "1") return; } catch(e){}   // no ads on our own visits
+  var s = document.createElement("script");
+  s.async = true; s.crossOrigin = "anonymous";
+  s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + PUB;
+  document.head.appendChild(s);
+  function fill(){
+    [].forEach.call(document.querySelectorAll(".ad[data-ad]"), function(box){
+      var kind = box.getAttribute("data-ad"), slot = SLOTS[kind];
+      if (!slot || box.getAttribute("data-done")) return;
+      box.setAttribute("data-done", "1"); box.hidden = false;
+      var size = {leader: [728, 90], rect: [300, 250], wide: [970, 250]}[kind];
+      box.innerHTML = '<ins class="adsbygoogle" style="display:inline-block;width:' + size[0] + 'px;height:' + size[1] + 'px" data-ad-client="' + PUB + '" data-ad-slot="' + slot + '"></ins>';
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill); else fill();
+})();

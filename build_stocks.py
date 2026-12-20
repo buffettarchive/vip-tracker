@@ -520,6 +520,7 @@ def shell():
 
 
 GOV = {}
+XC = {}
 LOGO = "https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{}.svg"
 REL_EN = {"본인": "Self", "최대주주 본인": "Largest shareholder", "최대주주본인": "Largest shareholder", "배우자": "Spouse", "자녀": "Child", "자": "Child", "子": "Child",
           "부": "Father", "모": "Mother", "부친": "Father", "모친": "Mother", "형제": "Sibling", "형제자매": "Sibling", "친인척": "Relative", "특수관계인": "Related party",
@@ -668,7 +669,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         hm = "http://" + hm
     prof = load(f"{CACHE}/profiles/{t}.json", None)
     notes = load(f"{CACHE}/notes/{t}.json", None)
-    sd = stmtlib.stmt_data(c, ft, lambda y, rc: cache_json(f"shares_{y}_{rc}").get(c))
+    sd = stmtlib.mask(stmtlib.stmt_data(c, ft, lambda y, rc: cache_json(f"shares_{y}_{rc}").get(c)), (XC.get(t) or {}).get("bad"))
     g = GOV.get(c) or {}
     cs = CONS.get(t) or {}
     tagline = ((prof or {}).get("tagline") or {}).get("en") if prof else None
@@ -796,12 +797,13 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     </div>
     <div class="pane" id="pane"><canvas id="cv"></canvas><div class="leg" id="cleg"></div><div class="zm"><button type="button" data-z="-1" title="Zoom out">&minus;</button><button type="button" data-z="1" title="Zoom in">+</button></div></div>
   </section>
+  <div class="ad" data-ad="leader" hidden style="margin-bottom:16px"></div>
   <div class="lnk"><div class="row" id="peers"><a href="screener.html?f=ind:{esc(r['ind'] or '')}">Peers</a></div><div class="row">{('<span>Held by</span>' + hold_tk) if hold_tk else ''}</div><a class="to" href="#statements">Scroll to Statements &darr;</a></div>
   {snap_html}
   <div class="fa" id="fa"><div class="hd"><div class="seg" data-g="fa"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div></div>
     <div class="box"><div><canvas data-f="eps"></canvas></div><div><canvas data-f="rev"></canvas></div><div><canvas data-f="shs"></canvas></div></div></div>
   {ana_html}
-  <div class="blk nw cut" id="news" hidden><div class="l"><table><tbody id="nws"></tbody></table></div><div class="r"><div class="h">Latest Filings (DART)</div><div class="bx"><table class="st"><tbody id="filr"></tbody></table></div></div></div>
+  <div class="blk nw cut" id="news" hidden><div class="l"><table><tbody id="nws"></tbody></table></div><div class="r"><div class="ad" data-ad="rect" hidden style="margin-bottom:10px"></div><div class="h">Latest Filings (DART)</div><div class="bx"><table class="st"><tbody id="filr"></tbody></table></div></div></div>
   <button class="more" type="button" id="newsmore" hidden><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 6l3.5 3.5L11.5 6z"/></svg>Show Previous News</button>
   <div class="blk" id="statements"{'' if sd else ' hidden'}>
     <div class="sk" id="sk"><div class="hd"><span>Revenue &amp; Expenses Breakdown</span><label>Fiscal Year <select id="sky"></select></label></div><div class="cv"><canvas id="skc"></canvas></div></div>
@@ -815,6 +817,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   {ins_html}
   {gov_html(c, r)}
   <div class="blk" id="profile">{prof_block}{facts_html}</div>
+  <div class="ad" data-ad="wide" hidden style="margin-top:16px"></div>
   <script type="application/json" id="qd">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </main>
 {FOOTER}
@@ -868,6 +871,7 @@ def main():
     FILINGS = load(f"{CACHE}/filings.json", {}) or {}
     stmtlib.stmt_load(CACHE)
     GOV.update(load(f"{CACHE}/gov.json", {}) or {})
+    XC.update(load(f"{CACHE}/xcheck.json", {}) or {})
     global KO2EN, CJ
     CJ = {}
     KO2EN = {}

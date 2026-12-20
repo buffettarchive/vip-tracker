@@ -246,6 +246,14 @@ def filings():
         if len(lst) < 60:
             lst.append([d, no, nm, name_en(nm), who])
     save("filings.json", by)
+    # 홈 Major Filings: 주주환원, 실적, 자금조달, 대형 계약 공시 (최근 7일, 최신순 80건)
+    MAJOR = ("현금ㆍ현물배당결정", "자기주식취득결정", "주식소각결정", "기업가치제고계획", "영업(잠정)실적", "유상증자결정", "전환사채권발행결정", "신주인수권부사채권발행결정",
+             "단일판매ㆍ공급계약체결", "타법인주식및출자증권취득결정", "주식분할결정", "무상증자결정", "자기주식처분결정", "회사합병결정", "회사분할결정", "공개매수")
+    c7 = (TODAY - dt.timedelta(days=7)).strftime("%Y%m%d")
+    major = [[r[1], r[0], r[2], name_en(r[3])] for r in sorted(rows, key=lambda r: (r[1], r[2]), reverse=True)
+             if r[1] >= c7 and any(k in r[3].replace(" ", "") for k in MAJOR) and not r[3].startswith("[기재정정]")][:80]
+    with open("docs/filings_major.json", "w", encoding="utf-8") as f:
+        json.dump({"updated": dt.datetime.now(KST).isoformat(timespec="minutes"), "rows": major}, f, ensure_ascii=False, separators=(",", ":"))
     # 홈 Earnings Release: 최근 14일 잠정실적 공시
     c14 = (TODAY - dt.timedelta(days=14)).strftime("%Y%m%d")
     earn = sorted({(r[1], r[0]) for r in rows if r[1] >= c14 and "잠정)실적" in r[3].replace(" ", "")}, reverse=True)

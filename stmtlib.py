@@ -198,3 +198,22 @@ def metrics(c, mcap, shares=None):
         out["stt"] = growth(base.get("rev"), prev["rev"])
         out["epst"] = growth(base.get("eps"), prev["eps"])
     return {k: (round(v, 2) if isinstance(v, float) else v) for k, v in out.items() if v is not None}
+
+
+def mask(sd, bad):
+    """교차 대조(xcheck)에서 어긋난 값은 원인을 고칠 때까지 비움. bad: [[YYYYMM, 항목, DART, 네이버], ...]
+    TTM은 그 분기를 포함하면 같은 항목을 비움"""
+    if not sd or not bad:
+        return sd
+    for key, k, *_ in bad:
+        y, mm = int(key[:4]), int(key[4:6])
+        for p in sd["y"]:
+            if p["p"] == f"FY {y}" and mm == 12:
+                p["v"].pop(k, None)
+        qn = mm // 3
+        for i, p in enumerate(sd["q"]):
+            if p["p"] == f"{qn}Q {y}":
+                p["v"].pop(k, None)
+                if sd.get("ttm") and i < 4:
+                    sd["ttm"]["v"].pop(k, None)
+    return sd
