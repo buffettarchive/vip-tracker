@@ -125,6 +125,18 @@ def main():
             pg.click(f"#vtabs button[data-v={v}]"); pg.wait_for_timeout(700)
             check(f"etf: view {v}", count(sel) >= 1 and not errs)
 
+        # ETF page (same quote layout as stocks)
+        open_("/stock/069500/", 2500)
+        check("etf page: no script errors", not errs, "; ".join(errs[:2]))
+        check("etf page: price filled", (pg.text_content("#price") or "").strip() not in ("", "\xa0"))
+        check("etf page: top holdings", count("#holdings .th tbody tr") >= 5)
+        check("etf page: snapshot from quote file", pg.evaluate("[...document.querySelectorAll('.snapw td[data-k]')].filter(td => td.textContent.trim() !== '-').length") >= 15)
+        check("etf page: fund flows", count("#flows .fr") >= 3)
+        pg.fill(".fv-search input", "kodex"); pg.wait_for_timeout(800)
+        check("search: finds ETFs", count(".fv-sr a") >= 3)
+        open_("/etf.html", 2500)
+        check("etf screener: ticker links to ETF page", "/stock/" in (pg.get_attribute("#res tbody tr:first-child td:nth-child(2) a", "href") or ""))
+
         # Map, groups, insider
         open_("/map.html", 2500)
         check("map: drawn, no errors", not errs and pg.evaluate("document.getElementById('hm').width > 0"))

@@ -219,3 +219,29 @@ table.ins tr.s td{color:var(--dn2);background:rgba(251,80,87,.15)}
 .sktip .v{color:#f3f3f5;font-weight:600;font-size:15px;line-height:22px;margin-top:6px}
 .sktip .m{display:flex;gap:12px;margin-top:8px;padding-top:8px;border-top:1px solid #353945;color:#a3a8b9;line-height:18px}
 .sktip .m b{color:#f3f3f5;font-weight:600}
+
+/* ETF pages (finviz.com ETF quote): Holdings Breakdown and Top 10 Holdings side by side, Fund Flows, ETF Description */
+.eh{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.hh0,.eh .hh{font-size:16px;line-height:24px;font-weight:600;color:var(--tx2);margin-bottom:8px}
+.hbk{border:.67px solid var(--line);border-radius:6px;padding:10px 12px 12px}
+.hbk .hh0{font-size:14px;line-height:20px;margin-bottom:4px}
+.hg{margin-top:8px}
+.hg .hh{font-size:12px;line-height:20px;font-weight:600;color:var(--tx);margin:0 0 2px}
+.hb{display:grid;grid-template-columns:200px 1fr 56px;align-items:center;gap:8px;height:20px;font-size:12px}
+.hb .l{color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .b{height:8px;background:rgba(255,255,255,.04);border-radius:2px;overflow:hidden}
+.hb .b i{display:block;height:100%;background:#2f91ef;border-radius:2px}
+.hb .v{text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}
+.th .st td.ell2{max-width:0}
+.hn{margin:6px 2px 0;font-size:11px;line-height:16px;color:var(--mut)}
+.ef .fr{display:grid;grid-template-columns:40px 1fr 110px 120px;align-items:center;gap:8px;height:22px;font-size:12px;font-variant-numeric:tabular-nums}
+.ef .fr .l{color:var(--tx)}
+.ef .fr .z{position:relative;height:10px;background:rgba(255,255,255,.04);border-radius:2px}
+.ef .fr .z::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#4c5263}
+.ef .fr .z i{position:absolute;top:0;bottom:0;border-radius:2px}
+.ef .fr .z i.p{left:50%;background:#00a449}
+.ef .fr .z i.n{right:50%;background:#fb5057}
+.ef .fr .v{text-align:right}
+.ef .fr .v2{color:var(--mut)}
+.ef .hn{margin:0 0 8px}
+#profile .ed{margin:0 0 8px;font-size:14px;line-height:22px;color:var(--tx)}

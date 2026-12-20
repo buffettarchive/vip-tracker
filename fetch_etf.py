@@ -307,7 +307,7 @@ def deepl_fill(R, D):
     etfs = sorted(R["etfs"].values(), key=lambda d: -(d.get("aum") or 0))
     names = sorted({s for d in etfs for s in (d["ko"], d.get("idx")) if s and not tr(s, D)})[:300]
     summ = [d["summary"].strip() for d in etfs if d.get("summary") and d["summary"].strip() not in D.get("summary", {})][:150]
-    hold = sorted({h[0] for d in etfs for h in ((d.get("wise") or {}).get("cu") or [])[:10] if h[0] and HANGUL.search(h[0]) and h[0] not in D.get("hold", {}) and h[0] not in KO_TICK})[:400]
+    hold = sorted({h[0] for d in etfs for h in ((d.get("wise") or {}).get("cu") or [])[:10] if h[0] and HANGUL.search(h[0]) and not re.search(r"\d", h[0]) and h[0] not in D.get("hold", {}) and not hold_rule(h[0], KO_EN)})[:400]
     n = deepl(names, "exact", D) + deepl(summ, "summary", D) + deepl(hold, "hold", D)
     if n:
         json.dump(D, open(EN, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
@@ -315,6 +315,61 @@ def deepl_fill(R, D):
 
 
 KO_TICK = {}     # 한글 종목명 → 종목코드 (구성종목을 주식 페이지로 잇는 데 씀)
+KO_EN = {}       # 한글 종목명 → 영문명
+BROKER_EN = {"미래에셋증권": "Mirae Asset Securities", "키움증권": "Kiwoom Securities", "메리츠증권": "Meritz Securities", "하나금융투자": "Hana Securities", "하나증권": "Hana Securities",
+             "한국투자증권": "Korea Investment & Securities", "NH투자증권": "NH Investment & Securities", "KB증권": "KB Securities", "삼성증권": "Samsung Securities",
+             "유안타증권": "Yuanta Securities", "한화투자증권": "Hanwha Investment & Securities", "대신증권": "Daishin Securities", "현대차증권": "Hyundai Motor Securities",
+             "신한투자증권": "Shinhan Securities", "신한금융투자": "Shinhan Securities", "교보증권": "Kyobo Securities", "IBK투자증권": "IBK Securities", "SK증권": "SK Securities",
+             "DB금융투자": "DB Securities", "DB증권": "DB Securities", "BNK투자증권": "BNK Securities", "iM증권": "iM Securities", "하이투자증권": "iM Securities", "LS증권": "LS Securities"}
+BANK_EN = {"농협은행": "NongHyup Bank", "국민은행": "Kookmin Bank", "신한은행": "Shinhan Bank", "우리은행": "Woori Bank", "하나은행": "Hana Bank", "기업은행": "IBK", "중소기업은행": "IBK",
+           "한국산업은행": "Korea Development Bank", "산업은행": "Korea Development Bank", "수협은행": "Suhyup Bank", "부산은행": "Busan Bank", "대구은행": "iM Bank", "한국수출입은행": "Korea Eximbank"}
+HOLD_FIXED = {"원화현금": "KRW Cash", "원화예금": "KRW Deposits", "현금": "Cash", "설정현금액": "Creation Cash", "미국달러": "US Dollar", "달러": "US Dollar", "예금": "Deposits"}
+
+
+def hold_rule(nm, names):
+    """ETF 구성종목 이름 영문화 (규칙). names: 한글 종목명(공백 제거) → 영문명. 못 바꾸면 None"""
+    if not nm:
+        return None
+    k = re.sub(r"\s+", "", nm)
+    if nm in HOLD_FIXED:
+        return HOLD_FIXED[nm]
+    if k in names:
+        return names[k]
+    if k.endswith("우") and k[:-1] in names:
+        return names[k[:-1]] + " (Pref)"
+    alias = {"현대차": "현대자동차", "삼성화재": "삼성화재해상보험", "한국전력": "한국전력공사", "LG엔솔": "LG에너지솔루션"}
+    if k in alias and alias[k] in names:
+        return names[alias[k]]
+    starts = [v for kk, v in names.items() if kk.startswith(k) and len(k) >= 3]
+    if len(starts) == 1:
+        return starts[0]
+    m = re.fullmatch(r"스왑\((.+)\)", k)
+    if m:
+        return "Swap (" + BROKER_EN.get(m.group(1), m.group(1)) + ")" if not HANGUL.search(BROKER_EN.get(m.group(1), "가")) else None
+    m = re.fullmatch(r"(.+)\(CD\)", k)
+    if m and m.group(1) in BANK_EN:
+        return BANK_EN[m.group(1)] + " CD"
+    ym = lambda y, mo: MON[int(mo) - 1] + " " + (y if len(y) == 4 else "20" + y)
+    m = re.fullmatch(r"(미달러|달러|엔|유로|코스피200|코스닥150|코스피|10년국채|3년국채|국채)?선물(\d{2,4})년(\d{2})월물", k)
+    if m:
+        base = {"미달러": "USD", "달러": "USD", "엔": "JPY", "유로": "EUR", "코스피200": "KOSPI 200", "코스닥150": "KOSDAQ 150", "코스피": "KOSPI", "10년국채": "10Y KTB", "3년국채": "3Y KTB", "국채": "KTB"}.get(m.group(1) or "", "")
+        return (base + " " if base else "") + "Futures " + ym(m.group(2), m.group(3))
+    m = re.fullmatch(r"(.+?)(?:선물|F)(\d{4})(\d{2})?\(?\d*\)?", k)
+    if m:
+        under = names.get(m.group(1)) or ({"코스피200": "KOSPI 200", "코스닥150": "KOSDAQ 150"}.get(m.group(1)))
+        if under:
+            d = m.group(2) + (m.group(3) or "")
+            return under + " Futures " + (ym(d[:4], d[4:6]) if len(d) == 6 else ym(d[:2], d[2:4]))
+    m = re.fullmatch(r"(물가연동)?국고채권?(\d{5})-(\d{2})(\d{2})(\(.*\))?", k)
+    if m:
+        return ("Inflation-linked " if m.group(1) else "") + f"KTB {int(m.group(2)) / 1000:.3f}% " + ym(m.group(3), m.group(4))
+    m = re.fullmatch(r"(?:통안|통화안정증권)(\d{5})-(\d{2})(\d{2})-\d+", k)
+    if m:
+        return f"MSB {int(m.group(1)) / 1000:.3f}% " + ym(m.group(2), m.group(3))
+    m = re.fullmatch(r"금(99\.99)?_?1Kg", k, re.I)
+    if m:
+        return "Gold 99.99% 1kg"
+    return None if HANGUL.search(nm) else nm
 
 
 def build():
@@ -323,6 +378,7 @@ def build():
         fl = scr["meta"]["fields"]
         for r in scr["rows"]:
             KO_TICK[re.sub(r"\s+", "", r[fl.index("ko")])] = r[fl.index("t")]
+            KO_EN[re.sub(r"\s+", "", r[fl.index("ko")])] = r[fl.index("name")]
     except Exception:
         pass
     R = json.load(open(RAW, encoding="utf-8"))
@@ -343,6 +399,9 @@ def build():
         x = d["list"]
         tech = d.get("tech") or {}
         price = x.get("nowVal") or tech.get("price")
+        # 장 시작 전에는 네이버 목록의 등락률과 거래량이 0으로 나옴: 이때는 직전 거래일 값(일봉)을 씀
+        if not x.get("quant") and tech.get("vol"):
+            x = dict(x, changeRate=tech.get("chg"), quant=tech.get("vol"), amonut=None)
         pf = d.get("perf") or {}
         # 수익률: 네이버 기간 수익률 (3년 이상은 연환산). 기간 누적 수익률은 연환산 값에서 바로 계산
         cum = lambda r, n: ((1 + r / 100) ** n - 1) * 100 if r is not None else None

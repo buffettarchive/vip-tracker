@@ -788,7 +788,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <meta property="og:title" content="{esc(name)} ({t}) | koreanstocks" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{SITE}/stock/{t}/" />
-<link rel="stylesheet" href="stock/stock.css?v=5" />
+<link rel="stylesheet" href="stock/stock.css?v=6" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {ADS_HEAD}</head>
 <body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
@@ -833,7 +833,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 </main>
 {FOOTER}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=5"></script>
+<script src="stock/stock.js?v=6"></script>
 </body>
 </html>
 """
@@ -916,6 +916,11 @@ def main():
     # 머리말 검색창용 종목 목록 (코드, 영문명, 한글명, 시장, 업종), 시가총액 순
     srch = [[r["t"], r.get("name") or "", r.get("ko") or "", r.get("x") or "", r.get("ind") or ""]
             for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)) if by_t.get(r["t"])]
+    # ETF도 같은 검색창에서 (종목 뒤에, 순자산 순)
+    etf = load("docs/etf.json") or {}
+    erows = [dict(zip(etf["meta"]["fields"], x)) for x in etf.get("rows", [])] if etf else []
+    seen = {x[0] for x in srch}
+    srch += [[e["t"], e.get("name") or "", e.get("ko") or "", "ETF", e.get("cat") or ""] for e in erows if e["t"] not in seen]
     write_if_changed(f"{OUT_DIR}/search.json", json.dumps(srch, ensure_ascii=False, separators=(",", ":")))
 
     # 2) 종목 페이지: 내용이 바뀐 것만 다시 씀
@@ -930,13 +935,15 @@ def main():
         changed += write_if_changed(f"{OUT_DIR}/{r['t']}/index.html", text)
 
     # 3) 사이트맵: 기본 페이지 + 종목 페이지
-    base = [("/", "hourly", "1.0"), ("/screener.html", "daily", "0.9"), ("/map.html", "hourly", "0.9"), ("/groups.html", "daily", "0.8"),
+    base = [("/", "hourly", "1.0"), ("/screener.html", "daily", "0.9"), ("/etf.html", "daily", "0.9"), ("/news.html", "hourly", "0.8"), ("/map.html", "hourly", "0.9"), ("/groups.html", "daily", "0.8"),
             ("/insider.html", "hourly", "0.9"), ("/ko/", "hourly", "0.8"), ("/ko/screener.html", "daily", "0.7"), ("/ko/map.html", "hourly", "0.7"),
             ("/ko/groups.html", "daily", "0.7"), ("/ko/insider.html", "hourly", "0.8")]
     urls = [f"  <url>\n    <loc>{SITE}{p.replace('&', '&amp;')}</loc>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>" for p, f, pr in base]
     for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)):
         if by_t.get(r["t"]):
             urls.append(f"  <url>\n    <loc>{SITE}/stock/{r['t']}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>")
+    for e in erows:
+        urls.append(f"  <url>\n    <loc>{SITE}/stock/{e['t']}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n  </url>")
     write_if_changed("docs/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
     print(f"[build_stocks] 종목 페이지 {len(rows)}개 중 {changed}개 갱신, 시세 묶음 {len(shards)}개 중 {qn}개 갱신")
 
