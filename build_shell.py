@@ -79,7 +79,18 @@ def foot(ko):
 </footer>'''
 
 
+ADS_HEAD = '<meta name="google-adsense-account" content="ca-pub-6607259439200306" />\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>\n'
+
+
+def ads_head(html):
+    """AdSense 코드를 head에 한 번만 (심사와 광고 단위가 이 코드를 씀)"""
+    if "google-adsense-account" in html:
+        return html
+    return html.replace("</head>", ADS_HEAD + "</head>", 1)
+
+
 def fill(html, page, ko):
+    html = ads_head(html)
     html = re.sub(r"<!--fv:top-->.*?<!--/fv:top-->", lambda m: "<!--fv:top-->\n" + top(page, ko) + "\n<!--/fv:top-->", html, flags=re.S)
     html = re.sub(r"<!--fv:foot-->.*?<!--/fv:foot-->", lambda m: "<!--fv:foot-->\n" + foot(ko) + "\n<!--/fv:foot-->", html, flags=re.S)
     return html

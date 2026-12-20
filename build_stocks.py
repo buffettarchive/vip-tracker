@@ -13,6 +13,7 @@ build_stocks.py - 종목별 페이지 (docs/stock/<종목코드>/index.html) 와
 import os, re, json, html, datetime as dt
 from build_i18n import roman_person, roman_entity
 import stmtlib
+from build_shell import ADS_HEAD
 
 SITE = "https://koreanstocks.net"
 OUT_DIR = "docs/stock"
@@ -783,7 +784,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <meta property="og:url" content="{SITE}/stock/{t}/" />
 <link rel="stylesheet" href="stock/stock.css?v=4" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head>
+{ADS_HEAD}</head>
 <body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
 {HEADER.replace("__SELF__", f"/stock/{t}/")}
 <main class="qp" id="overview">
