@@ -308,7 +308,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   var FILTERS = [
     // ── Descriptive ──
     {id:"exch", tab:"desc", label:"Exchange", opts:[["KOSPI", eq("x","KOSPI")], ["KOSDAQ", eq("x","KOSDAQ")]]},
-    {id:"idx", tab:"desc", label:"Index", na:true},
+    {id:"idx", tab:"desc", label:"Index", dyn:"idx", tip:"Index membership from the holdings of the ETF that tracks each index (KODEX 200, KODEX KOSDAQ 150, KODEX KRX 300)."},
     {id:"sec", tab:"desc", label:"Sector", dyn:"sec"},
     {id:"industry", tab:"desc", label:"Industry", dyn:"ind"},
     {id:"geo", tab:"desc", label:"Country", opts:[["South Korea", function(){ return true; }]]},
@@ -605,6 +605,9 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       var k = (KO && f.kok) ? f.kok : f.dyn, seen = {};
       D.forEach(function(r){ if (r[k]) seen[r[k]] = (seen[r[k]] || 0) + 1; });
       return Object.keys(seen).sort().map(function(v){ return [(k === "sec" ? kt(v) : v) + " (" + seen[v] + ")", eq(k, v)]; });
+    }
+    if (f.dyn === "idx"){
+      return Object.keys(HB.idx || {}).filter(function(k){ return (HB.idx[k] || []).length; }).map(function(k){ var set = {}; HB.idx[k].forEach(function(t){ set[t] = 1; }); return [k, function(r){ return !!set[r.t]; }]; });
     }
     if (f.dyn === "heldby"){
       var es = Object.keys(HB.etfs || {}).sort(function(a, b){ return (HB.etfs[b][1] || 0) - (HB.etfs[a][1] || 0); });

@@ -77,6 +77,11 @@ def main():
             o = dict(zip(sf, x))
             ko_t[re.sub(r"\s+", "", o.get("ko") or "")] = (o["t"], o.get("name"))
             ko_en[re.sub(r"\s+", "", o.get("ko") or "")] = o.get("name")
+            TNAME[o["t"]] = o.get("name")
+        import fetch_etf
+        for o in (dict(zip(sf, x)) for x in scr["rows"]):
+            fetch_etf.KO_TICK[re.sub(r"\s+", "", o.get("ko") or "")] = o["t"]
+            fetch_etf.EN_TICK[re.sub(r"[^A-Z0-9&]", "", (o.get("name") or "").upper())] = o["t"]
     # 1) 시세 묶음 (stock.js가 머리말 가격과 시세 칸을 채움)
     meta = {"updated": E["meta"].get("asof"), "asof": (E["meta"].get("asof") or "")[:10], "intraday": False, "fx": E["meta"].get("fx"), "counts": {"KOSPI": len(rows)}}
     q = []
@@ -98,17 +103,17 @@ def main():
 
 def holding_name(nm, D, ko_t, ko_en):
     """구성종목 이름: 국내 상장 종목이면 영문명과 주식 페이지 링크, 아니면 규칙과 번역 사전"""
-    from fetch_etf import hold_rule
-    key = re.sub(r"\s+", "", nm or "")
-    alias = {"현대차": "현대자동차", "삼성화재": "삼성화재해상보험", "한국전력": "한국전력공사"}
-    k2 = key if key in ko_t else alias.get(key, key)
-    if k2 in ko_t:
-        t, en = ko_t[k2]
-        return f'<a href="/stock/{t}/">{esc(en or nm)}</a>', t
+    from fetch_etf import hold_rule, tick_of
+    t = tick_of(nm)
+    if t and t in TNAME:
+        return f'<a href="/stock/{t}/">{esc(TNAME[t] or nm)}</a>', t
     en = hold_rule(nm, ko_en) or (D.get("hold") or {}).get(nm)
     if en:
         return esc(en), None
     return None, None
+
+
+TNAME = {}
 
 
 def bars(items, label):

@@ -328,6 +328,35 @@ BANK_EN = {"농협은행": "NongHyup Bank", "국민은행": "Kookmin Bank", "신
 HOLD_FIXED = {"원화현금": "KRW Cash", "원화예금": "KRW Deposits", "현금": "Cash", "설정현금액": "Creation Cash", "미국달러": "US Dollar", "달러": "US Dollar", "예금": "Deposits"}
 
 
+LETTER = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", ["에이", "비", "씨", "디", "이", "에프", "지", "에이치", "아이", "제이", "케이", "엘", "엠", "엔", "오", "피", "큐", "알", "에스", "티", "유", "브이", "더블유", "엑스", "와이", "지"]))
+ALIAS = {"현대차": "현대자동차", "삼성화재": "삼성화재해상보험", "한국전력": "한국전력공사", "LG엔솔": "LG에너지솔루션"}
+EN_TICK = {}     # 영문명(대문자, 기호 제거) → 종목코드
+
+
+def tick_of(nm):
+    """ETF 구성종목 이름 → 국내 상장 종목코드. 한글명, 별칭, 영문명, 로마자 약칭의 한글 읽기(SK→에스케이), 유일한 앞부분 일치 순"""
+    if not nm:
+        return None
+    k = re.sub(r"\s+", "", nm)
+    if k in KO_TICK:
+        return KO_TICK[k]
+    if ALIAS.get(k) in KO_TICK:
+        return KO_TICK[ALIAS[k]]
+    e = re.sub(r"[^A-Z0-9&]", "", nm.upper())
+    if e and not HANGUL.search(nm) and e in EN_TICK:
+        return EN_TICK[e]
+    m = re.match(r"^([A-Z&]+)(.*)$", k)
+    if m:
+        kk = "".join(LETTER.get(c, "앤" if c == "&" else c) for c in m.group(1)) + m.group(2)
+        if kk in KO_TICK:
+            return KO_TICK[kk]
+    if len(k) >= 3 and HANGUL.search(k):
+        starts = [t for n, t in KO_TICK.items() if n.startswith(k)]
+        if len(starts) == 1:
+            return starts[0]
+    return None
+
+
 def hold_rule(nm, names):
     """ETF 구성종목 이름 영문화 (규칙). names: 한글 종목명(공백 제거) → 영문명. 못 바꾸면 None"""
     if not nm:
@@ -381,6 +410,7 @@ def build():
         for r in scr["rows"]:
             KO_TICK[re.sub(r"\s+", "", r[fl.index("ko")])] = r[fl.index("t")]
             KO_EN[re.sub(r"\s+", "", r[fl.index("ko")])] = r[fl.index("name")]
+            EN_TICK[re.sub(r"[^A-Z0-9&]", "", (r[fl.index("name")] or "").upper())] = r[fl.index("t")]
     except Exception:
         pass
     R = json.load(open(RAW, encoding="utf-8"))
@@ -476,8 +506,7 @@ def build():
         for nm, wt in pairs:
             if not nm or not wt:
                 continue
-            k = re.sub(r"\s+", "", nm)
-            t = KO_TICK.get(k) or KO_TICK.get(alias.get(k, ""))
+            t = tick_of(nm)
             if t and t not in out:
                 out[t] = round(float(wt), 2)
         if out:
@@ -490,7 +519,10 @@ def build():
             inv.setdefault(t, []).append([e, wt])
     names = {r[0]: r[fields.index("name")] or r[fields.index("ko")] for r in rows}
     aum = {r[0]: r[fields.index("aum")] or 0 for r in rows}
-    json.dump({"etfs": {e: [names.get(e), round(aum.get(e, 0) / 1e9)] for e in hold},
+    # 지수 구성 종목: 지수를 그대로 따르는 대표 ETF의 구성종목 (KODEX 200, KODEX 코스닥150, KODEX KRX300)
+    idx = {lab: sorted(t for t, _ in hold.get(e, [])) for lab, e in (("KOSPI 200", "069500"), ("KOSDAQ 150", "229200"), ("KRX 300", "292190"))}
+    json.dump({"idx": idx, "idx_src": {"KOSPI 200": "069500", "KOSDAQ 150": "229200", "KRX 300": "292190"},
+               "etfs": {e: [names.get(e), round(aum.get(e, 0) / 1e9)] for e in hold},
                "by": {t: sorted(v, key=lambda x: -(x[1] * aum.get(x[0], 0)))[:40] for t, v in inv.items()}},   # 보유 금액(비중 x 순자산) 큰 순
               open("docs/heldby.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     meta = {"fields": fields, "asof": R["asof"], "fx": fx, "n": len(rows)}

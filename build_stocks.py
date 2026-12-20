@@ -525,6 +525,7 @@ def shell():
 GOV = {}
 XC = {}
 HELDBY = {}
+IDXSET = {}
 LOGO = "https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{}.svg"
 REL_EN = {"본인": "Self", "최대주주 본인": "Largest shareholder", "최대주주본인": "Largest shareholder", "배우자": "Spouse", "자녀": "Child", "자": "Child", "子": "Child",
           "부": "Father", "모": "Mother", "부친": "Father", "모친": "Mother", "형제": "Sibling", "형제자매": "Sibling", "친인척": "Relative", "특수관계인": "Related party",
@@ -686,7 +687,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
     S = lambda v: "static:" + v
     snap_cols = [
-        [("Index", S(r["x"])), ("Market Cap", "mcap"), ("Enterprise Value", "ev"), ("Income", "ni"), ("Sales", "sales"), ("Book/sh", "bvps"), ("Cash/sh", "cps"),
+        [("Index", S(", ".join(k for k in ("KOSPI 200", "KOSDAQ 150", "KRX 300") if t in IDXSET.get(k, ())) or "-")), ("Market Cap", "mcap"), ("Enterprise Value", "ev"), ("Income", "ni"), ("Sales", "sales"), ("Book/sh", "bvps"), ("Cash/sh", "cps"),
          ("Dividend FY", S(f"{div['dps']:,.0f}" if div and div.get("dps") else "-")), ("Dividend %", "dy"), ("Dividend Gr. 1Y", "dg1"), ("Payout", "pay"),
          ("Market Cap ($)", "mcap_usd"), ("Fiscal Year End", S(fye or "-")), ("Founded", S(date_en(est) if re.fullmatch(r"\d{8}", est) else "-"))],
         [("P/E", "pe"), ("Industry P/E", "medpe"), ("P/S", "ps"), ("P/B", "pb"), ("P/C", "pc"), ("P/FCF", "pfcf"), ("EV/EBITDA", "evebitda"), ("EV/Sales", "evsales"),
@@ -887,6 +888,8 @@ def main():
     GOV.update(load(f"{CACHE}/gov.json", {}) or {})
     XC.update(load(f"{CACHE}/xcheck.json", {}) or {})
     HELDBY.update(load("docs/heldby.json", {}) or {})
+    for k, v in (HELDBY.get("idx") or {}).items():
+        IDXSET[k] = set(v)
     global KO2EN, CJ
     CJ = {}
     KO2EN = {}

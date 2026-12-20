@@ -143,6 +143,9 @@ def main():
         open_("/screener.html?ft=etf", 2500)
         nopt = pg.evaluate("document.querySelector('#f-etf_heldby') ? document.querySelector('#f-etf_heldby').options.length : 0")
         check("screener: Held By filter options", nopt > 50, str(nopt))
+        open_("/screener.html?f=idx_0", 2500)
+        tot = pg.text_content("#total") or ""
+        check("screener: Index filter KOSPI 200", "/ 19" in tot or "/ 20" in tot, tot)
 
         # Calendar
         for v, sel in [("earnings", "#days a"), ("dividends", "#days a"), ("economic", "table.ct.ec")]:
