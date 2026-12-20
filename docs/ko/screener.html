@@ -137,7 +137,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 </head>
 <body>
 <!--fv:top-->
-<script src="/ads.js?v=1"></script>
+<script src="/ads.js?v=2"></script>
 <div class="ad adtop" data-ad="leader" hidden></div>
 <header class="fv-header">
   <div class="fv-hc">
@@ -849,6 +849,14 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     Object.keys(F).forEach(function(id){ if (!FILTERS.some(function(f){ return f.id === id; })) delete F[id]; });
     if (!SIGNALS.some(function(x){ return x[0] === signal; })) signal = "";
     if (!TABS.some(function(t){ return t[0] === ftab; })) ftab = "desc";
+    // Links from Groups and stock pages name the sector or industry (?sec=Technology, ?ind=Software) instead of an option number
+    var P0 = new URLSearchParams(location.search);
+    [["sec", "sec"], ["ind", "industry"]].forEach(function(p){
+      var v = P0.get(p[0]); if (!v) return;
+      var f = FILTERS.filter(function(x){ return x.id === p[1]; })[0]; if (!f) return;
+      var o = dynOpts(f), want = (p[0] === "sec" ? kt(v) : v) + " (";
+      for (var i = 0; i < o.length; i++) if (o[i][0].indexOf(want) === 0){ F[p[1]] = i; break; }
+    });
     buildControls(); notes(); sync();
   }).catch(function(e){
     $("#total").textContent = "";

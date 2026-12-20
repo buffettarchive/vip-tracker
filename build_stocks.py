@@ -13,6 +13,7 @@ build_stocks.py - 종목별 페이지 (docs/stock/<종목코드>/index.html) 와
 import os, re, json, html, datetime as dt
 from build_i18n import roman_person, roman_entity
 import stmtlib
+from urllib.parse import quote
 import peerlib
 from build_shell import ADS_HEAD
 
@@ -710,8 +711,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs)
     cap = r.get("mcap") or 0
     size = "Large" if cap >= 10e12 else "Mid" if cap >= 1e12 else "Small" if cap >= 200e9 else "Micro"
-    cats = (f'<a href="screener.html?f=sec:{esc(r["sec"] or "")}">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
-           (f'<a href="groups.html?g=industry">{esc(r["ind"] or "")}</a>' if r.get("ind") else "") + \
+    cats = (f'<a href="screener.html?sec={quote(r["sec"] or "")}">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
+           (f'<a href="screener.html?ind={quote(r["ind"] or "")}">{esc(r["ind"] or "")}</a>' if r.get("ind") else "") + \
            f'<span>South Korea</span><span>{size}</span><a href="map.html?m={r["x"].lower()}">{r["x"]}</a>'
     # 애널리스트 (한경 컨센서스)
     ana_html = ""
@@ -808,7 +809,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     <div class="pane" id="pane"><canvas id="cv"></canvas><div class="leg" id="cleg"></div><div class="zm"><button type="button" data-z="-1" title="Zoom out">&minus;</button><button type="button" data-z="1" title="Zoom in">+</button></div></div>
   </section>
   <div class="ad" data-ad="leader" hidden style="margin-bottom:16px"></div>
-  <div class="lnk"><div class="row" id="peers"><a href="screener.html?f=ind:{esc(r['ind'] or '')}">Peers</a></div><div class="row">{('<span>Held by</span>' + hold_tk) if hold_tk else ''}</div><a class="to" href="#statements">Scroll to Statements &darr;</a></div>
+  <div class="lnk"><div class="row" id="peers"><a href="screener.html?ind={quote(r['ind'] or '')}">Peers</a></div><div class="row">{('<span>Held by</span>' + hold_tk) if hold_tk else ''}</div><a class="to" href="#statements">Scroll to Statements &darr;</a></div>
   {snap_html}
   <div class="fa" id="fa"><div class="hd"><div class="seg" data-g="fa"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div></div>
     <div class="box"><div><canvas data-f="eps"></canvas></div><div><canvas data-f="rev"></canvas></div><div><canvas data-f="shs"></canvas></div></div></div>

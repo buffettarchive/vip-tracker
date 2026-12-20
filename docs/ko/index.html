@@ -112,7 +112,7 @@ table.mk td{height:21px}
 </head>
 <body>
 <!--fv:top-->
-<script src="/ads.js?v=1"></script>
+<script src="/ads.js?v=2"></script>
 <div class="ad adtop" data-ad="leader" hidden></div>
 <header class="fv-header">
   <div class="fv-hc">
@@ -214,46 +214,59 @@ table.mk td{height:21px}
     var avg = days.reduce(function(a, k){ return a + prev[k]; }, 0) / days.length;
     return now / avg;
   }
-  function drawIndex(cv, name, d, rv){
+  /* Index charts drawn to the finviz.com home chart layout (measured): relative volume bar and its 0.5 to 2.0 scale on the left,
+     candles between x 41 and W-41, price scale and yellow last price tag on the right, hours along the bottom */
+  function drawIndex(cv, name, d, rv, sub){
     var dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+    if (!W) return;
     cv.width = W * dpr; cv.height = H * dpr;
     var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.fillStyle = "#22262f"; g.fillRect(0, 0, W, H);
     var font = function(w, s){ return w + " " + s + "px 'IBM Plex Sans', sans-serif"; };
-    g.textBaseline = "alphabetic";
-    g.fillStyle = "#a3a8b9"; g.font = font(600, 15); g.fillText(name, 12, 22);
+    var L = 41, R = W - 41, Tp = 30, B = H - 31;
+    g.textBaseline = "alphabetic"; g.textAlign = "left";
+    g.fillStyle = "#c3c6d0"; g.font = font(600, 15); g.fillText(name, L, 22);
     var nw = g.measureText(name).width;
-    if (!d || !d.c || !d.c.length){ g.font = font(400, 12); g.fillText(T("Chart unavailable", "차트 없음"), 12, H / 2); return; }
+    if (sub){ g.font = font(500, 7); g.fillStyle = "#868ea5"; g.fillText(sub, L, 29); }
+    // relative volume scale and bar (drawn even before the first trade, like finviz.com)
+    var Yr = function(v){ return B - Math.min(v, 2.15) / 2.15 * (B - Tp); };
+    g.font = font(500, 10); g.fillStyle = "#a3a8b9"; g.textAlign = "right"; g.textBaseline = "middle";
+    [0.5, 1, 1.5, 2].forEach(function(v){ g.fillText(v.toFixed(1), 21, Yr(v)); });
+    g.fillStyle = "#2c303b"; g.fillRect(25, Tp, 7, B - Tp);
+    if (rv != null){ g.fillStyle = "#1e6fcc"; g.fillRect(25, Yr(rv), 7, B - Yr(rv)); }
+    g.textAlign = "center"; g.textBaseline = "alphabetic"; g.font = font(600, 6.5); g.fillStyle = "#868ea5";
+    g.fillText(T("RELATIVE", "상대"), 20, H - 16); g.fillText(T("VOLUME", "거래량"), 20, H - 8);
+    if (!d || !d.c || !d.c.length){ g.textAlign = "left"; g.font = font(400, 12); g.fillStyle = "#a3a8b9"; g.fillText(T("Chart unavailable", "차트 없음"), L + 10, (Tp + B) / 2); return; }
     var last = d.c[d.c.length - 1], prev = d.prev || d.o[0], ch = last - prev, cp = ch / prev * 100;
     var k0 = new Date((d.t[d.t.length - 1] + 9 * 3600) * 1000);
-    g.fillStyle = "#676f85"; g.font = font(400, 11); g.fillText(KO ? (k0.getUTCMonth() + 1) + "월 " + k0.getUTCDate() + "일" : MON[k0.getUTCMonth()] + " " + k0.getUTCDate(), 22 + nw, 21);
-    g.fillStyle = ch >= 0 ? "#34c062" : "#fb5057"; g.font = font(500, 12);
-    var ct = (ch >= 0 ? "+" : "") + ch.toFixed(2) + " (" + cp.toFixed(2) + "%)";
-    g.textAlign = "right"; g.fillText(ct, W - 56, 21); g.textAlign = "left";
-    // Plot area: 09:00 to 15:30 KST
-    var L = rv != null ? 40 : 14, R = W - 52, Tp = 36, B = H - 22;
+    g.textAlign = "left"; g.fillStyle = "#868ea5"; g.font = font(500, 11);
+    var ds = KO ? (k0.getUTCMonth() + 1) + "월 " + k0.getUTCDate() + "일" : MON[k0.getUTCMonth()] + " " + k0.getUTCDate();
+    g.fillText(ds, L + nw + 12, 21);
+    var dw = g.measureText(ds).width;
+    g.fillStyle = ch >= 0 ? "#34c062" : "#fb5057"; g.font = font(600, 13);
+    g.fillText((ch >= 0 ? "+" : "") + ch.toFixed(2) + " (" + cp.toFixed(2) + "%)", L + nw + 12 + dw + 14, 21);
+    // session 09:00 to 15:30 KST
     var day0 = Math.floor((d.t[0] + 9 * 3600) / 86400) * 86400 - 9 * 3600, t0 = day0 + 9 * 3600, t1 = day0 + 15.5 * 3600;
-    var lo = Math.min.apply(null, d.l.concat([prev])), hi = Math.max.apply(null, d.h.concat([prev])), pad = (hi - lo) * .08 || 1;
+    var lo = Math.min.apply(null, d.l.concat([prev])), hi = Math.max.apply(null, d.h.concat([prev])), pad = (hi - lo) * .06 || 1;
     lo -= pad; hi += pad;
     var X = function(t){ return L + (t - t0) / (t1 - t0) * (R - L); }, Y = function(v){ return B - (v - lo) / (hi - lo) * (B - Tp); };
-    // price axis
-    var step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4))), m = (hi - lo) / step;
-    step *= m > 8 ? 2 : m < 3 ? .5 : 1;
-    g.font = font(400, 10); g.fillStyle = "#a3a8b9";
-    for (var v = Math.ceil(lo / step) * step; v <= hi; v += step){ g.fillText(v.toLocaleString("en-US", {maximumFractionDigits: step < 1 ? 2 : 0}), R + 6, Y(v) + 3); }
-    // time axis
-    for (var h = 9; h <= 15; h++){ var x = X(day0 + h * 3600); g.fillText((h > 12 ? h - 12 : h) + (h < 12 ? "AM" : "PM"), x - 10, H - 7); }
-    // relative volume bar, as on the Finviz home charts: today's volume so far against the same time on the previous sessions
-    if (rv != null){
-      var top = 2.5, Yr = function(v){ return B - Math.min(v, top) / top * (B - Tp); };
-      g.font = font(400, 9); g.fillStyle = "#a3a8b9"; g.textAlign = "right";
-      [0.5, 1, 1.5, 2].forEach(function(v){ g.fillText(v.toFixed(1), 30, Yr(v) + 3); });
-      g.fillStyle = "#2f91ef"; g.fillRect(4, Yr(rv), 7, B - Yr(rv));
-      g.save(); g.translate(17, B - 2); g.rotate(-Math.PI / 2); g.textAlign = "left"; g.font = font(400, 7); g.fillStyle = "#676f85"; g.fillText(T("RELATIVE VOLUME", "상대 거래량"), 0, 0); g.restore();
-      g.textAlign = "left";
+    // price scale: round steps at least 15px apart, with dashed grid lines
+    var raw = (hi - lo) / Math.max(2, Math.floor((B - Tp) / 15)), mag = Math.pow(10, Math.floor(Math.log10(raw))), step = mag;
+    [1, 2, 2.5, 5, 10].some(function(k){ step = k * mag; return step >= raw; });
+    var dec = step < 1 ? (step < 0.1 ? 2 : step % 1 ? 2 : 1) : 0, ly = Y(last);
+    g.font = font(500, 11); g.textAlign = "left"; g.textBaseline = "middle";
+    for (var v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step){
+      var y = Math.round(Y(v)) + .5;
+      g.strokeStyle = "#2c303b"; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.setLineDash([]);
+      if (Math.abs(y - ly) < 11) continue;      // keep clear of the last price tag
+      g.fillStyle = "#a3a8b9"; g.fillText(v.toFixed(dec), R + 6, y);
     }
+    // hours (the open is left out, as finviz.com leaves out 9:30)
+    g.textAlign = "center"; g.textBaseline = "alphabetic"; g.font = font(500, 11); g.fillStyle = "#a3a8b9";
+    for (var h = 10; h <= 15; h++){ var x = X(day0 + h * 3600); g.fillText((h > 12 ? h - 12 : h) + (h < 12 ? "AM" : "PM"), x, H - 9); }
+    g.textAlign = "left";
     // previous close
-    g.strokeStyle = "rgba(251,80,87,.7)"; g.setLineDash([2, 2]); g.beginPath(); g.moveTo(L, Y(prev)); g.lineTo(R, Y(prev)); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = "rgba(221,52,59,.9)"; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(L, Math.round(Y(prev)) + .5); g.lineTo(R, Math.round(Y(prev)) + .5); g.stroke(); g.setLineDash([]);
     // candles
     var bw = Math.max(1, (R - L) / 78 * .6);
     for (var i = 0; i < d.t.length; i++){
@@ -264,20 +277,21 @@ table.mk td{height:21px}
       g.fillRect(cx - bw / 2, y1, bw, Math.max(1, y2 - y1));
     }
     // last price tag
-    var ly = Y(last), txt = last.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    g.fillStyle = "#ffd500"; g.fillRect(R + 2, ly - 7, W - R - 3, 14);
-    g.fillStyle = "#000"; g.font = font(500, 10); g.fillText(txt, R + 4, ly + 3.5);
+    var txt = last >= 10000 ? last.toFixed(1) : last.toFixed(2);   // no thousands separator, as finviz.com (7301.33, 24888.2)
+    g.font = font(500, 11); var tw = Math.min(W - R - 3, g.measureText(txt).width + 6);
+    g.fillStyle = "#ffd500"; g.fillRect(R + 2, ly - 8, tw, 16);
+    g.fillStyle = "#000"; g.textBaseline = "middle"; g.fillText(txt, R + 5, ly + .5); g.textBaseline = "alphabetic";
   }
-  var IDX = [["KOSPI", "^KS11"], ["KOSDAQ", "^KQ11"], ["KOSPI 200", "^KS200"], ["KOSDAQ 150 ETF", "229200.KQ"]];
+  var IDX = [["KOSPI", "^KS11"], ["KOSDAQ", "^KQ11"], ["KOSPI 200", "^KS200"], ["KOSDAQ 150", "229200.KS", "ETF"]];
   function charts(market){
     IDX.forEach(function(x, i){
       var cv = document.getElementById("ix" + i);
       var get = function(r){ return fetch(WORKER + "/chart?s=" + encodeURIComponent(x[1]) + "&r=" + r).then(function(q){ if (!q.ok) throw q.status; return q.json(); }); };
       get("1d").then(function(d){
-          drawIndex(cv, x[0], d);
-          get("5d").then(function(d5){ var rv = relVol(d, d5); if (rv != null) drawIndex(cv, x[0], d, rv); }).catch(function(){});
+          drawIndex(cv, x[0], d, null, x[2]);
+          get("5d").then(function(d5){ var rv = relVol(d, d5); if (rv != null) drawIndex(cv, x[0], d, rv, x[2]); }).catch(function(){});
         })
-        .catch(function(){ drawIndex(cv, x[0], market && market.intraday && market.intraday[x[0]]); });
+        .catch(function(){ drawIndex(cv, x[0], market && market.intraday && market.intraday[x[0]], null, x[2]); });
     });
   }
 

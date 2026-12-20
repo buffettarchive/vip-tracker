@@ -849,6 +849,49 @@ def month_closes(syms):
     return out
 
 
+HIST, GSRC = {}, []
+
+
+def group_history(bench):
+    """Groups 화면의 Charts 보기: 섹터와 업종별 1년 누적 성과(시가총액 가중 일간 수익률을 이어 붙임)와 거래량.
+    하루 등락이 ±35%를 넘는 값은 액면분할 등 수정 전 시세로 보고 그날은 그 종목을 뺌. 출력 docs/groups_hist.json"""
+    if not bench:
+        return
+    days = [dt.datetime.fromtimestamp(r[0], KST).date().isoformat() for r in bench]
+    idx = {d: i for i, d in enumerate(days)}
+    n = len(days)
+    acc = {}
+    for c, sec, ind, mcap in GSRC:
+        rows = HIST.get(c)
+        if not rows or not mcap:
+            continue
+        cl, vo = [None] * n, [0] * n
+        for t, close, v in rows:
+            i = idx.get(dt.datetime.fromtimestamp(t, KST).date().isoformat())
+            if i is not None:
+                cl[i], vo[i] = close, v or 0
+        for key in ("sec:" + (sec or "Other"), "ind:" + (ind or "Other")):
+            a = acc.setdefault(key, {"w": [0.0] * n, "r": [0.0] * n, "v": [0] * n})
+            for i in range(n):
+                a["v"][i] += vo[i]
+                if i and cl[i] and cl[i - 1]:
+                    r = cl[i] / cl[i - 1] - 1
+                    if abs(r) <= 0.35:
+                        a["w"][i] += mcap
+                        a["r"][i] += mcap * r
+    out = {}
+    for key, a in acc.items():
+        lvl, p = 1.0, [0.0]
+        for i in range(1, n):
+            if a["w"][i]:
+                lvl *= 1 + a["r"][i] / a["w"][i]
+            p.append(round((lvl - 1) * 100, 2))
+        out[key] = {"p": p, "v": a["v"]}
+    with open("docs/groups_hist.json", "w", encoding="utf-8") as f:
+        json.dump({"d": days, "g": out}, f, ensure_ascii=False, separators=(",", ":"))
+    log(f"업종 성과 시계열 {len(out)}개 그룹, {n}일")
+
+
 def main():
     if not DART_KEY:
         sys.exit("DART_API_KEY 없음")
@@ -926,6 +969,7 @@ def main():
             rows = f.result()
             if rows:
                 tech[c] = technicals(rows, bench.get(info[c]["cls"]))
+                HIST[c] = [(t, cl, v) for t, o, h, l, cl, v in rows]
             if len(tech) % 400 == 1:
                 log(f"시세 진행 {len(tech)}곳, {YF_STATS}, {time.time() - t0:.0f}초")
     log(f"시세 {len(tech)}/{len(codes)}곳, {YF_STATS}, {time.time() - t0:.0f}초")
@@ -1062,6 +1106,7 @@ def main():
                 row[k] = None
             suspect += 1
         out_rows.append([rnd(row[k]) if isinstance(row[k], float) else row[k] for k in FIELDS])
+        GSRC.append((c, row["sec"], row["ind"], row.get("mcap")))
 
     # 최근 보고서 이름 (가장 많은 회사가 쓰는 것)
     cnt = {}
@@ -1073,6 +1118,10 @@ def main():
     meta = {"updated": now.isoformat(timespec="minutes"), "fy": fy, "asof": asof, "intraday": intraday,
             "recent": max(cnt, key=cnt.get) if cnt else None, "fx": fx, "count": len(out_rows), "fields": FIELDS}
     os.makedirs("docs", exist_ok=True)
+    try:
+        group_history(bench.get("Y"))
+    except Exception as e:
+        log(f"업종 성과 시계열 실패: {e}")
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"meta": meta, "rows": out_rows}, f, ensure_ascii=False, separators=(",", ":"))
     log(f"저장 {OUT}: {len(out_rows)}종목, DART 호출 {_calls}건")

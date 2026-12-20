@@ -56,6 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/groups_hist.json 2>/dev/null || true
           git add docs/screener.json screener_cache docs/stock/q   # 종목 페이지는 i18n 워크플로가 최신 코드로 다시 만듦 (커밋 충돌 방지)
           if git diff --cached --quiet; then
             echo "변경 없음"

@@ -32,31 +32,84 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="fv.css?v=2" />
 <style>
-.wrap{max-width:1359px;margin:0 auto}
-.ctl{display:flex;align-items:center;gap:8px;padding:8px 36px;background:#2c303b;border:.67px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;margin-top:12px;font-size:12px;color:var(--tx2)}
-.ctl label{margin-left:28px} .ctl label:first-child{margin-left:0}
-.ctl select{height:24px;width:230px;border-radius:4px;background:var(--bg);color:var(--tx);border:.67px solid var(--line);font:inherit;font-size:12px;padding:0 6px}
-.ctl select.sm{width:96px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border:.67px solid var(--line);border-radius:0 0 6px 6px;overflow:hidden}
-.tabs button{height:24px;background:#2c303b;border:0;border-right:.67px solid var(--line);color:var(--tx);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
-.tabs button:last-child{border-right:0}
-.tabs button.on{background:#1e3a5f;outline:.67px solid var(--btn);outline-offset:-1px}
-#tbl{margin-top:16px}
-#tbl th{cursor:pointer;background:#353945;padding:4px 4px;border-right:.67px solid var(--bg)}
-#tbl th.on{color:var(--tx)}
-#tbl td{padding:2px 4px;height:23px}
-#tbl tbody td{border-top:.67px solid var(--bar)}
-#tbl tbody tr:nth-child(even) td{background:#262a34}
-.charts{display:grid;grid-template-columns:1fr;gap:28px;padding:28px 0 0 300px}
-.pc h3{margin:0 0 10px;font-size:18px;line-height:24px;font-weight:600;color:var(--tx2);text-transform:uppercase}
-.pc canvas{display:block}
+/* Groups: finviz.com/groups measured at 1440px. Container 95% (max 1920px), filter row 36px, view tabs 28px, 16px gap, tables styled-table-new is-medium is-rounded */
+.wrap{width:95%;max-width:1920px;margin:0 auto}
+.gf{display:grid;grid-template-columns:6% 19.2% 7% 16.4% 8.4% 1fr;align-items:center;height:36px;border-left:1px solid var(--line);border-right:1px solid var(--line);color:#a3a8b9;font-size:12px;font-weight:440}
+.gf label{text-align:right;padding:0 4px}
+.gf .s{padding:0 0 0 4px}
+.gf select{width:100%;height:24px;border-radius:6px;background:#22262f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c3c6d0' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 8px center;border:1px solid var(--line);color:#f3f3f5;font:inherit;font-size:12px;padding:0 24px 0 6px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.gv{display:grid;grid-template-columns:repeat(9,1fr);height:28px}
+.gv a{display:flex;align-items:center;justify-content:center;background:#353945;border:1px solid var(--line);margin:0 -1px 0 0;color:#f3f3f5;font-size:12px;font-weight:500;line-height:20px;text-decoration:none;position:relative}
+.gv a:first-child{border-radius:0 0 0 6px}
+.gv a:last-child{border-radius:0 0 6px 0;margin-right:0}
+.gv a.on{background:#263766;border-color:#2f91ef;z-index:1}
+.gv a:hover{background:#40455a}.gv a.on:hover{background:#263766}
+.gsp{height:16px}
+/* Tables */
+table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;font-weight:440;font-variant-numeric:tabular-nums}
+table.gt th{padding:2px 3px;line-height:14.4px;height:20px;color:#c3c6d0;font-weight:440;text-align:right;white-space:nowrap;cursor:pointer;background:transparent}
+table.gt th:first-child{padding-left:6px;border-radius:6px 0 0 6px;background:#22262f}
+table.gt th:nth-child(2){text-align:left;background:#22262f}
+table.gt th:last-child{border-radius:0 6px 6px 0}
+table.gt th.on{background:#22262f;color:#f3f3f5;font-weight:500}
+table.gt th:hover{color:#f3f3f5}
+table.gt td{padding:4px 3px;line-height:16px;text-align:right;white-space:nowrap;background:#22262f}
+table.gt tbody tr:nth-child(even) td{background:#2c303b}
+table.gt tbody tr:hover td{background:#353945}
+table.gt td:first-child{padding-left:6px;border-left:1px solid var(--line)}
+table.gt td:last-child{border-right:1px solid var(--line)}
+table.gt td:nth-child(2){text-align:left}
+table.gt tbody tr:first-child td{border-top:1px solid var(--line)}
+table.gt tbody tr:first-child td:first-child{border-radius:6px 0 0 0}
+table.gt tbody tr:first-child td:last-child{border-radius:0 6px 0 0}
+table.gt tbody tr:last-child td{border-bottom:1px solid var(--line)}
+table.gt tbody tr:last-child td:first-child{border-radius:0 0 0 6px}
+table.gt tbody tr:last-child td:last-child{border-radius:0 0 6px 0}
+table.gt a{color:#57aefb;text-decoration:none}
+table.gt a:hover{text-decoration:underline}
+table.gt .up{color:#34c062} table.gt .dn{color:#fb5057}
+/* Performance Chart: 740px column between flexible margins, 300x250 ad on the right */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 740px minmax(336px,1fr)}
+.pcb{padding-top:10px}
+.fbc h1{margin:16px 0 16px 100px;font-size:20px;line-height:28px;font-weight:600;color:#c3c6d0;text-transform:uppercase}
+.pa{position:relative;width:740px}
+.pa .tk{position:absolute;top:1px;width:0;border-left:1px dashed #353945}
+.pa .tk span{position:absolute;left:-30px;width:60px;text-align:center;font-size:12px;font-weight:500;line-height:20px;color:#868ea5}
+.pa .tp,.pa .bt{position:absolute;left:100px;width:576px;border-top:.67px dashed #353945}
+.pa .rc{position:absolute;left:100px;height:16px}
+.pa .vl{position:absolute;left:100%;top:-2px;padding:0 2px;font-size:12px;font-weight:500;line-height:20px;color:#c3c6d0;white-space:nowrap}
+.pa .lb{position:absolute;right:100%;top:-2px;padding:0 4px;font-size:12px;font-weight:500;line-height:20px;color:#868ea5;white-space:nowrap;text-decoration:none}
+.pa a.lb:hover{color:#f3f3f5}
+.pcr .ad{position:sticky;top:8px}
+/* Spectrum, Charts, Maps */
+.spw{padding:20px 0;display:flex;justify-content:center}
+.spw canvas{display:block;border-radius:6px}
+.chw{display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px 0}
+.chw a{display:block;padding:6px;border:1px solid var(--line);border-radius:6px;background:#22262f}
+.chw canvas{display:block;width:859px;height:290px}
+.mpw{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px;padding-top:8px}
+.mps h5{margin:8px 0 4px;font-size:10px;font-weight:600;color:#868ea5;text-transform:uppercase;letter-spacing:.04em}
+.mps .sz{display:flex;flex-wrap:wrap;gap:4px}
+.mps .sz button{height:24px;padding:0 8px;border-radius:4px;border:1px solid var(--line);background:#22262f;color:#c3c6d0;font:inherit;font-size:12px;cursor:pointer}
+.mps .sz button.on{background:#2f91ef;border-color:#2f91ef;color:#fff}
+.mps select{width:100%;height:28px;border-radius:4px;background:#22262f;border:1px solid var(--line);color:#f3f3f5;font:inherit;font-size:12px;padding:0 6px}
+.mps ul{list-style:none;margin:8px 0 0;padding:0;max-height:520px;overflow:auto}
+.mps li{font-size:11px;line-height:18px;color:#c3c6d0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mps li:hover{color:#fff}
+.mpm{position:relative}
+.mpm canvas{display:block;width:100%;border-radius:4px}
+.mpl{display:flex;justify-content:flex-end;gap:2px;margin-top:6px}
+.mpl span{width:40px;height:20px;font-size:11px;font-weight:500;line-height:20px;text-align:center;color:#fff;border-radius:2px}
+.gad{display:flex;justify-content:center;margin:12px 0}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
 </style>
+
 <meta name="google-adsense-account" content="ca-pub-6607259439200306" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
 </head>
 <body>
 <!--fv:top-->
-<script src="/ads.js?v=1"></script>
+<script src="/ads.js?v=2"></script>
 <div class="ad adtop" data-ad="leader" hidden></div>
 <header class="fv-header">
   <div class="fv-hc">
@@ -83,14 +136,15 @@
 </nav>
 <!--/fv:top-->
 <main class="wrap">
-  <h1 style="position:absolute;left:-9999px" id="h1">Korean stock market groups</h1>
-  <div class="ctl">
-    <label for="grp" id="lg">Group</label><select id="grp"></select>
-    <label for="ord" id="lo">Order By</label><select id="ord"></select><select id="dir" class="sm"></select>
+  <h1 style="position:absolute;left:-9999px" id="h1">Korean stock market groups: sectors, industries, size and exchange</h1>
+  <div class="gf">
+    <label for="grp" id="lg">Group</label><div class="s"><select id="grp"></select></div>
+    <label for="ord" id="lo">Order By</label><div class="s"><select id="ord"></select></div><div class="s"><select id="dir"></select></div><div></div>
   </div>
-  <div class="tabs" id="tabs"></div>
-  <table class="st" id="tbl"></table>
-  <div class="charts" id="charts"></div>
+  <nav class="gv" id="tabs" aria-label="Views"></nav>
+  <div class="gsp"></div>
+  <div id="view"></div>
+  <div class="gad"><div class="ad" data-ad="wide" hidden></div></div>
 </main>
 <!--fv:foot-->
 <footer class="fv-foot">
@@ -100,112 +154,309 @@
 </footer>
 <!--/fv:foot-->
 <script src="fv.js?v=2"></script>
-<script src="fvmap.js?v=2"></script>
+<script src="fvmap.js?v=3"></script>
 <script>
 (function(){
-  var F = window.FV, T = F.T, E = F.esc, $ = function(s){ return document.querySelector(s); };
-  var P = new URLSearchParams(location.search), grp = P.get("g") || "sector", tab = P.get("v") || "ov", ord = P.get("o") || "name", dir = P.get("d") || "asc";
-  var GRP = [["sector", "Sector", "섹터"], ["industry", "Industry", "업종"], ["cap", "Capitalization", "시가총액 규모"], ["exchange", "Exchange", "시장"]];
-  var TABS = [["ov", "Overview", "개요"], ["val", "Valuation", "밸류에이션"], ["perf", "Performance", "수익률"], ["chart", "Performance Chart", "수익률 차트"]];
-  var COL = {
-    name:["Name","이름","l"], n:["Stocks","종목 수"], mcap:["Market Cap","시가총액"], dy:["Dividend","배당수익률"], pe:["P/E","PER"], ps:["P/S","PSR"], pb:["P/B","PBR"],
-    roe:["ROE","ROE"], chg:["Change","등락률"], vol:["Volume","거래량"], pw:["Perf Week","1주"], pm:["Perf Month","1개월"], pq:["Perf Quart","3개월"], ph:["Perf Half","6개월"],
-    py:["Perf Year","1년"], pytd:["Perf YTD","연초 이후"], avgvol:["Avg Volume","평균 거래량"], relvol:["Rel Volume","상대 거래량"]
-  };
-  var VIEW = { ov:["name","n","mcap","dy","pe","pb","chg","vol"], val:["name","n","mcap","pe","ps","pb","roe","dy","chg","vol"], perf:["name","pw","pm","pq","ph","py","pytd","avgvol","relvol","chg","vol"] };
-  var ROWS = [];
-  function capClass(u){ return u >= 200e9 ? "Mega ($200bln and more)" : u >= 10e9 ? "Large ($10bln to $200bln)" : u >= 2e9 ? "Mid ($2bln to $10bln)" : u >= 300e6 ? "Small ($300mln to $2bln)" : u >= 50e6 ? "Micro ($50mln to $300mln)" : "Nano (under $50mln)"; }
-  function key(r){ return grp === "sector" ? r.sec || "Other" : grp === "industry" ? r.ind || "Other" : grp === "cap" ? capClass(r.mcap_usd || 0) : r.x; }
+  var F = window.FV, T = F.T, E = F.esc, KO = F.KO, $ = function(s){ return document.querySelector(s); };
+  var SECTORS = ["Basic Materials","Communication Services","Consumer Cyclical","Consumer Defensive","Energy","Financial","Healthcare","Industrials","Real Estate","Technology","Utilities"];
+  var SK = {"Basic Materials":"소재","Communication Services":"커뮤니케이션","Consumer Cyclical":"경기소비재","Consumer Defensive":"필수소비재","Energy":"에너지","Financial":"금융","Healthcare":"헬스케어","Industrials":"산업재","Real Estate":"부동산","Technology":"기술","Utilities":"유틸리티"};
+  function slug(s){ return String(s).toLowerCase().replace(/[^a-z]/g, ""); }
+  // Same menus as finviz.com/groups; the country group becomes the exchange (every stock here is Korean)
+  var GROUPS = [["sector", "", "Sector", "섹터"], ["industry", "", "Industry", "업종"]].concat(SECTORS.map(function(s){ return ["industry", slug(s), "Industry (" + s + ")", "업종 (" + SK[s] + ")"]; }))
+    .concat([["exchange", "", "Exchange (KOSPI, KOSDAQ)", "시장 (코스피, 코스닥)"], ["capitalization", "", "Capitalization", "시가총액 규모"]]);
+  var VIEWS = [["110","Overview","개요"],["120","Valuation","밸류에이션"],["160","Financial","재무"],["140","Performance","수익률"],["150","Custom","사용자 지정"],["210","Performance Chart","수익률 차트"],["310","Spectrum","스펙트럼"],["410","Charts","차트"],["510","Maps","지도"]];
+  // [url key, field, menu label, menu label ko, column header, column header ko]
+  var ORD = [["name","name","Name","이름","Name","이름"],["marketcap","mcap","Market Capitalization","시가총액","Market Cap","시가총액"],["pe","pe","Price/Earnings","PER","P/E","PER"],
+    ["forwardpe","fpe","Forward Price/Earnings","예상 PER","Fwd P/E","예상 PER"],["peg","peg","PEG (Price/Earnings/Growth)","PEG","PEG","PEG"],["ps","ps","Price/Sales","PSR","P/S","PSR"],["pb","pb","Price/Book","PBR","P/B","PBR"],
+    ["pc","pc","Price/Cash","주가/현금","P/C","주가/현금"],["pfcf","pfcf","Price/Free Cash Flow","주가/잉여현금흐름","P/FCF","P/FCF"],["enterprisevalue","ev","Enterprise Value","기업가치","EV","기업가치"],
+    ["evebitda","evebitda","EV/EBITDA","EV/EBITDA","EV/EBITDA","EV/EBITDA"],["evsales","evsales","EV/Sales","EV/매출","EV/Sales","EV/매출"],["dividendyield","dy","Dividend Yield","배당수익률","Dividend","배당수익률"],
+    ["eps3years","eps3","EPS growth past 3 years","EPS 성장률 3년","EPS past 3Y","EPS 3년"],["eps5years","eps5","EPS growth past 5 years","EPS 성장률 5년","EPS past 5Y","EPS 5년"],["estltgrowth","epsn","EPS growth next 5 years","EPS 성장률 향후 5년","EPS next 5Y","EPS 향후 5년"],
+    ["sales3years","s3","Sales growth past 3 years","매출 성장률 3년","Sales past 3Y","매출 3년"],["sales5years","s5","Sales growth past 5 years","매출 성장률 5년","Sales past 5Y","매출 5년"],["shortinterestshare","short","Short Interest Share","공매도 비중","Float Short","공매도 비중"],
+    ["roa","roa","Return on Assets","ROA","ROA","ROA"],["roe","roe","Return on Equity","ROE","ROE","ROE"],["roi","roic","Return on Invested Capital","ROIC","ROIC","ROIC"],
+    ["curratio","cur","Current Ratio","유동비율","Curr R","유동비율"],["quickratio","qr","Quick Ratio","당좌비율","Quick R","당좌비율"],["ltdebteq","ltde","LT Debt/Equity","장기부채/자본","LTDebt/Eq","장기부채/자본"],["debteq","de","Total Debt/Equity","부채/자본","Debt/Eq","부채/자본"],
+    ["grossmargin","gm","Gross Margin","매출총이익률","Gross M","매출총이익률"],["opermargin","om","Operating Margin","영업이익률","Oper M","영업이익률"],["netmargin","nm","Net Profit Margin","순이익률","Profit M","순이익률"],
+    ["recom","rec","Analyst Recommendation","투자의견","Recom","투자의견"],["perf1w","pw","Performance (Week)","수익률 (1주)","Perf Week","1주"],["perf4w","pm","Performance (Month)","수익률 (1개월)","Perf Month","1개월"],
+    ["perf13w","pq","Performance (Quarter)","수익률 (3개월)","Perf Quart","3개월"],["perf26w","ph","Performance (Half Year)","수익률 (6개월)","Perf Half","6개월"],["perf52w","py","Performance (Year)","수익률 (1년)","Perf Year","1년"],
+    ["perfytd","pytd","Performance (Year To Date)","수익률 (연초 이후)","Perf YTD","연초 이후"],["averagevolume","avgvol","Average Volume (3 Month)","평균 거래량 (3개월)","Avg Volume","평균 거래량"],
+    ["relativevolume","relvol","Relative Volume","상대 거래량","Rel Volume","상대 거래량"],["change","chg","Change %","등락률","Change %","등락률"],["volume","vol","Volume","거래량","Volume","거래량"],
+    ["count","n","Number of Stocks","종목 수","Stocks","종목 수"],["employees","emp","Employees","임직원 수","Employees","임직원 수"]];
+  var BYF = {}, BYK = {}; ORD.forEach(function(o){ BYF[o[1]] = o; BYK[o[0]] = o; });
+  var COLS = {"110":["n","mcap","dy","pe","fpe","peg","ltde","de","short","rec","chg","vol"], "120":["mcap","pe","fpe","peg","ps","pb","pc","pfcf","eps5","epsn","s5","chg","vol"],
+    "160":["mcap","roa","roe","roic","cur","qr","ltde","de","gm","om","nm","chg","vol"], "140":["pw","pm","pq","ph","py","pytd","avgvol","relvol","chg","vol"], "150":["mcap","pe","dy","avgvol","chg","vol","n"]};
+  var PCT = {dy:1,eps3:1,eps5:1,epsn:1,s3:1,s5:1,short:1,roa:1,roe:1,roic:1,gm:1,om:1,nm:1,pw:1,pm:1,pq:1,ph:1,py:1,pytd:1,chg:1};
+  var COLORED = {pw:1,pm:1,pq:1,ph:1,py:1,pytd:1,chg:1};
+
+  var P = new URLSearchParams(location.search), grp = P.get("g") || "sector", sg = P.get("sg") || "", view = P.get("v") || "210", o = P.get("o") || "name";
+  if (!VIEWS.some(function(v){ return v[0] === view; })) view = "210";
+  if (!GROUPS.some(function(g){ return g[0] === grp && g[1] === sg; })){ grp = "sector"; sg = ""; }
+  var desc = o.charAt(0) === "-", okey = o.replace(/^-/, ""); if (!BYK[okey]){ okey = "name"; desc = false; }
+  var ROWS = [], META = {};
+
+  function url(p){
+    var g = p.g != null ? p.g : grp, s = p.sg != null ? p.sg : sg, v = p.v || view, k = p.o != null ? p.o : (desc ? "-" : "") + okey;
+    return location.pathname + "?g=" + g + (s ? "&sg=" + s : "") + "&v=" + v + "&o=" + k;
+  }
+  function capClass(u){ return u >= 200e9 ? "Mega" : u >= 10e9 ? "Large" : u >= 2e9 ? "Mid" : u >= 300e6 ? "Small" : u >= 50e6 ? "Micro" : "Nano"; }
+  var CAPNAME = {Mega:["Mega ($200bln and more)","초대형 (2천억 달러 이상)"],Large:["Large ($10bln to $200bln)","대형 (100억~2천억 달러)"],Mid:["Mid ($2bln to $10bln)","중형 (20억~100억 달러)"],
+    Small:["Small ($300mln to $2bln)","소형 (3억~20억 달러)"],Micro:["Micro ($50mln to $300mln)","초소형 (5천만~3억 달러)"],Nano:["Nano (under $50mln)","나노 (5천만 달러 미만)"]};
+  function keyOf(r){
+    if (grp === "sector") return r.sec || "Other";
+    if (grp === "industry") return r.ind || "Other";
+    if (grp === "exchange") return r.x;
+    return capClass(r.mcap_usd || 0);
+  }
+  function label(k){
+    if (grp === "sector") return KO ? SK[k] || k : k;
+    if (grp === "industry"){ var r = IND[k]; return KO && r && r.indk ? r.indk : k; }
+    if (grp === "capitalization") return T(CAPNAME[k][0], CAPNAME[k][1]);
+    return KO ? (k === "KOSPI" ? "코스피" : "코스닥") : k;
+  }
+  function link(k){
+    if (grp === "sector") return "screener.html?sec=" + encodeURIComponent(k);
+    if (grp === "industry") return "screener.html?ind=" + encodeURIComponent(k);
+    if (grp === "exchange") return "screener.html?f=exch_" + (k === "KOSPI" ? 0 : 1);
+    return "screener.html";
+  }
+  var IND = {};
+  // Group figures. Ratios add up the parts (P/E = all market caps / all earnings), as finviz.com does; rates without a base are market cap weighted
   function agg(){
     var G = {};
     ROWS.forEach(function(r){
       if (!r.mcap) return;
-      var k = key(r), g = G[k] = G[k] || {name: k, n: 0, mcap: 0, usd: 0, ni: 0, sales: 0, eq: 0, vol: 0, av: 0, w: {}};
-      g.n++; g.mcap += r.mcap; g.usd += r.mcap_usd || 0; g.vol += r.vol || 0; g.av += r.avgvol || 0;
-      if (r.ni != null) g.ni += r.ni; if (r.sales != null) g.sales += r.sales; if (r.eq != null) g.eq += r.eq;
-      ["chg","pw","pm","pq","ph","py","pytd","dy"].forEach(function(f){ var v = r[f] != null ? r[f] : (f === "dy" ? 0 : null); if (v == null || (f === "dy" && v > 30)) return; var w = g.w[f] = g.w[f] || [0, 0]; w[0] += v * r.mcap; w[1] += r.mcap; });
+      if (grp === "industry" && sg && slug(r.sec || "") !== sg) return;
+      var k = keyOf(r);
+      var g = G[k] = G[k] || {k: k, n: 0, mc: 0, usd: 0, vol: 0, av: 0, s: {}, w: {}};
+      g.n++; g.mc += r.mcap; g.usd += r.mcap_usd || 0; g.vol += r.vol || 0; g.av += r.avgvol || 0;
+      function add(name, num, den){ if (num == null || den == null || isNaN(num) || isNaN(den)) return; var a = g.s[name] = g.s[name] || [0, 0]; a[0] += num; a[1] += den; }
+      function wt(f, lim){ var v = r[f]; if (v == null || isNaN(v) || (lim && Math.abs(v) > lim)) return; var a = g.w[f] = g.w[f] || [0, 0]; a[0] += v * r.mcap; a[1] += r.mcap; }
+      add("pe", r.mcap, r.ni); add("ps", r.mcap, r.sales); add("pb", r.mcap, r.eq); add("roe", r.ni, r.eq);
+      add("om", r.op, r.sales); add("nm", r.ni, r.sales);
+      if (r.gm != null && r.sales) add("gm", r.gm * r.sales / 100, r.sales);
+      if (r.pc > 0) add("pc", r.mcap, r.mcap / r.pc);
+      if (r.pfcf > 0) add("pfcf", r.mcap, r.mcap / r.pfcf);
+      if (r.roa && r.ni) add("roa", r.ni, r.ni / (r.roa / 100));
+      if (r.de != null && r.eq > 0) add("de", r.de * r.eq, r.eq);
+      if (r.ltde != null && r.eq > 0) add("ltde", r.ltde * r.eq, r.eq);
+      if (r.evsales > 0 && r.sales){ var ev = r.evsales * r.sales; add("evsales", ev, r.sales); add("ev", ev, 1); if (r.evebitda > 0) add("evebitda", ev, ev / r.evebitda); }
+      wt("dy", 30); ["eps3","eps5","s3","s5"].forEach(function(f){ wt(f, 500); }); ["roic","cur","qr","rec","chg","pw","pm","pq","ph","py","pytd"].forEach(function(f){ wt(f); });
     });
     return Object.keys(G).map(function(k){
-      var g = G[k], o = {name: g.name, n: g.n, mcap: g.usd, vol: g.vol, avgvol: g.av, relvol: g.av ? g.vol / g.av : null,
-        pe: g.ni > 0 ? g.mcap / g.ni : null, ps: g.sales > 0 ? g.mcap / g.sales : null, pb: g.eq > 0 ? g.mcap / g.eq : null, roe: g.eq > 0 ? g.ni / g.eq * 100 : null};
-      Object.keys(g.w).forEach(function(f){ o[f] = g.w[f][1] ? g.w[f][0] / g.w[f][1] : null; });
-      return o;
+      var g = G[k], d = {k: k, name: label(k), n: g.n, mcap: g.usd, vol: g.vol, avgvol: g.av, relvol: g.av ? g.vol / g.av : null, ev: g.s.ev ? g.s.ev[0] / (g.mc / (g.usd || 1)) : null};
+      ["pe","ps","pb","pc","pfcf","evsales","evebitda","de","ltde"].forEach(function(f){ var a = g.s[f]; d[f] = a && a[1] > 0 ? a[0] / a[1] : null; });
+      ["roe","om","nm","gm","roa"].forEach(function(f){ var a = g.s[f]; d[f] = a && a[1] > 0 ? a[0] / a[1] * 100 : null; });
+      Object.keys(g.w).forEach(function(f){ d[f] = g.w[f][1] ? g.w[f][0] / g.w[f][1] : null; });
+      return d;
     });
   }
-  function fmt(k, v){
-    if (k === "name") return E(v);
+  function fmt(f, v){
     if (v == null || isNaN(v)) return "-";
-    if (k === "n") return v.toLocaleString("en-US");
-    if (k === "mcap") return v >= 1e12 ? (v / 1e12).toFixed(2) + "T" : (v / 1e9).toFixed(2) + "B";
-    if (k === "vol" || k === "avgvol") return F.vol(v);
-    if (k === "pe" || k === "ps" || k === "pb" || k === "relvol") return v.toFixed(2);
-    return '<span class="' + (k === "dy" || k === "roe" ? "" : F.cls(v)) + '">' + v.toFixed(2) + "%</span>";
+    if (f === "n") return Math.round(v).toLocaleString("en-US");
+    if (f === "mcap" || f === "ev") return (v / 1e9).toFixed(2) + "B";
+    if (f === "vol" || f === "avgvol") return F.vol(v);
+    if (PCT[f]) return COLORED[f] ? '<span class="' + F.cls(v) + '">' + v.toFixed(2) + '%</span>' : v.toFixed(2) + "%";
+    return v.toFixed(2);
   }
+  function sorted(data){
+    var f = BYK[okey][1];
+    return data.sort(function(a, b){
+      if (f === "name") return desc ? String(b.name).localeCompare(a.name) : String(a.name).localeCompare(b.name);
+      var x = a[f], y = b[f];
+      if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+      return desc ? y - x : x - y;
+    });
+  }
+
   function controls(){
     $("#lg").textContent = T("Group", "그룹"); $("#lo").textContent = T("Order By", "정렬");
-    $("#grp").innerHTML = GRP.map(function(g){ return '<option value="' + g[0] + '">' + T(g[1], g[2]) + '</option>'; }).join(""); $("#grp").value = grp;
-    var cols = VIEW[tab] || VIEW.perf;
-    $("#ord").innerHTML = cols.map(function(c){ return '<option value="' + c + '">' + T(COL[c][0], COL[c][1]) + '</option>'; }).join("");
-    if (cols.indexOf(ord) < 0) ord = "name"; $("#ord").value = ord;
-    $("#dir").innerHTML = '<option value="asc">' + T("Ascending", "오름차순") + '</option><option value="desc">' + T("Descending", "내림차순") + '</option>'; $("#dir").value = dir;
-    $("#tabs").innerHTML = TABS.map(function(t){ return '<button data-v="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + T(t[1], t[2]) + '</button>'; }).join("");
+    $("#grp").innerHTML = GROUPS.map(function(g, i){ return '<option value="' + i + '"' + (g[0] === grp && g[1] === sg ? " selected" : "") + '>' + E(T(g[2], g[3])) + '</option>'; }).join("");
+    $("#ord").innerHTML = ORD.map(function(x){ return '<option value="' + x[0] + '"' + (x[0] === okey ? " selected" : "") + '>' + E(T(x[2], x[3])) + '</option>'; }).join("");
+    $("#dir").innerHTML = '<option value="asc"' + (desc ? "" : " selected") + '>' + T("Ascending", "오름차순") + '</option><option value="desc"' + (desc ? " selected" : "") + '>' + T("Descending", "내림차순") + '</option>';
+    $("#tabs").innerHTML = VIEWS.map(function(v){ return '<a href="' + url({v: v[0]}) + '"' + (v[0] === view ? ' class="on" aria-current="page"' : '') + '>' + T(v[1], v[2]) + '</a>'; }).join("");
+    $("#grp").onchange = function(){ var g = GROUPS[+this.value]; location.href = url({g: g[0], sg: g[1]}); };
+    $("#ord").onchange = function(){ location.href = url({o: (desc ? "-" : "") + this.value}); };
+    $("#dir").onchange = function(){ location.href = url({o: (this.value === "desc" ? "-" : "") + okey}); };
   }
+
+  function table(data){
+    var cols = COLS[view];
+    var h = '<table class="gt"><thead><tr><th data-o="name">' + T("No.", "번호") + '</th>' + ["name"].concat(cols).map(function(f){
+      var x = BYF[f], on = x[0] === okey;
+      return '<th data-o="' + x[0] + '"' + (on ? ' class="on"' : '') + '>' + T(x[4], x[5]) + (on ? (desc ? " &#9660;" : " &#9650;") : "") + '</th>';
+    }).join("") + '</tr></thead><tbody>';
+    sorted(data).forEach(function(d, i){
+      h += '<tr><td>' + (i + 1) + '</td><td><a href="' + link(d.k) + '">' + E(d.name) + '</a></td>' + cols.map(function(f){ return '<td>' + fmt(f, d[f]) + '</td>'; }).join("") + '</tr>';
+    });
+    $("#view").innerHTML = h + '</tbody></table>';
+    [].forEach.call(document.querySelectorAll("table.gt th[data-o]"), function(th){
+      th.onclick = function(){ var k = th.getAttribute("data-o"); location.href = url({o: k === okey ? (desc ? "" : "-") + k : (k === "name" ? "" : "-") + k}); };
+    });
+  }
+
+  // Performance Chart: horizontal bars as on finviz.com. Bars start at 0 and grow right for gains and losses alike, sorted from best to worst
+  var PERIODS = [["chg","1 Day Performance","1일 수익률",0.5],["pw","1 Week Performance","1주 수익률",0.85],["pm","1 Month Performance","1개월 수익률",1.67],["pq","3 Month Performance","3개월 수익률",3.33],
+    ["ph","Half year Performance","6개월 수익률",8.3],["py","1 Year Performance","1년 수익률",10],["pytd","Year to Date Performance","연초 이후 수익률",10]];
+  // Bar colors: the finviz.com map scale; one step equals the period's divisor (0.5% a day, 10% a year), as measured on finviz.com
+  function barColor(v, div){ return FVMap.color(v / div, 3); }
+  function niceStep(mx){
+    var steps = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
+    for (var i = 0; i < steps.length; i++) if (Math.ceil(mx / steps[i] - 1e-9) <= 8) return steps[i];
+    return 1000;
+  }
+  function perfChart(data){
+    var html = '<div class="pgrid"><div></div><div>';
+    PERIODS.forEach(function(p){
+      var list = data.filter(function(d){ return d[p[0]] != null; }).sort(function(a, b){ return b[p[0]] - a[p[0]]; });
+      if (!list.length) return;
+      var mx = Math.max.apply(null, list.map(function(d){ return Math.abs(d[p[0]]); }).concat([0.01])), step = niceStep(mx), top = Math.ceil(mx / step - 1e-9) * step;
+      var H = list.length * 17 - 1, W = 576;
+      html += '<div class="pcb"><div class="fbc"><h1>' + T(p[1], p[2]) + '</h1><div class="pa" style="height:' + (H + 22) + 'px">';
+      for (var t = 0; t <= top + 1e-9; t += step){
+        var x = 100 + Math.round(t / top * W), lab = (Math.round(t * 100) / 100) + "%";
+        html += '<div class="tk" style="left:' + x + 'px;height:' + H + 'px"><span style="top:' + H + 'px">' + lab + '</span></div>';
+      }
+      html += '<div class="tp" style="top:-2px"></div><div class="bt" style="top:' + (H + 1) + 'px"></div>';
+      list.forEach(function(d, i){
+        var v = d[p[0]], w = Math.max(1, Math.round(Math.abs(v) / top * W));
+        html += '<div class="rc" style="top:' + (1 + i * 17) + 'px;width:' + w + 'px;background:' + barColor(v, p[3]) + '"><div class="vl"><span>' + (v > 0 ? "+" : "") + '</span><span>' + v.toFixed(2) + '</span></div><a class="lb" href="' + link(d.k) + '">' + E(d.name) + '</a></div>';
+      });
+      html += '</div><br><br></div></div>';
+    });
+    html += '</div><div class="pcr"><div class="ad" data-ad="rect" hidden></div></div></div>';
+    $("#view").innerHTML = html;
+  }
+
+  // Spectrum: one strip per group, its stocks from worst to best day, width by market cap
+  function spectrum(){
+    var groups = {}, order = [];
+    ROWS.forEach(function(r){ if (!r.mcap || r.chg == null) return; if (grp === "industry" && sg && slug(r.sec || "") !== sg) return; var k = keyOf(r); if (!groups[k]){ groups[k] = []; order.push(k); } groups[k].push(r); });
+    order = sorted(order.map(function(k){ return {k: k, name: label(k), n: groups[k].length}; })).map(function(x){ return x.k; });
+    var LW = 170, W = 950, RH = 16, top = 34, H = top + order.length * RH + 12;
+    var cv = document.createElement("canvas"), dpr = window.devicePixelRatio || 1;
+    cv.style.width = W + "px"; cv.style.height = H + "px"; cv.width = W * dpr; cv.height = H * dpr;
+    var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = "#30343f"; g.fillRect(0, 0, W, H);
+    g.font = "600 15px 'IBM Plex Sans', sans-serif"; g.fillStyle = "#6b7080"; g.textBaseline = "alphabetic"; g.textAlign = "left";
+    g.fillText(T("1 DAY PERFORMANCE SPECTRUM", "1일 수익률 스펙트럼"), 26, 24);
+    g.font = "600 10px 'IBM Plex Sans', sans-serif"; g.fillStyle = "#c3c6d0"; g.textAlign = "center";
+    if (META.asof) g.fillText(META.asof.replace(/-/g, "."), W / 2, 22);
+    g.textAlign = "right"; g.fillStyle = "#57aefb"; g.fillText("koreanstocks.net", W - 26, 22);
+    function col(v){
+      var a = Math.max(-1, Math.min(1, v / 3)), s = Math.abs(a);
+      return a >= 0 ? "rgb(" + Math.round(20 * (1 - s)) + "," + Math.round(20 + 235 * s) + "," + Math.round(20 * (1 - s)) + ")" : "rgb(" + Math.round(20 + 235 * s) + "," + Math.round(20 * (1 - s)) + "," + Math.round(20 * (1 - s)) + ")";
+    }
+    order.forEach(function(k, i){
+      var y = top + i * RH, list = groups[k].slice().sort(function(a, b){ return a.chg - b.chg; });
+      var tot = 0; list.forEach(function(r){ tot += Math.sqrt(r.mcap); });
+      g.font = "400 12px 'IBM Plex Sans', sans-serif"; g.fillStyle = "#e6e7eb"; g.textAlign = "right"; g.textBaseline = "middle";
+      var nm = label(k); while (nm.length > 3 && g.measureText(nm).width > LW - 30) nm = nm.slice(0, -1);
+      g.fillText(nm, LW - 4, y + RH / 2);
+      var x = LW, PW = W - LW - 20;
+      list.forEach(function(r){
+        var w = Math.sqrt(r.mcap) / tot * PW;
+        g.fillStyle = col(r.chg); g.fillRect(x, y + 1, w + 0.6, RH - 2);
+        if (w > 34){ g.font = "600 8px 'IBM Plex Sans', sans-serif"; g.fillStyle = "#fff"; g.textAlign = "center"; g.fillText(r.t, x + w / 2, y + RH / 2 + .5); }
+        x += w;
+      });
+    });
+    var box = document.createElement("div"); box.className = "spw"; box.appendChild(cv);
+    $("#view").innerHTML = ""; $("#view").appendChild(box);
+    cv.style.cursor = "default";
+  }
+
+  // Charts: a year of group performance (market cap weighted daily returns chained), 50 day average and volume, from groups_hist.json
+  function charts(data){
+    $("#view").innerHTML = '<div class="empty">' + T("Loading charts", "차트 불러오는 중") + '</div>';
+    fetch("groups_hist.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(Hd){
+      var list = sorted(data), pre = grp === "sector" ? "sec:" : grp === "industry" ? "ind:" : null;
+      if (!pre){ $("#view").innerHTML = '<div class="empty">' + T("Charts are available for sectors and industries.", "차트는 섹터와 업종에서만 볼 수 있습니다.") + '</div>'; return; }
+      var html = '<div class="chw">';
+      list.forEach(function(d, i){ if (Hd.g[pre + d.k]) html += '<a href="' + link(d.k) + '"><canvas id="gc' + i + '"></canvas></a>'; });
+      $("#view").innerHTML = html + '</div>';
+      list.forEach(function(d, i){ var s = Hd.g[pre + d.k]; if (s) drawGroup($("#gc" + i), d, Hd.d, s); });
+    }).catch(function(){ $("#view").innerHTML = '<div class="empty">' + T("Group charts are built with the next data update.", "그룹 차트는 다음 데이터 갱신 때 만들어집니다.") + '</div>'; });
+  }
+  function drawGroup(cv, d, days, s){
+    var dpr = window.devicePixelRatio || 1, W = 859, H = 290; cv.width = W * dpr; cv.height = H * dpr;
+    var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = "#22262f"; g.fillRect(0, 0, W, H);
+    var p = s.p, n = p.length, L = 40, R = 800, Y0 = 44, Y1 = 214, V0 = 222, V1 = 262;
+    var lvl = p.map(function(x){ return 100 + x; }), sma = lvl.map(function(_, i){ if (i < 49) return null; var t = 0; for (var k = i - 49; k <= i; k++) t += lvl[k]; return t / 50 - 100; });
+    var all = p.concat(sma.filter(function(x){ return x != null; })), mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
+    var step = niceStep((mx - mn) / 1.2 || 1); var lo = Math.floor(mn / step) * step, hi = Math.ceil(mx / step) * step; if (hi === lo) hi = lo + step;
+    var X = function(i){ return L + (R - L) * i / Math.max(1, n - 1); }, Y = function(v){ return Y1 - (v - lo) / (hi - lo) * (Y1 - Y0); };
+    g.font = "600 15px 'IBM Plex Sans', sans-serif"; g.fillStyle = "#c3c6d0"; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText(d.name, L, 20);
+    var lastS = sma[n - 1];
+    g.font = "500 10px 'IBM Plex Sans', sans-serif"; g.fillStyle = "#ff9800"; g.fillText("SMA 50  " + (lastS == null ? "-" : (100 + lastS).toFixed(2)), L, 34);
+    var dl = days[n - 1] || ""; g.fillStyle = "#868ea5"; g.textAlign = "right";
+    g.fillText(dl ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+dl.slice(5, 7) - 1] + " " + (+dl.slice(8, 10)) : "", 560, 20);
+    g.fillText(T("Volume ", "거래량 ") + F.vol(s.v[n - 1]), 660, 20);
+    var dc = d.chg; g.fillStyle = dc > 0 ? "#34c062" : dc < 0 ? "#fb5057" : "#c3c6d0"; g.font = "600 11px 'IBM Plex Sans', sans-serif"; g.fillText(dc == null ? "" : (dc > 0 ? "+" : "") + dc.toFixed(2) + "%", 730, 20);
+    g.fillStyle = "#57aefb"; g.font = "500 9px 'IBM Plex Sans', sans-serif"; g.fillText("koreanstocks", W - 8, 20);
+    // grid and right axis
+    g.font = "500 9px 'IBM Plex Sans', sans-serif"; g.textAlign = "left"; g.textBaseline = "middle";
+    for (var v = lo; v <= hi + 1e-9; v += step){
+      var y = Math.round(Y(v)) + .5; g.strokeStyle = v === 0 ? "#4c5263" : "#2c303b"; g.setLineDash(v === 0 ? [3, 3] : []); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke();
+      g.fillStyle = "#868ea5"; g.fillText((Math.round(v * 10) / 10) + "%", R + 8, y);
+    }
+    g.setLineDash([]);
+    g.save(); g.translate(14, (Y0 + Y1) / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.fillStyle = "#676f85"; g.font = "500 8px 'IBM Plex Sans', sans-serif"; g.fillText(T("YEAR PERFORMANCE %", "1년 수익률 %"), 0, 0); g.restore();
+    // month labels
+    g.fillStyle = "#868ea5"; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.font = "500 9px 'IBM Plex Sans', sans-serif";
+    var lastM = "";
+    days.forEach(function(dd, i){ var m = dd.slice(5, 7); if (m !== lastM && i > 2){ g.fillText(m === "01" ? dd.slice(0, 4) : ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1], X(i), H - 8); g.strokeStyle = "#2c303b"; g.beginPath(); g.moveTo(Math.round(X(i)) + .5, Y0); g.lineTo(Math.round(X(i)) + .5, V1); g.stroke(); } lastM = m; });
+    // volume
+    var vm = Math.max.apply(null, s.v.concat([1]));
+    s.v.forEach(function(vv, i){ var up = i === 0 || p[i] >= p[i - 1]; g.fillStyle = up ? "rgba(52,192,98,.55)" : "rgba(251,80,87,.55)"; var h = vv / vm * (V1 - V0); g.fillRect(X(i) - 1, V1 - h, Math.max(1, (R - L) / n - .5), h); });
+    // area and line
+    var gr = g.createLinearGradient(0, Y0, 0, Y1); gr.addColorStop(0, "rgba(76,141,222,.35)"); gr.addColorStop(1, "rgba(76,141,222,0)");
+    g.beginPath(); g.moveTo(X(0), Y(Math.max(lo, Math.min(hi, 0)))); p.forEach(function(v, i){ g.lineTo(X(i), Y(v)); }); g.lineTo(X(n - 1), Y(Math.max(lo, Math.min(hi, 0)))); g.closePath(); g.fillStyle = gr; g.fill();
+    g.beginPath(); p.forEach(function(v, i){ i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); }); g.strokeStyle = "#4c8dde"; g.lineWidth = 1.5; g.stroke();
+    g.beginPath(); var st = false; sma.forEach(function(v, i){ if (v == null) return; st ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); st = true; }); g.strokeStyle = "#ff9800"; g.lineWidth = 1; g.stroke();
+    // last value tag
+    var lv = p[n - 1], ly = Y(lv); g.fillStyle = "#ffd500"; g.fillRect(R + 2, ly - 7, 46, 14); g.fillStyle = "#000"; g.font = "600 9px 'IBM Plex Sans', sans-serif"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(lv.toFixed(2) + "%", R + 5, ly);
+  }
+
+  // Maps: groups as tiles sized by market cap (or equally), colored by the chosen period
+  function maps(data){
+    var by = "mcap", per = "chg";
+    var PER = [["chg","1-Day Performance","1일 수익률",3],["pw","1-Week Performance","1주 수익률",5],["pm","1-Month Performance","1개월 수익률",10],["pq","3-Month Performance","3개월 수익률",15],["ph","6-Month Performance","6개월 수익률",20],["py","1-Year Performance","1년 수익률",30],["pytd","Year To Date Performance","연초 이후 수익률",30]];
+    var html = '<div class="mpw"><div class="mps"><h5>' + T("Size by", "크기 기준") + '</h5><div class="sz"><button data-b="mcap" class="on">' + T("Market", "시가총액") + '</button><button data-b="eq">' + T("Equal", "동일") + '</button></div>' +
+      '<h5>' + T("Data type", "데이터") + '</h5><select id="mper">' + PER.map(function(p){ return '<option value="' + p[0] + '">' + T(p[1], p[2]) + '</option>'; }).join("") + '</select><ul id="mlist"></ul></div>' +
+      '<div class="mpm"><canvas id="gmap"></canvas><div class="mpl">' + [-3, -2, -1, 0, 1, 2, 3].map(function(v){ return '<span style="background:' + FVMap.color(v, 3) + '">' + (v > 0 ? "+" : "") + v + '%</span>'; }).join("") + '</div></div></div>';
+    $("#view").innerHTML = html;
+    var cv = $("#gmap"); cv.style.height = Math.max(420, Math.min(720, window.innerHeight - cv.getBoundingClientRect().top - 60)) + "px";
+    var hm = new FVMap.Heatmap(cv, {label: 14, click: function(r){ location.href = link(r.t); }});
+    function items(){
+      return data.filter(function(d){ return d.mcap; }).map(function(d){
+        var secName = grp === "industry" ? (IND[d.k] && IND[d.k].sec || "Other") : T(GROUPS.filter(function(g){ return g[0] === grp && g[1] === sg; })[0][2], GROUPS.filter(function(g){ return g[0] === grp && g[1] === sg; })[0][3]);
+        return {t: d.k, name: d.name, ko: d.name, sec: grp === "industry" ? (KO ? SK[secName] || secName : secName) : secName, ind: d.name, mcap: by === "eq" ? 1 : d.mcap, chg: d[per], price: null};
+      });
+    }
+    function draw(){ var sc = PER.filter(function(p){ return p[0] === per; })[0][3]; hm.set(items(), "chg", sc); $("#mlist").innerHTML = sorted(data.slice()).map(function(d){ return '<li data-k="' + E(d.k) + '">' + E(d.name) + '</li>'; }).join(""); }
+    [].forEach.call(document.querySelectorAll(".mps .sz button"), function(b){ b.onclick = function(){ by = b.getAttribute("data-b"); [].forEach.call(document.querySelectorAll(".mps .sz button"), function(x){ x.classList.toggle("on", x === b); }); draw(); }; });
+    $("#mper").onchange = function(){ per = this.value; draw(); };
+    $("#mlist").onclick = function(e){ var li = e.target.closest("li"); if (li) location.href = link(li.getAttribute("data-k")); };
+    window.addEventListener("resize", function(){ hm.layout(); hm.paint(); });
+    draw();
+  }
+
   function render(){
     controls();
     var data = agg();
-    var q = new URLSearchParams(); if (grp !== "sector") q.set("g", grp); if (tab !== "ov") q.set("v", tab); if (ord !== "name") q.set("o", ord); if (dir !== "asc") q.set("d", dir);
-    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
-    if (tab === "chart"){
-      $("#tbl").innerHTML = ""; $("#tbl").style.display = "none"; $("#charts").style.display = "";
-      var PC = [["chg","1 Day Performance","1일 수익률"],["pw","1 Week Performance","1주 수익률"],["pm","1 Month Performance","1개월 수익률"],["pq","3 Month Performance","3개월 수익률"],["ph","6 Month Performance","6개월 수익률"],["py","1 Year Performance","1년 수익률"],["pytd","Year to Date Performance","연초 이후 수익률"]];
-      $("#charts").innerHTML = PC.map(function(p, i){ return '<div class="pc"><h3>' + T(p[1], p[2]) + '</h3><canvas id="pc' + i + '"></canvas></div>'; }).join("");
-      PC.forEach(function(p, i){ bars($("#pc" + i), data.filter(function(d){ return d[p[0]] != null; }).sort(function(a, b){ return b[p[0]] - a[p[0]]; }), p[0]); });
-      return;
-    }
-    $("#tbl").style.display = ""; $("#charts").style.display = "none";
-    var cols = VIEW[tab];
-    data.sort(function(a, b){ var x = a[ord], y = b[ord]; if (ord === "name") return dir === "asc" ? String(x).localeCompare(y) : String(y).localeCompare(x); x = x == null ? -Infinity : x; y = y == null ? -Infinity : y; return dir === "asc" ? x - y : y - x; });
-    var h = '<thead><tr><th class="r" style="width:40px">' + T("No.", "번호") + '</th>' + cols.map(function(c){ return '<th data-c="' + c + '" class="' + (COL[c][2] === "l" ? "" : "r") + (c === ord ? " on" : "") + '">' + T(COL[c][0], COL[c][1]) + (c === ord ? (dir === "asc" ? " &#9650;" : " &#9660;") : "") + '</th>'; }).join("") + '</tr></thead><tbody>';
-    data.forEach(function(d, i){
-      var link = grp === "sector" ? "screener.html?f=" : "";
-      h += '<tr><td class="r">' + (i + 1) + '</td>' + cols.map(function(c){ return '<td class="' + (COL[c][2] === "l" ? "" : "r") + '">' + (c === "name" ? '<span style="color:var(--link)">' + fmt(c, d[c]) + '</span>' : fmt(c, d[c])) + '</td>'; }).join("") + '</tr>';
-    });
-    $("#tbl").innerHTML = h + '</tbody>';
+    if (!data.length){ $("#view").innerHTML = '<div class="empty">' + T("No stocks in this group.", "이 그룹에 종목이 없습니다.") + '</div>'; return; }
+    if (COLS[view]) table(data);
+    else if (view === "210") perfChart(data);
+    else if (view === "310") spectrum();
+    else if (view === "410") charts(data);
+    else maps(data);
+    if (window.KS_ADFILL) window.KS_ADFILL();   // ad boxes drawn after page load
   }
-  function bars(cv, data, k){
-    var dpr = window.devicePixelRatio || 1, rowH = 15, W = 640, LW = 0, H;
-    var g0 = cv.getContext("2d"); g0.font = "400 12px 'IBM Plex Sans', sans-serif";
-    data.forEach(function(d){ LW = Math.max(LW, g0.measureText(d.name).width); }); LW = Math.min(LW, 260) + 8;
-    H = data.length * rowH + 26;
-    cv.style.width = (LW + W + 60) + "px"; cv.style.height = H + "px"; cv.width = (LW + W + 60) * dpr; cv.height = H * dpr;
-    cv.parentNode.style.marginLeft = (-LW) + "px";
-    var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var vals = data.map(function(d){ return d[k]; }), mx = Math.max.apply(null, vals.concat([0])), mn = Math.min.apply(null, vals.concat([0]));
-    var span = (mx - mn) || 1, step = Math.pow(10, Math.floor(Math.log10(span / 5))); var m = span / step; step *= m > 25 ? 5 : m > 10 ? 2 : m < 4 ? .5 : 1;
-    var lo = Math.floor(mn / step) * step, hi = Math.ceil(mx / step) * step, X = function(v){ return LW + 44 + (v - lo) / (hi - lo) * (W - 44); };
-    var scale = Math.max(Math.abs(mx), Math.abs(mn)) || 1;
-    g.strokeStyle = "#353945"; g.fillStyle = "#a3a8b9"; g.font = "400 12px 'IBM Plex Sans', sans-serif"; g.textAlign = "center";
-    for (var v = lo; v <= hi + 1e-9; v += step){ var x = Math.round(X(v)) + .5; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H - 22); g.stroke(); g.fillText((Math.round(v * 100) / 100) + "%", x, H - 6); }
-    data.forEach(function(d, i){
-      var y = i * rowH + 1, v = d[k], x0 = X(0), x1 = X(v);
-      g.fillStyle = FVMap.color(v, scale); g.beginPath();
-      if (g.roundRect) g.roundRect(Math.min(x0, x1), y, Math.max(2, Math.abs(x1 - x0)), rowH - 2, 2); else g.rect(Math.min(x0, x1), y, Math.max(2, Math.abs(x1 - x0)), rowH - 2);
-      g.fill();
-      g.fillStyle = "#c3c6d0"; g.textAlign = "right"; g.font = "400 12px 'IBM Plex Sans', sans-serif"; g.fillText(d.name.length > 40 ? d.name.slice(0, 39) + "." : d.name, LW - 4, y + 11);
-      g.fillStyle = "#f3f3f5"; g.font = "600 11px 'IBM Plex Sans', sans-serif"; g.textAlign = v >= 0 ? "left" : "right";
-      g.fillText((v > 0 ? "+" : "") + v.toFixed(2), v >= 0 ? x1 + 3 : x1 - 3, y + 11);
-    });
-  }
-  $("#grp").onchange = function(){ grp = this.value; render(); };
-  $("#ord").onchange = function(){ ord = this.value; render(); };
-  $("#dir").onchange = function(){ dir = this.value; render(); };
-  $("#tabs").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b){ tab = b.getAttribute("data-v"); render(); } });
-  $("#tbl").addEventListener("click", function(e){ var th = e.target.closest("th[data-c]"); if (!th) return; var c = th.getAttribute("data-c"); if (c === ord) dir = dir === "asc" ? "desc" : "asc"; else { ord = c; dir = c === "name" ? "asc" : "desc"; } render(); });
   fetch("screener.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ return r.json(); }).then(function(S){
-    var f = S.meta.fields;
+    var f = S.meta.fields; META = S.meta;
     ROWS = S.rows.map(function(a){ var o = {}; f.forEach(function(k, i){ o[k] = a[i]; }); return o; }).filter(function(r){ return r.price; });
+    ROWS.forEach(function(r){ if (r.ind && !IND[r.ind]) IND[r.ind] = {sec: r.sec, indk: r.indk}; });
     render();
-  });
+  }).catch(function(){ $("#view").innerHTML = '<div class="empty">' + T("The data could not be loaded.", "데이터를 불러오지 못했습니다.") + '</div>'; });
 })();
 </script>
 </body>

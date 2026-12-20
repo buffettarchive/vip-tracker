@@ -57,7 +57,7 @@
     this.tip = document.createElement("div"); this.tip.className = "hm-tip"; document.body.appendChild(this.tip);
     canvas.addEventListener("mousemove", function(e){ self.hover(e); });
     canvas.addEventListener("mouseleave", function(){ self.tip.style.display = "none"; self.hot = null; self.paint(); });
-    canvas.addEventListener("click", function(e){ var t = self.at(e); if (t) location.href = FV.stock(t.it.t); });
+    canvas.addEventListener("click", function(e){ var t = self.at(e); if (!t) return; if (self.o.click) self.o.click(t.it.r); else location.href = FV.stock(t.it.t); });
   }
   Heatmap.prototype.set = function(rows, key, scale){ this.rows = rows; if (key) this.key = key; this.scale = scale || 3; this.layout(); this.paint(); };
   Heatmap.prototype.val = function(r){ return r[this.key]; };

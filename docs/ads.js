@@ -27,5 +27,6 @@
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     });
   }
+  window.KS_ADFILL = fill;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill); else fill();
 })();
