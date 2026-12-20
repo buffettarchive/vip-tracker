@@ -1,0 +1,138 @@
+<!-- 자동 생성 파일입니다. 수정은 영문 원본에서 하고 build_shell.py를 실행하세요 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>한국 주식 시장 지도 | koreanstocks</title>
+<meta name="description" content="코스피와 코스닥 종목을 업종별로 묶어 시가총액 크기와 등락률 색으로 보여주는 지도입니다." />
+<link rel="canonical" href="https://koreanstocks.net/ko/map.html" />
+<link rel="alternate" hreflang="en" href="https://koreanstocks.net/map.html" />
+<link rel="alternate" hreflang="ko" href="https://koreanstocks.net/ko/map.html" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<meta name="theme-color" content="#353945" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="koreanstocks" />
+<meta property="og:title" content="한국 주식 시장 지도 | koreanstocks" />
+<meta property="og:description" content="코스피와 코스닥 종목을 업종별로 묶어 시가총액 크기와 등락률 색으로 보여주는 지도입니다." />
+<meta property="og:url" content="https://koreanstocks.net/ko/map.html" />
+<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
+  gtag('js', new Date());
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
+</script>
+<base href="/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="fv.css?v=1" />
+<style>
+.mapw{display:grid;grid-template-columns:200px 1fr;gap:0;min-height:calc(100vh - 80px)}
+.side{background:#22262f;border-right:.67px solid var(--bar);padding:16px 12px}
+.side h3{margin:0 0 6px;font-size:10px;line-height:14px;font-weight:600;letter-spacing:.5px;color:var(--mut);text-transform:uppercase}
+.side .grp{background:#2c303b;border-radius:6px;padding:4px;margin-bottom:20px}
+.side a{display:flex;align-items:center;gap:8px;height:28px;padding:0 8px;border-radius:4px;font-size:13px;color:var(--tx);text-decoration:none}
+.side a:hover{background:#353945}
+.side a.on{background:var(--line)}
+.side a .n{margin-left:auto;font-size:11px;color:var(--mut)}
+.main{padding:8px 16px 0}
+.tool{display:flex;align-items:center;gap:12px;height:28px;margin-bottom:8px;font-size:12px;color:#94a3b8}
+.tool .fv-flex{flex:1}
+.tool select{height:24px;border-radius:6px;background:var(--input);color:var(--tx);border:.67px solid var(--line2);font:inherit;font-size:12px;padding:0 6px}
+#hm{width:100%;height:640px}
+.legend{display:flex;justify-content:flex-end;align-items:center;gap:2px;margin-top:10px}
+.legend span{width:50px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff}
+.legend .brand{margin-right:auto;font-weight:700;font-size:20px;letter-spacing:-.8px;color:#fff;width:auto}
+</style>
+</head>
+<body>
+<!--fv:top-->
+<header class="fv-header">
+  <div class="fv-hc">
+    <a class="fv-logo" href="ko/" aria-label="koreanstocks 홈"><b>koreanstocks</b><i>Korean Stock<br>Visualizations</i></a>
+    <div class="fv-search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-1.06 1.06-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+      <input type="text" placeholder="종목 코드, 회사명, 영문명 검색" aria-label="검색" autocomplete="off" spellcheck="false" maxlength="100" />
+      <div class="fv-sr" role="listbox"></div>
+    </div>
+    <div class="fv-flex"></div>
+    <div class="fv-lang"><a href="map.html" data-lang="en">English</a><a class="on" href="ko/map.html" data-lang="ko">한국어</a></div>
+  </div>
+</header>
+<nav class="fv-nav" aria-label="주요 메뉴">
+  <div class="fv-nc">
+    <a class="nl" href="ko/">홈</a>
+    <a class="nl" href="ko/screener.html">스크리너</a>
+    <a class="nl on" href="ko/map.html">지도</a>
+    <a class="nl" href="ko/groups.html">업종</a>
+    <a class="nl" href="ko/insider.html">내부자</a>
+    <div class="fv-flex"></div>
+    <div class="fv-status" id="fv-status"></div>
+  </div>
+</nav>
+<!--/fv:top-->
+<div class="mapw">
+  <aside class="side">
+    <h3 id="lv">View as</h3>
+    <div class="grp"><a class="on" href="map.html" id="vm">Map</a></div>
+    <h3 id="lf">Map filter</h3>
+    <div id="filters"></div>
+  </aside>
+  <main class="main">
+    <h1 style="position:absolute;left:-9999px" id="h1">Korean stock market map</h1>
+    <div class="tool"><span id="info"></span><span class="fv-flex"></span><select id="tf"></select></div>
+    <div class="hm"><canvas id="hm"></canvas></div>
+    <div class="legend" id="legend"></div>
+  </main>
+</div>
+<!--fv:foot-->
+<footer class="fv-foot">
+  <div class="links"><a href="ko/screener.html">스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/insider.html">내부자</a></div>
+  <p>한국거래소 시세는 지연 시세입니다. 공시는 금융감독원 전자공시시스템(DART)에서 가져옵니다.</p>
+  <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
+</footer>
+<!--/fv:foot-->
+<script src="fv.js?v=1"></script>
+<script src="fvmap.js?v=1"></script>
+<script>
+(function(){
+  var F = window.FV, T = F.T, $ = function(s){ return document.querySelector(s); };
+  var P = new URLSearchParams(location.search), mk = P.get("m") || "kospi", tf = P.get("tf") || "d";
+  var MK = [["kospi", "KOSPI", "코스피"], ["kosdaq", "KOSDAQ", "코스닥"], ["all", "Korea Market", "전체 시장"]];
+  var TF = [["d", "chg", 3, "1 Day Performance", "1일 등락"], ["w", "pw", 6, "1 Week Performance", "1주 수익률"], ["m", "pm", 10, "1 Month Performance", "1개월 수익률"],
+            ["q", "pq", 15, "3 Month Performance", "3개월 수익률"], ["h", "ph", 20, "6 Month Performance", "6개월 수익률"], ["y", "py", 30, "1 Year Performance", "1년 수익률"], ["ytd", "pytd", 30, "Year to Date Performance", "연초 이후 수익률"]];
+  var hm = new FVMap.Heatmap($("#hm"), {label: 16, indLabel: 12, bg: "#262931", secBg: "#262931"}), ROWS = [];
+  $("#lv").textContent = T("View as", "보기"); $("#vm").textContent = T("Map", "지도"); $("#lf").textContent = T("Map filter", "지도 범위");
+  $("#tf").innerHTML = TF.map(function(t){ return '<option value="' + t[0] + '">' + T(t[3], t[4]) + '</option>'; }).join(""); $("#tf").value = tf;
+  function draw(){
+    var t = TF.filter(function(x){ return x[0] === tf; })[0] || TF[0];
+    var rows = ROWS.filter(function(r){ return r.mcap && (mk === "all" || r.x.toLowerCase() === mk); });
+    $("#filters").innerHTML = '<div class="grp">' + MK.map(function(m){
+      var n = ROWS.filter(function(r){ return r.mcap && (m[0] === "all" || r.x.toLowerCase() === m[0]); }).length;
+      return '<a href="map.html?m=' + m[0] + (tf !== "d" ? "&tf=" + tf : "") + '" data-m="' + m[0] + '"' + (m[0] === mk ? ' class="on"' : '') + '>' + T(m[1], m[2]) + '<span class="n">' + n.toLocaleString("en-US") + '</span></a>';
+    }).join("") + '</div>';
+    var name = T(MK.filter(function(m){ return m[0] === mk; })[0][1], MK.filter(function(m){ return m[0] === mk; })[0][2]);
+    $("#info").textContent = T(name + " stocks categorized by sectors and industries. Size represents market cap.", name + " 종목을 섹터와 업종별로 묶었습니다. 크기는 시가총액입니다.");
+    var s = t[2], steps = [-3, -2, -1, 0, 1, 2, 3];
+    $("#legend").innerHTML = '<span class="brand">koreanstocks</span>' + steps.map(function(k){ var v = k * s / 3; return '<span style="background:' + FVMap.color(v, s) + '">' + (v > 0 ? "+" : "") + (Math.round(v * 10) / 10) + '%</span>'; }).join("");
+    hm.set(rows, t[1], s);
+    var q = new URLSearchParams(); if (mk !== "kospi") q.set("m", mk); if (tf !== "d") q.set("tf", tf);
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+  }
+  $("#filters").addEventListener("click", function(e){ var a = e.target.closest("a[data-m]"); if (!a) return; e.preventDefault(); mk = a.getAttribute("data-m"); draw(); });
+  $("#tf").onchange = function(){ tf = this.value; draw(); };
+  window.addEventListener("resize", function(){ hm.layout(); hm.paint(); });
+  fetch("screener.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ return r.json(); }).then(function(S){
+    var f = S.meta.fields;
+    ROWS = S.rows.map(function(a){ var o = {}; f.forEach(function(k, i){ o[k] = a[i]; }); return o; }).filter(function(r){ return r.price; });
+    draw();
+  });
+})();
+</script>
+</body>
+</html>

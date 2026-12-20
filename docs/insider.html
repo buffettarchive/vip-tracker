@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>Korean Insider Trading - Latest Insider Buying from DART Filings | koreanstocks</title>
+<meta name="description" content="Latest insider buying at Korean listed companies in English: open market purchases by directors, executives and major shareholders reported to DART, with shares bought and stake after the trade." />
+<link rel="canonical" href="https://koreanstocks.net/insider.html" />
+<link rel="alternate" hreflang="en" href="https://koreanstocks.net/insider.html" />
+<link rel="alternate" hreflang="ko" href="https://koreanstocks.net/ko/insider.html" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<meta name="theme-color" content="#353945" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="koreanstocks" />
+<meta property="og:title" content="Korean Insider Trading | koreanstocks" />
+<meta property="og:description" content="Latest insider buying at Korean listed companies, from DART filings." />
+<meta property="og:url" content="https://koreanstocks.net/insider.html" />
+<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
+  gtag('js', new Date());
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
+</script>
+<base href="/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="fv.css?v=1" />
+<style>
+.wrap{max-width:1359px;margin:0 auto}
+.subnav{display:flex;border-bottom:.67px solid var(--bar);margin-top:16px}
+.subnav a{height:44px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:500;color:var(--tx);border-bottom:.67px solid var(--bar);margin-bottom:-.67px;text-decoration:none}
+.subnav a.on{color:var(--link);border-bottom-color:var(--btn)}
+.bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:40px 0 8px}
+.fvb{height:24px;padding:0 6px;border-radius:6px;font:inherit;font-size:12px;font-weight:500;color:var(--tx);background:rgba(124,130,152,.3);border:.67px solid transparent;cursor:pointer}
+.fvb.on{border-color:var(--btn)}
+.flt{font-size:12px;font-weight:500;color:var(--tx2);margin-left:28px}
+select.fvs{height:24px;border-radius:6px;background:var(--input);color:var(--tx);border:.67px solid var(--line2);font:inherit;font-size:12px;padding:0 6px;min-width:130px}
+#tbl{table-layout:fixed}
+#tbl td{padding:2px 1px;height:23px}
+#tbl td:first-child{padding-left:6px}
+#tbl tr.buy td{color:var(--link)}
+#tbl tr.buy2 td{color:var(--link);background:rgba(87,174,251,.15)}
+#tbl tbody td{border-top:.67px solid var(--bar)}
+#tbl tbody tr:hover td{background:#2c303b}
+#tbl tbody tr.buy2:hover td{background:rgba(87,174,251,.25)}
+.cnt{font-size:12px;color:var(--mut);margin-right:auto}
+</style>
+</head>
+<body>
+<!--fv:top-->
+<header class="fv-header">
+  <div class="fv-hc">
+    <a class="fv-logo" href="./" aria-label="koreanstocks home"><b>koreanstocks</b><i>Korean Stock<br>Visualizations</i></a>
+    <div class="fv-search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-1.06 1.06-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+      <input type="text" placeholder="Search ticker, company or Korean name" aria-label="Search" autocomplete="off" spellcheck="false" maxlength="100" />
+      <div class="fv-sr" role="listbox"></div>
+    </div>
+    <div class="fv-flex"></div>
+    <div class="fv-lang"><a class="on" href="insider.html" data-lang="en">English</a><a href="ko/insider.html" data-lang="ko">한국어</a></div>
+  </div>
+</header>
+<nav class="fv-nav" aria-label="Main">
+  <div class="fv-nc">
+    <a class="nl" href="./">Home</a>
+    <a class="nl" href="screener.html">Screener</a>
+    <a class="nl" href="map.html">Maps</a>
+    <a class="nl" href="groups.html">Groups</a>
+    <a class="nl on" href="insider.html">Insider</a>
+    <div class="fv-flex"></div>
+    <div class="fv-status" id="fv-status"></div>
+  </div>
+</nav>
+<!--/fv:top-->
+<main class="wrap">
+  <h1 style="position:absolute;left:-9999px" id="h1">Korean insider trading</h1>
+  <div class="subnav"><a class="on" href="insider.html" id="tabIns">Insiders</a></div>
+  <div class="bar">
+    <span class="cnt" id="cnt"></span>
+    <button class="fvb on" data-v="latest" id="b1">Latest Insider Trading</button>
+    <button class="fvb" data-v="top" id="b2">Top Insider Trading Recent Week</button>
+    <button class="fvb" data-v="owner" id="b3">Top 10% Owner Trading Recent Week</button>
+    <span class="flt" id="fl">Filter</span>
+    <select class="fvs" id="flt"></select>
+  </div>
+  <table class="st bd" id="tbl"></table>
+</main>
+<!--fv:foot-->
+<footer class="fv-foot">
+  <div class="links"><a href="screener.html">Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="groups.html">Groups</a><span></span><a href="insider.html">Insider</a></div>
+  <p>Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system.</p>
+  <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
+</footer>
+<!--/fv:foot-->
+<script src="fv.js?v=1"></script>
+<script>
+(function(){
+  var F = window.FV, KO = F.KO, T = F.T, E = F.esc, $ = function(s){ return document.querySelector(s); };
+  var bust = "?t=" + Math.floor(Date.now() / 300000);
+  function j(u){ return fetch(u + bust).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function dt(d){ d = String(d).replace(/-/g, ""); return KO ? d.slice(2,4) + "." + d.slice(4,6) + "." + d.slice(6,8) : MON[+d.slice(4,6)-1] + " " + d.slice(6,8) + " '" + d.slice(2,4); }
+  function num(x){ var v = parseFloat(String(x).replace(/,/g, "")); return isNaN(v) ? null : v; }
+  var ROLE = [["대표이사 회장","Chairman and CEO"],["대표이사 사장","President and CEO"],["대표이사","CEO"],["부회장","Vice Chairman"],["회장","Chairman"],["사장","President"],["부사장","EVP"],["전무","Senior Managing Director"],["상무","Managing Director"],["사내이사","Director"],["사외이사","Independent Director"],["기타비상무이사","Non-Executive Director"],["이사","Director"]];
+  var EN = {roles:{}, names:{}}, NAME = {}, ALL = [], view = (new URLSearchParams(location.search)).get("v") || "latest", flt = "all";
+  function role(x){
+    if (KO) return x.ofcps && x.ofcps !== "-" ? x.ofcps : x.main_shrholdr || "주요주주";
+    var r = x.ofcps && x.ofcps !== "-" ? (EN.roles[x.ofcps] || "") : "";
+    if (!r && x.ofcps && x.ofcps !== "-") for (var i = 0; i < ROLE.length; i++) if (x.ofcps.indexOf(ROLE[i][0]) >= 0){ r = ROLE[i][1]; break; }
+    return r || ({"10%이상주주":"10% Owner","사실상지배주주":"Controlling Shareholder"}[x.main_shrholdr] || "Major Shareholder");
+  }
+  function kind(m){ return m.indexOf("장외") >= 0 ? "off" : m.indexOf("시간외") >= 0 ? "ah" : "buy"; }
+  var KIND = {buy:["Buy","장내매수"], off:["Buy, off market","장외매수"], ah:["Buy, after hours","시간외매수"]};
+
+  document.title = T(document.title, document.title);
+  $("#tabIns").textContent = T("Insiders", "내부자");
+  $("#b1").textContent = T("Latest Insider Trading", "최근 내부자 거래");
+  $("#b2").textContent = T("Top Insider Trading Recent Week", "최근 1주 주요 내부자 거래");
+  $("#b3").textContent = T("Top 10% Owner Trading Recent Week", "최근 1주 10% 이상 주주 거래");
+  $("#fl").textContent = T("Filter", "필터");
+  $("#flt").innerHTML = [["all", T("All Transactions", "전체 거래")], ["buy", T("Buy", "장내매수")], ["off", T("Buy, off market", "장외매수")], ["ah", T("Buy, after hours", "시간외매수")]]
+    .map(function(o){ return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join("");
+
+  function render(){
+    [].forEach.call(document.querySelectorAll(".fvb"), function(b){ b.classList.toggle("on", b.getAttribute("data-v") === view); });
+    var list = ALL.filter(function(x){ return flt === "all" || kind(x.method || "") === flt; });
+    if (view !== "latest"){
+      var last = list.length ? new Date(list[0].rcept_dt) : new Date(); last.setDate(last.getDate() - 7);
+      list = list.filter(function(x){ return new Date(x.rcept_dt) >= last && (view !== "owner" || x.main_shrholdr === "10%이상주주"); })
+        .sort(function(a, b){ return (num(b.irds_rate) || 0) - (num(a.irds_rate) || 0); });
+    }
+    list = list.slice(0, 200);
+    $("#cnt").textContent = T(list.length + " filings", list.length + "건");
+    var h = '<colgroup><col style="width:70px"><col style="width:190px"><col style="width:190px"><col style="width:200px"><col style="width:80px"><col style="width:120px"><col style="width:100px"><col style="width:110px"><col style="width:80px"><col style="width:80px"><col style="width:120px"></colgroup>' +
+      '<thead><tr><th>' + T("Ticker", "종목코드") + '</th><th>' + T("Company", "회사") + '</th><th>' + T("Owner", "보고자") + '</th><th>' + T("Relationship", "관계") + '</th><th>' + T("Date", "날짜") + '</th><th class="c">' + T("Transaction", "거래") + '</th><th class="r">' + T("#Shares", "매수 주식 수") + '</th><th class="r">' + T("#Shares Total", "보유 주식 수") + '</th><th class="r">' + T("% Bought", "매수 비율") + '</th><th class="r">' + T("% Owned", "보유 비율") + '</th><th class="r">' + T("DART Filing", "DART 공시") + '</th></tr></thead><tbody>';
+    list.forEach(function(x){
+      var rate = num(x.irds_rate), url = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + x.rcept_no;
+      var co = KO ? String(x.corp_name || "").replace(/\(주\)|주식회사/g, "").trim() : (NAME[x.stock_code] || x.corp_name);
+      h += '<tr class="' + (rate >= 1 ? "buy2" : "buy") + '" data-href="' + F.stock(x.stock_code) + '"><td><a href="' + F.stock(x.stock_code) + '">' + x.stock_code + '</a></td><td class="ell">' + E(co) + '</td><td class="ell">' + E(KO ? x.repror : (EN.names[x.repror] || x.repror)) + '</td><td class="ell">' + E(role(x)) + '</td><td>' + dt(x.rcept_dt) + '</td><td class="c">' + KIND[kind(x.method || "")][KO ? 1 : 0] + '</td><td class="r">' + (num(x.irds_cnt) || 0).toLocaleString("en-US") + '</td><td class="r">' + (num(x.total_cnt) || 0).toLocaleString("en-US") + '</td><td class="r">' + (rate != null ? rate.toFixed(2) + "%" : "-") + '</td><td class="r">' + (num(x.hold_rate) != null ? (+x.hold_rate).toFixed(2) + "%" : "-") + '</td><td class="r"><a href="' + url + '" target="_blank" rel="noopener">' + dt(x.rcept_dt) + '</a></td></tr>';
+    });
+    if (!list.length) h += '<tr><td colspan="11" class="c" style="color:var(--mut)">' + T("No filings", "공시가 없습니다") + '</td></tr>';
+    $("#tbl").innerHTML = h + '</tbody>';
+    var p = new URLSearchParams(location.search); if (view === "latest") p.delete("v"); else p.set("v", view);
+    history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
+  }
+  [].forEach.call(document.querySelectorAll(".fvb"), function(b){ b.onclick = function(){ view = b.getAttribute("data-v"); render(); }; });
+  $("#flt").onchange = function(){ flt = this.value; render(); };
+  document.addEventListener("click", function(e){ var tr = e.target.closest && e.target.closest("tr[data-href]"); if (tr && !e.target.closest("a")) location.href = tr.getAttribute("data-href"); });
+
+  Promise.all([j("insider_recent.json").catch(function(){ return j("insider.json"); }), j("i18n_en.json").catch(function(){ return null; }), j("stock/search.json").catch(function(){ return []; })]).then(function(r){
+    EN = r[1] || EN; (r[2] || []).forEach(function(s){ NAME[s[0]] = s[1]; });
+    ALL = ((r[0] && r[0].disclosures) || []).filter(function(x){ return x.stock_code && /매수|시간외/.test(x.method || ""); });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

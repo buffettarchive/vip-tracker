@@ -36,17 +36,15 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
         run: python build_i18n.py
-      - name: 예전 영어판 주소 이동 페이지 생성
-        run: python build_en_page.py
-      - name: 한국어판 생성 (영문 index.html, dashboard.html, guru.html 복제)
-        run: python build_ko.py
+      - name: 머리말, 꼬리말 채우기와 한국어판 생성 (docs/ko)
+        run: python build_shell.py
       - name: 종목 페이지 갱신 (새 공시가 들어온 종목만 바뀜)
         run: python build_stocks.py
       - name: 커밋 & 푸시
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/i18n_en.json docs/ko/index.html docs/ko/dashboard.html docs/ko/guru.html docs/en/dashboard.html docs/stock docs/sitemap.xml
+          git add docs/i18n_en.json docs/ko docs/stock docs/sitemap.xml
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

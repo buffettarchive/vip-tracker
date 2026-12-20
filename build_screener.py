@@ -778,7 +778,7 @@ def main():
             "sec": sec, "ind": ind, "mcap": mcap, "mcap_usd": mcap / fx if (mcap and fx) else None,
             "price": price, "chg": tc.get("chg"), "vol": tc.get("vol"), "avgvol": tc.get("avgvol"), "relvol": tc.get("relvol"),
             "pe": ratio(mcap, ni) if (ni and ni > 0) else None, "ps": ratio(mcap, sales) if (sales and sales > 0) else None,
-            "pb": ratio(mcap, eq) if (eq and eq > 0) else None, "dy": (dps / price * 100) if (dps and price) else None,
+            "pb": ratio(mcap, eq) if (eq and eq > 0) else None, "dy": (dps / price * 100) if (dps and price and dps / price <= 0.25) else None,  # 25% 초과는 단위 오류나 분할 전 배당으로 보고 뺌
             # ROE, ROA: 같은 사업연도 순이익과 그해 말 자본, 자산 (기간을 섞지 않음)
             "roe": ratio(ni, g(a, "equity")) * 100 if (ni is not None and g(a, "equity") and g(a, "equity") > 0) else None,
             "roa": ratio(ni, g(a, "assets")) * 100 if (ni is not None and g(a, "assets")) else None,

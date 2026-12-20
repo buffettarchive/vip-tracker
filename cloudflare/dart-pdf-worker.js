@@ -67,7 +67,7 @@ async function fetchPdf(rcp, dcm) {
   return buf;
 }
 
-// 종목 페이지 차트: Yahoo Finance 시세를 가볍게 줄여 전달 (브라우저는 Yahoo를 직접 읽을 수 없음)
+// 종목 페이지와 홈 지수 차트(^KS11 코스피, ^KQ11 코스닥, ^KS200 코스피200): Yahoo Finance 시세를 가볍게 줄여 전달 (브라우저는 Yahoo를 직접 읽을 수 없음)
 // r: 1d(당일 5분봉), 5d(1주일 15분봉), 2y(일봉, 1개월~1년 보기와 이동평균용), 10y(주봉, 3년과 10년 보기)
 const RANGES = {
   "1d": ["1d", "5m", 60], "5d": ["5d", "15m", 300], "2y": ["2y", "1d", 900], "10y": ["10y", "1wk", 3600],
@@ -77,7 +77,7 @@ const RANGES = {
 async function chart(u, origin, ctx) {
   const s = u.searchParams.get("s") || "";
   const r = u.searchParams.get("r") || "1y";
-  if (!/^\d{6}\.(KS|KQ)$/.test(s) || !RANGES[r]) return fail("잘못된 종목 또는 기간", 400, origin);
+  if (!/^(\d{6}\.(KS|KQ)|\^(KS11|KQ11|KS200))$/.test(s) || !RANGES[r]) return fail("잘못된 종목 또는 기간", 400, origin);
   const [range, interval, ttl] = RANGES[r];
   const cacheKey = new Request(`https://cache.local/chart2/${s}/${r}`);
   const cache = typeof caches !== "undefined" ? caches.default : null;
@@ -87,7 +87,7 @@ async function chart(u, origin, ctx) {
     if (hit) body = await hit.text();
   }
   if (!body) {
-    const y = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${s}?range=${range}&interval=${interval}&includePrePost=false`,
+    const y = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=${range}&interval=${interval}&includePrePost=false`,
       { headers: { "User-Agent": UA, "Accept": "application/json" } });
     if (!y.ok) return fail(`Yahoo 응답 ${y.status}`, 502, origin);
     const j = await y.json();

@@ -38,7 +38,10 @@ FYE = {f"{i:02d}": MONTHS[i - 1] for i in range(1, 13)}
 
 # 시세 묶음에 넣는 값 (stock.js가 이름으로 읽음)
 QF = ["t", "name", "x", "price", "chg", "prev", "open", "high", "low", "vol", "avgvol", "mcap", "mcap_usd", "rank",
-      "pe", "pb", "ps", "dy", "roe", "om", "h52", "l52", "beta", "pw", "pm", "pq", "ph", "py", "pytd", "shs"]
+      "pe", "pb", "ps", "dy", "roe", "roa", "om", "nm", "cur", "le", "sg", "nig", "sg3", "sg_ytd", "opg_ytd",
+      "sales", "op", "ni", "eq", "fs", "shs", "tsy", "hold", "i30", "i90", "ish90",
+      "h52", "l52", "hi52", "lo52", "beta", "atr", "volw", "volm", "rsi", "relvol", "sma20", "sma50", "sma200", "gap", "open_chg",
+      "pw", "pm", "pq", "ph", "py", "pytd"]
 
 
 CJ = {}
@@ -370,6 +373,14 @@ def fin_chart_data(ft):
 
 
 # ── 공시 목록 ───────────────────────────────────────────────────
+METHOD_FV = {"장내매수": "Buy", "장외매수": "Buy, off market", "시간외매매": "Buy, after hours"}
+
+
+def date_short(d):
+    d = ymd(d)
+    return f"{MON3[int(d[4:6]) - 1]} {d[6:8]} '{d[2:4]}" if len(d) == 8 else ""
+
+
 def role_en(x):
     o = (x.get("ofcps") or "").strip()
     if o and o != "-":
@@ -449,21 +460,34 @@ def buyback_html(items):
 
 # ── 페이지 틀: 스크리너 페이지의 머리말, 꼬리말을 그대로 가져와 절대 경로로 ───────────────
 def shell():
-    s = open("docs/screener.html", encoding="utf-8").read()
-    head = s[:s.index("<style>")]
-    head = re.sub(r"<title>.*?</title>\n", "", head)
-    head = re.sub(r'<meta name="description"[^>]*>\n', "", head)
-    head = re.sub(r'<link rel="canonical"[^>]*>\n', "", head)
-    head = head.replace('href="fonts/', 'href="/fonts/').replace('href="ks.css"', 'href="/ks.css"')
-    header = s[s.index("<header"):s.index("</header>") + len("</header>")]
-    footer = s[s.index("<footer"):s.index('<script src="ks.js"></script>')]
-    def absol(x):
-        x = x.replace(' aria-current="page"', "")
-        x = re.sub(r'(href|src)="(?!https?:|/|#|mailto:)([^"]*)"', lambda m: f'{m.group(1)}="/{m.group(2) if m.group(2) != "./" else ""}"', x)
-        return x.replace('href="/./', 'href="/')
-    header, footer = absol(header), absol(footer)
-    header = header.replace('href="/screener.html" data-lang="en" aria-current="true"', 'href="#" data-lang="en" aria-current="true"')
-    return head, header, footer
+    """머리말과 꼬리말: build_shell.py와 같은 Finviz식 틀 (페이지에 <base href="/">를 두므로 상대 주소 그대로)"""
+    from build_shell import top, foot
+    head = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<meta name="theme-color" content="#353945" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="koreanstocks" />
+<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
+  gtag('js', new Date());
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
+</script>
+<base href="/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="fv.css?v=1" />
+"""
+    header = top("stock", False, "__SELF__")
+    return head, header, foot(False)
 
 
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
@@ -487,8 +511,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         fs = sorted({FIRM_EN.get(x['firm'], x['firm']) for x in funds})
         facts.append(f"Fund stake reports on record: {esc(', '.join(fs))}.")
     title = f"{name} ({sym}) Stock Price, Financials and Insider Buying | Korean Stocks"
-    desc = (f"{name} ({ko}, {r['x']}: {t}) share price, market cap, P/E, financial statements from DART, insider purchases, "
-            f"5% fund stakes and buybacks, in English.")
+    desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, market cap, P/E, P/B, dividend, financial statements from DART "
+            f"and insider trading, in English.")
     # 회사 정보 (토스 종목정보의 주요 정보처럼): DART 기업개황과 최대주주 현황
     def ceo_en(x):
         out = []
@@ -529,112 +553,99 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         prof.append(("Website", f'<a href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(re.sub(r"^https?://(www\.)?", "", hm).rstrip("/"))}</a>'))
     profile = '<dl class="prof">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in prof) + "</dl>"
     fcd = fin_chart_data(ft)
-    fin_chart = (f'<div class="fchart"><div class="fhead"><div class="ftabs2" role="tablist"><button type="button" data-k="q" aria-selected="true">Quarterly</button><button type="button" data-k="y">Annual</button></div>'
-                 '<div class="flegend"><span class="s">Revenue</span><span class="o">Operating profit</span><span class="n">Net income</span></div></div>'
-                 f'<div class="fplot" id="fplot"></div><script type="application/json" id="fin-data">{json.dumps(fcd, separators=(",", ":"))}</script></div>') if fcd else ""
-    hold_row = ""
-    if hold and hold.get("pct"):
-        nm = holder_en(hold.get("name")) if hold.get("name") else ""
-        hold_row = f'<div><dt>Largest holder with related parties</dt><dd>{pct(hold["pct"])}{"<small>" + esc(nm) + "</small>" if nm else ""}</dd></div>'
-    dps_row = f'<tr><th>Dividend per share (FY{fy})</th><td>KRW {n0(div["dps"])}</td></tr>' if (div and div.get("dps") and fy) else ""
-    # 기록이 없는 공시 섹션은 메뉴와 본문에서 모두 뺌
-    sections = [("overview", "Overview"), ("financials", "Financials")] + ([("insiders", "Insider Buying")] if ins else []) + \
-               ([("funds", "Fund Filings")] if funds else []) + ([("buybacks", "Buybacks")] if bbs else []) + [("peers", "Peers")]
-    nav = "".join(f'<a href="#{k}">{v}</a>' for k, v in sections)
+    m_last = metrics(last) if last else {}
+    def fv(v, kind):
+        if v is None:
+            return "-"
+        return {"won": f"{v:,.0f}", "p2": f"{v:,.2f}%", "x": f"{v:,.2f}"}[kind]
+    # Snapshot table (Finviz quote page): six label and value columns. data-k cells are filled by stock.js from the quote file.
+    S = lambda k: ("", k)
+    snap_cols = [
+        [("Exchange", f"static:{r['x']}"), ("Market Cap", "mcap"), ("Market Cap ($)", "mcap_usd"), ("Cap Rank", "rank"), ("Sales", "sales"),
+         ("Op. Income", "op"), ("Income", "ni"), ("Equity", "eq"), ("Shs Outstand", "shs"), ("Treasury %", "tsy"), ("Largest Holder", "hold")],
+        [("P/E", "pe"), ("Industry P/E", "medpe"), ("P/S", "ps"), ("P/B", "pb"), (f"EPS FY{fy or ''}", "static:" + fv(m_last.get("eps"), "won")),
+         (f"BPS FY{fy or ''}", "static:" + fv(m_last.get("bps"), "won")), (f"Dividend FY{fy or ''}", "static:" + (f"{div['dps']:,.0f}" if div and div.get("dps") else "-")),
+         ("Dividend %", "dy"), (f"Payout FY{fy or ''}", "static:" + fv(m_last.get("pay"), "p2")), ("Fiscal Year End", "static:" + (fye or "-")), ("Statements", "fs")],
+        [("Sales Y/Y", "sg"), ("Income Y/Y", "nig"), ("Sales 2Y", "sg3"), ("Sales YTD", "sg_ytd"), ("Op Inc YTD", "opg_ytd"), ("ROE", "roe"),
+         ("ROA", "roa"), ("Oper. Margin", "om"), ("Profit Margin", "nm"), ("Current Ratio", "cur"), ("Debt/Eq", "le")],
+        [("Insider Buys 30D", "i30"), ("Insider Buys 90D", "i90"), ("Bought 90D", "ish90"), ("Beta", "beta"), ("ATR (14)", "atr"),
+         ("Volatility", "volw"), ("RSI (14)", "rsi"), ("Rel Volume", "relvol"), ("Avg Volume", "avgvol"), ("Volume", "vol"), ("Gap", "gap")],
+        [("52W High", "h52"), ("52W Low", "l52"), ("Prev Close", "prev"), ("Open", "open"), ("Day Range", "range"), ("Change from Open", "open_chg"),
+         ("SMA20", "sma20"), ("SMA50", "sma50"), ("SMA200", "sma200"), ("Price", "price"), ("Change", "chg")],
+        [("Perf Week", "pw"), ("Perf Month", "pm"), ("Perf Quarter", "pq"), ("Perf Half Y", "ph"), ("Perf Year", "py"), ("Perf YTD", "pytd"),
+         ("Founded", "static:" + (date_en(est) if re.fullmatch(r"\d{8}", est) else "-")), ("Listing", f"static:{r['x']}: {t}"), ("Country", "static:South Korea"), ("Currency", "static:KRW"), ("", "static:")],
+    ]
+    snap = []
+    for i in range(11):
+        snap.append("<tr>" + "".join(
+            f'<td class="sl">{esc(c[i][0])}</td><td class="sv">{esc(c[i][1][7:])}</td>' if c[i][1].startswith("static:")
+            else f'<td class="sl">{esc(c[i][0])}</td><td class="sv" data-k="{c[i][1]}">-</td>' for c in snap_cols) + "</tr>")
+    snap_html = '<table class="snap"><tbody>' + "".join(snap) + "</tbody></table>"
+    fin_charts = (f'<section class="fcharts" id="fcharts"><div class="fbar"><span>Timeframe</span><button type="button" data-k="y" class="on">Annual</button><button type="button" data-k="q">Quarterly</button></div>'
+                  f'<div class="fgrid3"><div class="fc"><h3>Sales (KRW bn)</h3><canvas data-f="s"></canvas></div><div class="fc"><h3>Operating Income (KRW bn)</h3><canvas data-f="o"></canvas></div><div class="fc"><h3>Net Income (KRW bn)</h3><canvas data-f="n"></canvas></div></div>'
+                  f'<script type="application/json" id="fin-data">{json.dumps(fcd, separators=(",", ":"))}</script></section>') if fcd else ""
+    prof_rows = "".join(f'<tr><td class="sl">{k}</td><td>{v}</td></tr>' for k, v in prof)
+    co_link = f'<a class="co" href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(name)}</a>' if hm and re.match(r"https?://[\w.-]+", hm) else f'<span class="co">{esc(name)}</span>'
+    tabs = [("overview", "Overview"), ("financials", "Financials")] + ([("insiders", "Insider Trading")] if ins else []) + [("profile", "Profile")]
+    tabs_html = "".join(f'<a href="/stock/{t}/#{k}" class="qtab{" on" if k == "overview" else ""}">{v}</a>' for k, v in tabs)
+    sq = lambda q: "screener.html?" + q
+    badges = (f'<a class="bdg" href="groups.html?g=sector">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
+             (f'<a class="bdg" href="groups.html?g=industry">{esc(r["ind"] or "")}</a>' if r.get("ind") else "") + \
+             '<span class="bdg">South Korea</span>' + f'<a class="bdg" href="map.html?m={r["x"].lower()}">{r["x"]}</a>'
+    ins_html = ""
+    if ins:
+        rows_h = []
+        for x in ins[:100]:
+            rate = x.get("irds_rate")
+            try:
+                big = float(str(rate).replace(",", "")) >= 1
+            except Exception:
+                big = False
+            rows_h.append(f'<tr class="{"buy2" if big else "buy"}"><td class="ell">{esc(person(x.get("repror")))}</td><td class="ell">{esc(role_en(x))}</td><td>{date_short(x["rcept_dt"])}</td>'
+                          f'<td class="c">{METHOD_FV.get(x.get("method"), "Buy")}</td><td class="r">{n0(x.get("irds_cnt"))}</td><td class="r">{n0(x.get("total_cnt")) or "-"}</td>'
+                          f'<td class="r">{pct(x.get("irds_rate")) or "-"}</td><td class="r">{pct(x.get("hold_rate")) if float(x.get("hold_rate") or 0) > 0 else "-"}</td>'
+                          f'<td class="r"><a href="{dart(x.get("rcept_no"))}" target="_blank" rel="noopener">{date_short(x["rcept_dt"])}</a></td></tr>')
+        ins_html = ('<section id="insiders" class="sec"><table class="st bd ins"><colgroup><col style="width:260px"><col style="width:230px"><col style="width:90px"><col style="width:130px"><col><col><col><col><col style="width:110px"></colgroup>'
+                    '<thead><tr><th>Insider Trading</th><th>Relationship</th><th>Date</th><th class="c">Transaction</th><th class="r">#Shares</th><th class="r">#Shares Total</th><th class="r">% Bought</th><th class="r">% Owned</th><th class="r">DART Filing</th></tr></thead><tbody>'
+                    + "".join(rows_h) + "</tbody></table></section>")
     ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": ko,
           "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/"}
+    title = f"{name} ({t}) Stock Price and Quote | koreanstocks"
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
 <link rel="canonical" href="{SITE}/stock/{t}/" />
-<meta property="og:title" content="{esc(name)} ({esc(sym)}) | Korean Stocks" />
+<meta property="og:title" content="{esc(name)} ({t}) | koreanstocks" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{SITE}/stock/{t}/" />
-<link rel="stylesheet" href="/stock/stock.css" />
+<link rel="stylesheet" href="stock/stock.css?v=2" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body id="top" data-t="{t}" data-sym="{sym}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
+<body data-t="{t}" data-sym="{sym}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
+{HEADER.replace("__SELF__", f"/stock/{t}/")}
+<main class="qp" id="overview">
+  <div class="qh">
+    <div class="ql"><h1 class="tk">{t}</h1>{co_link}<span class="ko" lang="ko">{esc(ko)}</span></div>
+    <div class="qr"><span class="px" id="price">&nbsp;</span><div class="pd"><span id="asof"></span><span id="chg"></span></div></div>
+  </div>
+  <div class="qbar"><nav class="qtabs" aria-label="Sections">{tabs_html}</nav><div class="bdgs">{badges}</div></div>
 
-{HEADER}
-
-<main class="page stock">
-  <section class="co">
-    <div class="name">
-      <h1>{esc(name)}</h1>
-      <span class="code">{t}</span><span class="mk">{r['x']}</span><span class="ko" lang="ko">{esc(ko)}</span>
-    </div>
-    <p class="cls">{esc(r['sec'] or '')}{', ' if r['sec'] and r['ind'] else ''}{esc(r['ind'] or '')}<span class="asof" id="asof"></span></p>
+  <section class="chart" id="chart">
+    <div class="ctool"><div class="cseg" role="tablist">{''.join(f'<button type="button" data-v="{v}">{l}</button>' for v, l in (("i", "Intraday"), ("d", "Daily"), ("w", "Weekly"), ("m", "Monthly")))}</div></div>
+    <div class="cleg" id="cleg"></div>
+    <div class="plot" id="plot"></div>
   </section>
 
-  <div class="wrap">
-    <div class="main">
-      <section class="quote" aria-label="Quote">
-        <div class="now"><b id="price">&nbsp;</b><span id="chg"></span></div>
-        <table class="qt"><tbody>
-          <tr><th>Previous close</th><td id="q-prev">-</td><th>High</th><td id="q-high">-</td><th>Volume</th><td id="q-vol">-</td></tr>
-          <tr><th>Open</th><td id="q-open">-</td><th>Low</th><td id="q-low">-</td><th>Average volume (3M)</th><td id="q-avg">-</td></tr>
-        </tbody></table>
-      </section>
-
-      <section class="chart" id="chart" hidden>
-        <div class="chead"><div class="ctabs" role="tablist">{''.join(f'<button type="button" data-v="{v}">{l}</button>' for v, l in (("1d", "1D"), ("5d", "1W"), ("1m", "1M"), ("3m", "3M"), ("6m", "6M"), ("1y", "1Y"), ("3y", "3Y"), ("10y", "10Y")))}</div><div class="clegend" id="clegend"></div></div>
-        <div class="plot" id="plot"></div>
-      </section>
-
-      <nav class="snav" aria-label="Sections">{nav}</nav>
-
-      <section id="overview" class="blk">
-        <h2>Overview</h2>
-        {profile}
-        <div class="perf" id="perf"></div>
-      </section>
-
-      <section id="financials" class="blk">
-        <h2>Financials</h2>
-        {fin_chart}
-        {fin_html(ft)}
-      </section>
-
-      {('<section id="insiders" class="blk"><h2>Insider Buying</h2>' + insider_html(ins) + '</section>') if ins else ''}
-      {('<section id="funds" class="blk"><h2>Fund Filings</h2>' + fund_html(funds) + '</section>') if funds else ''}
-      {('<section id="buybacks" class="blk"><h2>Buybacks</h2>' + buyback_html(bbs) + '</section>') if bbs else ''}
-
-      <section id="peers" class="blk">
-        <h2>Peers in {esc(r['ind'] or 'the same industry')}</h2>
-        <div class="tw"><table class="lst peers" id="peer-t"><thead><tr><th class="l">Company</th><th>Price (KRW)</th><th>Change</th><th>Market cap (KRW bn)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>Operating margin</th><th>Dividend yield</th></tr></thead><tbody></tbody></table></div>
-      </section>
-    </div>
-
-    <aside class="side" aria-label="Key statistics">
-      <h2>Key Statistics</h2>
-      <table class="kv"><tbody>
-        <tr><th>Market cap</th><td id="k-mcap">-</td></tr>
-        <tr><th>Market cap rank</th><td id="k-rank">-</td></tr>
-        <tr><th>Shares outstanding</th><td id="k-shs">-</td></tr>
-        <tr><th>52-week high</th><td id="k-h52">-</td></tr>
-        <tr><th>52-week low</th><td id="k-l52">-</td></tr>
-      </tbody></table>
-      <table class="kv"><tbody>
-        <tr><th>P/E</th><td id="k-pe">-</td></tr>
-        <tr><th>P/B</th><td id="k-pb">-</td></tr>
-        <tr><th>P/S</th><td id="k-ps">-</td></tr>
-        <tr><th>Industry median P/E</th><td id="k-ipe">-</td></tr>
-        <tr><th>Dividend yield</th><td id="k-dy">-</td></tr>
-        {dps_row}
-      </tbody></table>
-      <table class="kv"><tbody>
-        <tr><th>Return on equity (FY{fy or ''})</th><td id="k-roe">-</td></tr>
-        <tr><th>Operating margin (FY{fy or ''})</th><td id="k-om">-</td></tr>
-        <tr><th>Beta (1Y)</th><td id="k-beta">-</td></tr>
-      </tbody></table>
-      <p class="links"><a href="/screener.html?t={t}">Open in Screener</a><a href="/dashboard.html?view=insider">All insider buying</a></p>
-    </aside>
-  </div>
-  <div class="endpad"></div>
+  <div class="peers" id="peers"></div>
+  {snap_html}
+  <div id="financials"></div>
+  {fin_charts}
+  <section class="sec"><table class="st bd fst"><thead><tr><th>Financial Statements (KRW bn)</th></tr></thead></table>{fin_html(ft)}</section>
+  {ins_html}
+  <section id="profile" class="sec"><table class="st bd prof"><thead><tr><th colspan="2">Company Profile</th></tr></thead><tbody>{prof_rows}</tbody></table></section>
 </main>
-
 {FOOTER}
-<script src="/ks.js"></script>
-<script src="/stock/stock.js"></script>
+<script src="fv.js?v=1"></script>
+<script src="stock/stock.js?v=2"></script>
 </body>
 </html>
 """
@@ -704,6 +715,11 @@ def main():
                "rows": [[r.get(k) for k in QF] for r in sorted(rs, key=lambda r: -(r.get("mcap") or 0))]}
         qn += write_if_changed(f"{Q_DIR}/{s}.json", json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
 
+    # 머리말 검색창용 종목 목록 (코드, 영문명, 한글명, 시장, 업종), 시가총액 순
+    srch = [[r["t"], r.get("name") or "", r.get("ko") or "", r.get("x") or "", r.get("ind") or ""]
+            for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)) if by_t.get(r["t"])]
+    write_if_changed(f"{OUT_DIR}/search.json", json.dumps(srch, ensure_ascii=False, separators=(",", ":")))
+
     # 2) 종목 페이지: 내용이 바뀐 것만 다시 씀
     changed = 0
     for r in rows:
@@ -716,10 +732,9 @@ def main():
         changed += write_if_changed(f"{OUT_DIR}/{r['t']}/index.html", text)
 
     # 3) 사이트맵: 기본 페이지 + 종목 페이지
-    base = [("/", "daily", "1.0"), ("/dashboard.html?view=insider", "hourly", "0.9"), ("/dashboard.html?view=firm", "hourly", "0.9"),
-            ("/dashboard.html?view=buyback", "hourly", "0.8"), ("/screener.html", "daily", "0.9"), ("/guru.html", "daily", "0.9"),
-            ("/ko/", "daily", "0.9"), ("/ko/dashboard.html?view=insider", "hourly", "0.9"), ("/ko/dashboard.html?view=firm", "hourly", "0.8"),
-            ("/ko/dashboard.html?view=buyback", "hourly", "0.8")]
+    base = [("/", "hourly", "1.0"), ("/screener.html", "daily", "0.9"), ("/map.html", "hourly", "0.9"), ("/groups.html", "daily", "0.8"),
+            ("/insider.html", "hourly", "0.9"), ("/ko/", "hourly", "0.8"), ("/ko/screener.html", "daily", "0.7"), ("/ko/map.html", "hourly", "0.7"),
+            ("/ko/groups.html", "daily", "0.7"), ("/ko/insider.html", "hourly", "0.8")]
     urls = [f"  <url>\n    <loc>{SITE}{p.replace('&', '&amp;')}</loc>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>" for p, f, pr in base]
     for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)):
         if by_t.get(r["t"]):

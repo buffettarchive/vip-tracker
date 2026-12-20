@@ -38,7 +38,24 @@ TICKERS = {
     "KOSDAQ":   "^KQ11",
     "S&P 500":  "^GSPC",
     "USD/KRW":  "KRW=X",
+    # 홈 화면 지수와 환율 표 (Finviz 홈의 Futures, Forex & Bonds 표 자리)
+    "KOSPI 200":   "^KS200",
+    "Nasdaq 100":  "^NDX",
+    "Dow":         "^DJI",
+    "Nikkei 225":  "^N225",
+    "Hang Seng":   "^HSI",
+    "Shanghai":    "000001.SS",
+    "Crude Oil":   "CL=F",
+    "Gold":        "GC=F",
+    "JPY/KRW":     "JPYKRW=X",
+    "EUR/KRW":     "EURKRW=X",
+    "CNY/KRW":     "CNYKRW=X",
+    "USD/JPY":     "JPY=X",
+    "10-Year Treasury": "^TNX",
 }
+
+# 홈 화면 지수 차트의 예비 자료 (Cloudflare 워커가 실시간 5분봉을 주지 못할 때만 씀)
+INTRADAY = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", "KOSPI 200": "^KS200"}
 
 # 시세가 없어도 나머지 지표는 계속 올린다.
 # 야간선물(KOSPI 200): Yahoo가 KM=F를 내려 404(No data found, symbol may be delisted)가 된다.
@@ -195,6 +212,31 @@ def aggregate_candles(daily, period="weekly"):
     return list(buckets.values())
 
 
+def fetch_intraday(symbol):
+    """당일 5분봉 (t, o, h, l, c, v)과 전일종가."""
+    try:
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
+        r = s.get(url, params={"interval": "5m", "range": "1d"}, timeout=10)
+        res = r.json()["chart"]["result"][0]
+        q = res["indicators"]["quote"][0]
+        out = {"t": [], "o": [], "h": [], "l": [], "c": [], "v": []}
+        for i, t in enumerate(res.get("timestamp") or []):
+            c = q["close"][i]
+            if c is None:
+                continue
+            out["t"].append(t); out["c"].append(round(c, 2))
+            for k in ("o", "h", "l"):
+                v = q[{"o": "open", "h": "high", "l": "low"}[k]][i]
+                out[k].append(round(v if v is not None else c, 2))
+            out["v"].append(q["volume"][i] or 0)
+        m = res.get("meta") or {}
+        out["prev"] = m.get("chartPreviousClose") or m.get("previousClose")
+        return out if out["t"] else None
+    except Exception as e:
+        print(f"[warn] intraday {symbol}: {e}", file=sys.stderr)
+        return None
+
+
 def gh_get_file():
     url = f"{GH_API}/repos/{GH_OWNER}/{GH_REPO}/contents/{GH_PATH}?ref={GH_BRANCH}"
     r = s.get(url, headers=GH_HEADERS, timeout=15)
@@ -253,9 +295,17 @@ def main():
         print("[info] 데이터 없음")
         return
 
+    intraday = {}
+    for name, symbol in INTRADAY.items():
+        bars = fetch_intraday(symbol)
+        if bars:
+            intraday[name] = bars
+        time.sleep(0.3)
+
     payload = {
         "updated_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "quotes": quotes,
+        "intraday": intraday,
     }
     if not gh_put_file(payload, sha):
         sys.exit(1)
