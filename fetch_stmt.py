@@ -144,6 +144,49 @@ def parse(rows):
     return out
 
 
+def shares_parse(rows):
+    """주식의 총수(stockTotqySttus): 보통주 행의 발행주식 총수와 자기주식 수. 보통주 행이 비면 합계 행"""
+    pick = None
+    for want in ("보통", "합계"):
+        for r in rows:
+            if want in (r.get("se") or "").replace(" ", "") and num(r.get("istc_totqy")):
+                pick = r; break
+        if pick:
+            break
+    if not pick:
+        return {}
+    return {"issued": num(pick.get("istc_totqy")), "treasury": num(pick.get("tesstk_co")) or 0}
+
+
+def shares_history(corps):
+    """6개 사업연도와 최근 분기의 발행주식수 (EPS, 주식수 차트용)"""
+    global calls
+    y = TODAY.year
+    for yy, rc in [(y, "11014"), (y, "11012"), (y, "11013")] + [(y - k, "11011") for k in range(1, 7)]:
+        fname = f"shs_{yy}_{rc}.json"
+        cache = load(fname, {})
+        todo = [c for c in corps if c not in cache]
+        if not todo:
+            continue
+        print(f"주식수 {yy} {rc}: {len(todo)}곳 남음")
+        for i, c in enumerate(todo):
+            if calls >= BUDGET:
+                save(fname, cache); return
+            p = {"crtfc_key": KEY, "corp_code": c, "bsns_year": str(yy), "reprt_code": rc}
+            try:
+                calls += 1
+                time.sleep(0.12)
+                j = S.get("https://opendart.fss.or.kr/api/stockTotqySttus.json", params=p, timeout=40).json()
+            except Exception:
+                continue
+            if j.get("status") == "020":
+                save(fname, cache); return
+            cache[c] = shares_parse(j.get("list") or [])
+            if i % 300 == 299:
+                save(fname, cache)
+        save(fname, cache)
+
+
 def periods():
     y = TODAY.year
     # 최신 분기, 반기, 1분기와 직전 사업보고서, 3년 전 사업보고서 (6년치 연간)
@@ -179,7 +222,8 @@ def main():
         save(fname, cache)
         if stop:
             break
-    print(f"재무제표: 호출 {calls}건")
+    shares_history(corps)
+    print(f"재무제표와 주식수: 호출 {calls}건")
 
 
 if __name__ == "__main__":

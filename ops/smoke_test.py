@@ -124,13 +124,31 @@ def main():
         # Stock page
         open_("/stock/005930/", 3000)
         check("stock: no script errors", not errs, "; ".join(errs[:2]))
-        filled = pg.evaluate("[...document.querySelectorAll('.snap td[data-k]')].filter(td => td.textContent.trim() !== '-').length")
-        check("stock: snapshot filled", filled >= 40, f"{filled} cells")
-        check("stock: price chart", pg.evaluate("!!document.querySelector('#plot canvas')"))
-        check("stock: financial charts", count("#fcharts canvas") == 3)
-        for v in ["i", "w", "m"]:
-            pg.click(f".cseg button[data-v={v}]"); pg.wait_for_timeout(500)
-            check(f"stock: chart {v}", not errs)
+        filled = pg.evaluate("[...document.querySelectorAll('.snapw td[data-k]')].filter(td => td.textContent.trim() !== '-').length")
+        check("stock: snapshot filled", filled >= 50, f"{filled} cells")
+        check("stock: snapshot is 6 tables x 14 rows", count(".snapw table") == 6 and count(".snapw tr") == 84)
+        drawn = lambda sel: pg.evaluate("(()=>{const c=document.querySelector('" + sel + "'); if(!c||!c.width) return false; const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data; for(let i=3;i<d.length;i+=4) if(d[i]) return true; return false;})()")
+        check("stock: price chart drawn", drawn("#cv"))
+        check("stock: EPS, sales, shares charts", count("#fa canvas") == 3 and drawn("#fa canvas[data-f=rev]"))
+        check("stock: statements table", count("#stt tr") >= 5)
+        check("stock: sankey drawn", drawn("#skc"))
+        # pan and zoom: dragging moves the window, wheel changes it
+        before = pg.evaluate("document.getElementById('cleg').textContent")
+        box = pg.query_selector("#pane").bounding_box()
+        pg.mouse.move(box["x"] + 600, box["y"] + 200); pg.mouse.down(); pg.mouse.move(box["x"] + 900, box["y"] + 200, steps=5); pg.mouse.up()
+        pg.mouse.move(box["x"] + 1, box["y"] + 399); pg.wait_for_timeout(200)
+        pg.mouse.wheel(0, 400); pg.wait_for_timeout(200)
+        check("stock: chart drag and zoom work", not errs)
+        for v in ["i", "w", "m", "d"]:
+            pg.click(f".ch .tf[data-v={v}]"); pg.wait_for_timeout(500)
+            check(f"stock: chart {v}", not errs and drawn("#cv"))
+        for sec in ["bs", "cf", "is"]:
+            pg.click(f".stc a[data-s={sec}]"); pg.wait_for_timeout(150)
+            check(f"stock: statements {sec}", count("#stt tr") >= 3 and not errs)
+        for sel in ['.seg[data-g="dm"] button[data-v="p"]', '.seg[data-g="tf"] button[data-v="q"]', '.seg[data-g="fa"] button[data-v="q"]']:
+            pg.click(sel); pg.wait_for_timeout(150)
+        check("stock: growth and quarterly toggles", not errs)
+        check("stock: analyst upside filled", pg.evaluate("!document.getElementById('upside') || document.getElementById('upside').textContent.trim() !== '-'"))
 
         # Korean pages and redirects
         for path in ["/ko/", "/ko/screener.html", "/ko/map.html", "/ko/groups.html", "/ko/insider.html"]:

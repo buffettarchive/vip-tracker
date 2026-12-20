@@ -5,6 +5,7 @@ stmtlib.py - DART 전체 재무제표 캐시(stmt_*.json)를 연간, 분기, TTM
 import os, re, json
 
 STMT = {}
+SHS = {}
 IS_K = ["rev", "cogs", "gp", "sga", "rnd", "op", "oth_inc", "oth_exp", "fin_inc", "fin_cost", "int_exp", "assoc", "pbt", "tax", "ni", "ni_own", "eps", "deps"]
 BS_K = ["cash", "sti", "recv", "inv", "ca", "ppe", "intang", "nca", "assets", "pay", "std", "cltd", "cl", "bonds", "ltd", "ncl", "liab", "capstock", "re", "tsy", "eq_own", "nci", "eq"]
 CF_K = ["cfo", "dep", "amort", "capex", "capex_i", "cfi", "div_paid", "buyback", "cff"]
@@ -23,6 +24,9 @@ def stmt_load(cache_dir="screener_cache"):
         m = re.fullmatch(r"stmt_(\d{4})_(\d{5})\.json", fn)
         if m:
             STMT[(int(m.group(1)), m.group(2))] = _load(os.path.join(cache_dir, fn))
+        m = re.fullmatch(r"shs_(\d{4})_(\d{5})\.json", fn)
+        if m:
+            SHS[(int(m.group(1)), m.group(2))] = _load(os.path.join(cache_dir, fn))
 
 
 def stmt_data(c, ft=None, shares=None):
@@ -90,7 +94,7 @@ def stmt_data(c, ft=None, shares=None):
     shs = {}
     for y in range(min(ann) - 1, max(ann) + 2):
         for rc, qn in (("11011", 4), ("11014", 3), ("11012", 2), ("11013", 1)):
-            sh = (shares(y, rc) if shares else {}) or {}
+            sh = SHS.get((y, rc), {}).get(c) or ((shares(y, rc) if shares else {}) or {})
             if sh.get("issued"):
                 shs[(y, qn)] = sh["issued"] - (sh.get("treasury") or 0)
     fye = "12"

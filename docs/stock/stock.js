@@ -1,138 +1,139 @@
-/* Stock quote pages (finviz.com quote layout, dark).
-   Live values come from a small per-industry quote file (/stock/q/<industry>.json) refreshed hourly in trading hours,
-   so the 2,500 static pages never need rewriting when prices move. Charts come through the site's Cloudflare relay. */
+/* Quote page (finviz.com quote layout, dark).
+   Live values: per-industry quote file (/stock/q/<industry>.json), refreshed hourly in trading hours.
+   Statements, insider buys, filings and broker ratings are built into the page (#qd).
+   Price history, news and translations come through the site's Cloudflare relay. */
 (function(){
   var B = document.body.dataset, T = B.t, MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  var CHART_API = "https://dart-pdf.harold08.workers.dev/chart";
-  var bust = "?ts=" + Math.floor(Date.now() / 300000);
-  var F = window.FV;
+  var RELAY = "https://dart-pdf.harold08.workers.dev", CHART_API = RELAY + "/chart";
+  var bust = "?ts=" + Math.floor(Date.now() / 300000), F = window.FV, L = F && F.KO ? "ko" : "en";
+  var QD = {}; try { QD = JSON.parse(document.getElementById("qd").textContent); } catch(e){}
+  var ST = QD.st || null, PX = null, ME = null, DAILY = null;
   function $(id){ return document.getElementById(id); }
   function num(x, d){ return x == null || isNaN(x) ? "-" : Number(x).toLocaleString("en-US", {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0}); }
   function cls(x){ return x > 0 ? "up" : x < 0 ? "dn" : ""; }
-  function pc(x, color){ return x == null || isNaN(x) ? "-" : (color === false ? "" : '<span class="' + cls(x) + '">') + num(x, 2) + "%" + (color === false ? "" : "</span>"); }
-  function big(v, cur){ if (v == null || isNaN(v)) return "-"; var a = Math.abs(v); return cur + (a >= 1e12 ? num(v / 1e12, 2) + "T" : a >= 1e9 ? num(v / 1e9, 2) + "B" : num(v / 1e6, 2) + "M"); }
+  function pc(x){ return x == null || isNaN(x) ? "-" : '<span class="' + cls(x) + '">' + num(x, 2) + "%</span>"; }
+  function pn(x){ return x == null || isNaN(x) ? "-" : num(x, 2) + "%"; }
+  function big(v, cur){ if (v == null || isNaN(v)) return "-"; var a = Math.abs(v); return (cur || "") + (a >= 1e12 ? num(v / 1e12, 2) + "T" : a >= 1e9 ? num(v / 1e9, 2) + "B" : a >= 1e6 ? num(v / 1e6, 2) + "M" : num(v, 0)); }
   function nice(span, maxTicks){ var b = Math.pow(10, Math.floor(Math.log10(span / maxTicks))); return [1, 2, 2.5, 5, 10].map(function(f){ return f * b; }).filter(function(v){ return span / v <= maxTicks; })[0] || b * 10; }
-  function dayEn(d){ d = String(d || ""); return d.length >= 10 ? MON[+d.slice(5, 7) - 1] + " " + (+d.slice(8, 10)) : ""; }
+  function kst(ts){ return new Date((ts + 9 * 3600) * 1000); }
+  function ymd(ts){ var d = kst(ts); return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); }
+  function esc(s){ return F ? F.esc(s) : String(s); }
+  function canvas(cv){ var dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); return {g: g, W: W, H: H}; }
+  var FONT = function(w, s){ return w + " " + s + "px 'IBM Plex Sans', sans-serif"; };
 
-  /* Quote, snapshot table and peers */
+  /* ── Latest statements (for the snapshot ratios) ── */
+  function latest(){
+    if (!ST) return {};
+    var base = ST.ttm ? ST.ttm.v : (ST.y[0] ? ST.y[0].v : {}), bs = ST.q && ST.q[0] ? ST.q[0].v : (ST.y[0] ? ST.y[0].v : {});
+    var sum = function(d, ks){ var any = false, s = 0; ks.forEach(function(k){ if (d[k] != null){ any = true; s += d[k]; } }); return any ? s : null; };
+    return {base: base, bs: bs, cash: sum(bs, ["cash", "sti"]), debt: sum(bs, ["std", "cltd", "bonds", "ltd"]), ltd: sum(bs, ["bonds", "ltd"]),
+            ebitda: base.op != null && base.dep != null ? base.op + base.dep + (base.amort || 0) : null,
+            fcf: base.cfo != null ? base.cfo - Math.abs(base.capex || 0) : null};
+  }
+
+  /* ── Quote, snapshot table and peers ── */
   fetch("stock/q/" + B.q + ".json" + bust).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(j){
     var FL = j.meta.fields, rows = j.rows.map(function(a){ var o = {}; FL.forEach(function(k, i){ o[k] = a[i]; }); return o; }), m = j.meta;
     var me = rows.filter(function(r){ return r.t === T; })[0];
     peers(rows);
-    if (!me){ $("chg").textContent = "No recent price"; analyst(); return; }
-    PX = me.price; analyst();
+    if (!me){ $("chg").textContent = "No recent price"; return; }
+    ME = me; PX = me.price; analyst();
     var diff = me.prev != null ? me.price - me.prev : null;
     $("price").textContent = num(me.price);
     $("chg").innerHTML = '<span class="' + cls(me.chg) + '">' + (diff != null ? (diff > 0 ? "+" : "") + num(diff) + " (" + num(me.chg, 2) + "%)" : num(me.chg, 2) + "%") + "</span>";
-    $("asof").textContent = dayEn(m.asof) + (m.intraday ? " " + String(m.updated || "").slice(11, 16) + " KST, delayed" : ", close");
+    $("asof").textContent = (m.asof ? MON[+m.asof.slice(5, 7) - 1] + " " + (+m.asof.slice(8, 10)) : "") + (m.intraday ? " " + String(m.updated || "").slice(11, 16) + " KST" : ", close");
+    var S = latest(), mc = me.mcap, shs = me.shs, ev = mc != null && S.debt != null && S.cash != null ? mc + S.debt - S.cash : null, eqv = S.bs ? S.bs.eq : null;
+    var ratio = function(a, b){ return a != null && b ? a / b : null; };
     var V = {
-      mcap: big(me.mcap, "\u20a9"), mcap_usd: big(me.mcap_usd, "$"), rank: me.rank ? "#" + me.rank + " of " + num((m.counts || {})[me.x]) : "-",
-      sales: big(me.sales, "\u20a9"), op: big(me.op, "\u20a9"), ni: big(me.ni, "\u20a9"), eq: big(me.eq, "\u20a9"),
-      shs: me.shs ? F.vol(me.shs) : "-", tsy: me.tsy != null ? num(me.tsy, 2) + "%" : "-", hold: me.hold != null ? num(me.hold, 2) + "%" : "-",
+      mcap: big(mc, "\u20a9"), mcap_usd: big(me.mcap_usd, "$"), rank: me.rank ? "#" + me.rank + " of " + num((m.counts || {})[me.x]) : "-",
+      ev: big(ev, "\u20a9"), sales: big(S.base && S.base.rev != null ? S.base.rev : me.sales, "\u20a9"), ni: big(S.base && S.base.ni != null ? S.base.ni : me.ni, "\u20a9"),
+      bvps: shs && eqv != null ? num(eqv / shs) : "-", cps: shs && S.cash != null ? num(S.cash / shs) : "-",
+      dy: me.dy ? num(me.dy, 2) + "%" : "-", dg1: pc(me.dg1), pay: pn(me.pay),
       pe: me.pe ? num(me.pe, 2) : "-", medpe: m.medpe ? num(m.medpe, 2) : "-", ps: me.ps ? num(me.ps, 2) : "-", pb: me.pb ? num(me.pb, 2) : "-",
-      dy: me.dy ? num(me.dy, 2) + "%" : "-", fs: me.fs === "CFS" ? "Consolidated" : me.fs === "OFS" ? "Separate" : "-",
-      sg: pc(me.sg), nig: pc(me.nig), sg3: pc(me.sg3), sg_ytd: pc(me.sg_ytd), opg_ytd: pc(me.opg_ytd),
-      roe: pc(me.roe), roa: pc(me.roa), om: pc(me.om), nm: pc(me.nm), cur: me.cur != null ? num(me.cur, 2) : "-", le: me.le != null ? num(me.le, 2) : "-",
-      i30: me.i30 != null ? num(me.i30) : "-", i90: me.i90 != null ? num(me.i90) : "-", ish90: me.ish90 ? F.vol(me.ish90) : "-",
-      beta: me.beta != null ? num(me.beta, 2) : "-", atr: me.atr != null ? num(me.atr, 2) : "-",
-      volw: me.volw != null ? num(me.volw, 2) + "% " + (me.volm != null ? num(me.volm, 2) + "%" : "") : "-",
-      rsi: me.rsi != null ? num(me.rsi, 2) : "-", relvol: me.relvol != null ? num(me.relvol, 2) : "-", avgvol: F.vol(me.avgvol), vol: me.vol != null ? num(me.vol) : "-", gap: pc(me.gap),
+      pc: S.cash > 0 && mc ? num(mc / S.cash, 2) : "-", pfcf: S.fcf > 0 && mc ? num(mc / S.fcf, 2) : "-",
+      evebitda: ev != null && S.ebitda ? num(ev / S.ebitda, 2) : "-", evsales: ev != null && S.base && S.base.rev ? num(ev / S.base.rev, 2) : "-",
+      qr: me.qr != null ? num(me.qr, 2) : "-", cur: me.cur != null ? num(me.cur, 2) : "-",
+      de: S.debt != null && eqv > 0 ? num(S.debt / eqv, 2) : "-", ltde: S.ltd != null && eqv > 0 ? num(S.ltd / eqv, 2) : "-",
+      tsy: me.tsy != null ? num(me.tsy, 2) + "%" : "-", flt: me.flt != null ? num(me.flt, 2) + "%" : "-",
+      eps: me.eps != null ? num(me.eps) : "-", epsg: pc(me.epsg), nig: pc(me.nig), sg: pc(me.sg), sg3: pc(me.sg3), sq: pc(me.sq), oq: pc(me.oq), nq: pc(me.nq),
+      sg_ytd: pc(me.sg_ytd), opg_ytd: pc(me.opg_ytd), ed: me.ed || "-", fs: me.fs === "CFS" ? "Consolidated" : me.fs === "OFS" ? "Separate" : "-",
+      tgt: me.tgt ? num(me.tgt) : "-", nan: me.nan ? String(me.nan) : "-", rec: me.rec != null ? num(me.rec, 2) : "-",
+      hold: me.hold != null ? num(me.hold, 2) + "%" : "-", i30: me.i30 != null ? num(me.i30) : "-", i90: me.i90 != null ? num(me.i90) : "-", ish90: me.ish90 ? F.vol(me.ish90) : "-",
+      roa: pc(me.roa), roe: pc(me.roe), om: pc(me.om), nm: pc(me.nm),
+      gm: S.base && S.base.rev && S.base.gp != null ? pc(S.base.gp / S.base.rev * 100) : "-",
+      sma20: pc(me.sma20), sma50: pc(me.sma50), sma200: pc(me.sma200),
+      shs: shs ? F.vol(shs) : "-", shsf: shs ? F.vol(shs * (me.flt != null ? me.flt / 100 : 1)) : "-",
       h52: me.h52 ? num(me.h52) + " " + pc(me.hi52 != null ? me.hi52 : (me.price / me.h52 - 1) * 100) : "-",
       l52: me.l52 ? num(me.l52) + " " + pc(me.lo52 != null ? me.lo52 : (me.price / me.l52 - 1) * 100) : "-",
+      volw: me.volw != null ? num(me.volw, 2) + "% " + (me.volm != null ? num(me.volm, 2) + "%" : "") : "-", atr: me.atr != null ? num(me.atr, 2) : "-",
+      rsi: me.rsi != null ? num(me.rsi, 2) : "-", beta: me.beta != null ? num(me.beta, 2) : "-", gap: pc(me.gap), relvol: me.relvol != null ? num(me.relvol, 2) : "-",
+      avgvol: F.vol(me.avgvol), vol: me.vol != null ? num(me.vol) : "-", tval: me.vol != null && me.price ? big(me.vol * me.price, "\u20a9") : "-",
+      pw: pc(me.pw), pm: pc(me.pm), pq: pc(me.pq), ph: pc(me.ph), pytd: pc(me.pytd), py: pc(me.py), p3y: pc(me.p3y), p5y: pc(me.p5y),
       prev: num(me.prev), open: num(me.open), range: me.low != null && me.high != null ? num(me.low) + " - " + num(me.high) : "-", open_chg: pc(me.open_chg),
-      sma20: pc(me.sma20), sma50: pc(me.sma50), sma200: pc(me.sma200), price: num(me.price), chg: pc(me.chg),
-      pw: pc(me.pw), pm: pc(me.pm), pq: pc(me.pq), ph: pc(me.ph), py: pc(me.py), pytd: pc(me.pytd)
+      price: num(me.price), chg: pc(me.chg)
     };
-    [].forEach.call(document.querySelectorAll(".snap td[data-k]"), function(td){ var k = td.getAttribute("data-k"); if (V[k] != null) td.innerHTML = V[k]; });
-  }).catch(function(){ analyst(); });
-
-  /* Analyst consensus, broker reports and news headlines from Naver Finance, through the site's Cloudflare relay.
-     Headlines and report titles are machine translated on the English pages when the relay has a translation key. */
-  var RELAY = "https://dart-pdf.harold08.workers.dev", L = F.KO ? "ko" : "en", PX = null;
-  function stamp(ep){ var d = new Date((ep + 9 * 3600) * 1000); return MON[d.getUTCMonth()] + "-" + ("0" + d.getUTCDate()).slice(-2) + "-" + String(d.getUTCFullYear()).slice(2); }
-  function clock(ep){ var d = new Date((ep + 9 * 3600) * 1000); return ("0" + (d.getUTCHours() % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + (d.getUTCHours() < 12 ? "AM" : "PM"); }
-  function rating(m){ return m == null ? "-" : m >= 4.5 ? "Strong Buy" : m >= 3.5 ? "Buy" : m >= 2.5 ? "Hold" : m >= 1.5 ? "Underperform" : "Sell"; }
-  function analyst(){
-    // Implied upside from the broker report target (built into the page) and the latest price
-    var el = $("upside"); if (!el) return;
-    var tg = +el.getAttribute("data-tgt"); if (!tg || !PX) return;
-    var up = (tg / PX - 1) * 100; el.className = cls(up); el.textContent = (up > 0 ? "+" : "") + num(up, 1) + "%";
-  }
-  fetch(RELAY + "/news?s=" + T + "&l=" + L).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
-    var it = (j && j.items) || []; if (!it.length) return;
-    var last = "";
-    $("nws").innerHTML = it.slice(0, 20).map(function(x){
-      var day = x.d ? stamp(x.d) : "", tm = x.d ? (day !== last ? day + " " : "") + clock(x.d) : ""; last = day;
-      return '<tr><td class="tm">' + tm + '</td><td><a href="' + F.esc(x.u) + '" target="_blank" rel="noopener nofollow" title="' + F.esc(x.ko || "") + '">' + F.esc(x.t) + '</a><span class="src">(' + F.esc(F.org(x.s)) + ')</span></td></tr>';
-    }).join("");
-    $("news").hidden = false;
+    [].forEach.call(document.querySelectorAll(".snapw td[data-k]"), function(td){ var k = td.getAttribute("data-k"); if (V[k] != null) td.innerHTML = V[k]; });
+    finBars(); if (DAILY) chartEvents();
   }).catch(function(){});
 
   function peers(rows){
-    var list = rows.filter(function(r){ return r.t !== T; }).slice(0, 10), el = $("peers");
-    if (!el || !list.length){ if (el) el.hidden = true; return; }
-    el.innerHTML = "<b>Peers</b>" + list.map(function(r){ return '<a href="stock/' + r.t + '/" title="' + F.esc(r.name) + '">' + F.esc(FVshort(r.name)) + "</a>"; }).join("");
+    var el = $("peers"); if (!el) return;
+    var list = rows.filter(function(r){ return r.t !== T; }).slice(0, 10);
+    el.innerHTML += list.map(function(r){ return '<a class="tk" href="stock/' + r.t + '/" title="' + esc(r.name) + '"><i>' + r.t.charAt(0) + '<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock' + r.t + '.svg" alt="" loading="lazy" onerror="this.remove()"></i>' + r.t + '</a>'; }).join("");
   }
-  function FVshort(n){ return String(n || "").replace(/\s+(Co\.?,?\s*Ltd\.?|Co\.?|Corp\.?|Corporation|Inc\.?|Ltd\.?)$/i, ""); }
 
-  /* Section tabs follow the scroll position */
-  var tabs = [].slice.call(document.querySelectorAll(".qtab"));
-  function mark(){
-    var y = window.scrollY + 140, cur = tabs[0];
-    tabs.forEach(function(a){ var id = a.getAttribute("href").split("#")[1], el = document.getElementById(id); if (el && el.getBoundingClientRect().top + window.scrollY <= y) cur = a; });
-    tabs.forEach(function(a){ a.classList.toggle("on", a === cur); });
+  /* ── Analyst implied upside: summary and per report ── */
+  function analyst(){
+    if (!PX) return;
+    var el = $("upside");
+    if (el){ var tg = +el.getAttribute("data-tgt"); if (tg){ var up = (tg / PX - 1) * 100; el.className = "v " + cls(up); el.textContent = (up > 0 ? "+" : "") + num(up, 1) + "%"; } }
+    [].forEach.call(document.querySelectorAll(".an td[data-tgt]"), function(td){
+      var tg = +td.getAttribute("data-tgt"); if (!tg) return; var up = (tg / PX - 1) * 100;
+      td.innerHTML = '<span class="ups"><i class="' + (up >= 0 ? "u" : "d") + '">' + (up >= 0 ? "&#8593;" : "&#8595;") + '</i><span class="' + cls(up) + '">' + (up > 0 ? "+" : "") + num(up, 1) + '%</span></span>';
+    });
   }
-  window.addEventListener("scroll", mark, {passive: true});
+  [].forEach.call(document.querySelectorAll("button[data-more]"), function(b){ b.onclick = function(){ var el = $(b.getAttribute("data-more")); el.classList.remove("cut"); b.remove(); }; });
 
-  /* Financial bar charts: sales, operating income, net income from DART filings */
-  (function(){
-    var el = $("fin-data"), box = $("fcharts");
-    if (!el || !box) return;
-    var D = JSON.parse(el.textContent), kind = "y";
-    var COL = {s: "#8f6ef0", o: "#2f91ef", n: "#22b3c2"};
-    var btns = box.querySelectorAll(".fbar button");
-    if (!(D.q && D.q.length)) btns[1].hidden = true;
-    function draw(){
-      btns.forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-k") === kind); });
-      var P = D[kind] || [];
-      box.querySelectorAll("canvas").forEach(function(cv){
-        var f = cv.getAttribute("data-f"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
-        cv.width = W * dpr; cv.height = H * dpr;
-        var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-        var vals = P.map(function(p){ return p[f] == null ? null : p[f] / 1e9; }), have = vals.filter(function(v){ return v != null; });
-        if (!have.length) return;
-        var hi = Math.max.apply(null, have.concat([0])), lo = Math.min.apply(null, have.concat([0])), span = (hi - lo) || 1;
-        var step = nice(span, 5);
-        hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
-        var L = 24, R = W - 44, Tp = 6, Bt = H - 18, Y = function(v){ return Tp + (hi - v) / ((hi - lo) || 1) * (Bt - Tp); };
-        g.font = "400 10px 'IBM Plex Sans', sans-serif"; g.fillStyle = "#a3a8b9"; g.strokeStyle = "rgba(124,130,152,.18)"; g.textAlign = "left";
-        for (var v = lo; v <= hi + step / 2; v += step){ var yy = Math.round(Y(v)) + .5; g.beginPath(); g.moveTo(L, yy); g.lineTo(R, yy); g.stroke(); g.fillText(num(v, step < 1 ? 1 : 0), R + 6, yy + 3); }
-        var n = P.length, gw = (R - L) / n, bw = Math.min(40, gw * .8);
-        P.forEach(function(p, i){
-          var v = vals[i], cx = L + gw * (i + .5);
-          g.fillStyle = "#a3a8b9"; g.textAlign = "center"; g.fillText(p.l.replace(/^FY/, ""), cx, H - 4);
-          if (v == null) return;
-          var y0 = Y(Math.max(v, 0)), h = Math.max(1, Math.abs(Y(v) - Y(0)));
-          g.fillStyle = COL[f]; g.fillRect(cx - bw / 2, y0, bw, h);
-          g.fillStyle = "#fff"; g.font = "600 10px 'IBM Plex Sans', sans-serif";
-          var lab = num(v, Math.abs(v) < 100 ? 1 : 0);
-          if (h > 14 && g.measureText(lab).width < bw + 6) g.fillText(lab, cx, v >= 0 ? y0 + 11 : y0 + h - 4);
-          g.font = "400 10px 'IBM Plex Sans', sans-serif";
-        });
-      });
+  /* ── News: Naver Finance headlines through the relay, with the day's price reaction as on Finviz ── */
+  function stamp(ep){ var d = kst(ep); return MON[d.getUTCMonth()] + "-" + ("0" + d.getUTCDate()).slice(-2) + "-" + String(d.getUTCFullYear()).slice(2); }
+  function clock(ep){ var d = kst(ep); return ("0" + (d.getUTCHours() % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + (d.getUTCHours() < 12 ? "AM" : "PM"); }
+  var NEWS = null;
+  fetch(RELAY + "/news?s=" + T + "&l=" + L).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ NEWS = (j && j.items) || []; drawNews(); }).catch(function(){ drawNews(); });
+  function reaction(ep){
+    // the session the headline belongs to: same day if before the 15:30 close, else the next session
+    if (!DAILY) return null;
+    var d = kst(ep), key = ymd(ep), after = d.getUTCHours() * 60 + d.getUTCMinutes() > 930;
+    for (var i = 1; i < DAILY.t.length; i++){
+      var k = ymd(DAILY.t[i]);
+      if (k > key || (k === key && !after)) return (DAILY.c[i] / DAILY.c[i - 1] - 1) * 100;
     }
-    btns.forEach(function(b){ b.addEventListener("click", function(){ kind = b.getAttribute("data-k"); draw(); }); });
-    draw();
-    var t2; window.addEventListener("resize", function(){ clearTimeout(t2); t2 = setTimeout(draw, 150); });
-  })();
+    return null;
+  }
+  function drawNews(){
+    var fil = QD.fil || [];
+    if ($("filr")) $("filr").innerHTML = fil.slice(0, 22).map(function(f){ return '<tr><td class="d">' + MON[+f[0].slice(4, 6) - 1] + " " + (+f[0].slice(6, 8)) + '</td><td class="ell2"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + f[1] + '" target="_blank" rel="noopener" title="' + esc(f[2]) + '">' + esc(f[2]) + '</a></td></tr>'; }).join("") || '<tr><td class="d">-</td><td>No recent filings</td></tr>';
+    var it = NEWS || [];
+    if (!it.length && !fil.length) return;
+    $("news").hidden = false;
+    var last = "", seenDay = {};
+    $("nws").innerHTML = it.map(function(x){
+      var day = x.d ? stamp(x.d) : "", tm = x.d ? (day !== last ? day + " " : "") + clock(x.d) : "", first = !seenDay[day]; last = day; seenDay[day] = 1;
+      var rc = first && x.d ? reaction(x.d) : null, badge = rc != null && Math.abs(rc) >= 3 ? '<span class="bg ' + (rc > 0 ? "u" : "d") + '">' + (rc > 0 ? "+" : "") + num(rc, 2) + '%</span>' : "";
+      return '<tr><td class="t">' + tm + '</td><td><a href="' + esc(x.u) + '" target="_blank" rel="noopener nofollow" title="' + esc(x.ko || "") + '">' + esc(x.t) + '</a><span class="s">(' + esc(F.org(x.s)) + ')</span>' + badge + '</td></tr>';
+    }).join("") || '<tr><td class="t"></td><td>No recent news</td></tr>';
+    if (it.length > 44){ $("newsmore").hidden = false; $("newsmore").onclick = function(){ $("news").classList.remove("cut"); this.remove(); }; }
+    // latest headline bar
+    if (it[0] && it[0].d){
+      var d = kst(it[0].d), today = kst(Date.now() / 1000), same = d.toISOString().slice(0, 10) === today.toISOString().slice(0, 10);
+      var when = (same ? "Today" : MON[d.getUTCMonth()] + " " + d.getUTCDate()) + ", " + (d.getUTCHours() % 12 || 12) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + " " + (d.getUTCHours() < 12 ? "AM" : "PM");
+      $("why").innerHTML = '<div class="w"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l1.8 4.2L14 6l-3.2 2.8L11.6 13 8 10.8 4.4 13l.8-4.2L2 6l4.2-.8z"/></svg><span class="tm">' + when + '</span><span><a href="' + esc(it[0].u) + '" target="_blank" rel="noopener nofollow">' + esc(it[0].t) + '</a><span class="src">(' + esc(F.org(it[0].s)) + ')</span></span></div>';
+      $("why").hidden = false;
+    }
+  }
 
-  /* Price chart: candles with SMA 20, 50 and 200 and volume, as on Finviz.
-     Intraday uses 5 minute bars, Daily the last 200 sessions, Weekly 200 weeks, Monthly 10 years. */
-  var box = $("chart"), plot = $("plot"), leg = $("cleg"), cache = {}, view = null, timer = null;
-  var VIEWS = { i: {src: "1d"}, d: {src: "2y", n: 200}, w: {src: "10y", n: 200}, m: {src: "10y", monthly: true} };
+  /* ── Interactive price chart: drag to pan, wheel or buttons to zoom, crosshair legend ── */
+  var pane = $("pane"), cv = $("cv"), leg = $("cleg"), cache = {}, view = "d", D = null, S0 = 0, N = 0, MA = {}, HOV = null, kind = "c", timer = null;
   var SMA = [[20, "#b65fa3"], [50, "#e8892c"], [200, "#a8915e"]];
-  function kst(ts){ return new Date((ts + 9 * 3600) * 1000); }
-  function marketOpen(){ var d = kst(Date.now() / 1000), mi = d.getUTCHours() * 60 + d.getUTCMinutes(), w = d.getUTCDay(); return w >= 1 && w <= 5 && mi >= 540 && mi <= 935; }
   function get(src){
     var fresh = cache[src] && (Date.now() - cache[src].at < (src === "1d" ? 55e3 : 600e3));
     if (fresh) return Promise.resolve(cache[src].d);
@@ -140,94 +141,277 @@
       if (!d || !d.t || d.t.length < 2) throw 0; cache[src] = {d: d, at: Date.now()}; return d;
     });
   }
-  function monthly(d){
+  function group(d, keyf){
     var o = {t: [], o: [], h: [], l: [], c: [], v: []}, key = null;
     for (var i = 0; i < d.t.length; i++){
-      var dt = kst(d.t[i]), k = dt.getUTCFullYear() * 12 + dt.getUTCMonth();
+      var k = keyf(kst(d.t[i]));
       if (k !== key){ key = k; o.t.push(d.t[i]); o.o.push(d.o[i]); o.h.push(d.h[i]); o.l.push(d.l[i]); o.c.push(d.c[i]); o.v.push(d.v[i]); continue; }
       var n = o.t.length - 1; o.h[n] = Math.max(o.h[n], d.h[i]); o.l[n] = Math.min(o.l[n], d.l[i]); o.c[n] = d.c[i]; o.v[n] += d.v[i];
     }
     return o;
   }
-  function show(name){
-    view = name; clearTimeout(timer);
-    var V = VIEWS[name];
-    get(V.src).then(function(d){
-      if (view !== name) return;
-      var s = V.monthly ? monthly(d) : d, from = V.n ? Math.max(0, s.t.length - V.n) : 0, ma = {};
-      if (name !== "i") SMA.forEach(function(m){
-        var p = m[0], out = [], sum = 0;
-        for (var i = 0; i < s.c.length; i++){ sum += s.c[i]; if (i >= p) sum -= s.c[i - p]; out.push(i >= p - 1 ? sum / p : null); }
-        ma[p] = out.slice(from);
-      });
-      draw({t: s.t.slice(from), o: s.o.slice(from), h: s.h.slice(from), l: s.l.slice(from), c: s.c.slice(from), v: s.v.slice(from), prev: d.prev, i: d.i}, name, ma);
-      if (name === "i" && marketOpen()) timer = setTimeout(function(){ show("i"); }, 60e3);
-    }).catch(function(){ if (!Object.keys(cache).length){ plot.innerHTML = '<p style="color:#a3a8b9;font-size:12px;padding:20px">Chart unavailable</p>'; } });
+  // the relay serves 2 years of daily bars and 10 years of weekly bars; monthly bars are built from the weekly ones
+  var VIEWS = {i: ["1d", null, 78], d: ["2y", null, 200], w: ["10y", null, 200], m: ["10y", function(d){ return d.getUTCFullYear() * 12 + d.getUTCMonth(); }, 120]};
+  function show(v){
+    view = v; clearTimeout(timer);
+    [].forEach.call(document.querySelectorAll(".ch .tf"), function(b){ b.classList.toggle("on", b.getAttribute("data-v") === v); });
+    var spec = VIEWS[v];
+    get(spec[0]).then(function(d){
+      if (view !== v) return;
+      if (spec[0] === "2y") DAILY = d;
+      D = spec[1] ? group(d, spec[1]) : d; D.prev = d.prev;
+      MA = {};
+      if (v !== "i") SMA.forEach(function(m){ var p = m[0], out = [], s = 0; for (var i = 0; i < D.c.length; i++){ s += D.c[i]; if (i >= p) s -= D.c[i - p]; out.push(i >= p - 1 ? s / p : null); } MA[p] = out; });
+      N = Math.min(D.c.length, spec[2]); S0 = D.c.length - N; paint();
+      if (v === "d"){ chartEvents(); drawNews(); insiderChart(); }
+      if (v === "i"){ var k = kst(Date.now() / 1000), mi = k.getUTCHours() * 60 + k.getUTCMinutes(), w = k.getUTCDay(); if (w >= 1 && w <= 5 && mi >= 540 && mi <= 935) timer = setTimeout(function(){ show("i"); }, 60e3); }
+    }).catch(function(){ if (!D){ pane.insertAdjacentHTML("beforeend", '<div class="msg">Chart unavailable</div>'); } });
   }
-  function draw(d, name, ma){
-    var cv = plot.querySelector("canvas");
-    if (!cv){ plot.innerHTML = '<canvas></canvas><div class="ctip"></div>'; cv = plot.querySelector("canvas"); }
-    var tip = plot.querySelector(".ctip"), dpr = window.devicePixelRatio || 1, W = plot.clientWidth, H = plot.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    var n = d.c.length, L = 6, R = W - 62, Tp = 6, vh = 64, Bt = H - 22, PB = Bt - vh - 4;
-    var lo = Math.min.apply(null, d.l), hi = Math.max.apply(null, d.h);
-    Object.keys(ma).forEach(function(k){ ma[k].forEach(function(x){ if (x != null){ lo = Math.min(lo, x); hi = Math.max(hi, x); } }); });
-    if (name === "i" && d.prev){ lo = Math.min(lo, d.prev); hi = Math.max(hi, d.prev); }
-    var span = (hi - lo) || hi * .01 || 1; lo -= span * .04; hi += span * .04;
-    var cw = (R - L) / n, X = function(i){ return L + cw * (i + .5); }, Y = function(p){ return Tp + (hi - p) / (hi - lo) * (PB - Tp); };
-    var vmax = Math.max.apply(null, d.v.concat([1]));
-    function paint(hov){
-      var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-      g.font = "400 11px 'IBM Plex Sans', sans-serif"; g.textBaseline = "middle";
-      var step = nice(span, 7);
-      for (var k = Math.ceil(lo / step) * step; k <= hi; k += step){
-        var yy = Math.round(Y(k)) + .5; g.strokeStyle = "rgba(124,130,152,.13)"; g.beginPath(); g.moveTo(L, yy); g.lineTo(R, yy); g.stroke();
-        g.fillStyle = "#a3a8b9"; g.textAlign = "left"; g.fillText(num(k, step < 1 ? 2 : 0), R + 6, yy);
+  var EV = [];
+  function chartEvents(){
+    EV = [];
+    (QD.ed || []).forEach(function(d){ EV.push([d, "E", "#e8892c"]); });
+    (QD.rt || []).forEach(function(x){ if (x[1] === "up" || x[1] === "down") EV.push([x[0].replace(/-/g, ""), "R", x[1] === "up" ? "#00a449" : "#d62f36"]); });
+    if (D) paint();
+  }
+  function paint(){
+    if (!D) return;
+    var c = canvas(cv), g = c.g, W = c.W, H = c.H, n = D.c.length;
+    S0 = Math.max(0, Math.min(S0, n - 2)); N = Math.max(10, Math.min(N, n - S0 + 0)); if (S0 + N > n) S0 = Math.max(0, n - N);
+    var a = Math.floor(S0), b = Math.min(n, Math.ceil(S0 + N));
+    var R = W - 52, Lx = 34, Tp = 52, Bt = H - 22, VH = Math.round((Bt - Tp) * .18);
+    var lo = Infinity, hi = -Infinity, vmax = 1;
+    for (var i = a; i < b; i++){ lo = Math.min(lo, D.l[i]); hi = Math.max(hi, D.h[i]); vmax = Math.max(vmax, D.v[i] || 0); Object.keys(MA).forEach(function(k){ var x = MA[k][i]; if (x != null){ lo = Math.min(lo, x); hi = Math.max(hi, x); } }); }
+    if (view === "i" && D.prev){ lo = Math.min(lo, D.prev); hi = Math.max(hi, D.prev); }
+    var span = (hi - lo) || hi * .01 || 1; lo -= span * .05; hi += span * .05; span = hi - lo;
+    var cw = (R - Lx) / N, X = function(i){ return Lx + (i - S0 + .5) * cw; }, Y = function(p){ return Tp + (hi - p) / (hi - lo) * (Bt - Tp); };
+    g.font = FONT(400, 10); g.textBaseline = "middle";
+    var step = nice(span, 7);
+    for (var k = Math.ceil(lo / step) * step; k <= hi; k += step){ var yy = Math.round(Y(k)) + .5; g.strokeStyle = "rgba(124,130,152,.12)"; g.beginPath(); g.moveTo(Lx, yy); g.lineTo(R, yy); g.stroke(); g.fillStyle = "#a3a8b9"; g.textAlign = "left"; g.fillText(num(k, step < 1 ? 2 : 0), R + 6, yy); }
+    // volume overlay with its own left axis
+    var vy = function(v){ return Bt - v / vmax * VH; };
+    g.textAlign = "right"; g.fillStyle = "#676f85"; [vmax / 2, vmax].forEach(function(v){ g.fillText(F.vol(v), Lx - 4, vy(v)); });
+    var bw = Math.max(1, cw * .62);
+    for (var i2 = a; i2 < b; i2++){
+      var up = D.c[i2] >= D.o[i2], col = up ? "#34c062" : "#fb5057", x = X(i2);
+      g.fillStyle = up ? "rgba(52,192,98,.35)" : "rgba(251,80,87,.35)"; g.fillRect(x - bw / 2, vy(D.v[i2] || 0), bw, Bt - vy(D.v[i2] || 0));
+      if (kind === "c"){
+        g.strokeStyle = col; g.beginPath(); g.moveTo(Math.round(x) + .5, Y(D.h[i2])); g.lineTo(Math.round(x) + .5, Y(D.l[i2])); g.stroke();
+        var y1 = Y(Math.max(D.o[i2], D.c[i2])), y2 = Y(Math.min(D.o[i2], D.c[i2])); g.fillStyle = col; g.fillRect(x - bw / 2, y1, bw, Math.max(1, y2 - y1));
       }
-      if (name === "i" && d.prev){ g.strokeStyle = "rgba(251,80,87,.7)"; g.setLineDash([2, 2]); g.beginPath(); g.moveTo(L, Y(d.prev)); g.lineTo(R, Y(d.prev)); g.stroke(); g.setLineDash([]); }
-      var bw = Math.max(1, cw * .62);
-      for (var i = 0; i < n; i++){
-        var up = d.c[i] >= d.o[i], col = up ? "#34c062" : "#fb5057", vb = d.v[i] / vmax * vh;
-        g.fillStyle = up ? "rgba(52,192,98,.35)" : "rgba(251,80,87,.35)"; g.fillRect(X(i) - bw / 2, Bt - vb, bw, vb);
-        g.strokeStyle = col; g.beginPath(); g.moveTo(Math.round(X(i)) + .5, Y(d.h[i])); g.lineTo(Math.round(X(i)) + .5, Y(d.l[i])); g.stroke();
-        var y1 = Y(Math.max(d.o[i], d.c[i])), y2 = Y(Math.min(d.o[i], d.c[i]));
-        g.fillStyle = col; g.fillRect(X(i) - bw / 2, y1, bw, Math.max(1, y2 - y1));
-      }
-      SMA.forEach(function(m){
-        var a = ma[m[0]]; if (!a) return; g.strokeStyle = m[1]; g.lineWidth = 1.2; g.beginPath(); var pen = false;
-        a.forEach(function(v, i){ if (v == null){ pen = false; return; } if (pen) g.lineTo(X(i), Y(v)); else { g.moveTo(X(i), Y(v)); pen = true; } });
-        g.stroke(); g.lineWidth = 1;
-      });
-      // time axis
-      g.fillStyle = "#a3a8b9"; g.textAlign = "center"; var last = "";
-      for (var k2 = 0; k2 < n; k2++){
-        var dt = kst(d.t[k2]), lab;
-        if (name === "i") lab = dt.getUTCMinutes() === 0 ? (dt.getUTCHours() % 12 || 12) + (dt.getUTCHours() < 12 ? "AM" : "PM") : "";
-        else if (name === "d") lab = MON[dt.getUTCMonth()];
-        else lab = String(dt.getUTCFullYear());
-        if (lab && lab !== last){ if (last !== "" || name === "i") g.fillText(lab, X(k2), H - 8); last = lab; }
-      }
-      // last price tag
-      var lp = d.c[n - 1], ly = Y(lp);
-      g.fillStyle = "#ffd500"; g.fillRect(R + 2, ly - 8, W - R - 3, 16); g.fillStyle = "#000"; g.textAlign = "left"; g.font = "500 11px 'IBM Plex Sans', sans-serif"; g.fillText(num(lp, lp < 1000 ? 2 : 0), R + 5, ly);
-      if (hov != null){ g.strokeStyle = "rgba(243,243,245,.35)"; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(Math.round(X(hov)) + .5, Tp); g.lineTo(Math.round(X(hov)) + .5, Bt); g.stroke(); g.setLineDash([]); }
-      legend(hov == null ? n - 1 : hov);
     }
-    function legend(i){
-      var dt = kst(d.t[i]), when = MON[dt.getUTCMonth()] + " " + dt.getUTCDate() + (name === "i" ? " " + ("0" + dt.getUTCHours()).slice(-2) + ":" + ("0" + dt.getUTCMinutes()).slice(-2) : name === "d" ? "" : " " + dt.getUTCFullYear());
-      var h = '<div><span><b>' + when + '</b></span><span>O<b>' + num(d.o[i]) + '</b></span><span>H<b>' + num(d.h[i]) + '</b></span><span>L<b>' + num(d.l[i]) + '</b></span><span>C<b class="' + cls(d.c[i] - d.o[i]) + '">' + num(d.c[i]) + '</b></span><span>Vol<b>' + F.vol(d.v[i]) + '</b></span></div>';
-      SMA.forEach(function(m){ var a = ma[m[0]]; if (a && a[i] != null) h += '<div style="color:' + m[1] + '">SMA ' + m[0] + ' <span>' + num(a[i], a[i] < 1000 ? 2 : 0) + '</span></div>'; });
-      leg.innerHTML = h;
+    if (kind === "l"){ g.strokeStyle = "#57aefb"; g.lineWidth = 1.5; g.beginPath(); for (var j = a; j < b; j++){ if (j === a) g.moveTo(X(j), Y(D.c[j])); else g.lineTo(X(j), Y(D.c[j])); } g.stroke(); g.lineWidth = 1; }
+    if (view === "i" && D.prev){ g.strokeStyle = "rgba(251,80,87,.7)"; g.setLineDash([2, 2]); g.beginPath(); g.moveTo(Lx, Y(D.prev)); g.lineTo(R, Y(D.prev)); g.stroke(); g.setLineDash([]); }
+    SMA.forEach(function(m){ var s = MA[m[0]]; if (!s) return; g.strokeStyle = m[1]; g.lineWidth = 1.2; g.beginPath(); var pen = false; for (var i = a; i < b; i++){ var v = s[i]; if (v == null){ pen = false; continue; } if (pen) g.lineTo(X(i), Y(v)); else { g.moveTo(X(i), Y(v)); pen = true; } } g.stroke(); g.lineWidth = 1; });
+    // events: earnings (E) and rating changes (R) on the time axis
+    if (view === "d" && EV.length){
+      var idx = {}; for (var e = a; e < b; e++) idx[ymd(D.t[e])] = e;
+      EV.forEach(function(ev){ var key = +ev[0], ii = idx[key]; if (ii == null){ for (var dd = 1; dd < 4 && ii == null; dd++) ii = idx[key + dd]; } if (ii == null) return;
+        g.fillStyle = ev[2]; g.beginPath(); g.arc(X(ii), Bt - 8, 6, 0, Math.PI * 2); g.fill(); g.fillStyle = "#fff"; g.font = FONT(700, 8); g.textAlign = "center"; g.fillText(ev[1], X(ii), Bt - 8); g.font = FONT(400, 10); });
     }
-    cv.onmousemove = function(e){ var r = cv.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left - L) / cw))); paint(i); };
-    cv.onmouseleave = function(){ paint(null); };
-    paint(null);
+    // time axis
+    g.fillStyle = "#a3a8b9"; g.textAlign = "center"; var lastLab = "", lastX = -99;
+    for (var t = a; t < b; t++){
+      var dt = kst(D.t[t]), lab;
+      if (view === "i") lab = dt.getUTCMinutes() === 0 ? (dt.getUTCHours() % 12 || 12) + (dt.getUTCHours() < 12 ? "AM" : "PM") : "";
+      else if (view === "d") lab = N > 400 ? String(dt.getUTCFullYear()) : MON[dt.getUTCMonth()];
+      else lab = String(dt.getUTCFullYear());
+      if (lab && lab !== lastLab){ if (lastLab !== "" && X(t) - lastX > 34){ g.fillText(lab, X(t), H - 9); lastX = X(t); } lastLab = lab; }
+    }
+    // last price tag
+    var lp = D.c[n - 1];
+    if (n - 1 >= a && n - 1 < b){ var ly = Y(lp); g.fillStyle = "#ffd500"; g.fillRect(R + 2, ly - 7, W - R - 3, 14); g.fillStyle = "#000"; g.textAlign = "left"; g.font = FONT(500, 10); g.fillText(num(lp, lp < 1000 ? 2 : 0), R + 4, ly); }
+    if (HOV != null && HOV >= a && HOV < b){ g.strokeStyle = "rgba(243,243,245,.35)"; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(Math.round(X(HOV)) + .5, Tp - 6); g.lineTo(Math.round(X(HOV)) + .5, Bt); g.stroke(); g.setLineDash([]); }
+    legend(HOV != null && HOV >= a && HOV < b ? HOV : Math.min(n, b) - 1);
+    paint._x = X; paint._cw = cw; paint._L = Lx;
   }
-  if (box){
-    var cb = box.querySelectorAll(".cseg button");
-    function pick(name){ cb.forEach(function(o){ o.setAttribute("aria-selected", o.getAttribute("data-v") === name); }); show(name); }
-    cb.forEach(function(b){ b.addEventListener("click", function(){ pick(b.getAttribute("data-v")); }); });
-    pick("d");
-    var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ if (view) show(view); }, 150); });
+  function legend(i){
+    var dt = kst(D.t[i]), when = MON[dt.getUTCMonth()] + " " + dt.getUTCDate() + (view === "i" ? " " + ("0" + dt.getUTCHours()).slice(-2) + ":" + ("0" + dt.getUTCMinutes()).slice(-2) : " " + String(dt.getUTCFullYear()).slice(2));
+    var h = '<span>' + when + '</span> O<b>' + num(D.o[i]) + '</b>H<b>' + num(D.h[i]) + '</b>L<b>' + num(D.l[i]) + '</b>C<b class="' + cls(D.c[i] - D.o[i]) + '">' + num(D.c[i]) + '</b>Vol<b>' + F.vol(D.v[i]) + '</b>';
+    SMA.forEach(function(m){ var s = MA[m[0]]; if (s && s[i] != null) h += '<span class="s" style="color:' + m[1] + '">SMA ' + m[0] + ' ' + num(s[i], s[i] < 1000 ? 2 : 0) + '</span>'; });
+    leg.innerHTML = h;
   }
+  if (pane){
+    var drag = null;
+    pane.addEventListener("mousedown", function(e){ if (e.target.closest(".zm")) return; drag = {x: e.clientX, s: S0}; pane.classList.add("drag"); });
+    window.addEventListener("mouseup", function(){ drag = null; pane.classList.remove("drag"); });
+    pane.addEventListener("mousemove", function(e){
+      if (!D) return; var r = cv.getBoundingClientRect();
+      if (drag){ S0 = drag.s - (e.clientX - drag.x) / paint._cw; HOV = null; paint(); return; }
+      HOV = Math.floor(S0 + (e.clientX - r.left - paint._L) / paint._cw); paint();
+    });
+    pane.addEventListener("mouseleave", function(){ HOV = null; paint(); });
+    function zoom(f, cx){ if (!D) return; var r = cv.getBoundingClientRect(), at = cx == null ? .5 : (cx - r.left - paint._L) / (r.width - paint._L - 52), pivot = S0 + N * at;
+      N = Math.max(15, Math.min(D.c.length, N * f)); S0 = pivot - N * at; paint(); }
+    pane.addEventListener("wheel", function(e){ e.preventDefault(); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, e.clientX); }, {passive: false});
+    [].forEach.call(pane.querySelectorAll(".zm button"), function(b){ b.onclick = function(){ zoom(b.getAttribute("data-z") === "1" ? 1 / 1.4 : 1.4); }; });
+    // touch: one finger pans
+    var tch = null;
+    pane.addEventListener("touchstart", function(e){ if (e.touches.length === 1) tch = {x: e.touches[0].clientX, s: S0}; }, {passive: true});
+    pane.addEventListener("touchmove", function(e){ if (tch && e.touches.length === 1){ S0 = tch.s - (e.touches[0].clientX - tch.x) / paint._cw; paint(); } }, {passive: true});
+    pane.addEventListener("touchend", function(){ tch = null; });
+    [].forEach.call(document.querySelectorAll(".ch .tf"), function(b){ b.onclick = function(){ show(b.getAttribute("data-v")); }; });
+    $("ctype").onclick = function(){ kind = kind === "c" ? "l" : "c"; this.textContent = kind === "c" ? "Candle" : "Line"; paint(); };
+    $("creset").onclick = function(){ show(view); };
+    show("d");
+    var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ paint(); finBars(); sankey(); insiderChart(); }, 150); });
+  }
+
+  /* ── Fundamental bar charts: EPS, sales, shares outstanding (DART) ── */
+  var FA = "y";
+  function finBars(){
+    var box = $("fa"); if (!box || !ST) { if (box) box.hidden = true; return; }
+    var P = (FA === "y" ? ST.y.slice().reverse().concat(ST.ttm ? [ST.ttm] : []) : ST.q.slice().reverse());
+    var spec = {eps: ["EPS (KRW)", "#2f91ef", function(p){ return p.v.eps; }, 0], rev: ["Sales (KRW bn)", "#8f6ef0", function(p){ return p.v.rev == null ? null : p.v.rev / 1e9; }, 1], shs: ["Shares Outstanding (mln)", "#22b3c2", function(p){ return p.shs == null ? null : p.shs / 1e6; }, 2]};
+    [].forEach.call(box.querySelectorAll("canvas"), function(cv){
+      var f = cv.getAttribute("data-f"), s = spec[f], c = canvas(cv), g = c.g, W = c.W, H = c.H;
+      var vals = P.map(s[2]), have = vals.filter(function(v){ return v != null; });
+      g.font = FONT(500, 11); g.fillStyle = "#c3c6d0"; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText(s[0], 8, 13);
+      if (!have.length){ g.fillStyle = "#676f85"; g.font = FONT(400, 11); g.fillText("No data", 8, 40); return; }
+      var hi = Math.max.apply(null, have.concat([0])), lo = Math.min.apply(null, have.concat([0])), step = nice((hi - lo) || 1, 5);
+      hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step; if (hi === lo) hi = lo + step;
+      var L0 = 8, R = W - 40, Tp = 22, Bt = H - 16, Y = function(v){ return Tp + (hi - v) / (hi - lo) * (Bt - Tp); };
+      g.font = FONT(400, 9); g.fillStyle = "#a3a8b9"; g.strokeStyle = "rgba(124,130,152,.15)";
+      for (var v = lo; v <= hi + step / 2; v += step){ var yy = Math.round(Y(v)) + .5; g.beginPath(); g.moveTo(L0, yy); g.lineTo(R, yy); g.stroke(); g.textAlign = "left"; g.fillText(num(v, step < 1 ? 1 : 0), R + 5, yy + 3); }
+      var nb = P.length, gw = (R - L0) / nb, bw = Math.min(36, gw * .8);
+      P.forEach(function(p, i){
+        var v2 = vals[i], cx = L0 + gw * (i + .5);
+        g.fillStyle = "#a3a8b9"; g.textAlign = "center"; g.font = FONT(400, 9); g.fillText(p.p.replace(/^FY /, ""), cx, H - 4);
+        if (v2 == null) return;
+        var y0 = Y(Math.max(v2, 0)), h = Math.max(1, Math.abs(Y(v2) - Y(0))), ttm = p.p === "TTM";
+        if (ttm){ g.strokeStyle = s[1]; g.lineWidth = 1.5; g.strokeRect(cx - bw / 2 + .75, y0 + .75, bw - 1.5, h - 1.5); g.lineWidth = 1; }
+        else { g.fillStyle = v2 < 0 ? "#fb5057" : s[1]; g.fillRect(cx - bw / 2, y0, bw, h); }
+        var lab = num(v2, Math.abs(v2) < 100 ? (s[3] ? 1 : 0) : 0); g.font = FONT(600, 9);
+        if (g.measureText(lab).width < bw + 8){ g.fillStyle = "#fff"; g.fillText(lab, cx, v2 >= 0 ? Math.max(Tp + 9, y0 + (h > 14 ? 11 : -3)) : y0 + h + 10); }
+      });
+    });
+  }
+  [].forEach.call(document.querySelectorAll('.seg[data-g="fa"] button'), function(b){ b.onclick = function(){ FA = b.getAttribute("data-v"); b.parentNode.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); }); finBars(); }; });
+  finBars();
+
+  /* ── Statements: income statement, balance sheet, cash flow, as on the Finviz quote page ── */
+  var ROWS = {
+    is: [["Total Revenue","rev",1],["Cost of Goods Sold","cogs"],["Gross Profit","gp",1],["Selling, General and Administrative","sga"],["Research and Development","rnd"],["Operating Income","op",1],["Other Income","oth_inc"],["Other Expense","oth_exp"],["Finance Income","fin_inc"],["Finance Costs","fin_cost"],["Interest Expense","int_exp"],["Equity Method Income","assoc"],["Net Income Before Taxes","pbt",1],["Income Taxes","tax"],["Net Income","ni",1],["Net Income to Owners of the Parent","ni_own"],["EPS (Basic, KRW)","eps",0,"won"],["EPS (Diluted, KRW)","deps",0,"won"],["EBITDA","ebitda"],["Gross Margin","gm",2,"pct"],["Operating Margin","om",0,"pct"],["Net Margin","nmg",0,"pct"],["Shares Outstanding (mln)","shs",0,"mln"]],
+    bs: [["Cash and Cash Equivalents","cash"],["Short-Term Investments","sti"],["Trade Receivables","recv"],["Inventories","inv"],["Total Current Assets","ca",1],["Property, Plant and Equipment","ppe"],["Intangible Assets","intang"],["Total Non-Current Assets","nca",1],["Total Assets","assets",1],["Trade Payables","pay"],["Short-Term Borrowings","std"],["Current Portion of Long-Term Debt","cltd"],["Total Current Liabilities","cl",1],["Bonds","bonds"],["Long-Term Borrowings","ltd"],["Total Non-Current Liabilities","ncl",1],["Total Liabilities","liab",1],["Share Capital","capstock"],["Retained Earnings","re"],["Treasury Stock","tsy"],["Equity to Owners of the Parent","eq_own"],["Non-Controlling Interests","nci"],["Total Equity","eq",1],["Total Debt","debt",2],["Net Debt","netdebt"],["Debt/Equity","de",0,"x"]],
+    cf: [["Cash from Operating Activities","cfo",1],["Depreciation","dep"],["Amortization","amort"],["Capital Expenditures","capex"],["Purchase of Intangibles","capex_i"],["Cash from Investing Activities","cfi",1],["Dividends Paid","div_paid"],["Share Buybacks","buyback"],["Cash from Financing Activities","cff",1],["Free Cash Flow","fcf",2]]
+  };
+  var SEC = "is", DM = "v", TF = "y";
+  function derived(p){
+    var v = Object.assign({}, p.v), sum = function(ks){ var any = false, s = 0; ks.forEach(function(k){ if (v[k] != null){ any = true; s += v[k]; } }); return any ? s : null; };
+    if (v.op != null && v.dep != null) v.ebitda = v.op + v.dep + (v.amort || 0);
+    if (v.rev){ if (v.gp != null) v.gm = v.gp / v.rev * 100; if (v.op != null) v.om = v.op / v.rev * 100; if (v.ni != null) v.nmg = v.ni / v.rev * 100; }
+    v.debt = sum(["std", "cltd", "bonds", "ltd"]); if (v.debt != null) v.netdebt = v.debt - (sum(["cash", "sti"]) || 0);
+    if (v.debt != null && v.eq > 0) v.de = v.debt / v.eq;
+    if (v.cfo != null) v.fcf = v.cfo - Math.abs(v.capex || 0);
+    v.shs = p.shs;
+    return v;
+  }
+  function fmtv(v, unit){ if (v == null || isNaN(v)) return "-"; if (unit === "pct") return num(v, 2); if (unit === "x") return num(v, 2); if (unit === "won") return num(v, 0); if (unit === "mln") return num(v / 1e6, 2); return num(v / 1e9, 2); }
+  function spark(vals){
+    var vs = vals.filter(function(x){ return x != null; }); if (vs.length < 2) return "";
+    var mx = Math.max.apply(null, vs.map(Math.abs)) || 1, n = vals.length, bw = Math.max(2, Math.floor(32 / n) - 1);
+    return '<svg width="32" height="16">' + vals.map(function(v, i){ if (v == null) return ""; var h = Math.max(1, Math.abs(v) / mx * 15); return '<rect class="' + (v < 0 ? "n" : "p") + '" x="' + i * (bw + 1) + '" y="' + (16 - h) + '" width="' + bw + '" height="' + h + '"/>'; }).join("") + '</svg>';
+  }
+  function statements(){
+    var tb = $("stt"); if (!tb || !ST) return;
+    var P = TF === "y" ? (ST.ttm && SEC !== "bs" ? [ST.ttm] : []).concat(ST.y) : ST.q, V = P.map(derived), lag = TF === "y" ? 1 : 4;
+    var h = '<tr class="hd"><td class="n">Period</td><td class="sp"></td>' + P.map(function(p){ return '<td class="vv">' + p.p + '</td>'; }).join("") + '</tr>' +
+      '<tr><td class="n">Period End Date</td><td class="sp"></td>' + P.map(function(p){ return '<td class="vv">' + (p.end || "-") + '</td>'; }).join("") + '</tr>';
+    ROWS[SEC].forEach(function(r){
+      var key = r[1], unit = r[3], raw = V.map(function(v){ return v[key]; });
+      if (raw.every(function(x){ return x == null; })) return;
+      var shown = raw.map(function(x, i){
+        if (DM === "v" || unit === "pct") return x;
+        var base = V[i + lag] ? V[i + lag][key] : null; if (P[i].p === "TTM") base = (ST.y[0] && ST.y[1]) ? null : null;
+        if (x == null || base == null) return null;
+        return DM === "g" ? x - base : (base ? (x - base) / Math.abs(base) * 100 : null);
+      });
+      var u = DM === "p" && unit !== "pct" ? "pct" : unit;
+      h += '<tr class="' + (r[2] === 1 ? "k" : "") + '"><td class="n">' + r[0] + '</td><td class="sp">' + spark(raw.slice().reverse()) + '</td>' + shown.map(function(x){ return '<td class="vv' + (x != null && x < 0 ? " neg" : "") + '">' + fmtv(x, u) + '</td>'; }).join("") + '</tr>';
+    });
+    if (h.split("<tr").length <= 3) h += '<tr><td class="n">Not yet collected from DART for this company</td><td class="sp"></td>' + P.map(function(){ return '<td class="vv">-</td>'; }).join("") + '</tr>';
+    tb.innerHTML = h;
+  }
+  [].forEach.call(document.querySelectorAll(".stc .lk a"), function(a){ a.onclick = function(e){ e.preventDefault(); SEC = a.getAttribute("data-s"); document.querySelectorAll(".stc .lk a").forEach(function(x){ x.classList.toggle("on", x === a); }); statements(); }; });
+  // Data is the default; YoY Growth and YoY Growth % toggle on and off, as on Finviz
+  [].forEach.call(document.querySelectorAll('.seg[data-g="dm"] button'), function(b){ b.onclick = function(){ DM = DM === b.getAttribute("data-v") ? "v" : b.getAttribute("data-v"); b.parentNode.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-v") === DM); }); statements(); }; });
+  [].forEach.call(document.querySelectorAll('.seg[data-g="tf"] button'), function(b){ b.onclick = function(){ TF = b.getAttribute("data-v"); b.parentNode.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); }); statements(); }; });
+  if ($("csv")) $("csv").onclick = function(){
+    var rows = [].map.call($("stt").querySelectorAll("tr"), function(tr){ return [].filter.call(tr.children, function(td){ return !td.classList.contains("sp"); }).map(function(td){ var s = td.textContent.replace(/,/g, ""); return /[",]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(","); });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.join("\n") + "\nvalues in KRW billion unless noted. Source: DART\n"], {type: "text/csv"})); a.download = T + "-" + SEC + "-" + TF + ".csv"; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 3000);
+  };
+  statements();
+
+  /* ── Revenue and expenses breakdown (Sankey) for a fiscal year ── */
+  function sankey(){
+    var cv = $("skc"), sel = $("sky"); if (!cv || !ST || !ST.y.length) return;
+    if (!sel.options.length){ sel.innerHTML = ST.y.map(function(p, i){ return '<option value="' + i + '">' + p.p.replace("FY ", "") + '</option>'; }).join(""); sel.onchange = sankey; }
+    var v = ST.y[+sel.value || 0].v, c = canvas(cv), g = c.g, W = c.W, H = c.H;
+    var rev = v.rev, op = v.op, ni = v.ni;
+    if (!rev || op == null){ g.fillStyle = "#676f85"; g.font = FONT(400, 12); g.fillText("Revenue and operating income are not available for this year.", 10, 20); return; }
+    var cogs = v.cogs != null ? v.cogs : (v.gp != null ? rev - v.gp : null), gp = v.gp != null ? v.gp : (cogs != null ? rev - cogs : null);
+    var opex = gp != null ? gp - op : rev - op, nonop = ni != null ? (v.pbt != null ? v.pbt - op : null) : null, tax = v.tax;
+    // columns: revenue | cost of sales, gross profit | operating expenses, operating income or loss | taxes and other, net income or loss
+    var colX = [20, W * .36, W * .64, W - 36], top = 26, bot = H - 18, scale = (bot - top - 40) / rev, gap = 14;
+    var node = function(x, y, h, col, label, val){ g.fillStyle = col; g.fillRect(x, y, 12, Math.max(2, h)); g.font = FONT(600, 12); g.fillStyle = "#f3f3f5"; g.textAlign = x > W / 2 ? "right" : "left"; var lx = x > W / 2 ? x + 12 : x; if (x === colX[3]) lx = x + 12; g.fillText(label, lx, y - 18); g.font = FONT(400, 12); g.fillStyle = "#c3c6d0"; g.fillText("\u20a9" + num(val / 1e9, 1) + "B", lx, y - 4); };
+    var band = function(x0, y0, h0, x1, y1, h1, col){ g.fillStyle = col; g.beginPath(); var mx = (x0 + x1) / 2; g.moveTo(x0 + 12, y0); g.bezierCurveTo(mx, y0, mx, y1, x1, y1); g.lineTo(x1, y1 + h1); g.bezierCurveTo(mx, y1 + h1, mx, y0 + h0, x0 + 12, y0 + h0); g.closePath(); g.fill(); };
+    var GREEN = "rgba(52,192,98,.28)", RED = "rgba(251,80,87,.28)";
+    var yRev = top + 20, hRev = rev * scale;
+    node(colX[0], yRev, hRev, "#2f91ef", "Revenue", rev);
+    var y1 = yRev, mid = gp != null && cogs != null;
+    if (mid){
+      var hG = Math.max(0, gp) * scale, hC = Math.max(0, cogs) * scale;
+      band(colX[0], yRev, hG, colX[1], y1, hG, GREEN); node(colX[1], y1, hG, "#34c062", "Gross Profit", gp);
+      band(colX[0], yRev + hG, hC, colX[1], y1 + hG + gap, hC, RED); node(colX[1], y1 + hG + gap, hC, "#fb5057", "Cost of Revenue", cogs);
+    }
+    var src = mid ? {y: y1, h: Math.max(0, gp) * scale, x: colX[1]} : {y: yRev, h: hRev, x: colX[0]};
+    var hO = Math.max(0, op) * scale, hX = Math.max(0, opex) * scale;
+    band(src.x, src.y, hO, colX[2], top + 20, hO, op >= 0 ? GREEN : RED); node(colX[2], top + 20, Math.max(2, Math.abs(op) * scale), op >= 0 ? "#34c062" : "#fb5057", op >= 0 ? "Operating Income" : "Operating Loss", op);
+    band(src.x, src.y + hO, hX, colX[2], top + 20 + hO + gap + 20, hX, RED); node(colX[2], top + 20 + hO + gap + 20, hX, "#fb5057", "Operating Expenses", opex);
+    if (ni != null){
+      var hN = Math.max(0, ni) * scale, oy = top + 20, other = op - ni;
+      if (ni >= 0 && op > 0){ band(colX[2], oy, Math.min(hN, hO), colX[3], oy, Math.min(hN, hO), GREEN); }
+      node(colX[3], oy, Math.max(2, Math.abs(ni) * scale), ni >= 0 ? "#34c062" : "#fb5057", ni >= 0 ? "Net Income" : "Net Loss", ni);
+      if (other > 0 && op > 0){ var ho = Math.min(other, op) * scale; band(colX[2], oy + Math.min(hN, hO), ho, colX[3], oy + hN + gap + 30, ho, RED); node(colX[3], oy + hN + gap + 30, ho, "#fb5057", tax != null ? "Taxes and Other" : "Non-Operating and Taxes", other); }
+      else if (other < 0){ node(colX[3], oy + hN + gap + 30, Math.max(2, -other * scale), "#34c062", "Non-Operating Gains", -other); }
+    }
+  }
+  sankey();
+
+  /* ── Insider buying volume: monthly purchases valued at the day's close, with the close price line ── */
+  function insiderChart(){
+    var cv = $("ivc"); if (!cv || !DAILY || !(QD.ins || []).length) return;
+    var c = canvas(cv), g = c.g, W = c.W, H = c.H, d = DAILY, n = d.t.length, from = Math.max(0, n - 260);
+    var close = {}; for (var i = from; i < n; i++) close[ymd(d.t[i])] = d.c[i];
+    var keys = Object.keys(close).map(Number).sort();
+    var mon = {}; QD.ins.forEach(function(x){ var k = +x[0]; if (k < keys[0]) return; var px = null; for (var j = 0; j < keys.length; j++){ if (keys[j] >= k){ px = close[keys[j]]; break; } } if (px == null) px = close[keys[keys.length - 1]]; var m = Math.floor(k / 100); mon[m] = (mon[m] || 0) + x[1] * px; });
+    var L0 = 54, R = W - 64, Tp = 10, Bt = H - 22, lo = Infinity, hi = -Infinity;
+    for (var a = from; a < n; a++){ lo = Math.min(lo, d.c[a]); hi = Math.max(hi, d.c[a]); }
+    var vmax = Math.max.apply(null, Object.keys(mon).map(function(k){ return mon[k]; }).concat([1]));
+    var X = function(i){ return L0 + (i - from) / (n - 1 - from) * (R - L0); }, Y = function(p){ return Tp + (hi - p) / ((hi - lo) || 1) * (Bt - Tp); }, VY = function(v){ return Bt - v / vmax * (Bt - Tp); };
+    g.font = FONT(400, 9); g.fillStyle = "#a3a8b9"; g.strokeStyle = "rgba(124,130,152,.12)";
+    for (var s = 0; s <= 4; s++){ var p = lo + (hi - lo) * s / 4, yy = Y(p); g.beginPath(); g.moveTo(L0, yy); g.lineTo(R, yy); g.stroke(); g.textAlign = "right"; g.fillText("\u20a9" + num(p), L0 - 6, yy + 3); g.textAlign = "left"; g.fillText(big(vmax * s / 4), R + 6, VY(vmax * s / 4) + 3); }
+    var lastM = null;
+    for (var t = from; t < n; t++){
+      var dk = ymd(d.t[t]), m = Math.floor(dk / 100);
+      if (m !== lastM){ g.fillStyle = "#a3a8b9"; g.textAlign = "center"; g.fillText(MON[m % 100 - 1], X(t), H - 6);
+        if (mon[m]){ g.fillStyle = "#00a449"; var bh = Bt - VY(mon[m]); g.fillRect(X(t) - 4, VY(mon[m]), 8, bh); }
+        lastM = m; }
+    }
+    g.strokeStyle = "#ffd500"; g.lineWidth = 1; g.beginPath(); for (var u = from; u < n; u++){ if (u === from) g.moveTo(X(u), Y(d.c[u])); else g.lineTo(X(u), Y(d.c[u])); } g.stroke();
+    g.save(); g.translate(12, (Tp + Bt) / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.fillStyle = "#676f85"; g.fillText("Close Price", 0, 0); g.restore();
+    g.save(); g.translate(W - 8, (Tp + Bt) / 2); g.rotate(Math.PI / 2); g.textAlign = "center"; g.fillStyle = "#676f85"; g.fillText("Insider buying, KRW (shares x close)", 0, 0); g.restore();
+  }
+
+  /* ── Section tabs follow the scroll position ── */
+  var tabs = [].slice.call(document.querySelectorAll(".qtabs nav a"));
+  function mark(){
+    var y = window.scrollY + 140, cur = tabs[0];
+    tabs.forEach(function(a){ var id = a.getAttribute("href").split("#")[1], el = document.getElementById(id); if (el && !el.hidden && el.getBoundingClientRect().top + window.scrollY <= y) cur = a; });
+    tabs.forEach(function(a){ a.classList.toggle("on", a === cur); });
+  }
+  window.addEventListener("scroll", mark, {passive: true});
+
+  /* Recent quotes for the home page (Finviz keeps the tickers you looked at) */
+  try { var rq = JSON.parse(localStorage.getItem("ks_recent") || "[]").filter(function(x){ return x !== T; }); rq.unshift(T); localStorage.setItem("ks_recent", JSON.stringify(rq.slice(0, 12))); } catch(e){}
 })();

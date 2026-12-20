@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add screener_cache/gov.json screener_cache/stmt_*.json screener_cache/fin_check.json screener_cache/xcheck.json screener_cache/news_latest.json || true
+          git add screener_cache/gov.json screener_cache/stmt_*.json screener_cache/shs_*.json screener_cache/fin_check.json screener_cache/xcheck.json screener_cache/news_latest.json || true
           git diff --cached --quiet || { git commit -qm "research: governance and statements"; for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && break; sleep 7; done; }
       - name: 기업 프로필
         env:

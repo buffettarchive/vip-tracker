@@ -85,23 +85,33 @@ def rating_score(op):
 
 def consensus():
     rows = load("consensus_rows.json", [])
-    have = {r["i"] for r in rows}
+    state = load("consensus_state.json", {})
+    # 한경 목록은 한 조회에 1,000건까지만 보여줌: 5일 단위로 끊어 받음 (하루 60건 안팎이라 5일이면 300건대)
+    # v2 이전 자료는 90일 단위로 받아 빠진 리포트가 많으므로 처음 한 번은 400일 전체를 다시 받음
+    full = state.get("v") != 2
+    have = set() if full else {r["i"] for r in rows}
+    if full:
+        rows = []
     last = max((r["d"] for r in rows), default=None)
     start = (dt.date.fromisoformat(last) - dt.timedelta(days=3)) if last else TODAY - dt.timedelta(days=400)
-    added = 0
-    # 한 번에 3개월씩 끊어서 받음
+    added, capped = 0, 0
     while start <= TODAY:
-        end = min(TODAY, start + dt.timedelta(days=89))
-        page = 1
+        end = min(TODAY, start + dt.timedelta(days=4))
+        page, got_n = 1, 0
         while True:
             url = f"https://consensus.hankyung.com/analysis/list?sdate={start}&edate={end}&report_type=CO&pagenum=100&now_page={page}"
-            try:
-                r = S.get(url, timeout=30)
-            except Exception as e:
-                log("한경 오류", e); time.sleep(3); continue
+            r = None
+            for _ in range(3):
+                try:
+                    r = S.get(url, timeout=30); break
+                except Exception as e:
+                    log("한경 오류", e); time.sleep(3)
+            if r is None:
+                break
             got = ROW.findall(r.text)
             if not got:
                 break
+            got_n += len(got)
             for d, idx, title, tgt, op, who, broker in got:
                 if idx in have:
                     continue
@@ -114,9 +124,17 @@ def consensus():
                              "p": int(tgt.replace(",", "")) if tgt.replace(",", "").isdigit() else None,
                              "o": html.unescape(re.sub(r"<[^>]+>", "", op)).strip(), "a": html.unescape(re.sub(r"<[^>]+>", "", who)).strip(),
                              "b": html.unescape(re.sub(r"<[^>]+>", "", broker)).strip()})
+            if len(got) < 100:
+                break
             page += 1
-            time.sleep(0.4)
+            time.sleep(0.3)
+        if got_n >= 1000:
+            capped += 1
+            log(f"경고: {start}~{end} 결과가 1,000건에 닿음 (일부 누락 가능)")
         start = end + dt.timedelta(days=1)
+    state["v"] = 2
+    save("consensus_state.json", state)
+    log(f"한경 리포트 새로 {added}건, 1,000건 상한에 닿은 구간 {capped}개")
     cut = (TODAY - dt.timedelta(days=400)).isoformat()
     rows = sorted([r for r in rows if r["d"] >= cut], key=lambda r: (r["d"], r["i"]))
     save("consensus_rows.json", rows)

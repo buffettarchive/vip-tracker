@@ -12,6 +12,7 @@ build_stocks.py - 종목별 페이지 (docs/stock/<종목코드>/index.html) 와
 """
 import os, re, json, html, datetime as dt
 from build_i18n import roman_person, roman_entity
+import stmtlib
 
 SITE = "https://koreanstocks.net"
 OUT_DIR = "docs/stock"
@@ -41,7 +42,7 @@ QF = ["t", "name", "x", "price", "chg", "prev", "open", "high", "low", "vol", "a
       "pe", "pb", "ps", "dy", "roe", "roa", "om", "nm", "cur", "le", "sg", "nig", "sg3", "sg_ytd", "opg_ytd",
       "sales", "op", "ni", "eq", "fs", "shs", "tsy", "hold", "i30", "i90", "ish90",
       "h52", "l52", "hi52", "lo52", "beta", "atr", "volw", "volm", "rsi", "relvol", "sma20", "sma50", "sma200", "gap", "open_chg",
-      "pw", "pm", "pq", "ph", "py", "pytd"]
+      "pw", "pm", "pq", "ph", "py", "pytd", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "pay", "qr", "flt", "tgt", "rec", "nan", "ed"]
 
 
 CJ = {}
@@ -518,201 +519,307 @@ def shell():
     return head, header, foot(False)
 
 
+GOV = {}
+LOGO = "https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{}.svg"
+REL_EN = {"본인": "Self", "최대주주 본인": "Largest shareholder", "최대주주본인": "Largest shareholder", "배우자": "Spouse", "자녀": "Child", "자": "Child", "子": "Child",
+          "부": "Father", "모": "Mother", "부친": "Father", "모친": "Mother", "형제": "Sibling", "형제자매": "Sibling", "친인척": "Relative", "특수관계인": "Related party",
+          "최대주주의 특수관계인": "Related party", "계열회사": "Affiliate", "계열사": "Affiliate", "계열회사 임원": "Affiliate officer", "임원": "Officer",
+          "등기임원": "Registered officer", "미등기임원": "Officer", "재단": "Foundation", "비영리법인": "Non-profit", "최대주주": "Largest shareholder",
+          "최대주주의 임원": "Officer", "최대주주의 계열회사": "Affiliate", "자기주식": "Treasury shares", "손자": "Grandchild", "손녀": "Grandchild", "며느리": "Daughter-in-law",
+          "사위": "Son-in-law", "처": "Spouse", "남편": "Spouse", "제수": "Relative", "조카": "Nephew or niece", "질녀": "Niece", "외손": "Grandchild", "기타": "Other"}
+TITLE_EN = [("대표이사 회장", "Chairman and CEO"), ("대표이사 부회장", "Vice Chairman and CEO"), ("대표이사 사장", "President and CEO"), ("대표이사", "CEO"),
+            ("명예회장", "Honorary Chairman"), ("부회장", "Vice Chairman"), ("회장", "Chairman"), ("부사장", "EVP"), ("사장", "President"), ("전무", "Senior Managing Director"),
+            ("상무", "Managing Director"), ("이사회 의장", "Board Chair"), ("사외이사", "Independent Director"), ("독립이사", "Independent Director"),
+            ("기타비상무이사", "Non-Executive Director"), ("감사위원", "Audit Committee Member"), ("상근감사", "Statutory Auditor"), ("감사", "Statutory Auditor"),
+            ("사내이사", "Executive Director"), ("이사", "Director"), ("고문", "Adviser"), ("상무보", "Director")]
+
+
+def rel_en(x):
+    x = (x or "").strip()
+    if x in REL_EN:
+        return REL_EN[x]
+    for k, v in REL_EN.items():
+        if k in x:
+            return v
+    return x or "-"
+
+
+def title_en(x):
+    x = (x or "").strip()
+    for k, v in TITLE_EN:
+        if k in x:
+            return v
+    return x or "-"
+
+
+def who_en(x):
+    """사람 이름은 영문 이름 사전이나 로마자, 법인은 상장사 영문명. 둘 다 아니면 한글 그대로"""
+    x = (x or "").strip()
+    if not x:
+        return ""
+    if EN.get("names", {}).get(x):
+        return EN["names"][x]
+    if re.fullmatch(r"[가-힣]{2,4}", x):
+        return roman_person(x)
+    k = re.sub(r"\s+|㈜|\(주\)|주식회사", "", x)
+    if k in KO2EN:
+        return KO2EN[k]
+    best = max((ko for ko in KO2EN if len(ko) >= 3 and k.startswith(ko)), key=len, default=None)
+    return KO2EN[best] if best else (roman_entity(x) if "roman_entity" in globals() else x)
+
+
+def gov_html(c, r):
+    """지배구조 섹션: 최대주주와 특수관계인, 임원, 소액주주, 타법인 출자 (DART 정기보고서)"""
+    g = GOV.get(c) or {}
+    if not g.get("holders"):
+        return ""
+    hs = sorted([h for h in g["holders"] if (h[2] or 0) > 0], key=lambda h: -(h[2] or 0))
+    total = g.get("total")
+    largest = hs[0] if hs else None
+    fam = [h for h in hs if re.fullmatch(r"[가-힣]{2,4}", h[0] or "")]
+    tsy = r.get("tsy")
+    mino = (g.get("minority") or {}).get("shares_rate")
+    kp = [("Largest shareholder group", f'{total:.2f}%' if total is not None else "-", f'{len(hs)} holders'),
+          ("Largest single holder", esc(who_en(largest[0])) if largest else "-", f'{largest[2]:.2f}%' if largest and largest[2] is not None else ""),
+          ("Treasury shares", f'{tsy:.2f}%' if tsy is not None else "-", "of issued shares"),
+          ("Minority shareholders", f'{mino:.2f}%' if mino is not None else "-", "of shares, per DART")]
+    kp_html = '<div class="kp">' + "".join(f'<div><div class="k">{k}</div><div class="v">{v}<small>{s}</small></div></div>' for k, v, s in kp) + "</div>"
+    hrows = "".join(f'<tr><td class="ell2" title="{esc(h[0])}">{esc(who_en(h[0]))}</td><td class="ell2">{esc(rel_en(h[1]))}</td><td class="r">{"" if h[3] is None else f"{h[3]:,.0f}"}</td><td class="r">{"-" if h[2] is None else f"{h[2]:.2f}%"}</td></tr>' for h in hs[:14])
+    htab = ('<table class="st bd"><colgroup><col><col style="width:170px"><col style="width:110px"><col style="width:70px"></colgroup>'
+            '<thead><tr><th>Largest Shareholder and Related Parties</th><th>Relationship</th><th class="r">Shares</th><th class="r">%</th></tr></thead><tbody>' + hrows + '</tbody></table>')
+    ex = g.get("execs") or []
+    fam_names = {h[0] for h in fam}
+    erows = []
+    for e in ex[:16]:
+        nm, ttl, reg, fte, duty, rel = e[0], e[1], e[2], e[3], e[4], e[5]
+        own = " owner family" if nm in fam_names else ""
+        erows.append(f'<tr><td class="ell2">{esc(who_en(nm))}{"<small style=color:var(--link)> (holder)</small>" if own else ""}</td><td class="ell2">{esc(title_en(ttl))}</td>'
+                     f'<td>{"Board" if "이사" in (reg or "") and "미등기" not in (reg or "") else "Officer"}{", outside" if any(x in (reg or "") for x in ("사외", "독립")) else ""}</td>'
+                     f'<td class="ell2">{esc(rel_en(rel))}</td></tr>')
+    etab = ('<table class="st bd"><colgroup><col><col style="width:170px"><col style="width:110px"><col style="width:150px"></colgroup>'
+            '<thead><tr><th>Directors and Officers</th><th>Title</th><th>Role</th><th>Tie to Largest Holder</th></tr></thead><tbody>' + "".join(erows) + '</tbody></table>') if erows else ""
+    inv = sorted([x for x in (g.get("invest") or []) if x[2] is not None], key=lambda x: -(x[3] or 0))[:10]
+    itab = ""
+    if inv:
+        irows = "".join(f'<tr><td class="ell2" title="{esc(x[0])}">{esc(who_en(x[0]))}</td><td class="ell2">{esc({"경영참여": "Control", "단순투자": "Investment", "일반투자": "Investment"}.get((x[1] or "").replace(" ", ""), x[1] or "-"))}</td>'
+                        f'<td class="r">{x[2]:.2f}%</td><td class="r">{"-" if x[3] is None else f"{x[3] / 1e9:,.1f}"}</td></tr>' for x in inv)
+        itab = ('<table class="st bd" style="margin-top:12px"><colgroup><col><col style="width:110px"><col style="width:70px"><col style="width:120px"></colgroup>'
+                f'<thead><tr><th>Stakes in Other Companies ({esc(g.get("invest_as_of") or "")})</th><th>Purpose</th><th class="r">Stake</th><th class="r">Book (KRW bn)</th></tr></thead><tbody>' + irows + '</tbody></table>')
+    return (f'<div class="blk" id="governance"><div class="ttl2" style="padding:0 0 6px">Ownership and Governance <span style="font-weight:400;color:var(--mut)">'
+            f'{esc(g.get("as_of") or "")} periodic report, DART</span></div>{kp_html}<div class="gv"><div>{htab}</div><div>{etab}{itab}</div></div></div>')
+
+
+PROF_COL = ["#2f91ef", "#8f6ef0", "#22b3c2", "#34c062", "#e8892c", "#b65fa3", "#a8915e", "#676f85"]
+
+
+def profile_html(t, name, ko, prof, notes, lang="en"):
+    """기업 프로필 (한국IR협의회 리포트나 DART 사업보고서를 바탕으로 다시 쓴 요약)과 작성자 메모"""
+    out = []
+    if notes and notes.get(lang):
+        out.append(f'<div class="nt"><div class="ttl2" style="padding:0 0 4px">Analyst Notes</div>{"".join(f"<p>{esc(x)}</p>" for x in notes[lang] if x)}'
+                   f'<div class="by">{esc(notes.get("author") or "koreanstocks")}, {esc(notes.get("date") or "")}</div></div>')
+    if not prof:
+        return "".join(out)
+    L = lambda o: (o or {}).get(lang) if isinstance(o, dict) else None
+    b = ['<div class="bp">']
+    if L(prof.get("tagline")):
+        b.append(f'<div class="tag">{esc(L(prof["tagline"]))}</div>')
+    ov = L(prof.get("overview")) or []
+    b.append('<div class="cols"><div>')
+    b.append("".join(f"<p>{esc(x)}</p>" for x in ov))
+    if prof.get("products"):
+        b.append("<h3>Products and Services</h3><ul>" + "".join(f"<li>{esc(L(x))}</li>" for x in prof["products"] if L(x)) + "</ul>")
+    b.append("</div><div>")
+    seg = prof.get("segments")
+    if seg and seg.get("items"):
+        items = sorted(seg["items"], key=lambda x: -(x.get("pct") or 0))
+        b.append(f'<h3>Revenue Mix, {esc(L(seg.get("basis")) or "")}</h3><div class="mix">' + "".join(
+            f'<i style="width:{x["pct"]}%;background:{PROF_COL[i % len(PROF_COL)]}" title="{esc(L(x))} {x["pct"]}%"></i>' for i, x in enumerate(items)) + '</div><div class="mixl">' +
+                 "".join(f'<span><b style="background:{PROF_COL[i % len(PROF_COL)]}"></b>{esc(L(x))} {x["pct"]:g}%</span>' for i, x in enumerate(items)) + "</div>")
+    for key, head in (("customers", "Customers"), ("competition", "Market Position and Competitors"), ("governance", "Shareholders and Capital Policy")):
+        if L(prof.get(key)):
+            b.append(f"<h3>{head}</h3><p>{esc(L(prof[key]))}</p>")
+    if prof.get("points"):
+        b.append("<h3>What the Report Highlights</h3><ul>" + "".join(f"<li>{esc(L(x))}</li>" for x in prof["points"] if L(x)) + "</ul>")
+    if prof.get("risks"):
+        b.append("<h3>Risks</h3><ul>" + "".join(f"<li>{esc(L(x))}</li>" for x in prof["risks"] if L(x)) + "</ul>")
+    if prof.get("milestones"):
+        b.append("<h3>Milestones</h3><ul>" + "".join(f'<li><b>{esc(str(x.get("year") or ""))}</b> {esc(L(x))}</li>' for x in prof["milestones"] if L(x)) + "</ul>")
+    b.append("</div></div>")
+    src = prof.get("source") or {}
+    if src.get("type") == "kirs":
+        b.append(f'<div class="src">Written by koreanstocks from facts in the Korea IR Service (KIRS) research report of {esc(date_en(src.get("date", "").replace("-", "")))}'
+                 + (f', <a href="{esc(src["page"])}" target="_blank" rel="noopener nofollow">source report</a>' if src.get("page") else "") + ". Forecasts are the report's view.</div>")
+    elif src.get("type") == "dart":
+        b.append(f'<div class="src">Written by koreanstocks from the business section of the latest DART annual report'
+                 + (f', <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo={esc(src["rcept_no"])}" target="_blank" rel="noopener">original filing</a>' if src.get("rcept_no") else "") + ".</div>")
+    b.append("</div>")
+    out.append("".join(b))
+    return "".join(out)
+
+
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     t, name, ko = r["t"], r["name"], r["ko"]
     sym = t + (".KS" if r["x"] == "KOSPI" else ".KQ")
-    acc = (ifo or {}).get("acc")
-    fye = FYE.get(acc, "")
-    fy = ft["fy"] if ft else None
-    a = {col["label"]: col["d"] for col in ft["cols"]} if ft else {}
-    last = a.get(f"FY{fy}") or {}
-    # 개요 문장: 공시와 수집 기록으로 확인되는 사실만 (회사 정보 표에 있는 내용은 반복하지 않음)
-    facts = []
-    if last.get("sales") is not None:
-        s = f"In fiscal {fy} it reported revenue of {krw_words(last['sales'])}"
-        if last.get("op") is not None:
-            s += f" and an operating {'profit' if last['op'] >= 0 else 'loss'} of {krw_words(abs(last['op']))}"
-        facts.append(s + ".")
-    if ins:
-        facts.append(f"Insiders have filed {len(ins)} purchase{'s' if len(ins) != 1 else ''} since {date_en(INS_START)}, the latest on {date_en(ins[0]['rcept_dt'])}.")
-    if funds:
-        fs = sorted({FIRM_EN.get(x['firm'], x['firm']) for x in funds})
-        facts.append(f"Fund stake reports on record: {esc(', '.join(fs))}.")
-    title = f"{name} ({sym}) Stock Price, Financials and Insider Buying | Korean Stocks"
-    desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, market cap, P/E, P/B, dividend, financial statements from DART "
-            f"and insider trading, in English.")
-    # 회사 정보 (토스 종목정보의 주요 정보처럼): DART 기업개황과 최대주주 현황
-    def ceo_en(x):
-        out = []
-        for p in re.split(r"[,/·\s]+", x or ""):
-            p = p.strip()
-            if re.fullmatch(r"[가-힣]{2,4}", p):
-                out.append(f'{esc(EN.get("names", {}).get(p) or roman_person(p))} <span lang="ko">{esc(p)}</span>')
-            elif p:
-                out.append(esc(p))
-        return ", ".join(out)
-    def holder_en(x):
-        """최대주주 영문: 사람은 로마자, 법인은 상장사 영문명과 맞을 때만 (억지 음역 대신 한글 그대로)"""
-        if not x:
-            return ""
-        if EN.get("names", {}).get(x):
-            return EN["names"][x]
-        if re.fullmatch(r"[가-힣]{2,4}", x):
-            return roman_person(x)
-        k = re.sub(r"\s+|㈜|\(주\)|주식회사", "", x)
-        best = max((ko for ko in KO2EN if len(ko) >= 2 and k.startswith(ko)), key=len, default=None)
-        return KO2EN[best] if best else x
+    fye = FYE.get((ifo or {}).get("acc"), "")
     est = (ifo or {}).get("est") or ""
     hm = ((ifo or {}).get("hm") or "").strip()
     if hm and not hm.startswith("http"):
         hm = "http://" + hm
-    prof = [("Company", f'{esc(name)} <span lang="ko">{esc(ko)}</span>'), ("Listing", f"{r['x']}: {t}"),
-            ("Industry", esc(", ".join(x for x in (r["sec"], r["ind"]) if x)))]
-    if (ifo or {}).get("ceo"):
-        prof.append(("Chief executive", ceo_en(ifo["ceo"])))
-    if re.fullmatch(r"\d{8}", est):
-        prof.append(("Founded", date_en(est)))
-    if fye:
-        prof.append(("Fiscal year end", fye))
-    if hold and hold.get("pct"):
-        hn = holder_en(hold.get("name"))
-        prof.append(("Largest shareholder", (esc(hn) + (f' <span lang="ko">{esc(hold["name"])}</span>' if hold.get("name") and hn != hold.get("name") else "") + ", " if hn else "") + f'{pct(hold["pct"])} with related parties'))
-    if hm and re.match(r"https?://[\w.-]+", hm):
-        prof.append(("Website", f'<a href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(re.sub(r"^https?://(www\.)?", "", hm).rstrip("/"))}</a>'))
-    profile = '<dl class="prof">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in prof) + "</dl>"
-    fcd = fin_chart_data(ft)
-    m_last = metrics(last) if last else {}
-    def fv(v, kind):
-        if v is None:
-            return "-"
-        return {"won": f"{v:,.0f}", "p2": f"{v:,.2f}%", "x": f"{v:,.2f}"}[kind]
-    # Snapshot table (Finviz quote page): six label and value columns. data-k cells are filled by stock.js from the quote file.
-    S = lambda k: ("", k)
-    snap_cols = [
-        [("Exchange", f"static:{r['x']}"), ("Market Cap", "mcap"), ("Market Cap ($)", "mcap_usd"), ("Cap Rank", "rank"), ("Sales", "sales"),
-         ("Op. Income", "op"), ("Income", "ni"), ("Equity", "eq"), ("Shs Outstand", "shs"), ("Treasury %", "tsy"), ("Largest Holder", "hold")],
-        [("P/E", "pe"), ("Industry P/E", "medpe"), ("P/S", "ps"), ("P/B", "pb"), (f"EPS FY{fy or ''}", "static:" + fv(m_last.get("eps"), "won")),
-         (f"BPS FY{fy or ''}", "static:" + fv(m_last.get("bps"), "won")), (f"Dividend FY{fy or ''}", "static:" + (f"{div['dps']:,.0f}" if div and div.get("dps") else "-")),
-         ("Dividend %", "dy"), (f"Payout FY{fy or ''}", "static:" + fv(m_last.get("pay"), "p2")), ("Fiscal Year End", "static:" + (fye or "-")), ("Statements", "fs")],
-        [("Sales Y/Y", "sg"), ("Income Y/Y", "nig"), ("Sales 2Y", "sg3"), ("Sales YTD", "sg_ytd"), ("Op Inc YTD", "opg_ytd"), ("ROE", "roe"),
-         ("ROA", "roa"), ("Oper. Margin", "om"), ("Profit Margin", "nm"), ("Current Ratio", "cur"), ("Debt/Eq", "le")],
-        [("Insider Buys 30D", "i30"), ("Insider Buys 90D", "i90"), ("Bought 90D", "ish90"), ("Beta", "beta"), ("ATR (14)", "atr"),
-         ("Volatility", "volw"), ("RSI (14)", "rsi"), ("Rel Volume", "relvol"), ("Avg Volume", "avgvol"), ("Volume", "vol"), ("Gap", "gap")],
-        [("52W High", "h52"), ("52W Low", "l52"), ("Prev Close", "prev"), ("Open", "open"), ("Day Range", "range"), ("Change from Open", "open_chg"),
-         ("SMA20", "sma20"), ("SMA50", "sma50"), ("SMA200", "sma200"), ("Price", "price"), ("Change", "chg")],
-        [("Perf Week", "pw"), ("Perf Month", "pm"), ("Perf Quarter", "pq"), ("Perf Half Y", "ph"), ("Perf Year", "py"), ("Perf YTD", "pytd"),
-         ("Founded", "static:" + (date_en(est) if re.fullmatch(r"\d{8}", est) else "-")), ("Listing", f"static:{r['x']}: {t}"), ("Target Price", "static:" + (format((CONS.get(t) or {}).get("tgt"), ",") if (CONS.get(t) or {}).get("tgt") else "-")),
-         ("Recom", "static:" + (f'{(CONS.get(t) or {}).get("rec"):.2f}' if (CONS.get(t) or {}).get("rec") else "-")), ("Analysts 90D", "static:" + str((CONS.get(t) or {}).get("n") or "-"))],
-    ]
-    snap = []
-    for i in range(11):
-        snap.append("<tr>" + "".join(
-            f'<td class="sl">{esc(c[i][0])}</td><td class="sv">{esc(c[i][1][7:])}</td>' if c[i][1].startswith("static:")
-            else f'<td class="sl">{esc(c[i][0])}</td><td class="sv" data-k="{c[i][1]}">-</td>' for c in snap_cols) + "</tr>")
-    snap_html = '<table class="snap"><tbody>' + "".join(snap) + "</tbody></table>"
-    fin_charts = (f'<section class="fcharts" id="fcharts"><div class="fbar"><span>Timeframe</span><button type="button" data-k="y" class="on">Annual</button><button type="button" data-k="q">Quarterly</button></div>'
-                  f'<div class="fgrid3"><div class="fc"><h3>Sales (KRW bn)</h3><canvas data-f="s"></canvas></div><div class="fc"><h3>Operating Income (KRW bn)</h3><canvas data-f="o"></canvas></div><div class="fc"><h3>Net Income (KRW bn)</h3><canvas data-f="n"></canvas></div></div>'
-                  f'<script type="application/json" id="fin-data">{json.dumps(fcd, separators=(",", ":"))}</script></section>') if fcd else ""
-    prof_rows = "".join(f'<tr><td class="sl">{k}</td><td>{v}</td></tr>' for k, v in prof)
-    co_link = f'<a class="co" href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(name)}</a>' if hm and re.match(r"https?://[\w.-]+", hm) else f'<span class="co">{esc(name)}</span>'
-    tabs = [("overview", "Overview"), ("news", "News"), ("financials", "Financials")] + ([("analyst", "Analyst Ratings")] if (CONS.get(t) or {}).get("hist") else []) + \
-           ([("insiders", "Insider Trading")] if ins else []) + ([("filings", "Latest Filings")] if FILINGS.get(t) else []) + [("profile", "Profile")]
-    tabs_html = "".join(f'<a href="/stock/{t}/#{k}" class="qtab{" on" if k == "overview" else ""}">{v}</a>' for k, v in tabs)
-    sq = lambda q: "screener.html?" + q
-    badges = (f'<a class="bdg" href="groups.html?g=sector">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
-             (f'<a class="bdg" href="groups.html?g=industry">{esc(r["ind"] or "")}</a>' if r.get("ind") else "") + \
-             '<span class="bdg">South Korea</span>' + f'<a class="bdg" href="map.html?m={r["x"].lower()}">{r["x"]}</a>'
-    ins_html = ""
-    if ins:
-        rows_h = []
-        for x in ins[:100]:
-            rate = x.get("irds_rate")
-            try:
-                big = float(str(rate).replace(",", "")) >= 1
-            except Exception:
-                big = False
-            rows_h.append(f'<tr class="{"buy2" if big else "buy"}"><td class="ell">{esc(person(x.get("repror")))}</td><td class="ell">{esc(role_en(x))}</td><td>{date_short(x["rcept_dt"])}</td>'
-                          f'<td class="c">{METHOD_FV.get(x.get("method"), "Buy")}</td><td class="r">{n0(x.get("irds_cnt"))}</td><td class="r">{n0(x.get("total_cnt")) or "-"}</td>'
-                          f'<td class="r">{pct(x.get("irds_rate")) or "-"}</td><td class="r">{pct(x.get("hold_rate")) if float(x.get("hold_rate") or 0) > 0 else "-"}</td>'
-                          f'<td class="r"><a href="{dart(x.get("rcept_no"))}" target="_blank" rel="noopener">{date_short(x["rcept_dt"])}</a></td></tr>')
-        ins_html = ('<section id="insiders" class="sec"><table class="st bd ins"><colgroup><col style="width:260px"><col style="width:230px"><col style="width:90px"><col style="width:130px"><col><col><col><col><col style="width:110px"></colgroup>'
-                    '<thead><tr><th>Insider Trading</th><th>Relationship</th><th>Date</th><th class="c">Transaction</th><th class="r">#Shares</th><th class="r">#Shares Total</th><th class="r">% Bought</th><th class="r">% Owned</th><th class="r">DART Filing</th></tr></thead><tbody>'
-                    + "".join(rows_h) + "</tbody></table></section>")
-    # 증권사 리포트 (한경 컨센서스): 증권사마다 최근 90일의 가장 최근 리포트로 계산한 목표주가 평균과 의견 분포, 최근 리포트 표
+    prof = load(f"{CACHE}/profiles/{t}.json", None)
+    notes = load(f"{CACHE}/notes/{t}.json", None)
+    sd = stmtlib.stmt_data(c, ft, lambda y, rc: cache_json(f"shares_{y}_{rc}").get(c))
+    g = GOV.get(c) or {}
     cs = CONS.get(t) or {}
+    tagline = ((prof or {}).get("tagline") or {}).get("en") if prof else None
+    desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, " + (esc(tagline) + ". " if tagline else "") +
+            "Business profile, revenue mix, ownership and governance, financial statements from DART, analyst targets and insider trading, in English.")
+    title = f"{name} ({t}) Stock Price and Quote | koreanstocks"
+    # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
+    S = lambda v: "static:" + v
+    snap_cols = [
+        [("Index", S(r["x"])), ("Market Cap", "mcap"), ("Enterprise Value", "ev"), ("Income", "ni"), ("Sales", "sales"), ("Book/sh", "bvps"), ("Cash/sh", "cps"),
+         ("Dividend FY", S(f"{div['dps']:,.0f}" if div and div.get("dps") else "-")), ("Dividend %", "dy"), ("Dividend Gr. 1Y", "dg1"), ("Payout", "pay"),
+         ("Market Cap ($)", "mcap_usd"), ("Fiscal Year End", S(fye or "-")), ("Founded", S(date_en(est) if re.fullmatch(r"\d{8}", est) else "-"))],
+        [("P/E", "pe"), ("Industry P/E", "medpe"), ("P/S", "ps"), ("P/B", "pb"), ("P/C", "pc"), ("P/FCF", "pfcf"), ("EV/EBITDA", "evebitda"), ("EV/Sales", "evsales"),
+         ("Quick Ratio", "qr"), ("Current Ratio", "cur"), ("Debt/Eq", "de"), ("LT Debt/Eq", "ltde"), ("Treasury %", "tsy"), ("Float %", "flt")],
+        [("EPS (ttm)", "eps"), ("EPS Y/Y TTM", "epsg"), ("Income Y/Y", "nig"), ("Sales Y/Y TTM", "sg"), ("Sales past 2Y", "sg3"), ("Sales Q/Q", "sq"), ("Oper. Inc Q/Q", "oq"),
+         ("Income Q/Q", "nq"), ("Sales YTD", "sg_ytd"), ("Oper. Inc YTD", "opg_ytd"), ("Earnings", "ed"), ("Statements", "fs"), ("Target Price", "tgt"), ("Analysts 90D", "nan")],
+        [("Insider Own", "hold"), ("Insider Buys 30D", "i30"), ("Insider Buys 90D", "i90"), ("Bought 90D", "ish90"), ("Minority Own", S(f'{g["minority"]["shares_rate"]:.2f}%' if (g.get("minority") or {}).get("shares_rate") is not None else "-")),
+         ("ROA", "roa"), ("ROE", "roe"), ("Gross Margin", "gm"), ("Oper. Margin", "om"), ("Profit Margin", "nm"), ("SMA20", "sma20"), ("SMA50", "sma50"), ("SMA200", "sma200"), ("Recom", "rec")],
+        [("Shs Outstand", "shs"), ("Shs Float", "shsf"), ("52W High", "h52"), ("52W Low", "l52"), ("Volatility", "volw"), ("ATR (14)", "atr"), ("RSI (14)", "rsi"),
+         ("Beta", "beta"), ("Gap", "gap"), ("Rel Volume", "relvol"), ("Avg Volume", "avgvol"), ("Volume", "vol"), ("Trading Value", "tval"), ("Cap Rank", "rank")],
+        [("Perf Week", "pw"), ("Perf Month", "pm"), ("Perf Quarter", "pq"), ("Perf Half Y", "ph"), ("Perf YTD", "pytd"), ("Perf Year", "py"), ("Perf 3Y", "p3y"), ("Perf 5Y", "p5y"),
+         ("Prev Close", "prev"), ("Open", "open"), ("Day Range", "range"), ("Change from Open", "open_chg"), ("Price", "price"), ("Change %", "chg")],
+    ]
+    snap_html = '<div class="snapw">' + "".join(
+        "<table><tbody>" + "".join(
+            (f'<tr><td class="l">{esc(lab)}</td><td class="v">{esc(k[7:])}</td></tr>' if k.startswith("static:") else f'<tr><td class="l">{esc(lab)}</td><td class="v" data-k="{k}">-</td></tr>')
+            for lab, k in col) + "</tbody></table>" for col in snap_cols) + "</div>"
+    # 머리말
+    co_link = f'<a class="co" href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(name)}</a>' if hm and re.match(r"https?://[\w.-]+", hm) else f'<span class="co">{esc(name)}</span>'
+    logo = f'<span class="logo" style="position:relative">{esc(t[0])}<img src="{LOGO.format(t)}" alt="" loading="lazy" style="position:absolute;inset:0" onerror="this.remove()"></span>'
+    tabs = [("overview", "Overview"), ("statements", "Financials"), ("news", "News")] + ([("analyst", "Analyst Ratings")] if cs.get("hist") else []) + \
+           ([("insiders", "Insider Trading")] if ins else []) + ([("governance", "Governance")] if g.get("holders") else []) + [("profile", "Profile")]
+    tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs)
+    cap = r.get("mcap") or 0
+    size = "Large" if cap >= 10e12 else "Mid" if cap >= 1e12 else "Small" if cap >= 200e9 else "Micro"
+    cats = (f'<a href="screener.html?f=sec:{esc(r["sec"] or "")}">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
+           (f'<a href="groups.html?g=industry">{esc(r["ind"] or "")}</a>' if r.get("ind") else "") + \
+           f'<span>South Korea</span><span>{size}</span><a href="map.html?m={r["x"].lower()}">{r["x"]}</a>'
+    # 애널리스트 (한경 컨센서스)
     ana_html = ""
     if cs.get("hist"):
         rec = cs.get("rec")
         lab = "-" if rec is None else "Strong Buy" if rec < 1.5 else "Buy" if rec < 2.5 else "Hold" if rec < 3.5 else "Sell" if rec < 4.5 else "Strong Sell"
         tot = (cs.get("buy") or 0) + (cs.get("hold") or 0) + (cs.get("sell") or 0)
-        dist = (f'<div>Rating Distribution<span class="dist"><i style="width:{cs["buy"] / tot * 100:.1f}%;background:#34c062"></i><i style="width:{cs["hold"] / tot * 100:.1f}%;background:#a3a8b9"></i>'
-                f'<i style="width:{cs["sell"] / tot * 100:.1f}%;background:#fb5057"></i></span><small>{cs["buy"]} Buy, {cs["hold"]} Hold, {cs["sell"]} Sell</small></div>') if tot else ""
-        summ = (f'<div class="sum"><div>Consensus<b class="{"up" if rec and rec < 2.5 else "dn" if rec and rec >= 3.5 else ""}">{lab}</b></div>'
-                f'<div>Avg. Price Target<b>{"&#8361;" + format(cs["tgt"], ",") if cs.get("tgt") else "-"}</b></div>'
-                f'<div>Implied Upside<b id="upside" data-tgt="{cs.get("tgt") or ""}">-</b></div>'
-                f'<div>Target Range<b>{(format(cs["lo"], ",") + " - " + format(cs["hi"], ",")) if cs.get("lo") else "-"}</b></div>'
-                f'<div>Analysts<b>{cs.get("n") or 0}</b><small>last 90 days</small></div>{dist}</div>')
+        dist = (f'<div><span class="k">Rating Distribution</span><span class="dist"><i style="width:{cs["buy"] / tot * 100:.1f}%;background:#00a449"></i><i style="width:{cs["hold"] / tot * 100:.1f}%;background:#a3a8b9"></i>'
+                f'<i style="width:{cs["sell"] / tot * 100:.1f}%;background:#fb5057"></i></span><span class="dl">{cs["buy"]} Buy, {cs["hold"]} Hold, {cs["sell"]} Sell</span></div>') if tot else ""
+        summ = (f'<div class="sum"><div><span class="k">Consensus</span><span class="v {"up" if rec and rec < 2.5 else "dn" if rec and rec >= 3.5 else ""}">{lab}</span></div>'
+                f'<div><span class="k">Avg. Price Target</span><span class="v">{"&#8361;" + format(cs["tgt"], ",") if cs.get("tgt") else "-"}</span></div>'
+                f'<div><span class="k">Implied Upside</span><span class="v" id="upside" data-tgt="{cs.get("tgt") or ""}">-</span></div>'
+                f'<div><span class="k">Analysts</span><span class="v">{cs.get("n") or 0}<small>brokers, last 90 days</small></span></div>{dist}</div>')
         rows_a = []
-        for h in cs["hist"][:12]:
-            act = {"up": '<span class="act up">Upgrade</span>', "down": '<span class="act dn">Downgrade</span>', "init": '<span class="act nt">Initiated</span>'}.get(h["act"], '<span class="act nt">Reiterated</span>')
+        for h in cs["hist"][:20]:
+            kind = {"up": "up", "down": "dn", "init": "nt"}.get(h["act"], "")
+            act = {"up": '<span class="lbl up">Upgrade</span>', "down": '<span class="lbl dn">Downgrade</span>', "init": '<span class="lbl nt">Initiated</span>'}.get(h["act"], '<span class="lbl nt">Reiterated</span>')
             rc = (esc(rating_en(h["po"])) + " &rarr; " if h.get("po") and h["po"] != h["o"] else "") + esc(rating_en(h["o"]))
-            pt = (f'{h["pp"]:,} &rarr; {h["p"]:,}' if (h.get("pp") and h.get("p") and h["pp"] != h["p"]) else (f'{h["p"]:,}' if h.get("p") else "-"))
+            pt = (f'&#8361;{h["pp"]:,} &rarr; &#8361;{h["p"]:,}' if (h.get("pp") and h.get("p") and h["pp"] != h["p"]) else (f'&#8361;{h["p"]:,}' if h.get("p") else ""))
+            org = org_en(h["b"])
             ti = h.get("en") or h.get("ti") or ""
-            rows_a.append(f'<tr><td>{date_short(h["d"])}</td><td>{act}</td><td class="ell">{esc(org_en(h["b"]))}</td><td>{rc}</td><td class="r">{pt}</td>'
-                          f'<td class="ell"><a href="https://consensus.hankyung.com/analysis/downpdf?report_idx={h["i"]}" target="_blank" rel="noopener nofollow" title="{esc(h.get("ti") or "")}">{esc(ti)}</a></td></tr>')
-        ana_html = ('<section id="analyst" class="sec ana"><table class="st bd"><thead><tr><th>Analyst Ratings (broker reports via Hankyung Consensus)</th></tr></thead></table>' + summ +
-                    '<table class="st bd"><colgroup><col style="width:90px"><col style="width:100px"><col style="width:220px"><col style="width:170px"><col style="width:170px"><col></colgroup>'
-                    '<thead><tr><th>Date</th><th>Action</th><th>Analyst</th><th>Rating Change</th><th class="r">Price Target Change</th><th>Report</th></tr></thead><tbody>' + "".join(rows_a) + '</tbody></table></section>')
-    # DART 최근 공시 (Finviz Latest Filings)
+            rows_a.append(f'<tr class="{kind}"><td>{date_en(h["d"].replace("-", ""))}</td><td>{act}</td><td class="c2"><span class="org"><i>{esc(org[:1])}</i>'
+                          f'<a href="https://consensus.hankyung.com/analysis/downpdf?report_idx={h["i"]}" target="_blank" rel="noopener nofollow" title="{esc(ti)}" style="color:inherit">{esc(org)}</a></span></td>'
+                          f'<td class="c2">{rc}</td><td class="c2">{pt}</td><td data-tgt="{h.get("p") or ""}"></td></tr>')
+        ana_html = (f'<div class="blk an" id="analyst">{summ}<div class="fade cut" id="anf"><table class="st bd"><colgroup><col style="width:12.2%"><col style="width:11%"><col style="width:23.7%"><col style="width:23.4%"><col style="width:16.6%"><col></colgroup>'
+                    '<thead><tr><th>Date</th><th>Action</th><th>Analyst</th><th>Rating Change</th><th>Price Target Change</th><th>Implied Upside</th></tr></thead><tbody>' + "".join(rows_a) + '</tbody></table></div>'
+                    + ('<button class="more" type="button" data-more="anf"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 6l3.5 3.5L11.5 6z"/></svg>Show Previous Ratings</button>' if len(rows_a) > 9 else "") + '</div>')
+    # 내부자 매수 (DART)
+    ins_rows = []
+    for x in ins[:100]:
+        try:
+            big = float(str(x.get("irds_rate")).replace(",", "")) >= 1
+        except Exception:
+            big = False
+        ins_rows.append(f'<tr class="{"b2" if big else "b"}"><td class="ell2">{esc(person(x.get("repror")))}</td><td class="ell2">{esc(role_en(x))}</td><td>{date_short(x["rcept_dt"])}</td>'
+                        f'<td class="c">{METHOD_FV.get(x.get("method"), "Buy")}</td><td class="r">{n0(x.get("irds_cnt"))}</td><td class="r">{n0(x.get("total_cnt")) or "-"}</td>'
+                        f'<td class="r">{pct(x.get("irds_rate")) or "-"}</td><td class="r">{pct(x.get("hold_rate")) if float(x.get("hold_rate") or 0) > 0 else "-"}</td>'
+                        f'<td class="r"><a href="{dart(x.get("rcept_no"))}" target="_blank" rel="noopener">{date_short(x["rcept_dt"])}</a></td></tr>')
+    ins_html = ""
+    if ins_rows:
+        ins_html = ('<div class="blk" id="insiders"><div class="iv"><div class="ttl">Insider Buying Volume</div><div class="cw"><canvas id="ivc"></canvas></div></div>'
+                    '<table class="st bd ins"><colgroup><col style="width:18%"><col style="width:17%"><col style="width:8%"><col style="width:11%"><col><col><col><col><col style="width:9%"></colgroup>'
+                    '<thead><tr><th>Insider Trading</th><th>Relationship</th><th>Date</th><th class="c">Transaction</th><th class="r">#Shares</th><th class="r">#Shares Total</th><th class="r">% Bought</th><th class="r">% Owned</th><th class="r">DART Filing</th></tr></thead><tbody>'
+                    + "".join(ins_rows) + "</tbody></table></div>")
+    # 페이지 자료 (재무, 내부자 매수, 공시, 컨센서스)
     fl = FILINGS.get(t) or []
-    fil_html = ""
-    if fl:
-        fil_html = ('<section id="filings" class="sec"><table class="st bd fil"><colgroup><col style="width:100px"><col><col style="width:260px"><col style="width:90px"></colgroup>'
-                    '<thead><tr><th>Date</th><th>Latest Filings (DART)</th><th>Filed by</th><th class="r">Original</th></tr></thead><tbody>' +
-                    "".join(f'<tr><td>{date_short(d)}</td><td class="ell" title="{esc(nm)}">{esc(en)}</td><td class="ell">{esc(filer_en(who))}</td>'
-                            f'<td class="r"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo={no}" target="_blank" rel="noopener">DART</a></td></tr>' for d, no, nm, en, who in fl[:30]) +
-                    '</tbody></table></section>')
-    ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": ko,
-          "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/"}
-    title = f"{name} ({t}) Stock Price and Quote | koreanstocks"
+    data = {"st": sd, "ins": [[ymd(x["rcept_dt"]), float(str(x.get("irds_cnt") or 0).replace(",", "") or 0)] for x in ins[:300]],
+            "fil": [[d, no, en] for d, no, nm, en, who in fl[:40]], "ed": [d for d, no, nm, en, who in fl if "잠정)실적" in nm.replace(" ", "")][:8],
+            "rt": [[h["d"], h["act"]] for h in (cs.get("hist") or [])][:30]}
+    ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": ko, "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/"}
+    if tagline:
+        ld["description"] = tagline
+    prof_block = profile_html(t, name, ko, prof, notes)
+    if not prof_block:
+        prof_block = f'<div class="bp"><p class="prof-empty">A business profile for {esc(name)} is being prepared from its DART filings.</p></div>'
+    facts = [("Company", f'{esc(name)} <span lang="ko">{esc(ko)}</span>'), ("Listing", f"{r['x']}: {t}"), ("Industry", esc(", ".join(x for x in (r["sec"], r["ind"]) if x)))]
+    if (ifo or {}).get("ceo"):
+        facts.append(("Chief executive", esc(", ".join(who_en(p) for p in re.split(r"[,/·\s]+", ifo["ceo"]) if p.strip()))))
+    if re.fullmatch(r"\d{8}", est):
+        facts.append(("Founded", date_en(est)))
+    if hm and re.match(r"https?://[\w.-]+", hm):
+        facts.append(("Website", f'<a href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(re.sub(r"^https?://(www\.)?", "", hm).rstrip("/"))}</a>'))
+    facts_html = '<div class="lnk" style="height:auto;flex-wrap:wrap;justify-content:flex-start;gap:4px 24px;margin-top:8px;color:var(--mut)">' + "".join(f'<span>{k}: <span style="color:var(--tx2)">{v}</span></span>' for k, v in facts) + "</div>"
+    hold_tk = "".join(f'<span class="ho">{esc(who_en(h[0]))} <b>{h[2]:.2f}%</b></span>' for h in sorted([h for h in (g.get("holders") or []) if h[2]], key=lambda h: -h[2])[:6])
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
 <link rel="canonical" href="{SITE}/stock/{t}/" />
 <meta property="og:title" content="{esc(name)} ({t}) | koreanstocks" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{SITE}/stock/{t}/" />
-<link rel="stylesheet" href="stock/stock.css?v=3" />
+<link rel="stylesheet" href="stock/stock.css?v=4" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
 {HEADER.replace("__SELF__", f"/stock/{t}/")}
 <main class="qp" id="overview">
   <div class="qh">
-    <div class="ql"><h1 class="tk">{t}</h1>{co_link}<span class="ko" lang="ko">{esc(ko)}</span></div>
-    <div class="qr"><span class="px" id="price">&nbsp;</span><div class="pd"><span id="asof"></span><span id="chg"></span></div></div>
+    <div class="ql">{logo}<h1>{t}</h1>{co_link}<span class="ko" lang="ko">{esc(ko)}</span></div>
+    <div class="qr"><span class="px" id="price">&nbsp;</span><div class="pi"><span class="d" id="asof"></span><span class="c" id="chg"></span></div></div>
   </div>
-  <div class="qbar"><nav class="qtabs" aria-label="Sections">{tabs_html}</nav><div class="bdgs">{badges}</div></div>
-
-  <section class="chart" id="chart">
-    <div class="ctool"><div class="cseg" role="tablist">{''.join(f'<button type="button" data-v="{v}">{l}</button>' for v, l in (("i", "Intraday"), ("d", "Daily"), ("w", "Weekly"), ("m", "Monthly")))}</div></div>
-    <div class="cleg" id="cleg"></div>
-    <div class="plot" id="plot"></div>
+  <div class="qtabs"><nav aria-label="Sections">{tabs_html}</nav><div class="cats">{cats}</div></div>
+  <div class="why" id="why" hidden></div>
+  <section class="ch" id="chart">
+    <div class="tb">
+      <div class="grp"><a class="btn" href="screener.html?t={t}" title="Open in the screener"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3h12v1.5H2zm2 4.25h8v1.5H4zm2 4.25h4V13H6z"/></svg>Screen</a></div>
+      <div class="grp"><button class="btn ol" type="button" id="ctype">Candle</button>{''.join(f'<button type="button" class="tf" data-v="{v}">{l}</button>' for v, l in (("i", "Intraday"), ("d", "Daily"), ("w", "Weekly"), ("m", "Monthly")))}</div>
+      <div class="grp"><button class="btn ic" type="button" id="creset" title="Reset zoom"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2a6 6 0 1 1-5.66 8h1.6A4.5 4.5 0 1 0 4.6 4.6L6.5 6.5H1.5v-5l2.03 2.03A5.98 5.98 0 0 1 8 2z"/></svg></button><a class="btn" href="map.html?m={r['x'].lower()}"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h5v5H2zm7 0h5v3H9zm0 4h5v8H9zM2 8h5v6H2z"/></svg>Map</a></div>
+    </div>
+    <div class="pane" id="pane"><canvas id="cv"></canvas><div class="leg" id="cleg"></div><div class="zm"><button type="button" data-z="-1" title="Zoom out">&minus;</button><button type="button" data-z="1" title="Zoom in">+</button></div></div>
   </section>
-
-  <div class="peers" id="peers"></div>
+  <div class="lnk"><div class="row" id="peers"><a href="screener.html?f=ind:{esc(r['ind'] or '')}">Peers</a></div><div class="row">{('<span>Held by</span>' + hold_tk) if hold_tk else ''}</div><a class="to" href="#statements">Scroll to Statements &darr;</a></div>
   {snap_html}
+  <div class="fa" id="fa"><div class="hd"><div class="seg" data-g="fa"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div></div>
+    <div class="box"><div><canvas data-f="eps"></canvas></div><div><canvas data-f="rev"></canvas></div><div><canvas data-f="shs"></canvas></div></div></div>
   {ana_html}
-  <section id="news" class="sec" hidden><table class="st bd nws"><tbody id="nws"></tbody></table></section>
-  <div id="financials"></div>
-  {fin_charts}
-  <section class="sec"><table class="st bd fst"><thead><tr><th>Financial Statements (KRW bn)</th></tr></thead></table>{fin_html(ft)}</section>
+  <div class="blk nw cut" id="news" hidden><div class="l"><table><tbody id="nws"></tbody></table></div><div class="r"><div class="h">Latest Filings (DART)</div><div class="bx"><table class="st"><tbody id="filr"></tbody></table></div></div></div>
+  <button class="more" type="button" id="newsmore" hidden><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 6l3.5 3.5L11.5 6z"/></svg>Show Previous News</button>
+  <div class="blk" id="statements"{'' if sd else ' hidden'}>
+    <div class="sk" id="sk"><div class="hd"><span>Revenue &amp; Expenses Breakdown</span><label>Fiscal Year <select id="sky"></select></label></div><div class="cv"><canvas id="skc"></canvas></div></div>
+    <div class="stc"><span class="lk"><a href="#" data-s="is" class="on">Income Statement</a> &bull; <a href="#" data-s="bs">Balance Sheet</a> &bull; <a href="#" data-s="cf">Cash Flow</a></span>
+      <div class="rt"><div class="seg" data-g="dm"><p>Data</p><button type="button" data-v="g">YoY Growth</button><button type="button" data-v="p">YoY Growth %</button></div>
+      <div class="seg" data-g="tf"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div>
+      <button class="ex" type="button" id="csv"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.25 1h1.5v7.19l2.47-2.47 1.06 1.06L8 11.06 3.72 6.78l1.06-1.06 2.47 2.47zM2 13h12v1.5H2z"/></svg>Export</button></div></div>
+    <div class="stw"><table class="stt" id="stt"></table></div>
+    <div class="stf">values in Billions, KRW. Source: DART, {"consolidated" if (r.get("fs") == "CFS") else "separate"} statements</div>
+  </div>
   {ins_html}
-  {fil_html}
-  <section id="profile" class="sec"><table class="st bd prof"><thead><tr><th colspan="2">Company Profile</th></tr></thead><tbody>{prof_rows}</tbody></table></section>
+  {gov_html(c, r)}
+  <div class="blk" id="profile">{prof_block}{facts_html}</div>
+  <script type="application/json" id="qd">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </main>
 {FOOTER}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=3"></script>
+<script src="stock/stock.js?v=4"></script>
 </body>
 </html>
 """
@@ -759,6 +866,8 @@ def main():
     global CONS, FILINGS
     CONS = load(f"{CACHE}/consensus_summary.json", {}) or {}
     FILINGS = load(f"{CACHE}/filings.json", {}) or {}
+    stmtlib.stmt_load(CACHE)
+    GOV.update(load(f"{CACHE}/gov.json", {}) or {})
     global KO2EN, CJ
     CJ = {}
     KO2EN = {}
