@@ -156,16 +156,22 @@ async function naverJson(path) {
   let j = null; try { j = JSON.parse(text); } catch (e) {}
   return { ok: r.ok, j, raw: text.slice(0, 1500) };
 }
-// 제목 번역 (워커 비밀값 DEEPL_KEY가 있을 때만). 없으면 한국어 원문 그대로
+// 제목 번역: 비밀값 DEEPL_KEY가 있으면 DeepL, 없고 Workers AI 연결(AI)이 있으면 Cloudflare 번역 모델(m2m100). 둘 다 없으면 한국어 원문 그대로
 async function translate(env, texts) {
+  if (!texts.length) return null;
   const key = env && env.DEEPL_KEY;
-  if (!key || !texts.length) return null;
-  const host = key.endsWith(":fx") ? "https://api-free.deepl.com" : "https://api.deepl.com";
-  const body = new URLSearchParams(); texts.forEach(t => body.append("text", t)); body.append("source_lang", "KO"); body.append("target_lang", "EN-US");
-  const r = await fetch(host + "/v2/translate", { method: "POST", headers: { "Authorization": "DeepL-Auth-Key " + key }, body });
-  if (!r.ok) return null;
-  const j = await r.json();
-  return (j.translations || []).map(x => x.text);
+  if (key) {
+    const host = key.endsWith(":fx") ? "https://api-free.deepl.com" : "https://api.deepl.com";
+    const body = new URLSearchParams(); texts.forEach(t => body.append("text", t)); body.append("source_lang", "KO"); body.append("target_lang", "EN-US");
+    const r = await fetch(host + "/v2/translate", { method: "POST", headers: { "Authorization": "DeepL-Auth-Key " + key }, body });
+    if (r.ok) { const j = await r.json(); return (j.translations || []).map(x => x.text); }
+  }
+  if (env && env.AI) {
+    const out = await Promise.all(texts.map(t => env.AI.run("@cf/meta/m2m100-1.2b", { text: t, source_lang: "korean", target_lang: "english" })
+      .then(r => (r && r.translated_text) || null).catch(() => null)));
+    return out.some(Boolean) ? out.map((x, i) => x || texts[i]) : null;
+  }
+  return null;
 }
 
 // 종목 뉴스: 네이버 증권 종목 뉴스 (제목, 언론사, 시각, 네이버 뉴스 링크. 본문은 가져오지 않음)

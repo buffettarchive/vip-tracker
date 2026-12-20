@@ -1,0 +1,141 @@
+"""
+ops/smoke_test.py - 배포 전 정상 작동 점검 (모든 페이지 열기, 자바스크립트 오류, 핵심 요소와 클릭 동작)
+
+사용: python3 ops/smoke_test.py            (docs 폴더를 임시 서버로 띄워 검사)
+      python3 ops/smoke_test.py --live     (https://koreanstocks.net 실제 사이트 검사, 네트워크가 열린 환경에서)
+워커(차트, 뉴스, 애널리스트) 응답은 로컬 검사에서 가짜 데이터로 대신함. 실패가 하나라도 있으면 종료 코드 1.
+"""
+import sys, json, time, threading, functools, http.server, socketserver, os
+from urllib.parse import urlparse, parse_qs
+from playwright.sync_api import sync_playwright
+
+LIVE = "--live" in sys.argv
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
+fails = []
+
+
+def check(name, ok, detail=""):
+    print(("PASS " if ok else "FAIL ") + name + (f"  ({detail})" if detail and not ok else ""))
+    if not ok:
+        fails.append(name)
+
+
+def series(r):
+    n, step = {"1d": (78, 300), "5d": (130, 900)}.get(r, (200, 86400))
+    t0 = int(time.time()) // 86400 * 86400 if r == "1d" else int(time.time()) - n * step
+    o = {"t": [], "o": [], "h": [], "l": [], "c": [], "v": [], "prev": 100.0, "i": {"1d": "5m", "5d": "15m"}.get(r, "1d")}
+    p = 100.0
+    for k in range(n):
+        q = p * (1 + (0.002 if k % 3 else -0.003))
+        o["t"].append(t0 + k * step); o["o"].append(p); o["c"].append(q); o["h"].append(max(p, q) * 1.002); o["l"].append(min(p, q) * 0.998); o["v"].append(1000 + k)
+        p = q
+    return o
+
+
+def worker(route):
+    u = urlparse(route.request.url)
+    if u.path == "/news":
+        body = {"items": [{"t": "Test headline", "ko": "테스트", "u": "https://example.com", "s": "연합뉴스", "d": int(time.time()) - 3600}]}
+    elif u.path == "/analyst":
+        body = {"tmean": 1000, "rmean": 4.0, "reps": [{"d": int(time.time()), "f": "키움증권", "t": "Report", "ko": "리포트", "u": "https://example.com"}]}
+    else:
+        body = series(parse_qs(u.query).get("r", ["2y"])[0])
+    route.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}, body=json.dumps(body))
+
+
+def main():
+    base = "https://koreanstocks.net"
+    if not LIVE:
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
+        http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
+        srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{srv.server_address[1]}"
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1440, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.route("**/*googletagmanager*", lambda r: r.abort())
+        pg.route("**/fonts.g*/**", lambda r: r.abort())
+        pg.route("**/cdn.jsdelivr.net/**", lambda r: r.abort())
+        if not LIVE:
+            pg.route("**/*workers.dev/**", worker)
+
+        def open_(path, wait=1500):
+            errs.clear(); pg.goto(base + path); pg.wait_for_timeout(wait)
+
+        def count(sel):
+            return pg.locator(sel).count()
+
+        # Home
+        open_("/", 2500)
+        check("home: no script errors", not errs, "; ".join(errs[:2]))
+        check("home: signal tables", count("#sigL tbody tr") >= 15 and count("#sigR tbody tr") >= 15)
+        check("home: breadth bars", count("#stats .ms") == 4)
+        check("home: insider tables", count("#insL tbody tr") >= 1)
+        check("home: heatmap drawn", pg.evaluate("document.getElementById('hm').width > 0"))
+        check("home: index charts", pg.evaluate("document.getElementById('ix0').width > 0"))
+        # Search
+        pg.fill(".fv-search input", "hyundai"); pg.wait_for_timeout(800)
+        check("search: results", count(".fv-sr a") >= 5)
+        pg.keyboard.press("Enter"); pg.wait_for_timeout(1500)
+        check("search: enter opens stock page", "/stock/" in pg.url, pg.url)
+
+        # Screener
+        open_("/screener.html", 2500)
+        check("screener: no script errors", not errs, "; ".join(errs[:2]))
+        check("screener: 20 rows", count("#res tbody tr") == 20)
+        before = pg.text_content("#total")
+        pg.select_option("#f-exch", index=1); pg.wait_for_timeout(400)
+        check("screener: filter changes total", pg.text_content("#total") != before)
+        pg.click("#res th[data-k=chg]"); pg.wait_for_timeout(300)
+        check("screener: sort by change", "-chg" in pg.url or "o=chg" in pg.url, pg.url)
+        for v in ["val", "fin", "own", "perf", "tech", "custom"]:
+            pg.click(f"#vtabs button[data-v={v}]"); pg.wait_for_timeout(300)
+            check(f"screener: view {v}", count("#res tbody tr") >= 1 and not errs)
+        for v, sel in [("charts", "#alt .cc"), ("tickers", "#alt .tgrid a"), ("maps", "#alt canvas"), ("stats", "#alt tbody tr")]:
+            pg.click(f"#vtabs button[data-v={v}]"); pg.wait_for_timeout(700)
+            check(f"screener: view {v}", count(sel) >= 1 and not errs)
+        open_("/screener.html?v=999&f=zzz_9&s=nope", 2500)
+        check("screener: bad address still loads", count("#res tbody tr") == 20 and not errs)
+
+        # Map, groups, insider
+        open_("/map.html", 2500)
+        check("map: drawn, no errors", not errs and pg.evaluate("document.getElementById('hm').width > 0"))
+        pg.select_option("#tf", "w"); pg.wait_for_timeout(500)
+        check("map: timeframe switch", "tf=w" in pg.url)
+        open_("/groups.html", 2500)
+        check("groups: table rows", count("#tbl tbody tr") >= 5 and not errs)
+        check("groups: names shown", "-" not in (pg.text_content("#tbl tbody tr td:nth-child(2)") or "-"))
+        pg.click("#tabs button[data-v=chart]"); pg.wait_for_timeout(800)
+        check("groups: performance charts", count("#charts canvas") >= 5 and not errs)
+        open_("/insider.html", 2500)
+        check("insider: rows", count("#tbl tbody tr") >= 20 and not errs)
+        pg.click("#b2"); pg.wait_for_timeout(400)
+        check("insider: top week view", count("#tbl tbody tr") >= 1 and "v=top" in pg.url)
+
+        # Stock page
+        open_("/stock/005930/", 3000)
+        check("stock: no script errors", not errs, "; ".join(errs[:2]))
+        filled = pg.evaluate("[...document.querySelectorAll('.snap td[data-k]')].filter(td => td.textContent.trim() !== '-').length")
+        check("stock: snapshot filled", filled >= 40, f"{filled} cells")
+        check("stock: price chart", pg.evaluate("!!document.querySelector('#plot canvas')"))
+        check("stock: financial charts", count("#fcharts canvas") == 3)
+        for v in ["i", "w", "m"]:
+            pg.click(f".cseg button[data-v={v}]"); pg.wait_for_timeout(500)
+            check(f"stock: chart {v}", not errs)
+
+        # Korean pages and redirects
+        for path in ["/ko/", "/ko/screener.html", "/ko/map.html", "/ko/groups.html", "/ko/insider.html"]:
+            open_(path, 2000)
+            check(f"{path}: loads in Korean, no errors", not errs and pg.evaluate("document.documentElement.lang") == "ko")
+        open_("/dashboard.html?view=insider", 1500)
+        check("old dashboard link redirects", pg.url.endswith("/insider.html"), pg.url)
+        b.close()
+    print(f"\n{len(fails)} failed" if fails else "\nall passed")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()
