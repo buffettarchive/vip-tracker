@@ -402,7 +402,8 @@ def main():
     # ── 1. 회사명 ──
     codes = {x["corp_code"]: x.get("corp_name", "") for x in ins + bb + firm if x.get("corp_code")}
     missing = [c for c in codes if c not in cache["corp"]]
-    reporters = sorted({x.get("repror", "").strip() for x in ins if x.get("repror")} - {""})
+    allr = load(os.path.join(DOCS, "insider_all.json"), {}).get("rows", [])      # 매도, 증여 등 전체 거래의 보고자도 영문 이름이 필요함
+    reporters = sorted(({x.get("repror", "").strip() for x in ins if x.get("repror")} | {(r[4] or "").strip() for r in allr}) - {""})
     NAMES_VER = 2      # 판별 규칙이 바뀌면 올려서 보고자 전체를 다시 처리
     if cache.get("names_ver") != NAMES_VER:
         need_names = reporters
@@ -450,7 +451,7 @@ def main():
 
     # ── 3. 직위, 자사주, 보고사유 ──
     phrase_jobs = []   # (bucket, 원문, 규칙결과)
-    for raw in {x.get("ofcps", "") for x in ins}:
+    for raw in {x.get("ofcps", "") for x in ins} | {p.strip() for r in allr for p in (r[5] or "").split(",") if p.strip() and not re.search(r"주주|특수관계인", p)}:
         if raw and (raw not in cache["roles"] or (raw in auto and DEEPL_KEY)):
             phrase_jobs.append(("roles", raw, role_rule(raw)))
     for x in bb:
