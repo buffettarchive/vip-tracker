@@ -33,8 +33,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="fv.css?v=2" />
 <style>
-/* Home: finviz.com home page geometry, measured at 1440px (content 1425px, left column 995px, right 414px, gap 16px) */
-.fv-page.home-p{padding:16px 3px 0}
+/* Home: finviz.com home page geometry. Content is at most 1425px wide and centered; the right column is fixed at 414px and the left column takes the rest (995px at 1440px, 840px at 1280px) */
+.fv-page.home-p{max-width:1425px;margin:0 auto;padding:16px 0 0}
 .why{display:flex;align-items:center;border:.67px solid var(--line);border-radius:6px;padding:6px;font-size:14px;line-height:20px;min-height:36px;margin-bottom:8px;white-space:nowrap;overflow:hidden}
 .why svg{flex:none;margin-right:4px;fill:var(--mut)}
 .why .tm{color:var(--up);padding-right:8px}
@@ -43,6 +43,9 @@
 .charts{display:flex;justify-content:space-around;margin-left:5%;width:90%;padding-bottom:12px}
 .ixc{flex:none;width:334px;height:184px;margin-top:8px;padding:0 6px;border:.67px solid var(--line);border-radius:6px;overflow:hidden}
 .ixc canvas{display:block;width:321px;height:182px}
+.ixc.x4{display:none}
+/* finviz.com shows a fourth chart (Russell 2000 through IWM) from 1465px and spreads the charts edge to edge */
+@media (min-width:1465px){.charts{justify-content:space-between;margin-left:0;width:100%}.ixc.x4{display:block}}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);margin:0}
 .stats>div{display:flex;justify-content:center}
 .ms{width:230px;margin-bottom:12px}
@@ -50,7 +53,7 @@
 .sent canvas{width:160px;height:40px;display:block}
 .sent .pills{display:flex;flex-direction:column;justify-content:center;width:60px}
 .sent .pills span{display:block;height:14px;margin-top:2px;border-radius:4px;font-size:10px;line-height:14px;font-weight:500;color:#fff;text-align:center}
-.row2{display:grid;grid-template-columns:minmax(0,995fr) minmax(0,414fr);gap:16px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 414px;gap:16px}
 .card{border:.67px solid var(--line);border-radius:6px;padding:6px;background:var(--bg)}
 .sig2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 table.sg td{height:20px;padding:1px}
@@ -58,8 +61,12 @@ table.sg tbody tr:first-child td{padding-top:3px;height:22px}
 table.sg tbody tr:last-child td{padding-bottom:3px;height:22px}
 table.sg td:first-child{padding-left:6px}
 table.sg .tk{display:flex;align-items:center;gap:4px}
-.lg{position:relative;width:18px;height:18px;flex:none;border-radius:2px;background:#353945;color:#868ea5;font-size:9px;line-height:18px;text-align:center;overflow:hidden;font-style:normal}
-.lg img{position:absolute;inset:0;width:18px;height:18px;background:#fff}
+.lg{position:relative;width:18px;height:18px;flex:none;border-radius:2px;background:rgba(255,255,255,.04);color:#868ea5;font-size:9px;line-height:18px;text-align:center;overflow:hidden;font-style:normal}
+.lg img{position:absolute;inset:0;width:18px;height:18px;border-radius:2px;filter:grayscale(1) contrast(.3) brightness(1.1)}
+.lg:has(img){color:transparent}
+table.sg th.gh{position:relative;padding:0}
+table.sg .sgear{position:absolute;right:0;top:0;width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+table.sg .sgear svg{fill:currentColor}
 .mapc .ttl{position:relative;height:20px;padding:0 28px 0 6px;font-size:12px;line-height:20px;font-weight:600}
 .mapc .gear{position:absolute;right:4px;top:0;width:20px;height:20px;border:0;background:none;padding:0;cursor:pointer;color:var(--mut)}
 .mapc .gear svg{fill:currentColor}
@@ -87,7 +94,7 @@ table.ern td{height:21px}
 table.ern td.tk{padding:0 4px}
 .ins tr.buy td{color:var(--link)}
 .ins2 tr.buy td{color:var(--link);background:rgba(87,174,251,.15)}
-.row4{display:grid;grid-template-columns:minmax(0,414fr) minmax(0,565fr) minmax(0,414fr);gap:16px;align-items:start}
+.row4{display:grid;grid-template-columns:414px minmax(0,1fr) 414px;gap:16px;align-items:start}
 .first{display:flex;flex-direction:column;align-items:center;justify-content:center;height:181px;text-align:center}
 .first b{font-size:16px;line-height:20px;color:var(--tx2)}
 .first span{margin-top:4px;font-size:14px;line-height:16px;color:#a3a8b9}
@@ -137,6 +144,7 @@ table.mk td{height:21px}
     <div class="ixc"><canvas id="ix0" aria-label="KOSPI intraday chart"></canvas></div>
     <div class="ixc"><canvas id="ix1" aria-label="KOSDAQ intraday chart"></canvas></div>
     <div class="ixc"><canvas id="ix2" aria-label="KOSPI 200 intraday chart"></canvas></div>
+    <div class="ixc x4"><canvas id="ix3" aria-label="KOSDAQ 150 ETF intraday chart"></canvas></div>
   </div>
   <div class="stats" id="stats"></div>
   <div class="row2">
@@ -153,7 +161,7 @@ table.mk td{height:21px}
     </div>
     <div class="rcol">
       <table class="mn" id="mn"></table>
-      <div><div class="slot"><div class="ad" data-ad="rect" hidden></div><canvas id="kq" aria-label="KOSDAQ heatmap"></canvas></div><div class="rq" id="rq" hidden><div class="ttl2" style="padding:0 2px"><a href="screener.html" id="rqa"><b>Recent Quotes</b></a></div><div class="grid" id="rqg"></div></div></div>
+      <div><div class="slot"><div class="ad" data-ad="rect" hidden></div></div><div class="rq" id="rq" hidden><div class="ttl2" style="padding:0 2px"><a href="screener.html" id="rqa"><b>Recent Quotes</b></a></div><div class="grid" id="rqg"></div></div></div>
     </div>
   </div>
   <div class="gap12"></div>
@@ -258,7 +266,7 @@ table.mk td{height:21px}
     g.fillStyle = "#ffd500"; g.fillRect(R + 2, ly - 7, W - R - 3, 14);
     g.fillStyle = "#000"; g.font = font(500, 10); g.fillText(txt, R + 4, ly + 3.5);
   }
-  var IDX = [["KOSPI", "^KS11"], ["KOSDAQ", "^KQ11"], ["KOSPI 200", "^KS200"]];
+  var IDX = [["KOSPI", "^KS11"], ["KOSDAQ", "^KQ11"], ["KOSPI 200", "^KS200"], ["KOSDAQ 150 ETF", "229200.KQ"]];
   function charts(market){
     IDX.forEach(function(x, i){
       var cv = document.getElementById("ix" + i);
@@ -292,14 +300,22 @@ table.mk td{height:21px}
     volatile:["Most Volatile","변동성 상위",function(r){ return r.volw != null; },function(a,b){ return b.volw - a.volw; }],
     active:["Most Active","거래량 상위",function(r){ return r.vol > 0; },function(a,b){ return b.vol - a.vol; }],
     buyback:["Share Buyback","자사주 매입",function(r){ return r.bb90 > 0; },function(a,b){ return (b.bb90 / (b.mcap || 1)) - (a.bb90 / (a.mcap || 1)); }],
-    cluster:["Insider Buying","내부자 매수",function(r){ return r.i30 > 0; },function(a,b){ return b.i30 - a.i30 || b.chg - a.chg; }]
+    cluster:["Insider Buying","내부자 매수",function(r){ return r.i30 > 0; },function(a,b){ return b.i30 - a.i30 || b.chg - a.chg; }],
+    isell:["Insider Selling","내부자 매도",function(r){ return r.is30 > 0; },function(a,b){ return b.is30 - a.is30 || a.chg - b.chg; }],
+    upg:["Upgrades","투자의견 상향",function(r){ return r.anu > 0; },function(a,b){ return b.anu - a.anu; }],
+    dng:["Downgrades","투자의견 하향",function(r){ return r.and > 0; },function(a,b){ return b.and - a.and; }]
   };
+  var GEAR = '<svg width="16" height="16" viewBox="0 0 16 16"><path d="M9.4 1l.3 1.8c.5.2.9.4 1.3.8l1.7-.7 1.4 2.4-1.4 1.1c.1.5.1 1 0 1.5l1.4 1.1-1.4 2.4-1.7-.7c-.4.3-.8.6-1.3.8L9.4 15H6.6l-.3-1.8c-.5-.2-.9-.4-1.3-.8l-1.7.7-1.4-2.4 1.4-1.1c-.1-.5-.1-1 0-1.5L1.9 7l1.4-2.4 1.7.7c.4-.3.8-.6 1.3-.8L6.6 1zM8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>';
   function logo(t){ return '<i class="lg">' + t.charAt(0) + '<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock' + t + '.svg" alt="" loading="lazy" onerror="this.remove()"></i>'; }
-  function sigTable(id, rows, plan){
-    var used = {}, html = '<colgroup><col style="width:18.8%"><col style="width:10.6%"><col style="width:17.6%"><col style="width:15.9%"><col style="width:1.8%"><col></colgroup><thead><tr><th>' + T("Ticker", "종목") + '</th><th class="r">' + T("Last", "현재가") + '</th><th class="r">' + T("Change %", "등락률") + '</th><th class="r">' + T("Volume", "거래량") + '</th><th></th><th>' + T("Signal", "신호") + '</th></tr></thead><tbody>';
+  function sigTable(id, rows, plan, gear){
+    var used = {}, html = '<colgroup><col style="width:18.8%"><col style="width:10.6%"><col style="width:17.6%"><col style="width:15.9%"><col style="width:1.8%"><col></colgroup><thead><tr><th>' + T("Ticker", "종목") + '</th><th class="r">' + T("Last", "현재가") + '</th><th class="r">' + T("Change %", "등락률") + '</th><th class="r">' + T("Volume", "거래량") + '</th><th></th><th' + (gear ? ' class="gh"' : '') + '>' + T("Signal", "신호") + (gear ? '<a class="sgear" href="screener.html" title="' + T("Signal settings", "신호 설정") + '">' + GEAR + '</a>' : '') + '</th></tr></thead><tbody>';
+    var short = 0;
     plan.forEach(function(p){
       var s = SIG[p[0]]; if (!s) return;
-      var list = rows.filter(function(r){ return !used[r.t] && r.price && s[2](r); }).sort(s[3]).slice(0, p[1]);
+      var n = p[1] + short;
+      if (p[2] && !rows.some(function(r){ return s[2](r); })){ short += p[1]; return; }   // no data for this signal yet: give its rows to the next one
+      short = 0;
+      var list = rows.filter(function(r){ return !used[r.t] && r.price && s[2](r); }).sort(s[3]).slice(0, n);
       list.forEach(function(r){
         used[r.t] = 1;
         html += '<tr data-href="' + F.stock(r.t) + '"><td><span class="tk">' + logo(r.t) + '<a href="' + F.stock(r.t) + '" title="' + E(r.name) + '">' + r.t + '</a></span></td><td class="r">' + F.price(r.price) + '</td><td class="r ' + F.cls(r.chg) + '">' + F.pct(r.chg) + '</td><td class="r">' + F.vol(r.vol) + '</td><td></td><td><a href="screener.html?s=' + p[0] + '">' + (KO ? s[1] : s[0]) + '</a></td></tr>';
@@ -450,7 +466,7 @@ table.mk td{height:21px}
     g.stroke();
   }
 
-  var hm = new FVMap.Heatmap(document.getElementById("hm"), {label: 14}), kq = null, MKT = null, mapMk = "KOSPI";
+  var hm = new FVMap.Heatmap(document.getElementById("hm"), {label: 14}), MKT = null, mapMk = "KOSPI";
   var marketP = j("market.json").then(function(M){ MKT = M; mkt(M); charts(M); return M; }).catch(function(){ charts(null); return null; });
   document.getElementById("fclose").onclick = function(){ document.getElementById("first").style.visibility = "hidden"; try { localStorage.setItem("ks_first", "1"); } catch(e){} };
   try { if (localStorage.getItem("ks_first") === "1") document.getElementById("first").style.visibility = "hidden"; } catch(e){}
@@ -470,15 +486,15 @@ table.mk td{height:21px}
       stat(a50, b50, T("Above", "상회"), T("Below", "하회"), "SMA50", T("Stocks above and below their 50 day moving average", "50일 이동평균 상회, 하회 종목")) +
       stat(a200, b200, T("Above", "상회"), T("Below", "하회"), "SMA200", T("Stocks above and below their 200 day moving average", "200일 이동평균 상회, 하회 종목"));
     marketP.then(function(M){ sentiment(rows, M); });
-    sigTable("sigL", rows, [["gain", 7], ["high", 4], ["ob", 2], ["unusual", 4], ["cluster", 2]]);
-    sigTable("sigR", rows, [["lose", 7], ["low", 4], ["os", 2], ["volatile", 2], ["active", 2], ["buyback", 2]]);
+    // Same 19 rows as finviz.com: Upgrades, Downgrades and Insider Selling pass their row on when there is nothing to show
+    sigTable("sigL", rows, [["gain", 7], ["high", 4], ["ob", 2], ["unusual", 4], ["upg", 1, 1], ["cluster", 1]]);
+    sigTable("sigR", rows, [["lose", 7], ["low", 4], ["os", 2], ["volatile", 2], ["active", 2], ["dng", 1, 1], ["isell", 1, 1], ["buyback", 0]], true);
     patTable("patL", rows, PATL); patTable("patR", rows, PATR);
     majorNews(rows); recent(rows); majorFilings(rows);
     var ks = rows.filter(function(r){ return r.x === "KOSPI" && r.mcap; }).sort(function(a, b){ return b.mcap - a.mcap; }).slice(0, 300);
     document.getElementById("mapT").textContent = T("KOSPI - 1-Day Performance", "코스피 1일 등락");
     hm.set(ks);
     var kqs = rows.filter(function(r){ return r.x === "KOSDAQ" && r.mcap; }).sort(function(a, b){ return b.mcap - a.mcap; }).slice(0, 150);
-    if (window.KS_ADS) document.getElementById("kq").hidden = true; else { kq = new FVMap.Heatmap(document.getElementById("kq"), {label: 10}); kq.set(kqs); }
     document.getElementById("mapsw").onclick = function(e){ e.preventDefault(); mapMk = mapMk === "KOSPI" ? "KOSDAQ" : "KOSPI"; hm.set(mapMk === "KOSPI" ? ks : kqs.slice(0, 300)); document.getElementById("mapT").textContent = mapMk === "KOSPI" ? T("KOSPI - 1-Day Performance", "코스피 1일 등락") : T("KOSDAQ - 1-Day Performance", "코스닥 1일 등락"); document.getElementById("mapl").href = "map.html?m=" + mapMk.toLowerCase(); };
     headlines(ks.slice(0, 5));
     earnings(rows);

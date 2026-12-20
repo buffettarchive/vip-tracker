@@ -63,8 +63,8 @@
 .lnk .row{display:flex;align-items:center;min-width:0;overflow:hidden;white-space:nowrap}
 .lnk .row>a:first-child,.lnk .row>span:first-child{color:var(--mut2);margin-right:8px}
 .lnk .row .tk{display:inline-flex;align-items:center;gap:4px;margin-right:8px;font-size:11px;color:var(--link)}
-.lnk .row .tk i{width:14px;height:14px;border-radius:2px;background:#353945;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:8px;color:#868ea5;overflow:hidden}
-.lnk .row .tk i img{width:14px;height:14px;background:#fff}
+.lnk .row .tk i{width:14px;height:14px;border-radius:2px;background:rgba(255,255,255,.04);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:8px;color:#868ea5;overflow:hidden}
+.lnk .row .tk i img{width:14px;height:14px;border-radius:2px;filter:grayscale(1) contrast(.3) brightness(1.1)}
 .lnk .row .ho{margin-right:10px;font-size:11px;color:var(--tx2)}
 .lnk .row .ho b{font-weight:500;color:var(--tx)}
 .lnk .to{flex:none;color:var(--link)}

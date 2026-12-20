@@ -708,7 +708,7 @@ FIELDS = ["t", "name", "ko", "x", "sec", "ind", "mcap", "mcap_usd", "price", "ch
           "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg",
           "prev", "open", "high", "low", "h52", "l52",
           "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200",
-          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed", "nw",
+          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed", "nw", "anu", "and",
           "pc", "pfcf", "evebitda", "evsales", "roic", "gm", "de", "ltde", "s3", "s5", "eps3", "eps5", "epsq", "stt", "epst"]
 
 
@@ -982,6 +982,19 @@ def main():
         row["tgt"], row["rec"], row["nan"] = cs.get("tgt"), cs.get("rec"), cs.get("n")
         row["ed"] = EARN.get(v["stock"])
         row["nw"] = NEWS.get(v["stock"])
+        # 최근 7일 증권사 상향(투자의견 상향 또는 같은 증권사 목표가 상향)과 하향. 값은 가장 큰 목표가 변화율, 의견 변경은 100
+        d7 = (TODAY - dt.timedelta(days=7)).isoformat()
+        ups, dns = [], []
+        for h in cs.get("hist") or []:
+            if (h.get("d") or "") < d7:
+                continue
+            p, pp = h.get("p"), h.get("pp")
+            ch = (p / pp - 1) * 100 if p and pp else 0
+            if h.get("act") == "up" or ch > 0.5:
+                ups.append(100 if h.get("act") == "up" else ch)
+            if h.get("act") == "down" or ch < -0.5:
+                dns.append(100 if h.get("act") == "down" else -ch)
+        row["anu"], row["and"] = (max(ups) if ups else None), (max(dns) if dns else None)
         # 전체 재무제표(DART)로 계산하는 지표: P/C, P/FCF, EV/EBITDA, EV/Sales, ROIC, 매출총이익률, 차입금/자본, 성장률
         try:
             row.update(stmtlib.metrics(c, row.get("mcap"), lambda y, rc: (load(f"shares_{y}_{rc}.json", {}) or {}).get(c)))
