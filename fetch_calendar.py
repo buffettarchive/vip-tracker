@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""
+fetch_calendar.py - Calendar 페이지(Finviz Calendar 구성)의 실적과 배당 자료
+
+  Earnings : 영업(잠정)실적 공정공시에서 매출액, 영업이익, 순이익(당해 분기)과 전년 동기 대비 증감률
+  Dividends: 현금ㆍ현물배당결정(1주당 배당금, 시가배당률, 배당기준일, 지급 예정일)과
+             배당 기준일 결정 공시(금액 결정 전 기준일만 정한 경우)
+자회사 주요경영사항으로 낸 공시(모회사가 자회사 대신 낸 것)는 뺌.
+
+공시 목록: screener_cache/filings.json (최근 90일, fetch_extras.py) + DART list.json 최근 7일 (이 스크립트가 직접)
+본문: DART document.xml, 접수번호별로 screener_cache/calendar_docs.json에 저장해 한 번만 읽음 (한 번 실행에 BUDGET건)
+출력: docs/calendar.json
+"""
+import datetime as dt
+import io
+import json
+import os
+import re
+import sys
+import time
+import zipfile
+
+import requests
+
+sys.path.insert(0, ".")
+from bizlib import grid
+
+KST = dt.timezone(dt.timedelta(hours=9))
+TODAY = dt.datetime.now(KST).date()
+KEY = os.environ.get("DART_API_KEY", "")
+DART = "https://opendart.fss.or.kr/api"
+CACHE = "screener_cache/calendar_docs.json"
+BUDGET = int(os.environ.get("CAL_BUDGET", "700"))
+S = requests.Session()
+S.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+CALLS = [0]
+
+
+def log(*a):
+    print(dt.datetime.now(KST).strftime("%H:%M:%S"), *a, flush=True)
+
+
+def load(p, d):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return d
+
+
+def dart(ep, **p):
+    CALLS[0] += 1
+    p["crtfc_key"] = KEY
+    for i in range(3):
+        try:
+            r = S.get(f"{DART}/{ep}", params=p, timeout=40)
+            return r.json() if ep.endswith(".json") else r
+        except Exception:
+            time.sleep(2 + 3 * i)
+    return {} if ep.endswith(".json") else None
+
+
+def tight(s):
+    return re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", s or ""))
+
+
+def clean(s):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def num(t):
+    s = tight(t).replace(",", "").replace("△", "-").replace("▲", "-")
+    m = re.match(r"^\(?(-?\d+(?:\.\d+)?)\)?$", s)
+    if not m:
+        return None
+    v = float(m.group(1))
+    return -v if s.startswith("(") and v > 0 else v
+
+
+def doc_text(rno):
+    r = dart("document.xml", rcept_no=rno)
+    if r is None or getattr(r, "content", b"")[:2] != b"PK":
+        return None
+    try:
+        z = zipfile.ZipFile(io.BytesIO(r.content))
+        raw = z.read(max(z.namelist(), key=lambda n: z.getinfo(n).file_size))
+    except Exception:
+        return None
+    for enc in ("utf-8", "euc-kr", "cp949"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            pass
+    return raw.decode("utf-8", "ignore")
+
+
+def period_label(h):
+    """('26.3Q ), (26년 3분기), (2026년 반기), (26년 연간) → Q3 2026, H1 2026, FY 2026"""
+    s = tight(h)
+    y = re.search(r"(20\d{2}|\d{2})(?:년|\.|')", s) or re.search(r"(20\d{2}|\d{2})", s)
+    if not y:
+        return None
+    yy = y.group(1)
+    yy = yy if len(yy) == 4 else "20" + yy
+    q = re.search(r"([1-4])(?:Q|분기)", s, re.I)
+    if q:
+        return f"Q{q.group(1)} {yy}"
+    if "반기" in s:
+        return f"H1 {yy}"
+    if re.search(r"연간|누계|FY|결산|4분기", s):
+        return f"FY {yy}"
+    return yy
+
+
+def parse_earnings(x):
+    """잠정실적 표: 당해실적 행의 당기, 전년동기, 전년동기 대비 증감률, 흑자적자전환 여부"""
+    for tb in re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I):
+        g = grid(tb)
+        if not any(tight(c) == "당해실적" for r in g for c in r):
+            continue
+        hi = next((i for i, r in enumerate(g) if any(tight(c) == "당기실적" for c in r)), None)
+        if hi is None:
+            continue
+        head, head2 = [tight(c) for c in g[hi]], [clean(c) for c in (g[hi + 1] if hi + 1 < len(g) else [])]
+        unit_txt = " ".join(tight(c) for c in g[hi])
+        mul = 1e8 if "억원" in unit_txt else 1e6 if "백만원" in unit_txt else 1e3 if "천원" in unit_txt else 1
+        c_cur = head.index("당기실적")
+        c_yoy = next((i for i, h in enumerate(head) if h == "전년동기실적"), None)
+        c_pct = next((i for i, h in enumerate(head) if h == "전년동기대비" and "증감" in tight(head2[i] if i < len(head2) else "")), None)
+        c_turn = next((i for i, h in enumerate(head) if h == "전년동기대비" and "전환" in tight(head2[i] if i < len(head2) else "")), None)
+        out = {"period": period_label(head2[c_cur]) if c_cur < len(head2) else None, "unit": mul}
+        want = [("rev", r"^(매출액|영업수익|수익\(매출액\)|매출)"), ("op", r"^영업이익"), ("ni", r"^당기순이익"), ("nic", r"^지배기업.*순이익")]
+        for r in g[hi + 2:]:
+            if len(r) <= c_cur or tight(r[1] if len(r) > 1 else "") != "당해실적":
+                continue
+            lab = tight(r[0])
+            for k, pat in want:
+                if k in out or not re.search(pat, lab):
+                    continue
+                cur = num(r[c_cur])
+                if cur is None:
+                    continue
+                prev = num(r[c_yoy]) if c_yoy is not None and c_yoy < len(r) else None
+                pct = num(r[c_pct]) if c_pct is not None and c_pct < len(r) else None
+                turn = tight(r[c_turn]) if c_turn is not None and c_turn < len(r) else ""
+                out[k] = [cur * mul, prev * mul if prev is not None else None, pct, {"흑자전환": "to profit", "적자전환": "to loss", "적자지속": "loss", "적자확대": "loss", "적자축소": "loss"}.get(turn)]
+        if "rev" in out or "op" in out:
+            return out
+    return None
+
+
+def row_val(g, *keys, sub=None):
+    for r in g:
+        if len(r) < 3:
+            continue
+        a, b = tight(r[0]), tight(r[1])
+        if all(k in a for k in keys) and (sub is None or sub in b):
+            return clean(r[2])
+    return None
+
+
+def parse_dividend(x):
+    for tb in re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I):
+        g = grid(tb)
+        if not any("1주당배당금" in tight(r[0]) for r in g if r):
+            continue
+        kind = row_val(g, "배당구분") or ""
+        dps = num(row_val(g, "1주당배당금", sub="보통") or "")
+        yld = num(row_val(g, "시가배당률", sub="보통") or "")
+        rec = re.sub(r"\D", "", row_val(g, "배당기준일") or "")
+        pay = re.sub(r"\D", "", row_val(g, "지급예정일") or row_val(g, "배당금지급") or "")
+        typ = row_val(g, "배당종류") or ""
+        return {"kind": "Quarterly" if "분기" in kind else "Interim" if "중간" in kind else "Final" if "결산" in kind else "Special" if "특별" in kind else (kind or None),
+                "dps": dps, "yld": yld, "rec": rec[:8] if len(rec) >= 8 else None, "pay": pay[:8] if len(pay) >= 8 else None, "cash": "현금" in typ or not typ}
+    return None
+
+
+def parse_record(x):
+    for tb in re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I):
+        g = grid(tb)
+        d = row_val(g, "기준일", sub="기준일") or row_val(g, "주주명부폐쇄", sub="기준일")
+        if d:
+            d = re.sub(r"\D", "", d)
+            purpose = row_val(g, "목적") or ""
+            return {"rec": d[:8] if len(d) >= 8 else None, "div": "배당" in purpose,
+                    "kind": "Quarterly" if "분기" in purpose else "Interim" if "중간" in purpose else "Final" if "결산" in purpose else None}
+    return None
+
+
+def recent_list():
+    """DART 최근 7일 거래소 공시(I)와 주요사항(B) 중 실적, 배당 공시: (날짜, 접수번호, 이름, 종목코드)"""
+    out = []
+    for ty in ("I", "B"):
+        for page in range(1, 40):
+            j = dart("list.json", bgn_de=(TODAY - dt.timedelta(days=7)).strftime("%Y%m%d"), end_de=TODAY.strftime("%Y%m%d"), pblntf_ty=ty, page_no=page, page_count=100)
+            L = j.get("list") or []
+            for x in L:
+                if x.get("stock_code"):
+                    out.append((x["rcept_dt"], x["rcept_no"], x["report_nm"], x["stock_code"]))
+            if page >= int(j.get("total_page") or 1):
+                break
+    return out
+
+
+def kind_of(nm):
+    t = tight(nm)
+    if "자회사" in t:
+        return None
+    if "잠정)실적" in t or "잠정실적" in t:
+        return "earn"
+    if "현금ㆍ현물배당결정" in t or "현금·현물배당결정" in t or "현금배당결정" in t:
+        return "div"
+    if "배당을위한주주명부폐쇄" in t or ("기준일" in t and "배당" in t):
+        return "rec"
+    return None
+
+
+def main():
+    if not KEY:
+        log("DART_API_KEY 없음"); return
+    docs = load(CACHE, {})
+    items = {}
+    for t, lst in (load("screener_cache/filings.json", {}) or {}).items():
+        for d, no, nm, en, who in lst:
+            if kind_of(nm):
+                items[no] = (d, no, nm, t)
+    for d, no, nm, t in recent_list():
+        if kind_of(nm):
+            items[no] = (d, no, nm, t)
+    log(f"실적, 배당 공시 {len(items)}건, 읽은 본문 {len(docs)}건, 목록 호출 {CALLS[0]}건")
+    todo = sorted([v for k, v in items.items() if k not in docs], key=lambda v: v[0], reverse=True)
+    for d, no, nm, t in todo:
+        if CALLS[0] >= BUDGET:
+            break
+        x = doc_text(no)
+        if x is None:
+            docs[no] = {"bad": 1}
+            continue
+        k = kind_of(nm)
+        p = parse_earnings(x) if k == "earn" else parse_dividend(x) if k == "div" else parse_record(x)
+        docs[no] = {"k": k, "p": p} if p else {"k": k, "bad": 1}
+    os.makedirs("screener_cache", exist_ok=True)
+    keep = set(items) | {k for k, v in docs.items() if v.get("k") and not v.get("bad")}
+    json.dump({k: v for k, v in docs.items() if k in keep}, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    # 출력
+    earn, div, rec = [], [], []
+    for no, (d, _, nm, t) in items.items():
+        v = docs.get(no) or {}
+        p = v.get("p")
+        if not p:
+            continue
+        day = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+        if v["k"] == "earn":
+            g = lambda k: p.get(k) or [None, None, None, None]
+            ni = p.get("nic") or p.get("ni")
+            earn.append([day, t, p.get("period"), "C" if "연결" in nm else "S"] + g("rev") + g("op") + (ni or [None, None, None, None]) + [no])
+        elif v["k"] == "div" and p.get("cash"):
+            iso = lambda s: f"{s[:4]}-{s[4:6]}-{s[6:8]}" if s else None
+            div.append([day, t, p.get("kind"), p.get("dps"), p.get("yld"), iso(p.get("rec")), iso(p.get("pay")), no])
+        elif v["k"] == "rec" and p.get("div") and p.get("rec"):
+            rec.append([day, t, p.get("kind"), f"{p['rec'][:4]}-{p['rec'][4:6]}-{p['rec'][6:8]}", no])
+    # 같은 회사, 같은 기간 실적이 연결과 별도로 둘 다 있으면 연결만
+    seen, earn2 = set(), []
+    for r in sorted(earn, key=lambda r: (r[0], r[3] != "C"), reverse=False):
+        key = (r[1], r[2])
+        if key in seen:
+            continue
+        seen.add(key); earn2.append(r)
+    earn2.sort(key=lambda r: r[0], reverse=True)
+    div.sort(key=lambda r: r[0], reverse=True)
+    rec.sort(key=lambda r: r[0], reverse=True)
+    out = {"updated": dt.datetime.now(KST).isoformat(timespec="minutes"),
+           "earn_fields": ["date", "t", "period", "basis", "rev", "rev_prev", "rev_yoy", "rev_turn", "op", "op_prev", "op_yoy", "op_turn", "ni", "ni_prev", "ni_yoy", "ni_turn", "rcept"],
+           "div_fields": ["date", "t", "kind", "dps", "yield", "record", "pay", "rcept"], "rec_fields": ["date", "t", "kind", "record", "rcept"],
+           "earnings": earn2, "dividends": div, "records": rec}
+    json.dump(out, open("docs/calendar.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    log(f"실적 {len(earn2)}건, 배당 {len(div)}건, 기준일 {len(rec)}건, 남은 본문 {max(0, len(todo) - (CALLS[0]))}건 이상, DART 호출 {CALLS[0]}건")
+
+
+if __name__ == "__main__":
+    main()

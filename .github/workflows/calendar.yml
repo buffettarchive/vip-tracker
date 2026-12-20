@@ -1,0 +1,37 @@
+name: 실적, 배당 일정
+
+# 평일 한국시간 9시 15분부터 19시 15분까지 매시 (잠정실적, 배당결정 공시)
+on:
+  schedule:
+    - cron: '15 0-10 * * 1-5'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calendar
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python fetch_calendar.py
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/calendar.json screener_cache/calendar_docs.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "calendar: earnings and dividends"
+            for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; sleep 9; done
+          fi
