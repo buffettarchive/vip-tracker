@@ -11,6 +11,7 @@
   window.KS_ADS = !!(PUB && SLOTS.rect);
   if (!PUB) return;
   try { if (localStorage.getItem("ks_internal") === "1") return; } catch(e){}   // no ads on our own visits
+  try { var ku = JSON.parse(localStorage.getItem("ks_user") || "null"); if (ku && ku.plan === "elite"){ window.KS_ADS = false; return; } } catch(e){}   // Elite is ad free
   if (!document.querySelector('script[src*="adsbygoogle.js"]')){
     var s = document.createElement("script");
     s.async = true; s.crossOrigin = "anonymous";

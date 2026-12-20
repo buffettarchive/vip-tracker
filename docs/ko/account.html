@@ -1,0 +1,112 @@
+<!-- 자동 생성 파일입니다. 수정은 영문 원본에서 하고 build_shell.py를 실행하세요 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>계정 | koreanstocks</title>
+<meta name="description" content="koreanstocks 계정과 Elite 구독." />
+<link rel="canonical" href="https://koreanstocks.net/ko/account.html" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<meta name="theme-color" content="#353945" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="koreanstocks" />
+<meta property="og:title" content="계정 | koreanstocks" />
+<meta property="og:description" content="koreanstocks 계정과 Elite 구독." />
+<meta property="og:url" content="https://koreanstocks.net/ko/account.html" />
+<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
+  gtag('js', new Date());
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
+</script>
+<base href="/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="fv.css?v=2" />
+
+<meta name="google-adsense-account" content="ca-pub-6607259439200306" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
+</head>
+<body>
+<!--fv:top-->
+<script src="/ks-config.js?v=1"></script>
+<script src="/auth.js?v=1" defer></script>
+<script src="/ads.js?v=2"></script>
+<div class="ad adtop" data-ad="leader" hidden></div>
+<header class="fv-header">
+  <div class="fv-hc">
+    <a class="fv-logo" href="ko/" aria-label="koreanstocks 홈"><b>koreanstocks</b><i>Korean Stock<br>Visualizations</i></a>
+    <div class="fv-search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-1.06 1.06-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+      <input type="text" placeholder="종목 코드, 회사명, 영문명 검색" aria-label="검색" autocomplete="off" spellcheck="false" maxlength="100" />
+      <div class="fv-sr" role="listbox"></div>
+    </div>
+    <div class="fv-flex"></div>
+    <div class="fv-lang"><a href="account.html" data-lang="en">English</a><a class="on" href="ko/account.html" data-lang="ko">한국어</a></div>
+  </div>
+</header>
+<nav class="fv-nav" aria-label="주요 메뉴">
+  <div class="fv-nc">
+    <a class="nl" href="ko/">홈</a>
+    <a class="nl" href="ko/screener.html">스크리너</a>
+    <a class="nl" href="ko/map.html">지도</a>
+    <a class="nl" href="ko/news.html">뉴스</a>
+    <a class="nl" href="ko/groups.html">업종</a>
+    <a class="nl" href="ko/insider.html">내부자</a>
+    <div class="fv-flex"></div>
+    <div class="fv-status" id="fv-status"></div>
+    <a class="nl" href="ko/pricing.html">요금제</a>
+  </div>
+</nav>
+<!--/fv:top-->
+<style>
+.ac{max-width:640px;margin:0 auto;padding:40px 16px 60px;color:#f3f3f5}
+.ac h1{margin:0 0 20px;font-size:28px}
+.ac .card{padding:20px;border:1px solid #353945;border-radius:10px;background:#22262f;margin-bottom:16px}
+.ac .row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #2c303b;font-size:14px}
+.ac .row:first-child{border-top:0}
+.ac .row span{color:#a3a8b9}
+.ac .btns{display:flex;gap:8px;margin-top:16px}
+.ac .b{height:36px;padding:0 16px;border:0;border-radius:6px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ac .b.p{background:#7c3aed;color:#fff}.ac .b.g{background:#353945;color:#f3f3f5}
+.ac .note{color:#a3a8b9;font-size:13px;line-height:20px}
+</style>
+<main class="ac" id="ac"></main>
+<script>
+(function(){
+  var KO = document.documentElement.lang === "ko", T = function(e, k){ return KO ? k : e; }, el = document.getElementById("ac");
+  function day(s){ if (!s) return "-"; var d = new Date(s); return d.toISOString().slice(0, 10); }
+  function draw(){
+    var A = window.KS_AUTH, u = A && A.user();
+    if (!u){ el.innerHTML = '<h1>' + T("Account", "계정") + '</h1><div class="card"><p class="note">' + T("Sign in with Google to see your plan and billing.", "구글 계정으로 로그인하면 요금제와 결제 내역을 볼 수 있습니다.") + '</p><div class="btns"><button class="b p" type="button" id="li">' + T("Login", "로그인") + '</button></div></div>'; document.getElementById("li").onclick = function(){ A.login(); }; return; }
+    var el2 = u.plan === "elite";
+    el.innerHTML = '<h1>' + T("Account", "계정") + '</h1>' + (location.search.indexOf("welcome") >= 0 ? '<div class="card"><p class="note">' + T("Thank you for subscribing. If Elite does not show yet, refresh in a minute.", "구독해 주셔서 감사합니다. Elite가 아직 보이지 않으면 1분 뒤 새로고침해 주세요.") + '</p></div>' : '') +
+      '<div class="card"><div class="row"><span>' + T("Email", "이메일") + '</span><b>' + (u.email || "") + '</b></div><div class="row"><span>' + T("Plan", "요금제") + '</span><b>' + (el2 ? "Elite" : T("Free", "무료")) + '</b></div>' +
+      (u.sub_status ? '<div class="row"><span>' + T("Subscription", "구독 상태") + '</span><b>' + u.sub_status + '</b></div><div class="row"><span>' + T(u.sub_status === "canceled" ? "Elite until" : "Renews on", u.sub_status === "canceled" ? "Elite 유지 기한" : "다음 결제일") + '</span><b>' + day(u.paid_until) + '</b></div>' : '') +
+      '<div class="row"><span>' + T("Member since", "가입일") + '</span><b>' + day(u.since) + '</b></div>' +
+      '<div class="btns">' + (el2 || u.sub_status ? '<button class="b g" type="button" id="pt">' + T("Manage billing", "결제 관리") + '</button>' : '<a class="b p" href="pricing.html">' + T("Upgrade to Elite", "Elite로 업그레이드") + '</a>') + '<button class="b g" type="button" id="lo">' + T("Log out", "로그아웃") + '</button></div></div>' +
+      '<p class="note">' + T("Cancel, change your card or download invoices under Manage billing. Payments are handled by Paddle, our Merchant of Record.", "해지, 카드 변경, 영수증은 결제 관리에서 할 수 있습니다. 결제는 판매 대행사 Paddle이 처리합니다.") + '</p>';
+    document.getElementById("lo").onclick = function(){ A.logout(); };
+    var pt = document.getElementById("pt"); if (pt) pt.onclick = function(){ pt.disabled = true; A.api("/billing/portal", {method: "POST"}).then(function(j){ location.href = j.url; }).catch(function(){ pt.disabled = false; pt.textContent = T("Not available yet", "아직 이용할 수 없음"); }); };
+  }
+  document.addEventListener("ks-auth", draw);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(draw, 0); }); else setTimeout(draw, 0);
+})();
+</script>
+
+<!--fv:foot-->
+<footer class="fv-foot">
+  <div class="links"><a href="ko/screener.html">스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/news.html">뉴스</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/insider.html">내부자</a><span></span><a href="privacy.html">개인정보 처리방침</a></div>
+  <p>한국거래소 시세는 지연 시세입니다. 공시는 금융감독원 전자공시시스템(DART)에서 가져옵니다.</p>
+  <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
+</footer>
+<!--/fv:foot-->
+<script src="fv.js?v=2"></script>
+</body>
+</html>

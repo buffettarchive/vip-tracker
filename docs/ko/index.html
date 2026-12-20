@@ -106,12 +106,30 @@ table.ern td.tk{padding:0 4px}
 .first .bt button{background:#353945;color:var(--tx)}
 table.mk td{height:21px}
 .empty-row td{color:var(--mut);text-align:center}
+/* After First Time Here? is closed, finviz.com shows Latest IPOs: four columns of tickers with the day's change, big moves as pills */
+.ipo{border:.67px solid var(--line);border-radius:6px}
+.ipo .ih{padding:0 6px;height:20px;line-height:20px;font-size:12px;color:#57aefb;font-weight:500}
+.ipo .ig{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:20px;padding:0 6px 2px;column-gap:8px;border-top:.67px solid var(--line)}
+.ipo .ig div{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;overflow:hidden}
+.ipo .ig a{color:#57aefb}
+.ipo .ig span{font-size:10px;font-weight:500}
+.ipo .ig span.up{color:#34c062}.ipo .ig span.dn{color:#fb5057}
+.ipo .ig span.pu{padding:0 2px;border-radius:3px;background:#19803d;color:#fff}.ipo .ig span.pd{padding:0 2px;border-radius:3px;background:#d62f36;color:#fff}
+/* Elite banner at the foot of the home page, as finviz.com */
+.elite{position:relative;margin:40px 0 0;padding:52px 24px 56px;text-align:center;border-radius:14px;border:2px solid transparent;background:linear-gradient(#22262f,#22262f) padding-box,linear-gradient(180deg,#3b82f6,#a855f7 55%,rgba(168,85,247,0) 95%) border-box}
+.elite h2{margin:0 0 20px;font-size:36px;line-height:44px;font-weight:700;color:#f3f3f5}
+.elite p{max-width:720px;margin:0 auto 28px;font-size:18px;line-height:28px;color:#c3c6d0}
+.elite .ecta{display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:6px;background:#7c3aed;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+.elite .ecta:hover{background:#8b5cf6}
+.elite .ex{position:absolute;right:20px;top:14px;border:0;background:none;color:#f3f3f5;font-size:28px;cursor:pointer}
 </style>
 <meta name="google-adsense-account" content="ca-pub-6607259439200306" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
 </head>
 <body>
 <!--fv:top-->
+<script src="/ks-config.js?v=1"></script>
+<script src="/auth.js?v=1" defer></script>
 <script src="/ads.js?v=2"></script>
 <div class="ad adtop" data-ad="leader" hidden></div>
 <header class="fv-header">
@@ -136,6 +154,7 @@ table.mk td{height:21px}
     <a class="nl" href="ko/insider.html">내부자</a>
     <div class="fv-flex"></div>
     <div class="fv-status" id="fv-status"></div>
+    <a class="nl" href="ko/pricing.html">요금제</a>
   </div>
 </nav>
 <!--/fv:top-->
@@ -180,9 +199,16 @@ table.mk td{height:21px}
   <div class="gap12"></div>
   <div class="row4">
     <table class="st bd mk" id="mkI"></table>
+    <div class="ipo" id="ipo" hidden></div>
     <div class="first" id="first"><b>First Time Here?</b><span>Screen every KOSPI and KOSDAQ stock with English data from KRX and DART filings.</span><div class="bt"><a href="screener.html">Open the Screener</a><button type="button" id="fclose">Close</button></div></div>
     <table class="st bd mk" id="mkF"></table>
   </div>
+  <section class="elite" id="elite" hidden>
+    <button type="button" class="ex" id="eclose" aria-label="Close">&times;</button>
+    <h2 id="e-h">Smarter Korean Stock Research Starts with Elite</h2>
+    <p id="e-p">Unlock ten years of DART financial statements, full small cap notes, saved screens and watchlists, CSV exports and an ad-free experience, all in one place.</p>
+    <a class="ecta" href="pricing.html" id="e-a">Subscribe to Elite</a>
+  </section>
 </main>
 
 <!--fv:foot-->
@@ -485,8 +511,28 @@ table.mk td{height:21px}
 
   var hm = new FVMap.Heatmap(document.getElementById("hm"), {label: 14}), MKT = null, mapMk = "KOSPI";
   var marketP = j("market.json").then(function(M){ MKT = M; mkt(M); charts(M); return M; }).catch(function(){ charts(null); return null; });
-  document.getElementById("fclose").onclick = function(){ document.getElementById("first").style.visibility = "hidden"; try { localStorage.setItem("ks_first", "1"); } catch(e){} };
-  try { if (localStorage.getItem("ks_first") === "1") document.getElementById("first").style.visibility = "hidden"; } catch(e){}
+  // Close swaps First Time Here? for Latest IPOs, as on finviz.com
+  var IPOS = [];
+  function ipos(){
+    var el = document.getElementById("ipo"), list = IPOS.slice(0, 32);
+    el.innerHTML = '<div class="ih">' + T("Latest IPOs", "최근 상장") + '</div><div class="ig">' + [0, 1, 2, 3].map(function(c){ return list.slice(c * 8, c * 8 + 8); }).reduce(function(a, col, ci){ col.forEach(function(r, ri){ a[ri * 4 + ci] = r; }); return a; }, []).map(function(r){
+      if (!r) return '<div></div>';
+      var c = r.chg, big = c != null && Math.abs(c) >= 10;
+      return '<div><a href="' + F.stock(r.t) + '" title="' + E(r.name) + (r.ipo ? ", " + r.ipo : "") + '">' + r.t + '</a><span class="' + (big ? (c > 0 ? "pu" : "pd") : F.cls(c)) + '">' + (c == null ? "-" : (c > 0 ? "+" : "") + c.toFixed(2) + "%") + '</span></div>';
+    }).join("") + '</div>';
+  }
+  function firstClosed(){ document.getElementById("first").hidden = true; document.getElementById("ipo").hidden = false; ipos(); }
+  document.getElementById("fclose").onclick = function(){ try { localStorage.setItem("ks_first", "1"); } catch(e){} firstClosed(); };
+  try { if (localStorage.getItem("ks_first") === "1") firstClosed(); } catch(e){}
+  // Elite banner (not for Elite members; closing hides it for 30 days)
+  (function(){
+    var b = document.getElementById("elite"), until = 0; try { until = +localStorage.getItem("ks_elite_x") || 0; } catch(e){}
+    var u = null; try { u = JSON.parse(localStorage.getItem("ks_user") || "null"); } catch(e){}
+    if (Date.now() < until || (u && u.plan === "elite")) return;
+    if (KO){ document.getElementById("e-h").textContent = "더 똑똑한 한국 주식 리서치, Elite에서 시작하세요"; document.getElementById("e-p").textContent = "10년치 DART 재무제표, 스몰캡 분석 노트 전문, 저장 스크린과 관심종목, CSV 내보내기, 광고 없는 화면을 한곳에서 이용하세요."; document.getElementById("e-a").textContent = "Elite 구독"; }
+    b.hidden = false;
+    document.getElementById("eclose").onclick = function(){ b.hidden = true; try { localStorage.setItem("ks_elite_x", String(Date.now() + 30 * 864e5)); } catch(e){} };
+  })();
 
   j("screener.json").then(function(S){
     var f = S.meta.fields, rows = S.rows.map(function(a){ var o = {}; f.forEach(function(k, i){ o[k] = a[i]; }); return o; }).filter(function(r){ return r.price; });
@@ -515,6 +561,9 @@ table.mk td{height:21px}
     document.getElementById("mapsw").onclick = function(e){ e.preventDefault(); mapMk = mapMk === "KOSPI" ? "KOSDAQ" : "KOSPI"; hm.set(mapMk === "KOSPI" ? ks : kqs.slice(0, 300)); document.getElementById("mapT").textContent = mapMk === "KOSPI" ? T("KOSPI - 1-Day Performance", "코스피 1일 등락") : T("KOSDAQ - 1-Day Performance", "코스닥 1일 등락"); document.getElementById("mapl").href = "map.html?m=" + mapMk.toLowerCase(); };
     headlines(ks.slice(0, 5));
     earnings(rows);
+    // newest listings first (first trading day from the screener data); SPACs and preferred shares are left out
+    IPOS = rows.filter(function(r){ return r.ipo && r.ipo > "2000-01-31" && !/스팩|기업인수목적/.test(r.ko || "") && /0$/.test(r.t); }).sort(function(a, b){ return a.ipo < b.ipo ? 1 : a.ipo > b.ipo ? -1 : 0; });
+    if (!document.getElementById("ipo").hidden) ipos();
     window.addEventListener("resize", function(){ hm.layout(); hm.paint(); });
   });
 

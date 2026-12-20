@@ -57,7 +57,7 @@ function isElite(u) {
   if (u.sub_status === "active" || u.sub_status === "trialing" || u.sub_status === "past_due") return true;
   return u.sub_status === "canceled" && u.paid_until && Date.parse(u.paid_until) > Date.now();
 }
-const pub = (u) => ({ email: u.email, name: u.name, picture: u.picture, plan: isElite(u) ? "elite" : "free", sub_status: u.sub_status || null, paid_until: u.paid_until || null, since: u.created });
+const pub = (u) => ({ sub: u.sub, email: u.email, name: u.name, picture: u.picture, plan: isElite(u) ? "elite" : "free", sub_status: u.sub_status || null, paid_until: u.paid_until || null, since: u.created });
 
 async function googleLogin(env, req) {
   const { credential } = await req.json().catch(() => ({}));

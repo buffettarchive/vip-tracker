@@ -10,7 +10,7 @@ build_shell.py - 모든 페이지에 Finviz식 머리말(로고, 검색창, 메�
 """
 import os, re
 
-PAGES = ["index.html", "screener.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html"]
+PAGES = ["index.html", "screener.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "terms.html", "refund.html", "pricing.html", "account.html"]
 NAV = [("index.html", "./", "Home", "홈"), ("screener.html", "screener.html", "Screener", "스크리너"),
        ("map.html", "map.html", "Maps", "지도"), ("news.html", "news.html", "News", "뉴스"), ("groups.html", "groups.html", "Groups", "업종"),
        ("insider.html", "insider.html", "Insider", "내부자")]
@@ -30,6 +30,8 @@ KO_META = {
     "news.html": ("한국 증시 뉴스 | koreanstocks",
                   "국내 증시 주요 뉴스, 많이 본 종목 뉴스, 해외 증시 뉴스와 증권사 기업 분석 리포트를 한 화면에서 봅니다."),
     "404.html": ("페이지를 찾을 수 없습니다 | koreanstocks", ""),
+    "pricing.html": ("요금제: koreanstocks Elite", "무료 요금제와 Elite 비교: 10년 DART 재무제표, 스몰캡 분석 노트 전문, 광고 없음, CSV 내보내기."),
+    "account.html": ("계정 | koreanstocks", "koreanstocks 계정과 Elite 구독."),
 }
 
 SEARCH_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-1.06 1.06-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>'
@@ -46,7 +48,9 @@ def top(page, ko, self_url=None):
     en_href = self_url or other or "./"
     ko_href = "ko/" + other
     ph = "종목 코드, 회사명, 영문명 검색" if ko else "Search ticker, company or Korean name"
-    return f'''<script src="/ads.js?v=2"></script>
+    return f'''<script src="/ks-config.js?v=1"></script>
+<script src="/auth.js?v=1" defer></script>
+<script src="/ads.js?v=2"></script>
 <div class="ad adtop" data-ad="leader" hidden></div>
 <header class="fv-header">
   <div class="fv-hc">
@@ -65,6 +69,7 @@ def top(page, ko, self_url=None):
 ''' + "\n".join(navs) + '''
     <div class="fv-flex"></div>
     <div class="fv-status" id="fv-status"></div>
+    <a class="nl" href="''' + pre + '''pricing.html">''' + ('요금제' if ko else 'Pricing') + '''</a>
   </div>
 </nav>'''
 
@@ -129,7 +134,7 @@ def main():
         en = fill(html, p, False)
         if en != html:
             open(src, "w", encoding="utf-8").write(en)
-        if p in ("404.html", "privacy.html"):
+        if p in ("404.html", "privacy.html", "terms.html", "refund.html"):
             continue
         ko = to_ko(fill(html, p, True), p)
         open(f"docs/ko/{p}", "w", encoding="utf-8").write(ko)
