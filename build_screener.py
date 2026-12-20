@@ -760,7 +760,7 @@ FIELDS = ["t", "name", "ko", "x", "sec", "ind", "indk", "mcap", "mcap_usd", "pri
           "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg",
           "prev", "open", "high", "low", "h52", "l52",
           "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200",
-          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed", "nw", "anu", "and", "is30",
+          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed", "nw", "anu", "and", "is30", "fpe", "epsny", "peg", "fr", "fr20", "ftr", "itr", "athp", "atlp", "ipo", "kw", "th",
           "pc", "pfcf", "evebitda", "evsales", "roic", "gm", "de", "ltde", "s3", "s5", "eps3", "eps5", "epsq", "stt", "epst"]
 
 
@@ -849,7 +849,7 @@ def month_closes(syms):
     return out
 
 
-HIST, GSRC, SELLERS = {}, [], {}
+HIST, GSRC, SELLERS, KW, NAV, ALLT, THEMES = {}, [], {}, {}, {}, {}, {}
 
 
 def group_history(bench):
@@ -994,6 +994,25 @@ def main():
         for d, no, nm, en, who in lst:
             if "잠정)실적" in nm.replace(" ", ""):
                 EARN[t] = f"{d[:4]}-{d[4:6]}-{d[6:8]}"; break
+    # 공시 키워드 (최근 7일): Finviz News Keywords 자리에 DART 공시 종류
+    KWS = [("earnings", r"잠정\)?실적|영업\(잠정\)|매출액또는손익구조"), ("dividend", r"배당"), ("buyback", r"자기주식|자사주"), ("cancel", r"소각"),
+           ("ma", r"합병|분할|영업양수|영업양도|자산양수|자산양도|타법인주식및출자증권취득|공개매수"), ("contract", r"단일판매|공급계약"),
+           ("raise", r"유상증자"), ("cb", r"전환사채|신주인수권부사채|교환사채"), ("control", r"최대주주변경|최대주주등소유주식변동"),
+           ("lawsuit", r"소송"), ("meeting", r"주주총회"), ("halt", r"거래정지|매매거래정지|관리종목|불성실공시")]
+    d7 = (TODAY - dt.timedelta(days=7)).strftime("%Y%m%d")
+    for t, lst in (load("filings.json", {}) or {}).items():
+        ks = set()
+        for d, no, nm, en, who in lst:
+            if d >= d7:
+                nm2 = nm.replace(" ", "")
+                ks.update(k for k, pat in KWS if re.search(pat, nm2))
+        if ks:
+            KW[t] = sorted(ks)
+    NAV.update(load("naver_stock.json", {}) or {})
+    ALLT.update(load("alltime.json", {}) or {})
+    for no, v in (load("themes.json", {}) or {}).items():
+        for t in v.get("t") or []:
+            THEMES.setdefault(t, []).append(no)
     FULLA = load(f"full_{fy}_11011.json", {}) or {}
     DIV2 = load(f"div2_{fy}_11011.json", {}) or {}
     out_rows, suspect = [], 0
@@ -1100,6 +1119,25 @@ def main():
                 dns.append(100 if h.get("act") == "down" else -ch)
         row["anu"], row["and"] = (max(ups) if ups else None), (max(dns) if dns else None)
         row["is30"] = len(SELLERS.get(v["stock"], ())) or None     # 최근 30일 장내외 매도한 내부자 수 (insider_all.json)
+        # 네이버 증권 컨센서스(시장 추정치, 직접 추정 아님): Forward P/E, 내년 EPS 성장률, PEG
+        nv = NAV.get(v["stock"]) or {}
+        eps_e, eps_a = nv.get("eps_e"), nv.get("eps_a")
+        row["fpe"] = round(price / eps_e, 2) if price and eps_e and eps_e > 0 else None
+        row["epsny"] = round((eps_e / eps_a - 1) * 100, 2) if eps_e is not None and eps_a and eps_a > 0 else None
+        row["peg"] = round(row["pe"] / row["epsny"], 2) if row.get("pe") and row["pe"] > 0 and row["epsny"] and row["epsny"] > 0 else None
+        # 외국인 보유율과 20거래일 외국인, 기관 순매수 (시가총액 대비 %)
+        row["fr"], row["fr20"] = nv.get("fr"), (round(nv["fr20"], 2) if nv.get("fr20") is not None else None)
+        row["ftr"] = round(nv["f20"] * price / mcap * 100, 3) if nv.get("f20") is not None and price and mcap else None
+        row["itr"] = round(nv["o20"] * price / mcap * 100, 3) if nv.get("o20") is not None and price and mcap else None
+        if row.get("rec") is None and nv.get("rec"):
+            row["rec"] = nv["rec"]
+        # 사상 최고가, 최저가 대비, 첫 거래일 (야후 월봉 전체 기간)
+        at = ALLT.get(v["stock"]) or {}
+        row["athp"] = round((price / at["ath"] - 1) * 100, 2) if price and at.get("ath") else None
+        row["atlp"] = round((price / at["atl"] - 1) * 100, 2) if price and at.get("atl") else None
+        row["ipo"] = at.get("first")
+        row["kw"] = KW.get(v["stock"])
+        row["th"] = THEMES.get(v["stock"])
         # 전체 재무제표(DART)로 계산하는 지표: P/C, P/FCF, EV/EBITDA, EV/Sales, ROIC, 매출총이익률, 차입금/자본, 성장률
         try:
             row.update(stmtlib.metrics(c, row.get("mcap"), lambda y, rc: (load(f"shares_{y}_{rc}.json", {}) or {}).get(c)))
