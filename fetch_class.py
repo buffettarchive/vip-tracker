@@ -32,22 +32,62 @@ def get(url):
     return ""
 
 
-def main():
-    html = get(BASE + "sise_group.naver?type=upjong")
-    groups = dict((no, re.sub(r"\s+", "", nm)) for no, nm in re.findall(r'sise_group_detail\.naver\?type=upjong&(?:amp;)?no=(\d+)"[^>]*>([^<]+)</a>', html))
-    if len(groups) < 50:
-        i = html.find("upjong")
-        sys.exit(f"업종 목록을 읽지 못함 ({len(groups)}개, 본문 {len(html)}자) {html[max(0, i - 200):i + 300]!r}")
+def jget(url):
+    for i in range(3):
+        try:
+            r = S.get(url, timeout=20)
+            if r.ok:
+                return r.json()
+        except Exception:
+            pass
+        time.sleep(2 + i * 3)
+    return None
+
+
+def groups_api():
+    """모바일 증권 API의 업종 목록과 구성 종목"""
+    j = jget("https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=200")
+    print("업종 목록 응답", str(j)[:400])
+    lst = []
+    if isinstance(j, dict):
+        for k in ("groups", "industries", "result", "list"):
+            if isinstance(j.get(k), list):
+                lst = j[k]
+                break
+    elif isinstance(j, list):
+        lst = j
+    groups = {}
+    for g in lst:
+        no = str(g.get("no") or g.get("industryCode") or g.get("code") or "")
+        nm = g.get("name") or g.get("industryName") or ""
+        if no and nm:
+            groups[no] = re.sub(r"\s+", "", nm)
     mp = {}
+    for no in groups:
+        page = 1
+        while page < 20:
+            j = jget(f"https://m.stock.naver.com/api/stocks/industry/{no}?page={page}&pageSize=100")
+            if page == 1 and no == next(iter(groups)):
+                print("구성 종목 응답", str(j)[:400])
+            st = (j or {}).get("stocks") or []
+            for x in st:
+                c = x.get("itemCode") or x.get("code")
+                if c:
+                    mp[c] = no
+            if len(st) < 100:
+                break
+            page += 1
+        time.sleep(0.2)
+    return groups, mp
+
+
+def main():
+    groups, mp = groups_api()
+    print(f"API: 업종 {len(groups)}개, 종목 {len(mp)}개")
+    if len(groups) < 50 or len(mp) < 2000:
+        sys.exit("업종 분류를 충분히 받지 못함, 저장하지 않음")
     for no, nm in groups.items():
-        page = get(BASE + f"sise_group_detail.naver?type=upjong&no={no}")
-        codes = set(re.findall(r'/item/main\.naver\?code=(\d{6})', page))
-        for c in codes:
-            mp[c] = no
-        print(f"{no} {nm} {len(codes)}")
-        time.sleep(0.3)
-    if len(mp) < 2000:
-        sys.exit(f"분류된 종목이 너무 적음 ({len(mp)}개), 저장하지 않음")
+        print(no, nm, sum(1 for v in mp.values() if v == no))
     out = {"asof": dt.date.today().isoformat(), "names": groups, "map": mp}
     with open(os.path.join(CACHE, "upjong.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
