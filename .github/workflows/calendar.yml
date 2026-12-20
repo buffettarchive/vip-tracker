@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/calendar.json screener_cache/calendar_docs.json
+          git add docs/calendar.json screener_cache/calendar_docs.json screener_cache/calendar_state.json
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "calendar: earnings and dividends"
             for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; sleep 9; done

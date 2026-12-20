@@ -30,7 +30,7 @@ TODAY = dt.datetime.now(KST).date()
 KEY = os.environ.get("DART_API_KEY", "")
 DART = "https://opendart.fss.or.kr/api"
 CACHE = "screener_cache/calendar_docs.json"
-BUDGET = int(os.environ.get("CAL_BUDGET", "700"))
+BUDGET = int(os.environ.get("CAL_BUDGET", "1500"))
 S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 CALLS = [0]
@@ -125,6 +125,26 @@ def unit_of(txt):
     return UNIT[m.group(1)] if m else None
 
 
+def period_from_dates(x):
+    """첫 표(실적기간)의 당기실적 시작일과 종료일로 기간 이름: 1개월 → Nov 2026, 3개월 → Q3 2026, 6개월 → H1 2026, 12개월 → FY 2026"""
+    for tb in re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I)[:3]:
+        for r in grid(tb):
+            if r and tight(r[0]) == "당기실적":
+                ds = re.findall(r"(20\d{2})[-.](\d{2})[-.](\d{2})", " ".join(r[1:]))
+                if len(ds) >= 2:
+                    (y1, m1, _), (y2, m2, _) = ds[0], ds[-1]
+                    span = (int(y2) - int(y1)) * 12 + int(m2) - int(m1) + 1
+                    if span == 1:
+                        return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(m2) - 1] + " " + y2
+                    if span == 3 and int(m2) % 3 == 0:
+                        return f"Q{int(m2) // 3} {y2}"
+                    if span == 6:
+                        return ("H1 " if int(m2) == 6 else "H2 ") + y2
+                    if span == 12:
+                        return "FY " + y2
+    return None
+
+
 def parse_earnings(x):
     """잠정실적 표: 당해실적 행의 당기, 전년동기, 전년동기 대비 증감률, 흑자적자전환 여부. 단위를 못 찾으면 버림"""
     for tb in re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I):
@@ -143,7 +163,7 @@ def parse_earnings(x):
         c_yoy = next((i for i, h in enumerate(head) if h == "전년동기실적"), None)
         c_pct = next((i for i, h in enumerate(head) if h == "전년동기대비" and "증감" in tight(head2[i] if i < len(head2) else "")), None)
         c_turn = next((i for i, h in enumerate(head) if h == "전년동기대비" and "전환" in tight(head2[i] if i < len(head2) else "")), None)
-        out = {"period": period_label(head2[c_cur]) if c_cur < len(head2) else None, "unit": mul}
+        out = {"period": period_from_dates(x) or (period_label(head2[c_cur]) if c_cur < len(head2) else None), "unit": mul}
         want = [("rev", r"^(매출액|영업수익|수익\(매출액\)|매출)"), ("op", r"^영업이익"), ("ni", r"^당기순이익"), ("nic", r"^지배기업.*순이익")]
         for r in g[hi + 2:]:
             if len(r) <= c_cur or tight(r[1] if len(r) > 1 else "") != "당해실적":
@@ -202,15 +222,15 @@ def parse_record(x):
     return None
 
 
-def recent_list():
-    """DART 최근 7일 거래소 공시(I)와 주요사항(B) 중 실적, 배당 공시: (날짜, 접수번호, 이름, 종목코드)"""
+def recent_list(days=7):
+    """DART 최근 days일 거래소 공시(I)와 주요사항(B) 중 실적, 배당 공시: (날짜, 접수번호, 이름, 종목코드)"""
     out = []
     for ty in ("I", "B"):
-        for page in range(1, 40):
-            j = dart("list.json", bgn_de=(TODAY - dt.timedelta(days=7)).strftime("%Y%m%d"), end_de=TODAY.strftime("%Y%m%d"), pblntf_ty=ty, page_no=page, page_count=100)
+        for page in range(1, 400):
+            j = dart("list.json", bgn_de=(TODAY - dt.timedelta(days=days)).strftime("%Y%m%d"), end_de=TODAY.strftime("%Y%m%d"), pblntf_ty=ty, page_no=page, page_count=100)
             L = j.get("list") or []
             for x in L:
-                if x.get("stock_code"):
+                if x.get("stock_code") and kind_of(x["report_nm"]):
                     out.append((x["rcept_dt"], x["rcept_no"], x["report_nm"], x["stock_code"]))
             if page >= int(j.get("total_page") or 1):
                 break
@@ -235,16 +255,24 @@ def main():
         log("DART_API_KEY 없음"); return
     docs = load(CACHE, {})
     # 예전 규칙으로 잘못 읽은 실적(단위 없이 원으로 본 것, 이상한 연도)은 다시 읽음
-    for k in [k for k, v in docs.items() if v.get("k") == "earn" and v.get("p") and (v["p"].get("unit") == 1 or not v["p"].get("period") or v["p"].get("period") in ("Q2 2042",) or len(v["p"].get("period") or "") == 4)]:
+    for k in [k for k, v in docs.items() if v.get("k") == "earn" and v.get("p") and (v["p"].get("unit") == 1 or not v["p"].get("period") or v["p"].get("period") in ("Q2 2042",) or len(v["p"].get("period") or "") == 4 or v.get("v") != 2)]:
         del docs[k]
     items = {}
     for t, lst in (load("screener_cache/filings.json", {}) or {}).items():
         for d, no, nm, en, who in lst:
             if kind_of(nm):
                 items[no] = (d, no, nm, t)
-    for d, no, nm, t in recent_list():
-        if kind_of(nm):
-            items[no] = (d, no, nm, t)
+    # 하루 한 번은 89일 전체 목록을 훑음 (공시가 많은 회사는 filings.json의 최근 60건에서 실적 공시가 밀려남)
+    st = load("screener_cache/calendar_state.json", {})
+    full = st.get("full") != TODAY.isoformat()
+    for d, no, nm, t in recent_list(89 if full else 7):
+        items[no] = (d, no, nm, t)
+    if full:
+        json.dump({"full": TODAY.isoformat()}, open("screener_cache/calendar_state.json", "w"))
+        # 지난 스캔에서 찾은 공시도 계속 보관 (90일이 지나면 목록에서 빠짐)
+    for no, v in docs.items():
+        if no not in items and v.get("meta"):
+            items[no] = tuple(v["meta"])
     log(f"실적, 배당 공시 {len(items)}건, 읽은 본문 {len(docs)}건, 목록 호출 {CALLS[0]}건")
     todo = sorted([v for k, v in items.items() if k not in docs], key=lambda v: v[0], reverse=True)
     for d, no, nm, t in todo:
@@ -256,7 +284,7 @@ def main():
             continue
         k = kind_of(nm)
         p = parse_earnings(x) if k == "earn" else parse_dividend(x) if k == "div" else parse_record(x)
-        docs[no] = {"k": k, "p": p} if p else {"k": k, "bad": 1}
+        docs[no] = {"k": k, "p": p, "v": 2, "meta": [d, no, nm, t]} if p else {"k": k, "bad": 1, "v": 2}
     os.makedirs("screener_cache", exist_ok=True)
     keep = set(items) | {k for k, v in docs.items() if v.get("k") and not v.get("bad")}
     json.dump({k: v for k, v in docs.items() if k in keep}, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
