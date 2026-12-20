@@ -46,16 +46,13 @@ def jget(url):
 
 def groups_api():
     """모바일 증권 API의 업종 목록과 구성 종목"""
-    j = jget("https://m.stock.naver.com/api/stocks/industry?page=1&pageSize=200")
-    print("업종 목록 응답", str(j)[:400])
     lst = []
-    if isinstance(j, dict):
-        for k in ("groups", "industries", "result", "list"):
-            if isinstance(j.get(k), list):
-                lst = j[k]
-                break
-    elif isinstance(j, list):
-        lst = j
+    for page in range(1, 6):
+        j = jget(f"https://m.stock.naver.com/api/stocks/industry?page={page}&pageSize=50")
+        g = (j or {}).get("groups") or []
+        lst += g
+        if len(g) < 50:
+            break
     groups = {}
     for g in lst:
         no = str(g.get("no") or g.get("industryCode") or g.get("code") or "")
@@ -67,8 +64,6 @@ def groups_api():
         page = 1
         while page < 20:
             j = jget(f"https://m.stock.naver.com/api/stocks/industry/{no}?page={page}&pageSize=100")
-            if page == 1 and no == next(iter(groups)):
-                print("구성 종목 응답", str(j)[:400])
             st = (j or {}).get("stocks") or []
             for x in st:
                 c = x.get("itemCode") or x.get("code")
