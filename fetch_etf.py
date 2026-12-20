@@ -89,11 +89,40 @@ def yahoo(code):
     return None, None
 
 
+def wise(code):
+    """WiseReport ETF 화면(네이버 증권 기업정보 제공처)에 박혀 있는 자료: 영문명, ETF 유형, 상장주식수, 외국인 비율, 설정일, LP, CU당 구성종목"""
+    t = ""
+    for i in range(3):
+        try:
+            r = S.get(f"https://navercomp.wisereport.co.kr/v2/ETF/index.aspx?cmp_cd={code}", timeout=30)
+            if r.status_code == 200:
+                t = r.text
+                break
+        except Exception:
+            time.sleep(2 * (i + 1))
+    if not t:
+        return None
+    out, dec = {}, json.JSONDecoder()
+    for m in re.finditer(r"var\s+(summary_data|status_data|product_summary_data|CU_data)\s*=\s*", t):
+        try:
+            out[m.group(1)] = dec.raw_decode(t[m.end():])[0]
+        except Exception:
+            pass
+    sm, st, ps, cu = out.get("summary_data") or {}, out.get("status_data") or {}, out.get("product_summary_data") or {}, out.get("CU_data") or {}
+    num = lambda v: float(str(v).replace(",", "")) if v not in (None, "", "-") else None
+    g = cu.get("grid_data") or []
+    return {"eng": sm.get("CMP_ENG"), "typ": sm.get("ETF_TYP_SVC_NM"), "url": sm.get("URL"), "shs": num(st.get("LIST_STK_CNT")), "frg": num(st.get("FRG_RT")),
+            "first": ps.get("FIRST_SETTLE_DT"), "lp": len([x for x in (ps.get("LP_NM_KOR") or "").split(",") if x.strip()]) or None,
+            "cu_dt": (g[0].get("TRD_DT") if g else None), "ncu": len(g),
+            "cu": [[x.get("STK_NM_KOR"), x.get("AGMT_STK_CNT"), x.get("ETF_WEIGHT")] for x in g[:25]]}
+
+
 def one(x):
     code = x["itemcode"]
     a = get(f"https://m.stock.naver.com/api/stock/{code}/etfAnalysis") or {}
     g = get(f"https://m.stock.naver.com/api/stock/{code}/integration") or {}
     rows, yname = yahoo(code)
+    w = wise(code)
     perf = {p["periodTypeCode"]: p["value"] for p in (a.get("returnPerformanceList") or []) if p.get("value") is not None}
     navp = {p["periodTypeCode"]: p["value"] for p in (a.get("navPerformanceList") or []) if p.get("value") is not None}
     fl = a.get("cumulativeNetInflowList") or {}
@@ -117,7 +146,7 @@ def one(x):
         "country": {p["detailTypeCode"]: p["weight"] for p in (a.get("countryPortfolioList") or [])},
         "sector": {p["detailTypeCode"]: p["weight"] for p in (a.get("sectorPortfolioList") or [])},
         "dy": (g.get("etfKeyIndicator") or {}).get("dividendYieldTtm"),
-        "rows": rows,
+        "rows": rows, "wise": w,
     }
 
 
@@ -244,37 +273,58 @@ def classify(ko, tab, lev, ctry):
     return "Equity", "Korea Equities - Sector / Theme"
 
 
-def deepl_fill(R, D):
-    """사전으로 못 바꾼 이름과 지수명만 DeepL로 한 번 번역해 사전(exact)에 저장 (DEEPL_API_KEY가 있을 때)"""
+def deepl(texts, bucket, D):
+    """DeepL 번역을 사전(D[bucket])에 저장 (DEEPL_API_KEY가 있을 때). 월 한도 90%를 넘으면 하지 않음"""
     key = os.environ.get("DEEPL_API_KEY", "")
-    if not key:
-        return
-    todo = set()
-    for d in R["etfs"].values():
-        for s in (d["ko"], d.get("idx")):
-            if s and not tr(s, D):
-                todo.add(s)
-    todo = sorted(todo)[:300]
-    if not todo:
-        return
+    if not key or not texts:
+        return 0
     host = "https://api-free.deepl.com" if key.endswith(":fx") else "https://api.deepl.com"
-    for i in range(0, len(todo), 50):
-        chunk = todo[i:i + 50]
+    hd = {"Authorization": "DeepL-Auth-Key " + key}
+    try:
+        u = S.get(host + "/v2/usage", headers=hd, timeout=15).json()
+        if u.get("character_limit") and u.get("character_count", 0) + sum(map(len, texts)) > u["character_limit"] * 0.9:
+            log("DeepL 월 한도 90% 도달, 건너뜀"); return 0
+    except Exception:
+        pass
+    n = 0
+    for i in range(0, len(texts), 50):
+        chunk = texts[i:i + 50]
         try:
-            r = S.post(host + "/v2/translate", headers={"Authorization": "DeepL-Auth-Key " + key},
-                       data=[("text", t) for t in chunk] + [("source_lang", "KO"), ("target_lang", "EN-US")], timeout=30)
+            r = S.post(host + "/v2/translate", headers=hd, data=[("text", t) for t in chunk] + [("source_lang", "KO"), ("target_lang", "EN-US")], timeout=60)
             if r.status_code != 200:
-                log("DeepL", r.status_code); return
+                log("DeepL", r.status_code); break
             for t, x in zip(chunk, r.json().get("translations", [])):
-                if x.get("text") and not HANGUL.search(x["text"]):
-                    D.setdefault("exact", {})[t] = x["text"].replace("·", "-")
+                if x.get("text") and (bucket == "summary" or not HANGUL.search(x["text"])):
+                    D.setdefault(bucket, {})[t] = x["text"].replace("·", ", ").replace("\u201c", "").replace("\u201d", "").replace('"', "")
+                    n += 1
         except Exception as e:
-            log("DeepL 오류", e); return
-    json.dump(D, open(EN, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    log(f"DeepL 사전 보강, 누적 {len(D.get('exact', {}))}개")
+            log("DeepL 오류", e); break
+    return n
+
+
+def deepl_fill(R, D):
+    """사전으로 못 바꾼 이름과 지수명, ETF 설명(순자산 큰 순서로 한 번에 150개), 구성종목 이름을 DeepL로 번역해 사전에 저장"""
+    etfs = sorted(R["etfs"].values(), key=lambda d: -(d.get("aum") or 0))
+    names = sorted({s for d in etfs for s in (d["ko"], d.get("idx")) if s and not tr(s, D)})[:300]
+    summ = [d["summary"].strip() for d in etfs if d.get("summary") and d["summary"].strip() not in D.get("summary", {})][:150]
+    hold = sorted({h[0] for d in etfs for h in ((d.get("wise") or {}).get("cu") or [])[:10] if h[0] and HANGUL.search(h[0]) and h[0] not in D.get("hold", {}) and h[0] not in KO_TICK})[:400]
+    n = deepl(names, "exact", D) + deepl(summ, "summary", D) + deepl(hold, "hold", D)
+    if n:
+        json.dump(D, open(EN, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+        log(f"DeepL 사전 보강 {n}개")
+
+
+KO_TICK = {}     # 한글 종목명 → 종목코드 (구성종목을 주식 페이지로 잇는 데 씀)
 
 
 def build():
+    try:
+        scr = json.load(open("docs/screener.json", encoding="utf-8"))
+        fl = scr["meta"]["fields"]
+        for r in scr["rows"]:
+            KO_TICK[re.sub(r"\s+", "", r[fl.index("ko")])] = r[fl.index("t")]
+    except Exception:
+        pass
     R = json.load(open(RAW, encoding="utf-8"))
     D = json.load(open(EN, encoding="utf-8")) if os.path.exists(EN) else {}
     deepl_fill(R, D)
@@ -286,7 +336,8 @@ def build():
               "dy", "nav", "price", "chg", "vol", "amt", "avgvol", "relvol",
               "f1m", "f3m", "fytd", "f1y", "f1w", "r1y", "r3y", "r5y", "r10y", "rytd",
               "pw", "pm", "pmtd", "pq", "ph", "pytd", "py", "p3y", "p5y", "p10y", "volw", "volm", "beta", "atrp", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "open_chg", "gap",
-              "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200", "cdl", "pat", "athp", "atlp"]
+              "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200", "cdl", "pat", "athp", "atlp",
+              "prev", "open", "high", "low", "h52", "l52", "atr", "shs", "frg", "nh", "typ", "lp", "eng"]
     rows, missing = [], set()
     for code, d in R["etfs"].items():
         x = d["list"]
@@ -338,7 +389,10 @@ def build():
             "r1y": pf.get("Y1"), "r3y": pf.get("Y3"), "r5y": pf.get("Y5"), "r10y": pf.get("Y10"), "rytd": pf.get("YTD"),
             "pmtd": pmtd, "p3y": cum(pf.get("Y3"), 3), "p5y": cum(pf.get("Y5"), 5), "p10y": cum(pf.get("Y10"), 10),
         }
-        for k in ("pw", "pm", "pq", "ph", "pytd", "py", "volw", "volm", "beta", "atrp", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "open_chg", "gap", "avgvol", "relvol",
+        w = d.get("wise") or {}
+        o.update({"shs": w.get("shs"), "frg": w.get("frg"), "nh": w.get("ncu") or None, "lp": w.get("lp"),
+                  "typ": tr(w.get("typ"), D) if w.get("typ") else None, "eng": w.get("eng") if w.get("eng") and not HANGUL.search(w["eng"]) else None})
+        for k in ("prev", "open", "high", "low", "h52", "l52", "atr", "pw", "pm", "pq", "ph", "pytd", "py", "volw", "volm", "beta", "atrp", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "open_chg", "gap", "avgvol", "relvol",
                   "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200", "cdl", "pat"):
             o[k] = tech.get(k)
         # 1년 수익률은 네이버 값(분배금 포함 여부가 같은 기준)이 있으면 그것을 씀
