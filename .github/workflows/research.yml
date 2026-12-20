@@ -1,0 +1,65 @@
+name: 기업 프로필과 지배구조
+
+# 매일 07:00 이후 crom.yml의 kick 작업이 한 번 실행함 (손으로도 실행 가능)
+# 1) 지배구조 (DART 정형 API)  2) 전체 재무제표 (DART)  3) 기업 프로필 (한국IR협의회 리포트, DART 사업보고서 + Claude API)
+on:
+  workflow_dispatch:
+    inputs:
+      ir_max:
+        description: 이번 실행에서 새로 작성할 최대 종목 수
+        default: "150"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: 지배구조
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          GOV_BUDGET: "4000"
+        run: python fetch_gov.py
+      - name: 전체 재무제표
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          STMT_BUDGET: "7000"
+        run: python fetch_stmt.py
+      - name: 중간 저장
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add screener_cache/gov.json screener_cache/stmt_*.json || true
+          git diff --cached --quiet || { git commit -qm "research: governance and statements"; for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && break; sleep 7; done; }
+      - name: 기업 프로필
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IR_MAX: ${{ inputs.ir_max || '150' }}
+        run: python fetch_ir.py
+      - name: 커밋 & 푸시
+        if: always()
+        run: |
+          git add screener_cache/profiles screener_cache/ir_state.json || true
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -qm "research: company profiles"
+            for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && break; sleep 7; done
+          fi
+      - name: 종목 페이지 다시 만들기
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run i18n.yml -R "${{ github.repository }}" || true

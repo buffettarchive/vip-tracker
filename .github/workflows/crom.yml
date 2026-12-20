@@ -117,6 +117,11 @@ jobs:
             LASTX=$(gh api "repos/$R/actions/workflows/extras.yml/runs?per_page=5" -q '.workflow_runs[0].created_at' 2>/dev/null)
             if [ -z "$LASTX" ] || [ "$(TZ=Asia/Seoul date -d "$LASTX" +%F)" != "$TODAY" ]; then gh workflow run extras.yml -R "$R" && echo "리포트, 공시 목록 실행"; fi
           fi
-          # 4) 매시 33분 이후: 환율
+          # 4) 매일 07:00 이후 한 번: 지배구조, 재무제표, 기업 프로필
+          if [ $((H*60+M)) -ge 420 ]; then
+            LASTR=$(gh api "repos/$R/actions/workflows/research.yml/runs?per_page=5" -q '.workflow_runs[0].created_at' 2>/dev/null)
+            if [ -z "$LASTR" ] || [ "$(TZ=Asia/Seoul date -d "$LASTR" +%F)" != "$TODAY" ]; then gh workflow run research.yml -R "$R" && echo "기업 프로필 실행"; fi
+          fi
+          # 5) 매시 33분 이후: 환율
           if [ "$M" -ge 33 ] && [ "$(ago market.yml '.')" -ge 45 ]; then gh workflow run market.yml -R "$R" && echo "환율 갱신 실행"; fi
           exit 0
