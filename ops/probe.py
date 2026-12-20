@@ -1,41 +1,27 @@
-"""ops/probe.py - 외부 자료 형식 점검용 (GitHub Actions에서 실행해 로그로 확인)"""
-import os, re, io, zipfile, requests, datetime as dt
+"""ops/probe.py - 외부 자료 형식 점검용"""
+import re, json, requests
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
-def show(name, url, n=2500, find="<table", **kw):
+def show(name, url, n=1500):
     try:
-        r = requests.get(url, headers=UA, timeout=25, **kw)
+        r = requests.get(url, headers=UA, timeout=15)
         print(f"\n===== {name} {r.status_code} {r.headers.get('content-type')} len={len(r.content)} url={r.url}")
-        enc = r.encoding
-        m = re.search(rb'charset=["\']?([\w-]+)', r.content[:3000])
-        if m: enc = m.group(1).decode()
-        txt = r.content.decode(enc or "utf-8", "replace")
-        body = re.sub(r"\s+", " ", txt)
-        i = max(0, body.find(find)) if find else 0
-        print(body[i:i + n])
-        return txt
+        print(re.sub(r"\s+", " ", r.text)[:n])
+        return r
     except Exception as e:
         print(f"\n===== {name} ERROR {e}")
-        return ""
-t = show("kirs home", "https://kirs.or.kr/", 3000, find="")
-for h in sorted(set(re.findall(r'href="([^"]+)"', t or "")))[:120]: print("  link", h)
-show("kirs research", "https://kirs.or.kr/research/research.html", 4000, find="")
-show("kirs research2", "https://kirs.or.kr/research/research01.html", 4000, find="")
-show("naver m research api", "https://m.stock.naver.com/front-api/research/list?category=company&pageSize=20&page=1", 3000, find="")
-show("naver research company list", "https://finance.naver.com/research/company_list.naver", 3000, find="IR")
-key = os.environ.get("DART_API_KEY", "")
-for ep in ["hyslrSttus", "mrhlSttus", "tesstkAcqsDspsSttus", "exctvSttus", "otrCprInvstmntSttus"]:
-    r = requests.get(f"https://opendart.fss.or.kr/api/{ep}.json", params={"crtfc_key": key, "corp_code": "00126380", "bsns_year": "2026", "reprt_code": "11014"}, timeout=20).json()
-    print(f"\n===== dart {ep}", r.get("status"), r.get("message"), len(r.get("list") or []))
-    for x in (r.get("list") or [])[:6]: print(x)
-# 사업보고서 원문 (2025 사업보고서) 섹션 구조
-r = requests.get("https://opendart.fss.or.kr/api/list.json", params={"crtfc_key": key, "corp_code": "00126380", "bgn_de": "20260101", "pblntf_detail_ty": "A001", "page_count": 5}, timeout=20).json()
-print("\n===== annual list", [(x["report_nm"], x["rcept_no"]) for x in r.get("list") or []])
-if r.get("list"):
-    z = requests.get("https://opendart.fss.or.kr/api/document.xml", params={"crtfc_key": key, "rcept_no": r["list"][0]["rcept_no"]}, timeout=60).content
-    try:
-        zf = zipfile.ZipFile(io.BytesIO(z)); print("files", [(n.filename, n.file_size) for n in zf.infolist()])
-        x = zf.read(zf.infolist()[0]).decode("utf-8", "replace")
-        for m in re.finditer(r"<TITLE[^>]*>(.*?)</TITLE>", x): print("  title", m.group(1)[:80])
-        i = x.find("사업의 개요"); print(re.sub(r"<[^>]+>", " ", x[i:i + 3000])[:1500])
-    except Exception as e:
-        print("zip err", e, z[:300])
+B = "https://m.stock.naver.com/front-api/research"
+show("list brokerCode", f"{B}/list?category=company&pageSize=5&page=1&brokerCode=74")
+show("list broker", f"{B}/list?category=company&pageSize=5&page=1&broker=74")
+show("list keyword", f"{B}/list?category=company&pageSize=5&page=1&keyword=%ED%95%9C%EA%B5%ADIR%ED%98%91%EC%9D%98%ED%9A%8C")
+show("brokers", f"{B}/brokers")
+show("broker list", f"{B}/broker/list")
+for u in [f"{B}/detail?researchId=98855", f"{B}/company/98855", f"{B}/98855", f"{B}/detail?category=company&researchId=98855", "https://m.stock.naver.com/research/company/98855"]:
+    r = show("detail " + u, u, 1200)
+    if r is not None:
+        print("  pdf links:", set(re.findall(r'https?://[^"\'\s]+\.pdf', r.text))[:5] if False else list(set(re.findall(r'https?://[^"\'\s\\]+\.pdf', r.text)))[:5])
+r = show("stock.naver research page", "https://stock.naver.com/research/company", 300)
+if r is not None:
+    for m in sorted(set(re.findall(r'"(/[a-z\-/]*api[^"]{0,120})"', r.text)))[:60]: print("  api", m)
+    for m in sorted(set(re.findall(r'(https://[a-z\.]*naver\.com/[^"\']*research[^"\']{0,100})', r.text)))[:40]: print("  url", m)
+    print("  broker names:", sorted(set(re.findall(r'brokerName\\?":\\?"([^"\\]+)', r.text)))[:50])
+    print("  broker codes:", sorted(set(re.findall(r'brokerCode\\?":\\?"?(\w+)', r.text)))[:80])
