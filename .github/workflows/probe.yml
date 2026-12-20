@@ -1,0 +1,19 @@
+name: 외부 자료 점검
+on:
+  workflow_dispatch: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /ops
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python ops/probe.py
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
