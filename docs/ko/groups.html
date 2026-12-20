@@ -229,7 +229,7 @@ table.gt .up{color:#34c062} table.gt .dn{color:#fb5057}
       g.n++; g.mc += r.mcap; g.usd += r.mcap_usd || 0; g.vol += r.vol || 0; g.av += r.avgvol || 0;
       function add(name, num, den){ if (num == null || den == null || isNaN(num) || isNaN(den)) return; var a = g.s[name] = g.s[name] || [0, 0]; a[0] += num; a[1] += den; }
       function wt(f, lim){ var v = r[f]; if (v == null || isNaN(v) || (lim && Math.abs(v) > lim)) return; var a = g.w[f] = g.w[f] || [0, 0]; a[0] += v * r.mcap; a[1] += r.mcap; }
-      add("pe", r.mcap, r.ni); add("ps", r.mcap, r.sales); add("pb", r.mcap, r.eq); add("roe", r.ni, r.eq);
+      if (r.ni > 0) add("pe", r.mcap, r.ni);   // P/E over profitable companies, so a few large losses do not blow the ratio up add("ps", r.mcap, r.sales); add("pb", r.mcap, r.eq); add("roe", r.ni, r.eq);
       add("om", r.op, r.sales); add("nm", r.ni, r.sales);
       if (r.gm != null && r.sales) add("gm", r.gm * r.sales / 100, r.sales);
       if (r.pc > 0) add("pc", r.mcap, r.mcap / r.pc);

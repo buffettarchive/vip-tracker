@@ -124,8 +124,12 @@ def main():
         check("groups: map", count("#gmap") == 1 and not errs)
         open_("/insider.html", 2500)
         check("insider: rows", count("#tbl tbody tr") >= 20 and not errs)
-        pg.click("#b2"); pg.wait_for_timeout(400)
+        pg.click("#views a:nth-child(2)"); pg.wait_for_timeout(1500)
         check("insider: top week view", count("#tbl tbody tr") >= 1 and "v=top" in pg.url)
+        open_("/insider.html?tab=managers", 2000)
+        check("insider: managers tab", count("#tbl tbody tr") >= 10 and not errs)
+        open_("/insider.html?tab=buybacks", 2000)
+        check("insider: buybacks tab", count("#tbl tbody tr") >= 10 and not errs)
 
         # Stock page
         open_("/stock/005930/", 3000)
