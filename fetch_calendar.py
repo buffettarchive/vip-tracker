@@ -222,6 +222,34 @@ def parse_record(x):
     return None
 
 
+def parse_ir(x):
+    """기업설명회(IR) 개최: 행사일, 시작 시각, 방법, 실적 발표 여부"""
+    for tb in re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I):
+        g = grid(tb)
+        if not any("일시" in tight(r[0]) for r in g if r):
+            continue
+        day = tm = None
+        for r in g:
+            if r and "일시" in tight(r[0]):
+                txt = " ".join(clean(c) for c in r[2:])
+                d = re.search(r"(20\d{2})[-.](\d{2})[-.](\d{2})", txt)
+                t = re.search(r"\b(\d{1,2})[:.](\d{2})\b", re.sub(r"(20\d{2})[-.](\d{2})[-.](\d{2})", "", txt))
+                if d and not day:
+                    day = f"{d.group(1)}-{d.group(2)}-{d.group(3)}"
+                if t and not tm and int(t.group(1)) < 24:
+                    tm = f"{int(t.group(1)):02d}:{t.group(2)}"
+        if not day:
+            continue
+        val = lambda key: " ".join(clean(r[2]) for r in g if len(r) > 2 and key in tight(r[0]))
+        method, purpose, body = val("실시방법"), val("실시목적"), val("주요내용")
+        allt = tight(method + purpose + body)
+        kind = ("call" if re.search(r"컨퍼런스콜|conferencecall|컨콜", allt, re.I) else "ndr" if re.search(r"NDR|Non-?Deal", method + purpose, re.I)
+                else "conf" if re.search(r"컨퍼런스|Conference|IRDay|Corporate ?Day|포럼|Forum", method, re.I) else "meet")
+        return {"day": day, "time": tm, "earn": 1 if re.search(r"실적|결산|분기", allt) else 0, "kind": kind,
+                "online": 1 if re.search(r"온라인|웹캐스트|webcast|유튜브|Zoom", allt, re.I) else 0}
+    return None
+
+
 def recent_list(days=7):
     """DART 최근 days일 거래소 공시(I)와 주요사항(B) 중 실적, 배당 공시: (날짜, 접수번호, 이름, 종목코드)"""
     out = []
@@ -247,6 +275,8 @@ def kind_of(nm):
         return "div"
     if "배당을위한주주명부폐쇄" in t or ("기준일" in t and "배당" in t):
         return "rec"
+    if "기업설명회" in t:
+        return "ir"
     return None
 
 
@@ -283,13 +313,13 @@ def main():
             docs[no] = {"bad": 1}
             continue
         k = kind_of(nm)
-        p = parse_earnings(x) if k == "earn" else parse_dividend(x) if k == "div" else parse_record(x)
+        p = parse_earnings(x) if k == "earn" else parse_dividend(x) if k == "div" else parse_ir(x) if k == "ir" else parse_record(x)
         docs[no] = {"k": k, "p": p, "v": 2, "meta": [d, no, nm, t]} if p else {"k": k, "bad": 1, "v": 2}
     os.makedirs("screener_cache", exist_ok=True)
     keep = set(items) | {k for k, v in docs.items() if v.get("k") and not v.get("bad")}
     json.dump({k: v for k, v in docs.items() if k in keep}, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     # 출력
-    earn, div, rec = [], [], []
+    earn, div, rec, ir = [], [], [], []
     for no, (d, _, nm, t) in items.items():
         v = docs.get(no) or {}
         p = v.get("p")
@@ -303,6 +333,8 @@ def main():
         elif v["k"] == "div" and p.get("cash"):
             iso = lambda s: f"{s[:4]}-{s[4:6]}-{s[6:8]}" if s else None
             div.append([day, t, p.get("kind"), p.get("dps"), p.get("yld"), iso(p.get("rec")), iso(p.get("pay")), no])
+        elif v["k"] == "ir":
+            ir.append([p["day"], t, p.get("time"), p.get("earn"), p.get("kind"), p.get("online"), day, no])
         elif v["k"] == "rec" and p.get("div") and p.get("rec"):
             rec.append([day, t, p.get("kind"), f"{p['rec'][:4]}-{p['rec'][4:6]}-{p['rec'][6:8]}", no])
     # 같은 회사, 같은 기간 실적이 연결과 별도로 둘 다 있으면 연결만
@@ -318,9 +350,10 @@ def main():
     out = {"updated": dt.datetime.now(KST).isoformat(timespec="minutes"),
            "earn_fields": ["date", "t", "period", "basis", "rev", "rev_prev", "rev_yoy", "rev_turn", "op", "op_prev", "op_yoy", "op_turn", "ni", "ni_prev", "ni_yoy", "ni_turn", "rcept"],
            "div_fields": ["date", "t", "kind", "dps", "yield", "record", "pay", "rcept"], "rec_fields": ["date", "t", "kind", "record", "rcept"],
-           "earnings": earn2, "dividends": div, "records": rec}
+           "ir_fields": ["event_date", "t", "time", "earnings", "kind", "online", "filed", "rcept"],
+           "earnings": earn2, "dividends": div, "records": rec, "ir": sorted(ir, key=lambda r: (r[0], r[2] or ""))}
     json.dump(out, open("docs/calendar.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    log(f"실적 {len(earn2)}건, 배당 {len(div)}건, 기준일 {len(rec)}건, 남은 본문 {max(0, len(todo) - (CALLS[0]))}건 이상, DART 호출 {CALLS[0]}건")
+    log(f"실적 {len(earn2)}건, 배당 {len(div)}건, 기준일 {len(rec)}건, IR {len(ir)}건, 남은 본문 {max(0, len(todo) - (CALLS[0]))}건 이상, DART 호출 {CALLS[0]}건")
 
 
 if __name__ == "__main__":

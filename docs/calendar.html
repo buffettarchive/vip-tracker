@@ -171,8 +171,8 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
 
   if (view === "earnings"){
     Promise.all([j("calendar.json"), names()]).then(function(r){
-      var C = r[0], N = r[1], L = C.earnings || [];
-      var counts = {}; L.forEach(function(x){ counts[x[0]] = (counts[x[0]] || 0) + 1; });
+      var C = r[0], N = r[1], L = C.earnings || [], IR = C.ir || [];
+      var counts = {}; L.forEach(function(x){ counts[x[0]] = (counts[x[0]] || 0) + 1; }); IR.forEach(function(x){ counts[x[0]] = (counts[x[0]] || 0) + 1; });
       dayBoxes(counts);
       var list = L.filter(function(x){ return x[0] === day; }).sort(function(a, b){ return ((N[b[1]] || {}).mcap || 0) - ((N[a[1]] || {}).mcap || 0); });
       var cols = '<colgroup><col style="width:6%"><col style="width:17%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:7%"><col></colgroup>';
@@ -182,10 +182,19 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
           + '<td class="r">' + (n.mcap_usd ? "$" + bn(n.mcap_usd) : "-") + '</td><td class="r">\u20a9' + bn(x[4]) + '</td><td class="r">' + yoy(x[6], x[7]) + '</td><td class="r">\u20a9' + bn(x[8]) + '</td><td class="r">' + yoy(x[10], x[11]) + '</td><td class="r">\u20a9' + bn(x[12]) + '</td><td class="r">' + yoy(x[14], x[15]) + '</td>'
           + '<td class="r">' + (n.chg != null ? '<span class="' + cls(n.chg) + '">' + n.chg.toFixed(2) + '%</span>' : "-") + '</td><td class="r"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + x[16] + '" target="_blank" rel="noopener">' + T("Filing", "원문") + '</a></td></tr>'; }).join("")
         || '<tr class="none"><td colspan="12">' + T("No preliminary earnings filed on this day.", "이날 제출된 잠정실적 공시가 없습니다.") + '</td></tr>';
-      $("#out").innerHTML = '<table class="ct">' + cols + head + '<tbody>' + body + '</tbody></table>';
+      // IR events of the day: earnings calls first, then by market cap
+      var KIND = {call: T("Conference call", "컨퍼런스콜"), ndr: T("Non-deal roadshow", "NDR"), conf: T("Investor conference", "투자 콘퍼런스"), meet: T("Investor meeting", "기업설명회")};
+      var irs = IR.filter(function(x){ return x[0] === day; }).sort(function(a, b){ return (b[3] - a[3]) || (((N[b[1]] || {}).mcap || 0) - ((N[a[1]] || {}).mcap || 0)); });
+      var ircols = '<colgroup><col style="width:6%"><col style="width:23%"><col style="width:9%"><col style="width:26%"><col style="width:10%"><col style="width:9%"><col style="width:9%"><col></colgroup>';
+      var irhead = '<thead><tr><th>' + T("Ticker", "종목") + '</th><th>' + T("Company", "회사") + '</th><th>' + T("Time", "시각") + '</th><th>' + T("Event", "행사") + '</th><th class="r">' + T("Market Cap", "시가총액") + '</th><th class="r">' + T("Perf Week", "1주 수익률") + '</th><th class="c">' + T("Online", "온라인") + '</th><th class="r">DART</th></tr></thead>';
+      var irbody = irs.map(function(x){ var n = N[x[1]] || {}, h = x[2] ? +x[2].slice(0, 2) : null;
+        return '<tr><td class="tk"><a href="/stock/' + x[1] + '/">' + x[1] + '</a></td><td>' + E(KO ? (n.ko || n.name || "") : (n.name || n.ko || "")) + '</td><td>' + (x[2] ? ((h % 12 || 12) + ":" + x[2].slice(3) + " " + (h < 12 ? "AM" : "PM")) : "-") + '</td><td>' + (x[3] ? '<b>' + T("Earnings call", "실적 발표") + '</b>' + (x[4] === "call" ? "" : ", " + KIND[x[4]]) : KIND[x[4]] || "-") + '</td>'
+          + '<td class="r">' + (n.mcap_usd ? "$" + bn(n.mcap_usd) : "-") + '</td><td class="r">' + (n.pw != null ? '<span class="' + cls(n.pw) + '">' + n.pw.toFixed(2) + '%</span>' : "-") + '</td><td class="c">' + (x[5] ? T("Yes", "예") : "") + '</td><td class="r"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + x[7] + '" target="_blank" rel="noopener">' + T("Filing", "원문") + '</a></td></tr>'; }).join("");
+      $("#out").innerHTML = '<table class="ct">' + cols + head + '<tbody>' + body + '</tbody></table>'
+        + (irs.length ? '<h2 style="margin:22px 0 6px;font-size:16px;line-height:24px;font-weight:600;color:#f3f3f5">' + T("Earnings Calls and Investor Meetings", "실적 발표회와 기업설명회") + '</h2><table class="ct">' + ircols + irhead + '<tbody>' + irbody + '</tbody></table>' : '');
       $("#tools").innerHTML = '<button type="button" id="exp">' + T("Export", "내보내기") + '</button>';
       $("#exp").onclick = function(){ exportCsv(["date","ticker","company","period","revenue_krw","revenue_yoy_pct","op_income_krw","op_income_yoy_pct","net_income_krw","net_income_yoy_pct","dart"], list.map(function(x){ var n = N[x[1]] || {}; return [x[0], x[1], n.name || "", x[2], x[4], x[6], x[8], x[10], x[12], x[14], x[16]]; }), "korea-earnings-" + day + ".csv"); };
-      $("#note").textContent = T("Korean companies do not publish earnings dates in advance; this calendar lists preliminary results on the day they were filed on DART, with figures for the quarter as filed. Consolidated figures when both are filed. Net income attributable to owners of the parent where reported.", "한국 기업은 실적 발표일을 미리 공지하지 않는 경우가 많아, DART에 영업(잠정)실적 공시가 제출된 날짜로 보여 줍니다. 연결과 별도가 모두 있으면 연결 기준, 순이익은 지배주주 순이익을 우선합니다.");
+      $("#note").textContent = T("Korean companies rarely announce earnings dates in advance. This calendar lists preliminary results on the day they were filed on DART, with figures for the period as filed (consolidated when both are filed; net income attributable to owners of the parent where reported), and investor meetings announced on DART, including scheduled earnings calls.", "한국 기업은 실적 발표일을 미리 알리지 않는 경우가 많아, DART에 잠정실적 공시가 제출된 날짜로 보여 줍니다(연결과 별도가 모두 있으면 연결 기준, 순이익은 지배주주 순이익 우선). DART에 공시된 기업설명회와 예정된 실적 발표회도 함께 보여 줍니다.");
     }).catch(function(){ dayBoxes({}); $("#out").innerHTML = '<table class="ct"><tbody><tr class="none"><td>' + T("The earnings calendar is loading with the next update.", "다음 갱신 때 불러옵니다.") + '</td></tr></tbody></table>'; });
   }
 
