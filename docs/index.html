@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=1" />
+<link rel="stylesheet" href="fv.css?v=2" />
 <style>
 .charts{display:flex;justify-content:center;gap:94px;margin-top:2px}
 .ixc{flex:none;width:334px;height:184px;border:.67px solid var(--line);border-radius:6px;overflow:hidden}
@@ -122,8 +122,8 @@ table.nws td .src{color:var(--mut);margin-left:6px}
 </footer>
 <!--/fv:foot-->
 
-<script src="fv.js?v=1"></script>
-<script src="fvmap.js?v=1"></script>
+<script src="fv.js?v=2"></script>
+<script src="fvmap.js?v=2"></script>
 <script>
 (function(){
   var F = window.FV, KO = F.KO, T = F.T, E = F.esc;
@@ -292,16 +292,21 @@ table.nws td .src{color:var(--mut);margin-left:6px}
     if (tr && !e.target.closest("a")) location.href = tr.getAttribute("data-href");
   });
 
-  /* Headlines: Korean stock market news from Google News through the relay */
-  fetch(WORKER + "/news?q=" + encodeURIComponent("KOSPI")).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
-    var it = (j && j.items) || []; if (!it.length) return;
-    var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-    document.getElementById("hl").innerHTML = '<thead><tr><th colspan="2">' + T("Headlines", "주요 뉴스") + '</th></tr></thead><tbody>' + it.slice(0, 8).map(function(x){
-      var d = new Date((x.d + 9 * 3600) * 1000), iso = d.toISOString().slice(0, 10), hm = ("0" + (d.getUTCHours() % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + (d.getUTCHours() < 12 ? "AM" : "PM");
-      return '<tr><td class="tm">' + (iso === today ? hm : MON[d.getUTCMonth()] + "-" + ("0" + d.getUTCDate()).slice(-2)) + '</td><td class="ell"><a href="' + E(x.u) + '" target="_blank" rel="noopener nofollow">' + E(x.t) + '</a><span class="src">(' + E(x.s) + ')</span></td></tr>';
-    }).join("") + '</tbody>';
-    document.getElementById("hlRow").hidden = false;
-  }).catch(function(){});
+  /* Headlines: Naver Finance news for the largest KOSPI companies, merged and sorted by time */
+  function headlines(top){
+    Promise.all(top.map(function(r){ return fetch(WORKER + "/news?s=" + r.t + "&l=" + (KO ? "ko" : "en")).then(function(q){ return q.ok ? q.json() : {items: []}; }).catch(function(){ return {items: []}; }); })).then(function(rs){
+      var seen = {}, it = [];
+      rs.forEach(function(j){ ((j && j.items) || []).forEach(function(x){ if (!seen[x.u]){ seen[x.u] = 1; it.push(x); } }); });
+      if (!it.length) return;
+      it.sort(function(a, b){ return (b.d || 0) - (a.d || 0); });
+      var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+      document.getElementById("hl").innerHTML = '<thead><tr><th colspan="2">' + T("Headlines", "주요 뉴스") + '</th></tr></thead><tbody>' + it.slice(0, 8).map(function(x){
+        var d = new Date(((x.d || 0) + 9 * 3600) * 1000), iso = d.toISOString().slice(0, 10), hm = ("0" + (d.getUTCHours() % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + (d.getUTCHours() < 12 ? "AM" : "PM");
+        return '<tr><td class="tm">' + (iso === today ? hm : MON[d.getUTCMonth()] + "-" + ("0" + d.getUTCDate()).slice(-2)) + '</td><td class="ell"><a href="' + E(x.u) + '" target="_blank" rel="noopener nofollow" title="' + E(x.ko || "") + '">' + E(x.t) + '</a><span class="src">(' + E(F.org(x.s)) + ')</span></td></tr>';
+      }).join("") + '</tbody>';
+      document.getElementById("hlRow").hidden = false;
+    });
+  }
 
   var hm = new FVMap.Heatmap(document.getElementById("hm"), {label: 14});
   j("market.json").then(function(M){ mkt(M); charts(M); }).catch(function(){ charts(null); });
@@ -326,6 +331,7 @@ table.nws td .src{color:var(--mut);margin-left:6px}
     document.getElementById("mapT").textContent = T("KOSPI - 1-Day Performance", "코스피 1일 등락");
     document.getElementById("fullmap").textContent = T("Full map", "전체 지도");
     hm.set(ks);
+    headlines(ks.slice(0, 5));
     window.addEventListener("resize", function(){ hm.layout(); hm.paint(); });
   });
 

@@ -78,5 +78,20 @@
     });
   }
 
-  window.FV = { KO: KO, T: T, esc: esc, vol: vol, pct: pct, spct: spct, price: price, cls: cls, stock: stock, kst: kst };
+  // English names of Korean brokers and newspapers (Naver Finance shows them in Korean)
+  var ORG = {"키움증권":"Kiwoom Securities","미래에셋증권":"Mirae Asset Securities","삼성증권":"Samsung Securities","NH투자증권":"NH Investment & Securities","한국투자증권":"Korea Investment & Securities",
+    "KB증권":"KB Securities","신한투자증권":"Shinhan Securities","하나증권":"Hana Securities","대신증권":"Daishin Securities","메리츠증권":"Meritz Securities","유안타증권":"Yuanta Securities Korea",
+    "교보증권":"Kyobo Securities","하이투자증권":"Hi Investment & Securities","LS증권":"LS Securities","이베스트투자증권":"eBest Investment & Securities","유진투자증권":"Eugene Investment & Securities",
+    "DB금융투자":"DB Financial Investment","DB증권":"DB Securities","IBK투자증권":"IBK Securities","한화투자증권":"Hanwha Investment & Securities","SK증권":"SK Securities","현대차증권":"Hyundai Motor Securities",
+    "신영증권":"Shinyoung Securities","BNK투자증권":"BNK Securities","상상인증권":"Sangsangin Securities","부국증권":"Bookook Securities","다올투자증권":"Daol Investment & Securities",
+    "케이프투자증권":"Cape Investment & Securities","iM증권":"iM Securities","한양증권":"Hanyang Securities","리딩투자증권":"Leading Investment & Securities","흥국증권":"Heungkuk Securities",
+    "한국IR협의회":"Korea IR Service","한국경제":"Korea Economic Daily","매일경제":"Maeil Business Newspaper","연합뉴스":"Yonhap News","연합인포맥스":"Yonhap Infomax","머니투데이":"Money Today",
+    "이데일리":"eDaily","서울경제":"Seoul Economic Daily","파이낸셜뉴스":"Financial News","헤럴드경제":"Herald Business","아시아경제":"Asia Economy","조선비즈":"Chosun Biz","뉴스1":"News1",
+    "뉴시스":"Newsis","한국경제TV":"Korea Economic TV","머니S":"Money S","비즈니스워치":"Business Watch","디지털타임스":"Digital Times","전자신문":"Electronic Times","매경이코노미":"Maekyung Economy",
+    "조선일보":"Chosun Ilbo","중앙일보":"JoongAng Ilbo","동아일보":"Dong-A Ilbo","한겨레":"Hankyoreh","경향신문":"Kyunghyang Shinmun","이투데이":"Etoday","데일리안":"Dailian","블로터":"Bloter",
+    "더벨":"The Bell","아이뉴스24":"iNews24","지디넷코리아":"ZDNet Korea","아주경제":"Aju Business Daily","노컷뉴스":"Nocut News","한국일보":"Hankook Ilbo","국민일보":"Kukmin Ilbo",
+    "세계일보":"Segye Ilbo","서울신문":"Seoul Shinmun","문화일보":"Munhwa Ilbo","채널A":"Channel A","TV조선":"TV Chosun","이코노미스트":"Economist Korea","더구루":"The Guru","인베스트조선":"Invest Chosun"};
+  function org(n){ n = String(n || "").trim(); return KO ? n : ORG[n] || ORG[n.replace(/\s+/g, "")] || n; }
+
+  window.FV = { org: org, KO: KO, T: T, esc: esc, vol: vol, pct: pct, spct: spct, price: price, cls: cls, stock: stock, kst: kst };
 })();

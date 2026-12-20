@@ -19,7 +19,8 @@
     var FL = j.meta.fields, rows = j.rows.map(function(a){ var o = {}; FL.forEach(function(k, i){ o[k] = a[i]; }); return o; }), m = j.meta;
     var me = rows.filter(function(r){ return r.t === T; })[0];
     peers(rows);
-    if (!me){ $("chg").textContent = "No recent price"; return; }
+    if (!me){ $("chg").textContent = "No recent price"; analyst(); return; }
+    PX = me.price; analyst();
     var diff = me.prev != null ? me.price - me.prev : null;
     $("price").textContent = num(me.price);
     $("chg").innerHTML = '<span class="' + cls(me.chg) + '">' + (diff != null ? (diff > 0 ? "+" : "") + num(diff) + " (" + num(me.chg, 2) + "%)" : num(me.chg, 2) + "%") + "</span>";
@@ -43,40 +44,38 @@
       pw: pc(me.pw), pm: pc(me.pm), pq: pc(me.pq), ph: pc(me.ph), py: pc(me.py), pytd: pc(me.pytd)
     };
     [].forEach.call(document.querySelectorAll(".snap td[data-k]"), function(td){ var k = td.getAttribute("data-k"); if (V[k] != null) td.innerHTML = V[k]; });
-  }).catch(function(){});
+  }).catch(function(){ analyst(); });
 
-  /* Analyst ratings (Yahoo Finance) and news headlines (Google News), both through the site's Cloudflare relay */
-  var RELAY = "https://dart-pdf.harold08.workers.dev";
-  var NOW_PRICE = null;
-  fetch(RELAY + "/analyst?s=" + encodeURIComponent(B.sym)).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(a){
-    if (!a || !a.n) return;
-    var el = $("analyst"), up = a.tmean && a.price ? (a.tmean / a.price - 1) * 100 : null, t0 = (a.trend || [])[0] || {};
-    var buy = (t0.sb || 0) + (t0.b || 0), hold = t0.h || 0, sell = (t0.s || 0) + (t0.ss || 0), tot = buy + hold + sell || 1;
-    var KEY = {strong_buy: "Strong Buy", buy: "Buy", hold: "Hold", underperform: "Underperform", sell: "Sell"};
-    var h = '<div class="sum"><div>Consensus<b class="' + (/buy/.test(a.key) ? "up" : /sell|under/.test(a.key) ? "dn" : "") + '">' + (KEY[a.key] || "-") + '</b></div>' +
-      '<div>Avg. Price Target<b>' + (a.tmean ? "\u20a9" + num(a.tmean) : "-") + '</b></div>' +
-      '<div>Implied Upside<b class="' + cls(up) + '">' + (up != null ? (up > 0 ? "+" : "") + num(up, 1) + "%" : "-") + '</b></div>' +
-      '<div>Target Range<b>' + (a.tlow && a.thigh ? num(a.tlow) + " - " + num(a.thigh) : "-") + '</b></div>' +
-      '<div>Analysts<b>' + a.n + '</b></div>' +
-      (t0.p ? '<div>Rating Distribution<span class="dist"><i style="width:' + buy / tot * 100 + '%;background:#34c062"></i><i style="width:' + hold / tot * 100 + '%;background:#a3a8b9"></i><i style="width:' + sell / tot * 100 + '%;background:#fb5057"></i></span><small>' + buy + ' Buy, ' + hold + ' Hold, ' + sell + ' Sell</small></div>' : '') + '</div>';
-    if (a.hist && a.hist.length){
-      h += '<table class="st bd"><thead><tr><th>Date</th><th>Action</th><th>Analyst</th><th>Rating Change</th></tr></thead><tbody>' + a.hist.slice(0, 10).map(function(x){
-        var d = new Date(x.d * 1000), act = x.a === "up" ? '<span class="act up">Upgrade</span>' : x.a === "down" ? '<span class="act dn">Downgrade</span>' : '<span class="act nt">' + (x.a === "init" ? "Initiated" : "Reiterated") + '</span>';
-        return '<tr><td>' + MON[d.getUTCMonth()] + " " + ("0" + d.getUTCDate()).slice(-2) + ", " + d.getUTCFullYear() + '</td><td>' + act + '</td><td>' + F.esc(x.f) + '</td><td>' + (x.fr ? F.esc(x.fr) + " &rarr; " : "") + F.esc(x.to) + '</td></tr>';
-      }).join("") + '</tbody></table>';
-    }
-    el.innerHTML = '<table class="st bd"><thead><tr><th>Analyst Ratings (Yahoo Finance)</th></tr></thead></table>' + h;
-    el.hidden = false;
-  }).catch(function(){});
-  if (B.en) fetch(RELAY + "/news?q=" + encodeURIComponent(FVshort(B.en))).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+  /* Analyst consensus, broker reports and news headlines from Naver Finance, through the site's Cloudflare relay.
+     Headlines and report titles are machine translated on the English pages when the relay has a translation key. */
+  var RELAY = "https://dart-pdf.harold08.workers.dev", L = F.KO ? "ko" : "en", PX = null;
+  function stamp(ep){ var d = new Date((ep + 9 * 3600) * 1000); return MON[d.getUTCMonth()] + "-" + ("0" + d.getUTCDate()).slice(-2) + "-" + String(d.getUTCFullYear()).slice(2); }
+  function clock(ep){ var d = new Date((ep + 9 * 3600) * 1000); return ("0" + (d.getUTCHours() % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + (d.getUTCHours() < 12 ? "AM" : "PM"); }
+  function rating(m){ return m == null ? "-" : m >= 4.5 ? "Strong Buy" : m >= 3.5 ? "Buy" : m >= 2.5 ? "Hold" : m >= 1.5 ? "Underperform" : "Sell"; }
+  function analyst(){
+    fetch(RELAY + "/analyst?s=" + T + "&l=" + L).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(a){
+      if (!a || (a.tmean == null && !(a.reps && a.reps.length))) return;
+      var up = a.tmean && PX ? (a.tmean / PX - 1) * 100 : null, h = '<table class="st bd"><thead><tr><th>Analyst Consensus (Naver Finance)</th></tr></thead></table>';
+      h += '<div class="sum"><div>Consensus<b class="' + (a.rmean >= 3.5 ? "up" : a.rmean != null && a.rmean < 2.5 ? "dn" : "") + '">' + rating(a.rmean) + '</b></div>' +
+        '<div>Avg. Rating<b>' + (a.rmean != null ? num(a.rmean, 2) + " / 5" : "-") + '</b></div>' +
+        '<div>Avg. Price Target<b>' + (a.tmean ? "\u20a9" + num(a.tmean) : "-") + '</b></div>' +
+        '<div>Implied Upside<b class="' + cls(up) + '">' + (up != null ? (up > 0 ? "+" : "") + num(up, 1) + "%" : "-") + '</b></div></div>';
+      if (a.reps && a.reps.length){
+        h += '<table class="st bd"><thead><tr><th style="width:110px">Date</th><th style="width:200px">Broker</th><th>Report</th></tr></thead><tbody>' + a.reps.slice(0, 10).map(function(x){
+          return '<tr><td>' + (x.d ? stamp(x.d) : "-") + '</td><td>' + F.esc(F.org(x.f)) + '</td><td class="ell">' + (x.u ? '<a href="' + F.esc(x.u) + '" target="_blank" rel="noopener nofollow" title="' + F.esc(x.ko) + '">' + F.esc(x.t) + '</a>' : F.esc(x.t)) + '</td></tr>';
+        }).join("") + '</tbody></table>';
+      }
+      $("analyst").innerHTML = h; $("analyst").hidden = false;
+    }).catch(function(){});
+  }
+  fetch(RELAY + "/news?s=" + T + "&l=" + L).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
     var it = (j && j.items) || []; if (!it.length) return;
-    var last = "", h = it.slice(0, 20).map(function(x){
-      var d = x.d ? new Date((x.d + 9 * 3600) * 1000) : null, day = d ? MON[d.getUTCMonth()] + "-" + ("0" + d.getUTCDate()).slice(-2) + "-" + String(d.getUTCFullYear()).slice(2) : "";
-      var hm = d ? ("0" + (d.getUTCHours() % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + (d.getUTCHours() < 12 ? "AM" : "PM") : "";
-      var tm = day !== last ? day + " " + hm : hm; last = day;
-      return '<tr><td class="tm">' + tm + '</td><td><a href="' + F.esc(x.u) + '" target="_blank" rel="noopener nofollow">' + F.esc(x.t) + '</a><span class="src">(' + F.esc(x.s) + ')</span></td></tr>';
+    var last = "";
+    $("nws").innerHTML = it.slice(0, 20).map(function(x){
+      var day = x.d ? stamp(x.d) : "", tm = x.d ? (day !== last ? day + " " : "") + clock(x.d) : ""; last = day;
+      return '<tr><td class="tm">' + tm + '</td><td><a href="' + F.esc(x.u) + '" target="_blank" rel="noopener nofollow" title="' + F.esc(x.ko || "") + '">' + F.esc(x.t) + '</a><span class="src">(' + F.esc(F.org(x.s)) + ')</span></td></tr>';
     }).join("");
-    $("nws").innerHTML = h; $("news").hidden = false;
+    $("news").hidden = false;
   }).catch(function(){});
 
   function peers(rows){

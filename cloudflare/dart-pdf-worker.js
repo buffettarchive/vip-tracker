@@ -6,8 +6,8 @@
  *
  * 사용: GET https://<worker 주소>/?rcp=접수번호14자리&dcm=문서번호&name=파일이름
  * 차트: GET https://<worker 주소>/chart?s=005930.KS&r=1d|5d|2y|10y  (종목 페이지 주가 차트, Yahoo Finance 시세. 당일 분봉 1분, 일봉 15분 캐시)
- * 뉴스: GET /news?q=영문회사명  (Google News RSS 영문 기사 제목과 링크, 30분 캐시)
- * 애널리스트: GET /analyst?s=005930.KS  (Yahoo Finance 목표주가, 투자의견 분포, 의견 변경 이력, 6시간 캐시)
+ * 뉴스: GET /news?s=005930&l=en|ko  (네이버 증권 종목 뉴스 제목과 링크, 영문은 DEEPL_KEY 비밀값이 있으면 번역, 30분 캐시)
+ * 애널리스트: GET /analyst?s=005930&l=en|ko  (네이버 증권 컨센서스 목표주가와 투자의견, 증권사 리포트 목록, 6시간 캐시)
  * 안전장치: DART 공시 PDF만, 허용된 사이트(koreanstocks.net, 구 buffettarchive.co.kr)에서 온 요청만 처리. 같은 공시는 하루 동안 캐시.
  */
 
@@ -135,53 +135,88 @@ async function cachedJson(key, ttl, origin, ctx, make) {
   return new Response(body, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300", ...cors(origin) } });
 }
 
-// 종목 뉴스: Google News RSS 검색 (영문 기사). 제목, 링크, 언론사, 시각만 전달하고 본문은 가져오지 않음
-async function news(u, origin, ctx) {
-  const q = (u.searchParams.get("q") || "").trim();
-  if (!/^[A-Za-z0-9 .&'\-]{2,60}$/.test(q)) return fail("잘못된 검색어", 400, origin);
-  return cachedJson(`news/${encodeURIComponent(q.toLowerCase())}`, 1800, origin, ctx, async () => {
-    const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent('"' + q + '"')}&hl=en-US&gl=US&ceid=US:en`, { headers: { "User-Agent": UA } });
-    if (!r.ok) return null;
-    const xml = await r.text(), items = [];
-    const dec = x => x.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
-    for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
-      const b = m[1], g = t => { const x = b.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)<\\/${t}>`)); return x ? dec(x[1]) : ""; };
-      const src = g("source"), title = g("title").replace(new RegExp(`\\s+-\\s+${src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), "");
-      const d = Date.parse(g("pubDate"));
-      if (title && g("link")) items.push({ t: title, u: g("link"), s: src, d: isNaN(d) ? null : Math.floor(d / 1000) });
-      if (items.length >= 30) break;
+// ── 네이버 증권 (모바일 API) ───────────────────────────────────────────
+// 응답 형식이 바뀌어도 버티도록 키 이름을 여러 후보로 찾는다. 못 찾으면 빈 결과와 원문 앞부분(raw)을 돌려 점검할 수 있게 함
+const NAVER = "https://m.stock.naver.com";
+const pick = (o, ks) => { for (const k of ks) if (o && o[k] != null && o[k] !== "") return o[k]; return null; };
+function walk(x, f, out = []) {
+  if (Array.isArray(x)) x.forEach(v => walk(v, f, out));
+  else if (x && typeof x === "object") { if (f(x)) out.push(x); Object.values(x).forEach(v => walk(v, f, out)); }
+  return out;
+}
+function kstEpoch(s) {
+  const d = String(s || "").replace(/\D/g, "");
+  if (d.length < 8) return null;
+  const t = Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8), +(d.slice(8, 10) || 0), +(d.slice(10, 12) || 0)) - 9 * 3600e3;
+  return Math.floor(t / 1000);
+}
+async function naverJson(path) {
+  const r = await fetch(NAVER + path, { headers: { "User-Agent": UA, "Referer": NAVER + "/", "Accept": "application/json" } });
+  const text = await r.text();
+  let j = null; try { j = JSON.parse(text); } catch (e) {}
+  return { ok: r.ok, j, raw: text.slice(0, 1500) };
+}
+// 제목 번역 (워커 비밀값 DEEPL_KEY가 있을 때만). 없으면 한국어 원문 그대로
+async function translate(env, texts) {
+  const key = env && env.DEEPL_KEY;
+  if (!key || !texts.length) return null;
+  const host = key.endsWith(":fx") ? "https://api-free.deepl.com" : "https://api.deepl.com";
+  const body = new URLSearchParams(); texts.forEach(t => body.append("text", t)); body.append("source_lang", "KO"); body.append("target_lang", "EN-US");
+  const r = await fetch(host + "/v2/translate", { method: "POST", headers: { "Authorization": "DeepL-Auth-Key " + key }, body });
+  if (!r.ok) return null;
+  const j = await r.json();
+  return (j.translations || []).map(x => x.text);
+}
+
+// 종목 뉴스: 네이버 증권 종목 뉴스 (제목, 언론사, 시각, 네이버 뉴스 링크. 본문은 가져오지 않음)
+async function news(u, origin, ctx, env) {
+  const s = u.searchParams.get("s") || "", lang = u.searchParams.get("l") === "ko" ? "ko" : "en";
+  if (!/^\d{6}$/.test(s)) return fail("잘못된 종목", 400, origin);
+  return cachedJson(`nnews/${s}/${lang}`, 1800, origin, ctx, async () => {
+    const res = await naverJson(`/api/news/stock/${s}?pageSize=20&page=1`);
+    const rows = walk(res.j, o => pick(o, ["title", "tit", "articleTitle"]) && (pick(o, ["articleId", "aid"]) || pick(o, ["linkUrl", "url", "link"])));
+    const seen = new Set(), items = [];
+    for (const o of rows) {
+      const oid = pick(o, ["officeId", "oid", "officeNo"]), aid = pick(o, ["articleId", "aid"]);
+      const url = oid && aid ? `https://n.news.naver.com/mnews/article/${oid}/${aid}` : pick(o, ["linkUrl", "url", "link"]);
+      const title = String(pick(o, ["title", "tit", "articleTitle"]) || "").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&").trim();
+      if (!title || !url || seen.has(url)) continue;
+      seen.add(url);
+      items.push({ ko: title, t: title, u: url, s: pick(o, ["officeName", "officeHname", "press", "source"]) || "", d: kstEpoch(pick(o, ["datetime", "dt", "dateTime", "wdt", "date"])) });
+      if (items.length >= 20) break;
+    }
+    if (!items.length) return { items: [], raw: res.raw };
+    if (lang === "en") {
+      const tr = await translate(env, items.map(x => x.ko));
+      if (tr) items.forEach((x, i) => { x.t = tr[i] || x.ko; });
+      items.forEach(x => { x.tr = !!tr; });
     }
     items.sort((a, b) => (b.d || 0) - (a.d || 0));
     return { items };
   });
 }
 
-// 애널리스트: Yahoo Finance quoteSummary (쿠키와 crumb가 필요)
-async function yahooCrumb() {
-  const r1 = await fetch("https://fc.yahoo.com", { headers: { "User-Agent": UA }, redirect: "manual" });
-  const ck = (r1.headers.get("set-cookie") || "").split(";")[0];
-  const r2 = await fetch("https://query2.finance.yahoo.com/v1/test/getcrumb", { headers: { "User-Agent": UA, "Cookie": ck } });
-  const crumb = r2.ok ? (await r2.text()).trim() : "";
-  return { ck, crumb };
-}
-async function analyst(u, origin, ctx) {
-  const s = u.searchParams.get("s") || "";
-  if (!/^\d{6}\.(KS|KQ)$/.test(s)) return fail("잘못된 종목", 400, origin);
-  return cachedJson(`analyst/${s}`, 21600, origin, ctx, async () => {
-    const { ck, crumb } = await yahooCrumb();
-    if (!crumb) return null;
-    const r = await fetch(`https://query2.finance.yahoo.com/v10/finance/quoteSummary/${s}?modules=financialData,recommendationTrend,upgradeDowngradeHistory&crumb=${encodeURIComponent(crumb)}`,
-      { headers: { "User-Agent": UA, "Cookie": ck } });
-    if (!r.ok) return null;
-    const j = await r.json(), q = j && j.quoteSummary && j.quoteSummary.result && j.quoteSummary.result[0];
-    if (!q) return null;
-    const fd = q.financialData || {}, raw = x => (x && typeof x === "object" ? x.raw : x) ?? null;
-    return {
-      n: raw(fd.numberOfAnalystOpinions), key: fd.recommendationKey || null, mean: raw(fd.recommendationMean),
-      tmean: raw(fd.targetMeanPrice), thigh: raw(fd.targetHighPrice), tlow: raw(fd.targetLowPrice), price: raw(fd.currentPrice),
-      trend: ((q.recommendationTrend || {}).trend || []).map(t => ({ p: t.period, sb: t.strongBuy, b: t.buy, h: t.hold, s: t.sell, ss: t.strongSell })),
-      hist: ((q.upgradeDowngradeHistory || {}).history || []).slice(0, 30).map(h => ({ d: h.epochGradeDate, f: h.firm, to: h.toGrade, fr: h.fromGrade, a: h.action })),
-    };
+// 애널리스트: 네이버 증권 종목 통합 정보의 컨센서스(목표주가 평균, 투자의견 평균)와 증권사 리포트 목록
+async function analyst(u, origin, ctx, env) {
+  const s = u.searchParams.get("s") || "", lang = u.searchParams.get("l") === "ko" ? "ko" : "en";
+  if (!/^\d{6}$/.test(s)) return fail("잘못된 종목", 400, origin);
+  return cachedJson(`nana/${s}/${lang}`, 21600, origin, ctx, async () => {
+    const res = await naverJson(`/api/stock/${s}/integration`);
+    const j = res.j || {};
+    const ci = walk(j, o => pick(o, ["priceTargetMean", "targetPrice"]) != null && pick(o, ["recommMean", "recommendMean"]) != null)[0] || {};
+    const num = x => { const v = parseFloat(String(x == null ? "" : x).replace(/,/g, "")); return isNaN(v) ? null : v; };
+    const reps = walk(j, o => pick(o, ["bnm", "brokerName", "brokerage"]) && pick(o, ["tit", "title"])).slice(0, 20).map(o => {
+      const id = pick(o, ["id", "nid", "researchId"]);
+      return { d: kstEpoch(pick(o, ["wdt", "writeDate", "date", "dt"])), f: pick(o, ["bnm", "brokerName", "brokerage"]), ko: pick(o, ["tit", "title"]), t: pick(o, ["tit", "title"]),
+               u: id ? `https://finance.naver.com/research/company_read.naver?nid=${id}` : null };
+    });
+    const out = { tmean: num(pick(ci, ["priceTargetMean", "targetPrice"])), rmean: num(pick(ci, ["recommMean", "recommendMean"])), asof: pick(ci, ["createDate", "date"]), reps };
+    if (out.tmean == null && !reps.length) return { reps: [], raw: res.raw };
+    if (lang === "en" && reps.length) {
+      const tr = await translate(env, reps.map(x => x.ko));
+      if (tr) reps.forEach((x, i) => { x.t = tr[i] || x.ko; });
+    }
+    return out;
   });
 }
 
@@ -198,8 +233,8 @@ export default {
 
     const u = new URL(request.url);
     if (u.pathname === "/chart") return chart(u, origin, ctx);
-    if (u.pathname === "/news") return news(u, origin, ctx);
-    if (u.pathname === "/analyst") return analyst(u, origin, ctx);
+    if (u.pathname === "/news") return news(u, origin, ctx, env);
+    if (u.pathname === "/analyst") return analyst(u, origin, ctx, env);
     const rcp = u.searchParams.get("rcp") || "";
     const dcm = u.searchParams.get("dcm") || "";
     const name = (u.searchParams.get("name") || rcp).replace(/[\\/:*?"<>|]/g, " ").slice(0, 120);

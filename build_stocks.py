@@ -484,7 +484,7 @@ def shell():
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=1" />
+<link rel="stylesheet" href="fv.css?v=2" />
 """
     header = top("stock", False, "__SELF__")
     return head, header, foot(False)
@@ -617,7 +617,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <meta property="og:title" content="{esc(name)} ({t}) | koreanstocks" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{SITE}/stock/{t}/" />
-<link rel="stylesheet" href="stock/stock.css?v=2" />
+<link rel="stylesheet" href="stock/stock.css?v=3" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
@@ -646,8 +646,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   <section id="profile" class="sec"><table class="st bd prof"><thead><tr><th colspan="2">Company Profile</th></tr></thead><tbody>{prof_rows}</tbody></table></section>
 </main>
 {FOOTER}
-<script src="fv.js?v=1"></script>
-<script src="stock/stock.js?v=2"></script>
+<script src="fv.js?v=2"></script>
+<script src="stock/stock.js?v=3"></script>
 </body>
 </html>
 """
