@@ -1,25 +1,15 @@
-"""ops/probe.py - 경제지표 일정 자료 점검"""
-import json, requests, re
+"""ops/probe.py - 경제지표 일정 자료 점검 2"""
+import json, requests, re, datetime as dt
 S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-def show(name, u, n=1500, method="get", **kw):
-    try:
-        r = getattr(S, method)(u, timeout=20, **kw)
-        t = r.text
-        print(f"\n== {name} {r.status_code} {len(t)}")
-        i = max(0, t.find(kw.pop("mark", "")) if False else 0)
-        print(t[:n].replace("\n", " "))
-        return t
-    except Exception as e:
-        print("==", name, "ERR", e)
-t = show("tradingeconomics kr", "https://tradingeconomics.com/south-korea/calendar", 300)
-if t:
-    i = t.find("<table"); print("TABLE AT", i); print(re.sub(r"\s+", " ", t[i:i+6000]))
-for u in ("https://m.stock.naver.com/front-api/calendar/economic?nationType=KOR",
-          "https://m.stock.naver.com/api/calendar/economic",
-          "https://m.stock.naver.com/front-api/economic/calendar",
-          "https://finance.naver.com/marketindex/economicCalendar.naver"):
-    show(u, u, 600)
-show("investing", "https://www.investing.com/economic-calendar/Service/getCalendarFilteredData", 600, method="post",
-     data={"country[]": "11", "timeZone": "88", "timeFilter": "timeRemain", "currentTab": "thisWeek", "limit_from": "0"},
-     headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://www.investing.com/economic-calendar/"})
+now = dt.datetime.utcnow()
+f, t = (now - dt.timedelta(days=3)).strftime("%Y-%m-%dT00:00:00.000Z"), (now + dt.timedelta(days=10)).strftime("%Y-%m-%dT00:00:00.000Z")
+try:
+    r = S.get("https://economic-calendar.tradingview.com/events", params={"from": f, "to": t, "countries": "KR"}, headers={"Origin": "https://www.tradingview.com", "Referer": "https://www.tradingview.com/"}, timeout=20)
+    print("TV", r.status_code, len(r.text)); print(r.text[:3000])
+except Exception as e:
+    print("TV ERR", e)
+r = S.get("https://tradingeconomics.com/south-korea/calendar", timeout=20)
+t = r.text
+for k in ("Actual", "Consensus", "Exports", "Inflation", "Balance of Trade"):
+    i = t.find(k); print(k, i, re.sub(r"\s+", " ", t[max(0, i - 300):i + 500]) if i >= 0 else "")
