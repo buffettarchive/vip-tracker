@@ -63,6 +63,20 @@ table.nt tr.day td{background:#2c303b;color:#c3c6d0;font-weight:600;height:24px;
 .ntk{display:inline-block;margin-right:6px;padding:0 4px;border-radius:3px;background:#353945;color:#c3c6d0;font-size:11px;line-height:16px}
 .nnote{margin:10px 0 24px;color:#676f85;font-size:11px}
 .empty td{text-align:center;color:var(--mut)}
+/* Research: broker, company, report title (the widest column), rating and target, all left aligned */
+table.rt td{padding:2px 6px;border-right:0}
+table.rt td.lk{border-right:0}
+table.rt td:first-child{padding:2px 6px;border-left:.67px solid var(--line)}
+table.rt.bys td.bk{padding:0;border-left:0}
+table.rt.bys td.co{border-left:.67px solid var(--line)}
+table.rt tr:first-child td.lk,table.rt tr:last-child td.lk{border-radius:0}
+table.rt td.bk{color:#c3c6d0}
+table.rt td.co a{color:#f3f3f5}
+table.rt td.co .tk{color:#676f85;margin-left:5px;font-size:11px}
+table.rt td.rk{color:#a3a8b9;border-right:.67px solid var(--line)}
+table.rt tr.day td{border-right:.67px solid var(--line)}
+table.rt tr:first-child td.rk,table.rt tr:first-child td:last-child{border-radius:0 6px 0 0}
+table.rt tr:last-child td:last-child{border-radius:0 0 6px 0}
 </style>
 
 <meta name="google-adsense-account" content="ca-pub-6607259439200306" />
@@ -105,7 +119,7 @@ table.nt tr.day td{background:#2c303b;color:#c3c6d0;font-weight:600;height:24px;
   <h1 style="position:absolute;left:-9999px">Korean stock market news</h1>
   <div class="ncols">
     <section><div class="nh"><h2 id="lh">News</h2></div><table class="nt" id="left"></table></section>
-    <section><div class="nh"><h2 id="rh">Research</h2><div class="vb" id="vb"></div></div><table class="nt" id="right"></table></section>
+    <section><div class="nh"><h2 id="rh">Research</h2><div class="vb" id="vb"></div></div><table class="nt rt" id="right"></table></section>
   </div>
   <p class="nnote" id="note"></p>
 </main>
@@ -144,23 +158,32 @@ table.nt tr.day td{background:#2c303b;color:#c3c6d0;font-weight:600;height:24px;
     });
     return h;
   }
+  var BROKER = {"한국IR협의회":"Korea IR Service","iM증권":"iM Securities","유안타증권":"Yuanta","IBK투자증권":"IBK Securities","한화투자증권":"Hanwha Securities","대신증권":"Daishin","메리츠증권":"Meritz","상상인증권":"Sangsangin","LS증권":"LS Securities","유진투자증권":"Eugene","SK증권":"SK Securities","한국투자증권":"Korea Investment","NH투자증권":"NH Investment","삼성증권":"Samsung Securities","미래에셋증권":"Mirae Asset","KB증권":"KB Securities","신한투자증권":"Shinhan Securities","키움증권":"Kiwoom","하나증권":"Hana Securities","교보증권":"Kyobo","DB금융투자":"DB Securities","DB증권":"DB Securities","현대차증권":"Hyundai Motor Securities","다올투자증권":"DAOL","부국증권":"Bookook","BNK투자증권":"BNK Securities","신영증권":"Shinyoung","흥국증권":"Heungkuk","케이프투자증권":"Cape","한양증권":"Hanyang","리딩투자증권":"Leading","DS투자증권":"DS Securities","그로쓰리서치":"Growth Research","밸류파인더":"Value Finder","리서치알음":"Research Alum","CTT리서치":"CTT Research","나이스디앤비":"NICE D&B","IR큐더스":"IR Cudos","에스에이치에스리서치":"SHS Research"};
+  var RATE = {"투자의견없음":"Not Rated","nr":"Not Rated","NR":"Not Rated","매수":"Buy","적극매수":"Strong Buy","강력매수":"Strong Buy","중립":"Neutral","보유":"Hold","비중확대":"Overweight","비중축소":"Underweight","매도":"Sell","시장수익률":"Marketperform","Trading Buy":"Trading Buy","단기매수":"Trading Buy"};
+  var RATEKO = {"Buy":"매수","Not Rated":"투자의견 없음","nr":"투자의견 없음","Hold":"보유","Neutral":"중립","Strong Buy":"적극 매수","Outperform":"시장수익률 상회","Overweight":"비중 확대","Sell":"매도","Trading Buy":"단기 매수","투자의견없음":"투자의견 없음"};
+  function broker(b){ return KO ? (b || "") : (BROKER[b] || String(b || "").replace(/증권$|투자증권$/, "")); }
+  function rating(o){ if (!o) return ""; return KO ? (RATEKO[o] || o) : (RATE[o] || o); }
   function researchRows(list){
-    if (by === "source") list = list.slice().sort(function(a, b){ return String(a[1]).localeCompare(String(b[1])) || (a[0] < b[0] ? 1 : -1); });
-    var h = "", last = "";
+    if (by === "source") list = list.slice().sort(function(a, b){ return broker(a[1]).localeCompare(broker(b[1])) || (a[0] < b[0] ? 1 : -1); });
+    var W = by === "source" ? [0, 27, 55, 18] : [16, 25, 41, 18];
+    var h = '<colgroup>' + W.map(function(w){ return '<col style="width:' + w + '%">'; }).join("") + '</colgroup>', last = "";
     list.forEach(function(r){
       var dk = by === "source" ? r[1] : r[0];
-      if (dk !== last) h += '<tr class="day"><td colspan="3">' + E(by === "source" ? (KO ? r[1] : r[1]) : (KO ? r[0] : MON[+String(r[0]).slice(5, 7) - 1] + "-" + String(r[0]).slice(8, 10) + "-" + String(r[0]).slice(2, 4))) + '</td></tr>';
+      if (dk !== last) h += '<tr class="day"><td colspan="4">' + E(by === "source" ? broker(r[1]) : (KO ? r[0] : MON[+String(r[0]).slice(5, 7) - 1] + "-" + String(r[0]).slice(8, 10) + "-" + String(r[0]).slice(2, 4))) + '</td></tr>';
       last = dk;
-      var title = KO ? r[4] : (r[5] || r[4]), tgt = r[8] ? " " + T("TP ", "목표가 ") + Number(r[8]).toLocaleString("en-US") : "";
-      h += '<tr><td><span class="ic" title="' + E(r[1]) + '">' + E((r[1] || "?").replace(/(증권|투자증권|금융투자)$/, "").slice(0, 2)) + '</span></td><td class="tm"><a href="' + F.stock(r[2]) + '">' + r[2] + '</a></td><td class="lk"><span class="ntk">' + E(KO ? (r[3] || r[2]) : (r[3] || r[2])) + (r[7] ? " " + E(r[7]) : "") + E(tgt) + '</span>' + (r[6] ? '<a href="' + E(r[6]) + '" target="_blank" rel="noopener" title="' + E(r[4] || "") + '">' + E(title || "") + '</a>' : E(title || "")) + '</td></tr>';
+      var title = KO ? r[4] : (r[5] || r[4]), tp = r[8] ? T("TP ", "목표가 ") + Number(r[8]).toLocaleString("en-US") : "", rk = [rating(r[7]), tp].filter(Boolean).join(", ");
+      h += '<tr><td class="bk" title="' + E(r[1]) + '">' + (by === "source" ? "" : E(broker(r[1]))) + '</td>'
+        + '<td class="co"><a href="' + F.stock(r[2]) + '" title="' + E(r[2]) + '">' + E(r[3] || r[2]) + '</a>' + (r[3] ? '<span class="tk">' + r[2] + '</span>' : '') + '</td>'
+        + '<td class="lk">' + (r[6] ? '<a href="' + E(r[6]) + '" target="_blank" rel="noopener" title="' + E(r[4] || "") + '">' + E(title || "") + '</a>' : E(title || "")) + '</td>'
+        + '<td class="rk">' + E(rk) + '</td></tr>';
     });
-    return h || '<tr class="empty"><td colspan="3">' + T("No recent reports.", "최근 리포트가 없습니다.") + '</td></tr>';
+    return list.length ? h : '<tr class="empty"><td colspan="4">' + T("No recent reports.", "최근 리포트가 없습니다.") + '</td></tr>';
   }
   $("#lh").textContent = T("News", "뉴스"); $("#rh").textContent = T("Research", "증권사 리포트");
   $("#vb").innerHTML = '<span>' + T("View by", "보기") + '</span>' + [["time","Time","시간"],["source","Source","증권사"]].map(function(x){ return '<button type="button" data-b="' + x[0] + '"' + (x[0] === by ? ' class="on"' : '') + '>' + T(x[1], x[2]) + '</button>'; }).join("");
   fetch("news.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(N){
     $("#left").innerHTML = newsRows(N[tab] || []);
-    var draw = function(){ $("#right").innerHTML = researchRows(N.research || []); };
+    var draw = function(){ $("#right").className = "nt rt" + (by === "source" ? " bys" : ""); $("#right").innerHTML = researchRows(N.research || []); };
     draw();
     [].forEach.call(document.querySelectorAll("#vb button"), function(b){ b.onclick = function(){ by = b.getAttribute("data-b"); [].forEach.call(document.querySelectorAll("#vb button"), function(x){ x.classList.toggle("on", x === b); }); draw(); history.replaceState(null, "", "news.html?v=" + tab + (by !== "time" ? "&by=" + by : "")); }; });
     $("#note").textContent = T("Headlines from Korean news outlets through Naver Finance, machine translated into English; the original Korean headline shows on hover. Research titles are from Korean brokers' company reports.", "네이버 증권에 올라온 국내 언론사 기사 제목입니다. 리포트는 국내 증권사 기업 분석 리포트입니다.");

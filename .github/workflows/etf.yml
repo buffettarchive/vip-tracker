@@ -1,0 +1,36 @@
+name: ETF 스크리너 자료
+
+# 평일 한국시간 16시 50분 (장 마감 뒤)
+on:
+  schedule:
+    - cron: '50 7 * * 1-5'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: etf
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python fetch_etf.py
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add screener_cache/etf_missing.json 2>/dev/null || true
+          git add docs/etf.json screener_cache/etf_raw.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "etf: screener data"
+            for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; sleep 9; done
+          fi

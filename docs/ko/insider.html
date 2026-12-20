@@ -154,7 +154,7 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
   }
   function owner(nm){ return KO ? nm : EN.names[nm] || nm; }
   function corpName(t, ko){ return KO ? ko : NAMES[t] || EN.corp[ko] || ko; }
-  var TYPEKO = {"Buy":"매수","Sale":"매도","Option Exercise":"스톡옵션 행사","Gift":"증여","Inheritance":"상속","Conversion":"전환","Rights Issue":"유상증자","Stock Dividend":"무상증자, 주식배당","Initial Filing":"신규 보고","Pledge or Loan":"담보, 대차","Corporate Action":"합병, 분할 등","Other":"기타"};
+  var TYPEKO = {"Buy":"매수","Sale":"매도","Option Exercise":"스톡옵션 행사","Gift":"증여","Inheritance":"상속","Conversion":"전환","Rights Issue":"유상증자","Stock Dividend":"무상증자, 주식배당","Initial Filing":"신규 보고","Status Change":"신규, 퇴임 보고","Stock Award":"주식 보상","Pledge or Loan":"담보, 대차","Corporate Action":"합병, 분할 등","Other":"기타"};
   // Row colors as finviz.com: buys blue, sales red, gifts orange; a second, stronger shade from KRW 150 million (about USD 100,000)
   function rowCls(r){
     var v = Math.abs((r[8] || 0) * (r[9] || 0)), big = v >= 1.5e8 ? 2 : 1;

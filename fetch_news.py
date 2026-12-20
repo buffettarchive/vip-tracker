@@ -78,6 +78,16 @@ def translate(texts, tr):
     if not todo or not DEEPL:
         return 0
     host = "https://api-free.deepl.com" if DEEPL.endswith(":fx") else "https://api.deepl.com"
+    # 월 한도 보호: 이번 달 사용량이 한도의 90%를 넘으면 이번 실행은 번역하지 않음
+    try:
+        u = S.get(host + "/v2/usage", headers={"Authorization": "DeepL-Auth-Key " + DEEPL}, timeout=15).json()
+        used, lim = u.get("character_count", 0), u.get("character_limit") or 0
+        print(f"DeepL 사용량 {used:,}/{lim:,}")
+        if lim and used + sum(len(t) for t in todo) > lim * 0.9:
+            print("DeepL 월 한도 90% 도달, 번역 건너뜀")
+            return 0
+    except Exception as e:
+        print("DeepL 사용량 확인 실패", e)
     n = 0
     for i in range(0, len(todo), 40):
         chunk = todo[i:i + 40]
@@ -106,7 +116,6 @@ def main():
         out[key] = items[:60]
         allk += [x["ko"] for x in out[key]]
         print(key, len(items))
-    n = translate(allk, tr)
     for key, _, _ in CATS:
         for x in out[key]:
             x["en"] = (tr.get(x["ko"]) or [None])[0]
@@ -126,7 +135,15 @@ def main():
             url = f"https://m.stock.naver.com/research/company/{i[1:]}" if i.startswith("n") else (f"https://consensus.hankyung.com/analysis/downpdf?report_idx={i}" if i else "")
             rs.append([h.get("d"), h.get("b"), t, names.get(t, ""), h.get("ti"), h.get("en"), url, h.get("o"), h.get("p")])
     rs.sort(key=lambda r: (r[0] or "", r[2]), reverse=True)
-    out["research"] = rs[:80]
+    rs = rs[:80]
+    # 번역: 리포트 제목(번역본이 없는 것)과 뉴스 제목을 한 번에. 리포트는 하루에 수십 건이라 먼저 넣음
+    n = translate([r[4] for r in rs if r[4] and not r[5]] + allk, tr)
+    for key, _, _ in CATS:
+        for x in out[key]:
+            x[3] = x[3] or (tr.get(x[2]) or [None])[0]
+    for r in rs:
+        r[5] = r[5] or (tr.get(r[4]) or [None])[0]
+    out["research"] = rs
     save("docs/news.json", out)
     # 번역 캐시는 30일 지난 것을 지움
     cut = time.time() - 30 * 86400

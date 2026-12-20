@@ -597,11 +597,15 @@ def pattern(rows, n=60):
     if len(near_b) >= 2 and near_b[-1] - near_b[0] >= 10 and max(hi[near_b[0]:near_b[-1] + 1]) > min(lo) * 1.07 and c > min(lo) * 1.03:
         return "mbot" if len(near_b) >= 3 else "dbot"
     # 추세선 패턴은 고점, 저점이 각각 3번 이상 선에 닿고 선에서 2% 넘게 벗어나지 않을 때만
-    if su is None or sl is None or eu > 2 or el > 2:
-        return None
     flat = 0.05
+    # 수평 지지, 저항: 고점선이나 저점선 한쪽만 수평으로 잘 맞을 때
+    up_ok, lo_ok = su is not None and eu <= 2, sl is not None and el <= 2
+    if (up_ok and abs(su) < flat and not lo_ok) or (lo_ok and abs(sl) < flat and not up_ok):
+        return "hsr"
+    if not (up_ok and lo_ok):
+        return None
     if abs(su) < flat and abs(sl) < flat:
-        return "hsr"                      # 가로 지지와 저항
+        return "channel"                  # 가로 채널: 고점선과 저점선이 모두 수평
     if su > flat and sl > flat:
         return "chup" if 0.6 < su / sl < 1.6 else ("wedgeup" if su < sl else "chup")
     if su < -flat and sl < -flat:

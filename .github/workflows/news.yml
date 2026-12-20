@@ -27,10 +27,14 @@ jobs:
         env:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
         run: python fetch_news.py
+      - name: 경제지표 일정
+        continue-on-error: true
+        run: python fetch_econ.py
       - name: 커밋 & 푸시
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/econ.json 2>/dev/null || true
           git add docs/news.json screener_cache/news_tr.json
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "news"
