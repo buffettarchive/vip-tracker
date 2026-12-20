@@ -1,25 +1,16 @@
-"""ops/probe.py - 네이버 증권 뉴스 목록 경로 점검"""
-import re, requests
-S = requests.Session()
-S.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-for u in ["https://m.stock.naver.com/api/news/list?category=mainnews&page=1&pageSize=5",
-          "https://m.stock.naver.com/front-api/news/category?category=mainnews&page=1&pageSize=5",
-          "https://m.stock.naver.com/front-api/news/list?category=mainnews&page=1&pageSize=5",
-          "https://m.stock.naver.com/api/news/mainnews?page=1&pageSize=5",
-          "https://m.stock.naver.com/front-api/news/mainnews?page=1&pageSize=5",
-          "https://m.stock.naver.com/api/news/category/mainnews?page=1&pageSize=5",
-          "https://finance.naver.com/news/mainnews.naver",
-          "https://finance.naver.com/news/news_list.naver?mode=LSS2D&section_id=101&section_id2=258",
-          "https://m.stock.naver.com/investment/news/mainnews"]:
-    try:
-        r = S.get(u, timeout=15)
-        r.encoding = r.apparent_encoding if "finance.naver.com" in u else r.encoding
-        t = r.text
-        print("\n==", u, r.status_code, len(t), r.headers.get("content-type"))
-        print("   head", t[:500].replace("\n", " "))
-        for m in list(re.finditer(r'"(/[^"]*(?:api|news)[^"]*)"', t))[:12]:
-            print("   path", m.group(1)[:140])
-        for m in list(re.finditer(r'(articleSubject|title)[^>]{0,40}>([^<]{8,80})<', t))[:5]:
-            print("   title", m.group(2))
-    except Exception as e:
-        print("==", u, "ERR", e)
+"""ops/probe.py - 소유상황보고서 본문 표 구조"""
+import os, re, io, zipfile, requests, sys
+sys.path.insert(0, ".")
+from bizlib import grid
+KEY = os.environ.get("DART_API_KEY", "")
+for rno in ("20261218000463", "20261218000104"):
+    r = requests.get("https://opendart.fss.or.kr/api/document.xml", params={"crtfc_key": KEY, "rcept_no": rno}, timeout=60)
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    x = z.read(max(z.namelist(), key=lambda n: z.getinfo(n).file_size)).decode("utf-8", "replace")
+    print("\n######", rno, len(x))
+    for i, tb in enumerate(re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I)):
+        g = grid(tb)
+        print(f"  [T{i}] rows {len(g)}")
+        for row in g[:6]:
+            print("     | " + " | ".join(row)[:240])
+    print("  raw snippet:", re.sub(r"\s+", " ", x[x.find("세부"):x.find("세부") + 1500]))
