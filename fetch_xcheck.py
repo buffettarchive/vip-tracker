@@ -64,6 +64,25 @@ def naver(code, kind):
     return out
 
 
+FIN3 = {}
+
+
+def fin3_annual(c):
+    """전체 재무제표를 아직 받지 못한 회사: 주요 계정(fnlttMultiAcnt) 캐시의 연간 값 (사이트가 지금 쓰는 값)"""
+    out = {}
+    for y in sorted(FIN3, reverse=True):
+        d = FIN3[y].get(c) or {}
+        m = d.get("CFS") or d.get("OFS")
+        if not m or (m.get("_cur") and m["_cur"] != "KRW"):
+            continue
+        for off, f in ((0, "th"), (1, "fr"), (2, "bf")):
+            for k3, k in (("sales", "rev"), ("op", "op"), ("ni", "ni")):
+                v = (m.get(k3) or {}).get(f)
+                if v is not None:
+                    out.setdefault(f"{y - off}12", {}).setdefault(k, v)
+    return out
+
+
 def dart_values(c, stmt):
     """연간 {YYYY12: {...}}, 분기 {YYYYMM: {...}} (원)"""
     rep = lambda y, rc: (((stmt.get((y, rc)) or {}).get(c) or {}).get("a") or {})
@@ -82,6 +101,8 @@ def dart_values(c, stmt):
         for k in ("rev", "op", "ni", "ni_own"):
             if fa.get(k) and fa[k][0] is not None and r3.get(k) and r3[k][3] is not None:
                 q.setdefault(f"{y}12", {})[k] = fa[k][0] - r3[k][3]
+    if not ann:
+        ann = fin3_annual(c)
     return ann, q
 
 
@@ -98,6 +119,10 @@ def main():
         m = re.fullmatch(r"stmt_(\d{4})_(\d{5})\.json", fn)
         if m:
             stmt[(int(m.group(1)), m.group(2))] = load(fn, {})
+    for fn in os.listdir(CACHE):
+        m = re.fullmatch(r"fin3_(\d{4})_11011\.json", fn)
+        if m:
+            FIN3[int(m.group(1))] = load(fn, {})
     xc = load("xcheck.json", {})
     nw = load("news_latest.json", {})
     recent = set()
