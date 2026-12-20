@@ -48,7 +48,7 @@ def grid(table_html):
     out, carry = [], {}   # carry: 열 -> (남은 행 수, 값)
     for r in rows:
         cells = []
-        for m in re.finditer(r"<(T[DHE])([^>]*)>(.*?)</T[DHE]>", r, flags=re.S | re.I):
+        for m in re.finditer(r"<(T[DHEU])([^>]*)>(.*?)</T[DHEU]>", r, flags=re.S | re.I):
             a = m.group(2)
             cs = re.search(r'COLSPAN="?(\d+)', a, re.I)
             rs = re.search(r'ROWSPAN="?(\d+)', a, re.I)
