@@ -106,6 +106,25 @@ def main():
         open_("/screener.html?v=999&f=zzz_9&s=nope", 2500)
         check("screener: bad address still loads", count("#res tbody tr") == 20 and not errs)
 
+        # ETF screener (same page, ETF data and filters)
+        open_("/etf.html", 2500)
+        check("etf: no script errors", not errs, "; ".join(errs[:2]))
+        check("etf: 20 rows", count("#res tbody tr") == 20)
+        check("etf: English names", pg.evaluate("[...document.querySelectorAll('#res tbody td.co')].every(td => !/[\\uac00-\\ud7a3]/.test(td.textContent))"))
+        before = pg.text_content("#total")
+        pg.evaluate("() => { const s = document.querySelector('#f-etf_lev'); s.selectedIndex = 3; s.dispatchEvent(new Event('change')); }"); pg.wait_for_timeout(400)
+        check("etf: inverse filter changes total", pg.text_content("#total") != before)
+        bad = pg.evaluate("""() => { const out = []; for (const s of document.querySelectorAll('#fgrid select')) {
+            for (let i = 1; i < s.options.length; i++) { s.selectedIndex = i; try { s.dispatchEvent(new Event('change')); } catch (e) { out.push(s.id + ':' + e.message); } }
+            s.value = ''; s.dispatchEvent(new Event('change')); } return out; }""")
+        check("etf: every filter option runs", not bad and not errs, "; ".join((bad or errs)[:3]))
+        for v in ["an", "perf", "tech", "custom"]:
+            pg.click(f"#vtabs button[data-v={v}]"); pg.wait_for_timeout(300)
+            check(f"etf: view {v}", count("#res tbody tr") >= 1 and not errs)
+        for v, sel in [("tickers", "#alt .tgrid a"), ("maps", "#alt canvas"), ("stats", "#alt tbody tr")]:
+            pg.click(f"#vtabs button[data-v={v}]"); pg.wait_for_timeout(700)
+            check(f"etf: view {v}", count(sel) >= 1 and not errs)
+
         # Map, groups, insider
         open_("/map.html", 2500)
         check("map: drawn, no errors", not errs and pg.evaluate("document.getElementById('hm').width > 0"))

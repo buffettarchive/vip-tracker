@@ -10,8 +10,8 @@ build_shell.py - 모든 페이지에 Finviz식 머리말(로고, 검색창, 메�
 """
 import os, re
 
-PAGES = ["index.html", "screener.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "terms.html", "refund.html", "pricing.html", "account.html"]
-NAV = [("index.html", "./", "Home", "홈"), ("screener.html", "screener.html", "Screener", "스크리너"),
+PAGES = ["index.html", "screener.html", "etf.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "terms.html", "refund.html", "pricing.html", "account.html"]
+NAV = [("index.html", "./", "Home", "홈"), ("screener.html", "screener.html", "Stock Screener", "주식 스크리너"), ("etf.html", "etf.html", "ETF Screener", "ETF 스크리너"),
        ("map.html", "map.html", "Maps", "지도"), ("news.html", "news.html", "News", "뉴스"), ("groups.html", "groups.html", "Groups", "업종"),
        ("insider.html", "insider.html", "Insider", "내부자")]
 
@@ -21,6 +21,8 @@ KO_META = {
                    "코스피와 코스닥 지수 차트, 시장 지도, 상승과 하락 상위, 이상 거래량, 신고가, DART 내부자 매수를 한 화면에서 봅니다."),
     "screener.html": ("한국 주식 스크리너 | koreanstocks",
                       "코스피와 코스닥 전 종목을 시가총액, 밸류에이션, 재무, 기술적 지표, 내부자 매수로 걸러 봅니다."),
+    "etf.html": ("한국 ETF 스크리너 | koreanstocks",
+                 "국내 상장 ETF 전 종목을 운용사, 총보수, 순자산, 자금 유입, 수익률, 기술적 지표로 걸러 봅니다."),
     "map.html": ("한국 주식 시장 지도 | koreanstocks",
                  "코스피와 코스닥 종목을 업종별로 묶어 시가총액 크기와 등락률 색으로 보여주는 지도입니다."),
     "groups.html": ("업종별 수익률 | koreanstocks",
@@ -121,8 +123,25 @@ def to_ko(html, page):
     return "<!-- 자동 생성 파일입니다. 수정은 영문 원본에서 하고 build_shell.py를 실행하세요 -->\n" + html
 
 
+def make_etf():
+    """ETF 스크리너는 주식 스크리너와 같은 화면: screener.html을 복제해 제목과 주소, ETF 표시만 바꿈"""
+    html = open("docs/screener.html", encoding="utf-8").read()
+    t = "Korean ETF Screener - Every ETF Listed in Korea | koreanstocks"
+    d = "Screen every ETF listed on the Korea Exchange by sponsor, expense ratio, assets, fund flows, returns and technicals. Free, in English."
+    html = re.sub(r"<title>.*?</title>", f"<title>{t}</title>", html, count=1, flags=re.S)
+    html = re.sub(r'<meta name="description" content="[^"]*" />', f'<meta name="description" content="{d}" />', html, count=1)
+    html = re.sub(r'<meta property="og:title" content="[^"]*" />', '<meta property="og:title" content="Korean ETF Screener | koreanstocks" />', html, count=1)
+    html = re.sub(r'<meta property="og:description" content="[^"]*" />', '<meta property="og:description" content="Screen every ETF listed in Korea, free and in English." />', html, count=1)
+    html = html.replace("koreanstocks.net/screener.html", "koreanstocks.net/etf.html").replace("koreanstocks.net/ko/screener.html", "koreanstocks.net/ko/etf.html")
+    html = html.replace('<base href="/" />', '<base href="/" />\n<script>window.KS_ETF = 1;</script>', 1)
+    html = html.replace('aria-label="My Stock Presets"', 'aria-label="My ETF Presets"')
+    html = re.sub(r'<h1([^>]*)>[^<]*</h1>', r'<h1\1>Korean ETF Screener</h1>', html, count=1)
+    open("docs/etf.html", "w", encoding="utf-8").write("<!-- 자동 생성 파일입니다. 수정은 screener.html에서 하고 build_shell.py를 실행하세요 -->\n" + html.split("\n", 1)[1] if html.startswith("<!--") else "<!-- 자동 생성 파일입니다. 수정은 screener.html에서 하고 build_shell.py를 실행하세요 -->\n" + html)
+
+
 def main():
     os.makedirs("docs/ko", exist_ok=True)
+    make_etf()
     for p in PAGES:
         src = f"docs/{p}"
         if not os.path.exists(src):

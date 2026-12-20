@@ -156,7 +156,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 <nav class="fv-nav" aria-label="주요 메뉴">
   <div class="fv-nc">
     <a class="nl" href="ko/">홈</a>
-    <a class="nl on" href="ko/screener.html">스크리너</a>
+    <a class="nl on" href="ko/screener.html">주식 스크리너</a>
+    <a class="nl" href="ko/etf.html">ETF 스크리너</a>
     <a class="nl" href="ko/map.html">지도</a>
     <a class="nl" href="ko/news.html">뉴스</a>
     <a class="nl" href="ko/groups.html">업종</a>
@@ -211,7 +212,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 
 <!--fv:foot-->
 <footer class="fv-foot">
-  <div class="links"><a href="ko/screener.html">스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/news.html">뉴스</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/insider.html">내부자</a><span></span><a href="privacy.html">개인정보 처리방침</a></div>
+  <div class="links"><a href="ko/screener.html">주식 스크리너</a><span></span><a href="ko/etf.html">ETF 스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/news.html">뉴스</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/insider.html">내부자</a><span></span><a href="privacy.html">개인정보 처리방침</a></div>
   <p>한국거래소 시세는 지연 시세입니다. 공시는 금융감독원 전자공시시스템(DART)에서 가져옵니다.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
@@ -410,6 +411,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 
   // ── Korean edition: the same screener with Korean labels (ko/screener.html) ──
   var KO = document.documentElement.lang === "ko";
+  var ETFM = !!window.KS_ETF;     // etf.html: the same page as the ETF screener
+  function href(t){ return ETFM ? "https://m.stock.naver.com/domestic/stock/" + t + "/total" : "/stock/" + t + "/"; }
   var KD = {"Exchange":"시장","Sector":"섹터","Industry":"업종","Market Cap.":"시가총액","Dividend Yield":"배당수익률","Float %":"유통주식 비율","Average Volume":"평균 거래량","Relative Volume":"상대 거래량","Current Volume":"현재 거래량","Trading Value (KRW)":"거래대금(원)","Price (KRW)":"주가(원)","Shares Outstanding":"발행주식수",
     "P/E":"PER","P/S":"PSR","P/B":"PBR","EPS FY (KRW)":"EPS(원, 직전 사업연도)","EPS Growth FY":"EPS 증가율(연간)","Sales Growth FY":"매출 증가율(연간)","Net Income Growth FY":"순이익 증가율(연간)","Sales Growth Past 2 Years":"매출 증가율(2년 연평균)","Sales Growth Qtr YoY":"매출 증가율(분기 전년비)","Op. Income Growth Qtr YoY":"영업이익 증가율(분기 전년비)","Net Income Growth Qtr YoY":"순이익 증가율(분기 전년비)","Sales Growth YTD":"매출 증가율(누적)","Op. Income Growth YTD":"영업이익 증가율(누적)","Dividend Growth":"배당 증가율","Payout Ratio":"배당성향","Return on Equity":"ROE","Return on Assets":"ROA","Current Ratio":"유동비율","Quick Ratio":"당좌비율","Liabilities/Equity":"부채비율(배)","Operating Margin":"영업이익률","Net Profit Margin":"순이익률","Largest Holder Stake":"최대주주 지분","Treasury Shares":"자사주 비율",
     "Performance":"수익률","Performance 2":"수익률 2","Volatility":"변동성","RSI (14)":"RSI(14)","Gap":"갭","20-Day Simple Moving Average":"20일 이동평균","50-Day Simple Moving Average":"50일 이동평균","200-Day Simple Moving Average":"200일 이동평균","Change":"등락률","Change from Open":"시가 대비","20-Day High/Low":"20일 고가, 저가","50-Day High/Low":"50일 고가, 저가","52-Week High/Low":"52주 고가, 저가","Pattern":"차트 패턴","Candlestick":"캔들","Beta":"베타","Average True Range (% of price)":"ATR(주가 대비 %)",
@@ -490,11 +493,25 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     ["custom","Custom",null], ["charts","Charts",null], ["tickers","Tickers",null], ["basic","Basic",null], ["ta","TA",null], ["news","News",null], ["snap","Snapshot",null], ["maps","Maps",null], ["bubbles","Bubbles",null], ["stats","Stats",null]
   ];
   var CUSTOM_DEF = ["n","t","name","mcap_usd","pe","pb","dy","roe","pw","py","price","chg","vol"];
-  function customCols(){ try { var c = JSON.parse(localStorage.getItem("ks_custom_cols") || "null"); if (c && c.length) return ["n"].concat(c.filter(function(k){ return C[k] && k !== "n"; })); } catch(e){} return CUSTOM_DEF; }
+  function customCols(){ try { var c = JSON.parse(localStorage.getItem(ETFM ? "ks_custom_cols_etf" : "ks_custom_cols") || "null"); if (c && c.length) return ["n"].concat(c.filter(function(k){ return C[k] && k !== "n"; })); } catch(e){} return CUSTOM_DEF; }
   function cell(k, r){
+    if (ETFM) switch(k){
+      case "name": return '<a href="' + href(r.t) + '" title="' + esc(r.ko) + '">' + esc(KO ? r.ko : r.name) + '</a>';
+      case "cat": case "region": case "asset": return esc(r[k] || "-");
+      case "tag": return esc((KO ? r.tagk : r.tag) || "-");
+      case "iss": return esc((KO ? r.issk : r.iss) || "-");
+      case "idx": return esc((KO ? r.idxk : r.idx) || "-");
+      case "aum_usd": return big(r.aum_usd);
+      case "f1m": case "f3m": case "fytd": case "r1y": case "r3y": case "r5y": case "pmtd": case "p10y": case "dev": return pc(r[k]);
+      case "fee": return r.fee == null ? "-" : (r.fee < 0.1 ? (+r.fee.toFixed(4)) : f2(r.fee)) + "%";
+      case "te": return pn(r.te);
+      case "lev": return r.lev == null ? "-" : (+r.lev) + "x";
+      case "nav": return r.nav == null ? "-" : f2(r.nav);
+      case "ipo": return r.ipo || "-";
+    }
     switch(k){
-      case "t": return '<a href="/stock/' + r.t + '/">' + r.t + '</a>';
-      case "name": return '<a href="/stock/' + r.t + '/">' + esc(KO && r.ko ? r.ko : r.name) + '</a>';
+      case "t": return '<a href="' + href(r.t) + '">' + r.t + '</a>';
+      case "name": return '<a href="' + href(r.t) + '">' + esc(KO && r.ko ? r.ko : r.name) + '</a>';
       case "sec": return esc(KO ? kt(r.sec) : r.sec);
       case "ind": case "x": return esc(r[k]);
       case "fs": return r.fs === "CFS" ? "Consolidated" : r.fs === "OFS" ? "Separate" : "-";
@@ -526,6 +543,52 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   }
   var SORTS = [["t","Ticker"],["name","Company"],["sec","Sector"],["ind","Industry"],["mcap","Market Cap."],["pe","P/E"],["ps","P/S"],["pb","P/B"],["dy","Dividend Yield"],["roe","Return on Equity"],["roa","Return on Assets"],["om","Operating Margin"],["nm","Net Profit Margin"],["cur","Current Ratio"],["le","Liabilities/Equity"],["sg","Sales Growth FY"],["nig","Net Income Growth FY"],["sg_ytd","Sales Growth YTD"],["opg_ytd","Op. Income Growth YTD"],["hold","Largest Holder Stake"],["i30","Insiders 30 Days"],["i90","Insiders 90 Days"],["bb90","Buyback 90 Days"],["price","Price"],["chg","Change"],["vol","Volume"],["avgvol","Average Volume"],["relvol","Relative Volume"],["pw","Performance (Week)"],["pm","Performance (Month)"],["pq","Performance (Quarter)"],["ph","Performance (Half Year)"],["py","Performance (Year)"],["pytd","Performance (YTD)"],["volw","Volatility (Week)"],["volm","Volatility (Month)"],["beta","Beta"],["rsi","Relative Strength Index (14)"],["sma20","20-Day SMA (Relative)"],["sma50","50-Day SMA (Relative)"],["sma200","200-Day SMA (Relative)"],["hi52","52-Week High (Relative)"],["lo52","52-Week Low (Relative)"],["gap","Gap"],["rec","Analyst Recom."],["ups","Target Price Upside"],["nan","Number of Analysts"],["ed","Earnings Date"],["epsg","EPS Growth FY"],["sq","Sales Growth Qtr YoY"],["pay","Payout Ratio"],["flt","Float %"],["p3y","Performance (3 Years)"],["p5y","Performance (5 Years)"],["atrp","ATR %"],["pc","Price/Cash"],["pfcf","Price/Free Cash Flow"],["evebitda","EV/EBITDA"],["evsales","EV/Sales"],["roic","Return on Invested Capital"],["gm","Gross Margin"],["de","Debt/Equity"],["ltde","LT Debt/Equity"],["epsq","EPS Growth Qtr Over Qtr"],["epst","EPS Growth TTM"],["eps3","EPS Growth Past 3 Years"],["eps5","EPS Growth Past 5 Years"],["stt","Sales Growth TTM"],["s3","Sales Growth Past 3 Years"],["s5","Sales Growth Past 5 Years"]];
   var SORTKEY = {mcap_usd:"mcap", n:"mcap"};
+  // ── ETF screener (etf.html): filters, views and sorts as on the finviz.com ETF screener ──
+  if (ETFM){
+    var keepD = ["exch","fa_div","sh_avgvol","sh_avgusdvol","sh_relvol","sh_curvol","sh_price","ipodate"];
+    var dropT = {ta_alltime:1};
+    var pct3 = function(k, label){ return [[label + " - Positive (>0%)", gt(k,0)], [label + " - Negative (<0%)", lt(k,0)]].concat([5,10,20,30,50].map(function(x){ return [label + " - Over " + x + "%", gt(k,x)]; })).concat([5,10,20,30,50].map(function(x){ return [label + " - Under -" + x + "%", lt(k,-x)]; })); };
+    var ETF_F = [
+      {id:"etf_cat", tab:"etf", label:"Single Category", dyn:"cat", gen:1},
+      {id:"etf_asset", tab:"etf", label:"Asset Type", dyn:"asset", gen:1},
+      {id:"etf_sect", tab:"etf", label:"Sector/Theme", dyn:"sect", gen:1, tip:"Sector that makes up at least half of the fund (Naver Finance sector weights); Diversified otherwise."},
+      {id:"etf_region", tab:"etf", label:"Region", dyn:"region", gen:1, tip:"Country with the largest weight in the fund."},
+      {id:"etf_lev", tab:"etf", label:"Inverse/Leveraged", opts:[["Long 1x", eq("lev",1)], ["Leveraged (long, over 1x)", gt("lev",1)], ["Inverse (short)", lt("lev",0)], ["Leveraged 2x", eq("lev",2)], ["Inverse 1x", eq("lev",-1)], ["Inverse 2x", eq("lev",-2)]]},
+      {id:"etf_act", tab:"etf", label:"Active/Passive", opts:[["Active", eq("act",1)], ["Passive", eq("act",0)]]},
+      {id:"etf_iss", tab:"etf", label:"Sponsor", dyn:"iss", gen:1, kok:"issk"},
+      {id:"etf_fee", tab:"etf", label:"Net Expense Ratio", opts:[0.05,0.1,0.2,0.3,0.4,0.5,0.75,1].map(function(x){ return ["Under " + x + "%", lt("fee",x)]; }).concat([0.1,0.2,0.3,0.5,0.75,1].map(function(x){ return ["Over " + x + "%", gt("fee",x)]; }))},
+      {id:"etf_flows", tab:"etf", label:"Net Fund Flows", tip:"Net creations minus redemptions over the period, as a share of net assets (Naver Finance cumulative net inflow).", opts:pct3("f1m","1 Month").concat(pct3("f3m","3 Month")).concat(pct3("fytd","YTD"))},
+      {id:"etf_ret", tab:"etf", label:"Annualized Return", tip:"Market price return; 3 and 5 year figures are annualized (Naver Finance).", opts:pct3("r1y","1 Year").concat(pct3("r3y","3 Year")).concat(pct3("r5y","5 Year"))},
+      {id:"etf_aum", tab:"etf", label:"AUM", opts:[["Under $10M",10],["Under $50M",50],["Under $100M",100],["Under $500M",500],["Under $1B",1000]].map(function(o){ return [o[0], lt("aum_usd", o[1] * M)]; }).concat([["Over $10M",10],["Over $50M",50],["Over $100M",100],["Over $500M",500],["Over $1B",1000],["Over $5B",5000]].map(function(o){ return [o[0], gt("aum_usd", o[1] * M)]; }))},
+      {id:"etf_tags", tab:"etf", label:"Tags", dyn:"tag", gen:1, kok:"tagk", tip:"Naver Finance ETF theme."},
+      {id:"etf_idx", tab:"etf", label:"Tracked Index", dyn:"idx", gen:1, kok:"idxk"},
+      {id:"etf_nav", tab:"etf", label:"Net Asset Value%", tip:"Price premium or discount to NAV.", opts:[["Premium (>0%)", gt("dev",0)], ["Discount (<0%)", lt("dev",0)], ["Premium over 0.5%", gt("dev",0.5)], ["Premium over 1%", gt("dev",1)], ["Discount over 0.5%", lt("dev",-0.5)], ["Discount over 1%", lt("dev",-1)]]},
+      {id:"etf_te", tab:"etf", label:"Tracking Error", opts:[0.5,1,2,5].map(function(x){ return ["Under " + x + "%", lt("te",x)]; }).concat([1,2,5,10].map(function(x){ return ["Over " + x + "%", gt("te",x)]; }))},
+      {id:"etf_tax", tab:"etf", label:"Tax Treatment", dyn:"tax", gen:1, tip:"Korean tax on gains for resident investors: domestic equity ETFs are exempt, others pay dividend income tax."}
+    ];
+    FILTERS = FILTERS.filter(function(f){ return keepD.indexOf(f.id) >= 0 || (f.tab === "tech" && !dropT[f.id]); }).map(function(f){
+      if (f.id === "ipodate"){ var g = {}; for (var k in f) g[k] = f[k]; g.label = "Inception Date"; g.tip = "Listing date on the Korea Exchange."; return g; }
+      return f;
+    }).concat(ETF_F);
+    TABS = [["desc","Descriptive"],["tech","Technical"],["etf","ETF"],["all","All"]];
+    ORDER_ALL = keepD.concat(ORDER_ALL.filter(function(id){ return id.indexOf("ta_") === 0; })).concat(ETF_F.map(function(f){ return f.id; }));
+    SIGNALS = SIGNALS.filter(function(x){ return ["cluster","netcash"].indexOf(x[0]) < 0; });
+    SIGNALS[0] = ["", "None (all ETFs)"];
+    var EC = {cat:["Single Category","l"], tag:["Tags","l"], region:["Region","l"], iss:["Sponsor","l"], idx:["Index","l"], asset:["Asset Type","l"], aum_usd:["AUM ($)"], f1m:["Flows% 1M"], f3m:["Flows% 3M"], fytd:["Flows% YTD"],
+      r1y:["Return% 1Y"], r3y:["Return% 3Y"], r5y:["Return% 5Y"], fee:["Expense"], pmtd:["Perf MTD"], p10y:["Perf 10Y"], lev:["Leverage"], dev:["Prem/Disc"], te:["Track Err"], nav:["NAV (KRW)"], ipo:["Inception","l"]};
+    for (var ek in EC) C[ek] = EC[ek];
+    C.name = ["ETF Name","l co"];
+    VIEWS = [
+      ["ov","Overview",["n","t","name","cat","tag","region","dy","price","chg","vol"]],
+      ["an","Analytics",["n","t","aum_usd","f1m","f3m","fytd","r1y","r3y","r5y","fee","price","chg"]],
+      ["perf","Performance",["n","t","pw","pm","pmtd","pq","ph","pytd","py","p3y","p5y","p10y","volw","volm","avgvol","relvol","price","chg","vol"]],
+      ["tech","Technical",["n","t","beta","atrp","sma20","sma50","sma200","hi52","lo52","rsi","price","chg","open_chg","gap","vol"]],
+      ["custom","Custom",null], ["charts","Charts",null], ["tickers","Tickers",null], ["maps","Maps",null], ["bubbles","Bubbles",null], ["stats","Stats",null]
+    ];
+    CUSTOM_DEF = ["n","t","name","iss","aum_usd","fee","dy","f1m","r1y","nav","dev","price","chg","vol"];
+    SORTS = [["t","Ticker"],["name","ETF Name"],["cat","Single Category"],["iss","Sponsor"],["mcap","AUM"],["fee","Net Expense Ratio"],["dy","Dividend Yield"],["f1m","Net Flows 1M"],["f3m","Net Flows 3M"],["fytd","Net Flows YTD"],["r1y","Return 1Y"],["r3y","Return 3Y"],["r5y","Return 5Y"],["dev","Premium/Discount"],["te","Tracking Error"],["ipo","Inception Date"],["price","Price"],["chg","Change"],["vol","Volume"],["avgvol","Average Volume"],["relvol","Relative Volume"],["pw","Performance (Week)"],["pm","Performance (Month)"],["pq","Performance (Quarter)"],["ph","Performance (Half Year)"],["py","Performance (Year)"],["pytd","Performance (YTD)"],["volw","Volatility (Week)"],["volm","Volatility (Month)"],["beta","Beta"],["rsi","Relative Strength Index (14)"],["sma20","20-Day SMA (Relative)"],["sma50","50-Day SMA (Relative)"],["sma200","200-Day SMA (Relative)"],["hi52","52-Week High (Relative)"],["lo52","52-Week Low (Relative)"]];
+    SORTKEY.aum_usd = "mcap";
+  }
 
   // ── Dynamic option lists from the data ──
   function dynOpts(f){
@@ -537,8 +600,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
         return [lab(k) + " (" + cnt[k] + ")", function(r){ return (r.th || []).some(function(no){ return f.dyn === "theme" ? TH[no] && TH[no][2] === k : no === k; }); }];
       });
     }
-    if (f.dyn === "sec" || f.dyn === "ind"){
-      var k = f.dyn, seen = {};
+    if (f.dyn === "sec" || f.dyn === "ind" || f.gen){
+      var k = (KO && f.kok) ? f.kok : f.dyn, seen = {};
       D.forEach(function(r){ if (r[k]) seen[r[k]] = (seen[r[k]] || 0) + 1; });
       return Object.keys(seen).sort().map(function(v){ return [(k === "sec" ? kt(v) : v) + " (" + seen[v] + ")", eq(k, v)]; });
     }
@@ -595,8 +658,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       s.onchange = function(){ var id = s.getAttribute("data-id"); if (s.value === "") delete F[id]; else F[id] = +s.value; page = 1; sync(); };
     });
     // My Stock Presets: saved screens in this browser
-    function presets(){ try { return JSON.parse(localStorage.getItem("ks_presets") || "[]"); } catch(e){ return []; } }
-    function drawPresets(){ var P = presets(); $("#preset").innerHTML = '<option value="">' + kt("My Stock Presets") + '</option>' + P.map(function(p, i){ return '<option value="' + i + '">' + esc(p.n) + '</option>'; }).join("") + '<option value="save">' + kt("Save Screen") + '</option>'; }
+    function presets(){ try { return JSON.parse(localStorage.getItem(ETFM ? "ks_presets_etf" : "ks_presets") || "[]"); } catch(e){ return []; } }
+    function drawPresets(){ var P = presets(); $("#preset").innerHTML = '<option value="">' + kt(ETFM ? "My ETF Presets" : "My Stock Presets") + '</option>' + P.map(function(p, i){ return '<option value="' + i + '">' + esc(p.n) + '</option>'; }).join("") + '<option value="save">' + kt("Save Screen") + '</option>'; }
     drawPresets();
     $("#preset").onchange = function(){
       var v = this.value; if (v === "save"){ this.value = ""; $("#pform").hidden = false; $("#pname").focus(); return; }
@@ -604,8 +667,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     };
     $("#psave").onclick = function(){ $("#pform").hidden = !$("#pform").hidden; if (!$("#pform").hidden) $("#pname").focus(); };
     $("#pcancel").onclick = function(){ $("#pform").hidden = true; };
-    $("#pok").onclick = function(){ var n = $("#pname").value.trim(); if (!n) return; var P = presets().filter(function(p){ return p.n !== n; }); P.push({n: n, q: location.search}); try { localStorage.setItem("ks_presets", JSON.stringify(P.slice(-20))); } catch(e){} $("#pname").value = ""; $("#pform").hidden = true; drawPresets(); };
-    $("#pdel").onclick = function(){ var i = $("#preset").value; if (i === "" || i === "save") return; var P = presets(); P.splice(+i, 1); try { localStorage.setItem("ks_presets", JSON.stringify(P)); } catch(e){} drawPresets(); };
+    $("#pok").onclick = function(){ var n = $("#pname").value.trim(); if (!n) return; var P = presets().filter(function(p){ return p.n !== n; }); P.push({n: n, q: location.search}); try { localStorage.setItem(ETFM ? "ks_presets_etf" : "ks_presets", JSON.stringify(P.slice(-20))); } catch(e){} $("#pname").value = ""; $("#pform").hidden = true; drawPresets(); };
+    $("#pdel").onclick = function(){ var i = $("#preset").value; if (i === "" || i === "save") return; var P = presets(); P.splice(+i, 1); try { localStorage.setItem(ETFM ? "ks_presets_etf" : "ks_presets", JSON.stringify(P)); } catch(e){} drawPresets(); };
     $("#vtabs").innerHTML = VIEWS.map(function(v){ return '<button type="button" role="tab" data-v="' + v[0] + '">' + kt(v[1]) + '</button>'; }).join("");
     [].forEach.call(document.querySelectorAll("#vtabs button"), function(b){ b.onclick = function(){ var v = b.getAttribute("data-v"); if (v === "custom" && view === "custom") picker(); view = v; sync(); }; });
     $("#order").onchange = function(){ order = this.value; page = 1; sync(); };
@@ -673,7 +736,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     var alt = $("#alt"), rows = list.slice(start, start + per);
     if (view === "tickers"){
       alt.innerHTML = '<div class="tgrid">' + list.slice(start, start + Math.max(per, 100)).map(function(r){
-        return '<a href="/stock/' + r.t + '/" title="' + esc(r.name) + '" style="background:' + FVMap.color(r.chg) + '"><b>' + r.t + '</b><span>' + esc(FVMap.short(r.name)) + '</span><i>' + (r.chg == null ? "-" : (r.chg > 0 ? "+" : "") + r.chg.toFixed(2) + "%") + '</i></a>';
+        return '<a href="' + href(r.t) + '" title="' + esc(r.name) + '" style="background:' + FVMap.color(r.chg) + '"><b>' + r.t + '</b><span>' + esc(FVMap.short(r.name)) + '</span><i>' + (r.chg == null ? "-" : (r.chg > 0 ? "+" : "") + r.chg.toFixed(2) + "%") + '</i></a>';
       }).join("") + '</div>';
       return;
     }
@@ -684,12 +747,12 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       return;
     }
     if (view === "stats"){
-      var F2 = [["mcap_usd","Market Cap ($)"],["pe","P/E"],["ps","P/S"],["pb","P/B"],["dy","Dividend %"],["roe","ROE %"],["roa","ROA %"],["om","Oper. Margin %"],["nm","Profit Margin %"],["sg","Sales Growth FY %"],["pw","Perf Week %"],["pm","Perf Month %"],["py","Perf Year %"],["pytd","Perf YTD %"],["beta","Beta"],["rsi","RSI (14)"],["relvol","Rel Volume"],["chg","Change %"]];
+      var F2 = ETFM ? [["mcap_usd","AUM ($)"],["fee","Expense %"],["dy","Dividend %"],["f1m","Flows% 1M"],["f3m","Flows% 3M"],["fytd","Flows% YTD"],["r1y","Return% 1Y"],["r3y","Return% 3Y"],["r5y","Return% 5Y"],["pw","Perf Week %"],["pm","Perf Month %"],["py","Perf Year %"],["pytd","Perf YTD %"],["beta","Beta"],["rsi","RSI (14)"],["relvol","Rel Volume"],["chg","Change %"]] : [["mcap_usd","Market Cap ($)"],["pe","P/E"],["ps","P/S"],["pb","P/B"],["dy","Dividend %"],["roe","ROE %"],["roa","ROA %"],["om","Oper. Margin %"],["nm","Profit Margin %"],["sg","Sales Growth FY %"],["pw","Perf Week %"],["pm","Perf Month %"],["py","Perf Year %"],["pytd","Perf YTD %"],["beta","Beta"],["rsi","RSI (14)"],["relvol","Rel Volume"],["chg","Change %"]];
       var st = function(k){ var v = list.map(function(r){ return r[k]; }).filter(function(x){ return x != null && isFinite(x); }).sort(function(a, b){ return a - b; });
         if (!v.length) return null; var n = v.length, sum = v.reduce(function(a, b){ return a + b; }, 0); return {n: n, mean: sum / n, med: n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2, min: v[0], max: v[n - 1], sum: sum}; };
       var fmt = function(k, x){ return x == null ? "-" : k === "mcap_usd" ? big(x) : f2(x); };
       var up = list.filter(function(r){ return r.chg > 0; }).length, dn = list.filter(function(r){ return r.chg < 0; }).length;
-      alt.innerHTML = '<p class="sline">' + list.length.toLocaleString("en-US") + ' stocks, ' + up + ' advancing, ' + dn + ' declining, total market cap ' + big(list.reduce(function(a, r){ return a + (r.mcap_usd || 0); }, 0)) + '</p>' +
+      alt.innerHTML = '<p class="sline">' + list.length.toLocaleString("en-US") + (ETFM ? ' ETFs, ' : ' stocks, ') + up + ' advancing, ' + dn + ' declining, ' + (ETFM ? 'total AUM ' : 'total market cap ') + big(list.reduce(function(a, r){ return a + (r.mcap_usd || 0); }, 0)) + '</p>' +
         '<table class="res"><thead><tr><th class="l">Field</th><th>Count</th><th>Mean</th><th>Median</th><th>Min</th><th>Max</th></tr></thead><tbody>' + F2.map(function(f){
           var x = st(f[0]); return '<tr><td class="l">' + f[1] + '</td><td>' + (x ? x.n.toLocaleString("en-US") : "-") + '</td><td>' + fmt(f[0], x && x.mean) + '</td><td>' + fmt(f[0], x && x.med) + '</td><td>' + fmt(f[0], x && x.min) + '</td><td>' + fmt(f[0], x && x.max) + '</td></tr>';
         }).join("") + '</tbody></table>';
@@ -702,7 +765,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
         : [["Market Cap", function(r){ return big(r.mcap_usd) + " $"; }], ["P/E", function(r){ return f2(r.pe); }], ["P/B", function(r){ return f2(r.pb); }], ["P/S", function(r){ return f2(r.ps); }], ["Dividend %", function(r){ return pn(r.dy); }], ["ROE", function(r){ return pn(r.roe); }], ["Oper. Margin", function(r){ return pn(r.om); }], ["Sales Y/Y", function(r){ return pc(r.sg); }], ["Insider Own", function(r){ return pn(r.hold); }], ["Treasury", function(r){ return pn(r.tsy); }], ["Perf Year", function(r){ return pc(r.py); }], ["Perf YTD", function(r){ return pc(r.pytd); }], ["Recom", function(r){ return r.rec == null ? "-" : f2(r.rec); }], ["Volume", function(r){ return big(r.vol); }]];
       var SNAP = [["Market Cap", "mcap_usd"],["P/E","pe"],["P/S","ps"],["P/B","pb"],["P/C","pc"],["P/FCF","pfcf"],["EV/EBITDA","evebitda"],["Dividend %","dy"],["Payout","pay"],["EPS (FY)","eps"],["EPS this Y","epsg"],["EPS Q/Q","epsq"],["Sales Q/Q","sq"],["Sales past 3Y","s3"],["ROA","roa"],["ROE","roe"],["ROIC","roic"],["Gross Margin","gm"],["Oper. Margin","om"],["Profit Margin","nm"],["Current Ratio","cur"],["Quick Ratio","qr"],["Debt/Eq","de"],["LT Debt/Eq","ltde"],["Insider Own","hold"],["Insider Trans","insp"],["Treasury","tsy"],["Float","shsf"],["Shs Outstand","shs"],["Recom","rec"],["Target Price","tgt"],["Earnings","ed"],["Perf Week","pw"],["Perf Month","pm"],["Perf Quarter","pq"],["Perf Half Y","ph"],["Perf Year","py"],["Perf YTD","pytd"],["Beta","beta"],["ATR %","atrp"],["Volatility W","volw"],["Volatility M","volm"],["SMA20","sma20"],["SMA50","sma50"],["SMA200","sma200"],["52W High","hi52"],["52W Low","lo52"],["RSI (14)","rsi"],["Rel Volume","relvol"],["Avg Volume","avgvol"],["Volume","vol"],["Price","price"],["Change","chg"],["Gap","gap"]];
       alt.innerHTML = few.map(function(r){
-        var head = '<div class="bh"><a href="/stock/' + r.t + '/"><b>' + r.t + '</b></a><span>' + esc(KO && r.ko ? r.ko : r.name) + '</span><span class="m">' + esc(kt(r.sec || "")) + ' | ' + esc(r.ind || "") + ' | ' + r.x + '</span><em class="' + (r.chg > 0 ? "up" : r.chg < 0 ? "dn" : "") + '">' + int(r.price) + ' ' + (r.chg == null ? "" : (r.chg > 0 ? "+" : "") + r.chg.toFixed(2) + "%") + '</em></div>';
+        var head = '<div class="bh"><a href="' + href(r.t) + '"><b>' + r.t + '</b></a><span>' + esc(KO && r.ko ? r.ko : r.name) + '</span><span class="m">' + esc(kt(r.sec || "")) + ' | ' + esc(r.ind || "") + ' | ' + r.x + '</span><em class="' + (r.chg > 0 ? "up" : r.chg < 0 ? "dn" : "") + '">' + int(r.price) + ' ' + (r.chg == null ? "" : (r.chg > 0 ? "+" : "") + r.chg.toFixed(2) + "%") + '</em></div>';
         if (view === "snap"){
           var cells = SNAP.map(function(x){ return '<td class="l n">' + kt(x[0]) + '</td><td>' + (x[1] === "mcap_usd" ? big(r.mcap_usd) : cell(x[1], r)) + '</td>'; }), trs = "";
           for (var i = 0; i < cells.length; i += 6) trs += '<tr>' + cells.slice(i, i + 6).join("") + '</tr>';
@@ -736,7 +799,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     }
     if (view === "charts"){
       alt.innerHTML = '<div class="cgrid">' + rows.map(function(r){
-        return '<a class="cc" href="/stock/' + r.t + '/"><div class="ch"><b>' + r.t + '</b><span>' + esc(FVMap.short(r.name)) + '</span><em class="' + (r.chg > 0 ? "up" : r.chg < 0 ? "dn" : "") + '">' + int(r.price) + ' ' + (r.chg == null ? "" : (r.chg > 0 ? "+" : "") + r.chg.toFixed(2) + "%") + '</em></div><canvas data-t="' + r.t + '" data-x="' + r.x + '"></canvas></a>';
+        return '<a class="cc" href="' + href(r.t) + '"><div class="ch"><b>' + r.t + '</b><span>' + esc(FVMap.short(r.name)) + '</span><em class="' + (r.chg > 0 ? "up" : r.chg < 0 ? "dn" : "") + '">' + int(r.price) + ' ' + (r.chg == null ? "" : (r.chg > 0 ? "+" : "") + r.chg.toFixed(2) + "%") + '</em></div><canvas data-t="' + r.t + '" data-x="' + r.x + '"></canvas></a>';
       }).join("") + '</div>';
       [].forEach.call(alt.querySelectorAll("canvas"), function(cv){
         var t = cv.getAttribute("data-t"), sym = t + (cv.getAttribute("data-x") === "KOSPI" ? ".KS" : ".KQ");
@@ -789,14 +852,14 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     });
   }
   function picker(){
-    var cur = customCols(), keys = Object.keys(C).filter(function(k){ return k !== "n"; });
+    var cur = customCols(), keys = Object.keys(C).filter(function(k){ return k !== "n" && (!ETFM || META.fields.indexOf(k) >= 0 || k === "name" || k === "aum_usd"); });
     var box = document.createElement("div"); box.className = "picker";
     box.innerHTML = '<div class="pk"><h3>Custom columns</h3><div class="pkg">' + keys.map(function(k){ return '<label><input type="checkbox" value="' + k + '"' + (cur.indexOf(k) >= 0 ? " checked" : "") + '> ' + C[k][0] + '</label>'; }).join("") + '</div><div class="pkb"><button type="button" class="btn-s" data-a="def">Default</button><button type="button" class="btn-s on" data-a="ok">Apply</button><button type="button" class="btn-s" data-a="x">Cancel</button></div></div>';
     document.body.appendChild(box);
     box.onclick = function(e){
       var a = e.target.getAttribute && e.target.getAttribute("data-a"); if (!a && e.target !== box) return;
-      if (a === "ok"){ var c = [].filter.call(box.querySelectorAll("input"), function(i){ return i.checked; }).map(function(i){ return i.value; }); try { localStorage.setItem("ks_custom_cols", JSON.stringify(c)); } catch(_){} }
-      if (a === "def"){ try { localStorage.removeItem("ks_custom_cols"); } catch(_){} }
+      if (a === "ok"){ var c = [].filter.call(box.querySelectorAll("input"), function(i){ return i.checked; }).map(function(i){ return i.value; }); try { localStorage.setItem(ETFM ? "ks_custom_cols_etf" : "ks_custom_cols", JSON.stringify(c)); } catch(_){} }
+      if (a === "def"){ try { localStorage.removeItem(ETFM ? "ks_custom_cols_etf" : "ks_custom_cols"); } catch(_){} }
       box.remove(); sync();
     };
   }
@@ -841,22 +904,23 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   function notes(){
     var up = META.updated ? new Date(META.updated) : null, ad = META.asof ? new Date(META.asof + "T00:00:00+09:00") : up;
     var dstr = function(d){ return d.toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Seoul"}); };
+    if (ETFM){ $("#dek").textContent = "All " + D.length.toLocaleString("en-US") + " ETFs listed on the Korea Exchange, with assets, fees, fund flows and returns from Naver Finance and prices from the daily close" + (META.asof ? " (data as of " + String(META.asof).slice(0, 10) + ")." : "."); return; }
     $("#dek").textContent = "All " + META.count.toLocaleString("en-US") + " KOSPI and KOSDAQ stocks, filtered the way Finviz filters US stocks, with filters built on Korean insider, fund and buyback filings." +
       (META.intraday && up ? " Prices as of " + up.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit", timeZone:"Asia/Seoul"}) + " Seoul time on " + dstr(up) + ", during trading." : ad ? " Prices as of the close on " + dstr(ad) + "." : "");
   }
 
   readUrl();
-  $("#res").innerHTML = '<tbody><tr class="none"><td>Loading KOSPI and KOSDAQ stocks</td></tr></tbody>';
+  $("#res").innerHTML = '<tbody><tr class="none"><td>' + (ETFM ? "Loading Korean ETFs" : "Loading KOSPI and KOSDAQ stocks") + '</td></tr></tbody>';
   function load(tries){
     var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 20000);
-    return fetch("screener.json?ts=" + Math.floor(Date.now() / 600000) + (tries ? "&r=" + tries : ""), ctl ? {signal: ctl.signal} : {}).then(function(r){
+    return fetch((ETFM ? "etf.json" : "screener.json") + "?ts=" + Math.floor(Date.now() / 600000) + (tries ? "&r=" + tries : ""), ctl ? {signal: ctl.signal} : {}).then(function(r){
       clearTimeout(timer); if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).catch(function(e){ clearTimeout(timer); if (tries < 2) return new Promise(function(ok){ setTimeout(ok, 1500); }).then(function(){ return load(tries + 1); }); throw e; });
   }
   var thP = fetch("themes.json?t=" + Math.floor(Date.now() / 3600000)).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; });
   load(0).then(function(j){ return thP.then(function(t){ TH = t || {}; return j; }); }).then(function(j){
     META = j.meta; var fl = META.fields;
-    D = j.rows.map(function(a){ var o = {}; for (var i = 0; i < fl.length; i++) o[fl[i]] = a[i]; o._s = (o.name + " " + o.ko).toLowerCase(); o.ups = o.tgt && o.price ? (o.tgt / o.price - 1) * 100 : null; return o; });
+    D = j.rows.map(function(a){ var o = {}; for (var i = 0; i < fl.length; i++) o[fl[i]] = a[i]; o._s = ((o.name || "") + " " + o.ko).toLowerCase(); if (ETFM){ o.mcap = o.aum; o.mcap_usd = o.aum_usd; o.x = "KOSPI"; o.sec = o.asset; o.ind = o.cat; if (!o.name) o.name = o.ko; } o.ups = o.tgt && o.price ? (o.tgt / o.price - 1) * 100 : null; return o; });
     // Drop address parameters that no longer exist, so an old link never breaks the page
     if (!VIEWS.some(function(v){ return v[0] === view; })) view = "ov";
     Object.keys(F).forEach(function(id){ if (!FILTERS.some(function(f){ return f.id === id; })) delete F[id]; });
