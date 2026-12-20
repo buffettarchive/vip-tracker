@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: research
+  group: xcheck
   cancel-in-progress: false
 
 jobs:
