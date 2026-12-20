@@ -173,7 +173,7 @@ def main():
                 rows = call(corp_code=c, bsns_year=str(y), reprt_code=rc, fs_div=fs)
                 if rows is None:
                     stop = True; break
-            cache[c] = {"fs": fs, "a": parse(rows)} if rows else {"fs": None, "a": {}}
+            cache[c] = {"fs": fs, "cur": (rows[0].get("currency") or "KRW") if rows else None, "a": parse(rows)} if rows else {"fs": None, "a": {}}
             if i % 300 == 299:
                 save(fname, cache)
         save(fname, cache)

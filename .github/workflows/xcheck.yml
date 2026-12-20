@@ -1,0 +1,39 @@
+name: 재무 데이터 검증
+
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: 이번에 교차 검증할 최대 종목 수
+        default: "3000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: 내부 정합성
+        run: python ops/check_fin.py
+      - name: 교차 대조
+        env:
+          XCHECK_MAX: ${{ inputs.max || '3000' }}
+        run: python fetch_xcheck.py
+      - name: 커밋 & 푸시
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add screener_cache/fin_check.json screener_cache/xcheck.json screener_cache/news_latest.json || true
+          git diff --cached --quiet || { git commit -qm "xcheck: financial data verification"; for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && break; sleep 7; done; }

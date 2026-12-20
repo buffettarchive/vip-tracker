@@ -37,12 +37,19 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           STMT_BUDGET: "7000"
         run: python fetch_stmt.py
+      - name: 재무 데이터 검증 (내부 정합성, 네이버 재무 요약과 교차 대조)
+        if: always()
+        env:
+          XCHECK_MAX: "700"
+        run: |
+          python ops/check_fin.py || true
+          python fetch_xcheck.py || true
       - name: 중간 저장
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add screener_cache/gov.json screener_cache/stmt_*.json || true
+          git add screener_cache/gov.json screener_cache/stmt_*.json screener_cache/fin_check.json screener_cache/xcheck.json screener_cache/news_latest.json || true
           git diff --cached --quiet || { git commit -qm "research: governance and statements"; for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && break; sleep 7; done; }
       - name: 기업 프로필
         env:

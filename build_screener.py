@@ -23,6 +23,7 @@ finviz.com 스크리너를 그대로 옮긴 영문 스크리너용 데이터. �
 DART 호출은 보고서 기간별로 캐시(screener_cache/)에 남겨, 새 보고서가 나온 회사만 다시 부른다.
 """
 
+import stmtlib
 import os, io, re, sys, json, time, math, zipfile, datetime as dt
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -699,7 +700,7 @@ def site_signals():
 
 
 # ── 조립 ─────────────────────────────────────────────────────────
-MCLOSE, FULLA, DIV2, CONS, EARN = {}, {}, {}, {}, {}
+MCLOSE, FULLA, DIV2, CONS, EARN, NEWS = {}, {}, {}, {}, {}, {}
 FIELDS = ["t", "name", "ko", "x", "sec", "ind", "mcap", "mcap_usd", "price", "chg", "vol", "avgvol", "relvol",
           "pe", "ps", "pb", "dy", "roe", "roa", "om", "nm", "cur", "le", "sg", "nig", "sg3", "sg_ytd", "opg_ytd",
           "sales", "op", "ni", "eq", "fs",
@@ -707,7 +708,8 @@ FIELDS = ["t", "name", "ko", "x", "sec", "ind", "mcap", "mcap_usd", "price", "ch
           "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg",
           "prev", "open", "high", "low", "h52", "l52",
           "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200",
-          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed"]
+          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed", "nw",
+          "pc", "pfcf", "evebitda", "evsales", "roic", "gm", "de", "ltde", "s3", "s5", "eps3", "eps5", "epsq", "stt", "epst"]
 
 
 # 영문 회사명: 사이트 번역 사전(i18n_en.json)의 이름을 먼저 쓰고, 없으면 DART 영문명을 build_i18n.py와 같은 방식으로 다듬음
@@ -878,9 +880,11 @@ def main():
 
     sig = site_signals()
     EN = english_names()
-    global MCLOSE, FULLA, DIV2, CONS, EARN
+    global MCLOSE, FULLA, DIV2, CONS, EARN, NEWS
     MCLOSE = load("mclose.json", {}) or {}
     CONS = load("consensus_summary.json", {}) or {}
+    NEWS = load("news_latest.json", {}) or {}
+    stmtlib.stmt_load(CACHE_DIR)
     EARN = {}
     for t, lst in (load("filings.json", {}) or {}).items():
         for d, no, nm, en, who in lst:
@@ -977,6 +981,12 @@ def main():
         cs = CONS.get(v["stock"]) or {}
         row["tgt"], row["rec"], row["nan"] = cs.get("tgt"), cs.get("rec"), cs.get("n")
         row["ed"] = EARN.get(v["stock"])
+        row["nw"] = NEWS.get(v["stock"])
+        # 전체 재무제표(DART)로 계산하는 지표: P/C, P/FCF, EV/EBITDA, EV/Sales, ROIC, 매출총이익률, 차입금/자본, 성장률
+        try:
+            row.update(stmtlib.metrics(c, row.get("mcap"), lambda y, rc: (load(f"shares_{y}_{rc}.json", {}) or {}).get(c)))
+        except Exception as e:
+            pass
         hp, tp = row.get("hold"), row.get("tsy")
         row["flt"] = max(0.0, 100 - (hp or 0) - (tp or 0)) if hp is not None else None
         # 공시 원문의 주식수나 단위가 잘못 적힌 경우를 거름: 시가총액이 자본의 100배를 넘으면 시가총액과 배수를 비움
