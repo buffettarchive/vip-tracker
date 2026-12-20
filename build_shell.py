@@ -10,9 +10,9 @@ build_shell.py - 모든 페이지에 Finviz식 머리말(로고, 검색창, 메�
 """
 import os, re
 
-PAGES = ["index.html", "screener.html", "map.html", "groups.html", "insider.html", "404.html", "privacy.html"]
+PAGES = ["index.html", "screener.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html"]
 NAV = [("index.html", "./", "Home", "홈"), ("screener.html", "screener.html", "Screener", "스크리너"),
-       ("map.html", "map.html", "Maps", "지도"), ("groups.html", "groups.html", "Groups", "업종"),
+       ("map.html", "map.html", "Maps", "지도"), ("news.html", "news.html", "News", "뉴스"), ("groups.html", "groups.html", "Groups", "업종"),
        ("insider.html", "insider.html", "Insider", "내부자")]
 
 # 한국어판 메타 정보 (제목, 설명)
@@ -26,7 +26,9 @@ KO_META = {
     "groups.html": ("업종별 수익률 | koreanstocks",
                     "한국 상장사의 섹터, 업종, 시가총액, 시장별 수익률과 밸류에이션을 비교합니다."),
     "insider.html": ("내부자 거래 | koreanstocks",
-                     "한국 상장사 임원과 주요주주의 자사주 매수 공시를 DART에서 모아 최신순으로 보여줍니다."),
+                     "한국 상장사 임원과 주요주주의 매수, 매도, 스톡옵션 행사 등 소유상황보고를 DART에서 모아 최신순으로 보여줍니다."),
+    "news.html": ("한국 증시 뉴스 | koreanstocks",
+                  "국내 증시 주요 뉴스, 많이 본 종목 뉴스, 해외 증시 뉴스와 증권사 기업 분석 리포트를 한 화면에서 봅니다."),
     "404.html": ("페이지를 찾을 수 없습니다 | koreanstocks", ""),
 }
 
