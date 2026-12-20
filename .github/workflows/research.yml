@@ -7,7 +7,7 @@ on:
     inputs:
       ir_max:
         description: 이번 실행에서 새로 작성할 최대 종목 수
-        default: "150"
+        default: "400"
 
 permissions:
   contents: write
@@ -48,7 +48,7 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          IR_MAX: ${{ inputs.ir_max || '150' }}
+          IR_MAX: ${{ inputs.ir_max || '400' }}
         run: python fetch_ir.py
       - name: 커밋 & 푸시
         if: always()

@@ -16,8 +16,8 @@ fetch_ir.py - 종목별 기업 프로필 자동 작성 (영문, 국문)
 
 환경 변수
   ANTHROPIC_API_KEY  없으면 목록 수집만 하고 작성은 건너뜀
-  IR_MODEL           기본 claude-opus-5-5
-  IR_MAX             이번 실행에서 새로 작성할 최대 종목 수 (기본 150)
+  IR_MODEL           기본 claude-haiku-5-5 (가장 저렴한 모델, 숫자 검증으로 품질 보완. 중요 종목만 상위 모델로 다시 쓸 수 있음)
+  IR_MAX             이번 실행에서 새로 작성할 최대 종목 수 (기본 400)
   DART_API_KEY
 """
 import os, re, io, json, time, zipfile, subprocess, tempfile, datetime as dt
@@ -30,8 +30,8 @@ PROF = f"{CACHE}/profiles"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 S = requests.Session(); S.headers.update(UA)
 KEY = os.environ.get("ANTHROPIC_API_KEY", "")
-MODEL = os.environ.get("IR_MODEL", "claude-opus-5-5")
-MAX_NEW = int(os.environ.get("IR_MAX", "150"))
+MODEL = os.environ.get("IR_MODEL", "claude-haiku-5-5")
+MAX_NEW = int(os.environ.get("IR_MAX", "400"))
 DART_KEY = os.environ.get("DART_API_KEY", "")
 KIRS = "한국IR협의회"
 NAVER = "https://m.stock.naver.com/front-api/research"
@@ -113,7 +113,7 @@ def pdf_text(url):
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(b); f.flush()
         try:
-            out = subprocess.run(["pdftotext", "-layout", "-l", "16", f.name, "-"], capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
+            out = subprocess.run(["pdftotext", "-layout", "-l", "10", f.name, "-"], capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
         except Exception:
             return ""
     out = re.sub(r"[ \t]{3,}", "  ", out)
@@ -159,7 +159,7 @@ def dart_text(corp):
             t = re.sub(r"[ \t]+", " ", t)
             out.append(re.sub(r"\n\s*\n+", "\n", t))
     text = "".join(out)
-    return rno, text[:60000]
+    return rno, text[:30000]
 
 
 # ── 3. 작성 (Claude API) ───────────────────────────────────────
