@@ -760,7 +760,7 @@ FIELDS = ["t", "name", "ko", "x", "sec", "ind", "indk", "mcap", "mcap_usd", "pri
           "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg",
           "prev", "open", "high", "low", "h52", "l52",
           "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200",
-          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed", "nw", "anu", "and",
+          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed", "nw", "anu", "and", "is30",
           "pc", "pfcf", "evebitda", "evsales", "roic", "gm", "de", "ltde", "s3", "s5", "eps3", "eps5", "epsq", "stt", "epst"]
 
 
@@ -849,7 +849,7 @@ def month_closes(syms):
     return out
 
 
-HIST, GSRC = {}, []
+HIST, GSRC, SELLERS = {}, [], {}
 
 
 def group_history(bench):
@@ -980,6 +980,13 @@ def main():
     MCLOSE = load("mclose.json", {}) or {}
     CONS = load("consensus_summary.json", {}) or {}
     UPJ.update(load("upjong.json", {}) or {})
+    try:
+        d30 = (TODAY - dt.timedelta(days=30)).isoformat()
+        for r in (json.load(open("docs/insider_all.json", encoding="utf-8")).get("rows") or []):
+            if r[7] == "Sale" and r[1] >= d30:
+                SELLERS.setdefault(r[2], set()).add(r[4])
+    except Exception:
+        pass
     NEWS = load("news_latest.json", {}) or {}
     stmtlib.stmt_load(CACHE_DIR)
     EARN = {}
@@ -1092,6 +1099,7 @@ def main():
             if h.get("act") == "down" or ch < -0.5:
                 dns.append(100 if h.get("act") == "down" else -ch)
         row["anu"], row["and"] = (max(ups) if ups else None), (max(dns) if dns else None)
+        row["is30"] = len(SELLERS.get(v["stock"], ())) or None     # 최근 30일 장내외 매도한 내부자 수 (insider_all.json)
         # 전체 재무제표(DART)로 계산하는 지표: P/C, P/FCF, EV/EBITDA, EV/Sales, ROIC, 매출총이익률, 차입금/자본, 성장률
         try:
             row.update(stmtlib.metrics(c, row.get("mcap"), lambda y, rc: (load(f"shares_{y}_{rc}.json", {}) or {}).get(c)))
