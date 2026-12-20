@@ -45,6 +45,9 @@
 .ins tr.buy td{color:var(--link)}
 .ins2 tr.buy td{color:var(--link);background:rgba(87,174,251,.15)}
 .empty-row td{color:var(--mut);text-align:center}
+table.nws td{padding:2px 6px;height:20px;border:0!important}
+table.nws td.tm{width:96px;text-align:right;color:var(--tx2);white-space:nowrap}
+table.nws td .src{color:var(--mut);margin-left:6px}
 </style>
 </head>
 <body>
@@ -95,6 +98,11 @@
     </div>
   </div>
 
+  <div class="home sec" id="hlRow" hidden>
+    <table class="st bd nws" id="hl"></table>
+    <div></div>
+  </div>
+
   <div class="home sec">
     <table class="st bd ins" id="insL"></table>
     <table class="st bd ins2" id="insR"></table>
@@ -126,7 +134,17 @@
   function md(d){ d = String(d).replace(/-/g, ""); return KO ? (+d.slice(4,6)) + "월 " + (+d.slice(6,8)) + "일" : MON[+d.slice(4,6)-1] + " " + (+d.slice(6,8)); }
 
   /* Index charts: 5 minute candles of the current session, previous close as a dashed line */
-  function drawIndex(cv, name, d){
+  function relVol(d1, d5){
+    if (!d1 || !d5 || !d1.t || !d5.t) return null;
+    var day = function(t){ return Math.floor((t + 9 * 3600) / 86400); }, tod = function(t){ return (t + 9 * 3600) % 86400; };
+    var today = day(d1.t[d1.t.length - 1]), cut = tod(d1.t[d1.t.length - 1]) + 300, now = 0, prev = {};
+    d1.v.forEach(function(v){ now += v || 0; });
+    d5.t.forEach(function(t, i){ var k = day(t); if (k === today || tod(t) >= cut) return; prev[k] = (prev[k] || 0) + (d5.v[i] || 0); });
+    var days = Object.keys(prev).filter(function(k){ return prev[k] > 0; }); if (!days.length || !now) return null;
+    var avg = days.reduce(function(a, k){ return a + prev[k]; }, 0) / days.length;
+    return now / avg;
+  }
+  function drawIndex(cv, name, d, rv){
     var dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -143,7 +161,7 @@
     var ct = (ch >= 0 ? "+" : "") + ch.toFixed(2) + " (" + cp.toFixed(2) + "%)";
     g.textAlign = "right"; g.fillText(ct, W - 56, 21); g.textAlign = "left";
     // Plot area: 09:00 to 15:30 KST
-    var L = 14, R = W - 52, Tp = 36, B = H - 22;
+    var L = rv != null ? 40 : 14, R = W - 52, Tp = 36, B = H - 22;
     var day0 = Math.floor((d.t[0] + 9 * 3600) / 86400) * 86400 - 9 * 3600, t0 = day0 + 9 * 3600, t1 = day0 + 15.5 * 3600;
     var lo = Math.min.apply(null, d.l.concat([prev])), hi = Math.max.apply(null, d.h.concat([prev])), pad = (hi - lo) * .08 || 1;
     lo -= pad; hi += pad;
@@ -155,6 +173,15 @@
     for (var v = Math.ceil(lo / step) * step; v <= hi; v += step){ g.fillText(v.toLocaleString("en-US", {maximumFractionDigits: step < 1 ? 2 : 0}), R + 6, Y(v) + 3); }
     // time axis
     for (var h = 9; h <= 15; h++){ var x = X(day0 + h * 3600); g.fillText((h > 12 ? h - 12 : h) + (h < 12 ? "AM" : "PM"), x - 10, H - 7); }
+    // relative volume bar, as on the Finviz home charts: today's volume so far against the same time on the previous sessions
+    if (rv != null){
+      var top = 2.5, Yr = function(v){ return B - Math.min(v, top) / top * (B - Tp); };
+      g.font = font(400, 9); g.fillStyle = "#a3a8b9"; g.textAlign = "right";
+      [0.5, 1, 1.5, 2].forEach(function(v){ g.fillText(v.toFixed(1), 30, Yr(v) + 3); });
+      g.fillStyle = "#2f91ef"; g.fillRect(4, Yr(rv), 7, B - Yr(rv));
+      g.save(); g.translate(17, B - 2); g.rotate(-Math.PI / 2); g.textAlign = "left"; g.font = font(400, 7); g.fillStyle = "#676f85"; g.fillText(T("RELATIVE VOLUME", "상대 거래량"), 0, 0); g.restore();
+      g.textAlign = "left";
+    }
     // previous close
     g.strokeStyle = "rgba(251,80,87,.7)"; g.setLineDash([2, 2]); g.beginPath(); g.moveTo(L, Y(prev)); g.lineTo(R, Y(prev)); g.stroke(); g.setLineDash([]);
     // candles
@@ -175,8 +202,11 @@
   function charts(market){
     IDX.forEach(function(x, i){
       var cv = document.getElementById("ix" + i);
-      fetch(WORKER + "/chart?s=" + encodeURIComponent(x[1]) + "&r=1d").then(function(r){ if (!r.ok) throw r.status; return r.json(); })
-        .then(function(d){ drawIndex(cv, x[0], d); })
+      var get = function(r){ return fetch(WORKER + "/chart?s=" + encodeURIComponent(x[1]) + "&r=" + r).then(function(q){ if (!q.ok) throw q.status; return q.json(); }); };
+      get("1d").then(function(d){
+          drawIndex(cv, x[0], d);
+          get("5d").then(function(d5){ var rv = relVol(d, d5); if (rv != null) drawIndex(cv, x[0], d, rv); }).catch(function(){});
+        })
         .catch(function(){ drawIndex(cv, x[0], market && market.intraday && market.intraday[x[0]]); });
     });
   }
@@ -261,6 +291,17 @@
     var tr = e.target.closest && e.target.closest("tr[data-href]");
     if (tr && !e.target.closest("a")) location.href = tr.getAttribute("data-href");
   });
+
+  /* Headlines: Korean stock market news from Google News through the relay */
+  fetch(WORKER + "/news?q=" + encodeURIComponent("KOSPI")).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+    var it = (j && j.items) || []; if (!it.length) return;
+    var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    document.getElementById("hl").innerHTML = '<thead><tr><th colspan="2">' + T("Headlines", "주요 뉴스") + '</th></tr></thead><tbody>' + it.slice(0, 8).map(function(x){
+      var d = new Date((x.d + 9 * 3600) * 1000), iso = d.toISOString().slice(0, 10), hm = ("0" + (d.getUTCHours() % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + (d.getUTCHours() < 12 ? "AM" : "PM");
+      return '<tr><td class="tm">' + (iso === today ? hm : MON[d.getUTCMonth()] + "-" + ("0" + d.getUTCDate()).slice(-2)) + '</td><td class="ell"><a href="' + E(x.u) + '" target="_blank" rel="noopener nofollow">' + E(x.t) + '</a><span class="src">(' + E(x.s) + ')</span></td></tr>';
+    }).join("") + '</tbody>';
+    document.getElementById("hlRow").hidden = false;
+  }).catch(function(){});
 
   var hm = new FVMap.Heatmap(document.getElementById("hm"), {label: 14});
   j("market.json").then(function(M){ mkt(M); charts(M); }).catch(function(){ charts(null); });

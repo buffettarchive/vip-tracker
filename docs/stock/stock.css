@@ -76,3 +76,17 @@ table.prof td.sl{color:#868ea5;width:220px}
 table.prof th{font-weight:600;color:var(--tx)}
 table.prof span[lang=ko]{color:var(--mut);margin-left:6px}
 .ctip{position:absolute;pointer-events:none;background:#2c303b;border:.67px solid var(--line);border-radius:4px;padding:3px 6px;font-size:11px;line-height:14px;color:var(--tx);white-space:nowrap;display:none}
+
+.ana .sum{display:flex;gap:48px;align-items:flex-end;padding:4px 6px 12px}
+.ana .sum div{font-size:12px;line-height:16px;color:var(--tx2)}
+.ana .sum b{display:block;font-size:20px;line-height:26px;font-weight:600;color:var(--tx)}
+.ana .dist{display:flex;gap:4px;margin-top:6px;width:220px}
+.ana .dist i{display:block;height:4px;border-radius:2px}
+.ana .dist small{display:block;font-size:10px;color:var(--mut);margin-top:4px}
+.ana table td{padding:2px 6px;height:21px;border-top:.67px solid var(--bar)}
+.act{display:inline-block;padding:0 4px;border-radius:3px;font-size:11px;line-height:16px;color:#fff}
+.act.up{background:#1f8b4c}.act.dn{background:#c0292f}.act.nt{background:transparent;color:var(--tx2)}
+table.nws td{padding:2px 6px;height:20px;border:0!important}
+table.nws td.tm{width:120px;text-align:right;color:var(--tx2);white-space:nowrap}
+table.nws td a{color:var(--link)}
+table.nws td .src{color:var(--mut);margin-left:6px}

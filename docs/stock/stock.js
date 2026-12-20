@@ -45,6 +45,40 @@
     [].forEach.call(document.querySelectorAll(".snap td[data-k]"), function(td){ var k = td.getAttribute("data-k"); if (V[k] != null) td.innerHTML = V[k]; });
   }).catch(function(){});
 
+  /* Analyst ratings (Yahoo Finance) and news headlines (Google News), both through the site's Cloudflare relay */
+  var RELAY = "https://dart-pdf.harold08.workers.dev";
+  var NOW_PRICE = null;
+  fetch(RELAY + "/analyst?s=" + encodeURIComponent(B.sym)).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(a){
+    if (!a || !a.n) return;
+    var el = $("analyst"), up = a.tmean && a.price ? (a.tmean / a.price - 1) * 100 : null, t0 = (a.trend || [])[0] || {};
+    var buy = (t0.sb || 0) + (t0.b || 0), hold = t0.h || 0, sell = (t0.s || 0) + (t0.ss || 0), tot = buy + hold + sell || 1;
+    var KEY = {strong_buy: "Strong Buy", buy: "Buy", hold: "Hold", underperform: "Underperform", sell: "Sell"};
+    var h = '<div class="sum"><div>Consensus<b class="' + (/buy/.test(a.key) ? "up" : /sell|under/.test(a.key) ? "dn" : "") + '">' + (KEY[a.key] || "-") + '</b></div>' +
+      '<div>Avg. Price Target<b>' + (a.tmean ? "\u20a9" + num(a.tmean) : "-") + '</b></div>' +
+      '<div>Implied Upside<b class="' + cls(up) + '">' + (up != null ? (up > 0 ? "+" : "") + num(up, 1) + "%" : "-") + '</b></div>' +
+      '<div>Target Range<b>' + (a.tlow && a.thigh ? num(a.tlow) + " - " + num(a.thigh) : "-") + '</b></div>' +
+      '<div>Analysts<b>' + a.n + '</b></div>' +
+      (t0.p ? '<div>Rating Distribution<span class="dist"><i style="width:' + buy / tot * 100 + '%;background:#34c062"></i><i style="width:' + hold / tot * 100 + '%;background:#a3a8b9"></i><i style="width:' + sell / tot * 100 + '%;background:#fb5057"></i></span><small>' + buy + ' Buy, ' + hold + ' Hold, ' + sell + ' Sell</small></div>' : '') + '</div>';
+    if (a.hist && a.hist.length){
+      h += '<table class="st bd"><thead><tr><th>Date</th><th>Action</th><th>Analyst</th><th>Rating Change</th></tr></thead><tbody>' + a.hist.slice(0, 10).map(function(x){
+        var d = new Date(x.d * 1000), act = x.a === "up" ? '<span class="act up">Upgrade</span>' : x.a === "down" ? '<span class="act dn">Downgrade</span>' : '<span class="act nt">' + (x.a === "init" ? "Initiated" : "Reiterated") + '</span>';
+        return '<tr><td>' + MON[d.getUTCMonth()] + " " + ("0" + d.getUTCDate()).slice(-2) + ", " + d.getUTCFullYear() + '</td><td>' + act + '</td><td>' + F.esc(x.f) + '</td><td>' + (x.fr ? F.esc(x.fr) + " &rarr; " : "") + F.esc(x.to) + '</td></tr>';
+      }).join("") + '</tbody></table>';
+    }
+    el.innerHTML = '<table class="st bd"><thead><tr><th>Analyst Ratings (Yahoo Finance)</th></tr></thead></table>' + h;
+    el.hidden = false;
+  }).catch(function(){});
+  if (B.en) fetch(RELAY + "/news?q=" + encodeURIComponent(FVshort(B.en))).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+    var it = (j && j.items) || []; if (!it.length) return;
+    var last = "", h = it.slice(0, 20).map(function(x){
+      var d = x.d ? new Date((x.d + 9 * 3600) * 1000) : null, day = d ? MON[d.getUTCMonth()] + "-" + ("0" + d.getUTCDate()).slice(-2) + "-" + String(d.getUTCFullYear()).slice(2) : "";
+      var hm = d ? ("0" + (d.getUTCHours() % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + (d.getUTCHours() < 12 ? "AM" : "PM") : "";
+      var tm = day !== last ? day + " " + hm : hm; last = day;
+      return '<tr><td class="tm">' + tm + '</td><td><a href="' + F.esc(x.u) + '" target="_blank" rel="noopener nofollow">' + F.esc(x.t) + '</a><span class="src">(' + F.esc(x.s) + ')</span></td></tr>';
+    }).join("");
+    $("nws").innerHTML = h; $("news").hidden = false;
+  }).catch(function(){});
+
   function peers(rows){
     var list = rows.filter(function(r){ return r.t !== T; }).slice(0, 10), el = $("peers");
     if (!el || !list.length){ if (el) el.hidden = true; return; }

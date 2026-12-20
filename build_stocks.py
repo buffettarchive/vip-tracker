@@ -586,7 +586,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
                   f'<script type="application/json" id="fin-data">{json.dumps(fcd, separators=(",", ":"))}</script></section>') if fcd else ""
     prof_rows = "".join(f'<tr><td class="sl">{k}</td><td>{v}</td></tr>' for k, v in prof)
     co_link = f'<a class="co" href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(name)}</a>' if hm and re.match(r"https?://[\w.-]+", hm) else f'<span class="co">{esc(name)}</span>'
-    tabs = [("overview", "Overview"), ("financials", "Financials")] + ([("insiders", "Insider Trading")] if ins else []) + [("profile", "Profile")]
+    tabs = [("overview", "Overview"), ("news", "News"), ("financials", "Financials")] + ([("insiders", "Insider Trading")] if ins else []) + [("profile", "Profile")]
     tabs_html = "".join(f'<a href="/stock/{t}/#{k}" class="qtab{" on" if k == "overview" else ""}">{v}</a>' for k, v in tabs)
     sq = lambda q: "screener.html?" + q
     badges = (f'<a class="bdg" href="groups.html?g=sector">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
@@ -620,7 +620,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <link rel="stylesheet" href="stock/stock.css?v=2" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body data-t="{t}" data-sym="{sym}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
+<body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
 {HEADER.replace("__SELF__", f"/stock/{t}/")}
 <main class="qp" id="overview">
   <div class="qh">
@@ -637,6 +637,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 
   <div class="peers" id="peers"></div>
   {snap_html}
+  <section id="analyst" class="sec ana" hidden></section>
+  <section id="news" class="sec" hidden><table class="st bd nws"><tbody id="nws"></tbody></table></section>
   <div id="financials"></div>
   {fin_charts}
   <section class="sec"><table class="st bd fst"><thead><tr><th>Financial Statements (KRW bn)</th></tr></thead></table>{fin_html(ft)}</section>
