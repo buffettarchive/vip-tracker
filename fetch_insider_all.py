@@ -134,6 +134,8 @@ def parse_doc(rno):
             q = num(r_[c_chg])
             if q is None or q == 0:
                 continue
+            if "(-)" in reason and q > 0:      # 보고사유의 (+)/(-)가 방향을 정함
+                q = -q
             d = re.sub(r"[^\d]", "", r_[c_date] if c_date is not None else "")
             rows.append({"reason": reason, "date": f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) >= 8 else "",
                          "kind": clean(r_[c_kind]) if c_kind is not None else "", "qty": q,
@@ -185,7 +187,7 @@ def main():
             page += 1
     todo.sort(key=lambda x: x["rcept_no"], reverse=True)
     log(f"새 소유상황보고서 {len(todo)}건 (기존 {len(old)}행)")
-    rel_cache, new, waiting = {}, [], 0
+    rel_cache, new, waiting, bad = {}, [], 0, 0
     for x in todo:
         if CALLS[0] >= BUDGET:
             log("호출 한도 도달, 나머지는 다음 실행")
@@ -194,6 +196,8 @@ def main():
         if status == "nodoc":
             waiting += 1
             continue
+        if not rows:
+            bad += 1
         rel, ex = relation(x["corp_code"], x["rcept_no"], rel_cache)
         owner = (ex.get("repror") or x.get("flr_nm") or "").strip()
         for r in rows:
@@ -203,6 +207,8 @@ def main():
             new.append([x["rcept_no"], f"{x['rcept_dt'][:4]}-{x['rcept_dt'][4:6]}-{x['rcept_dt'][6:]}", x["stock_code"], x.get("corp_name", ""),
                         owner, rel, r["date"], typ, r["price"], r["qty"], r["after"], r["reason"]])
         seen.add(x["rcept_no"])
+    if new == [] and bad > 20:
+        raise SystemExit("변동 표를 하나도 읽지 못함, 파서 점검 필요 (상태 저장 안 함)")
     cut = (today - dt.timedelta(days=DAYS)).isoformat()
     keep = [r for r in old if r[1] >= cut]
     have = {r[0] for r in new}
@@ -215,7 +221,7 @@ def main():
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False)
     from collections import Counter
-    log(f"거래 {len(new)}행 추가, 본문 대기 {waiting}건, 보관 {len(rows)}행, DART 호출 {CALLS[0]}건")
+    log(f"거래 {len(new)}행 추가, 본문 대기 {waiting}건, 변동 표를 못 읽은 공시 {bad}건, 보관 {len(rows)}행, DART 호출 {CALLS[0]}건")
     log("유형별", Counter(r[7] for r in new).most_common())
     for r in new[:15]:
         log("  ", r)
