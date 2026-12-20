@@ -39,14 +39,14 @@
 .page{width:95%;max-width:1920px;margin:0 auto;padding-top:8px}  /* finviz.com screener: 95% of the window, at most 1920px */
 .scr{border:.67px solid var(--fv-line);border-radius:6px;color:var(--fv-text);font-size:12px;line-height:20px;background:var(--bg)}
 .scr button,.scr select,.scr input{font:inherit;color:inherit}
-.bar{display:grid;grid-template-columns:17fr auto auto 20fr 6fr auto 15fr auto 24fr auto;align-items:center;gap:4px;padding:6px}
+.bar{display:grid;grid-template-columns:17fr auto 6fr 20fr 6fr 6fr 15fr 6fr 24fr auto;align-items:center;gap:8px 4px;padding:6px}  /* finviz.com toolbar grid, labels take 6fr */
 .bar label{color:var(--fv-muted);white-space:nowrap;padding:0 4px;margin-left:auto}
 .bar select{width:100%;min-width:0}
 .bar .tk{display:flex;align-items:center;gap:4px}
 .bar .tk input{flex:1;min-width:0}
 .btn-i{width:24px;height:24px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:.67px solid transparent;border-radius:6px;background:rgba(124,130,152,.3);cursor:pointer;padding:0;color:var(--fv-text)}
 .btn-i:hover{background:rgba(124,130,152,.45)}
-#toggle{display:inline-flex;align-items:center;gap:6px;margin-left:4px}
+#toggle{display:inline-flex;align-items:center;gap:6px;padding:0 8px}
 #toggle[aria-expanded="false"] svg{transform:rotate(180deg)}
 .psave{display:flex;gap:6px;padding:0 6px 6px}
 .psave input{width:220px}
@@ -61,7 +61,7 @@ select.ctl option{background:#2c303b;color:#f3f3f5}
 .frow{position:relative;background:linear-gradient(var(--fv-line),var(--fv-line)) no-repeat 0 50%/100% .67px}
 .ftabs{display:flex;justify-content:center;padding:0}
 #freset{position:absolute;right:6px;top:0}
-.ftabs button{height:24px;margin-left:-1px;padding:0 10px;border:.67px solid var(--fv-line);background:var(--bar);color:var(--fv-muted);font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px}
+.ftabs button{height:24px;margin-left:-1px;padding:0 12px;border:.67px solid var(--fv-line);background:var(--bar);color:var(--fv-muted);font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px}
 .ftabs button:first-child{border-radius:6px 0 0 6px}.ftabs button:last-child{border-radius:0 6px 6px 0}
 .ftabs button[aria-selected="true"]{position:relative;z-index:1;border-color:var(--fv-accent);background:var(--fv-on);color:var(--fv-text)}
 .ftabs i{font-style:normal;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--fv-accent);color:#fff;font-size:10px;line-height:16px;text-align:center}
@@ -72,8 +72,8 @@ select.ctl option{background:#2c303b;color:#f3f3f5}
 .fgrid select:disabled,.fgrid input:disabled{opacity:.5;cursor:not-allowed;background-image:none}
 .fgrid[hidden]{display:none}
 .vtabs{display:flex}
-.vtabs button{flex:1;height:28px;margin-left:-1px;border:.67px solid var(--fv-line);background:var(--bar);font-weight:500;cursor:pointer;color:var(--fv-text)}
-.vtabs button:first-child{margin-left:0;border-radius:0 0 0 6px}.vtabs button:last-child{border-radius:0 0 6px 0}
+.vtabs button{flex:1 1 auto;padding:0 8px;height:28px;margin:0 -1px 0 0;border:.67px solid var(--fv-line);background:var(--bar);font-weight:500;cursor:pointer;color:var(--fv-text)}
+.vtabs button:first-child{border-radius:0 0 0 6px}.vtabs button:last-child{margin-right:0}.vtabs button:last-child{border-radius:0 0 6px 0}
 .vtabs button[aria-selected="true"]{position:relative;z-index:1;border-color:var(--fv-accent);background:var(--fv-on)}
 .vtabs button:hover{background:#3a3f4d}
 .rbar{display:flex;align-items:center;gap:8px;padding:16px 0 8px;font-size:12px;color:var(--mut)}
