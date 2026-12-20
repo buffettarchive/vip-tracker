@@ -1,0 +1,38 @@
+name: 내부자 거래 전체
+
+# 평일 한국시간 9시~23시 매시 23분 (DART 공시 시간대)
+on:
+  schedule:
+    - cron: '23 0-14 * * 1-5'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insider-all
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: 소유상황보고서 거래 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python fetch_insider_all.py
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/insider_all.json screener_cache/insider_all_state.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "insider: all transactions"
+            for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; sleep 9; done
+          fi
