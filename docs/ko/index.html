@@ -100,9 +100,9 @@ table.nws td .src{color:var(--mut);margin-left:6px}
     </div>
   </div>
 
-  <div class="home sec" id="hlRow" hidden>
-    <table class="st bd nws" id="hl"></table>
-    <div></div>
+  <div class="home sec" id="hlRow">
+    <table class="st bd nws" id="hl" hidden></table>
+    <table class="st bd" id="earn" hidden></table>
   </div>
 
   <div class="home sec">
@@ -306,8 +306,22 @@ table.nws td .src{color:var(--mut);margin-left:6px}
         var d = new Date(((x.d || 0) + 9 * 3600) * 1000), iso = d.toISOString().slice(0, 10), hm = ("0" + (d.getUTCHours() % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + (d.getUTCHours() < 12 ? "AM" : "PM");
         return '<tr><td class="tm">' + (iso === today ? hm : MON[d.getUTCMonth()] + "-" + ("0" + d.getUTCDate()).slice(-2)) + '</td><td class="ell"><a href="' + E(x.u) + '" target="_blank" rel="noopener nofollow" title="' + E(x.ko || "") + '">' + E(x.t) + '</a><span class="src">(' + E(F.org(x.s)) + ')</span></td></tr>';
       }).join("") + '</tbody>';
-      document.getElementById("hlRow").hidden = false;
+      document.getElementById("hl").hidden = false;
     });
+  }
+
+  /* Earnings Release: preliminary results filed on DART in the last two weeks */
+  function earnings(rows){
+    j("earnings.json").then(function(E){
+      var by = {}, R = {}; rows.forEach(function(r){ R[r.t] = r; });
+      (E.rows || []).forEach(function(x){ if (R[x[1]]) (by[x[0]] = by[x[0]] || []).push(x[1]); });
+      var days = Object.keys(by).sort().reverse().slice(0, 6); if (!days.length) return;
+      document.getElementById("earn").innerHTML = '<thead><tr><th style="width:64px">' + T("Date", "날짜") + '</th><th>' + T("Earnings Release", "잠정실적 발표") + '</th></tr></thead><tbody>' + days.map(function(d){
+        var ts = by[d].sort(function(a, b){ return (R[b].mcap || 0) - (R[a].mcap || 0); });
+        return '<tr><td>' + md(d) + '</td><td class="ell">' + ts.slice(0, 8).map(function(t){ return '<a href="' + F.stock(t) + '" title="' + E(R[t].name) + '">' + t + '</a>'; }).join(" ") + (ts.length > 8 ? ' <span style="color:var(--mut)">+' + (ts.length - 8) + '</span>' : '') + '</td></tr>';
+      }).join("") + '</tbody>';
+      document.getElementById("earn").hidden = false;
+    }).catch(function(){});
   }
 
   var hm = new FVMap.Heatmap(document.getElementById("hm"), {label: 14});
@@ -334,6 +348,7 @@ table.nws td .src{color:var(--mut);margin-left:6px}
     document.getElementById("fullmap").textContent = T("Full map", "전체 지도");
     hm.set(ks);
     headlines(ks.slice(0, 5));
+    earnings(rows);
     window.addEventListener("resize", function(){ hm.layout(); hm.paint(); });
   });
 

@@ -699,7 +699,7 @@ def site_signals():
 
 
 # ── 조립 ─────────────────────────────────────────────────────────
-MCLOSE, FULLA, DIV2 = {}, {}, {}
+MCLOSE, FULLA, DIV2, CONS, EARN = {}, {}, {}, {}, {}
 FIELDS = ["t", "name", "ko", "x", "sec", "ind", "mcap", "mcap_usd", "price", "chg", "vol", "avgvol", "relvol",
           "pe", "ps", "pb", "dy", "roe", "roa", "om", "nm", "cur", "le", "sg", "nig", "sg3", "sg_ytd", "opg_ytd",
           "sales", "op", "ni", "eq", "fs",
@@ -707,7 +707,7 @@ FIELDS = ["t", "name", "ko", "x", "sec", "ind", "mcap", "mcap_usd", "price", "ch
           "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg",
           "prev", "open", "high", "low", "h52", "l52",
           "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200",
-          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt"]
+          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed"]
 
 
 # 영문 회사명: 사이트 번역 사전(i18n_en.json)의 이름을 먼저 쓰고, 없으면 DART 영문명을 build_i18n.py와 같은 방식으로 다듬음
@@ -878,8 +878,14 @@ def main():
 
     sig = site_signals()
     EN = english_names()
-    global MCLOSE, FULLA, DIV2
+    global MCLOSE, FULLA, DIV2, CONS, EARN
     MCLOSE = load("mclose.json", {}) or {}
+    CONS = load("consensus_summary.json", {}) or {}
+    EARN = {}
+    for t, lst in (load("filings.json", {}) or {}).items():
+        for d, no, nm, en, who in lst:
+            if "잠정)실적" in nm.replace(" ", ""):
+                EARN[t] = f"{d[:4]}-{d[4:6]}-{d[6:8]}"; break
     FULLA = load(f"full_{fy}_11011.json", {}) or {}
     DIV2 = load(f"div2_{fy}_11011.json", {}) or {}
     out_rows, suspect = [], 0
@@ -967,6 +973,10 @@ def main():
         inv = (fa.get("inv") or {}).get("th")
         aca, acl = g(a, "ca"), g(a, "cl")
         row["qr"] = (aca - inv) / acl if (aca is not None and inv is not None and acl) else None
+        # 증권사 목표주가 평균, 투자의견 평균(1 Strong Buy ~ 5 Strong Sell), 의견 낸 증권사 수 (최근 90일), 최근 잠정실적 공시일
+        cs = CONS.get(v["stock"]) or {}
+        row["tgt"], row["rec"], row["nan"] = cs.get("tgt"), cs.get("rec"), cs.get("n")
+        row["ed"] = EARN.get(v["stock"])
         hp, tp = row.get("hold"), row.get("tsy")
         row["flt"] = max(0.0, 100 - (hp or 0) - (tp or 0)) if hp is not None else None
         # 공시 원문의 주식수나 단위가 잘못 적힌 경우를 거름: 시가총액이 자본의 100배를 넘으면 시가총액과 배수를 비움

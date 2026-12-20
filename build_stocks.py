@@ -45,6 +45,34 @@ QF = ["t", "name", "x", "price", "chg", "prev", "open", "high", "low", "vol", "a
 
 
 CJ = {}
+CONS, FILINGS = {}, {}
+ORG_EN = {"키움증권":"Kiwoom Securities","미래에셋증권":"Mirae Asset Securities","삼성증권":"Samsung Securities","NH투자증권":"NH Investment & Securities","한국투자증권":"Korea Investment & Securities",
+    "KB증권":"KB Securities","신한투자증권":"Shinhan Securities","하나증권":"Hana Securities","대신증권":"Daishin Securities","메리츠증권":"Meritz Securities","유안타증권":"Yuanta Securities Korea",
+    "교보증권":"Kyobo Securities","하이투자증권":"Hi Investment & Securities","LS증권":"LS Securities","이베스트투자증권":"eBest Investment & Securities","유진투자증권":"Eugene Investment & Securities",
+    "DB금융투자":"DB Financial Investment","DB증권":"DB Securities","IBK투자증권":"IBK Securities","한화투자증권":"Hanwha Investment & Securities","SK증권":"SK Securities","현대차증권":"Hyundai Motor Securities",
+    "신영증권":"Shinyoung Securities","BNK투자증권":"BNK Securities","상상인증권":"Sangsangin Securities","부국증권":"Bookook Securities","다올투자증권":"Daol Investment & Securities",
+    "케이프투자증권":"Cape Investment & Securities","iM증권":"iM Securities","한양증권":"Hanyang Securities","리딩투자증권":"Leading Investment & Securities","흥국증권":"Heungkuk Securities",
+    "DS투자증권":"DS Investment & Securities","한국IR협의회":"Korea IR Service","나이스디앤비":"NICE D&B","한국기업데이터":"Korea Enterprise Data","IBK기업은행":"IBK","NH농협":"NH"}
+RATING_EN = {"매수":"Buy","적극매수":"Strong Buy","강력매수":"Strong Buy","중립":"Hold","보유":"Hold","매도":"Sell","비중확대":"Overweight","비중축소":"Underweight","시장수익률":"Market Perform","Trading Buy":"Trading Buy"}
+
+
+def filer_en(who):
+    """공시 제출인 영문: 사람은 영문 이름 사전이나 로마자, 회사는 상장사 영문명, 그 밖은 원문"""
+    who = (who or "").strip()
+    if re.fullmatch(r"[가-힣]{2,4}", who):
+        return EN.get("names", {}).get(who) or roman_person(who)
+    k = re.sub(r"\s+|㈜|\(주\)|주식회사", "", who)
+    return KO2EN.get(k) or {"유가증권시장본부": "KRX KOSPI Market Division", "코스닥시장본부": "KRX KOSDAQ Market Division"}.get(k) or who
+
+
+def org_en(x):
+    x = (x or "").strip()
+    return ORG_EN.get(x) or ORG_EN.get(x.replace(" ", "")) or x
+
+
+def rating_en(x):
+    x = (x or "").strip()
+    return RATING_EN.get(x, x) or "-"
 
 
 def load(path, default=None):
@@ -573,7 +601,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         [("52W High", "h52"), ("52W Low", "l52"), ("Prev Close", "prev"), ("Open", "open"), ("Day Range", "range"), ("Change from Open", "open_chg"),
          ("SMA20", "sma20"), ("SMA50", "sma50"), ("SMA200", "sma200"), ("Price", "price"), ("Change", "chg")],
         [("Perf Week", "pw"), ("Perf Month", "pm"), ("Perf Quarter", "pq"), ("Perf Half Y", "ph"), ("Perf Year", "py"), ("Perf YTD", "pytd"),
-         ("Founded", "static:" + (date_en(est) if re.fullmatch(r"\d{8}", est) else "-")), ("Listing", f"static:{r['x']}: {t}"), ("Country", "static:South Korea"), ("Currency", "static:KRW"), ("", "static:")],
+         ("Founded", "static:" + (date_en(est) if re.fullmatch(r"\d{8}", est) else "-")), ("Listing", f"static:{r['x']}: {t}"), ("Target Price", "static:" + (format((CONS.get(t) or {}).get("tgt"), ",") if (CONS.get(t) or {}).get("tgt") else "-")),
+         ("Recom", "static:" + (f'{(CONS.get(t) or {}).get("rec"):.2f}' if (CONS.get(t) or {}).get("rec") else "-")), ("Analysts 90D", "static:" + str((CONS.get(t) or {}).get("n") or "-"))],
     ]
     snap = []
     for i in range(11):
@@ -586,7 +615,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
                   f'<script type="application/json" id="fin-data">{json.dumps(fcd, separators=(",", ":"))}</script></section>') if fcd else ""
     prof_rows = "".join(f'<tr><td class="sl">{k}</td><td>{v}</td></tr>' for k, v in prof)
     co_link = f'<a class="co" href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(name)}</a>' if hm and re.match(r"https?://[\w.-]+", hm) else f'<span class="co">{esc(name)}</span>'
-    tabs = [("overview", "Overview"), ("news", "News"), ("financials", "Financials")] + ([("insiders", "Insider Trading")] if ins else []) + [("profile", "Profile")]
+    tabs = [("overview", "Overview"), ("news", "News"), ("financials", "Financials")] + ([("analyst", "Analyst Ratings")] if (CONS.get(t) or {}).get("hist") else []) + \
+           ([("insiders", "Insider Trading")] if ins else []) + ([("filings", "Latest Filings")] if FILINGS.get(t) else []) + [("profile", "Profile")]
     tabs_html = "".join(f'<a href="/stock/{t}/#{k}" class="qtab{" on" if k == "overview" else ""}">{v}</a>' for k, v in tabs)
     sq = lambda q: "screener.html?" + q
     badges = (f'<a class="bdg" href="groups.html?g=sector">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
@@ -608,6 +638,40 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         ins_html = ('<section id="insiders" class="sec"><table class="st bd ins"><colgroup><col style="width:260px"><col style="width:230px"><col style="width:90px"><col style="width:130px"><col><col><col><col><col style="width:110px"></colgroup>'
                     '<thead><tr><th>Insider Trading</th><th>Relationship</th><th>Date</th><th class="c">Transaction</th><th class="r">#Shares</th><th class="r">#Shares Total</th><th class="r">% Bought</th><th class="r">% Owned</th><th class="r">DART Filing</th></tr></thead><tbody>'
                     + "".join(rows_h) + "</tbody></table></section>")
+    # 증권사 리포트 (한경 컨센서스): 증권사마다 최근 90일의 가장 최근 리포트로 계산한 목표주가 평균과 의견 분포, 최근 리포트 표
+    cs = CONS.get(t) or {}
+    ana_html = ""
+    if cs.get("hist"):
+        rec = cs.get("rec")
+        lab = "-" if rec is None else "Strong Buy" if rec < 1.5 else "Buy" if rec < 2.5 else "Hold" if rec < 3.5 else "Sell" if rec < 4.5 else "Strong Sell"
+        tot = (cs.get("buy") or 0) + (cs.get("hold") or 0) + (cs.get("sell") or 0)
+        dist = (f'<div>Rating Distribution<span class="dist"><i style="width:{cs["buy"] / tot * 100:.1f}%;background:#34c062"></i><i style="width:{cs["hold"] / tot * 100:.1f}%;background:#a3a8b9"></i>'
+                f'<i style="width:{cs["sell"] / tot * 100:.1f}%;background:#fb5057"></i></span><small>{cs["buy"]} Buy, {cs["hold"]} Hold, {cs["sell"]} Sell</small></div>') if tot else ""
+        summ = (f'<div class="sum"><div>Consensus<b class="{"up" if rec and rec < 2.5 else "dn" if rec and rec >= 3.5 else ""}">{lab}</b></div>'
+                f'<div>Avg. Price Target<b>{"&#8361;" + format(cs["tgt"], ",") if cs.get("tgt") else "-"}</b></div>'
+                f'<div>Implied Upside<b id="upside" data-tgt="{cs.get("tgt") or ""}">-</b></div>'
+                f'<div>Target Range<b>{(format(cs["lo"], ",") + " - " + format(cs["hi"], ",")) if cs.get("lo") else "-"}</b></div>'
+                f'<div>Analysts<b>{cs.get("n") or 0}</b><small>last 90 days</small></div>{dist}</div>')
+        rows_a = []
+        for h in cs["hist"][:12]:
+            act = {"up": '<span class="act up">Upgrade</span>', "down": '<span class="act dn">Downgrade</span>', "init": '<span class="act nt">Initiated</span>'}.get(h["act"], '<span class="act nt">Reiterated</span>')
+            rc = (esc(rating_en(h["po"])) + " &rarr; " if h.get("po") and h["po"] != h["o"] else "") + esc(rating_en(h["o"]))
+            pt = (f'{h["pp"]:,} &rarr; {h["p"]:,}' if (h.get("pp") and h.get("p") and h["pp"] != h["p"]) else (f'{h["p"]:,}' if h.get("p") else "-"))
+            ti = h.get("en") or h.get("ti") or ""
+            rows_a.append(f'<tr><td>{date_short(h["d"])}</td><td>{act}</td><td class="ell">{esc(org_en(h["b"]))}</td><td>{rc}</td><td class="r">{pt}</td>'
+                          f'<td class="ell"><a href="https://consensus.hankyung.com/analysis/downpdf?report_idx={h["i"]}" target="_blank" rel="noopener nofollow" title="{esc(h.get("ti") or "")}">{esc(ti)}</a></td></tr>')
+        ana_html = ('<section id="analyst" class="sec ana"><table class="st bd"><thead><tr><th>Analyst Ratings (broker reports via Hankyung Consensus)</th></tr></thead></table>' + summ +
+                    '<table class="st bd"><colgroup><col style="width:90px"><col style="width:100px"><col style="width:220px"><col style="width:170px"><col style="width:170px"><col></colgroup>'
+                    '<thead><tr><th>Date</th><th>Action</th><th>Analyst</th><th>Rating Change</th><th class="r">Price Target Change</th><th>Report</th></tr></thead><tbody>' + "".join(rows_a) + '</tbody></table></section>')
+    # DART 최근 공시 (Finviz Latest Filings)
+    fl = FILINGS.get(t) or []
+    fil_html = ""
+    if fl:
+        fil_html = ('<section id="filings" class="sec"><table class="st bd fil"><colgroup><col style="width:100px"><col><col style="width:260px"><col style="width:90px"></colgroup>'
+                    '<thead><tr><th>Date</th><th>Latest Filings (DART)</th><th>Filed by</th><th class="r">Original</th></tr></thead><tbody>' +
+                    "".join(f'<tr><td>{date_short(d)}</td><td class="ell" title="{esc(nm)}">{esc(en)}</td><td class="ell">{esc(filer_en(who))}</td>'
+                            f'<td class="r"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo={no}" target="_blank" rel="noopener">DART</a></td></tr>' for d, no, nm, en, who in fl[:30]) +
+                    '</tbody></table></section>')
     ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": ko,
           "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/"}
     title = f"{name} ({t}) Stock Price and Quote | koreanstocks"
@@ -637,12 +701,13 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 
   <div class="peers" id="peers"></div>
   {snap_html}
-  <section id="analyst" class="sec ana" hidden></section>
+  {ana_html}
   <section id="news" class="sec" hidden><table class="st bd nws"><tbody id="nws"></tbody></table></section>
   <div id="financials"></div>
   {fin_charts}
   <section class="sec"><table class="st bd fst"><thead><tr><th>Financial Statements (KRW bn)</th></tr></thead></table>{fin_html(ft)}</section>
   {ins_html}
+  {fil_html}
   <section id="profile" class="sec"><table class="st bd prof"><thead><tr><th colspan="2">Company Profile</th></tr></thead><tbody>{prof_rows}</tbody></table></section>
 </main>
 {FOOTER}
@@ -691,6 +756,9 @@ def main():
                 seen.add(x["rcept_no"]); out.append(x)
         FUNDS[k] = out
     HEAD, HEADER, FOOTER = shell()
+    global CONS, FILINGS
+    CONS = load(f"{CACHE}/consensus_summary.json", {}) or {}
+    FILINGS = load(f"{CACHE}/filings.json", {}) or {}
     global KO2EN, CJ
     CJ = {}
     KO2EN = {}

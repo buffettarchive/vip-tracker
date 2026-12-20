@@ -264,6 +264,13 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     {id:"cap", tab:"desc", label:"Market Cap.", opts:[["Mega ($200bln and more)", gt("mcap_usd", 200*B)], ["Large ($10bln to $200bln)", bw("mcap_usd", 10*B, 200*B)], ["Mid ($2bln to $10bln)", bw("mcap_usd", 2*B, 10*B)], ["Small ($300mln to $2bln)", bw("mcap_usd", 300*M, 2*B)], ["Micro ($50mln to $300mln)", bw("mcap_usd", 50*M, 300*M)], ["Nano (under $50mln)", lt("mcap_usd", 50*M)], ["+Large (over $10bln)", gt("mcap_usd", 10*B)], ["+Mid (over $2bln)", gt("mcap_usd", 2*B)], ["+Small (over $300mln)", gt("mcap_usd", 300*M)], ["+Micro (over $50mln)", gt("mcap_usd", 50*M)], ["-Large (under $200bln)", lt("mcap_usd", 200*B)], ["-Mid (under $10bln)", lt("mcap_usd", 10*B)], ["-Small (under $2bln)", lt("mcap_usd", 2*B)], ["-Micro (under $300mln)", lt("mcap_usd", 300*M)]]},
     {id:"div", tab:"desc", label:"Dividend Yield", opts:[["None (0%)", function(r){ return !r.dy; }], ["Positive (>0%)", gt("dy", 0)], ["High (>5%)", gt("dy", 5)], ["Very High (>10%)", gt("dy", 10)]].concat(over("dy", [1,2,3,4,5,6,7,8,9,10], "%"))},
     {id:"flt", tab:"desc", label:"Float %", opts:[["Under 10%", lt("flt",10)], ["Under 20%", lt("flt",20)], ["Under 30%", lt("flt",30)], ["Under 40%", lt("flt",40)], ["Under 50%", lt("flt",50)], ["Over 50%", gt("flt",50)], ["Over 60%", gt("flt",60)], ["Over 70%", gt("flt",70)], ["Over 80%", gt("flt",80)], ["Over 90%", gt("flt",90)]]},
+    {id:"rec", tab:"desc", label:"Analyst Recom.", opts:[["Strong Buy (1)", function(r){ return r.rec != null && r.rec < 1.5; }], ["Buy or better", function(r){ return r.rec != null && r.rec < 2.5; }], ["Buy", function(r){ return r.rec != null && r.rec >= 1.5 && r.rec < 2.5; }], ["Hold or better", function(r){ return r.rec != null && r.rec < 3.5; }], ["Hold", function(r){ return r.rec != null && r.rec >= 2.5 && r.rec < 3.5; }], ["Hold or worse", gt("rec",2.5)], ["Sell", function(r){ return r.rec != null && r.rec >= 3.5 && r.rec < 4.5; }], ["Sell or worse", gt("rec",3.5)], ["Strong Sell (5)", gt("rec",4.5)], ["Covered by analysts", gt("nan",0)], ["3 or more analysts", gt("nan",2)], ["10 or more analysts", gt("nan",9)]]},
+    {id:"tgt", tab:"desc", label:"Target Price", opts:[50,40,30,20,10,5].map(function(x){ return [x + "% Above Price", function(r){ return r.tgt && r.price && r.tgt > r.price * (1 + x / 100); }]; }).concat([["Above Price", function(r){ return r.tgt && r.price && r.tgt > r.price; }], ["Below Price", function(r){ return r.tgt && r.price && r.tgt < r.price; }]]).concat([5,10,20,30,40,50].map(function(x){ return [x + "% Below Price", function(r){ return r.tgt && r.price && r.tgt < r.price * (1 - x / 100); }]; }))},
+    {id:"ed", tab:"desc", label:"Earnings Date", opts:(function(){
+      var day = function(n){ var d = new Date(Date.now() + 9 * 3600e3 - n * 864e5); return d.toISOString().slice(0, 10); };
+      var since = function(n){ return function(r){ return r.ed && r.ed >= day(n); }; };
+      return [["Today", function(r){ return r.ed === day(0); }], ["Yesterday", function(r){ return r.ed === day(1); }], ["Previous 5 Days", since(5)], ["Previous 7 Days", since(7)], ["Previous 14 Days", since(14)], ["This Month", function(r){ return r.ed && r.ed.slice(0, 7) === day(0).slice(0, 7); }], ["Previous 30 Days", since(30)], ["Previous 90 Days", since(90)]];
+    })()},
     {id:"avgvol", tab:"desc", label:"Average Volume", opts:[["Under 50K", lt("avgvol",5e4)], ["Under 100K", lt("avgvol",1e5)], ["Under 500K", lt("avgvol",5e5)], ["Under 750K", lt("avgvol",7.5e5)], ["Under 1M", lt("avgvol",1e6)]].concat([["Over 50K", gt("avgvol",5e4)], ["Over 100K", gt("avgvol",1e5)], ["Over 200K", gt("avgvol",2e5)], ["Over 300K", gt("avgvol",3e5)], ["Over 400K", gt("avgvol",4e5)], ["Over 500K", gt("avgvol",5e5)], ["Over 750K", gt("avgvol",7.5e5)], ["Over 1M", gt("avgvol",1e6)], ["Over 2M", gt("avgvol",2e6)], ["100K to 500K", bw("avgvol",1e5,5e5)], ["100K to 1M", bw("avgvol",1e5,1e6)], ["500K to 1M", bw("avgvol",5e5,1e6)], ["500K to 10M", bw("avgvol",5e5,1e7)]])},
     {id:"relvol", tab:"desc", label:"Relative Volume", opts:[["Over 10", gt("relvol",10)], ["Over 5", gt("relvol",5)], ["Over 3", gt("relvol",3)], ["Over 2", gt("relvol",2)], ["Over 1.5", gt("relvol",1.5)], ["Over 1", gt("relvol",1)], ["Over 0.75", gt("relvol",0.75)], ["Over 0.5", gt("relvol",0.5)], ["Over 0.25", gt("relvol",0.25)], ["Under 2", lt("relvol",2)], ["Under 1.5", lt("relvol",1.5)], ["Under 1", lt("relvol",1)], ["Under 0.75", lt("relvol",0.75)], ["Under 0.5", lt("relvol",0.5)], ["Under 0.25", lt("relvol",0.25)], ["Under 0.1", lt("relvol",0.1)]]},
     {id:"curvol", tab:"desc", label:"Current Volume", opts:[["Under 50K", lt("vol",5e4)], ["Under 100K", lt("vol",1e5)], ["Under 500K", lt("vol",5e5)], ["Under 750K", lt("vol",7.5e5)], ["Under 1M", lt("vol",1e6)], ["Over 0", gt("vol",0)], ["Over 50K", gt("vol",5e4)], ["Over 100K", gt("vol",1e5)], ["Over 200K", gt("vol",2e5)], ["Over 300K", gt("vol",3e5)], ["Over 400K", gt("vol",4e5)], ["Over 500K", gt("vol",5e5)], ["Over 750K", gt("vol",7.5e5)], ["Over 1M", gt("vol",1e6)], ["Over 2M", gt("vol",2e6)], ["Over 5M", gt("vol",5e6)], ["Over 10M", gt("vol",1e7)], ["Over 20M", gt("vol",2e7)], ["Over 50% of avg volume", function(r){ return r.avgvol && r.vol > r.avgvol * 0.5; }], ["Over 100% of avg volume", function(r){ return r.avgvol && r.vol > r.avgvol; }], ["Over 200% of avg volume", function(r){ return r.avgvol && r.vol > r.avgvol * 2; }]]},
@@ -322,6 +329,35 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     {id:"cx", tab:"file", label:"Share Cancellation 90 Days", opts:[["Announced", eq("cx90",1)]]}
   ];
 
+
+  // ── Korean edition: the same screener with Korean labels (ko/screener.html) ──
+  var KO = document.documentElement.lang === "ko";
+  var KD = {"Exchange":"시장","Sector":"섹터","Industry":"업종","Market Cap.":"시가총액","Dividend Yield":"배당수익률","Float %":"유통주식 비율","Average Volume":"평균 거래량","Relative Volume":"상대 거래량","Current Volume":"현재 거래량","Trading Value (KRW)":"거래대금(원)","Price (KRW)":"주가(원)","Shares Outstanding":"발행주식수",
+    "P/E":"PER","P/S":"PSR","P/B":"PBR","EPS FY (KRW)":"EPS(원, 직전 사업연도)","EPS Growth FY":"EPS 증가율(연간)","Sales Growth FY":"매출 증가율(연간)","Net Income Growth FY":"순이익 증가율(연간)","Sales Growth Past 2 Years":"매출 증가율(2년 연평균)","Sales Growth Qtr YoY":"매출 증가율(분기 전년비)","Op. Income Growth Qtr YoY":"영업이익 증가율(분기 전년비)","Net Income Growth Qtr YoY":"순이익 증가율(분기 전년비)","Sales Growth YTD":"매출 증가율(누적)","Op. Income Growth YTD":"영업이익 증가율(누적)","Dividend Growth":"배당 증가율","Payout Ratio":"배당성향","Return on Equity":"ROE","Return on Assets":"ROA","Current Ratio":"유동비율","Quick Ratio":"당좌비율","Liabilities/Equity":"부채비율(배)","Operating Margin":"영업이익률","Net Profit Margin":"순이익률","Largest Holder Stake":"최대주주 지분","Treasury Shares":"자사주 비율",
+    "Performance":"수익률","Performance 2":"수익률 2","Volatility":"변동성","RSI (14)":"RSI(14)","Gap":"갭","20-Day Simple Moving Average":"20일 이동평균","50-Day Simple Moving Average":"50일 이동평균","200-Day Simple Moving Average":"200일 이동평균","Change":"등락률","Change from Open":"시가 대비","20-Day High/Low":"20일 고가, 저가","50-Day High/Low":"50일 고가, 저가","52-Week High/Low":"52주 고가, 저가","Pattern":"차트 패턴","Candlestick":"캔들","Beta":"베타","Average True Range (% of price)":"ATR(주가 대비 %)",
+    "Insider Buying 30 Days":"내부자 매수 30일","Analyst Recom.":"투자의견","Target Price":"목표주가","Earnings Date":"실적 발표일","Strong Buy (1)":"적극 매수 (1)","Buy or better":"매수 이상","Buy":"매수","Hold or better":"중립 이상","Hold":"중립","Hold or worse":"중립 이하","Sell":"매도","Sell or worse":"매도 이하","Strong Sell (5)":"적극 매도 (5)","Covered by analysts":"리포트 있음","3 or more analysts":"증권사 3곳 이상","10 or more analysts":"증권사 10곳 이상","Above Price":"현재가보다 높음","Below Price":"현재가보다 낮음","Today":"오늘","Yesterday":"어제","Previous 5 Days":"최근 5일","Previous 7 Days":"최근 7일","Previous 14 Days":"최근 14일","This Month":"이번 달","Previous 30 Days":"최근 30일","Previous 90 Days":"최근 90일","Insider Buying 90 Days":"내부자 매수 90일","Shares Bought by Insiders 90 Days":"내부자 매수 주식 90일","Fund Holders (5%+)":"5% 보유 운용사","Buyback 90 Days":"자사주 매입 90일","Share Cancellation 90 Days":"자사주 소각 90일",
+    "Descriptive":"기본","Fundamental":"재무","Technical":"기술적","Filings":"공시","All":"전체","Overview":"개요","Valuation":"밸류에이션","Financial":"재무","Ownership":"지분","Analysts":"애널리스트","Custom":"사용자","Charts":"차트","Tickers":"종목","Maps":"지도","Stats":"통계",
+    "Any":"전체","None (all stocks)":"없음 (전 종목)","Top Gainers":"상승률 상위","Top Losers":"하락률 상위","New High":"신고가","New Low":"신저가","Most Active":"거래량 상위","Unusual Volume":"이상 거래량","Most Volatile":"변동성 상위","Overbought":"과매수","Oversold":"과매도","Up Gaps":"상승 갭","Down Gaps":"하락 갭","Insider Buying Cluster":"내부자 집단 매수","Buyback Announced":"자사주 매입 공시","Price Crossed SMA50 Above":"50일선 상향 돌파","Golden Cross (SMA50 above SMA200)":"골든크로스","Death Cross (SMA50 below SMA200)":"데드크로스",
+    "Horizontal S/R":"수평 지지, 저항","TL Resistance":"추세선 저항","TL Support":"추세선 지지","Wedge Up":"상승 쐐기","Wedge Down":"하락 쐐기","Triangle Ascending":"상승 삼각형","Triangle Descending":"하락 삼각형","Wedge":"쐐기","Channel Up":"상승 채널","Channel Down":"하락 채널","Double Top":"이중 천장","Double Bottom":"이중 바닥","Multiple Top":"다중 천장","Multiple Bottom":"다중 바닥","Head & Shoulders":"헤드앤숄더","Head & Shoulders Inverse":"역헤드앤숄더",
+    "Long Lower Shadow":"긴 아래꼬리","Long Upper Shadow":"긴 위꼬리","Hammer":"망치형","Inverted Hammer":"역망치형","Hanging Man":"교수형","Spinning Top White":"팽이형 양봉","Spinning Top Black":"팽이형 음봉","Doji":"도지","Dragonfly Doji":"잠자리 도지","Gravestone Doji":"비석 도지","Marubozu White":"장대 양봉","Marubozu Black":"장대 음봉","Bullish Engulfing":"상승 장악형","Bearish Engulfing":"하락 장악형",
+    "Ticker":"종목코드","Technology":"기술","Industrials":"산업재","Consumer Cyclical":"경기소비재","Consumer Defensive":"필수소비재","Healthcare":"헬스케어","Financial":"금융","Communication Services":"커뮤니케이션","Basic Materials":"소재","Energy":"에너지","Utilities":"유틸리티","Real Estate":"부동산","Company":"회사","Market Cap ($)":"시가총액($)","Price (KRW)":"주가(원)","Volume":"거래량","No.":"번호","Order by":"정렬","Signal":"신호","Reset Filters":"필터 초기화","Filters":"필터","Export":"내보내기"};
+  var KR = [[/^Over (.+)$/, "$1 초과"], [/^Under (.+)$/, "$1 미만"], [/^Positive \(>0%?\)$/, "양수"], [/^Negative \(<0%?\)$/, "음수"], [/^Positive Low \(0-10%\)$/, "0~10%"], [/^High \(>(.+)\)$/, "높음 ($1 초과)"], [/^Low \(<(.+)\)$/, "낮음 ($1 미만)"], [/^Very High \(>(.+)\)$/, "매우 높음 ($1 초과)"],
+    [/^Very Positive \(>(.+)\)$/, "매우 높음 ($1 초과)"], [/^Very Negative \(<(.+)\)$/, "매우 낮음 ($1 미만)"], [/^Profitable \(>0\)$/, "흑자"], [/^None \(0%\)$/, "없음 (0%)"], [/^Up$/, "상승"], [/^Down$/, "하락"], [/^Up (.+)$/, "$1 이상 상승"], [/^Down (.+)$/, "$1 이상 하락"],
+    [/^Today (.+)$/, "오늘 $1"], [/^Week (.+)$/, "1주 $1"], [/^Month (.+)$/, "1개월 $1"], [/^Quarter (.+)$/, "3개월 $1"], [/^Half (.+)$/, "6개월 $1"], [/^Year (.+)$/, "1년 $1"], [/^YTD (.+)$/, "연초 이후 $1"], [/^3 Year (.+)$/, "3년 $1"], [/^5 Year (.+)$/, "5년 $1"],
+    [/^Price (\d+)% below SMA(\d+)$/, "주가가 $2일선보다 $1% 이상 아래"], [/^Price (\d+)% above SMA(\d+)$/, "주가가 $2일선보다 $1% 이상 위"], [/^Price below SMA(\d+)$/, "주가가 $1일선 아래"], [/^Price above SMA(\d+)$/, "주가가 $1일선 위"],
+    [/^Price crossed SMA(\d+) above$/, "주가가 $1일선 상향 돌파"], [/^Price crossed SMA(\d+) below$/, "주가가 $1일선 하향 이탈"], [/^Price crossed SMA(\d+)$/, "주가가 $1일선 교차"],
+    [/^SMA(\d+) crossed SMA(\d+) above$/, "$1일선이 $2일선 상향 돌파"], [/^SMA(\d+) crossed SMA(\d+) below$/, "$1일선이 $2일선 하향 이탈"], [/^SMA(\d+) crossed SMA(\d+)$/, "$1일선과 $2일선 교차"], [/^SMA(\d+) above SMA(\d+)$/, "$1일선이 $2일선 위"], [/^SMA(\d+) below SMA(\d+)$/, "$1일선이 $2일선 아래"],
+    [/^(\d+)% or more below High$/, "고가보다 $1% 이상 아래"], [/^(\d+)% or more above Low$/, "저가보다 $1% 이상 위"], [/^0-(\d+)% below High$/, "고가 대비 0~$1% 아래"], [/^0-(\d+)% above Low$/, "저가 대비 0~$1% 위"],
+    [/^Overbought \((\d+)\)$/, "과매수 ($1)"], [/^Oversold \((\d+)\)$/, "과매도 ($1)"], [/^Not Overbought \(<(\d+)\)$/, "과매수 아님 ($1 미만)"], [/^Not Oversold \(>(\d+)\)$/, "과매도 아님 ($1 초과)"],
+    [/^Week - Over (.+)$/, "1주 $1 초과"], [/^Month - Over (.+)$/, "1개월 $1 초과"], [/^Month - Under (.+)$/, "1개월 $1 미만"], [/^(\d+) or more insiders$/, "$1명 이상"], [/^Any insider$/, "1명 이상"], [/^No insider buying$/, "매수 없음"],
+    [/^1 Year (.+)$/, "1년 $1"], [/^2 Years (.+)$/, "2년 $1"], [/^Growing 2\+ Years$/, "2년 연속 증가"], [/^Cut 1 Year$/, "1년 감소"], [/^(.+) to (.+)$/, "$1~$2"], [/^Mega \(.+\)$/, "초대형 ($200억 달러 이상)"]];
+  function kt(t){
+    if (!KO || t == null) return t;
+    if (KD[t]) return KD[t];
+    var out = String(t);
+    for (var i = 0; i < KR.length; i++){ if (KR[i][0].test(out)){ out = out.replace(KR[i][0], KR[i][1]); break; } }
+    return out.replace(/\bUp\b/g, "상승").replace(/\bDown\b/g, "하락").replace(/\bPositive\b/g, "양수").replace(/\bOver\b/g, "초과").replace(/\bUnder\b/g, "미만");
+  }
   var TABS = [["desc","Descriptive"],["fund","Fundamental"],["tech","Technical"],["file","Filings"],["all","All"]];
 
   // Signals, as on Finviz: a preset condition with its natural sort
@@ -355,12 +391,13 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     avgvol:["Avg Volume"], relvol:["Rel Volume"], pw:["Perf Week"], pm:["Perf Month"], pq:["Perf Quart"], ph:["Perf Half"], py:["Perf Year"], pytd:["Perf YTD"], volw:["Volatility W"], volm:["Volatility M"],
     beta:["Beta"], sma20:["SMA20"], sma50:["SMA50"], sma200:["SMA200"], hi52:["52W High"], lo52:["52W Low"], rsi:["RSI"], open_chg:["from Open"], gap:["Gap"],
     hi20:["20D High"], lo20:["20D Low"], hi50:["50D High"], lo50:["50D Low"], atrp:["ATR %"], p3y:["Perf 3Y"], p5y:["Perf 5Y"], eps:["EPS FY"], epsg:["EPS Gr FY"],
-    sq:["Sales Q/Q"], oq:["Op Inc Q/Q"], nq:["Net Inc Q/Q"], dg1:["Div Gr 1Y"], dg2:["Div Gr 2Y"], pay:["Payout"], qr:["Quick R"], flt:["Float %"], pat:["Pattern","l"], cdl:["Candle","l"]
+    sq:["Sales Q/Q"], oq:["Op Inc Q/Q"], nq:["Net Inc Q/Q"], dg1:["Div Gr 1Y"], dg2:["Div Gr 2Y"], pay:["Payout"], qr:["Quick R"], flt:["Float %"], rec:["Recom"], nan:["Analysts"], tgt:["Target (KRW)"], ups:["Upside"], ed:["Earnings","l"], pat:["Pattern","l"], cdl:["Candle","l"]
   };
   var VIEWS = [
     ["ov","Overview",["n","t","name","sec","ind","x","mcap_usd","pe","price","chg","vol"]],
     ["val","Valuation",["n","t","mcap_usd","pe","ps","pb","eps","epsg","sg","nig","sg3","sq","oq","sg_ytd","opg_ytd","price","chg","vol"]],
     ["fin","Financial",["n","t","mcap_usd","dy","pay","dg1","roa","roe","cur","qr","le","om","nm","sales","op","ni","eq","price","chg","vol"]],
+    ["ana","Analysts",["n","t","name","mcap_usd","rec","nan","tgt","ups","ed","pe","price","chg","vol"]],
     ["own","Ownership",["n","t","mcap_usd","shs","tsy","hold","i30","i90","ish90","funds","bb90","avgvol","price","chg","vol"]],
     ["perf","Performance",["n","t","pw","pm","pq","ph","py","pytd","p3y","p5y","volw","volm","avgvol","relvol","price","chg","vol"]],
     ["tech","Technical",["n","t","beta","atrp","sma20","sma50","sma200","hi52","lo52","rsi","pat","cdl","price","chg","open_chg","gap","vol"]],
@@ -371,8 +408,9 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   function cell(k, r){
     switch(k){
       case "t": return '<a href="/stock/' + r.t + '/">' + r.t + '</a>';
-      case "name": return '<a href="/stock/' + r.t + '/">' + esc(r.name) + '</a>';
-      case "sec": case "ind": case "x": return esc(r[k]);
+      case "name": return '<a href="/stock/' + r.t + '/">' + esc(KO && r.ko ? r.ko : r.name) + '</a>';
+      case "sec": return esc(KO ? kt(r.sec) : r.sec);
+      case "ind": case "x": return esc(r[k]);
       case "fs": return r.fs === "CFS" ? "Consolidated" : r.fs === "OFS" ? "Separate" : "-";
       case "mcap_usd": return big(r.mcap_usd);
       case "price": return '<span class="' + (r.chg > 0 ? "up" : r.chg < 0 ? "dn" : "") + '">' + int(r.price) + '</span>';
@@ -388,11 +426,16 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       case "hi20": case "lo20": case "hi50": case "lo50": case "p3y": case "p5y": case "epsg": case "sq": case "oq": case "nq": case "dg1": case "dg2": return pc(r[k]);
       case "atrp": case "pay": case "flt": return pn(r[k]);
       case "eps": return r.eps == null ? "-" : int(r.eps);
+      case "tgt": return r.tgt ? int(r.tgt) : "-";
+      case "ups": return r.tgt && r.price ? pc((r.tgt / r.price - 1) * 100) : "-";
+      case "rec": return r.rec == null ? "-" : f2(r.rec);
+      case "nan": return r.nan ? String(r.nan) : "-";
+      case "ed": return r.ed || "-";
       case "funds": return r.funds && r.funds.length ? esc(r.funds.map(function(f){ return firm(f[0]) + " " + f[1].toFixed(2) + "%"; }).join(", ")) : "-";
       default: return r[k] == null ? "-" : f2(r[k]);
     }
   }
-  var SORTS = [["t","Ticker"],["name","Company"],["sec","Sector"],["ind","Industry"],["mcap","Market Cap."],["pe","P/E"],["ps","P/S"],["pb","P/B"],["dy","Dividend Yield"],["roe","Return on Equity"],["roa","Return on Assets"],["om","Operating Margin"],["nm","Net Profit Margin"],["cur","Current Ratio"],["le","Liabilities/Equity"],["sg","Sales Growth FY"],["nig","Net Income Growth FY"],["sg_ytd","Sales Growth YTD"],["opg_ytd","Op. Income Growth YTD"],["hold","Largest Holder Stake"],["i30","Insiders 30 Days"],["i90","Insiders 90 Days"],["bb90","Buyback 90 Days"],["price","Price"],["chg","Change"],["vol","Volume"],["avgvol","Average Volume"],["relvol","Relative Volume"],["pw","Performance (Week)"],["pm","Performance (Month)"],["pq","Performance (Quarter)"],["ph","Performance (Half Year)"],["py","Performance (Year)"],["pytd","Performance (YTD)"],["volw","Volatility (Week)"],["volm","Volatility (Month)"],["beta","Beta"],["rsi","Relative Strength Index (14)"],["sma20","20-Day SMA (Relative)"],["sma50","50-Day SMA (Relative)"],["sma200","200-Day SMA (Relative)"],["hi52","52-Week High (Relative)"],["lo52","52-Week Low (Relative)"],["gap","Gap"]];
+  var SORTS = [["t","Ticker"],["name","Company"],["sec","Sector"],["ind","Industry"],["mcap","Market Cap."],["pe","P/E"],["ps","P/S"],["pb","P/B"],["dy","Dividend Yield"],["roe","Return on Equity"],["roa","Return on Assets"],["om","Operating Margin"],["nm","Net Profit Margin"],["cur","Current Ratio"],["le","Liabilities/Equity"],["sg","Sales Growth FY"],["nig","Net Income Growth FY"],["sg_ytd","Sales Growth YTD"],["opg_ytd","Op. Income Growth YTD"],["hold","Largest Holder Stake"],["i30","Insiders 30 Days"],["i90","Insiders 90 Days"],["bb90","Buyback 90 Days"],["price","Price"],["chg","Change"],["vol","Volume"],["avgvol","Average Volume"],["relvol","Relative Volume"],["pw","Performance (Week)"],["pm","Performance (Month)"],["pq","Performance (Quarter)"],["ph","Performance (Half Year)"],["py","Performance (Year)"],["pytd","Performance (YTD)"],["volw","Volatility (Week)"],["volm","Volatility (Month)"],["beta","Beta"],["rsi","Relative Strength Index (14)"],["sma20","20-Day SMA (Relative)"],["sma50","50-Day SMA (Relative)"],["sma200","200-Day SMA (Relative)"],["hi52","52-Week High (Relative)"],["lo52","52-Week Low (Relative)"],["gap","Gap"],["rec","Analyst Recom."],["ups","Target Price Upside"],["nan","Number of Analysts"],["ed","Earnings Date"],["epsg","EPS Growth FY"],["sq","Sales Growth Qtr YoY"],["pay","Payout Ratio"],["flt","Float %"],["p3y","Performance (3 Years)"],["p5y","Performance (5 Years)"],["atrp","ATR %"]];
   var SORTKEY = {mcap_usd:"mcap", n:"mcap"};
 
   // ── Dynamic option lists from the data ──
@@ -400,7 +443,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     if (f.dyn === "sec" || f.dyn === "ind"){
       var k = f.dyn, seen = {};
       D.forEach(function(r){ if (r[k]) seen[r[k]] = (seen[r[k]] || 0) + 1; });
-      return Object.keys(seen).sort().map(function(v){ return [v + " (" + seen[v] + ")", eq(k, v)]; });
+      return Object.keys(seen).sort().map(function(v){ return [(k === "sec" ? kt(v) : v) + " (" + seen[v] + ")", eq(k, v)]; });
     }
     if (f.dyn === "funds"){
       var fs = {};
@@ -438,17 +481,21 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   // ── Build controls ──
   var OPTS = {};
   function buildControls(){
-    $("#order").innerHTML = SORTS.map(function(s){ return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join("");
-    $("#signal").innerHTML = SIGNALS.map(function(s){ return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join("");
+    $("#order").innerHTML = SORTS.map(function(s){ return '<option value="' + s[0] + '">' + kt(s[1]) + '</option>'; }).join("");
+    $("#signal").innerHTML = SIGNALS.map(function(s){ return '<option value="' + s[0] + '">' + kt(s[1]) + '</option>'; }).join("");
+    if (KO){ [["order","Order by"],["signal","Signal"],["tickers","Tickers"]].forEach(function(x){ var l = document.querySelector('label[for="' + x[0] + '"]'); if (l) l.textContent = kt(x[1]) === x[1] ? (x[0] === "tickers" ? "종목" : x[1]) : kt(x[1]); });
+      $("#dir").innerHTML = '<option value="desc">내림차순</option><option value="asc">오름차순</option>';
+      $("#rows").innerHTML = '<option value="20">20개씩</option><option value="50">50개씩</option><option value="100">100개씩</option>';
+      $("#reset").textContent = "필터 초기화"; $("#toggle").textContent = "필터"; $("#export").textContent = "내보내기"; $("#tickers").placeholder = "005930, 하이닉스, 네이버"; }
     FILTERS.forEach(function(f){ OPTS[f.id] = dynOpts(f); });
     $("#fgrid").innerHTML = FILTERS.map(function(f){
-      return '<div class="f" data-tab="' + f.tab + '"><label for="f-' + f.id + '">' + f.label + '</label><select class="ctl" id="f-' + f.id + '" data-id="' + f.id + '"><option value="">Any</option>' +
-        OPTS[f.id].map(function(o, i){ return '<option value="' + i + '">' + esc(o[0]) + '</option>'; }).join("") + '</select></div>';
+      return '<div class="f" data-tab="' + f.tab + '"><label for="f-' + f.id + '">' + kt(f.label) + '</label><select class="ctl" id="f-' + f.id + '" data-id="' + f.id + '"><option value="">' + kt("Any") + '</option>' +
+        OPTS[f.id].map(function(o, i){ return '<option value="' + i + '">' + esc(f.dyn ? o[0] : kt(o[0])) + '</option>'; }).join("") + '</select></div>';
     }).join("");
     [].forEach.call(document.querySelectorAll("#fgrid select"), function(s){
       s.onchange = function(){ var id = s.getAttribute("data-id"); if (s.value === "") delete F[id]; else F[id] = +s.value; page = 1; sync(); };
     });
-    $("#vtabs").innerHTML = VIEWS.map(function(v){ return '<button type="button" role="tab" data-v="' + v[0] + '">' + v[1] + '</button>'; }).join("");
+    $("#vtabs").innerHTML = VIEWS.map(function(v){ return '<button type="button" role="tab" data-v="' + v[0] + '">' + kt(v[1]) + '</button>'; }).join("");
     [].forEach.call(document.querySelectorAll("#vtabs button"), function(b){ b.onclick = function(){ var v = b.getAttribute("data-v"); if (v === "custom" && view === "custom") picker(); view = v; sync(); }; });
     $("#order").onchange = function(){ order = this.value; page = 1; sync(); };
     $("#dir").onchange = function(){ dir = this.value; page = 1; sync(); };
@@ -490,11 +537,11 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     var start = (page - 1) * per, cols = VIEWS.filter(function(v){ return v[0] === view; })[0][2];
     if (view === "custom") cols = customCols();
     $("#alt").hidden = !!cols; $("#res").parentNode.hidden = !cols;
-    if (!cols){ $("#total").textContent = "#" + (list.length ? start + 1 : 0) + " / " + list.length.toLocaleString("en-US") + " Total"; special(list, start); pager("#ptop", pages, true); pager("#pbot", pages, false); return; }
+    if (!cols){ $("#total").textContent = "#" + (list.length ? start + 1 : 0) + " / " + list.length.toLocaleString("en-US") + (KO ? "개" : " Total"); special(list, start); pager("#ptop", pages, true); pager("#pbot", pages, false); return; }
     $("#total").textContent = "#" + (list.length ? start + 1 : 0) + " / " + list.length.toLocaleString("en-US") + " Total";
     var head = '<thead><tr>' + cols.map(function(k){
       var sk = SORTKEY[k] || k, cls = (C[k][1] || "") + (sk === order && k !== "n" ? " s " + dir : "");
-      return '<th class="' + cls + '" data-k="' + k + '">' + C[k][0] + '</th>';
+      return '<th class="' + cls + '" data-k="' + k + '">' + kt(C[k][0]) + '</th>';
     }).join("") + '</tr></thead>';
     var body = list.slice(start, start + per).map(function(r, i){
       return '<tr>' + cols.map(function(k){ return '<td class="' + (C[k][1] || "") + '">' + (k === "n" ? start + i + 1 : cell(k, r)) + '</td>'; }).join("") + '</tr>';
@@ -589,7 +636,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     // Filter tabs with the count of active filters, as Finviz shows
     $("#ftabs").innerHTML = TABS.map(function(t){
       var n = Object.keys(F).filter(function(id){ return t[0] === "all" || FILTERS.filter(function(f){ return f.id === id; })[0].tab === t[0]; }).length;
-      return '<button type="button" role="tab" data-t="' + t[0] + '" aria-selected="' + (ftab === t[0]) + '">' + t[1] + (n ? '<i>' + n + '</i>' : "") + '</button>';
+      return '<button type="button" role="tab" data-t="' + t[0] + '" aria-selected="' + (ftab === t[0]) + '">' + kt(t[1]) + (n ? '<i>' + n + '</i>' : "") + '</button>';
     }).join("");
     [].forEach.call(document.querySelectorAll("#ftabs button"), function(b){ b.onclick = function(){ ftab = b.getAttribute("data-t"); sync(); }; });
     [].forEach.call(document.querySelectorAll("#fgrid .f"), function(d){ d.hidden = !(ftab === "all" || d.getAttribute("data-tab") === ftab); d.style.display = d.hidden ? "none" : ""; });
@@ -623,7 +670,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   }
   load(0).then(function(j){
     META = j.meta; var fl = META.fields;
-    D = j.rows.map(function(a){ var o = {}; for (var i = 0; i < fl.length; i++) o[fl[i]] = a[i]; o._s = (o.name + " " + o.ko).toLowerCase(); return o; });
+    D = j.rows.map(function(a){ var o = {}; for (var i = 0; i < fl.length; i++) o[fl[i]] = a[i]; o._s = (o.name + " " + o.ko).toLowerCase(); o.ups = o.tgt && o.price ? (o.tgt / o.price - 1) * 100 : null; return o; });
     // Drop address parameters that no longer exist, so an old link never breaks the page
     if (!VIEWS.some(function(v){ return v[0] === view; })) view = "ov";
     Object.keys(F).forEach(function(id){ if (!FILTERS.some(function(f){ return f.id === id; })) delete F[id]; });

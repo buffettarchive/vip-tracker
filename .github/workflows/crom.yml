@@ -112,6 +112,11 @@ jobs:
           if [ "$D" -le 5 ] && { { [ "$H" -ge 9 ] && [ "$H" -le 15 ] && [ "$M" -ge 40 ]; } || { [ "$H" -eq 16 ] && [ "$M" -ge 20 ]; }; }; then
             if [ "$(ago screener.yml 'price|full')" -ge 35 ]; then gh workflow run screener.yml -R "$R" -f mode=price && echo "스크리너 시세 갱신 실행"; fi
           fi
-          # 3) 매시 33분 이후: 환율
+          # 3) 매일 06:30 이후 한 번: 증권사 리포트와 DART 공시 목록
+          if [ $((H*60+M)) -ge 390 ]; then
+            LASTX=$(gh api "repos/$R/actions/workflows/extras.yml/runs?per_page=5" -q '.workflow_runs[0].created_at' 2>/dev/null)
+            if [ -z "$LASTX" ] || [ "$(TZ=Asia/Seoul date -d "$LASTX" +%F)" != "$TODAY" ]; then gh workflow run extras.yml -R "$R" && echo "리포트, 공시 목록 실행"; fi
+          fi
+          # 4) 매시 33분 이후: 환율
           if [ "$M" -ge 33 ] && [ "$(ago market.yml '.')" -ge 45 ]; then gh workflow run market.yml -R "$R" && echo "환율 갱신 실행"; fi
           exit 0

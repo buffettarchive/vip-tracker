@@ -53,20 +53,10 @@
   function clock(ep){ var d = new Date((ep + 9 * 3600) * 1000); return ("0" + (d.getUTCHours() % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + (d.getUTCHours() < 12 ? "AM" : "PM"); }
   function rating(m){ return m == null ? "-" : m >= 4.5 ? "Strong Buy" : m >= 3.5 ? "Buy" : m >= 2.5 ? "Hold" : m >= 1.5 ? "Underperform" : "Sell"; }
   function analyst(){
-    fetch(RELAY + "/analyst?s=" + T + "&l=" + L).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(a){
-      if (!a || (a.tmean == null && !(a.reps && a.reps.length))) return;
-      var up = a.tmean && PX ? (a.tmean / PX - 1) * 100 : null, h = '<table class="st bd"><thead><tr><th>Analyst Consensus (Naver Finance)</th></tr></thead></table>';
-      h += '<div class="sum"><div>Consensus<b class="' + (a.rmean >= 3.5 ? "up" : a.rmean != null && a.rmean < 2.5 ? "dn" : "") + '">' + rating(a.rmean) + '</b></div>' +
-        '<div>Avg. Rating<b>' + (a.rmean != null ? num(a.rmean, 2) + " / 5" : "-") + '</b></div>' +
-        '<div>Avg. Price Target<b>' + (a.tmean ? "\u20a9" + num(a.tmean) : "-") + '</b></div>' +
-        '<div>Implied Upside<b class="' + cls(up) + '">' + (up != null ? (up > 0 ? "+" : "") + num(up, 1) + "%" : "-") + '</b></div></div>';
-      if (a.reps && a.reps.length){
-        h += '<table class="st bd"><thead><tr><th style="width:110px">Date</th><th style="width:200px">Broker</th><th>Report</th></tr></thead><tbody>' + a.reps.slice(0, 10).map(function(x){
-          return '<tr><td>' + (x.d ? stamp(x.d) : "-") + '</td><td>' + F.esc(F.org(x.f)) + '</td><td class="ell">' + (x.u ? '<a href="' + F.esc(x.u) + '" target="_blank" rel="noopener nofollow" title="' + F.esc(x.ko) + '">' + F.esc(x.t) + '</a>' : F.esc(x.t)) + '</td></tr>';
-        }).join("") + '</tbody></table>';
-      }
-      $("analyst").innerHTML = h; $("analyst").hidden = false;
-    }).catch(function(){});
+    // Implied upside from the broker report target (built into the page) and the latest price
+    var el = $("upside"); if (!el) return;
+    var tg = +el.getAttribute("data-tgt"); if (!tg || !PX) return;
+    var up = (tg / PX - 1) * 100; el.className = cls(up); el.textContent = (up > 0 ? "+" : "") + num(up, 1) + "%";
   }
   fetch(RELAY + "/news?s=" + T + "&l=" + L).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
     var it = (j && j.items) || []; if (!it.length) return;
