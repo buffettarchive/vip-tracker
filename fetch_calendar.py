@@ -102,6 +102,11 @@ def period_label(h):
         return None
     yy = y.group(1)
     yy = yy if len(yy) == 4 else "20" + yy
+    if not 2015 <= int(yy) <= TODAY.year + 1:
+        return None
+    mo = re.search(r"(?:년|\.)(\d{1,2})월", s)
+    if mo and 1 <= int(mo.group(1)) <= 12:
+        return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(mo.group(1)) - 1] + " " + yy
     q = re.search(r"([1-4])(?:Q|분기)", s, re.I)
     if q:
         return f"Q{q.group(1)} {yy}"
@@ -112,8 +117,16 @@ def period_label(h):
     return yy
 
 
+UNIT = {"천원": 1e3, "백만원": 1e6, "억원": 1e8, "원": 1}
+
+
+def unit_of(txt):
+    m = re.search(r"단위[:：]?(천원|백만원|억원|원)", tight(txt))
+    return UNIT[m.group(1)] if m else None
+
+
 def parse_earnings(x):
-    """잠정실적 표: 당해실적 행의 당기, 전년동기, 전년동기 대비 증감률, 흑자적자전환 여부"""
+    """잠정실적 표: 당해실적 행의 당기, 전년동기, 전년동기 대비 증감률, 흑자적자전환 여부. 단위를 못 찾으면 버림"""
     for tb in re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I):
         g = grid(tb)
         if not any(tight(c) == "당해실적" for r in g for c in r):
@@ -122,8 +135,10 @@ def parse_earnings(x):
         if hi is None:
             continue
         head, head2 = [tight(c) for c in g[hi]], [clean(c) for c in (g[hi + 1] if hi + 1 < len(g) else [])]
-        unit_txt = " ".join(tight(c) for c in g[hi])
-        mul = 1e8 if "억원" in unit_txt else 1e6 if "백만원" in unit_txt else 1e3 if "천원" in unit_txt else 1
+        pos = x.find(tb)
+        mul = unit_of(tb) or unit_of(x[max(0, pos - 1500):pos])
+        if not mul:
+            return None
         c_cur = head.index("당기실적")
         c_yoy = next((i for i, h in enumerate(head) if h == "전년동기실적"), None)
         c_pct = next((i for i, h in enumerate(head) if h == "전년동기대비" and "증감" in tight(head2[i] if i < len(head2) else "")), None)
@@ -144,7 +159,7 @@ def parse_earnings(x):
                 pct = num(r[c_pct]) if c_pct is not None and c_pct < len(r) else None
                 turn = tight(r[c_turn]) if c_turn is not None and c_turn < len(r) else ""
                 out[k] = [cur * mul, prev * mul if prev is not None else None, pct, {"흑자전환": "to profit", "적자전환": "to loss", "적자지속": "loss", "적자확대": "loss", "적자축소": "loss"}.get(turn)]
-        if "rev" in out or "op" in out:
+        if ("rev" in out or "op" in out) and out.get("period"):
             return out
     return None
 
@@ -219,6 +234,9 @@ def main():
     if not KEY:
         log("DART_API_KEY 없음"); return
     docs = load(CACHE, {})
+    # 예전 규칙으로 잘못 읽은 실적(단위 없이 원으로 본 것, 이상한 연도)은 다시 읽음
+    for k in [k for k, v in docs.items() if v.get("k") == "earn" and v.get("p") and (v["p"].get("unit") == 1 or not v["p"].get("period") or v["p"].get("period") in ("Q2 2042",) or len(v["p"].get("period") or "") == 4)]:
+        del docs[k]
     items = {}
     for t, lst in (load("screener_cache/filings.json", {}) or {}).items():
         for d, no, nm, en, who in lst:

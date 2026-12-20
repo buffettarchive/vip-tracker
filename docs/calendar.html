@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>Korean Earnings, Dividends and Economic Calendar | koreanstocks</title>
+<meta name="description" content="Korean stock calendar in English: preliminary earnings filed on DART with revenue and operating profit, dividend decisions with record and payment dates, and Korean economic releases." />
+<link rel="canonical" href="https://koreanstocks.net/calendar.html" />
+<link rel="alternate" hreflang="en" href="https://koreanstocks.net/calendar.html" />
+<link rel="alternate" hreflang="ko" href="https://koreanstocks.net/ko/calendar.html" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<meta name="theme-color" content="#353945" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="koreanstocks" />
+<meta property="og:title" content="Korean Stock Calendar | koreanstocks" />
+<meta property="og:description" content="Korean earnings, dividends and economic releases, in English." />
+<meta property="og:url" content="https://koreanstocks.net/calendar.html" />
+<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
+  gtag('js', new Date());
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
+</script>
+<base href="/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="fv.css?v=2" />
+<style>
+/* Calendar: finviz.com/calendar measured December 2026. Left tabs with a 2px blue underline, 24px title,
+   segmented week buttons, five day boxes (52px, 8px apart), table of the selected day */
+.ctb{border-bottom:.67px solid #353945}
+.ctb .in{width:95%;max-width:1920px;margin:0 auto;display:flex;gap:0;height:48px}
+.ctb a{display:flex;align-items:center;padding:0 16px;font-size:15px;font-weight:500;line-height:20px;color:#f3f3f5;text-decoration:none;border-bottom:2px solid transparent}
+.ctb a.on{color:#57aefb;border-bottom-color:#2f91ef}
+.ctb a:hover{color:#57aefb}
+.wrap{width:95%;max-width:1920px;margin:0 auto;padding:18px 0 28px}
+.wrap h1{margin:0 0 16px;font-size:26px;line-height:32px;font-weight:600;color:#f3f3f5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.wk{display:flex}
+.wk a{display:flex;align-items:center;height:30px;padding:0 9px;border:.67px solid #4c5263;margin-left:-.67px;font-size:13px;color:#c3c6d0;text-decoration:none;background:#22262f;white-space:nowrap}
+.wk a:first-child{border-radius:4px 0 0 4px;margin-left:0}
+.wk a:last-child{border-radius:0 4px 4px 0}
+.wk a.on{background:#263766;border-color:#2f91ef;color:#f3f3f5;position:relative;z-index:1}
+.wk a:hover{color:#f3f3f5}
+.tools{display:flex;align-items:center;gap:8px}
+.tools select,.tools button{height:30px;padding:0 10px;border-radius:4px;border:.67px solid #4c5263;background:#353945;color:#f3f3f5;font:inherit;font-size:13px;cursor:pointer}
+.days{display:flex;gap:8px;margin:10px 0 18px}
+.days a{flex:1 1 0;height:52px;box-sizing:border-box;padding:6px 10px;border:.67px solid #4c5263;border-radius:4px;text-decoration:none;color:#c3c6d0;display:flex;flex-direction:column;justify-content:flex-start;background:transparent}
+.days a b{font-size:13px;font-weight:500;line-height:18px}
+.days a span{font-size:15px;font-weight:600;line-height:20px;color:#f3f3f5}
+.days a i{font-style:normal;font-size:11px;color:#868ea5;margin-left:6px;font-weight:400}
+.days a.on{background:#263766;border-color:#2f91ef}
+.days a:hover{border-color:#868ea5}
+table.ct{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:16px}
+table.ct th{text-align:left;font-weight:400;color:#c3c6d0;padding:4px 6px;border-bottom:.67px solid #4c5263;white-space:nowrap;cursor:default}
+table.ct th.r,table.ct td.r{text-align:right}
+table.ct th.c,table.ct td.c{text-align:center}
+table.ct td{padding:4px 6px;height:17px;border-bottom:.67px solid #353945;color:#f3f3f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.ct tr:hover td{background:#2c303b}
+table.ct a{color:#57aefb;text-decoration:none}
+table.ct a:hover{text-decoration:underline}
+table.ct td.tk a{font-weight:600}
+table.ct td.mut{color:#868ea5}
+table.ct .up{color:#3fbf72}
+table.ct .dn{color:#fb5057}
+table.ct tr.none td{text-align:center;color:#868ea5;height:40px}
+table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
+.cnote{margin:6px 0 0;font-size:11px;line-height:16px;color:#676f85}
+</style>
+
+<meta name="google-adsense-account" content="ca-pub-6607259439200306" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
+</head>
+<body>
+<!--fv:top-->
+<script src="/ks-config.js?v=1"></script>
+<script src="/auth.js?v=1" defer></script>
+<script src="/ads.js?v=2"></script>
+<div class="ad adtop" data-ad="leader" hidden></div>
+<header class="fv-header">
+  <div class="fv-hc">
+    <a class="fv-logo" href="./" aria-label="koreanstocks home"><b>koreanstocks</b><i>Korean Stock<br>Visualizations</i></a>
+    <div class="fv-search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-1.06 1.06-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+      <input type="text" placeholder="Search ticker, company or Korean name" aria-label="Search" autocomplete="off" spellcheck="false" maxlength="100" />
+      <div class="fv-sr" role="listbox"></div>
+    </div>
+    <div class="fv-flex"></div>
+    <div class="fv-lang"><a class="on" href="calendar.html" data-lang="en">English</a><a href="ko/calendar.html" data-lang="ko">한국어</a></div>
+  </div>
+</header>
+<nav class="fv-nav" aria-label="Main">
+  <div class="fv-nc">
+    <a class="nl" href="./">Home</a>
+    <a class="nl" href="screener.html">Stock Screener</a>
+    <a class="nl" href="etf.html">ETF Screener</a>
+    <a class="nl" href="map.html">Maps</a>
+    <a class="nl" href="news.html">News</a>
+    <a class="nl" href="groups.html">Groups</a>
+    <a class="nl" href="insider.html">Insider</a>
+    <a class="nl on" href="calendar.html">Calendar</a>
+    <div class="fv-flex"></div>
+    <div class="fv-status" id="fv-status"></div>
+    <a class="nl" href="pricing.html">Pricing</a>
+  </div>
+</nav>
+<!--/fv:top-->
+<div class="ctb"><div class="in" id="ctabs"></div></div>
+<main class="wrap">
+  <h1 id="ttl">Calendar</h1>
+  <div class="bar"><div class="wk" id="wk"></div><div class="tools" id="tools"></div></div>
+  <div class="days" id="days"></div>
+  <div id="out"></div>
+  <p class="cnote" id="note"></p>
+</main>
+<!--fv:foot-->
+<footer class="fv-foot">
+  <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="insider.html">Insider</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="privacy.html">Privacy</a></div>
+  <p>Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system.</p>
+  <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
+</footer>
+<!--/fv:foot-->
+<script src="fv.js?v=2"></script>
+<script>
+(function(){
+  var F = window.FV, KO = F.KO, T = F.T, E = F.esc, $ = function(s){ return document.querySelector(s); };
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var DOWK = ["일요일","월요일","화요일","수요일","목요일","금요일","토요일"];
+  var P = new URLSearchParams(location.search), view = P.get("v") || "earnings", ctry = P.get("c") || "KR";
+  if (["earnings","dividends","economic"].indexOf(view) < 0) view = "earnings";
+  // dates as YYYY-MM-DD in Seoul time
+  function iso(d){ return d.toISOString().slice(0, 10); }
+  function addD(s, n){ var d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return iso(d); }
+  var today = iso(new Date(Date.now() + 9 * 3600e3));
+  function monday(s){ var d = new Date(s + "T00:00:00Z"), w = (d.getUTCDay() + 6) % 7; return addD(s, -w); }
+  var thisMon = monday(today), wk = P.get("w") && /^\d{4}-\d{2}-\d{2}$/.test(P.get("w")) ? monday(P.get("w")) : thisMon;
+  var day = P.get("d") && /^\d{4}-\d{2}-\d{2}$/.test(P.get("d")) ? P.get("d") : null;
+  function md(s){ return MON[+s.slice(5, 7) - 1] + " " + (+s.slice(8, 10)); }
+  function full(s){ return MON[+s.slice(5, 7) - 1] + " " + (+s.slice(8, 10)) + ", " + s.slice(0, 4); }
+  function dow(s){ var d = new Date(s + "T00:00:00Z").getUTCDay(); return KO ? DOWK[d] : DOW[d]; }
+  function url(o){ var p = new URLSearchParams(); var v = o.v || view, w = o.w || wk, d = o.d === undefined ? day : o.d, c = o.c || ctry;
+    if (v !== "earnings") p.set("v", v); if (w !== thisMon) p.set("w", w); if (d) p.set("d", d); if (v === "economic" && c !== "KR") p.set("c", c);
+    return "calendar.html" + (p.toString() ? "?" + p.toString() : ""); }
+  var TABS = [["earnings","Earnings","실적"],["dividends","Dividends","배당"],["economic","Economic","경제지표"]];
+  $("#ctabs").innerHTML = TABS.map(function(t){ return '<a href="' + url({v: t[0], d: null}) + '"' + (t[0] === view ? ' class="on"' : '') + '>' + T(t[1], t[2]) + '</a>'; }).join("");
+  $("#ttl").textContent = T({earnings: "Earnings Calendar", dividends: "Dividends Calendar", economic: "Economic Calendar"}[view], {earnings: "실적 발표 일정", dividends: "배당 일정", economic: "경제지표 일정"}[view]);
+  // week buttons: last, this, next and the three after, as on finviz.com
+  var weeks = [[addD(thisMon, -7), T("Last Week", "지난주")], [thisMon, T("This Week", "이번 주")], [addD(thisMon, 7), T("Next Week", "다음 주")]];
+  for (var i = 2; i <= 4; i++){ var m = addD(thisMon, 7 * i), f = addD(m, 4); weeks.push([m, md(m) + "\u2013" + (m.slice(5, 7) === f.slice(5, 7) ? +f.slice(8, 10) : md(f))]); }
+  $("#wk").innerHTML = weeks.map(function(w){ return '<a href="' + url({w: w[0], d: null}) + '"' + (w[0] === wk ? ' class="on"' : '') + '>' + E(w[1]) + '</a>'; }).join("");
+  var days5 = [0, 1, 2, 3, 4].map(function(i){ return addD(wk, i); });
+  function j(u){ return fetch(u + "?t=" + Math.floor(Date.now() / 600000)).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
+  function cls(v){ return v > 0 ? "up" : v < 0 ? "dn" : ""; }
+  function bn(v){ if (v == null) return "-"; var a = Math.abs(v); return (a >= 1e12 ? (v / 1e12).toFixed(2) + "T" : a >= 1e9 ? (v / 1e9).toFixed(1) + "B" : (v / 1e6).toFixed(0) + "M"); }
+  function yoy(p, turn){ if (turn === "to profit") return '<span class="up">' + T("Turned profit", "흑자전환") + '</span>'; if (turn === "to loss") return '<span class="dn">' + T("Turned loss", "적자전환") + '</span>'; if (turn === "loss") return '<span class="dn">' + T("Loss", "적자") + '</span>';
+    return p == null ? "-" : '<span class="' + cls(p) + '">' + (p > 0 ? "+" : "") + p.toFixed(1) + '%</span>'; }
+  function dayBoxes(counts){
+    if (!day || days5.indexOf(day) < 0){ day = days5.indexOf(today) >= 0 ? today : (days5.filter(function(d){ return counts[d]; })[0] || days5[0]); }
+    $("#days").innerHTML = days5.map(function(d){ return '<a href="' + url({d: d}) + '"' + (d === day ? ' class="on"' : '') + '><b>' + dow(d) + (counts[d] ? '<i>' + counts[d] + '</i>' : '') + '</b><span>' + full(d) + '</span></a>'; }).join("");
+  }
+  var SCR = null;
+  function names(){ if (SCR) return Promise.resolve(SCR); return j("screener.json").then(function(s){ var f = s.meta.fields, o = {}; s.rows.forEach(function(r){ var x = {}; f.forEach(function(k, i){ x[k] = r[i]; }); o[x.t] = x; }); SCR = o; return o; }).catch(function(){ SCR = {}; return SCR; }); }
+  function exportCsv(head, rows, name){ var csv = [head].concat(rows).map(function(r){ return r.map(function(v){ v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = name; a.click(); }
+
+  if (view === "earnings"){
+    Promise.all([j("calendar.json"), names()]).then(function(r){
+      var C = r[0], N = r[1], L = C.earnings || [];
+      var counts = {}; L.forEach(function(x){ counts[x[0]] = (counts[x[0]] || 0) + 1; });
+      dayBoxes(counts);
+      var list = L.filter(function(x){ return x[0] === day; }).sort(function(a, b){ return ((N[b[1]] || {}).mcap || 0) - ((N[a[1]] || {}).mcap || 0); });
+      var cols = '<colgroup><col style="width:6%"><col style="width:17%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:7%"><col></colgroup>';
+      var head = '<thead><tr><th>' + T("Ticker", "종목") + '</th><th>' + T("Company", "회사") + '</th><th>' + T("Period", "기간") + '</th><th class="r">' + T("Market Cap", "시가총액") + '</th><th class="r">' + T("Revenue", "매출액") + '</th><th class="r">' + T("Rev Y/Y", "매출 증감") + '</th><th class="r">' + T("Op Income", "영업이익") + '</th><th class="r">' + T("OI Y/Y", "영업이익 증감") + '</th><th class="r">' + T("Net Income", "순이익") + '</th><th class="r">' + T("NI Y/Y", "순이익 증감") + '</th><th class="r">' + T("1-Day Change", "등락률") + '</th><th class="r">DART</th></tr></thead>';
+      var body = list.map(function(x){ var n = N[x[1]] || {};
+        return '<tr><td class="tk"><a href="/stock/' + x[1] + '/">' + x[1] + '</a></td><td>' + E(KO ? (n.ko || n.name || "") : (n.name || n.ko || "")) + '</td><td>' + E(x[2] || "-") + (x[3] === "S" ? ' <span class="mut" title="' + T("Separate (parent only) statements", "별도 기준") + '">' + T("sep.", "별도") + '</span>' : '') + '</td>'
+          + '<td class="r">' + (n.mcap_usd ? "$" + bn(n.mcap_usd) : "-") + '</td><td class="r">\u20a9' + bn(x[4]) + '</td><td class="r">' + yoy(x[6], x[7]) + '</td><td class="r">\u20a9' + bn(x[8]) + '</td><td class="r">' + yoy(x[10], x[11]) + '</td><td class="r">\u20a9' + bn(x[12]) + '</td><td class="r">' + yoy(x[14], x[15]) + '</td>'
+          + '<td class="r">' + (n.chg != null ? '<span class="' + cls(n.chg) + '">' + n.chg.toFixed(2) + '%</span>' : "-") + '</td><td class="r"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + x[16] + '" target="_blank" rel="noopener">' + T("Filing", "원문") + '</a></td></tr>'; }).join("")
+        || '<tr class="none"><td colspan="12">' + T("No preliminary earnings filed on this day.", "이날 제출된 잠정실적 공시가 없습니다.") + '</td></tr>';
+      $("#out").innerHTML = '<table class="ct">' + cols + head + '<tbody>' + body + '</tbody></table>';
+      $("#tools").innerHTML = '<button type="button" id="exp">' + T("Export", "내보내기") + '</button>';
+      $("#exp").onclick = function(){ exportCsv(["date","ticker","company","period","revenue_krw","revenue_yoy_pct","op_income_krw","op_income_yoy_pct","net_income_krw","net_income_yoy_pct","dart"], list.map(function(x){ var n = N[x[1]] || {}; return [x[0], x[1], n.name || "", x[2], x[4], x[6], x[8], x[10], x[12], x[14], x[16]]; }), "korea-earnings-" + day + ".csv"); };
+      $("#note").textContent = T("Korean companies do not publish earnings dates in advance; this calendar lists preliminary results on the day they were filed on DART, with figures for the quarter as filed. Consolidated figures when both are filed. Net income attributable to owners of the parent where reported.", "한국 기업은 실적 발표일을 미리 공지하지 않는 경우가 많아, DART에 영업(잠정)실적 공시가 제출된 날짜로 보여 줍니다. 연결과 별도가 모두 있으면 연결 기준, 순이익은 지배주주 순이익을 우선합니다.");
+    }).catch(function(){ dayBoxes({}); $("#out").innerHTML = '<table class="ct"><tbody><tr class="none"><td>' + T("The earnings calendar is loading with the next update.", "다음 갱신 때 불러옵니다.") + '</td></tr></tbody></table>'; });
+  }
+
+  if (view === "dividends"){
+    Promise.all([j("calendar.json"), names()]).then(function(r){
+      var C = r[0], N = r[1];
+      // one row per record date: cash dividend decisions, plus record dates fixed before the amount is decided
+      var rows = (C.dividends || []).filter(function(x){ return x[5]; }).map(function(x){ return {t: x[1], rec: x[5], dps: x[3], yld: x[4], kind: x[2], pay: x[6], no: x[7], decl: x[0]}; });
+      var have = {}; rows.forEach(function(x){ have[x.t + x.rec] = 1; });
+      (C.records || []).forEach(function(x){ if (!have[x[1] + x[3]]) rows.push({t: x[1], rec: x[3], dps: null, yld: null, kind: x[2], pay: null, no: x[4], decl: x[0]}); });
+      var counts = {}; rows.forEach(function(x){ counts[x.rec] = (counts[x.rec] || 0) + 1; });
+      dayBoxes(counts);
+      var list = rows.filter(function(x){ return x.rec === day; }).sort(function(a, b){ return ((N[b.t] || {}).mcap || 0) - ((N[a.t] || {}).mcap || 0); });
+      var KIND = {Final: T("Year-end", "결산"), Quarterly: T("Quarterly", "분기"), Interim: T("Interim", "중간"), Special: T("Special", "특별")};
+      var cols = '<colgroup><col style="width:7%"><col style="width:30%"><col style="width:11%"><col style="width:10%"><col style="width:9%"><col style="width:11%"><col style="width:11%"><col></colgroup>';
+      var head = '<thead><tr><th>' + T("Ticker", "종목") + '</th><th>' + T("Company", "회사") + '</th><th>' + T("Record Date", "배당기준일") + '</th><th class="r">' + T("Amount", "1주당 배당금") + '</th><th>' + T("Type", "구분") + '</th><th class="r">' + T("Dividend Yield", "시가배당률") + '</th><th>' + T("Payment Date", "지급 예정일") + '</th><th class="r">DART</th></tr></thead>';
+      var body = list.map(function(x){ var n = N[x.t] || {};
+        return '<tr><td class="tk"><a href="/stock/' + x.t + '/">' + x.t + '</a></td><td>' + E(KO ? (n.ko || n.name || "") : (n.name || n.ko || "")) + '</td><td>' + full(x.rec) + '</td><td class="r">' + (x.dps != null ? "\u20a9" + x.dps.toLocaleString("en-US") : '<span class="mut" title="' + T("Record date set; amount not yet decided", "기준일만 정해짐, 금액 미정") + '">' + T("TBD", "미정") + '</span>') + '</td><td>' + E(KIND[x.kind] || x.kind || "-") + '</td>'
+          + '<td class="r">' + (x.yld != null ? x.yld.toFixed(2) + "%" : "-") + '</td><td>' + (x.pay ? full(x.pay) : "-") + '</td><td class="r"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + x.no + '" target="_blank" rel="noopener">' + T("Filing", "원문") + '</a></td></tr>'; }).join("")
+        || '<tr class="none"><td colspan="8">' + T("No dividend record dates on this day.", "이날 배당기준일이 없습니다.") + '</td></tr>';
+      $("#out").innerHTML = '<table class="ct">' + cols + head + '<tbody>' + body + '</tbody></table>';
+      $("#tools").innerHTML = '<button type="button" id="exp">' + T("Export", "내보내기") + '</button>';
+      $("#exp").onclick = function(){ exportCsv(["record_date","ticker","company","dividend_krw","type","yield_pct","payment_date","dart"], list.map(function(x){ var n = N[x.t] || {}; return [x.rec, x.t, n.name || "", x.dps, x.kind, x.yld, x.pay, x.no]; }), "korea-dividends-" + day + ".csv"); };
+      $("#note").textContent = T("Days are dividend record dates (배당기준일) from DART dividend decisions. Under Korean settlement, shares must be bought by the business day before the record date to receive the dividend. Yield is the market-price yield stated in the filing.", "날짜는 DART 배당결정 공시의 배당기준일입니다. 배당을 받으려면 기준일 전 영업일까지 매수해야 합니다. 시가배당률은 공시에 적힌 값입니다.");
+    }).catch(function(){ dayBoxes({}); $("#out").innerHTML = '<table class="ct"><tbody><tr class="none"><td>' + T("The dividend calendar is loading with the next update.", "다음 갱신 때 불러옵니다.") + '</td></tr></tbody></table>'; });
+  }
+
+  if (view === "economic"){
+    $("#days").hidden = true;
+    $("#tools").innerHTML = '<select id="ctry" aria-label="' + T("Country", "국가") + '"><option value="KR">' + T("South Korea", "한국") + '</option><option value="US">' + T("United States", "미국") + '</option></select>';
+    $("#ctry").value = ctry; $("#ctry").onchange = function(){ location.href = url({c: this.value}); };
+    function v(x, u, sc){ if (x == null) return "-"; var n = Number(x); return (isFinite(n) ? n.toLocaleString("en-US", {maximumFractionDigits: 2}) : E(x)) + (sc || "") + (u === "%" ? "%" : ""); }
+    function forp(p){ var m = String(p || "").match(/^([A-Z][a-z]{2})\w* \d{4}$/); return m ? m[1] : E(p || "-"); }
+    function bars(i){ var n = i > 0 ? 3 : i < 0 ? 1 : 2; return '<svg width="17" height="11" viewBox="0 0 17 11" aria-label="' + ["Low", "Medium", "High"][n - 1] + '">' + [0, 1, 2].map(function(k){ return '<rect x="' + (k * 6) + '" y="' + (7 - k * 3.5) + '" width="4" height="' + (4 + k * 3.5) + '" rx=".5" fill="' + (k < n ? "#c3c6d0" : "#4c5263") + '"/>'; }).join("") + '</svg>'; }
+    j("econ.json").then(function(J){
+      var tz = ctry === "US" ? -5 : 9, rows = (J.rows || []).filter(function(r){ return r[1] === ctry; });
+      var by = {}; rows.forEach(function(r){ var d = new Date((r[0] + tz * 3600) * 1000), k = iso(d); (by[k] = by[k] || []).push([r, d]); });
+      var cols = '<colgroup><col style="width:8.7%"><col style="width:32.6%"><col style="width:11.1%"><col style="width:8.7%"><col style="width:11.1%"><col style="width:11.1%"><col></colgroup>';
+      $("#out").innerHTML = days5.map(function(dk){
+        var L = by[dk] || [];
+        return '<table class="ct ec">' + cols + '<thead><tr><th>' + dow(dk).slice(0, 3) + " " + md(dk) + '</th><th>' + T("Release", "지표") + '</th><th class="c">' + T("Impact", "중요도") + '</th><th>' + T("For", "대상") + '</th><th class="r">' + T("Actual", "실제") + '</th><th class="r">' + T("Expected", "예상") + '</th><th class="r">' + T("Prior", "이전") + '</th></tr></thead><tbody>'
+          + (L.map(function(p){ var r = p[0], d = p[1], h = d.getUTCHours(); return '<tr><td>' + ((h % 12 || 12) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + " " + (h < 12 ? "AM" : "PM")) + '</td><td>' + E(r[2]) + '</td><td class="c">' + bars(r[8]) + '</td><td>' + forp(r[3]) + '</td><td class="r">' + v(r[4], r[7], r[9]) + '</td><td class="r">' + v(r[5], r[7], r[9]) + '</td><td class="r">' + v(r[6], r[7], r[9]) + '</td></tr>'; }).join("")
+          || '<tr class="none"><td colspan="7">' + T("No economic releases", "발표되는 지표 없음") + '</td></tr>') + '</tbody></table>';
+      }).join("");
+      $("#note").textContent = T("Times are " + (ctry === "US" ? "US Eastern" : "Seoul") + " time. Release schedule and figures from the TradingView economic calendar.", (ctry === "US" ? "미국 동부" : "서울") + " 시각 기준. 발표 일정과 수치는 TradingView 경제 캘린더 자료입니다.");
+    }).catch(function(){ $("#out").innerHTML = '<table class="ct"><tbody><tr class="none"><td>' + T("The economic calendar is loading with the next update.", "다음 갱신 때 불러옵니다.") + '</td></tr></tbody></table>'; });
+  }
+})();
+</script>
+</body>
+</html>

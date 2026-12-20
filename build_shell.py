@@ -10,10 +10,10 @@ build_shell.py - 모든 페이지에 Finviz식 머리말(로고, 검색창, 메�
 """
 import os, re
 
-PAGES = ["index.html", "screener.html", "etf.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "terms.html", "refund.html", "pricing.html", "account.html"]
+PAGES = ["index.html", "screener.html", "etf.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "terms.html", "refund.html", "pricing.html", "account.html", "calendar.html"]
 NAV = [("index.html", "./", "Home", "홈"), ("screener.html", "screener.html", "Stock Screener", "주식 스크리너"), ("etf.html", "etf.html", "ETF Screener", "ETF 스크리너"),
        ("map.html", "map.html", "Maps", "지도"), ("news.html", "news.html", "News", "뉴스"), ("groups.html", "groups.html", "Groups", "업종"),
-       ("insider.html", "insider.html", "Insider", "내부자")]
+       ("insider.html", "insider.html", "Insider", "내부자"), ("calendar.html", "calendar.html", "Calendar", "일정")]
 
 # 한국어판 메타 정보 (제목, 설명)
 KO_META = {
@@ -32,6 +32,7 @@ KO_META = {
     "news.html": ("한국 증시 뉴스 | koreanstocks",
                   "국내 증시 주요 뉴스, 많이 본 종목 뉴스, 해외 증시 뉴스와 증권사 기업 분석 리포트를 한 화면에서 봅니다."),
     "404.html": ("페이지를 찾을 수 없습니다 | koreanstocks", ""),
+    "calendar.html": ("실적, 배당, 경제지표 일정 | koreanstocks", "DART에 제출된 잠정실적(매출, 영업이익), 배당결정(기준일, 지급일), 한국과 미국 경제지표 발표 일정을 봅니다."),
     "pricing.html": ("요금제: koreanstocks Elite", "무료 요금제와 Elite 비교: 10년 DART 재무제표, 스몰캡 분석 노트 전문, 광고 없음, CSV 내보내기."),
     "account.html": ("계정 | koreanstocks", "koreanstocks 계정과 Elite 구독."),
 }

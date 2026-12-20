@@ -137,6 +137,14 @@ def main():
         open_("/etf.html", 2500)
         check("etf screener: ticker links to ETF page", "/stock/" in (pg.get_attribute("#res tbody tr:first-child td:nth-child(2) a", "href") or ""))
 
+        # Calendar
+        for v, sel in [("earnings", "#days a"), ("dividends", "#days a"), ("economic", "table.ct.ec")]:
+            open_("/calendar.html?v=" + v, 2000)
+            check(f"calendar {v}: no script errors", not errs, "; ".join(errs[:2]))
+            check(f"calendar {v}: rendered", count(sel) >= 5 and count("#out table") >= 1)
+        open_("/calendar.html?v=dividends&w=2026-12-28&d=2026-12-31", 2000)
+        check("calendar: dividend rows on a record date", count("#out tbody tr:not(.none)") >= 1)
+
         # Map, groups, insider
         open_("/map.html", 2500)
         check("map: drawn, no errors", not errs and pg.evaluate("document.getElementById('hm').width > 0"))
