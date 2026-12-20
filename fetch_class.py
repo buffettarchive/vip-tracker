@@ -34,9 +34,10 @@ def get(url):
 
 def main():
     html = get(BASE + "sise_group.naver?type=upjong")
-    groups = dict((no, re.sub(r"\s+", "", nm)) for no, nm in re.findall(r'sise_group_detail\.naver\?type=upjong&no=(\d+)"[^>]*>([^<]+)</a>', html))
+    groups = dict((no, re.sub(r"\s+", "", nm)) for no, nm in re.findall(r'sise_group_detail\.naver\?type=upjong&(?:amp;)?no=(\d+)"[^>]*>([^<]+)</a>', html))
     if len(groups) < 50:
-        sys.exit(f"업종 목록을 읽지 못함 ({len(groups)}개)")
+        i = html.find("upjong")
+        sys.exit(f"업종 목록을 읽지 못함 ({len(groups)}개, 본문 {len(html)}자) {html[max(0, i - 200):i + 300]!r}")
     mp = {}
     for no, nm in groups.items():
         page = get(BASE + f"sise_group_detail.naver?type=upjong&no={no}")
