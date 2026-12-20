@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>Korean Stock Portfolio Tracker | koreanstocks</title>
+<meta name="description" content="Track a portfolio of Korean stocks and ETFs: cost, market value and gains in won or dollars, in English." />
+<link rel="canonical" href="https://koreanstocks.net/portfolio.html" />
+<link rel="alternate" hreflang="en" href="https://koreanstocks.net/portfolio.html" />
+<link rel="alternate" hreflang="ko" href="https://koreanstocks.net/ko/portfolio.html" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<meta name="theme-color" content="#353945" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="koreanstocks" />
+<meta property="og:title" content="Korean Stock Portfolio | koreanstocks" />
+<meta property="og:description" content="Track a portfolio of Korean stocks and ETFs: cost, market value and gains in won or dollars, in English." />
+<meta property="og:url" content="https://koreanstocks.net/portfolio.html" />
+<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
+  gtag('js', new Date());
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
+</script>
+<base href="/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="fv.css?v=2" />
+<style>
+/* Shared by Watchlist and Portfolio: finviz.com list tabs (underlined), add bar, dense table */
+.wrap{width:95%;max-width:1920px;margin:0 auto;padding:14px 0 28px}
+.lt{display:flex;align-items:center;gap:2px;border-bottom:.67px solid #353945;height:36px;margin-bottom:8px;overflow-x:auto}
+.lt a{display:flex;align-items:center;height:34px;padding:0 10px;font-size:13px;font-weight:500;color:#c3c6d0;text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+.lt a.on{color:#57aefb;border-bottom-color:#2f91ef}
+.lt a:hover{color:#f3f3f5}
+.lt button{height:24px;min-width:24px;margin-left:6px;border-radius:4px;border:.67px solid #4c5263;background:#353945;color:#f3f3f5;font:inherit;font-size:14px;line-height:1;cursor:pointer}
+.lt .sp{flex:1}
+.lt .lk{font-size:12px;color:#868ea5;cursor:pointer;margin-left:10px;white-space:nowrap}
+.lt .lk:hover{color:#f3f3f5}
+.desc{font-size:12px;line-height:18px;color:#a3a8b9;margin:4px 0 10px;min-height:18px;outline:none}
+.desc:empty:before{content:attr(data-ph);color:#676f85}
+.add{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.add input{height:30px;box-sizing:border-box;padding:0 10px;border-radius:4px;border:.67px solid #4c5263;background:#22262f;color:#f3f3f5;font:inherit;font-size:13px;outline:none}
+.add input:focus{border-color:#2f91ef}
+.add .bt{height:30px;padding:0 12px;border-radius:4px;border:0;background:#2f91ef;color:#fff;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.add .bt2{height:30px;padding:0 12px;border-radius:4px;border:.67px solid #4c5263;background:#353945;color:#f3f3f5;font:inherit;font-size:13px;cursor:pointer}
+.add .msg{font-size:12px;color:#fb5057}
+.add .msg.ok{color:#868ea5}
+table.wl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+table.wl th{text-align:right;font-weight:400;color:#c3c6d0;padding:4px 6px;border-bottom:.67px solid #4c5263;white-space:nowrap;cursor:pointer;user-select:none}
+table.wl th.l,table.wl td.l{text-align:left}
+table.wl th.s{color:#57aefb}
+table.wl td{text-align:right;padding:4px 6px;height:18px;border-bottom:.67px solid #353945;color:#f3f3f5;white-space:nowrap}
+table.wl td.co{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+table.wl tr:hover td{background:#2c303b}
+table.wl a{color:#57aefb;text-decoration:none}
+table.wl a:hover{text-decoration:underline}
+table.wl td.tk a{font-weight:600}
+table.wl .up{color:#3fbf72} table.wl .dn{color:#fb5057}
+table.wl .fl{width:10px;height:10px;border-radius:2px;display:inline-block;border:.67px solid #4c5263;cursor:pointer;vertical-align:-1px}
+table.wl .x{background:none;border:0;color:#676f85;cursor:pointer;font-size:14px;padding:0 4px}
+table.wl .x:hover{color:#fb5057}
+table.wl tr.tot td{font-weight:600;border-top:.67px solid #4c5263;background:#22262f}
+table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 0 110px;text-align:center}
+.empty .ic{width:56px;height:56px;border-radius:8px;background:#353945;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.empty h2{margin:0 0 6px;font-size:16px;font-weight:600;color:#f3f3f5}
+.empty p{margin:0 0 18px;font-size:13px;color:#a3a8b9}
+.empty .bts{display:flex;gap:8px}
+.empty .bt{height:32px;padding:0 12px;border-radius:4px;border:0;background:#2f91ef;color:#fff;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.empty .bt2{height:32px;padding:0 12px;border-radius:4px;border:0;background:#353945;color:#f3f3f5;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.lnote{margin:10px 0 0;font-size:11px;line-height:16px;color:#676f85}
+.sumb{display:flex;gap:32px;margin:4px 0 14px;font-size:12px;color:#a3a8b9}
+.sumb b{display:block;font-size:20px;line-height:26px;font-weight:600;color:#f3f3f5;font-variant-numeric:tabular-nums}
+.sumb b.up{color:#3fbf72} .sumb b.dn{color:#fb5057}
+</style>
+<meta name="google-adsense-account" content="ca-pub-6607259439200306" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
+</head>
+<body>
+<!--fv:top-->
+<script src="/ks-config.js?v=1"></script>
+<script src="/auth.js?v=1" defer></script>
+<script src="/ads.js?v=2"></script>
+<div class="ad adtop" data-ad="leader" hidden></div>
+<header class="fv-header">
+  <div class="fv-hc">
+    <a class="fv-logo" href="./" aria-label="koreanstocks home"><b>koreanstocks</b><i>Korean Stock<br>Visualizations</i></a>
+    <div class="fv-search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-1.06 1.06-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+      <input type="text" placeholder="Search ticker, company or Korean name" aria-label="Search" autocomplete="off" spellcheck="false" maxlength="100" />
+      <div class="fv-sr" role="listbox"></div>
+    </div>
+    <div class="fv-flex"></div>
+    <div class="fv-lang"><a class="on" href="portfolio.html" data-lang="en">English</a><a href="ko/portfolio.html" data-lang="ko">한국어</a></div>
+  </div>
+</header>
+<nav class="fv-nav" aria-label="Main">
+  <div class="fv-nc">
+    <a class="nl" href="./">Home</a>
+    <a class="nl" href="screener.html">Stock Screener</a>
+    <a class="nl" href="etf.html">ETF Screener</a>
+    <a class="nl" href="map.html">Maps</a>
+    <a class="nl" href="news.html">News</a>
+    <a class="nl" href="groups.html">Groups</a>
+    <a class="nl" href="insider.html">Insider</a>
+    <a class="nl" href="watchlist.html">Watchlist</a>
+    <a class="nl on" href="portfolio.html">Portfolio</a>
+    <a class="nl" href="calendar.html">Calendar</a>
+    <div class="fv-flex"></div>
+    <div class="fv-status" id="fv-status"></div>
+    <a class="nl" href="pricing.html">Pricing</a>
+  </div>
+</nav>
+<!--/fv:top-->
+<main class="wrap">
+  <h1 style="position:absolute;left:-9999px">Portfolio</h1>
+  <div id="app"></div>
+  <p class="lnote" id="note"></p>
+</main>
+<!--fv:foot-->
+<footer class="fv-foot">
+  <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="privacy.html">Privacy</a></div>
+  <p>Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system.</p>
+  <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
+</footer>
+<!--/fv:foot-->
+<script src="fv.js?v=2"></script>
+<script src="ks-lists.js?v=1"></script>
+<script>
+(function(){
+  var F = window.FV, KO = F.KO, T = F.T, E = F.esc, L = window.KSL, $ = function(s){ return document.querySelector(s); };
+  var P = L.get("pf", []), cur = 0, Q = null, ccy = (function(){ try { return localStorage.getItem("ks_pf_ccy") || "KRW"; } catch(e){ return "KRW"; } })();
+  function save(){ L.put("pf", P); }
+  function msg(t, ok){ var m = $("#msg"); if (m){ m.textContent = t; m.className = "msg" + (ok ? " ok" : ""); } }
+  var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  function fx(){ return ccy === "USD" && Q && Q.fx ? 1 / Q.fx : 1; }
+  function m(v, d){ if (v == null || isNaN(v)) return "-"; v = v * fx(); return (v < 0 ? "-" : "") + (ccy === "USD" ? "$" : "\u20a9") + Math.abs(v).toLocaleString("en-US", {minimumFractionDigits: d == null ? (ccy === "USD" ? 2 : 0) : d, maximumFractionDigits: d == null ? (ccy === "USD" ? 2 : 0) : d}); }
+  function sm(v){ return v == null ? "-" : '<span class="' + F.cls(v) + '">' + (v > 0 ? "+" : "") + m(v) + '</span>'; }
+  function pc(v){ return v == null || isNaN(v) ? "-" : '<span class="' + F.cls(v) + '">' + (v > 0 ? "+" : "") + v.toFixed(2) + '%</span>'; }
+  // holdings from transactions (average cost; a sale reduces shares at average cost and books the gain)
+  function book(tx){
+    var H = {};
+    tx.slice().sort(function(a, b){ return a.d < b.d ? -1 : 1; }).forEach(function(x){
+      var h = H[x.t] = H[x.t] || {t: x.t, sh: 0, cost: 0, real: 0, first: x.d};
+      if (x.s === "sell"){ var q = Math.min(x.q, h.sh), avg = h.sh ? h.cost / h.sh : 0; h.real += q * (x.p - avg); h.cost -= q * avg; h.sh -= q; }
+      else { h.sh += x.q; h.cost += x.q * x.p; }
+    });
+    return Object.keys(H).map(function(k){ return H[k]; });
+  }
+  function draw(){
+    var app = $("#app");
+    if (!P.length){
+      app.innerHTML = '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#a3a8b9"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 1.5v9h9A9 9 0 0 0 14 1.5z" opacity=".6"/></svg></div><h2>' + T("Create Your First Portfolio", "첫 포트폴리오 만들기") + '</h2><p>' + T("Track Korean stocks and ETFs you own, in won or dollars.", "보유한 한국 주식과 ETF를 원화나 달러로 추적하세요.") + '</p><div class="bts"><button class="bt" id="new">+ ' + T("Create New Portfolio", "새 포트폴리오") + '</button></div></div>';
+      $("#new").onclick = function(){ P.push({n: T("My portfolio 1", "내 포트폴리오 1"), tx: []}); save(); draw(); };
+      return;
+    }
+    if (cur >= P.length) cur = 0;
+    var p = P[cur], lim = L.limits(), H = book(p.tx).filter(function(h){ return h.sh > 0 || h.real; });
+    var tot = {val: 0, cost: 0, day: 0, real: 0}, rows = H.map(function(h){
+      var r = (Q && Q.map[h.t]) || {t: h.t}, px = r.price, value = px != null ? px * h.sh : null, prev = px != null && r.prev != null ? r.prev : null;
+      var day = prev != null ? (px - prev) * h.sh : null, gain = value != null ? value - h.cost : null;
+      if (value != null){ tot.val += value; tot.cost += h.cost; } if (day != null) tot.day += day; tot.real += h.real;
+      return {h: h, r: r, value: value, day: day, gain: gain};
+    }).sort(function(a, b){ return (b.value || 0) - (a.value || 0); });
+    var tabs = P.map(function(x, i){ return '<a data-i="' + i + '"' + (i === cur ? ' class="on"' : '') + '>' + E(x.n) + '</a>'; }).join("") + '<button type="button" id="plus" title="' + T("New portfolio", "새 포트폴리오") + '">+</button><span class="sp"></span><span class="lk" id="ccy">' + (ccy === "KRW" ? T("Show in USD", "달러로 보기") : T("Show in KRW", "원화로 보기")) + '</span><span class="lk" id="ren">' + T("Rename", "이름 바꾸기") + '</span><span class="lk" id="exp">' + T("Export", "내보내기") + '</span><span class="lk" id="del">' + T("Delete", "삭제") + '</span>';
+    var gainT = tot.val - tot.cost;
+    var sum = '<div class="sumb"><div>' + T("Market Value", "평가금액") + '<b>' + m(tot.val) + '</b></div><div>' + T("Day Change", "오늘 변동") + '<b class="' + F.cls(tot.day) + '">' + (tot.day > 0 ? "+" : "") + m(tot.day) + '</b></div><div>' + T("Unrealized Gain", "평가손익") + '<b class="' + F.cls(gainT) + '">' + (gainT > 0 ? "+" : "") + m(gainT) + (tot.cost ? ' <span style="font-size:14px">(' + (gainT / tot.cost * 100).toFixed(2) + '%)</span>' : '') + '</b></div>' + (tot.real ? '<div>' + T("Realized Gain", "실현손익") + '<b class="' + F.cls(tot.real) + '">' + (tot.real > 0 ? "+" : "") + m(tot.real) + '</b></div>' : '') + '</div>';
+    var head = '<thead><tr><th class="l">' + T("Ticker", "종목") + '</th><th class="l">' + T("Company", "회사") + '</th><th>' + T("Last Close", "현재가") + '</th><th>' + T("Change %", "등락률") + '</th><th>' + T("Shares", "수량") + '</th><th>' + T("Avg Cost", "평균 단가") + '</th><th>' + T("Cost Basis", "매입금액") + '</th><th>' + T("Market Value", "평가금액") + '</th><th>' + T("Day Gain", "오늘 손익") + '</th><th>' + T(ccy === "USD" ? "Gain $" : "Gain \u20a9", "평가손익") + '</th><th>' + T("Gain %", "수익률") + '</th><th>' + T("Weight", "비중") + '</th></tr></thead>';
+    var body = rows.map(function(o){ var r = o.r, h = o.h;
+      return '<tr><td class="l tk"><a href="' + F.stock(h.t) + '">' + h.t + '</a></td><td class="l co">' + E(KO ? (r.ko || r.name || "") : (r.name || r.ko || "")) + '</td><td>' + m(r.price, ccy === "USD" ? 2 : 0) + '</td><td>' + pc(r.chg) + '</td><td>' + h.sh.toLocaleString("en-US") + '</td><td>' + (h.sh ? m(h.cost / h.sh) : "-") + '</td><td>' + m(h.cost) + '</td><td>' + m(o.value) + '</td><td>' + sm(o.day) + '</td><td>' + sm(o.gain) + '</td><td>' + (h.cost ? pc(o.gain / h.cost * 100) : "-") + '</td><td>' + (tot.val && o.value != null ? (o.value / tot.val * 100).toFixed(1) + "%" : "-") + '</td></tr>'; }).join("")
+      || '<tr class="none"><td colspan="12">' + T("Add a transaction above.", "위에서 거래를 추가하세요.") + '</td></tr>';
+    var txs = p.tx.map(function(x, i){ var r = (Q && Q.map[x.t]) || {}; return '<tr><td class="l">' + x.d + '</td><td class="l">' + (x.s === "sell" ? '<span class="dn">' + T("Sell", "매도") + '</span>' : '<span class="up">' + T("Buy", "매수") + '</span>') + '</td><td class="l tk"><a href="' + F.stock(x.t) + '">' + x.t + '</a></td><td class="l co">' + E(KO ? (r.ko || r.name || "") : (r.name || r.ko || "")) + '</td><td>' + x.q.toLocaleString("en-US") + '</td><td>\u20a9' + x.p.toLocaleString("en-US") + '</td><td>\u20a9' + Math.round(x.q * x.p).toLocaleString("en-US") + '</td><td><button class="x" data-x="' + i + '" title="' + T("Delete transaction", "거래 삭제") + '">&times;</button></td></tr>'; }).reverse().join("");
+    app.innerHTML = '<div class="lt">' + tabs + '</div>' + sum
+      + '<div class="add"><select id="side" style="height:30px;border-radius:4px;border:.67px solid #4c5263;background:#353945;color:#f3f3f5;font:inherit;font-size:13px;padding:0 8px"><option value="buy">' + T("Buy", "매수") + '</option><option value="sell">' + T("Sell", "매도") + '</option></select>'
+      + '<input id="tin" style="width:200px" placeholder="' + T("Ticker or name", "종목 코드나 이름") + '" aria-label="' + T("Ticker", "종목") + '"><input id="qin" style="width:110px" type="number" min="0" step="1" placeholder="' + T("Shares", "수량") + '"><input id="pin" style="width:130px" type="number" min="0" step="any" placeholder="' + T("Price (KRW)", "단가(원)") + '"><input id="din" style="width:140px" type="date" value="' + today + '" max="' + today + '">'
+      + '<button class="bt" id="addb" type="button">' + T("Add Transaction", "거래 추가") + '</button><span class="msg" id="msg"></span></div>'
+      + '<table class="wl">' + head + '<tbody>' + body + (rows.length ? '<tr class="tot"><td class="l" colspan="6">' + T("Total", "합계") + '</td><td>' + m(tot.cost) + '</td><td>' + m(tot.val) + '</td><td>' + sm(tot.day) + '</td><td>' + sm(gainT) + '</td><td>' + (tot.cost ? pc(gainT / tot.cost * 100) : "-") + '</td><td>100%</td></tr>' : '') + '</tbody></table>'
+      + (p.tx.length ? '<div style="margin-top:22px;font-size:14px;font-weight:600;color:#f3f3f5;margin-bottom:6px">' + T("Transactions", "거래 내역") + '</div><table class="wl"><thead><tr><th class="l">' + T("Date", "날짜") + '</th><th class="l">' + T("Transaction", "구분") + '</th><th class="l">' + T("Ticker", "종목") + '</th><th class="l">' + T("Company", "회사") + '</th><th>' + T("Shares", "수량") + '</th><th>' + T("Price", "단가") + '</th><th>' + T("Amount", "금액") + '</th><th></th></tr></thead><tbody>' + txs + '</tbody></table>' : '');
+    [].forEach.call(document.querySelectorAll(".lt a"), function(a){ a.onclick = function(){ cur = +a.getAttribute("data-i"); draw(); }; });
+    $("#plus").onclick = function(){ if (P.length >= lim.lists){ msg(T("Free accounts keep " + lim.lists + " portfolio. Elite keeps 20.", "무료는 포트폴리오 " + lim.lists + "개, Elite는 20개까지입니다.")); return; } P.push({n: T("My portfolio ", "내 포트폴리오 ") + (P.length + 1), tx: []}); cur = P.length - 1; save(); draw(); };
+    $("#ren").onclick = function(){ var v = prompt(T("Portfolio name", "포트폴리오 이름"), P[cur].n); if (v && v.trim()){ P[cur].n = v.trim().slice(0, 40); save(); draw(); } };
+    $("#del").onclick = function(){ if (confirm(T("Delete this portfolio and its transactions?", "이 포트폴리오와 거래 내역을 지울까요?"))){ P.splice(cur, 1); cur = 0; save(); draw(); } };
+    $("#ccy").onclick = function(){ ccy = ccy === "KRW" ? "USD" : "KRW"; try { localStorage.setItem("ks_pf_ccy", ccy); } catch(e){} draw(); };
+    $("#exp").onclick = function(){ var csv = ["date,transaction,ticker,shares,price_krw"].concat(p.tx.map(function(x){ return [x.d, x.s, x.t, x.q, x.p].join(","); })).join("\n"); var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = "portfolio.csv"; a.click(); };
+    $("#tin").onchange = function(){ var res = L.resolve(this.value, Q.map); if (res.ok[0] && !$("#pin").value){ var r = Q.map[res.ok[0]]; if (r.price) $("#pin").value = r.price; } };
+    function add(){
+      var res = L.resolve($("#tin").value, Q.map), t = res.ok[0], q = +$("#qin").value, px = +$("#pin").value, d = $("#din").value || today, s = $("#side").value;
+      if (!t){ msg(T("Ticker not found.", "종목을 찾지 못했습니다.")); return; }
+      if (!(q > 0) || !(px > 0)){ msg(T("Enter shares and price.", "수량과 단가를 넣으세요.")); return; }
+      var have = {}; p.tx.forEach(function(x){ have[x.t] = 1; });
+      if (!have[t] && Object.keys(have).length >= lim.items){ msg(T("This portfolio is full (" + lim.items + " tickers).", "포트폴리오가 가득 찼습니다 (" + lim.items + "종목).")); return; }
+      if (s === "sell"){ var h = book(p.tx).filter(function(x){ return x.t === t; })[0]; if (!h || h.sh < q){ msg(T("You hold fewer shares than that.", "보유 수량보다 많습니다.")); return; } }
+      p.tx.push({t: t, q: q, p: px, d: d, s: s}); save(); draw(); msg(T("Added ", "추가: ") + t, true);
+    }
+    $("#addb").onclick = add; $("#qin").onkeydown = $("#pin").onkeydown = function(e){ if (e.key === "Enter") add(); };
+    [].forEach.call(document.querySelectorAll("table.wl .x"), function(b){ b.onclick = function(){ p.tx.splice(+b.getAttribute("data-x"), 1); save(); draw(); }; });
+  }
+  L.quotes().then(function(q){ Q = q; draw();
+    $("#note").textContent = T("Portfolios are saved in this browser. Prices are delayed" + (q.asof ? ", as of " + String(q.asof).replace("T", " ").slice(0, 16) + " Seoul time" : "") + ". Dollar values use the USD/KRW rate of the same update" + (q.fx ? " (" + q.fx.toLocaleString("en-US", {maximumFractionDigits: 2}) + ")" : "") + ".", "포트폴리오는 이 브라우저에 저장됩니다. 시세는 지연 시세이고, 달러 환산은 같은 시점의 원달러 환율을 씁니다.");
+  });
+})();
+</script>
+</body>
+</html>
