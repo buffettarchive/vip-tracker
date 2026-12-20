@@ -1,6 +1,6 @@
 /* Quote page: finviz.com/quote.ashx clone (dark). Measured at a 1386px wide viewport, December 2026.
    Container 95% wide. Sizes in px as measured. */
-.qp{width:95%;margin:0 auto;padding-top:10px}
+.qp{width:95%;max-width:1920px;margin:0 auto;padding-top:10px}
 .qp section,.qp .blk{scroll-margin-top:12px}
 
 /* Header: logo, ticker, company, price */

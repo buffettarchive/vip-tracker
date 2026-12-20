@@ -176,6 +176,58 @@ def sector_of(code, name):
     return KSIC.get(c[:2], ("Industrials", "Other"))
 
 
+# ── 업종: 네이버 증권 업종(WICS 기반 79개) → Finviz 11개 섹터와 영문 업종명. 네이버 분류가 없거나 기타면 KSIC로 ──
+UPJONG = {
+    "반도체와반도체장비": ("Technology", "Semiconductors & Equipment"), "디스플레이장비및부품": ("Technology", "Display Equipment & Components"),
+    "디스플레이패널": ("Technology", "Display Panels"), "전자장비와기기": ("Technology", "Electronic Equipment & Instruments"),
+    "핸드셋": ("Technology", "Handsets & Components"), "통신장비": ("Technology", "Communication Equipment"),
+    "컴퓨터와주변기기": ("Technology", "Computer Hardware"), "전자제품": ("Technology", "Consumer Electronics"),
+    "사무용전자제품": ("Technology", "Office Electronics"), "소프트웨어": ("Technology", "Software"), "IT서비스": ("Technology", "IT Services"),
+    "양방향미디어와서비스": ("Communication Services", "Interactive Media & Services"), "게임엔터테인먼트": ("Communication Services", "Games"),
+    "방송과엔터테인먼트": ("Communication Services", "Broadcasting & Entertainment"), "광고": ("Communication Services", "Advertising"),
+    "출판": ("Communication Services", "Publishing"), "다각화된통신서비스": ("Communication Services", "Diversified Telecom Services"),
+    "무선통신서비스": ("Communication Services", "Wireless Telecom Services"),
+    "제약": ("Healthcare", "Pharmaceuticals"), "생물공학": ("Healthcare", "Biotechnology"),
+    "건강관리장비와용품": ("Healthcare", "Medical Equipment & Supplies"), "건강관리업체및서비스": ("Healthcare", "Health Care Providers & Services"),
+    "건강관리기술": ("Healthcare", "Health Care Technology"), "생명과학도구및서비스": ("Healthcare", "Life Sciences Tools & Services"),
+    "화학": ("Basic Materials", "Chemicals"), "철강": ("Basic Materials", "Steel"), "비철금속": ("Basic Materials", "Non-Ferrous Metals"),
+    "종이와목재": ("Basic Materials", "Paper & Forest Products"), "포장재": ("Basic Materials", "Packaging & Containers"),
+    "건축자재": ("Basic Materials", "Construction Materials"),
+    "건설": ("Industrials", "Construction & Engineering"), "건축제품": ("Industrials", "Building Products"), "기계": ("Industrials", "Machinery"),
+    "조선": ("Industrials", "Shipbuilding"), "우주항공과국방": ("Industrials", "Aerospace & Defense"), "전기장비": ("Industrials", "Electrical Equipment"),
+    "전기제품": ("Industrials", "Electrical Products & Batteries"), "복합기업": ("Industrials", "Conglomerates"),
+    "무역회사와판매업체": ("Industrials", "Trading Companies & Distributors"), "상업서비스와공급품": ("Industrials", "Commercial Services & Supplies"),
+    "문구류": ("Industrials", "Office Supplies"), "항공화물운송과물류": ("Industrials", "Air Freight & Logistics"), "항공사": ("Industrials", "Airlines"),
+    "해운사": ("Industrials", "Marine Shipping"), "도로와철도운송": ("Industrials", "Road & Rail"), "운송인프라": ("Industrials", "Transportation Infrastructure"),
+    "자동차": ("Consumer Cyclical", "Auto Manufacturers"), "자동차부품": ("Consumer Cyclical", "Auto Parts"),
+    "섬유,의류,신발,호화품": ("Consumer Cyclical", "Textiles, Apparel & Luxury Goods"), "가구": ("Consumer Cyclical", "Furnishings"),
+    "가정용기기와용품": ("Consumer Cyclical", "Household Appliances"), "레저용장비와제품": ("Consumer Cyclical", "Leisure Products"),
+    "호텔,레스토랑,레저": ("Consumer Cyclical", "Hotels, Restaurants & Leisure"), "다각화된소비자서비스": ("Consumer Cyclical", "Diversified Consumer Services"),
+    "백화점과일반상점": ("Consumer Cyclical", "Department Stores"), "전문소매": ("Consumer Cyclical", "Specialty Retail"),
+    "인터넷과카탈로그소매": ("Consumer Cyclical", "Internet Retail"), "판매업체": ("Consumer Cyclical", "Distributors"),
+    "식품": ("Consumer Defensive", "Packaged Foods"), "음료": ("Consumer Defensive", "Beverages"), "담배": ("Consumer Defensive", "Tobacco"),
+    "화장품": ("Consumer Defensive", "Personal Products"), "가정용품": ("Consumer Defensive", "Household Products"),
+    "식품과기본식료품소매": ("Consumer Defensive", "Food & Staples Retailing"), "교육서비스": ("Consumer Defensive", "Education Services"),
+    "은행": ("Financial", "Banks"), "증권": ("Financial", "Capital Markets"), "생명보험": ("Financial", "Life Insurance"),
+    "손해보험": ("Financial", "Property & Casualty Insurance"), "카드": ("Financial", "Credit Services"), "기타금융": ("Financial", "Diversified Financials"),
+    "창업투자": ("Financial", "Venture Capital"), "부동산": ("Real Estate", "Real Estate"),
+    "석유와가스": ("Energy", "Oil & Gas"), "에너지장비및서비스": ("Energy", "Energy Equipment & Services"),
+    "전기유틸리티": ("Utilities", "Electric Utilities"), "가스유틸리티": ("Utilities", "Gas Utilities"), "복합유틸리티": ("Utilities", "Multi-Utilities"),
+}
+UPJ = {}
+
+
+def classify(ticker, ksic, name):
+    """(섹터, 업종 영문, 업종 한글). 네이버 업종이 우선"""
+    if "기업인수목적" in (name or "") or "스팩" in (name or ""):
+        return ("Financial", "Shell Companies (SPAC)", "스팩")
+    ko = (UPJ.get("names") or {}).get(str((UPJ.get("map") or {}).get(ticker, "")))
+    if ko in UPJONG:
+        return UPJONG[ko] + (ko,)
+    sec, ind = sector_of(ksic, name)
+    return sec, ind, None
+
+
 # ── 1. 상장사 목록 ─────────────────────────────────────────────
 def corp_list():
     """상장 종목코드가 있는 회사. DART에 닿지 않으면 지난번 목록을 씀"""
@@ -701,7 +753,7 @@ def site_signals():
 
 # ── 조립 ─────────────────────────────────────────────────────────
 MCLOSE, FULLA, DIV2, CONS, EARN, NEWS = {}, {}, {}, {}, {}, {}
-FIELDS = ["t", "name", "ko", "x", "sec", "ind", "mcap", "mcap_usd", "price", "chg", "vol", "avgvol", "relvol",
+FIELDS = ["t", "name", "ko", "x", "sec", "ind", "indk", "mcap", "mcap_usd", "price", "chg", "vol", "avgvol", "relvol",
           "pe", "ps", "pb", "dy", "roe", "roa", "om", "nm", "cur", "le", "sg", "nig", "sg3", "sg_ytd", "opg_ytd",
           "sales", "op", "ni", "eq", "fs",
           "shs", "tsy", "hold", "i30", "i90", "ish90", "funds", "bb90", "cx90",
@@ -883,6 +935,7 @@ def main():
     global MCLOSE, FULLA, DIV2, CONS, EARN, NEWS
     MCLOSE = load("mclose.json", {}) or {}
     CONS = load("consensus_summary.json", {}) or {}
+    UPJ.update(load("upjong.json", {}) or {})
     NEWS = load("news_latest.json", {}) or {}
     stmtlib.stmt_load(CACHE_DIR)
     EARN = {}
@@ -898,7 +951,7 @@ def main():
         if not tc or not tc.get("price"):
             continue      # 시세가 없거나 최근 10거래일 거래량이 0이면 거래정지로 보고 뺌 (정지 종목은 Yahoo 시세가 틀어지는 경우가 있음)
         v, ifo = listed[c], info[c]
-        sec, ind = sector_of(ifo.get("ind"), v["ko"])
+        sec, ind, indk = classify(v["stock"], ifo.get("ind"), v["ko"])
         a, afs = pick_fs(annual.get(c))
         r, rfs = pick_fs(recent.get(c))
         g = lambda d, k, f="th": (d or {}).get(k, {}).get(f) if d else None
@@ -924,7 +977,7 @@ def main():
         sg = sig.get(c, {})
         row = {
             "t": v["stock"], "name": EN.get(c) or tidy_company(ifo.get("en") or v["en"]) or v["ko"], "ko": v["ko"], "x": "KOSPI" if ifo["cls"] == "Y" else "KOSDAQ",
-            "sec": sec, "ind": ind, "mcap": mcap, "mcap_usd": mcap / fx if (mcap and fx) else None,
+            "sec": sec, "ind": ind, "indk": indk, "mcap": mcap, "mcap_usd": mcap / fx if (mcap and fx) else None,
             "price": price, "chg": tc.get("chg"), "vol": tc.get("vol"), "avgvol": tc.get("avgvol"), "relvol": tc.get("relvol"),
             "pe": ratio(mcap, ni) if (ni and ni > 0) else None, "ps": ratio(mcap, sales) if (sales and sales > 0) else None,
             "pb": ratio(mcap, eq) if (eq and eq > 0) else None, "dy": (dps / price * 100) if (dps and price and dps / price <= 0.25) else None,  # 25% 초과는 단위 오류나 분할 전 배당으로 보고 뺌

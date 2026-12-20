@@ -13,6 +13,7 @@ build_stocks.py - 종목별 페이지 (docs/stock/<종목코드>/index.html) 와
 import os, re, json, html, datetime as dt
 from build_i18n import roman_person, roman_entity
 import stmtlib
+import peerlib
 from build_shell import ADS_HEAD
 
 SITE = "https://koreanstocks.net"
@@ -660,6 +661,9 @@ def profile_html(t, name, ko, prof, notes, lang="en"):
     return "".join(out)
 
 
+PEERS, NAMES = {}, {}
+
+
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     t, name, ko = r["t"], r["name"], r["ko"]
     sym = t + (".KS" if r["x"] == "KOSPI" else ".KQ")
@@ -756,7 +760,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     fl = FILINGS.get(t) or []
     data = {"st": sd, "ins": [[ymd(x["rcept_dt"]), float(str(x.get("irds_cnt") or 0).replace(",", "") or 0)] for x in ins[:300]],
             "fil": [[d, no, en] for d, no, nm, en, who in fl[:40]], "ed": [d for d, no, nm, en, who in fl if "잠정)실적" in nm.replace(" ", "")][:8],
-            "rt": [[h["d"], h["act"]] for h in (cs.get("hist") or [])][:30]}
+            "rt": [[h["d"], h["act"]] for h in (cs.get("hist") or [])][:30],
+            "peers": [[p, NAMES.get(p, "")] for p in PEERS.get(t, [])]}
     seg = (prof or {}).get("segments") or {}
     yr = re.search(r"(20\d\d)", ((seg.get("basis") or {}).get("en") or ""))
     if seg.get("items") and yr:
@@ -883,6 +888,10 @@ def main():
     for x in rows:
         if x.get("ko") and x.get("name"):
             KO2EN[re.sub(r"\s+", "", x["ko"])] = x["name"]
+
+    global PEERS
+    PEERS = peerlib.build(rows, load(f"{CACHE}/peers_manual.json", {}) or {}, load(f"{CACHE}/biz_text.json", {}) or {})
+    NAMES.update({r["t"]: r.get("name") or r.get("ko") or "" for r in rows})
 
     # 1) 업종별 시세 묶음 (시장별 시가총액 순위, 업종 PER 중앙값 포함)
     rank = {}

@@ -35,7 +35,7 @@
   fetch("stock/q/" + B.q + ".json" + bust).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(j){
     var FL = j.meta.fields, rows = j.rows.map(function(a){ var o = {}; FL.forEach(function(k, i){ o[k] = a[i]; }); return o; }), m = j.meta;
     var me = rows.filter(function(r){ return r.t === T; })[0];
-    peers(rows);
+    peers();
     if (!me){ $("chg").textContent = "No recent price"; return; }
     ME = me; PX = me.price; analyst();
     var diff = me.prev != null ? me.price - me.prev : null;
@@ -76,10 +76,12 @@
     finBars(); if (DAILY) chartEvents();
   }).catch(function(){});
 
-  function peers(rows){
+  /* Peers chosen at build time (peerlib.py): manual picks first, then similar business descriptions in the same industry */
+  function peers(){
     var el = $("peers"); if (!el) return;
-    var list = rows.filter(function(r){ return r.t !== T; }).slice(0, 10);
-    el.innerHTML += list.map(function(r){ return '<a class="tk" href="stock/' + r.t + '/" title="' + esc(r.name) + '"><i>' + r.t.charAt(0) + '<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock' + r.t + '.svg" alt="" loading="lazy" onerror="this.remove()"></i>' + r.t + '</a>'; }).join("");
+    var list = QD.peers || [];
+    if (!list.length){ el.hidden = true; return; }
+    el.innerHTML += list.map(function(p){ return '<a class="tk" href="stock/' + p[0] + '/" title="' + esc(p[1]) + '"><i>' + p[0].charAt(0) + '<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock' + p[0] + '.svg" alt="" loading="lazy" onerror="this.remove()"></i>' + p[0] + '</a>'; }).join("");
   }
 
   /* ── Analyst implied upside: summary and per report ── */
