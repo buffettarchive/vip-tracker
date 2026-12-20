@@ -398,7 +398,7 @@
     var P = years[SKY] || years[0], v = P.v, yr = P.p.replace("FY ", "");
     var seg = null;
     if (prof && prof.year === yr && prof.items && prof.items.length > 1) seg = prof.items.map(function(x){ return [x[0], v.rev * x[1] / 100]; });
-    var m = sankeyModel(v, seg), c = canvas(cv), g = c.g, W = c.W, H = c.H;
+    var m = sankeyModel(v, seg), c = canvas(cv), W = c.W, H = c.H;
     if (!m) return;
     var nc = m.cols.length, NW = 14, top = 40, bot = H - 10, gap = 34;
     var colX = m.cols.map(function(_, i){ return 12 + i * (W - 24 - NW) / (nc - 1); });
@@ -407,20 +407,51 @@
     m.cols.forEach(function(col, ci){
       var y = top; col.forEach(function(n){ n.x = colX[ci]; n.y = y; n.h = Math.max(2, n.val * scale); n.ci = ci; y += n.h + gap; });
     });
-    // links: stack outgoing from the top of the source, incoming at the top of the target
+    // links: stacked from the top of the source and of the target; each keeps its path for hovering
     m.links.forEach(function(l){
       var A = m.N[l.a], Bn = m.N[l.b], h = l.val * scale, y0 = A.y + A.out, y1 = Bn.y + Bn.in; A.out += h; Bn.in += h;
-      var x0 = A.x + NW, x1 = Bn.x, mx = (x0 + x1) / 2;
-      g.fillStyle = l.color; g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(mx, y0, mx, y1, x1, y1); g.lineTo(x1, y1 + h); g.bezierCurveTo(mx, y1 + h, mx, y0 + h, x0, y0 + h); g.closePath(); g.fill();
+      var x0 = A.x + NW, x1 = Bn.x, mx = (x0 + x1) / 2, pth = new Path2D();
+      pth.moveTo(x0, y0); pth.bezierCurveTo(mx, y0, mx, y1, x1, y1); pth.lineTo(x1, y1 + h); pth.bezierCurveTo(mx, y1 + h, mx, y0 + h, x0, y0 + h); pth.closePath();
+      l.path = pth; l.rgb = (l.color.match(/\d+,\s*\d+,\s*\d+/) || ["124,130,152"])[0];
     });
     var fmt = function(x){ var a = Math.abs(x); return "\u20a9" + (a >= 1e12 ? num(x / 1e12, 2) + "T" : a >= 1e9 ? num(x / 1e9, 2) + "B" : num(x / 1e6, 2) + "M"); };
-    Object.keys(m.N).forEach(function(k){
-      var n = m.N[k]; g.fillStyle = n.color; g.fillRect(n.x, n.y, NW, n.h);
-      var last = n.ci === nc - 1, first = n.ci === 0, lx = first ? n.x : last ? n.x + NW : n.x + NW / 2;
-      g.textAlign = first ? "left" : last ? "right" : "center"; g.textBaseline = "alphabetic";
-      g.font = FONT(n.bold ? 600 : 400, 13); g.fillStyle = "#f3f3f5"; g.fillText(n.label, lx, n.y - 22);
-      g.font = FONT(400, 13); g.fillStyle = "#c3c6d0"; g.fillText(fmt(n.val), lx, n.y - 6);
-    });
+    // hover as on finviz.com: the node or flow under the mouse and everything it touches stay lit, the rest fades
+    function draw(act){
+      var g = c.g; g.clearRect(0, 0, W, H);
+      var on = function(l){ return !act || (act.l ? act.l === l : (l.a === act.n.id || l.b === act.n.id)); };
+      var lit = {}; if (act){ if (act.l){ lit[act.l.a] = lit[act.l.b] = 1; } else { lit[act.n.id] = 1; m.links.forEach(function(l){ if (l.a === act.n.id) lit[l.b] = 1; if (l.b === act.n.id) lit[l.a] = 1; }); } }
+      m.links.forEach(function(l){ g.fillStyle = "rgba(" + l.rgb + "," + (!act ? .3 : on(l) ? .6 : .1) + ")"; g.fill(l.path); });
+      Object.keys(m.N).forEach(function(k){
+        var n = m.N[k], dim = act && !lit[k];
+        g.globalAlpha = dim ? .35 : 1; g.fillStyle = n.color; g.fillRect(n.x, n.y, NW, n.h);
+        var last = n.ci === nc - 1, first = n.ci === 0, lx = first ? n.x : last ? n.x + NW : n.x + NW / 2;
+        g.textAlign = first ? "left" : last ? "right" : "center"; g.textBaseline = "alphabetic";
+        g.font = FONT(n.bold ? 600 : 400, 13); g.fillStyle = dim ? "#676f85" : n.bold ? "#f3f3f5" : "#c3c6d0"; g.fillText(n.label, lx, n.y - 22);
+        g.font = FONT(400, 13); g.fillStyle = dim ? "#676f85" : "#a3a8b9"; g.fillText(fmt(n.val), lx, n.y - 6);
+        g.globalAlpha = 1;
+      });
+    }
+    draw(null);
+    var tip = document.getElementById("sktip");
+    if (!tip){ tip = document.createElement("div"); tip.id = "sktip"; tip.className = "sktip"; document.body.appendChild(tip); }
+    var MARGIN = {gp: "Gross Margin", ni: "Net Margin", nl: "Net Margin"};
+    function tipFor(act, e){
+      var n = act.n || m.N[act.l.b], val = act.l ? act.l.val : n.val, name = act.l ? m.N[act.l.a].label + " \u2192 " + m.N[act.l.b].label : n.label;
+      var pctLabel = !act.l && MARGIN[n.id] ? MARGIN[n.id] : "% of Revenue", pv = (n.id === "nl" ? -val : val) / v.rev * 100;
+      tip.innerHTML = '<p class="y">FY' + yr + '</p><p class="n">' + esc(name) + '</p><p class="v">' + fmt(val) + '</p>' + (n.id === "rev" && !act.l ? "" : '<div class="m"><span>' + pctLabel + '</span><b>' + num(pv, 1) + '%</b></div>');
+      tip.style.display = "block";
+      var tw = tip.offsetWidth, th = tip.offsetHeight, px = e.clientX + 16, py = e.clientY + 16;
+      if (px + tw > window.innerWidth - 8) px = e.clientX - tw - 16; if (py + th > window.innerHeight - 8) py = e.clientY - th - 16;
+      tip.style.left = px + "px"; tip.style.top = py + "px";
+    }
+    cv.onmousemove = function(e){
+      var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, act = null, g = c.g;
+      Object.keys(m.N).some(function(k){ var n = m.N[k]; if (x >= n.x - 4 && x <= n.x + NW + 4 && y >= n.y - 30 && y <= n.y + n.h){ act = {n: n}; return true; } });
+      if (!act){ var dpr = window.devicePixelRatio || 1;   // the path is drawn under the dpr scale, so test in device pixels
+        for (var i = m.links.length - 1; i >= 0; i--){ if (g.isPointInPath(m.links[i].path, x * dpr, y * dpr)){ act = {l: m.links[i]}; break; } } }
+      if (act){ cv.style.cursor = "pointer"; draw(act); tipFor(act, e); } else { cv.style.cursor = "default"; draw(null); tip.style.display = "none"; }
+    };
+    cv.onmouseleave = function(){ draw(null); tip.style.display = "none"; };
   }
   sankey();
 

@@ -788,7 +788,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <meta property="og:title" content="{esc(name)} ({t}) | koreanstocks" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{SITE}/stock/{t}/" />
-<link rel="stylesheet" href="stock/stock.css?v=4" />
+<link rel="stylesheet" href="stock/stock.css?v=5" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {ADS_HEAD}</head>
 <body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
@@ -833,7 +833,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 </main>
 {FOOTER}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=4"></script>
+<script src="stock/stock.js?v=5"></script>
 </body>
 </html>
 """
