@@ -1010,9 +1010,16 @@ def main():
             KW[t] = sorted(ks)
     NAV.update(load("naver_stock.json", {}) or {})
     ALLT.update(load("alltime.json", {}) or {})
+    ten = load("theme_en.json", {}) or {}
+    pub = {}
     for no, v in (load("themes.json", {}) or {}).items():
         for t in v.get("t") or []:
             THEMES.setdefault(t, []).append(no)
+        e = ten.get(no) or [None, None]
+        pub[no] = [v.get("name"), e[0], e[1]]
+    if pub:
+        with open("docs/themes.json", "w", encoding="utf-8") as f:     # 테마 이름 (한글, 영문, 큰 분류)
+            json.dump(pub, f, ensure_ascii=False, separators=(",", ":"))
     FULLA = load(f"full_{fy}_11011.json", {}) or {}
     DIV2 = load(f"div2_{fy}_11011.json", {}) or {}
     out_rows, suspect = [], 0
@@ -1130,7 +1137,7 @@ def main():
         row["ftr"] = round(nv["f20"] * price / mcap * 100, 3) if nv.get("f20") is not None and price and mcap else None
         row["itr"] = round(nv["o20"] * price / mcap * 100, 3) if nv.get("o20") is not None and price and mcap else None
         if row.get("rec") is None and nv.get("rec"):
-            row["rec"] = nv["rec"]
+            row["rec"] = round(6 - nv["rec"], 2)     # 네이버는 5가 강력매수, Finviz식은 1이 강력매수
         # 사상 최고가, 최저가 대비, 첫 거래일 (야후 월봉 전체 기간)
         at = ALLT.get(v["stock"]) or {}
         row["athp"] = round((price / at["ath"] - 1) * 100, 2) if price and at.get("ath") else None

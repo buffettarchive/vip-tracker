@@ -216,7 +216,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 <script>
 (function(){
   var $ = function(s){ return document.querySelector(s); };
-  var D = [], META = {}, F = {};          // rows as objects, meta, active filters {id: optionIndex}
+  var D = [], META = {}, F = {}, TH = {};          // rows as objects, meta, active filters {id: optionIndex}
   var view = "ov", ftab = "desc", order = "mcap", dir = "desc", signal = "", tick = "", page = 1, per = 20, open = true;
 
   // ── Formatting (Finviz style: 2 decimals, B and M suffixes, coloured changes) ──
@@ -323,8 +323,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     {id:"sh_outstanding", tab:"desc", label:"Shares Outstanding", opts:[["Under 1M", lt("shs",1e6)], ["Under 5M", lt("shs",5e6)], ["Under 10M", lt("shs",1e7)], ["Under 20M", lt("shs",2e7)], ["Under 50M", lt("shs",5e7)], ["Under 100M", lt("shs",1e8)], ["Over 1M", gt("shs",1e6)], ["Over 2M", gt("shs",2e6)], ["Over 5M", gt("shs",5e6)], ["Over 10M", gt("shs",1e7)], ["Over 20M", gt("shs",2e7)], ["Over 50M", gt("shs",5e7)], ["Over 100M", gt("shs",1e8)], ["Over 200M", gt("shs",2e8)], ["Over 500M", gt("shs",5e8)], ["Over 1000M", gt("shs",1e9)]]},
     {id:"sh_float", tab:"desc", label:"Float", opts:[1,5,10,20,50,100].map(function(x){ return ["Under " + x + "M", fv(sh(), function(v){ return v < x * 1e6; })]; }).concat([1,2,5,10,20,50,100,200,500,1000].map(function(x){ return ["Over " + x + "M", fv(sh(), function(v){ return v > x * 1e6; })]; }))
       .concat([10,20,30,40,50,60,70,80,90].map(function(x){ return ["Under " + x + "%", lt("flt",x)]; })).concat([10,20,30,40,50,60,70,80,90].map(function(x){ return ["Over " + x + "%", gt("flt",x)]; }))},
-    {id:"theme", tab:"desc", label:"Theme", na:true},
-    {id:"subtheme", tab:"desc", label:"Sub-theme", na:true},
+    {id:"theme", tab:"desc", label:"Theme", dyn:"theme", tip:"Broad investment themes grouped from Naver Finance theme lists."},
+    {id:"subtheme", tab:"desc", label:"Sub-theme", dyn:"subtheme", tip:"Naver Finance themes (264), translated."},
     {id:"sh_dilution", tab:"desc", label:"Dilution Risk", na:true},
     {id:"sh_trades", tab:"desc", label:"Trades", na:true},
     // ── Fundamental ──
@@ -524,6 +524,14 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 
   // ── Dynamic option lists from the data ──
   function dynOpts(f){
+    if (f.dyn === "theme" || f.dyn === "subtheme"){
+      var cnt = {};
+      D.forEach(function(r){ var seen = {}; (r.th || []).forEach(function(no){ var t = TH[no]; if (!t) return; var k = f.dyn === "theme" ? (t[2] || "Other") : no; if (seen[k]) return; seen[k] = 1; cnt[k] = (cnt[k] || 0) + 1; }); });
+      var lab = function(k){ return f.dyn === "theme" ? kt(k) : (KO ? TH[k][0] : (TH[k][1] || TH[k][0])); };
+      return Object.keys(cnt).sort(function(a, b){ return lab(a).localeCompare(lab(b)); }).map(function(k){
+        return [lab(k) + " (" + cnt[k] + ")", function(r){ return (r.th || []).some(function(no){ return f.dyn === "theme" ? TH[no] && TH[no][2] === k : no === k; }); }];
+      });
+    }
     if (f.dyn === "sec" || f.dyn === "ind"){
       var k = f.dyn, seen = {};
       D.forEach(function(r){ if (r[k]) seen[r[k]] = (seen[r[k]] || 0) + 1; });
@@ -840,7 +848,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       clearTimeout(timer); if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).catch(function(e){ clearTimeout(timer); if (tries < 2) return new Promise(function(ok){ setTimeout(ok, 1500); }).then(function(){ return load(tries + 1); }); throw e; });
   }
-  load(0).then(function(j){
+  var thP = fetch("themes.json?t=" + Math.floor(Date.now() / 3600000)).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; });
+  load(0).then(function(j){ return thP.then(function(t){ TH = t || {}; return j; }); }).then(function(j){
     META = j.meta; var fl = META.fields;
     D = j.rows.map(function(a){ var o = {}; for (var i = 0; i < fl.length; i++) o[fl[i]] = a[i]; o._s = (o.name + " " + o.ko).toLowerCase(); o.ups = o.tgt && o.price ? (o.tgt / o.price - 1) * 100 : null; return o; });
     // Drop address parameters that no longer exist, so an old link never breaks the page
