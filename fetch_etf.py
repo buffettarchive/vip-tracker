@@ -114,7 +114,9 @@ def wise(code):
     return {"eng": sm.get("CMP_ENG"), "typ": sm.get("ETF_TYP_SVC_NM"), "url": sm.get("URL"), "shs": num(st.get("LIST_STK_CNT")), "frg": num(st.get("FRG_RT")),
             "first": ps.get("FIRST_SETTLE_DT"), "lp": len([x for x in (ps.get("LP_NM_KOR") or "").split(",") if x.strip()]) or None,
             "cu_dt": (g[0].get("TRD_DT") if g else None), "ncu": len(g),
-            "cu": [[x.get("STK_NM_KOR"), x.get("AGMT_STK_CNT"), x.get("ETF_WEIGHT")] for x in g[:25]]}
+            "cu": [[x.get("STK_NM_KOR"), x.get("AGMT_STK_CNT"), x.get("ETF_WEIGHT")] for x in g[:25]],
+            # 국내 상장 종목 보유 비중 전체 (종목 페이지 Held by와 스크리너 Held By 필터용, 비중이 공시된 것만)
+            "cuw": [[x.get("STK_NM_KOR"), x.get("ETF_WEIGHT")] for x in g[25:] if x.get("ETF_WEIGHT")]}
 
 
 def one(x):
@@ -464,6 +466,33 @@ def build():
         o["athp"] = o["atlp"] = None
         rows.append([round(o[f], 4) if isinstance(o[f], float) else o[f] for f in fields])
     rows.sort(key=lambda r: -(r[fields.index("aum")] or 0))
+    # ETF별 국내 상장 종목 보유 비중: {ETF: [[종목코드, 비중%], ...]}
+    hold = {}
+    alias = {"현대차": "현대자동차", "삼성화재": "삼성화재해상보험", "한국전력": "한국전력공사"}
+    for code, d in R["etfs"].items():
+        w = d.get("wise") or {}
+        pairs = [(h[0], h[2]) for h in (w.get("cu") or [])] + [tuple(h) for h in (w.get("cuw") or [])]
+        out = {}
+        for nm, wt in pairs:
+            if not nm or not wt:
+                continue
+            k = re.sub(r"\s+", "", nm)
+            t = KO_TICK.get(k) or KO_TICK.get(alias.get(k, ""))
+            if t and t not in out:
+                out[t] = round(float(wt), 2)
+        if out:
+            hold[code] = sorted(out.items(), key=lambda kv: -kv[1])
+    json.dump(hold, open("screener_cache/etf_hold.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    # 종목별로 뒤집기: {종목: [[ETF, 비중%], ...]} (최대 40개) + ETF 이름
+    inv = {}
+    for e, lst in hold.items():
+        for t, wt in lst:
+            inv.setdefault(t, []).append([e, wt])
+    names = {r[0]: r[fields.index("name")] or r[fields.index("ko")] for r in rows}
+    aum = {r[0]: r[fields.index("aum")] or 0 for r in rows}
+    json.dump({"etfs": {e: [names.get(e), round(aum.get(e, 0) / 1e9)] for e in hold},
+               "by": {t: sorted(v, key=lambda x: -(x[1] * aum.get(x[0], 0)))[:40] for t, v in inv.items()}},   # 보유 금액(비중 x 순자산) 큰 순
+              open("docs/heldby.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     meta = {"fields": fields, "asof": R["asof"], "fx": fx, "n": len(rows)}
     json.dump({"meta": meta, "rows": rows}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     log(f"docs/etf.json {len(rows)}개, 사전에 없는 표기 {len(missing)}개")

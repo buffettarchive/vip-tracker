@@ -137,6 +137,13 @@ def main():
         open_("/etf.html", 2500)
         check("etf screener: ticker links to ETF page", "/stock/" in (pg.get_attribute("#res tbody tr:first-child td:nth-child(2) a", "href") or ""))
 
+        # Held by (ETF holdings)
+        open_("/stock/005930/", 2000)
+        check("stock page: held by ETFs", pg.locator(".lnk .row a.tk[href^='/stock/']").count() >= 3)
+        open_("/screener.html?ft=etf", 2500)
+        nopt = pg.evaluate("document.querySelector('#f-etf_heldby') ? document.querySelector('#f-etf_heldby').options.length : 0")
+        check("screener: Held By filter options", nopt > 50, str(nopt))
+
         # Calendar
         for v, sel in [("earnings", "#days a"), ("dividends", "#days a"), ("economic", "table.ct.ec")]:
             open_("/calendar.html?v=" + v, 2000)

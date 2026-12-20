@@ -223,7 +223,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 <script>
 (function(){
   var $ = function(s){ return document.querySelector(s); };
-  var D = [], META = {}, F = {}, TH = {};          // rows as objects, meta, active filters {id: optionIndex}
+  var D = [], META = {}, F = {}, TH = {}, HB = {};          // rows as objects, meta, active filters {id: optionIndex}
   var view = "ov", ftab = "desc", order = "mcap", dir = "desc", signal = "", tick = "", page = 1, per = 20, open = true;
 
   // ── Formatting (Finviz style: 2 decimals, B and M suffixes, coloured changes) ──
@@ -404,7 +404,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     {id:"news_date", tab:"news", label:"Latest News", opts:[["Today", function(r){ return r.nw && kd(r.nw) === kday(0); }], ["Since Yesterday", function(r){ return r.nw && kd(r.nw) >= kday(1); }], ["Yesterday", function(r){ return r.nw && kd(r.nw) === kday(1); }], ["In the last 24 hours", function(r){ return r.nw && NOW - r.nw < 86400; }], ["In the last 7 days", function(r){ return r.nw && NOW - r.nw < 7 * 86400; }], ["In the last month", function(r){ return r.nw && NOW - r.nw < 31 * 86400; }]]},
     {id:"news_keywords", tab:"news", label:"News Keywords", tip:"Kinds of DART filings made in the last 7 days.", opts:[["Earnings","earnings"],["Dividend","dividend"],["Share Buyback","buyback"],["Share Cancellation","cancel"],["M&A, Split or Asset Deal","ma"],["Supply Contract","contract"],["Rights Offering","raise"],["Convertible Bonds","cb"],["Change in Control","control"],["Lawsuit","lawsuit"],["Shareholder Meeting","meeting"],["Trading Halt or Warning","halt"]].map(function(x){ return [x[0], function(r){ return (r.kw || []).indexOf(x[1]) >= 0; }]; })},
     // ── ETF ──
-    {id:"etf_heldby", tab:"etf", label:"Held By", na:true, input:true}
+    {id:"etf_heldby", tab:"etf", label:"Held By", dyn:"heldby", tip:"ETFs that publish holding weights (Korean-listed stocks only). From the ETF creation unit basket."}
   ];
   function kd(ep){ return new Date((ep + 9 * 3600) * 1000).toISOString().slice(0, 10); }
   var ORDER_ALL = ["exch","idx","sec","industry","geo","cap","fa_pe","fa_fpe","fa_peg","fa_ps","fa_pb","fa_pc","fa_pfcf","fa_evebitda","fa_evsales","fa_divgrowth","fa_epsyoy","fa_epsyoy1","fa_epsqoq","fa_epsyoyttm","fa_eps3years","fa_eps5years","fa_estltgrowth","fa_salesqoq","fa_salesyoyttm","fa_sales3years","fa_sales5years","fa_epsrev","fa_div","fa_roa","fa_roe","fa_roi","fa_curratio","fa_quickratio","fa_ltdebteq","fa_debteq","fa_grossmargin","fa_opermargin","fa_netmargin","fa_payoutratio","sh_insiderown","sh_insidertrans","sh_instown","sh_insttrans","sh_short","an_recom","sh_opt","earningsdate","ta_perf","ta_perf2","ta_volatility","ta_rsi","ta_gap","ta_sma20","ta_sma50","ta_sma200","ta_change","ta_changeopen","ta_highlow20d","ta_highlow50d","ta_highlow52w","ta_alltime","ta_pattern","ta_candlestick","ta_beta","ta_averagetruerange","sh_avgvol","sh_avgusdvol","sh_relvol","sh_curvol","sh_trades","sh_price","targetprice","ipodate","sh_outstanding","sh_float","theme","subtheme","sh_dilution","ah_close","ah_change","news_date","news_keywords","etf_heldby","k_tsy","k_ins30","k_ins90","k_fund","k_bb","k_cx"];
@@ -605,6 +605,11 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       var k = (KO && f.kok) ? f.kok : f.dyn, seen = {};
       D.forEach(function(r){ if (r[k]) seen[r[k]] = (seen[r[k]] || 0) + 1; });
       return Object.keys(seen).sort().map(function(v){ return [(k === "sec" ? kt(v) : v) + " (" + seen[v] + ")", eq(k, v)]; });
+    }
+    if (f.dyn === "heldby"){
+      var es = Object.keys(HB.etfs || {}).sort(function(a, b){ return (HB.etfs[b][1] || 0) - (HB.etfs[a][1] || 0); });
+      var held = {}; Object.keys(HB.by || {}).forEach(function(t){ held[t] = {}; HB.by[t].forEach(function(p){ held[t][p[0]] = p[1]; }); });
+      return [["Any ETF", function(r){ return !!held[r.t]; }], ["No ETF", function(r){ return !held[r.t]; }]].concat(es.map(function(e){ return [HB.etfs[e][0] + " (" + e + ")", function(r){ return !!(held[r.t] && held[r.t][e]); }]; }));
     }
     if (f.dyn === "funds"){
       var fs = {};
@@ -919,7 +924,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     }).catch(function(e){ clearTimeout(timer); if (tries < 2) return new Promise(function(ok){ setTimeout(ok, 1500); }).then(function(){ return load(tries + 1); }); throw e; });
   }
   var thP = fetch("themes.json?t=" + Math.floor(Date.now() / 3600000)).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; });
-  load(0).then(function(j){ return thP.then(function(t){ TH = t || {}; return j; }); }).then(function(j){
+  var hbP = ETFM ? Promise.resolve({}) : fetch("heldby.json?t=" + Math.floor(Date.now() / 3600000)).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; });
+  load(0).then(function(j){ return Promise.all([thP, hbP]).then(function(t){ TH = t[0] || {}; HB = t[1] || {}; return j; }); }).then(function(j){
     META = j.meta; var fl = META.fields;
     D = j.rows.map(function(a){ var o = {}; for (var i = 0; i < fl.length; i++) o[fl[i]] = a[i]; o._s = ((o.name || "") + " " + o.ko).toLowerCase(); if (ETFM){ o.mcap = o.aum; o.mcap_usd = o.aum_usd; o.x = "KOSPI"; o.sec = o.asset; o.ind = o.cat; if (!o.name) o.name = o.ko; } o.ups = o.tgt && o.price ? (o.tgt / o.price - 1) * 100 : null; return o; });
     // Drop address parameters that no longer exist, so an old link never breaks the page

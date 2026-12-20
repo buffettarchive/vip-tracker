@@ -524,6 +524,7 @@ def shell():
 
 GOV = {}
 XC = {}
+HELDBY = {}
 LOGO = "https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{}.svg"
 REL_EN = {"본인": "Self", "최대주주 본인": "Largest shareholder", "최대주주본인": "Largest shareholder", "배우자": "Spouse", "자녀": "Child", "자": "Child", "子": "Child",
           "부": "Father", "모": "Mother", "부친": "Father", "모친": "Mother", "형제": "Sibling", "형제자매": "Sibling", "친인척": "Relative", "특수관계인": "Related party",
@@ -781,7 +782,9 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     if hm and re.match(r"https?://[\w.-]+", hm):
         facts.append(("Website", f'<a href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(re.sub(r"^https?://(www\.)?", "", hm).rstrip("/"))}</a>'))
     facts_html = '<div class="lnk" style="height:auto;flex-wrap:wrap;justify-content:flex-start;gap:4px 24px;margin-top:8px;color:var(--mut)">' + "".join(f'<span>{k}: <span style="color:var(--tx2)">{v}</span></span>' for k, v in facts) + "</div>"
-    hold_tk = "".join(f'<span class="ho">{esc(who_en(h[0]))} <b>{h[2]:.2f}%</b></span>' for h in sorted([h for h in (g.get("holders") or []) if h[2]], key=lambda h: -h[2])[:6])
+    # Held by: ETFs holding the stock, largest weight first (finviz.com shows ETFs here)
+    hb = (HELDBY.get("by") or {}).get(t) or []
+    hold_tk = "".join(f'<a class="tk" href="/stock/{e}/" title="{esc((HELDBY["etfs"].get(e) or [""])[0])}: {w:.2f}%">{e}</a>' for e, w in hb[:8])
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
 <link rel="canonical" href="{SITE}/stock/{t}/" />
@@ -809,7 +812,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     <div class="pane" id="pane"><canvas id="cv"></canvas><div class="leg" id="cleg"></div><div class="zm"><button type="button" data-z="-1" title="Zoom out">&minus;</button><button type="button" data-z="1" title="Zoom in">+</button></div></div>
   </section>
   <div class="ad" data-ad="leader" hidden style="margin-bottom:16px"></div>
-  <div class="lnk"><div class="row" id="peers"><a href="screener.html?ind={quote(r['ind'] or '')}">Peers</a></div><div class="row">{('<span>Held by</span>' + hold_tk) if hold_tk else ''}</div><a class="to" href="#statements">Scroll to Statements &darr;</a></div>
+  <div class="lnk"><div class="row" id="peers"><a href="screener.html?ind={quote(r['ind'] or '')}">Peers</a></div><div class="row">{(f'<a href="etf.html?ft=etf">Held by</a>' + hold_tk) if hold_tk else ''}</div><a class="to" href="#statements">Scroll to Statements &darr;</a></div>
   {snap_html}
   <div class="fa" id="fa"><div class="hd"><div class="seg" data-g="fa"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div></div>
     <div class="box"><div><canvas data-f="eps"></canvas></div><div><canvas data-f="rev"></canvas></div><div><canvas data-f="shs"></canvas></div></div></div>
@@ -883,6 +886,7 @@ def main():
     stmtlib.stmt_load(CACHE)
     GOV.update(load(f"{CACHE}/gov.json", {}) or {})
     XC.update(load(f"{CACHE}/xcheck.json", {}) or {})
+    HELDBY.update(load("docs/heldby.json", {}) or {})
     global KO2EN, CJ
     CJ = {}
     KO2EN = {}
