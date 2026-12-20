@@ -51,5 +51,19 @@
 </footer>
 <!--/fv:foot-->
 <script src="fv.js?v=2"></script>
+<script>
+/* Stock addresses: fix letter case and language prefix, or say plainly that the company has no page */
+(function(){
+  var m = location.pathname.match(/^\/(?:ko\/)?stock\/([0-9A-Za-z]{6})\/?/);
+  if (!m) return;
+  var code = m[1].toUpperCase();
+  fetch("/stock/search.json").then(function(r){ return r.json(); }).then(function(L){
+    var hit = L.filter(function(x){ return x[0] === code; })[0];
+    if (hit && location.pathname !== "/stock/" + code + "/"){ location.replace("/stock/" + code + "/"); return; }
+    document.querySelector(".nf h1").textContent = "No page for " + code;
+    document.querySelector(".nf p").innerHTML = "This company is not covered yet. It may be newly listed, suspended or delisted. Search another company above, or see its filings on <a href=\"https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=" + code + "\" target=\"_blank\" rel=\"noopener\">DART</a>.";
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>

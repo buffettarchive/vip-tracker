@@ -460,6 +460,112 @@ def yahoo(sym):
     return None
 
 
+def candle(rows):
+    """마지막 봉의 캔들 모양 (Finviz Candlestick 필터와 같은 이름)"""
+    if len(rows) < 3:
+        return None
+    _, o, h, l, c, _ = rows[-1]
+    _, o1, h1, l1, c1, _ = rows[-2]
+    if not all((o, h, l, c, o1, c1)):
+        return None
+    rng = h - l
+    if rng <= 0:
+        return None
+    body, up, lo = abs(c - o), h - max(o, c), min(o, c) - l
+    trend_dn = rows[-1][4] < rows[-6][4] if len(rows) > 6 else False
+    if c > o and c1 < o1 and c >= o1 and o <= c1 and body > abs(c1 - o1):
+        return "eng_bull"
+    if c < o and c1 > o1 and o >= c1 and c <= o1 and body > abs(c1 - o1):
+        return "eng_bear"
+    if body <= rng * 0.1:
+        if lo >= rng * 0.7:
+            return "doji_dragon"
+        if up >= rng * 0.7:
+            return "doji_grave"
+        return "doji"
+    if body >= rng * 0.95:
+        return "maru_white" if c > o else "maru_black"
+    if lo >= body * 2 and up <= rng * 0.1:
+        return "hammer" if trend_dn else "hanging"
+    if up >= body * 2 and lo <= rng * 0.1:
+        return "inv_hammer"
+    if body <= rng * 0.3 and up >= rng * 0.25 and lo >= rng * 0.25:
+        return "spin_white" if c > o else "spin_black"
+    if lo >= rng * 0.6:
+        return "long_lower"
+    if up >= rng * 0.6:
+        return "long_upper"
+    return None
+
+
+def pattern(rows, n=60):
+    """최근 60거래일 고점선과 저점선 기울기로 본 차트 패턴 (Finviz Pattern 필터의 이름을 따름, 자동 판별이라 참고용)"""
+    if len(rows) < n:
+        return None
+    seg = rows[-n:]
+    hi = [(r[2] or r[4]) for r in seg]
+    lo = [(r[3] or r[4]) for r in seg]
+    c = seg[-1][4]
+    # 고점과 저점: 앞뒤 3일 중 가장 높은(낮은) 날
+    peaks = [i for i in range(3, n - 3) if hi[i] == max(hi[i - 3:i + 4])]
+    troughs = [i for i in range(3, n - 3) if lo[i] == min(lo[i - 3:i + 4])]
+    def fit(idx, vals):
+        """고점(저점)들을 지나는 직선: 하루 기울기(평균 대비 %)와 직선에서 벗어난 정도(평균 대비 %)"""
+        if len(idx) < 3:
+            return None, None
+        mx = sum(idx) / len(idx); my = sum(vals[i] for i in idx) / len(idx)
+        var = sum((i - mx) ** 2 for i in idx)
+        b = sum((i - mx) * (vals[i] - my) for i in idx) / var if var else 0
+        res = (sum((vals[i] - (my + b * (i - mx))) ** 2 for i in idx) / len(idx)) ** 0.5
+        return b / my * 100, res / my * 100
+    su, eu = fit(peaks, hi)
+    sl, el = fit(troughs, lo)
+    # 이중, 다중 천장과 바닥, 헤드앤숄더 (고점끼리 2% 안, 사이 골이 5% 이상)
+    top = sorted(peaks, key=lambda i: -hi[i])
+    if len(top) >= 3:
+        a, b2, d = sorted(top[:3])
+        if hi[b2] > max(hi[a], hi[d]) * 1.03 and abs(hi[a] / hi[d] - 1) < 0.05 and c < hi[d]:
+            return "hs"
+    bot = sorted(troughs, key=lambda i: lo[i])
+    if len(bot) >= 3:
+        a, b2, d = sorted(bot[:3])
+        if lo[b2] < min(lo[a], lo[d]) * 0.97 and abs(lo[a] / lo[d] - 1) < 0.05 and c > lo[d]:
+            return "hs_inv"
+    def spaced(idx):
+        out = []
+        for i in idx:
+            if not out or i - out[-1] >= 8:
+                out.append(i)
+        return out
+    near_t = spaced([i for i in peaks if hi[i] >= max(hi) * 0.985])
+    if len(near_t) >= 2 and near_t[-1] - near_t[0] >= 10 and min(lo[near_t[0]:near_t[-1] + 1]) < max(hi) * 0.93 and c < max(hi) * 0.97:
+        return "mtop" if len(near_t) >= 3 else "dtop"
+    near_b = spaced([i for i in troughs if lo[i] <= min(lo) * 1.015])
+    if len(near_b) >= 2 and near_b[-1] - near_b[0] >= 10 and max(hi[near_b[0]:near_b[-1] + 1]) > min(lo) * 1.07 and c > min(lo) * 1.03:
+        return "mbot" if len(near_b) >= 3 else "dbot"
+    # 추세선 패턴은 고점, 저점이 각각 3번 이상 선에 닿고 선에서 2% 넘게 벗어나지 않을 때만
+    if su is None or sl is None or eu > 2 or el > 2:
+        return None
+    flat = 0.05
+    if abs(su) < flat and abs(sl) < flat:
+        return "hsr"                      # 가로 지지와 저항
+    if su > flat and sl > flat:
+        return "chup" if 0.6 < su / sl < 1.6 else ("wedgeup" if su < sl else "chup")
+    if su < -flat and sl < -flat:
+        return "chdn" if 0.6 < su / sl < 1.6 else ("wedgedn" if su > sl else "chdn")
+    if abs(su) < flat and sl > flat:
+        return "triasc"
+    if su < -flat and abs(sl) < flat:
+        return "tridesc"
+    if su < -flat and sl > flat:
+        return "wedge"
+    if su > flat and abs(sl) < flat:
+        return "tlres" if c < hi[-1] else "tlsup"
+    if abs(su) < flat and sl < -flat:
+        return "tlsup"
+    return None
+
+
 def technicals(rows, bench=None):
     if not rows or len(rows) < 2:
         return {}
@@ -502,6 +608,32 @@ def technicals(rows, bench=None):
     out["atr"] = sum(trs[-14:]) / min(14, len(trs)) if trs else None
     rng = [((r[2] or r[4]) - (r[3] or r[4])) / r[4] * 100 for r in rows]
     out["volw"], out["volm"] = sum(rng[-5:]) / len(rng[-5:]), sum(rng[-21:]) / len(rng[-21:])
+    # Finviz 기술적 필터용: 20일, 50일 고저 대비, 이동평균끼리의 위치와 오늘 교차, ATR(가격 대비 %), 캔들, 차트 패턴
+    def rel_hi(n):
+        hh = max((r[2] or r[4]) for r in rows[-n:]); return (c / hh - 1) * 100
+    def rel_lo(n):
+        ll = min((r[3] or r[4]) for r in rows[-n:]); return (c / ll - 1) * 100
+    out["hi20"], out["lo20"], out["hi50"], out["lo50"] = rel_hi(20), rel_lo(20), rel_hi(50), rel_lo(50)
+    def sma_at(n, end):
+        seg = closes[end - n:end] if end >= n else None
+        return sum(seg) / n if seg else None
+    L = len(closes)
+    s = {n: (sma_at(n, L), sma_at(n, L - 1)) for n in (20, 50, 200)}
+    def rel(a, b):
+        return (a / b - 1) * 100 if (a and b) else None
+    out["s20_50"], out["s20_200"], out["s50_200"] = rel(s[20][0], s[50][0]), rel(s[20][0], s[200][0]), rel(s[50][0], s[200][0])
+    def cross(a_now, b_now, a_prev, b_prev):
+        if None in (a_now, b_now, a_prev, b_prev):
+            return 0
+        return 1 if (a_prev <= b_prev and a_now > b_now) else -1 if (a_prev >= b_prev and a_now < b_now) else 0
+    for n in (20, 50, 200):
+        out[f"x{n}"] = cross(c, s[n][0], p, s[n][1])          # 가격이 이동평균을 오늘 돌파(1) 또는 이탈(-1)
+    out["x20_50"] = cross(s[20][0], s[50][0], s[20][1], s[50][1])
+    out["x20_200"] = cross(s[20][0], s[200][0], s[20][1], s[200][1])
+    out["x50_200"] = cross(s[50][0], s[200][0], s[50][1], s[200][1])
+    out["atrp"] = out["atr"] / c * 100 if (out.get("atr") and c) else None
+    out["cdl"] = candle(rows)
+    out["pat"] = pattern(rows)
     # 베타: 최근 1년 일간 수익률, 같은 시장 지수 대비
     if bench and len(rows) > 120:
         bm = {dt.datetime.fromtimestamp(r[0], KST).date(): r[4] for r in bench}
@@ -567,12 +699,15 @@ def site_signals():
 
 
 # ── 조립 ─────────────────────────────────────────────────────────
+MCLOSE, FULLA, DIV2 = {}, {}, {}
 FIELDS = ["t", "name", "ko", "x", "sec", "ind", "mcap", "mcap_usd", "price", "chg", "vol", "avgvol", "relvol",
           "pe", "ps", "pb", "dy", "roe", "roa", "om", "nm", "cur", "le", "sg", "nig", "sg3", "sg_ytd", "opg_ytd",
           "sales", "op", "ni", "eq", "fs",
           "shs", "tsy", "hold", "i30", "i90", "ish90", "funds", "bb90", "cx90",
           "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg",
-          "prev", "open", "high", "low", "h52", "l52"]
+          "prev", "open", "high", "low", "h52", "l52",
+          "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200",
+          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt"]
 
 
 # 영문 회사명: 사이트 번역 사전(i18n_en.json)의 이름을 먼저 쓰고, 없으면 DART 영문명을 build_i18n.py와 같은 방식으로 다듬음
@@ -743,6 +878,10 @@ def main():
 
     sig = site_signals()
     EN = english_names()
+    global MCLOSE, FULLA, DIV2
+    MCLOSE = load("mclose.json", {}) or {}
+    FULLA = load(f"full_{fy}_11011.json", {}) or {}
+    DIV2 = load(f"div2_{fy}_11011.json", {}) or {}
     out_rows, suspect = [], 0
     for c in codes:
         tc = tech.get(c)
@@ -795,8 +934,41 @@ def main():
             "funds": sorted(sg.get("funds", []), key=lambda f: -f[1]), "bb90": sg.get("bb90", 0), "cx90": sg.get("cx90", 0),
         }
         for k in ("pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg",
-                  "prev", "open", "high", "low", "h52", "l52"):
+                  "prev", "open", "high", "low", "h52", "l52", "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200",
+                  "x20", "x50", "x200", "x20_50", "x20_200", "x50_200", "atrp", "cdl", "pat"):
             row[k] = tc.get(k)
+        # 3년, 5년 수익률: 월말 종가 (전체 실행 때 받은 mclose.json)
+        mc = MCLOSE.get(c) or {}
+        if mc:
+            ks = sorted(mc)
+            def back(nm):
+                ym = (TODAY.year * 12 + TODAY.month - 1) - nm
+                key = f"{ym // 12}-{ym % 12 + 1:02d}"
+                return mc.get(key)
+            b3, b5 = back(36), back(60)
+            row["p3y"] = (price / b3 - 1) * 100 if b3 else None
+            row["p5y"] = (price / b5 - 1) * 100 if b5 else None
+        else:
+            row["p3y"] = row["p5y"] = None
+        # 주당순이익과 증가율 (사업보고서 전체 재무제표의 기본주당이익)
+        fa = FULLA.get(c) or {}
+        e_th, e_fr = (fa.get("eps") or {}).get("th"), (fa.get("eps") or {}).get("fr")
+        row["eps"] = e_th
+        row["epsg"] = (e_th / e_fr - 1) * 100 if (e_th is not None and e_fr and e_fr > 0) else None
+        # 최근 분기 실적의 전년 같은 분기 대비 증가율 (분기, 반기 보고서의 3개월 실적)
+        row["sq"] = row["oq"] = row["nq"] = None
+        if r and rl and rl[1] != "11011":
+            row["sq"], row["oq"], row["nq"] = growth(g(r, "sales"), g(r, "sales", "fr")), growth(g(r, "op"), g(r, "op", "fr")), growth(g(r, "ni"), g(r, "ni", "fr"))
+        # 배당 증가율 (1년, 2년 연평균)과 배당성향, 당좌비율, 유통주식 비율(최대주주 일가와 자사주를 뺀 비율)
+        d2 = (DIV2.get(c) or {}).get("dps") or [None, None, None]
+        row["dg1"] = (d2[0] / d2[1] - 1) * 100 if (d2[0] and d2[1]) else None
+        row["dg2"] = ((d2[0] / d2[2]) ** 0.5 - 1) * 100 if (d2[0] and d2[2] and d2[2] > 0) else None
+        row["pay"] = ((DIV2.get(c) or {}).get("pay") or [None])[0]
+        inv = (fa.get("inv") or {}).get("th")
+        aca, acl = g(a, "ca"), g(a, "cl")
+        row["qr"] = (aca - inv) / acl if (aca is not None and inv is not None and acl) else None
+        hp, tp = row.get("hold"), row.get("tsy")
+        row["flt"] = max(0.0, 100 - (hp or 0) - (tp or 0)) if hp is not None else None
         # 공시 원문의 주식수나 단위가 잘못 적힌 경우를 거름: 시가총액이 자본의 100배를 넘으면 시가총액과 배수를 비움
         if row["mcap"] and eq and eq > 0 and row["mcap"] / eq > 100:
             log(f"시가총액 의심 {v['ko']} {v['stock']}: 주가 {price} x 주식 {issued}, 자본 {eq}")

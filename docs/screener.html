@@ -214,6 +214,48 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   function over(k, xs, unit){ return xs.map(function(x){ return ["Over " + x + (unit || ""), gt(k, x)]; }); }
   function pctOpts(k, steps){ var o = [["Positive (>0%)", gt(k, 0)], ["Negative (<0%)", lt(k, 0)]]; steps.forEach(function(s){ o.push(["Over " + s + "%", gt(k, s)]); }); steps.forEach(function(s){ o.push(["Under -" + s + "%", lt(k, -s)]); }); return o; }
   var M = 1e6, B = 1e9;
+  function rangeOpts(k, steps){ return steps.map(function(x){ return ["Over " + x, gt(k, x)]; }); }
+  function grow(k){ return [["Negative (<0%)", lt(k,0)], ["Positive (>0%)", gt(k,0)], ["Positive Low (0-10%)", bw(k,0,10)], ["High (>25%)", gt(k,25)]]
+    .concat([5,10,15,20,25,30,50,100].map(function(x){ return ["Over " + x + "%", gt(k,x)]; })).concat([5,10,15,20,25,30].map(function(x){ return ["Under " + x + "%", lt(k,x)]; })).concat([10,20,30,50].map(function(x){ return ["Under -" + x + "%", lt(k,-x)]; })); }
+  function perfOpts(){
+    var P = [["Today","chg",[-15,-10,-5],[5,10,15]], ["Week","pw",[-30,-20,-10],[10,20,30]], ["Month","pm",[-50,-30,-20,-10],[10,20,30,50]], ["Quarter","pq",[-50,-30,-20,-10],[10,20,30,50]],
+             ["Half","ph",[-75,-50,-30,-20,-10],[10,20,30,50,100]], ["Year","py",[-75,-50,-30,-20,-10],[10,20,30,50,100,200,300,500]], ["YTD","pytd",[-75,-50,-30,-20,-10,-5],[5,10,20,30,50,100]],
+             ["3 Year","p3y",[-75,-50,-30],[50,100,200,300]], ["5 Year","p5y",[-75,-50,-30],[50,100,200,300,500]]];
+    var o = [];
+    P.forEach(function(p){
+      p[2].forEach(function(x){ o.push([p[0] + " " + x + "%", lt(p[1], x)]); });
+      o.push([p[0] + " Down", lt(p[1], 0)]); o.push([p[0] + " Up", gt(p[1], 0)]);
+      p[3].forEach(function(x){ o.push([p[0] + " +" + x + "%", gt(p[1], x)]); });
+    });
+    return o;
+  }
+  function smaOpts(n){
+    var k = "sma" + n, o = [["Price below SMA" + n, lt(k,0)]];
+    [10,20,30,40,50].forEach(function(x){ o.push(["Price " + x + "% below SMA" + n, lt(k,-x)]); });
+    o.push(["Price above SMA" + n, gt(k,0)]);
+    [10,20,30,40,50].forEach(function(x){ o.push(["Price " + x + "% above SMA" + n, gt(k,x)]); });
+    o.push(["Price crossed SMA" + n, function(r){ return r["x" + n] === 1 || r["x" + n] === -1; }], ["Price crossed SMA" + n + " above", eq("x" + n, 1)], ["Price crossed SMA" + n + " below", eq("x" + n, -1)]);
+    var others = {20:[50,200], 50:[20,200], 200:[20,50]}[n];
+    others.forEach(function(m){
+      var a = Math.min(n, m), b = Math.max(n, m), rel = "s" + a + "_" + b, xk = "x" + a + "_" + b, sign = n === a ? 1 : -1;
+      o.push(["SMA" + n + " crossed SMA" + m, function(r){ return r[xk] === 1 || r[xk] === -1; }]);
+      o.push(["SMA" + n + " crossed SMA" + m + " above", eq(xk, sign)], ["SMA" + n + " crossed SMA" + m + " below", eq(xk, -sign)]);
+      o.push(["SMA" + n + " above SMA" + m, function(r){ return r[rel] != null && r[rel] * sign > 0; }], ["SMA" + n + " below SMA" + m, function(r){ return r[rel] != null && r[rel] * sign < 0; }]);
+    });
+    return o;
+  }
+  function hiLoOpts(h, l, wide){
+    var o = [["New High", function(r){ return r[h] != null && r[h] >= -0.5; }], ["New Low", function(r){ return r[l] != null && r[l] <= 0.5; }]];
+    [5,10,15,20,30,40,50].concat(wide ? [60,70,80,90] : []).forEach(function(x){ o.push([x + "% or more below High", lt(h,-x)]); });
+    [3,5,10].forEach(function(x){ o.push(["0-" + x + "% below High", function(r){ return r[h] != null && r[h] >= -x; }]); });
+    [5,10,15,20,30,40,50].concat(wide ? [60,70,80,90,100,120,150,200,300,500] : []).forEach(function(x){ o.push([x + "% or more above Low", gt(l,x)]); });
+    [3,5,10].forEach(function(x){ o.push(["0-" + x + "% above Low", function(r){ return r[l] != null && r[l] <= x; }]); });
+    return o;
+  }
+  function upDown(k, steps){ var o = [["Up", gt(k,0)]]; steps.forEach(function(x){ o.push(["Up " + x + "%", gt(k,x)]); }); o.push(["Down", lt(k,0)]); steps.forEach(function(x){ o.push(["Down " + x + "%", lt(k,-x)]); }); return o; }
+  var PATTERNS = [["hsr","Horizontal S/R"],["tlres","TL Resistance"],["tlsup","TL Support"],["wedgeup","Wedge Up"],["wedgedn","Wedge Down"],["triasc","Triangle Ascending"],["tridesc","Triangle Descending"],["wedge","Wedge"],["chup","Channel Up"],["chdn","Channel Down"],["dtop","Double Top"],["dbot","Double Bottom"],["mtop","Multiple Top"],["mbot","Multiple Bottom"],["hs","Head & Shoulders"],["hs_inv","Head & Shoulders Inverse"]];
+  var CANDLES = [["long_lower","Long Lower Shadow"],["long_upper","Long Upper Shadow"],["hammer","Hammer"],["inv_hammer","Inverted Hammer"],["hanging","Hanging Man"],["spin_white","Spinning Top White"],["spin_black","Spinning Top Black"],["doji","Doji"],["doji_dragon","Dragonfly Doji"],["doji_grave","Gravestone Doji"],["maru_white","Marubozu White"],["maru_black","Marubozu Black"],["eng_bull","Bullish Engulfing"],["eng_bear","Bearish Engulfing"]];
+  var M = 1e6, B = 1e9;
   var FILTERS = [
     // Descriptive
     {id:"exch", tab:"desc", label:"Exchange", opts:[["KOSPI", eq("x","KOSPI")], ["KOSDAQ", eq("x","KOSDAQ")]]},
@@ -221,47 +263,65 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     {id:"ind", tab:"desc", label:"Industry", dyn:"ind"},
     {id:"cap", tab:"desc", label:"Market Cap.", opts:[["Mega ($200bln and more)", gt("mcap_usd", 200*B)], ["Large ($10bln to $200bln)", bw("mcap_usd", 10*B, 200*B)], ["Mid ($2bln to $10bln)", bw("mcap_usd", 2*B, 10*B)], ["Small ($300mln to $2bln)", bw("mcap_usd", 300*M, 2*B)], ["Micro ($50mln to $300mln)", bw("mcap_usd", 50*M, 300*M)], ["Nano (under $50mln)", lt("mcap_usd", 50*M)], ["+Large (over $10bln)", gt("mcap_usd", 10*B)], ["+Mid (over $2bln)", gt("mcap_usd", 2*B)], ["+Small (over $300mln)", gt("mcap_usd", 300*M)], ["+Micro (over $50mln)", gt("mcap_usd", 50*M)], ["-Large (under $200bln)", lt("mcap_usd", 200*B)], ["-Mid (under $10bln)", lt("mcap_usd", 10*B)], ["-Small (under $2bln)", lt("mcap_usd", 2*B)], ["-Micro (under $300mln)", lt("mcap_usd", 300*M)]]},
     {id:"div", tab:"desc", label:"Dividend Yield", opts:[["None (0%)", function(r){ return !r.dy; }], ["Positive (>0%)", gt("dy", 0)], ["High (>5%)", gt("dy", 5)], ["Very High (>10%)", gt("dy", 10)]].concat(over("dy", [1,2,3,4,5,6,7,8,9,10], "%"))},
-    {id:"avgvol", tab:"desc", label:"Average Volume", opts:[["Under 50K", lt("avgvol",5e4)], ["Under 100K", lt("avgvol",1e5)], ["Under 500K", lt("avgvol",5e5)], ["Under 1M", lt("avgvol",1e6)], ["Over 50K", gt("avgvol",5e4)], ["Over 100K", gt("avgvol",1e5)], ["Over 200K", gt("avgvol",2e5)], ["Over 500K", gt("avgvol",5e5)], ["Over 1M", gt("avgvol",1e6)], ["Over 2M", gt("avgvol",2e6)]]},
-    {id:"relvol", tab:"desc", label:"Relative Volume", opts:[["Over 10", gt("relvol",10)], ["Over 5", gt("relvol",5)], ["Over 3", gt("relvol",3)], ["Over 2", gt("relvol",2)], ["Over 1.5", gt("relvol",1.5)], ["Over 1", gt("relvol",1)], ["Under 1", lt("relvol",1)], ["Under 0.5", lt("relvol",0.5)]]},
-    {id:"curvol", tab:"desc", label:"Current Volume", opts:[["Under 50K", lt("vol",5e4)], ["Under 100K", lt("vol",1e5)], ["Under 500K", lt("vol",5e5)], ["Over 100K", gt("vol",1e5)], ["Over 500K", gt("vol",5e5)], ["Over 1M", gt("vol",1e6)], ["Over 5M", gt("vol",5e6)], ["Over 10M", gt("vol",1e7)]]},
-    {id:"price", tab:"desc", label:"Price (KRW)", opts:[["Under 1,000", lt("price",1e3)], ["Under 2,000", lt("price",2e3)], ["Under 5,000", lt("price",5e3)], ["Under 10,000", lt("price",1e4)], ["Under 50,000", lt("price",5e4)], ["Over 1,000", gt("price",1e3)], ["Over 5,000", gt("price",5e3)], ["Over 10,000", gt("price",1e4)], ["Over 50,000", gt("price",5e4)], ["Over 100,000", gt("price",1e5)], ["Over 500,000", gt("price",5e5)]]},
-    {id:"shs", tab:"desc", label:"Shares Outstanding", opts:[["Under 10M", lt("shs",1e7)], ["Under 20M", lt("shs",2e7)], ["Under 50M", lt("shs",5e7)], ["Under 100M", lt("shs",1e8)], ["Over 10M", gt("shs",1e7)], ["Over 50M", gt("shs",5e7)], ["Over 100M", gt("shs",1e8)], ["Over 500M", gt("shs",5e8)]]},
+    {id:"flt", tab:"desc", label:"Float %", opts:[["Under 10%", lt("flt",10)], ["Under 20%", lt("flt",20)], ["Under 30%", lt("flt",30)], ["Under 40%", lt("flt",40)], ["Under 50%", lt("flt",50)], ["Over 50%", gt("flt",50)], ["Over 60%", gt("flt",60)], ["Over 70%", gt("flt",70)], ["Over 80%", gt("flt",80)], ["Over 90%", gt("flt",90)]]},
+    {id:"avgvol", tab:"desc", label:"Average Volume", opts:[["Under 50K", lt("avgvol",5e4)], ["Under 100K", lt("avgvol",1e5)], ["Under 500K", lt("avgvol",5e5)], ["Under 750K", lt("avgvol",7.5e5)], ["Under 1M", lt("avgvol",1e6)]].concat([["Over 50K", gt("avgvol",5e4)], ["Over 100K", gt("avgvol",1e5)], ["Over 200K", gt("avgvol",2e5)], ["Over 300K", gt("avgvol",3e5)], ["Over 400K", gt("avgvol",4e5)], ["Over 500K", gt("avgvol",5e5)], ["Over 750K", gt("avgvol",7.5e5)], ["Over 1M", gt("avgvol",1e6)], ["Over 2M", gt("avgvol",2e6)], ["100K to 500K", bw("avgvol",1e5,5e5)], ["100K to 1M", bw("avgvol",1e5,1e6)], ["500K to 1M", bw("avgvol",5e5,1e6)], ["500K to 10M", bw("avgvol",5e5,1e7)]])},
+    {id:"relvol", tab:"desc", label:"Relative Volume", opts:[["Over 10", gt("relvol",10)], ["Over 5", gt("relvol",5)], ["Over 3", gt("relvol",3)], ["Over 2", gt("relvol",2)], ["Over 1.5", gt("relvol",1.5)], ["Over 1", gt("relvol",1)], ["Over 0.75", gt("relvol",0.75)], ["Over 0.5", gt("relvol",0.5)], ["Over 0.25", gt("relvol",0.25)], ["Under 2", lt("relvol",2)], ["Under 1.5", lt("relvol",1.5)], ["Under 1", lt("relvol",1)], ["Under 0.75", lt("relvol",0.75)], ["Under 0.5", lt("relvol",0.5)], ["Under 0.25", lt("relvol",0.25)], ["Under 0.1", lt("relvol",0.1)]]},
+    {id:"curvol", tab:"desc", label:"Current Volume", opts:[["Under 50K", lt("vol",5e4)], ["Under 100K", lt("vol",1e5)], ["Under 500K", lt("vol",5e5)], ["Under 750K", lt("vol",7.5e5)], ["Under 1M", lt("vol",1e6)], ["Over 0", gt("vol",0)], ["Over 50K", gt("vol",5e4)], ["Over 100K", gt("vol",1e5)], ["Over 200K", gt("vol",2e5)], ["Over 300K", gt("vol",3e5)], ["Over 400K", gt("vol",4e5)], ["Over 500K", gt("vol",5e5)], ["Over 750K", gt("vol",7.5e5)], ["Over 1M", gt("vol",1e6)], ["Over 2M", gt("vol",2e6)], ["Over 5M", gt("vol",5e6)], ["Over 10M", gt("vol",1e7)], ["Over 20M", gt("vol",2e7)], ["Over 50% of avg volume", function(r){ return r.avgvol && r.vol > r.avgvol * 0.5; }], ["Over 100% of avg volume", function(r){ return r.avgvol && r.vol > r.avgvol; }], ["Over 200% of avg volume", function(r){ return r.avgvol && r.vol > r.avgvol * 2; }]]},
+    {id:"tval", tab:"desc", label:"Trading Value (KRW)", opts:[["Over 100M", function(r){ return r.vol * r.price > 1e8; }], ["Over 1B", function(r){ return r.vol * r.price > 1e9; }], ["Over 10B", function(r){ return r.vol * r.price > 1e10; }], ["Over 100B", function(r){ return r.vol * r.price > 1e11; }], ["Under 100M", function(r){ return r.vol * r.price < 1e8; }], ["Under 1B", function(r){ return r.vol * r.price < 1e9; }]]},
+    {id:"price", tab:"desc", label:"Price (KRW)", opts:[["Under 1,000", lt("price",1e3)], ["Under 2,000", lt("price",2e3)], ["Under 3,000", lt("price",3e3)], ["Under 5,000", lt("price",5e3)], ["Under 7,000", lt("price",7e3)], ["Under 10,000", lt("price",1e4)], ["Under 20,000", lt("price",2e4)], ["Under 50,000", lt("price",5e4)], ["Under 100,000", lt("price",1e5)], ["Over 1,000", gt("price",1e3)], ["Over 2,000", gt("price",2e3)], ["Over 5,000", gt("price",5e3)], ["Over 10,000", gt("price",1e4)], ["Over 20,000", gt("price",2e4)], ["Over 50,000", gt("price",5e4)], ["Over 100,000", gt("price",1e5)], ["Over 200,000", gt("price",2e5)], ["Over 500,000", gt("price",5e5)], ["Over 1,000,000", gt("price",1e6)], ["1,000 to 5,000", bw("price",1e3,5e3)], ["5,000 to 10,000", bw("price",5e3,1e4)], ["10,000 to 50,000", bw("price",1e4,5e4)], ["50,000 to 100,000", bw("price",5e4,1e5)]]},
+    {id:"shs", tab:"desc", label:"Shares Outstanding", opts:[["Under 1M", lt("shs",1e6)], ["Under 5M", lt("shs",5e6)], ["Under 10M", lt("shs",1e7)], ["Under 20M", lt("shs",2e7)], ["Under 50M", lt("shs",5e7)], ["Under 100M", lt("shs",1e8)], ["Over 1M", gt("shs",1e6)], ["Over 2M", gt("shs",2e6)], ["Over 5M", gt("shs",5e6)], ["Over 10M", gt("shs",1e7)], ["Over 20M", gt("shs",2e7)], ["Over 50M", gt("shs",5e7)], ["Over 100M", gt("shs",1e8)], ["Over 200M", gt("shs",2e8)], ["Over 500M", gt("shs",5e8)], ["Over 1000M", gt("shs",1e9)]]},
     // Fundamental
-    {id:"pe", tab:"fund", label:"P/E", opts:[["Low (<15)", lt("pe",15)], ["Profitable (>0)", gt("pe",0)], ["High (>50)", gt("pe",50)]].concat(under("pe",[5,10,15,20,25,30,35,40,45,50])).concat(over("pe",[5,10,15,20,25,30,50]))},
-    {id:"ps", tab:"fund", label:"P/S", opts:[["Low (<1)", lt("ps",1)], ["High (>10)", gt("ps",10)]].concat(under("ps",[0.5,1,2,3,4,5,10])).concat(over("ps",[1,2,3,5,10]))},
-    {id:"pb", tab:"fund", label:"P/B", opts:[["Low (<1)", lt("pb",1)], ["High (>5)", gt("pb",5)]].concat(under("pb",[0.3,0.5,0.7,1,2,3,5])).concat(over("pb",[1,2,3,5,10]))},
-    {id:"roe", tab:"fund", label:"Return on Equity", opts:[["Positive (>0%)", gt("roe",0)], ["Negative (<0%)", lt("roe",0)], ["Very Positive (>30%)", gt("roe",30)]].concat(over("roe",[5,10,15,20,25,30,35,40,45,50],"%")).concat(under("roe",[-5,-10,-15,-20,-25,-30,-50],"%"))},
-    {id:"roa", tab:"fund", label:"Return on Assets", opts:[["Positive (>0%)", gt("roa",0)], ["Negative (<0%)", lt("roa",0)], ["Very Positive (>15%)", gt("roa",15)]].concat(over("roa",[5,10,15,20,25,30],"%")).concat(under("roa",[-5,-10,-15,-20],"%"))},
-    {id:"om", tab:"fund", label:"Operating Margin", opts:[["Positive (>0%)", gt("om",0)], ["Negative (<0%)", lt("om",0)], ["Very Negative (<-20%)", lt("om",-20)], ["High (>25%)", gt("om",25)]].concat(over("om",[5,10,15,20,25,30,40,50],"%")).concat(under("om",[0,-10,-20,-30],"%"))},
-    {id:"nm", tab:"fund", label:"Net Profit Margin", opts:[["Positive (>0%)", gt("nm",0)], ["Negative (<0%)", lt("nm",0)], ["Very Negative (<-20%)", lt("nm",-20)], ["High (>20%)", gt("nm",20)]].concat(over("nm",[5,10,15,20,25,30,40,50],"%")).concat(under("nm",[0,-10,-20,-30],"%"))},
-    {id:"cur", tab:"fund", label:"Current Ratio", opts:[["High (>3)", gt("cur",3)], ["Low (<1)", lt("cur",1)]].concat(under("cur",[0.5,1])).concat(over("cur",[0.5,1,1.5,2,3,4,5,10]))},
-    {id:"le", tab:"fund", label:"Liabilities/Equity", opts:[["High (>2)", gt("le",2)], ["Low (<0.5)", lt("le",0.5)]].concat(under("le",[0.1,0.2,0.3,0.5,1])).concat(over("le",[0.5,1,2,3]))},
-    {id:"sg", tab:"fund", label:"Sales Growth FY", opts:pctOpts("sg",[5,10,15,20,25,30,50])},
-    {id:"nig", tab:"fund", label:"Net Income Growth FY", opts:pctOpts("nig",[5,10,15,20,25,30,50,100])},
-    {id:"sg3", tab:"fund", label:"Sales Growth Past 2 Years", opts:pctOpts("sg3",[5,10,15,20,25,30])},
-    {id:"sgytd", tab:"fund", label:"Sales Growth YTD", opts:pctOpts("sg_ytd",[5,10,15,20,25,30,50])},
-    {id:"opytd", tab:"fund", label:"Op. Income Growth YTD", opts:pctOpts("opg_ytd",[5,10,15,20,25,30,50,100])},
-    {id:"hold", tab:"fund", label:"Largest Holder Stake", opts:[["Under 10%", lt("hold",10)], ["Under 20%", lt("hold",20)], ["Under 30%", lt("hold",30)], ["Over 30%", gt("hold",30)], ["Over 50%", gt("hold",50)], ["Over 70%", gt("hold",70)]]},
-    {id:"tsy", tab:"fund", label:"Treasury Shares", opts:[["None (0%)", function(r){ return r.tsy === 0; }], ["Over 1%", gt("tsy",1)], ["Over 5%", gt("tsy",5)], ["Over 10%", gt("tsy",10)], ["Over 20%", gt("tsy",20)]]},
+    {id:"pe", tab:"fund", label:"P/E", opts:[["Low (<15)", lt("pe",15)], ["Profitable (>0)", gt("pe",0)], ["High (>50)", gt("pe",50)]].concat(under("pe",[5,10,15,20,25,30,35,40,45,50])).concat(over("pe",[5,10,15,20,25,30,35,40,45,50]))},
+    {id:"ps", tab:"fund", label:"P/S", opts:[["Low (<1)", lt("ps",1)], ["High (>10)", gt("ps",10)]].concat(under("ps",[0.3,0.5,1,2,3,4,5,6,7,8,9,10])).concat(over("ps",[1,2,3,4,5,6,7,8,9,10]))},
+    {id:"pb", tab:"fund", label:"P/B", opts:[["Low (<1)", lt("pb",1)], ["High (>5)", gt("pb",5)]].concat(under("pb",[0.2,0.3,0.4,0.5,0.6,0.7,0.8,1,2,3,4,5,6,7,8,9,10])).concat(over("pb",[1,2,3,4,5,6,7,8,9,10]))},
+    {id:"eps", tab:"fund", label:"EPS FY (KRW)", opts:[["Positive (>0)", gt("eps",0)], ["Negative (<0)", lt("eps",0)], ["Over 100", gt("eps",100)], ["Over 500", gt("eps",500)], ["Over 1,000", gt("eps",1000)], ["Over 5,000", gt("eps",5000)], ["Over 10,000", gt("eps",10000)]]},
+    {id:"epsg", tab:"fund", label:"EPS Growth FY", opts:grow("epsg")},
+    {id:"sg", tab:"fund", label:"Sales Growth FY", opts:grow("sg")},
+    {id:"nig", tab:"fund", label:"Net Income Growth FY", opts:grow("nig")},
+    {id:"sg3", tab:"fund", label:"Sales Growth Past 2 Years", opts:grow("sg3")},
+    {id:"sq", tab:"fund", label:"Sales Growth Qtr YoY", opts:grow("sq")},
+    {id:"oq", tab:"fund", label:"Op. Income Growth Qtr YoY", opts:grow("oq")},
+    {id:"nq", tab:"fund", label:"Net Income Growth Qtr YoY", opts:grow("nq")},
+    {id:"sgytd", tab:"fund", label:"Sales Growth YTD", opts:grow("sg_ytd")},
+    {id:"opytd", tab:"fund", label:"Op. Income Growth YTD", opts:grow("opg_ytd")},
+    {id:"dg", tab:"fund", label:"Dividend Growth", opts:[["1 Year Positive", gt("dg1",0)], ["1 Year Over 5%", gt("dg1",5)], ["1 Year Over 10%", gt("dg1",10)], ["1 Year Over 15%", gt("dg1",15)], ["1 Year Over 20%", gt("dg1",20)], ["1 Year Over 25%", gt("dg1",25)], ["1 Year Over 30%", gt("dg1",30)], ["2 Years Positive", gt("dg2",0)], ["2 Years Over 5%", gt("dg2",5)], ["2 Years Over 10%", gt("dg2",10)], ["2 Years Over 15%", gt("dg2",15)], ["2 Years Over 20%", gt("dg2",20)], ["Growing 2+ Years", function(r){ return r.dg1 > 0 && r.dg2 > 0; }], ["Cut 1 Year", lt("dg1",0)]]},
+    {id:"pay", tab:"fund", label:"Payout Ratio", opts:[["None (0%)", function(r){ return r.pay === 0 || (r.pay == null && !r.dy); }], ["Positive (>0%)", gt("pay",0)], ["Low (<20%)", function(r){ return r.pay != null && r.pay > 0 && r.pay < 20; }], ["High (>50%)", gt("pay",50)]].concat(over("pay",[10,20,30,40,50,60,70,80,90,100],"%")).concat(under("pay",[10,20,30,40,50,60,70,80,90,100],"%"))},
+    {id:"roe", tab:"fund", label:"Return on Equity", opts:[["Positive (>0%)", gt("roe",0)], ["Negative (<0%)", lt("roe",0)], ["Very Positive (>30%)", gt("roe",30)], ["Very Negative (<-15%)", lt("roe",-15)]].concat(over("roe",[5,10,15,20,25,30,35,40,45,50],"%")).concat(under("roe",[-5,-10,-15,-20,-25,-30,-35,-40,-45,-50],"%"))},
+    {id:"roa", tab:"fund", label:"Return on Assets", opts:[["Positive (>0%)", gt("roa",0)], ["Negative (<0%)", lt("roa",0)], ["Very Positive (>15%)", gt("roa",15)], ["Very Negative (<-15%)", lt("roa",-15)]].concat(over("roa",[5,10,15,20,25,30,35,40,45,50],"%")).concat(under("roa",[-5,-10,-15,-20,-25,-30,-35,-40,-45,-50],"%"))},
+    {id:"cur", tab:"fund", label:"Current Ratio", opts:[["High (>3)", gt("cur",3)], ["Low (<1)", lt("cur",1)]].concat(under("cur",[0.1,0.5,1])).concat(over("cur",[0.5,1,1.5,2,3,4,5,10]))},
+    {id:"qr", tab:"fund", label:"Quick Ratio", opts:[["High (>3)", gt("qr",3)], ["Low (<0.5)", lt("qr",0.5)]].concat(under("qr",[0.5,1])).concat(over("qr",[0.5,1,1.5,2,3,4,5,10]))},
+    {id:"le", tab:"fund", label:"Liabilities/Equity", opts:[["High (>2)", gt("le",2)], ["Low (<0.5)", lt("le",0.5)]].concat(under("le",[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1])).concat(over("le",[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,2,3]))},
+    {id:"om", tab:"fund", label:"Operating Margin", opts:[["Positive (>0%)", gt("om",0)], ["Negative (<0%)", lt("om",0)], ["Very Negative (<-20%)", lt("om",-20)], ["High (>25%)", gt("om",25)]].concat(over("om",[5,10,15,20,25,30,35,40,45,50,60,70,80,90],"%")).concat(under("om",[90,80,70,60,50,45,40,35,30,25,20,15,10,5,0,-10,-20,-30,-50,-70,-100],"%"))},
+    {id:"nm", tab:"fund", label:"Net Profit Margin", opts:[["Positive (>0%)", gt("nm",0)], ["Negative (<0%)", lt("nm",0)], ["Very Negative (<-20%)", lt("nm",-20)], ["High (>20%)", gt("nm",20)]].concat(over("nm",[5,10,15,20,25,30,35,40,45,50,60,70,80,90],"%")).concat(under("nm",[90,80,70,60,50,45,40,35,30,25,20,15,10,5,0,-10,-20,-30,-50,-70,-100],"%"))},
+    {id:"hold", tab:"fund", label:"Largest Holder Stake", opts:[["Under 10%", lt("hold",10)], ["Under 20%", lt("hold",20)], ["Under 30%", lt("hold",30)], ["Under 40%", lt("hold",40)], ["Under 50%", lt("hold",50)], ["Over 10%", gt("hold",10)], ["Over 20%", gt("hold",20)], ["Over 30%", gt("hold",30)], ["Over 40%", gt("hold",40)], ["Over 50%", gt("hold",50)], ["Over 60%", gt("hold",60)], ["Over 70%", gt("hold",70)], ["Over 80%", gt("hold",80)]]},
+    {id:"tsy", tab:"fund", label:"Treasury Shares", opts:[["None (0%)", function(r){ return r.tsy === 0; }], ["Over 0%", gt("tsy",0)], ["Over 1%", gt("tsy",1)], ["Over 3%", gt("tsy",3)], ["Over 5%", gt("tsy",5)], ["Over 10%", gt("tsy",10)], ["Over 20%", gt("tsy",20)], ["Over 30%", gt("tsy",30)]]},
     // Technical
-    {id:"perf", tab:"tech", label:"Performance", opts:[["Today Up", gt("chg",0)], ["Today Down", lt("chg",0)], ["Today -15%", lt("chg",-15)], ["Today -10%", lt("chg",-10)], ["Today -5%", lt("chg",-5)], ["Today +5%", gt("chg",5)], ["Today +10%", gt("chg",10)], ["Today +15%", gt("chg",15)], ["Week -10%", lt("pw",-10)], ["Week Down", lt("pw",0)], ["Week Up", gt("pw",0)], ["Week +10%", gt("pw",10)], ["Week +20%", gt("pw",20)], ["Month -20%", lt("pm",-20)], ["Month Down", lt("pm",0)], ["Month Up", gt("pm",0)], ["Month +20%", gt("pm",20)], ["Month +50%", gt("pm",50)], ["Quarter -30%", lt("pq",-30)], ["Quarter Down", lt("pq",0)], ["Quarter Up", gt("pq",0)], ["Quarter +30%", gt("pq",30)], ["Quarter +50%", gt("pq",50)], ["Half -50%", lt("ph",-50)], ["Half Down", lt("ph",0)], ["Half Up", gt("ph",0)], ["Half +50%", gt("ph",50)], ["Half +100%", gt("ph",100)], ["Year -50%", lt("py",-50)], ["Year Down", lt("py",0)], ["Year Up", gt("py",0)], ["Year +50%", gt("py",50)], ["Year +100%", gt("py",100)], ["YTD -30%", lt("pytd",-30)], ["YTD Down", lt("pytd",0)], ["YTD Up", gt("pytd",0)], ["YTD +30%", gt("pytd",30)], ["YTD +100%", gt("pytd",100)]]},
-    {id:"vola", tab:"tech", label:"Volatility", opts:[["Week - Over 3%", gt("volw",3)], ["Week - Over 5%", gt("volw",5)], ["Week - Over 10%", gt("volw",10)], ["Month - Over 3%", gt("volm",3)], ["Month - Over 5%", gt("volm",5)], ["Month - Over 10%", gt("volm",10)], ["Month - Under 2%", lt("volm",2)]]},
-    {id:"rsi", tab:"tech", label:"RSI (14)", opts:[["Overbought (90)", gt("rsi",90)], ["Overbought (80)", gt("rsi",80)], ["Overbought (70)", gt("rsi",70)], ["Overbought (60)", gt("rsi",60)], ["Oversold (40)", lt("rsi",40)], ["Oversold (30)", lt("rsi",30)], ["Oversold (20)", lt("rsi",20)], ["Oversold (10)", lt("rsi",10)], ["Not Overbought (<60)", lt("rsi",60)], ["Not Oversold (>40)", gt("rsi",40)]]},
-    {id:"gap", tab:"tech", label:"Gap", opts:[["Up", gt("gap",0)], ["Up 3%", gt("gap",3)], ["Up 5%", gt("gap",5)], ["Up 10%", gt("gap",10)], ["Down", lt("gap",0)], ["Down 3%", lt("gap",-3)], ["Down 5%", lt("gap",-5)], ["Down 10%", lt("gap",-10)]]},
-    {id:"sma20", tab:"tech", label:"20-Day Simple Moving Average", opts:[["Price below SMA20", lt("sma20",0)], ["Price 10% below SMA20", lt("sma20",-10)], ["Price 20% below SMA20", lt("sma20",-20)], ["Price above SMA20", gt("sma20",0)], ["Price 10% above SMA20", gt("sma20",10)], ["Price 20% above SMA20", gt("sma20",20)]]},
-    {id:"sma50", tab:"tech", label:"50-Day Simple Moving Average", opts:[["Price below SMA50", lt("sma50",0)], ["Price 10% below SMA50", lt("sma50",-10)], ["Price 20% below SMA50", lt("sma50",-20)], ["Price above SMA50", gt("sma50",0)], ["Price 10% above SMA50", gt("sma50",10)], ["Price 20% above SMA50", gt("sma50",20)]]},
-    {id:"sma200", tab:"tech", label:"200-Day Simple Moving Average", opts:[["Price below SMA200", lt("sma200",0)], ["Price 10% below SMA200", lt("sma200",-10)], ["Price 20% below SMA200", lt("sma200",-20)], ["Price above SMA200", gt("sma200",0)], ["Price 10% above SMA200", gt("sma200",10)], ["Price 20% above SMA200", gt("sma200",20)]]},
-    {id:"chg", tab:"tech", label:"Change", opts:[["Up", gt("chg",0)], ["Up 1%", gt("chg",1)], ["Up 5%", gt("chg",5)], ["Up 10%", gt("chg",10)], ["Down", lt("chg",0)], ["Down 1%", lt("chg",-1)], ["Down 5%", lt("chg",-5)], ["Down 10%", lt("chg",-10)]]},
-    {id:"chgopen", tab:"tech", label:"Change from Open", opts:[["Up", gt("open_chg",0)], ["Up 2%", gt("open_chg",2)], ["Up 5%", gt("open_chg",5)], ["Down", lt("open_chg",0)], ["Down 2%", lt("open_chg",-2)], ["Down 5%", lt("open_chg",-5)]]},
-    {id:"hl52", tab:"tech", label:"52-Week High/Low", opts:[["New High (within 0.5%)", function(r){ return r.hi52 != null && r.hi52 >= -0.5; }], ["New Low (within 0.5%)", function(r){ return r.lo52 != null && r.lo52 <= 0.5; }], ["0-5% below High", function(r){ return r.hi52 != null && r.hi52 >= -5; }], ["0-10% below High", function(r){ return r.hi52 != null && r.hi52 >= -10; }], ["10% or more below High", lt("hi52",-10)], ["30% or more below High", lt("hi52",-30)], ["50% or more below High", lt("hi52",-50)], ["0-5% above Low", function(r){ return r.lo52 != null && r.lo52 <= 5; }], ["0-10% above Low", function(r){ return r.lo52 != null && r.lo52 <= 10; }], ["50% or more above Low", gt("lo52",50)], ["100% or more above Low", gt("lo52",100)]]},
-    {id:"beta", tab:"tech", label:"Beta", opts:[["Under 0", lt("beta",0)], ["Under 0.5", lt("beta",0.5)], ["Under 1", lt("beta",1)], ["Over 1", gt("beta",1)], ["Over 1.5", gt("beta",1.5)], ["Over 2", gt("beta",2)]]},
+    {id:"perf", tab:"tech", label:"Performance", opts:perfOpts()},
+    {id:"perf2", tab:"tech", label:"Performance 2", opts:perfOpts()},
+    {id:"vola", tab:"tech", label:"Volatility", opts:[3,4,5,6,7,8,9,10,12,15].map(function(x){ return ["Week - Over " + x + "%", gt("volw",x)]; }).concat([2,3,4,5,6,7,8,9,10,12,15].map(function(x){ return ["Month - Over " + x + "%", gt("volm",x)]; })).concat([["Month - Under 2%", lt("volm",2)], ["Month - Under 3%", lt("volm",3)]])},
+    {id:"rsi", tab:"tech", label:"RSI (14)", opts:[["Overbought (90)", gt("rsi",90)], ["Overbought (80)", gt("rsi",80)], ["Overbought (70)", gt("rsi",70)], ["Overbought (60)", gt("rsi",60)], ["Oversold (40)", lt("rsi",40)], ["Oversold (30)", lt("rsi",30)], ["Oversold (20)", lt("rsi",20)], ["Oversold (10)", lt("rsi",10)], ["Not Overbought (<60)", lt("rsi",60)], ["Not Overbought (<50)", lt("rsi",50)], ["Not Oversold (>50)", gt("rsi",50)], ["Not Oversold (>40)", gt("rsi",40)]]},
+    {id:"gap", tab:"tech", label:"Gap", opts:upDown("gap",[0,1,2,3,4,5,6,7,8,9,10,15,20])},
+    {id:"sma20", tab:"tech", label:"20-Day Simple Moving Average", opts:smaOpts(20)},
+    {id:"sma50", tab:"tech", label:"50-Day Simple Moving Average", opts:smaOpts(50)},
+    {id:"sma200", tab:"tech", label:"200-Day Simple Moving Average", opts:smaOpts(200)},
+    {id:"chg", tab:"tech", label:"Change", opts:upDown("chg",[1,2,3,4,5,6,7,8,9,10,15,20,25])},
+    {id:"chgopen", tab:"tech", label:"Change from Open", opts:upDown("open_chg",[1,2,3,4,5,6,7,8,9,10,15,20])},
+    {id:"hl20", tab:"tech", label:"20-Day High/Low", opts:hiLoOpts("hi20","lo20")},
+    {id:"hl50", tab:"tech", label:"50-Day High/Low", opts:hiLoOpts("hi50","lo50")},
+    {id:"hl52", tab:"tech", label:"52-Week High/Low", opts:hiLoOpts("hi52","lo52",true)},
+    {id:"pat", tab:"tech", label:"Pattern", opts:PATTERNS.map(function(p){ return [p[1], eq("pat", p[0])]; })},
+    {id:"cdl", tab:"tech", label:"Candlestick", opts:CANDLES.map(function(p){ return [p[1], eq("cdl", p[0])]; })},
+    {id:"beta", tab:"tech", label:"Beta", opts:[["Under 0", lt("beta",0)], ["Under 0.5", lt("beta",0.5)], ["Under 1", lt("beta",1)], ["Under 1.5", lt("beta",1.5)], ["Under 2", lt("beta",2)], ["Over 0", gt("beta",0)], ["Over 0.5", gt("beta",0.5)], ["Over 1", gt("beta",1)], ["Over 1.5", gt("beta",1.5)], ["Over 2", gt("beta",2)], ["Over 2.5", gt("beta",2.5)], ["Over 3", gt("beta",3)], ["0 to 0.5", bw("beta",0,0.5)], ["0.5 to 1", bw("beta",0.5,1)], ["0.5 to 1.5", bw("beta",0.5,1.5)], ["1 to 1.5", bw("beta",1,1.5)], ["1 to 2", bw("beta",1,2)]]},
+    {id:"atr", tab:"tech", label:"Average True Range (% of price)", opts:[["Over 1%", gt("atrp",1)], ["Over 2%", gt("atrp",2)], ["Over 3%", gt("atrp",3)], ["Over 4%", gt("atrp",4)], ["Over 5%", gt("atrp",5)], ["Over 7%", gt("atrp",7)], ["Over 10%", gt("atrp",10)], ["Under 1%", lt("atrp",1)], ["Under 2%", lt("atrp",2)], ["Under 3%", lt("atrp",3)], ["Under 5%", lt("atrp",5)]]},
     // Filings: what only Korean disclosure data can tell
-    {id:"ins30", tab:"file", label:"Insider Buying 30 Days", opts:[["Any insider", gt("i30",0)], ["2 or more insiders", gt("i30",1)], ["3 or more insiders", gt("i30",2)], ["5 or more insiders", gt("i30",4)], ["10 or more insiders", gt("i30",9)]]},
+    {id:"ins30", tab:"file", label:"Insider Buying 30 Days", opts:[["Any insider", gt("i30",0)], ["2 or more insiders", gt("i30",1)], ["3 or more insiders", gt("i30",2)], ["5 or more insiders", gt("i30",4)], ["10 or more insiders", gt("i30",9)], ["No insider buying", function(r){ return !r.i30; }]]},
     {id:"ins90", tab:"file", label:"Insider Buying 90 Days", opts:[["Any insider", gt("i90",0)], ["2 or more insiders", gt("i90",1)], ["3 or more insiders", gt("i90",2)], ["5 or more insiders", gt("i90",4)], ["10 or more insiders", gt("i90",9)], ["No insider buying", function(r){ return !r.i90; }]]},
+    {id:"insh", tab:"file", label:"Shares Bought by Insiders 90 Days", opts:[["Over 0.1% of shares", function(r){ return r.ish90 && r.shs && r.ish90 / r.shs > 0.001; }], ["Over 0.5% of shares", function(r){ return r.ish90 && r.shs && r.ish90 / r.shs > 0.005; }], ["Over 1% of shares", function(r){ return r.ish90 && r.shs && r.ish90 / r.shs > 0.01; }], ["Over 3% of shares", function(r){ return r.ish90 && r.shs && r.ish90 / r.shs > 0.03; }]]},
     {id:"fund", tab:"file", label:"Fund Holders (5%+)", dyn:"funds"},
     {id:"bb", tab:"file", label:"Buyback 90 Days", opts:[["Any buyback", gt("bb90",0)], ["Over KRW 1bn", gt("bb90",1e9)], ["Over KRW 10bn", gt("bb90",1e10)], ["Over KRW 100bn", gt("bb90",1e11)], ["Over 1% of market cap", function(r){ return r.bb90 > 0 && r.mcap && r.bb90 / r.mcap > 0.01; }], ["Over 3% of market cap", function(r){ return r.bb90 > 0 && r.mcap && r.bb90 / r.mcap > 0.03; }]]},
     {id:"cx", tab:"file", label:"Share Cancellation 90 Days", opts:[["Announced", eq("cx90",1)]]}
   ];
+
   var TABS = [["desc","Descriptive"],["fund","Fundamental"],["tech","Technical"],["file","Filings"],["all","All"]];
 
   // Signals, as on Finviz: a preset condition with its natural sort
@@ -279,8 +339,11 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     ["upgap", "Up Gaps", gt("gap",5), "gap", "desc"],
     ["dngap", "Down Gaps", lt("gap",-5), "gap", "asc"],
     ["cluster", "Insider Buying Cluster", gt("i30",2), "i30", "desc"],
-    ["netcash", "Buyback Announced", gt("bb90",0), "bb90", "desc"]
-  ];
+    ["netcash", "Buyback Announced", gt("bb90",0), "bb90", "desc"],
+    ["x50up", "Price Crossed SMA50 Above", eq("x50",1), "chg", "desc"],
+    ["golden", "Golden Cross (SMA50 above SMA200)", eq("x50_200",1), "chg", "desc"],
+    ["death", "Death Cross (SMA50 below SMA200)", eq("x50_200",-1), "chg", "asc"]
+  ].concat(PATTERNS.map(function(p){ return ["p_" + p[0], p[1], eq("pat", p[0]), "mcap", "desc"]; }));
 
   // Views: column sets follow Finviz Overview, Valuation, Financial, Ownership, Performance, Technical
   var C = {
@@ -290,15 +353,17 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     roa:["ROA"], roe:["ROE"], cur:["Curr R"], le:["Liab/Eq"], om:["Oper M"], nm:["Profit M"], sales:["Sales (KRW bn)"], op:["Op Inc (KRW bn)"], ni:["Net Inc (KRW bn)"], eq:["Equity (KRW bn)"], fs:["Basis","l"],
     shs:["Outstanding"], tsy:["Treasury"], hold:["Largest Holder"], i30:["Insiders 30D"], i90:["Insiders 90D"], ish90:["Shares Bought 90D"], funds:["Fund Holders (5%+)","l"], bb90:["Buyback 90D (KRW bn)"],
     avgvol:["Avg Volume"], relvol:["Rel Volume"], pw:["Perf Week"], pm:["Perf Month"], pq:["Perf Quart"], ph:["Perf Half"], py:["Perf Year"], pytd:["Perf YTD"], volw:["Volatility W"], volm:["Volatility M"],
-    beta:["Beta"], sma20:["SMA20"], sma50:["SMA50"], sma200:["SMA200"], hi52:["52W High"], lo52:["52W Low"], rsi:["RSI"], open_chg:["from Open"], gap:["Gap"]
+    beta:["Beta"], sma20:["SMA20"], sma50:["SMA50"], sma200:["SMA200"], hi52:["52W High"], lo52:["52W Low"], rsi:["RSI"], open_chg:["from Open"], gap:["Gap"],
+    hi20:["20D High"], lo20:["20D Low"], hi50:["50D High"], lo50:["50D Low"], atrp:["ATR %"], p3y:["Perf 3Y"], p5y:["Perf 5Y"], eps:["EPS FY"], epsg:["EPS Gr FY"],
+    sq:["Sales Q/Q"], oq:["Op Inc Q/Q"], nq:["Net Inc Q/Q"], dg1:["Div Gr 1Y"], dg2:["Div Gr 2Y"], pay:["Payout"], qr:["Quick R"], flt:["Float %"], pat:["Pattern","l"], cdl:["Candle","l"]
   };
   var VIEWS = [
     ["ov","Overview",["n","t","name","sec","ind","x","mcap_usd","pe","price","chg","vol"]],
-    ["val","Valuation",["n","t","mcap_usd","pe","ps","pb","dy","sg","nig","sg3","sg_ytd","opg_ytd","price","chg","vol"]],
-    ["fin","Financial",["n","t","mcap_usd","dy","roa","roe","cur","le","om","nm","sales","op","ni","eq","fs","price","chg","vol"]],
+    ["val","Valuation",["n","t","mcap_usd","pe","ps","pb","eps","epsg","sg","nig","sg3","sq","oq","sg_ytd","opg_ytd","price","chg","vol"]],
+    ["fin","Financial",["n","t","mcap_usd","dy","pay","dg1","roa","roe","cur","qr","le","om","nm","sales","op","ni","eq","price","chg","vol"]],
     ["own","Ownership",["n","t","mcap_usd","shs","tsy","hold","i30","i90","ish90","funds","bb90","avgvol","price","chg","vol"]],
-    ["perf","Performance",["n","t","pw","pm","pq","ph","py","pytd","volw","volm","avgvol","relvol","price","chg","vol"]],
-    ["tech","Technical",["n","t","beta","sma20","sma50","sma200","hi52","lo52","rsi","price","chg","open_chg","gap","vol"]],
+    ["perf","Performance",["n","t","pw","pm","pq","ph","py","pytd","p3y","p5y","volw","volm","avgvol","relvol","price","chg","vol"]],
+    ["tech","Technical",["n","t","beta","atrp","sma20","sma50","sma200","hi52","lo52","rsi","pat","cdl","price","chg","open_chg","gap","vol"]],
     ["custom","Custom",null], ["charts","Charts",null], ["tickers","Tickers",null], ["maps","Maps",null], ["stats","Stats",null]
   ];
   var CUSTOM_DEF = ["n","t","name","mcap_usd","pe","pb","dy","roe","pw","py","price","chg","vol"];
@@ -318,6 +383,11 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       case "sales": case "op": case "ni": case "eq": return krwbn(r[k]);
       case "bb90": return r.bb90 ? (r.bb90 < 1e10 ? f2(r.bb90 / 1e9) : krwbn(r.bb90)) : "-";
       case "i30": case "i90": return r[k] ? String(r[k]) : "-";
+      case "pat": return r.pat ? esc((PATTERNS.filter(function(p){ return p[0] === r.pat; })[0] || ["", r.pat])[1]) : "-";
+      case "cdl": return r.cdl ? esc((CANDLES.filter(function(p){ return p[0] === r.cdl; })[0] || ["", r.cdl])[1]) : "-";
+      case "hi20": case "lo20": case "hi50": case "lo50": case "p3y": case "p5y": case "epsg": case "sq": case "oq": case "nq": case "dg1": case "dg2": return pc(r[k]);
+      case "atrp": case "pay": case "flt": return pn(r[k]);
+      case "eps": return r.eps == null ? "-" : int(r.eps);
       case "funds": return r.funds && r.funds.length ? esc(r.funds.map(function(f){ return firm(f[0]) + " " + f[1].toFixed(2) + "%"; }).join(", ")) : "-";
       default: return r[k] == null ? "-" : f2(r[k]);
     }

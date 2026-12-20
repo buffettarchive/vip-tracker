@@ -89,6 +89,12 @@ def main():
         before = pg.text_content("#total")
         pg.select_option("#f-exch", index=1); pg.wait_for_timeout(400)
         check("screener: filter changes total", pg.text_content("#total") != before)
+        nf = count("#fgrid select")
+        check("screener: Finviz-level filter count", nf >= 60, f"{nf} filters")
+        bad = pg.evaluate("""() => { const out = []; for (const s of document.querySelectorAll('#fgrid select')) { const prev = s.value;
+            for (let i = 1; i < s.options.length; i++) { s.selectedIndex = i; try { s.dispatchEvent(new Event('change')); } catch (e) { out.push(s.id + ':' + e.message); } }
+            s.value = ''; s.dispatchEvent(new Event('change')); } return out; }""")
+        check("screener: every filter option runs", not bad and not errs, "; ".join((bad or errs)[:3]))
         pg.click("#res th[data-k=chg]"); pg.wait_for_timeout(300)
         check("screener: sort by change", "-chg" in pg.url or "o=chg" in pg.url, pg.url)
         for v in ["val", "fin", "own", "perf", "tech", "custom"]:

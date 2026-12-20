@@ -126,9 +126,12 @@ async function cachedJson(key, ttl, origin, ctx, make) {
   if (!body) {
     let data = null;
     try { data = await make(); } catch (e) { data = null; }
+    // 번역이 실패한 영문 결과나 빈 결과는 1분만 보관해 곧 다시 시도
+    const short = !data || data._retry;
+    if (data) delete data._retry;
     body = JSON.stringify(data || { items: [] });
     if (cache) {
-      const toCache = new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${data ? ttl : 300}` } });
+      const toCache = new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${short ? 60 : ttl}` } });
       ctx && ctx.waitUntil ? ctx.waitUntil(cache.put(cacheKey, toCache)) : await cache.put(cacheKey, toCache);
     }
   }
@@ -196,6 +199,7 @@ async function news(u, origin, ctx, env) {
       const tr = await translate(env, items.map(x => x.ko));
       if (tr) items.forEach((x, i) => { x.t = tr[i] || x.ko; });
       items.forEach(x => { x.tr = !!tr; });
+      if (!tr) { items.sort((a, b) => (b.d || 0) - (a.d || 0)); return { items, _retry: true }; }
     }
     items.sort((a, b) => (b.d || 0) - (a.d || 0));
     return { items };
@@ -220,7 +224,7 @@ async function analyst(u, origin, ctx, env) {
     if (out.tmean == null && !reps.length) return { reps: [], raw: res.raw };
     if (lang === "en" && reps.length) {
       const tr = await translate(env, reps.map(x => x.ko));
-      if (tr) reps.forEach((x, i) => { x.t = tr[i] || x.ko; });
+      if (tr) reps.forEach((x, i) => { x.t = tr[i] || x.ko; }); else out._retry = true;
     }
     return out;
   });
