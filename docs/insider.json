@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T16:29+09:00",
+  "updated_at": "2026-12-21T16:39+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261221000257",
+  "last_seen": "20261221000260",
   "done": [
     "20261218000053",
     "20261218000056",
@@ -55,6 +55,25 @@
     "20261221000257"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261221000260",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "아진전자부품",
+      "stock_code": "009320",
+      "market": "KOSPI",
+      "corp_code": "00111689",
+      "repror": "아진카인텍",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "283,999",
+      "total_cnt": "7,886,347",
+      "irds_rate": "0.58",
+      "hold_rate": "16.00",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000260&dcm_no=11715204",
+      "dcm_no": "11715204"
+    },
     {
       "rcept_no": "20261221000246",
       "rcept_dt": "2026-12-21",
