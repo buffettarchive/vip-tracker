@@ -147,6 +147,13 @@ def main():
         tot = pg.text_content("#total") or ""
         check("screener: Index filter KOSPI 200", "/ 19" in tot or "/ 20" in tot, tot)
 
+        # Charts workspace
+        open_("/charts.html", 3000)
+        check("charts: no script errors", not errs, "; ".join(errs[:2]))
+        check("charts: four panes with data", count(".pn") == 4 and pg.evaluate("[...document.querySelectorAll('.pn .lg')].filter(l => l.textContent.includes('O ')).length") >= 3)
+        pg.click("#lay button[data-l='6']"); pg.wait_for_timeout(1500)
+        check("charts: six-pane layout", count(".pn") == 6 and not errs)
+
         # Calendar
         for v, sel in [("earnings", "#days a"), ("dividends", "#days a"), ("economic", "table.ct.ec")]:
             open_("/calendar.html?v=" + v, 2000)
