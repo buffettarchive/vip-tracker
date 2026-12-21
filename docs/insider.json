@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T15:49+09:00",
+  "updated_at": "2026-12-21T16:14+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261221000206",
+  "last_seen": "20261221000232",
   "done": [
     "20261218000053",
     "20261218000056",
@@ -52,6 +52,44 @@
     "20261221000206"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261221000232",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "동방",
+      "stock_code": "004140",
+      "market": "KOSPI",
+      "corp_code": "00115287",
+      "repror": "김형곤",
+      "ofcps": "회장",
+      "rgist": "비등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "9,245",
+      "total_cnt": "9,344,969",
+      "irds_rate": "0.020",
+      "hold_rate": "19.480",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000232&dcm_no=11715098",
+      "dcm_no": "11715098"
+    },
+    {
+      "rcept_no": "20261221000225",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "KBG",
+      "stock_code": "318000",
+      "market": "KOSDAQ",
+      "corp_code": "00876166",
+      "repror": "부태웅",
+      "ofcps": "회장",
+      "rgist": "비등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "8,244",
+      "total_cnt": "2,085,622",
+      "irds_rate": "0.09",
+      "hold_rate": "23.86",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000225&dcm_no=11715076",
+      "dcm_no": "11715076"
+    },
     {
       "rcept_no": "20261221000197",
       "rcept_dt": "2026-12-21",
