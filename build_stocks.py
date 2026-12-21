@@ -525,6 +525,8 @@ def shell():
 GOV = {}
 XC = {}
 HELDBY = {}
+BIZ = {}
+BIZ_EN = {}
 IDXSET = {}
 LOGO = "https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{}.svg"
 REL_EN = {"본인": "Self", "최대주주 본인": "Largest shareholder", "최대주주본인": "Largest shareholder", "배우자": "Spouse", "자녀": "Child", "자": "Child", "子": "Child",
@@ -769,6 +771,21 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     yr = re.search(r"(20\d\d)", ((seg.get("basis") or {}).get("en") or ""))
     if seg.get("items") and yr:
         data["seg"] = {"year": yr.group(1), "items": [[x.get("en") or "", x.get("pct")] for x in seg["items"] if x.get("pct")]}
+    # 사업보고서 매출 표의 부문별, 지역별 매출: 표 합계가 같은 해 DART 손익계산서 매출액과 2% 안에서 맞을 때만
+    bz = BIZ.get(t) or {}
+    revs = {y["p"].replace("FY ", ""): (y.get("v") or {}).get("rev") for y in ((sd or {}).get("y") or [])}
+    for k in ("seg", "reg"):
+        b = bz.get(k) or {}
+        rev = revs.get(str(bz.get("fy")))
+        if not b.get("items") or not rev or not b.get("total") or abs(b["total"] / rev - 1) > 0.02:
+            continue
+        items = [[BIZ_EN.get(n) or (n if not re.search(r"[가-힣]", n) else None), v / b["total"] * 100] for n, v in b["items"] if v > 0]
+        if any(n is None for n, _ in items):
+            continue          # 영문 이름이 아직 없으면 싣지 않음 (다음 번역 뒤에)
+        items.sort(key=lambda x: -x[1])
+        if len(items) > 8:
+            items = items[:7] + [["Other", sum(x[1] for x in items[7:])]]
+        data["dseg" if k == "seg" else "dreg"] = {"year": str(bz["fy"]), "items": [[n, round(p, 3)] for n, p in items], "src": "DART business report"}
     ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": ko, "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/"}
     if tagline:
         ld["description"] = tagline
@@ -837,7 +854,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 </main>
 {FOOTER}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=6"></script>
+<script src="stock/stock.js?v=7"></script>
 </body>
 </html>
 """
@@ -888,6 +905,8 @@ def main():
     GOV.update(load(f"{CACHE}/gov.json", {}) or {})
     XC.update(load(f"{CACHE}/xcheck.json", {}) or {})
     HELDBY.update(load("docs/heldby.json", {}) or {})
+    BIZ.update(load(f"{CACHE}/biz_seg.json", {}) or {})
+    BIZ_EN.update(load(f"{CACHE}/biz_en.json", {}) or {})
     for k, v in (HELDBY.get("idx") or {}).items():
         IDXSET[k] = set(v)
     global KO2EN, CJ

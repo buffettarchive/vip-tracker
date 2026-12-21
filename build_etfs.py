@@ -254,7 +254,7 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
 </main>
 {footer}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=6"></script>
+<script src="stock/stock.js?v=7"></script>
 </body>
 </html>
 """

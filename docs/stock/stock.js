@@ -387,12 +387,16 @@
   function sankey(){
     var cv = $("skc"); if (!cv || !ST || !ST.y.length) return;
     var hd = document.querySelector("#sk .hd");
-    var prof = QD.seg || null;
+    // revenue breakdown: DART business report segments or regions (checked against reported revenue), else the profile's segment shares
+    var SRC = {seg: QD.dseg || QD.seg || null, reg: QD.dreg || null};
+    if (!SRC.seg && SRC.reg) SKM = "reg";
+    var prof = SRC[SKM];
     var years = ST.y.filter(function(p){ return p.v.rev && p.v.ni != null; });
     if (!years.length){ var c0 = canvas(cv); c0.g.fillStyle = "#676f85"; c0.g.font = FONT(400, 12); c0.g.fillText("Revenue and net income are not available yet.", 10, 20); return; }
     if (!hd.querySelector(".yrs")){
       var sel = $("sky"); if (sel) sel.parentNode.remove();
-      hd.insertAdjacentHTML("beforeend", '<div class="rt">' + (prof ? '<div class="seg"><p>Revenue by</p><button type="button" class="on" data-m="seg">Segment</button></div>' : '') + '<div class="seg yrs"><p>Fiscal Year</p>' + years.slice(0, 6).reverse().map(function(p, i, arr){ return '<button type="button" data-i="' + (arr.length - 1 - i) + '"' + (i === arr.length - 1 ? ' class="on"' : '') + '>' + p.p.replace("FY ", "") + '</button>'; }).join("") + '</div></div>');
+      hd.insertAdjacentHTML("beforeend", '<div class="rt">' + ((SRC.seg || SRC.reg) ? '<div class="seg skm"><p>Revenue by</p>' + (SRC.seg ? '<button type="button"' + (SKM === "seg" ? ' class="on"' : '') + ' data-m="seg">Segment</button>' : '') + (SRC.reg ? '<button type="button"' + (SKM === "reg" ? ' class="on"' : '') + ' data-m="reg">Regions</button>' : '') + '</div>' : '') + '<div class="seg yrs"><p>Fiscal Year</p>' + years.slice(0, 6).reverse().map(function(p, i, arr){ return '<button type="button" data-i="' + (arr.length - 1 - i) + '"' + (i === arr.length - 1 ? ' class="on"' : '') + '>' + p.p.replace("FY ", "") + '</button>'; }).join("") + '</div></div>');
+      [].forEach.call(hd.querySelectorAll(".skm button"), function(b){ b.onclick = function(){ SKM = b.getAttribute("data-m"); hd.querySelectorAll(".skm button").forEach(function(x){ x.classList.toggle("on", x === b); }); sankey(); }; });
       [].forEach.call(hd.querySelectorAll(".yrs button"), function(b){ b.onclick = function(){ SKY = +b.getAttribute("data-i"); hd.querySelectorAll(".yrs button").forEach(function(x){ x.classList.toggle("on", x === b); }); sankey(); }; });
     }
     var P = years[SKY] || years[0], v = P.v, yr = P.p.replace("FY ", "");
