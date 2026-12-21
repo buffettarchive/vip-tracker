@@ -27,11 +27,12 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           BIZ_BUDGET: '900'
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
       - name: 커밋 & 푸시
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add screener_cache/biz_seg.json screener_cache/biz_text.json screener_cache/biz_state.json
+          git add screener_cache/biz_en.json screener_cache/biz_seg.json screener_cache/biz_text.json screener_cache/biz_state.json
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "biz: segment revenue from annual reports"
             for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; git rebase --abort 2>/dev/null; sleep 9; done

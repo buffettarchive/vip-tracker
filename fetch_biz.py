@@ -145,6 +145,39 @@ def one(t, rep):
     return t, {"fy": int(fy.group(1)) if fy else int(d[:4]) - 1, "rcept": rno, "seg": seg, "reg": reg}, text
 
 
+REG_EN = {"수출": "Exports", "내수": "Domestic", "국내": "Domestic", "해외": "Overseas", "국외": "Overseas", "미국": "United States", "미주": "Americas", "북미": "North America", "남미": "South America",
+          "중국": "China", "일본": "Japan", "유럽": "Europe", "구주": "Europe", "아시아": "Asia", "동남아": "Southeast Asia", "중동": "Middle East", "아프리카": "Africa", "대만": "Taiwan",
+          "홍콩": "Hong Kong", "베트남": "Vietnam", "인도": "India", "인도네시아": "Indonesia", "영국": "United Kingdom", "독일": "Germany", "프랑스": "France", "러시아": "Russia",
+          "호주": "Australia", "캐나다": "Canada", "멕시코": "Mexico", "브라질": "Brazil", "태국": "Thailand", "싱가포르": "Singapore", "말레이시아": "Malaysia", "필리핀": "Philippines",
+          "한국": "Korea", "기타": "Other", "기타지역": "Other regions", "기타국가": "Other countries", "기타해외": "Other overseas", "중남미": "Latin America", "오세아니아": "Oceania",
+          "직수출": "Direct exports", "간접수출": "Indirect exports", "로컬": "Local", "튀르키예": "Turkey", "터키": "Turkey"}
+
+
+def translate(names, cache):
+    """부문, 지역 이름 영문화: 지역은 사전, 나머지는 DeepL (DEEPL_API_KEY가 있을 때, 결과는 cache에 저장)"""
+    key = os.environ.get("DEEPL_API_KEY", "")
+    todo = [n for n in dict.fromkeys(names) if n not in cache and re.search(r"[가-힣]", n)]
+    for n in list(todo):
+        k = re.sub(r"\s+", "", n)
+        if k in REG_EN:
+            cache[n] = REG_EN[k]; todo.remove(n)
+    if not key or not todo:
+        return
+    host = "https://api-free.deepl.com" if key.endswith(":fx") else "https://api.deepl.com"
+    for i in range(0, min(len(todo), 3000), 50):
+        chunk = todo[i:i + 50]
+        try:
+            r = S.post(host + "/v2/translate", headers={"Authorization": "DeepL-Auth-Key " + key},
+                       data=[("text", t) for t in chunk] + [("source_lang", "KO"), ("target_lang", "EN-US")], timeout=60)
+            if r.status_code != 200:
+                log("DeepL", r.status_code); return
+            for t, x in zip(chunk, r.json().get("translations", [])):
+                if x.get("text") and not re.search(r"[가-힣]", x["text"]):
+                    cache[t] = x["text"].replace("·", ", ").replace('"', "")
+        except Exception as e:
+            log("DeepL 오류", e); return
+
+
 def main():
     if not KEY:
         log("DART_API_KEY 없음"); return
@@ -169,6 +202,9 @@ def main():
                 segs.pop(t, None)
             if text:
                 texts[t] = text
+    en = load("screener_cache/biz_en.json", {})
+    translate([it[0] for v in segs.values() for k in ("seg", "reg") for it in ((v.get(k) or {}).get("items") or [])], en)
+    save("screener_cache/biz_en.json", en)
     save("screener_cache/biz_seg.json", segs)
     save("screener_cache/biz_text.json", texts)
     save("screener_cache/biz_state.json", st)
