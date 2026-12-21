@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T14:19+09:00",
+  "updated_at": "2026-12-21T14:29+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261221000112",
+  "last_seen": "20261221000124",
   "done": [
     "20261218000053",
     "20261218000056",
@@ -46,6 +46,44 @@
     "20261221000102"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261221000124",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "흥국",
+      "stock_code": "010240",
+      "market": "KOSDAQ",
+      "corp_code": "00167031",
+      "repror": "황동현",
+      "ofcps": "상무이사",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "2,000",
+      "total_cnt": "4,000",
+      "irds_rate": "0.01",
+      "hold_rate": "0.03",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000124&dcm_no=11714783",
+      "dcm_no": "11714783"
+    },
+    {
+      "rcept_no": "20261221000122",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "INVENI",
+      "stock_code": "015360",
+      "market": "KOSPI",
+      "corp_code": "00105101",
+      "repror": "구자은",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "2,236",
+      "total_cnt": "2,362,650",
+      "irds_rate": "0.01",
+      "hold_rate": "9.00",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000122&dcm_no=11714778",
+      "dcm_no": "11714778"
+    },
     {
       "rcept_no": "20261221000112",
       "rcept_dt": "2026-12-21",
