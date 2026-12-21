@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T12:04+09:00",
+  "updated_at": "2026-12-21T13:39+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261221000063",
+  "last_seen": "20261221000084",
   "done": [
     "20261218000053",
     "20261218000056",
@@ -45,6 +45,25 @@
     "20261221000048"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261221000084",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "NH투자증권",
+      "stock_code": "005940",
+      "market": "KOSPI",
+      "corp_code": "00120182",
+      "repror": "농협금융지주",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "570,000",
+      "total_cnt": "237,102,335",
+      "irds_rate": "0.15",
+      "hold_rate": "64.22",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000084&dcm_no=11714650",
+      "dcm_no": "11714650"
+    },
     {
       "rcept_no": "20261221000063",
       "rcept_dt": "2026-12-21",
