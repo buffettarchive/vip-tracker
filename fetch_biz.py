@@ -116,15 +116,28 @@ def section(x, *keys):
     return ""
 
 
-def best(tbls):
-    """여러 매출 표에서 부문 보기와 지역 보기를 하나씩: 항목 수가 2~15개이고 합계가 가장 큰 표의 가장 최근 기간"""
+def pick_period(periods, fy):
+    """사업연도 열: 머리글에 그 해(2025)나 '당기'가 있는 열, 없으면 '제N기'의 N이 가장 큰 열, 그것도 없으면 첫 열"""
+    for i, p in enumerate(periods):
+        if str(fy) in p and not re.search(r"전기|전전기", p):
+            return i
+    for i, p in enumerate(periods):
+        if "당기" in p:
+            return i
+    nums = [(int(m.group(1)), i) for i, p in enumerate(periods) for m in [re.search(r"제\s*(\d+)\s*기", p)] if m]
+    return max(nums)[1] if nums else 0
+
+
+def best(tbls, fy):
+    """여러 매출 표에서 부문 보기와 지역 보기를 하나씩: 항목 수가 2~15개이고 합계가 가장 큰 표의 사업연도 열"""
     seg = reg = None
     for t in tbls:
+        i = pick_period(t["periods"], fy)
         for kind, items in bizlib.views(t):
             if not 2 <= len(items) <= 15:
                 continue
-            tot = t["total"][0]
-            cand = {"total": tot, "period": t["periods"][0], "items": [[k, v[0]] for k, v, _ in items if v[0]]}
+            tot = t["total"][i]
+            cand = {"total": tot, "period": t["periods"][i], "items": [[k, v[i]] for k, v, _ in items if v[i]]}
             if kind == "seg" and (seg is None or tot > seg["total"]):
                 seg = cand
             if kind == "reg" and (reg is None or tot > reg["total"]):
@@ -139,10 +152,11 @@ def one(t, rep):
         return t, None, None
     sec = section(x, "매출및수주", "매출에관한사항", "매출현황") + section(x, "주요제품및서비스", "주요제품", "주요상품")
     tbls = bizlib.tables(sec) if sec else []
-    seg, reg = best(tbls)
-    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", section(x, "사업의개요")))[:2500].strip()
     fy = re.search(r"\((20\d{2})\.\d{2}\)", nm)
-    return t, {"fy": int(fy.group(1)) if fy else int(d[:4]) - 1, "rcept": rno, "seg": seg, "reg": reg}, text
+    fy = int(fy.group(1)) if fy else int(d[:4]) - 1
+    seg, reg = best(tbls, fy)
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", section(x, "사업의개요")))[:2500].strip()
+    return t, {"fy": fy, "rcept": rno, "seg": seg, "reg": reg, "v": 2}, text
 
 
 REG_EN = {"수출": "Exports", "내수": "Domestic", "국내": "Domestic", "해외": "Overseas", "국외": "Overseas", "미국": "United States", "미주": "Americas", "북미": "North America", "남미": "South America",
@@ -186,7 +200,8 @@ def main():
     texts = load("screener_cache/biz_text.json", {})
     reps = annual_reports()
     log(f"사업보고서 {len(reps)}건, 목록 호출 {CALLS[0]}건")
-    todo = [(t, r) for t, r in sorted(reps.items(), key=lambda kv: kv[1][1], reverse=True) if st.get(t) != r[1]]
+    # 새 보고서, 그리고 예전 규칙(v1)으로 읽은 보고서
+    todo = [(t, r) for t, r in sorted(reps.items(), key=lambda kv: kv[1][1], reverse=True) if st.get(t) != r[1] or (t in segs and segs[t].get("v") != 2)]
     todo = todo[:max(0, BUDGET - CALLS[0])]
     log(f"새로 읽을 보고서 {len(todo)}건")
     n_seg = n_reg = 0

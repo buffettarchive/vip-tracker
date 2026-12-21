@@ -812,7 +812,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     for k in ("seg", "reg"):
         b = bz.get(k) or {}
         rev = revs.get(str(bz.get("fy")))
-        if not b.get("items") or not rev or not b.get("total") or abs(b["total"] / rev - 1) > 0.02:
+        # 표의 단위가 본문에 없어 잘못 읽힌 경우도 있으므로 1, 천, 백만, 억 배 중 하나로 매출액과 맞으면 채택 (비율만 쓰므로 단위는 결과에 영향 없음)
+        if not b.get("items") or not rev or not b.get("total") or not any(abs(b["total"] * f / rev - 1) <= 0.02 for f in (1, 1e3, 1e6, 1e8)):
             continue
         items = [[BIZ_EN.get(n) or (n if not re.search(r"[가-힣]", n) else None), v / b["total"] * 100] for n, v in b["items"] if v > 0]
         if any(n is None for n, _ in items):
