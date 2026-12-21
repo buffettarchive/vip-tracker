@@ -1,6 +1,7 @@
 # 성장 업무 기록
 
 판정 기준: 한국 제외, 참여 세션만, 데이터센터 도시와 (not set) 도시 제외. facebook.com, m.facebook.com 유입으로 Springfield, Fort Worth, Lulea, Prineville, Forest City에서 6~14초 머문 세션은 링크 미리보기 봇으로 보고 제외. Groningen도 데이터센터 의심으로 제외.
+2026-12-21 사용자 지시: 7일 합계가 아니라 1일 단위로 기록하고 전일과 비교. 28일은 참고만.
 날짜 구간은 GA4는 어제까지, Search Console은 화면에 나온 마지막 날짜까지.
 
 ## 2026-12-21
@@ -14,3 +15,4 @@
 - 제안(미실행): 1) 종목 페이지 title에 거래소 표기 KOSPI:005930 넣기 2) 옛 주소 dashboard.html, guru.html의 noindex 제거 3) 종목 페이지에 실적과 애널리스트 요약 문장 넣기.
 - 장애 수정: 스크리너 시세 갱신(price)이 09:44에 KeyError 'pc'로 멈춤. 재무 지표가 없는 종목에서 빈 값으로 두도록 build_screener.py 한 줄 수정.
 - 색인된 페이지 예시 10개는 모두 /stock/ 페이지이며 최종 크롤링 12/19. /stock/만의 색인 수는 화면에 따로 나오지 않아 미확인.
+- 다음 실행(12/22)의 직접 개선 1건: 위 제안 2) 옛 주소 dashboard.html, guru.html(ko, en 폴더 포함)의 noindex 제거. 사용자에게 다른 말씀이 없으면 적용하겠다고 보고함.
