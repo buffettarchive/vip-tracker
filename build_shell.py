@@ -54,7 +54,7 @@ def top(page, ko, self_url=None):
     en_href = self_url or other or "./"
     ko_href = "ko/" + other
     ph = "종목 코드, 회사명, 영문명 검색" if ko else "Search ticker, company or Korean name"
-    return f'''<script src="/ks-config.js?v=1"></script>
+    return f'''<script src="/ks-config.js?v=2"></script>
 <script src="/auth.js?v=1" defer></script>
 <script src="/ads.js?v=2"></script>
 <div class="ad adtop" data-ad="leader" hidden></div>

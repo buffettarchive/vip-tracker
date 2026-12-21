@@ -6,7 +6,7 @@
   function put(k, v){ try { localStorage.setItem(KEYS[k], JSON.stringify(v)); return true; } catch(e){ return false; } }
   // Plan limits, as on the pricing page. Only enforced once Elite can actually be bought.
   function elite(){ return !!(window.KS_AUTH && window.KS_AUTH.elite && window.KS_AUTH.elite()); }
-  function selling(){ var c = window.KS_CFG || {}; return !!(c.paddleToken && c.api); }
+  function selling(){ var c = window.KS_CFG || {}; return !!(c.paddleToken && c.api && c.paddleEnv === "production"); }
   function limits(){ var e = elite() || !selling(); return {lists: e ? 20 : 1, items: e ? 100 : 10}; }
   var Q = null, QP = null;
   function quotes(){

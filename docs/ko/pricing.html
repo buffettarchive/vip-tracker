@@ -35,7 +35,7 @@
 </head>
 <body>
 <!--fv:top-->
-<script src="/ks-config.js?v=1"></script>
+<script src="/ks-config.js?v=2"></script>
 <script src="/auth.js?v=1" defer></script>
 <script src="/ads.js?v=2"></script>
 <div class="ad adtop" data-ad="leader" hidden></div>
@@ -163,7 +163,8 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
   }
   [].forEach.call(document.querySelectorAll(".tg button"), function(b){ b.onclick = function(){ per = b.getAttribute("data-p"); [].forEach.call(document.querySelectorAll(".tg button"), function(x){ x.classList.toggle("on", x === b); }); price(); }; });
   price();
-  var ready = !!(C.paddleToken && C.priceMonthly && C.priceYearly && C.api && C.google), paddleP = null;
+  // sandbox (test) checkout only for the owner's browser (?internal=1); everyone else sees it once the live account is on
+  var ready = !!(C.paddleToken && C.priceMonthly && C.priceYearly && C.api && C.google) && (C.paddleEnv === "production" || !!window.KS_INTERNAL), paddleP = null;
   function paddle(){
     if (paddleP) return paddleP;
     paddleP = new Promise(function(ok, no){ var s = document.createElement("script"); s.src = "https://cdn.paddle.com/paddle/v2/paddle.js"; s.onload = function(){ if (C.paddleEnv === "sandbox") Paddle.Environment.set("sandbox"); Paddle.Initialize({token: C.paddleToken, eventCallback: function(e){ if (e.name === "checkout.completed"){ $("#msg").textContent = T("Thank you. Elite turns on within a minute.", "감사합니다. 1분 안에 Elite가 켜집니다."); setTimeout(function(){ location.href = "account.html?welcome=1"; }, 2500); } }}); ok(); }; s.onerror = no; document.head.appendChild(s); });

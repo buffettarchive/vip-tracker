@@ -5,14 +5,15 @@
      paddleEnv     "sandbox" while testing, "production" after Paddle approves the account
      paddleToken   Paddle client-side token (test_... or live_...)
      priceMonthly  Paddle price id for USD 19 a month (pri_...)
-     priceYearly   Paddle price id for USD 190 a year (pri_...) */
+     priceYearly   Paddle price id for USD 190 a year (pri_...)
+   While paddleEnv is "sandbox", checkout opens only for the owner's browser (?internal=1), and free-plan limits are not enforced. */
 window.KS_CFG = {
-  api: "",
-  google: "",
+  api: "https://ks-api.harold08.workers.dev",
+  google: "170256044884-lp3lghgnc39njqu95sdmlmtadet4dpov.apps.googleusercontent.com",
   paddleEnv: "sandbox",
-  paddleToken: "",
-  priceMonthly: "",
-  priceYearly: "",
+  paddleToken: "test_9da6472feab993a7da214e86f80",
+  priceMonthly: "pri_01maav2fp4jayfbr6p29rzdxjd",
+  priceYearly: "pri_01maav3qvcy5apvjtb7wwgwfz1",
   monthly: 19,
   yearly: 190
 };
