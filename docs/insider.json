@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T14:59+09:00",
+  "updated_at": "2026-12-21T15:10+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261221000152",
+  "last_seen": "20261221000165",
   "done": [
     "20261218000053",
     "20261218000056",
@@ -46,9 +46,44 @@
     "20261221000102",
     "20261221000138",
     "20261221000148",
-    "20261221000152"
+    "20261221000152",
+    "20261221000165"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261221000162",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "하나금융지주",
+      "stock_code": "086790",
+      "market": "KOSPI",
+      "corp_code": "00547583",
+      "repror": "강재신",
+      "ofcps": "상무",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "300",
+      "total_cnt": "1,500",
+      "irds_rate": "0.00",
+      "hold_rate": "0.00",
+      "method": "장내매수"
+    },
+    {
+      "rcept_no": "20261221000160",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "온길 넥스트",
+      "stock_code": "309930",
+      "market": "KOSDAQ",
+      "corp_code": "01335453",
+      "repror": "조이웍스",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "96,546",
+      "total_cnt": "4,779,491",
+      "irds_rate": "0.50",
+      "hold_rate": "24.82",
+      "method": "장외매수"
+    },
     {
       "rcept_no": "20261221000144",
       "rcept_dt": "2026-12-21",
