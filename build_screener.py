@@ -1172,7 +1172,7 @@ def main():
             for k in ("mcap", "mcap_usd", "pe", "ps", "pb"):
                 row[k] = None
             suspect += 1
-        out_rows.append([rnd(row[k]) if isinstance(row[k], float) else row[k] for k in FIELDS])
+        out_rows.append([rnd(row[k]) if isinstance(row.get(k), float) else row.get(k) for k in FIELDS])   # metrics는 값이 없는 항목을 빼고 돌려줌
         GSRC.append((c, row["sec"], row["ind"], row.get("mcap")))
 
     # 최근 보고서 이름 (가장 많은 회사가 쓰는 것)

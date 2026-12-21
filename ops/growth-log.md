@@ -12,3 +12,5 @@
 - 벤치마크: Finviz AAPL 종목 페이지(title은 AAPL - Apple Inc Stock Price and Quote, Rating Change 칸은 Hold → Buy처럼 전부 영문), StockAnalysis 005930(title은 Samsung Electronics (KRX:005930) Stock Price & Overview, 실적과 애널리스트를 문장으로 요약).
 - 한 일: 종목 페이지의 한글 투자의견(없음, 투자의견없음)을 Not Rated로, 대표자 이름에 직함이 섞여 로마자로 적히던 오류를 이름만 남기도록 수정 (build_stocks.py의 rating_en, ceo_names).
 - 제안(미실행): 1) 종목 페이지 title에 거래소 표기 KOSPI:005930 넣기 2) 옛 주소 dashboard.html, guru.html의 noindex 제거 3) 종목 페이지에 실적과 애널리스트 요약 문장 넣기.
+- 장애 수정: 스크리너 시세 갱신(price)이 09:44에 KeyError 'pc'로 멈춤. 재무 지표가 없는 종목에서 빈 값으로 두도록 build_screener.py 한 줄 수정.
+- 색인된 페이지 예시 10개는 모두 /stock/ 페이지이며 최종 크롤링 12/19. /stock/만의 색인 수는 화면에 따로 나오지 않아 미확인.
