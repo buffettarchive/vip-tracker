@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T13:39+09:00",
+  "updated_at": "2026-12-21T13:49+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261221000084",
+  "last_seen": "20261221000087",
   "done": [
     "20261218000053",
     "20261218000056",
@@ -45,6 +45,25 @@
     "20261221000048"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261221000087",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "힘스",
+      "stock_code": "238490",
+      "market": "KOSDAQ",
+      "corp_code": "00556712",
+      "repror": "김주환",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "1,200",
+      "total_cnt": "1,246,400",
+      "irds_rate": "0.01",
+      "hold_rate": "11.02",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000087&dcm_no=11714674",
+      "dcm_no": "11714674"
+    },
     {
       "rcept_no": "20261221000084",
       "rcept_dt": "2026-12-21",
