@@ -56,8 +56,10 @@ ORG_EN = {"키움증권":"Kiwoom Securities","미래에셋증권":"Mirae Asset S
     "DB금융투자":"DB Financial Investment","DB증권":"DB Securities","IBK투자증권":"IBK Securities","한화투자증권":"Hanwha Investment & Securities","SK증권":"SK Securities","현대차증권":"Hyundai Motor Securities",
     "신영증권":"Shinyoung Securities","BNK투자증권":"BNK Securities","상상인증권":"Sangsangin Securities","부국증권":"Bookook Securities","다올투자증권":"Daol Investment & Securities",
     "케이프투자증권":"Cape Investment & Securities","iM증권":"iM Securities","한양증권":"Hanyang Securities","리딩투자증권":"Leading Investment & Securities","흥국증권":"Heungkuk Securities",
-    "DS투자증권":"DS Investment & Securities","한국IR협의회":"Korea IR Service","나이스디앤비":"NICE D&B","한국기업데이터":"Korea Enterprise Data","IBK기업은행":"IBK","NH농협":"NH"}
-RATING_EN = {"매수":"Buy","적극매수":"Strong Buy","강력매수":"Strong Buy","중립":"Hold","보유":"Hold","매도":"Sell","비중확대":"Overweight","비중축소":"Underweight","시장수익률":"Market Perform","Trading Buy":"Trading Buy"}
+    "DS투자증권":"DS Investment & Securities","한국IR협의회":"Korea IR Service","나이스디앤비":"NICE D&B","한국기업데이터":"Korea Enterprise Data","IBK기업은행":"IBK","NH농협":"NH","NICE평가정보":"NICE Information Service"}
+RATING_EN = {"매수":"Buy","적극매수":"Strong Buy","강력매수":"Strong Buy","중립":"Hold","보유":"Hold","매도":"Sell","비중확대":"Overweight","비중축소":"Underweight","시장수익률":"Market Perform","Trading Buy":"Trading Buy",
+             "없음":"Not Rated","투자의견없음":"Not Rated","nr":"Not Rated","NR":"Not Rated","N/A":"Not Rated",
+             "MarketPerform":"Market Perform","marketperform":"Market Perform","OutPerform":"Outperform","UnderPerform":"Underperform","StrongBuy":"Strong Buy"}
 
 
 def filer_en(who):
@@ -576,6 +578,39 @@ def who_en(x):
     return KO2EN[best] if best else (roman_entity(x) if "roman_entity" in globals() else x)
 
 
+CEO_TITLE = re.compile(r"(?:\d+\s*인\s*)?(?:(?:각자|공동|단독)\s*)?(?:대표\s*집행\s*임원|대표\s*이사|대표(?=\s|$|,))(?:\s*(?:부회장|회장|사장)(?=\s|$|,))?")
+
+
+def ceo_names(raw):
+    """DART 대표자 칸(이름과 직함이 섞인 글)에서 이름만 영문으로. 하나라도 영문 이름을 정할 수 없으면 빈 목록"""
+    if re.search(r"직무대행|권한대행|관재인|관리인|청산인", raw or ""):
+        return []
+    x = re.sub(r"\(([^()]*)\)", lambda m: "=" + m[1].strip() + "=" if re.search(r"[A-Za-z]{2}", m[1]) and not re.search(r"[가-힣]", m[1]) else ",", raw or "")
+    out = []
+    for p in re.split(r"[,/·]|(?<=[가-힣])\.", CEO_TITLE.sub(",", x)):
+        p = p.strip(" -:")
+        if not p:
+            continue
+        m = re.search(r"=([^=]+)=", p)
+        if m:                                       # 괄호 안에 영문 이름이 함께 적힌 경우 그대로
+            out.append(m[1])
+            continue
+        k = re.sub(r"\s+", "", p)
+        if not re.search(r"[가-힣]", p):
+            out.append(re.sub(r"\s+", " ", p))
+        elif EN.get("names", {}).get(p) or re.fullmatch(r"[가-힣]{2,4}", k):
+            out.append(who_en(p if EN.get("names", {}).get(p) else k))
+        elif k.replace("(주)", "").replace("주식회사", "").endswith(("운용", "신탁", "투자자문")):
+            if " " not in who_en(k):                # 회사 영문명을 모르면 소리 나는 대로 적지 않음
+                return []
+            out.append(who_en(k))
+        elif all(re.fullmatch(r"[가-힣]{3}", w) for w in p.split()):      # 이름 둘을 빈칸으로만 나눈 경우
+            out += [who_en(w) for w in p.split()]
+        else:
+            return []
+    return out
+
+
 def gov_html(c, r):
     """지배구조 섹션: 최대주주와 특수관계인, 임원, 소액주주, 타법인 출자 (DART 정기보고서)"""
     g = GOV.get(c) or {}
@@ -734,7 +769,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         for h in cs["hist"][:20]:
             kind = {"up": "up", "down": "dn", "init": "nt"}.get(h["act"], "")
             act = {"up": '<span class="lbl up">Upgrade</span>', "down": '<span class="lbl dn">Downgrade</span>', "init": '<span class="lbl nt">Initiated</span>'}.get(h["act"], '<span class="lbl nt">Reiterated</span>')
-            rc = (esc(rating_en(h["po"])) + " &rarr; " if h.get("po") and h["po"] != h["o"] else "") + esc(rating_en(h["o"]))
+            rc = (esc(rating_en(h["po"])) + " &rarr; " if h.get("po") and rating_en(h["po"]) != rating_en(h["o"]) else "") + esc(rating_en(h["o"]))
             pt = (f'&#8361;{h["pp"]:,} &rarr; &#8361;{h["p"]:,}' if (h.get("pp") and h.get("p") and h["pp"] != h["p"]) else (f'&#8361;{h["p"]:,}' if h.get("p") else ""))
             org = org_en(h["b"])
             ti = h.get("en") or h.get("ti") or ""
@@ -793,8 +828,9 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     if not prof_block:
         prof_block = f'<div class="bp"><p class="prof-empty">A business profile for {esc(name)} is being prepared from its DART filings.</p></div>'
     facts = [("Company", f'{esc(name)} <span lang="ko">{esc(ko)}</span>'), ("Listing", f"{r['x']}: {t}"), ("Industry", esc(", ".join(x for x in (r["sec"], r["ind"]) if x)))]
-    if (ifo or {}).get("ceo"):
-        facts.append(("Chief executive", esc(", ".join(who_en(p) for p in re.split(r"[,/·\s]+", ifo["ceo"]) if p.strip()))))
+    ceos = ceo_names((ifo or {}).get("ceo"))
+    if ceos:
+        facts.append(("Chief executive", esc(", ".join(ceos))))
     if re.fullmatch(r"\d{8}", est):
         facts.append(("Founded", date_en(est)))
     if hm and re.match(r"https?://[\w.-]+", hm):
