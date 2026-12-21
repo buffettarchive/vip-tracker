@@ -156,6 +156,7 @@ table.mk td{height:21px}
     <a class="nl on" href="./">Home</a>
     <a class="nl" href="screener.html">Stock Screener</a>
     <a class="nl" href="etf.html">ETF Screener</a>
+    <a class="nl" href="vip.html">VIP Screener</a>
     <a class="nl" href="map.html">Maps</a>
     <a class="nl" href="charts.html">Charts</a>
     <a class="nl" href="news.html">News</a>
@@ -225,7 +226,7 @@ table.mk td{height:21px}
 
 <!--fv:foot-->
 <footer class="fv-foot">
-  <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="privacy.html">Privacy</a></div>
+  <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="vip.html">VIP Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="privacy.html">Privacy</a></div>
   <p>Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
@@ -354,8 +355,7 @@ table.mk td{height:21px}
     unusual:["Unusual Volume","이상 거래량",function(r){ return r.relvol > 2; },function(a,b){ return b.relvol - a.relvol; }],
     volatile:["Most Volatile","변동성 상위",function(r){ return r.volw != null; },function(a,b){ return b.volw - a.volw; }],
     active:["Most Active","거래량 상위",function(r){ return r.vol > 0; },function(a,b){ return b.vol - a.vol; }],
-    buyback:["Share Buyback","자사주 매입",function(r){ return r.bb90 > 0; },function(a,b){ return (b.bb90 / (b.mcap || 1)) - (a.bb90 / (a.mcap || 1)); }],
-    cluster:["Insider Buying","내부자 매수",function(r){ return r.i30 > 0; },function(a,b){ return b.i30 - a.i30 || b.chg - a.chg; }],
+    ibuy:["Insider Buying","내부자 매수",function(r){ return r.i30 > 0; },function(a,b){ return b.i30 - a.i30 || b.chg - a.chg; }],
     isell:["Insider Selling","내부자 매도",function(r){ return r.is30 > 0; },function(a,b){ return b.is30 - a.is30 || a.chg - b.chg; }],
     upg:["Upgrades","투자의견 상향",function(r){ return r.anu > 0; },function(a,b){ return b.anu - a.anu; }],
     dng:["Downgrades","투자의견 하향",function(r){ return r.and > 0; },function(a,b){ return b.and - a.and; }]
@@ -592,8 +592,8 @@ table.mk td{height:21px}
       stat(a200, b200, T("Above", "상회"), T("Below", "하회"), "SMA200", T("Stocks above and below their 200 day moving average", "200일 이동평균 상회, 하회 종목"));
     marketP.then(function(M){ sentiment(rows, M); });
     // Same 19 rows as finviz.com: Upgrades, Downgrades and Insider Selling pass their row on when there is nothing to show
-    sigTable("sigL", rows, [["gain", 7], ["high", 4], ["ob", 2], ["unusual", 4], ["upg", 1, 1], ["cluster", 1]]);
-    sigTable("sigR", rows, [["lose", 7], ["low", 4], ["os", 2], ["volatile", 2], ["active", 2], ["dng", 1, 1], ["isell", 1, 1], ["buyback", 0]], true);
+    sigTable("sigL", rows, [["gain", 7], ["high", 4], ["ob", 2], ["unusual", 4], ["upg", 1, 1], ["ibuy", 1]]);
+    sigTable("sigR", rows, [["lose", 7], ["low", 4], ["os", 2], ["volatile", 2], ["active", 2], ["dng", 1, 1], ["isell", 1]], true);
     patTable("patL", rows, PATL); patTable("patR", rows, PATR);
     majorNews(rows); recent(rows);
     var ks = rows.filter(function(r){ return r.x === "KOSPI" && r.mcap; }).sort(function(a, b){ return b.mcap - a.mcap; }).slice(0, 300);

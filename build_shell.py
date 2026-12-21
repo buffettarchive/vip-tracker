@@ -10,8 +10,8 @@ build_shell.py - 모든 페이지에 Finviz식 머리말(로고, 검색창, 메�
 """
 import os, re
 
-PAGES = ["index.html", "screener.html", "etf.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "terms.html", "refund.html", "pricing.html", "account.html", "calendar.html", "watchlist.html", "portfolio.html", "charts.html"]
-NAV = [("index.html", "./", "Home", "홈"), ("screener.html", "screener.html", "Stock Screener", "주식 스크리너"), ("etf.html", "etf.html", "ETF Screener", "ETF 스크리너"),
+PAGES = ["index.html", "screener.html", "etf.html", "vip.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "terms.html", "refund.html", "pricing.html", "account.html", "calendar.html", "watchlist.html", "portfolio.html", "charts.html"]
+NAV = [("index.html", "./", "Home", "홈"), ("screener.html", "screener.html", "Stock Screener", "주식 스크리너"), ("etf.html", "etf.html", "ETF Screener", "ETF 스크리너"), ("vip.html", "vip.html", "VIP Screener", "VIP 스크리너"),
        ("map.html", "map.html", "Maps", "지도"), ("charts.html", "charts.html", "Charts", "차트"), ("news.html", "news.html", "News", "뉴스"), ("groups.html", "groups.html", "Groups", "업종"),
        ("insider.html", "insider.html", "Insider", "내부자"), ("watchlist.html", "watchlist.html", "Watchlist", "관심종목"), ("portfolio.html", "portfolio.html", "Portfolio", "포트폴리오"), ("calendar.html", "calendar.html", "Calendar", "일정")]
 
@@ -23,6 +23,8 @@ KO_META = {
                       "코스피와 코스닥 전 종목을 시가총액, 밸류에이션, 재무, 기술적 지표, 내부자 매수로 걸러 봅니다."),
     "etf.html": ("한국 ETF 스크리너 | koreanstocks",
                  "국내 상장 ETF 전 종목을 운용사, 총보수, 순자산, 자금 유입, 수익률, 기술적 지표로 걸러 봅니다."),
+    "vip.html": ("VIP 스크리너: 한국 시장 전용 필터 | koreanstocks",
+                 "내부자 매수, 자사주 매입과 소각, 5% 이상 운용사 보유, 외국인 지분과 순매수 등 한국 공시와 수급으로 종목을 걸러 봅니다."),
     "map.html": ("한국 주식 시장 지도 | koreanstocks",
                  "코스피와 코스닥 종목을 업종별로 묶어 시가총액 크기와 등락률 색으로 보여주는 지도입니다."),
     "groups.html": ("업종별 수익률 | koreanstocks",
@@ -143,9 +145,27 @@ def make_etf():
     open("docs/etf.html", "w", encoding="utf-8").write("<!-- 자동 생성 파일입니다. 수정은 screener.html에서 하고 build_shell.py를 실행하세요 -->\n" + html.split("\n", 1)[1] if html.startswith("<!--") else "<!-- 자동 생성 파일입니다. 수정은 screener.html에서 하고 build_shell.py를 실행하세요 -->\n" + html)
 
 
+def make_vip():
+    """VIP 스크리너: 주식 스크리너(Finviz와 같음)에 한국 전용 필터, 신호, 보기를 더한 화면. screener.html을 복제해 표시만 바꿈"""
+    html = open("docs/screener.html", encoding="utf-8").read()
+    t = "Korean Stock VIP Screener - Insider Buying, Buybacks, Fund Stakes | koreanstocks"
+    d = "Screen Korean stocks with filters built on Korean filings and flows: insider buying clusters, buybacks and share cancellations, 5% fund stakes, treasury shares and foreign buying."
+    html = re.sub(r"<title>.*?</title>", f"<title>{t}</title>", html, count=1, flags=re.S)
+    html = re.sub(r'<meta name="description" content="[^"]*" />', f'<meta name="description" content="{d}" />', html, count=1)
+    html = re.sub(r'<meta property="og:title" content="[^"]*" />', '<meta property="og:title" content="Korean Stock VIP Screener | koreanstocks" />', html, count=1)
+    html = re.sub(r'<meta property="og:description" content="[^"]*" />', '<meta property="og:description" content="Korean filings and flows as stock screener filters." />', html, count=1)
+    html = html.replace("koreanstocks.net/screener.html", "koreanstocks.net/vip.html").replace("koreanstocks.net/ko/screener.html", "koreanstocks.net/ko/vip.html")
+    html = html.replace('<base href="/" />', '<base href="/" />\n<script>window.KS_VIP = 1;</script>', 1)
+    html = re.sub(r'<h1([^>]*)>[^<]*</h1>', r'<h1\1>Korean stock VIP screener</h1>', html, count=1)
+    if html.startswith("<!--"):
+        html = html.split("\n", 1)[1]
+    open("docs/vip.html", "w", encoding="utf-8").write("<!-- 자동 생성 파일입니다. 수정은 screener.html에서 하고 build_shell.py를 실행하세요 -->\n" + html)
+
+
 def main():
     os.makedirs("docs/ko", exist_ok=True)
     make_etf()
+    make_vip()
     for p in PAGES:
         src = f"docs/{p}"
         if not os.path.exists(src):

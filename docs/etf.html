@@ -158,6 +158,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     <a class="nl" href="./">Home</a>
     <a class="nl" href="screener.html">Stock Screener</a>
     <a class="nl on" href="etf.html">ETF Screener</a>
+    <a class="nl" href="vip.html">VIP Screener</a>
     <a class="nl" href="map.html">Maps</a>
     <a class="nl" href="charts.html">Charts</a>
     <a class="nl" href="news.html">News</a>
@@ -216,7 +217,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 
 <!--fv:foot-->
 <footer class="fv-foot">
-  <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="privacy.html">Privacy</a></div>
+  <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="vip.html">VIP Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="privacy.html">Privacy</a></div>
   <p>Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
@@ -289,7 +290,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     return o;
   }
   function upDown(k, steps){ var o = [["Up", gt(k,0)]]; steps.forEach(function(x){ o.push(["Up " + x + "%", gt(k,x)]); }); o.push(["Down", lt(k,0)]); steps.forEach(function(x){ o.push(["Down " + x + "%", lt(k,-x)]); }); return o; }
-  var PATTERNS = [["hsr","Horizontal S/R"],["tlres","TL Resistance"],["tlsup","TL Support"],["wedgeup","Wedge Up"],["wedgedn","Wedge Down"],["triasc","Triangle Ascending"],["tridesc","Triangle Descending"],["wedge","Wedge"],["chup","Channel Up"],["channel","Channel"],["chdn","Channel Down"],["dtop","Double Top"],["dbot","Double Bottom"],["mtop","Multiple Top"],["mbot","Multiple Bottom"],["hs","Head & Shoulders"],["hs_inv","Head & Shoulders Inverse"]];
+  var PATTERNS = [["hsr","Horizontal S/R"],["tlres","TL Resistance"],["tlsup","TL Support"],["wedgeup","Wedge Up"],["wedgedn","Wedge Down"],["triasc","Triangle Ascending"],["tridesc","Triangle Descending"],["wedge","Wedge"],["chup","Channel Up"],["chdn","Channel Down"],["channel","Channel"],["dtop","Double Top"],["dbot","Double Bottom"],["mtop","Multiple Top"],["mbot","Multiple Bottom"],["hs","Head & Shoulders"],["hs_inv","Head & Shoulders Inverse"]];
   var CANDLES = [["long_lower","Long Lower Shadow"],["long_upper","Long Upper Shadow"],["hammer","Hammer"],["inv_hammer","Inverted Hammer"],["hanging","Hanging Man"],["spin_white","Spinning Top White"],["spin_black","Spinning Top Black"],["doji","Doji"],["doji_dragon","Dragonfly Doji"],["doji_grave","Gravestone Doji"],["maru_white","Marubozu White"],["maru_black","Marubozu Black"],["eng_bull","Bullish Engulfing"],["eng_bear","Bearish Engulfing"]];
   var M = 1e6, B = 1e9;
   // Filter definitions: same keys, tab, order, labels and option lists as finviz.com/screener (December 2026).
@@ -373,15 +374,17 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     {id:"fa_payoutratio", tab:"fund", label:"Payout Ratio", opts:[["None (0%)", function(r){ return r.pay === 0 || (r.pay == null && !r.dy); }], ["Positive (>0%)", gt("pay",0)], ["Low (<20%)", function(r){ return r.pay != null && r.pay > 0 && r.pay < 20; }], ["High (>50%)", gt("pay",50)]].concat(over("pay",[0,10,20,30,40,50,60,70,80,90,100],"%")).concat(under("pay",[10,20,30,40,50,60,70,80,90,100],"%"))},
     {id:"sh_insiderown", tab:"fund", label:"Insider\nOwnership", opts:[["Low (<5%)", lt("hold",5)], ["High (>30%)", gt("hold",30)], ["Very High (>50%)", gt("hold",50)]].concat(over("hold",[10,20,30,40,50,60,70,80,90],"%"))},
     {id:"sh_insidertrans", tab:"fund", label:"Insider\nTransactions", opts:[["Positive (>0%)", function(r){ return r.ish90 > 0; }]].concat([0.1,0.5,1,2,3,5].map(function(x){ return ["Over +" + x + "%", function(r){ return r.ish90 && r.shs && r.ish90 / r.shs * 100 > x; }]; }))},
-    {id:"sh_instown", tab:"fund", label:"Foreign\nOwnership", tip:"Share of the company held by foreign investors (Korea Exchange, through Naver Finance).", opts:[["Low (<5%)", lt("fr",5)], ["High (>30%)", gt("fr",30)]].concat([90,80,70,60,50,40,30,20,10].map(function(x){ return ["Under " + x + "%", lt("fr",x)]; })).concat(over("fr",[5,10,20,30,40,50,60,70,80,90],"%"))},
+    {id:"sh_instown", tab:"fund", label:"Institutional\nOwnership", na:true},
+    {id:"k_frown", tab:"vip", vip:1, label:"Foreign\nOwnership", tip:"Share of the company held by foreign investors (Korea Exchange, through Naver Finance).", opts:[["Low (<5%)", lt("fr",5)], ["High (>30%)", gt("fr",30)]].concat([90,80,70,60,50,40,30,20,10].map(function(x){ return ["Under " + x + "%", lt("fr",x)]; })).concat(over("fr",[5,10,20,30,40,50,60,70,80,90],"%"))},
+    {id:"k_frbuy", tab:"vip", vip:1, label:"Foreign Net Buying\n20 Days", tip:"Foreign investors' net purchases over the last 20 trading days, as a share of market cap (Korea Exchange, through Naver Finance).", opts:upDown("fr20",[0.1,0.5,1,2,5])},
     {id:"sh_insttrans", tab:"fund", label:"Institutional\nTransactions", tip:"Net buying by Korean institutions over the last 20 trading days, as a share of market cap.", opts:[["Very Negative (<-1%)", lt("itr",-1)], ["Negative (<0%)", lt("itr",0)], ["Positive (>0%)", gt("itr",0)], ["Very Positive (>1%)", gt("itr",1)]].concat([-0.1,-0.2,-0.5,-1,-2].map(function(x){ return ["Under " + x + "%", lt("itr",x)]; })).concat(over("itr",[0.1,0.2,0.5,1,2],"%"))},
     // Korea only, after the Finviz set: what the DART filings add
-    {id:"k_tsy", tab:"fund", label:"Treasury Shares", opts:[["None (0%)", function(r){ return r.tsy === 0; }], ["Over 0%", gt("tsy",0)], ["Over 1%", gt("tsy",1)], ["Over 3%", gt("tsy",3)], ["Over 5%", gt("tsy",5)], ["Over 10%", gt("tsy",10)], ["Over 20%", gt("tsy",20)], ["Over 30%", gt("tsy",30)]]},
-    {id:"k_ins30", tab:"fund", label:"Insider Buying\n30 Days", opts:[["Any insider", gt("i30",0)], ["2 or more insiders", gt("i30",1)], ["3 or more insiders", gt("i30",2)], ["5 or more insiders", gt("i30",4)], ["10 or more insiders", gt("i30",9)], ["No insider buying", function(r){ return !r.i30; }]]},
-    {id:"k_ins90", tab:"fund", label:"Insider Buying\n90 Days", opts:[["Any insider", gt("i90",0)], ["2 or more insiders", gt("i90",1)], ["3 or more insiders", gt("i90",2)], ["5 or more insiders", gt("i90",4)], ["10 or more insiders", gt("i90",9)], ["No insider buying", function(r){ return !r.i90; }]]},
-    {id:"k_fund", tab:"fund", label:"Fund Holders\n(5%+)", dyn:"funds"},
-    {id:"k_bb", tab:"fund", label:"Buyback\n90 Days", opts:[["Any buyback", gt("bb90",0)], ["Over KRW 1bn", gt("bb90",1e9)], ["Over KRW 10bn", gt("bb90",1e10)], ["Over KRW 100bn", gt("bb90",1e11)], ["Over 1% of market cap", function(r){ return r.bb90 > 0 && r.mcap && r.bb90 / r.mcap > 0.01; }], ["Over 3% of market cap", function(r){ return r.bb90 > 0 && r.mcap && r.bb90 / r.mcap > 0.03; }]]},
-    {id:"k_cx", tab:"fund", label:"Share Cancellation\n90 Days", opts:[["Announced", eq("cx90",1)]]},
+    {id:"k_tsy", tab:"vip", vip:1, label:"Treasury Shares", opts:[["None (0%)", function(r){ return r.tsy === 0; }], ["Over 0%", gt("tsy",0)], ["Over 1%", gt("tsy",1)], ["Over 3%", gt("tsy",3)], ["Over 5%", gt("tsy",5)], ["Over 10%", gt("tsy",10)], ["Over 20%", gt("tsy",20)], ["Over 30%", gt("tsy",30)]]},
+    {id:"k_ins30", tab:"vip", vip:1, label:"Insider Buying\n30 Days", opts:[["Any insider", gt("i30",0)], ["2 or more insiders", gt("i30",1)], ["3 or more insiders", gt("i30",2)], ["5 or more insiders", gt("i30",4)], ["10 or more insiders", gt("i30",9)], ["No insider buying", function(r){ return !r.i30; }]]},
+    {id:"k_ins90", tab:"vip", vip:1, label:"Insider Buying\n90 Days", opts:[["Any insider", gt("i90",0)], ["2 or more insiders", gt("i90",1)], ["3 or more insiders", gt("i90",2)], ["5 or more insiders", gt("i90",4)], ["10 or more insiders", gt("i90",9)], ["No insider buying", function(r){ return !r.i90; }]]},
+    {id:"k_fund", tab:"vip", vip:1, label:"Fund Holders\n(5%+)", dyn:"funds"},
+    {id:"k_bb", tab:"vip", vip:1, label:"Buyback\n90 Days", opts:[["Any buyback", gt("bb90",0)], ["Over KRW 1bn", gt("bb90",1e9)], ["Over KRW 10bn", gt("bb90",1e10)], ["Over KRW 100bn", gt("bb90",1e11)], ["Over 1% of market cap", function(r){ return r.bb90 > 0 && r.mcap && r.bb90 / r.mcap > 0.01; }], ["Over 3% of market cap", function(r){ return r.bb90 > 0 && r.mcap && r.bb90 / r.mcap > 0.03; }]]},
+    {id:"k_cx", tab:"vip", vip:1, label:"Share Cancellation\n90 Days", opts:[["Announced", eq("cx90",1)]]},
     // ── Technical ──
     {id:"ta_perf", tab:"tech", label:"Performance", opts:perfOpts()},
     {id:"ta_perf2", tab:"tech", label:"Performance 2", opts:perfOpts()},
@@ -417,7 +420,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   var KO = document.documentElement.lang === "ko";
   var ETFM = !!window.KS_ETF;     // etf.html: the same page as the ETF screener
   function href(t){ return "/stock/" + t + "/"; }
-  var KD = {"Exchange":"시장","Sector":"섹터","Industry":"업종","Market Cap.":"시가총액","Dividend Yield":"배당수익률","Float %":"유통주식 비율","Average Volume":"평균 거래량","Relative Volume":"상대 거래량","Current Volume":"현재 거래량","Trading Value (KRW)":"거래대금(원)","Price (KRW)":"주가(원)","Shares Outstanding":"발행주식수",
+  var KD = {"Foreign Ownership":"외국인 지분율","Foreign Net Buying 20 Days":"외국인 20일 순매수","Institutional Ownership":"기관 지분율","Recent Insider Buying":"최근 내부자 매수","Recent Insider Selling":"최근 내부자 매도","Major News":"주요 뉴스","Earnings Before":"오늘 실적 공시","Earnings After":"직전 거래일 실적 공시","Downgrades":"투자의견 하향","Upgrades":"투자의견 상향","VIP":"VIP","Foreign Own":"외국인 지분","Foreign Buy 20D":"외국인 20일 순매수","Inst Trans":"기관 순매수","Insider Own":"최대주주 지분","Exchange":"시장","Sector":"섹터","Industry":"업종","Market Cap.":"시가총액","Dividend Yield":"배당수익률","Float %":"유통주식 비율","Average Volume":"평균 거래량","Relative Volume":"상대 거래량","Current Volume":"현재 거래량","Trading Value (KRW)":"거래대금(원)","Price (KRW)":"주가(원)","Shares Outstanding":"발행주식수",
     "P/E":"PER","P/S":"PSR","P/B":"PBR","EPS FY (KRW)":"EPS(원, 직전 사업연도)","EPS Growth FY":"EPS 증가율(연간)","Sales Growth FY":"매출 증가율(연간)","Net Income Growth FY":"순이익 증가율(연간)","Sales Growth Past 2 Years":"매출 증가율(2년 연평균)","Sales Growth Qtr YoY":"매출 증가율(분기 전년비)","Op. Income Growth Qtr YoY":"영업이익 증가율(분기 전년비)","Net Income Growth Qtr YoY":"순이익 증가율(분기 전년비)","Sales Growth YTD":"매출 증가율(누적)","Op. Income Growth YTD":"영업이익 증가율(누적)","Dividend Growth":"배당 증가율","Payout Ratio":"배당성향","Return on Equity":"ROE","Return on Assets":"ROA","Current Ratio":"유동비율","Quick Ratio":"당좌비율","Liabilities/Equity":"부채비율(배)","Operating Margin":"영업이익률","Net Profit Margin":"순이익률","Largest Holder Stake":"최대주주 지분","Treasury Shares":"자사주 비율",
     "Performance":"수익률","Performance 2":"수익률 2","Volatility":"변동성","RSI (14)":"RSI(14)","Gap":"갭","20-Day Simple Moving Average":"20일 이동평균","50-Day Simple Moving Average":"50일 이동평균","200-Day Simple Moving Average":"200일 이동평균","Change":"등락률","Change from Open":"시가 대비","20-Day High/Low":"20일 고가, 저가","50-Day High/Low":"50일 고가, 저가","52-Week High/Low":"52주 고가, 저가","Pattern":"차트 패턴","Candlestick":"캔들","Beta":"베타","Average True Range (% of price)":"ATR(주가 대비 %)",
     "Insider Buying 30 Days":"내부자 매수 30일","Analyst Recom.":"투자의견","Target Price":"목표주가","Earnings Date":"실적 발표일","Strong Buy (1)":"적극 매수 (1)","Buy or better":"매수 이상","Buy":"매수","Hold or better":"중립 이상","Hold":"중립","Hold or worse":"중립 이하","Sell":"매도","Sell or worse":"매도 이하","Strong Sell (5)":"적극 매도 (5)","Covered by analysts":"리포트 있음","3 or more analysts":"증권사 3곳 이상","10 or more analysts":"증권사 10곳 이상","Above Price":"현재가보다 높음","Below Price":"현재가보다 낮음","Today":"오늘","Yesterday":"어제","Previous 5 Days":"최근 5일","Previous 7 Days":"최근 7일","Previous 14 Days":"최근 14일","This Month":"이번 달","Previous 30 Days":"최근 30일","Previous 90 Days":"최근 90일","Insider Buying 90 Days":"내부자 매수 90일","Shares Bought by Insiders 90 Days":"내부자 매수 주식 90일","Fund Holders (5%+)":"5% 보유 운용사","Buyback 90 Days":"자사주 매입 90일","Share Cancellation 90 Days":"자사주 소각 90일",
@@ -460,11 +463,20 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     ["lose", "Top Losers", lt("chg",0), "chg", "asc"],
     ["high", "New High", function(r){ return r.hi52 != null && r.hi52 >= -0.5; }, "chg", "desc"],
     ["low", "New Low", function(r){ return r.lo52 != null && r.lo52 <= 0.5; }, "chg", "asc"],
+    ["volatile", "Most Volatile", function(){ return true; }, "volw", "desc"],
     ["active", "Most Active", function(){ return true; }, "vol", "desc"],
     ["unusual", "Unusual Volume", gt("relvol",2), "relvol", "desc"],
-    ["volatile", "Most Volatile", function(){ return true; }, "volw", "desc"],
     ["ob", "Overbought", gt("rsi",70), "rsi", "desc"],
     ["os", "Oversold", lt("rsi",30), "rsi", "asc"],
+    ["dng", "Downgrades", gt("and",0), "mcap", "desc"],
+    ["upg", "Upgrades", gt("anu",0), "mcap", "desc"],
+    ["eb", "Earnings Before", function(r){ return r.ed === kday(0); }, "mcap", "desc"],
+    ["ea", "Earnings After", function(r){ return r.ed === kday(1) || r.ed === kday(new Date(Date.now() + 9 * 3600e3).getUTCDay() === 1 ? 3 : 1); }, "mcap", "desc"],
+    ["ibuy", "Recent Insider Buying", gt("i30",0), "i30", "desc"],
+    ["isell", "Recent Insider Selling", gt("is30",0), "is30", "desc"],
+    ["news", "Major News", gt("nw",0), "nw", "desc"]
+  ].concat(PATTERNS.map(function(p){ return ["p_" + p[0], p[1], eq("pat", p[0]), "mcap", "desc"]; }));
+  var VIP_SIGNALS = [
     ["upgap", "Up Gaps", gt("gap",5), "gap", "desc"],
     ["dngap", "Down Gaps", lt("gap",-5), "gap", "asc"],
     ["cluster", "Insider Buying Cluster", gt("i30",2), "i30", "desc"],
@@ -472,7 +484,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     ["x50up", "Price Crossed SMA50 Above", eq("x50",1), "chg", "desc"],
     ["golden", "Golden Cross (SMA50 above SMA200)", eq("x50_200",1), "chg", "desc"],
     ["death", "Death Cross (SMA50 below SMA200)", eq("x50_200",-1), "chg", "asc"]
-  ].concat(PATTERNS.map(function(p){ return ["p_" + p[0], p[1], eq("pat", p[0]), "mcap", "desc"]; }));
+  ];
 
   // Views: column sets follow Finviz Overview, Valuation, Financial, Ownership, Performance, Technical
   var C = {
@@ -480,18 +492,18 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     mcap_usd:["Market Cap ($)"], pe:["P/E"], ps:["P/S"], pb:["P/B"], dy:["Dividend"], price:["Price (KRW)"], chg:["Change"], vol:["Volume"],
     sg:["Sales FY"], nig:["Net Inc FY"], sg3:["Sales 2Y"], sg_ytd:["Sales YTD"], opg_ytd:["Op Inc YTD"],
     roa:["ROA"], roe:["ROE"], cur:["Curr R"], le:["Liab/Eq"], om:["Oper M"], nm:["Profit M"], sales:["Sales (KRW bn)"], op:["Op Inc (KRW bn)"], ni:["Net Inc (KRW bn)"], eq:["Equity (KRW bn)"], fs:["Basis","l"],
-    shs:["Outstanding"], tsy:["Treasury"], hold:["Largest Holder"], i30:["Insiders 30D"], i90:["Insiders 90D"], ish90:["Shares Bought 90D"], funds:["Fund Holders (5%+)","l"], bb90:["Buyback 90D (KRW bn)"],
+    shs:["Outstanding"], tsy:["Treasury"], hold:["Insider Own"], i30:["Insiders 30D"], i90:["Insiders 90D"], ish90:["Shares Bought 90D"], funds:["Fund Holders (5%+)","l"], bb90:["Buyback 90D (KRW bn)"],
     avgvol:["Avg Volume"], relvol:["Rel Volume"], pw:["Perf Week"], pm:["Perf Month"], pq:["Perf Quart"], ph:["Perf Half"], py:["Perf Year"], pytd:["Perf YTD"], volw:["Volatility W"], volm:["Volatility M"],
     beta:["Beta"], sma20:["SMA20"], sma50:["SMA50"], sma200:["SMA200"], hi52:["52W High"], lo52:["52W Low"], rsi:["RSI"], open_chg:["from Open"], gap:["Gap"],
     hi20:["20D High"], lo20:["20D Low"], hi50:["50D High"], lo50:["50D Low"], atrp:["ATR %"], p3y:["Perf 3Y"], p5y:["Perf 5Y"], eps:["EPS FY"], epsg:["EPS Gr FY"],
     sq:["Sales Q/Q"], oq:["Op Inc Q/Q"], nq:["Net Inc Q/Q"], dg1:["Div Gr 1Y"], dg2:["Div Gr 2Y"], pay:["Payout"], qr:["Quick R"], flt:["Float %"], rec:["Recom"], nan:["Analysts"], tgt:["Target (KRW)"], ups:["Upside"], ed:["Earnings","l"], pat:["Pattern","l"], cdl:["Candle","l"],
-    pc:["P/C"], pfcf:["P/FCF"], evebitda:["EV/EBITDA"], evsales:["EV/Sales"], roic:["ROIC"], gm:["Gross M"], de:["Debt/Eq"], ltde:["LTDebt/Eq"], epsq:["EPS Q/Q"], epst:["EPS TTM"], eps3:["EPS past 3Y"], eps5:["EPS past 5Y"], stt:["Sales TTM"], s3:["Sales past 3Y"], s5:["Sales past 5Y"], insp:["Insider Trans"], shsf:["Float"]
+    itr:["Inst Trans"], fr:["Foreign Own"], fr20:["Foreign Buy 20D"], pc:["P/C"], pfcf:["P/FCF"], evebitda:["EV/EBITDA"], evsales:["EV/Sales"], roic:["ROIC"], gm:["Gross M"], de:["Debt/Eq"], ltde:["LTDebt/Eq"], epsq:["EPS Q/Q"], epst:["EPS TTM"], eps3:["EPS past 3Y"], eps5:["EPS past 5Y"], stt:["Sales TTM"], s3:["Sales past 3Y"], s5:["Sales past 5Y"], insp:["Insider Trans"], shsf:["Float"]
   };
   var VIEWS = [
     ["ov","Overview",["n","t","name","sec","ind","x","mcap_usd","pe","price","chg","vol"]],
     ["val","Valuation",["n","t","mcap_usd","pe","ps","pb","pc","pfcf","evebitda","evsales","epsg","eps5","s5","price","chg","vol"]],
     ["fin","Financial",["n","t","mcap_usd","dy","roa","roe","roic","cur","qr","ltde","de","gm","om","nm","ed","price","chg","vol"]],
-    ["own","Ownership",["n","t","mcap_usd","shs","shsf","hold","insp","tsy","i30","i90","funds","bb90","avgvol","price","chg","vol"]],
+    ["own","Ownership",["n","t","mcap_usd","shs","shsf","hold","insp","itr","avgvol","price","chg","vol"]],
     ["perf","Performance",["n","t","pw","pm","pq","ph","py","pytd","volw","volm","rec","avgvol","relvol","price","chg","vol"]],
     ["tech","Technical",["n","t","beta","atrp","sma20","sma50","sma200","hi52","lo52","rsi","price","chg","open_chg","gap","vol"]],
     ["custom","Custom",null], ["charts","Charts",null], ["tickers","Tickers",null], ["basic","Basic",null], ["ta","TA",null], ["news","News",null], ["snap","Snapshot",null], ["maps","Maps",null], ["bubbles","Bubbles",null], ["stats","Stats",null]
@@ -534,6 +546,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       case "atrp": case "pay": case "flt": case "gm": case "roic": return pn(r[k]);
       case "epsq": case "epst": case "eps3": case "eps5": case "stt": case "s3": case "s5": return pc(r[k]);
       case "insp": return r.ish90 && r.shs ? pc(r.ish90 / r.shs * 100) : "-";
+      case "fr": return pn(r.fr);
+      case "fr20": case "itr": return pc(r[k]);
       case "shsf": return r.shs ? big(r.shs * (r.flt != null ? r.flt / 100 : 1)) : "-";
       case "eps": return r.eps == null ? "-" : int(r.eps);
       case "tgt": return r.tgt ? int(r.tgt) : "-";
@@ -547,6 +561,16 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   }
   var SORTS = [["t","Ticker"],["name","Company"],["sec","Sector"],["ind","Industry"],["mcap","Market Cap."],["pe","P/E"],["ps","P/S"],["pb","P/B"],["dy","Dividend Yield"],["roe","Return on Equity"],["roa","Return on Assets"],["om","Operating Margin"],["nm","Net Profit Margin"],["cur","Current Ratio"],["le","Liabilities/Equity"],["sg","Sales Growth FY"],["nig","Net Income Growth FY"],["sg_ytd","Sales Growth YTD"],["opg_ytd","Op. Income Growth YTD"],["hold","Largest Holder Stake"],["i30","Insiders 30 Days"],["i90","Insiders 90 Days"],["bb90","Buyback 90 Days"],["price","Price"],["chg","Change"],["vol","Volume"],["avgvol","Average Volume"],["relvol","Relative Volume"],["pw","Performance (Week)"],["pm","Performance (Month)"],["pq","Performance (Quarter)"],["ph","Performance (Half Year)"],["py","Performance (Year)"],["pytd","Performance (YTD)"],["volw","Volatility (Week)"],["volm","Volatility (Month)"],["beta","Beta"],["rsi","Relative Strength Index (14)"],["sma20","20-Day SMA (Relative)"],["sma50","50-Day SMA (Relative)"],["sma200","200-Day SMA (Relative)"],["hi52","52-Week High (Relative)"],["lo52","52-Week Low (Relative)"],["gap","Gap"],["rec","Analyst Recom."],["ups","Target Price Upside"],["nan","Number of Analysts"],["ed","Earnings Date"],["epsg","EPS Growth FY"],["sq","Sales Growth Qtr YoY"],["pay","Payout Ratio"],["flt","Float %"],["p3y","Performance (3 Years)"],["p5y","Performance (5 Years)"],["atrp","ATR %"],["pc","Price/Cash"],["pfcf","Price/Free Cash Flow"],["evebitda","EV/EBITDA"],["evsales","EV/Sales"],["roic","Return on Invested Capital"],["gm","Gross Margin"],["de","Debt/Equity"],["ltde","LT Debt/Equity"],["epsq","EPS Growth Qtr Over Qtr"],["epst","EPS Growth TTM"],["eps3","EPS Growth Past 3 Years"],["eps5","EPS Growth Past 5 Years"],["stt","Sales Growth TTM"],["s3","Sales Growth Past 3 Years"],["s5","Sales Growth Past 5 Years"]];
   var SORTKEY = {mcap_usd:"mcap", n:"mcap"};
+  // ── VIP screener (vip.html): the stock screener plus Korea-only filters, signals and a view; the plain stock screener stays as finviz.com ──
+  var VIPM = !!window.KS_VIP;
+  if (VIPM){
+    TABS = [["desc","Descriptive"],["fund","Fundamental"],["tech","Technical"],["vip","VIP"],["news","News"],["etf","ETF"],["all","All"]];
+    SIGNALS = SIGNALS.concat(VIP_SIGNALS);
+    VIEWS.splice(6, 0, ["vip","VIP",["n","t","mcap_usd","hold","tsy","i30","i90","funds","bb90","fr","fr20","itr","price","chg","vol"]]);
+    ORDER_ALL = ORDER_ALL.concat(["k_tsy","k_ins30","k_ins90","k_fund","k_bb","k_cx","k_frown","k_frbuy"]);
+  } else if (!window.KS_ETF){
+    FILTERS = FILTERS.filter(function(f){ return !f.vip; });
+  }
   // ── ETF screener (etf.html): filters, views and sorts as on the finviz.com ETF screener ──
   if (ETFM){
     var keepD = ["exch","fa_div","sh_avgvol","sh_avgusdvol","sh_relvol","sh_curvol","sh_price","ipodate"];
