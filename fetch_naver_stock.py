@@ -145,6 +145,16 @@ def main():
     data = {t: v for t, v in data.items() if t in set(tickers)}
     save("naver_stock.json", data)
     print(f"종목 자료 {len(data)}곳, {time.time() - t0:.0f}초", flush=True)
+    # 컨센서스 EPS 추정치 기록 (EPS Revision 필터: 30일 전 같은 회계연도 추정치와 비교). 하루 한 번, 120일 보관
+    hist = load("est_hist.json", {})
+    today = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600))
+    for t, o in data.items():
+        if o.get("eps_e") is None or not o.get("fy_e"):
+            continue
+        h = [x for x in hist.get(t, []) if x[0] != today and x[0] >= time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 3600 - 120 * 86400))]
+        h.append([today, o["fy_e"], o["eps_e"]])
+        hist[t] = h
+    save("est_hist.json", hist)
     th = themes()
     if len(th) > 100:
         save("themes.json", th)

@@ -34,6 +34,7 @@ DART = "https://opendart.fss.or.kr/api"
 CACHE_DIR = "screener_cache"
 OUT = "docs/screener.json"
 KST = dt.timezone(dt.timedelta(hours=9))
+EST = {}
 TODAY = dt.datetime.now(KST).date()
 # price 모드: DART는 부르지 않고 캐시된 재무, 배당, 지분만 써서 시세와 시세 연동 지표(시총, PER, PBR, 배당수익률, 기술지표)만 새로 계산
 PRICE_ONLY = os.environ.get("SCREENER_MODE", "full") == "price"
@@ -764,7 +765,7 @@ FIELDS = ["t", "name", "ko", "x", "sec", "ind", "indk", "mcap", "mcap_usd", "pri
           "pw", "pm", "pq", "ph", "py", "pytd", "volw", "volm", "beta", "atr", "sma20", "sma50", "sma200", "hi52", "lo52", "rsi", "gap", "open_chg",
           "prev", "open", "high", "low", "h52", "l52",
           "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200",
-          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed", "nw", "anu", "and", "is30", "fpe", "epsny", "peg", "fr", "fr20", "ftr", "itr", "athp", "atlp", "ipo", "kw", "th",
+          "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed", "nw", "anu", "and", "is30", "fpe", "epsny", "peg", "fr", "fr20", "ftr", "itr", "athp", "atlp", "ipo", "kw", "th", "epsrev",
           "pc", "pfcf", "evebitda", "evsales", "roic", "gm", "de", "ltde", "s3", "s5", "eps3", "eps5", "epsq", "stt", "epst"]
 
 
@@ -992,6 +993,7 @@ def main():
     except Exception:
         pass
     NEWS = load("news_latest.json", {}) or {}
+    EST.update(load("est_hist.json", {}) or {})
     stmtlib.stmt_load(CACHE_DIR)
     EARN = {}
     for t, lst in (load("filings.json", {}) or {}).items():
@@ -1136,6 +1138,14 @@ def main():
         row["fpe"] = round(price / eps_e, 2) if price and eps_e and eps_e > 0 else None
         row["epsny"] = round((eps_e / eps_a - 1) * 100, 2) if eps_e is not None and eps_a and eps_a > 0 else None
         row["peg"] = round(row["pe"] / row["epsny"], 2) if row.get("pe") and row["pe"] > 0 and row["epsny"] and row["epsny"] > 0 else None
+        # EPS Revision: 같은 회계연도 컨센서스 EPS 추정치의 30일 변화 (est_hist.json, 25~40일 전 기록 중 가장 오래된 것과 비교)
+        row["epsrev"] = None
+        eh = EST.get(v["stock"]) or []
+        if eh and eps_e is not None:
+            cut_hi, cut_lo = (TODAY - dt.timedelta(days=25)).isoformat(), (TODAY - dt.timedelta(days=40)).isoformat()
+            old = [x for x in eh if cut_lo <= x[0] <= cut_hi and x[1] == nv.get("fy_e") and x[2] and x[2] > 0]
+            if old:
+                row["epsrev"] = round((eps_e / old[0][2] - 1) * 100, 2)
         # 외국인 보유율과 20거래일 외국인, 기관 순매수 (시가총액 대비 %)
         row["fr"], row["fr20"] = nv.get("fr"), (round(nv["fr20"], 2) if nv.get("fr20") is not None else None)
         row["ftr"] = round(nv["f20"] * price / mcap * 100, 3) if nv.get("f20") is not None and price and mcap else None
