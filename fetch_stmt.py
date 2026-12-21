@@ -7,6 +7,7 @@ DART fnlttSinglAcntAll(단일회사 전체 재무제표)에서 IFRS 계정 ID로
 저장: screener_cache/stmt_{연도}_{보고서코드}.json  {회사 고유번호: {"fs": "CFS", "a": {계정: [당기, 전기, 전전기, 당기누적, 전기동기, 전기누적]}}}
 이미 받은 회사는 다시 부르지 않음. 한 번에 STMT_BUDGET 건까지만 호출함.
 """
+from concurrent.futures import ThreadPoolExecutor
 import os, json, time, datetime as dt
 import requests
 
@@ -170,7 +171,7 @@ def shares_history(corps):
             continue
         print(f"주식수 {yy} {rc}: {len(todo)}곳 남음")
         for i, c in enumerate(todo):
-            if calls >= BUDGET:
+            if calls >= BUDGET or time.time() > DEADLINE:
                 save(fname, cache); return
             p = {"crtfc_key": KEY, "corp_code": c, "bsns_year": str(yy), "reprt_code": rc}
             try:
@@ -193,6 +194,9 @@ def periods():
     return [(y, "11014"), (y, "11012"), (y, "11013"), (y - 1, "11011"), (y - 1, "11014"), (y - 1, "11012"), (y - 1, "11013"), (y - 4, "11011")]
 
 
+DEADLINE = time.time() + float(os.environ.get("STMT_MINUTES", "150")) * 60
+
+
 def main():
     if not KEY:
         print("DART 키 없음"); return
@@ -204,20 +208,34 @@ def main():
         todo = [c for c in corps if c not in cache]
         if not todo:
             continue
-        print(f"{y} {rc}: {len(todo)}곳 남음, 호출 {calls}/{BUDGET}")
+        print(f"{y} {rc}: {len(todo)}곳 남음, 호출 {calls}/{BUDGET}", flush=True)
         stop = False
-        for i, c in enumerate(todo):
+
+        def one(c):
             fs = "CFS" if (fin.get(c) or {}).get("CFS") else "OFS"
             rows = call(corp_code=c, bsns_year=str(y), reprt_code=rc, fs_div=fs)
             if rows is None:
-                stop = True; break
+                return c, None
             if not rows and fs == "CFS":
                 fs = "OFS"
                 rows = call(corp_code=c, bsns_year=str(y), reprt_code=rc, fs_div=fs)
                 if rows is None:
-                    stop = True; break
-            cache[c] = {"fs": fs, "cur": (rows[0].get("currency") or "KRW") if rows else None, "a": parse(rows)} if rows else {"fs": None, "a": {}}
-            if i % 300 == 299:
+                    return c, None
+            return c, ({"fs": fs, "cur": (rows[0].get("currency") or "KRW") if rows else None, "a": parse(rows)} if rows else {"fs": None, "a": {}})
+        # DART 응답이 느려(건당 1~2초) 4개씩 동시에, 정해진 시간(STMT_MINUTES)이 지나면 저장하고 멈춤
+        for k in range(0, len(todo), 40):
+            if time.time() > DEADLINE:
+                print("시간 제한, 저장 후 멈춤", flush=True); stop = True; break
+            with ThreadPoolExecutor(4) as ex:
+                res = list(ex.map(one, todo[k:k + 40]))
+            for c, v in res:
+                if v is None:
+                    stop = True
+                else:
+                    cache[c] = v
+            if stop:
+                break
+            if k % 400 == 0:
                 save(fname, cache)
         save(fname, cache)
         if stop:
