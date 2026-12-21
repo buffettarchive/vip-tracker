@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T15:35+09:00",
+  "updated_at": "2026-12-21T15:39+09:00",
   "market": "KOSPI+KOSDAQ",
   "last_seen": "20261221000177",
   "done": [
@@ -65,7 +65,9 @@
       "total_cnt": "1,513,680",
       "irds_rate": "0.23",
       "hold_rate": "39.83",
-      "method": "장내매수"
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000177&dcm_no=11714892",
+      "dcm_no": "11714892"
     },
     {
       "rcept_no": "20261221000162",
