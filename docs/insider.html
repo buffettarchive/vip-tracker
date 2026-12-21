@@ -233,9 +233,11 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
   }
   $("#tbl").addEventListener("click", function(e){ if (e.target.closest("a")) return; var tr = e.target.closest("tr[data-href]"); if (tr) location.href = tr.getAttribute("data-href"); });
   tabs();
-  Promise.all([j("i18n_en.json").catch(function(){ return {}; }), j("screener.json").catch(function(){ return null; })]).then(function(a){
+  document.getElementById("tbl").innerHTML = '<tbody><tr><td style="text-align:center;color:#868ea5;height:60px">' + (F && F.KO ? "불러오는 중" : "Loading") + '</td></tr></tbody>';
+  // names from the header search list (much smaller than screener.json)
+  Promise.all([j("i18n_en.json").catch(function(){ return {}; }), j("stock/search.json").catch(function(){ return null; })]).then(function(a){
     EN = Object.assign(EN, a[0] || {});
-    if (a[1]){ var f = a[1].meta.fields, it = f.indexOf("t"), in_ = f.indexOf("name"); var ik = f.indexOf("ko"); a[1].rows.forEach(function(r){ NAMES[r[it]] = r[in_]; KO2T[r[ik]] = r[it]; }); }
+    if (a[1]) a[1].forEach(function(r){ if (r[3] === "ETF") return; NAMES[r[0]] = r[1]; KO2T[r[2]] = r[0]; });
     if (tab === "managers") return managers();
     if (tab === "buybacks") return buybacks();
     return j("insider_all.json").then(function(d){ ROWS = d.rows || []; }).catch(function(){
