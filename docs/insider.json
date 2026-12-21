@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T18:04+09:00",
+  "updated_at": "2026-12-21T18:24+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261221000357",
+  "last_seen": "20261221000381",
   "done": [
     "20261218000053",
     "20261218000056",
@@ -56,6 +56,44 @@
     "20261221000357"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261221000381",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "우성",
+      "stock_code": "006980",
+      "market": "KOSPI",
+      "corp_code": "00142661",
+      "repror": "정준섭",
+      "ofcps": "이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "2,100",
+      "total_cnt": "445,993",
+      "irds_rate": "0.06",
+      "hold_rate": "14.43",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000381&dcm_no=11715724",
+      "dcm_no": "11715724"
+    },
+    {
+      "rcept_no": "20261221000377",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "우성",
+      "stock_code": "006980",
+      "market": "KOSPI",
+      "corp_code": "00142661",
+      "repror": "정준영",
+      "ofcps": "전무",
+      "rgist": "등기임원",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "2,000",
+      "total_cnt": "446,699",
+      "irds_rate": "0.07",
+      "hold_rate": "14.46",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000377&dcm_no=11715716",
+      "dcm_no": "11715716"
+    },
     {
       "rcept_no": "20261221000340",
       "rcept_dt": "2026-12-21",
