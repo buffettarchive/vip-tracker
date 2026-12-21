@@ -1,0 +1,38 @@
+name: 부문별 매출 (사업보고서)
+
+# 매일 한국시간 2시 40분: 새 사업보고서를 한 번에 BIZ_BUDGET건까지 읽음
+on:
+  schedule:
+    - cron: '40 17 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: biz
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python fetch_biz.py
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          BIZ_BUDGET: '900'
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add screener_cache/biz_seg.json screener_cache/biz_text.json screener_cache/biz_state.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "biz: segment revenue from annual reports"
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; git rebase --abort 2>/dev/null; sleep 9; done
+          fi
