@@ -183,12 +183,14 @@
     var ch = p.el.querySelector(".ch"); ch.className = "ch " + (r ? F.cls(r.chg) : ""); ch.textContent = r && r.chg != null ? (r.chg > 0 ? "+" : "") + r.chg.toFixed(2) + "%" : "";
     var old = p.el.querySelector(".msg"); if (old) old.remove();
     p.D = null; paint(p);
+    p.el.querySelector(".cv").insertAdjacentHTML("beforeend", '<div class="msg">' + T("Loading", "불러오는 중") + '</div>');
     get(t, spec[0]).then(function(d){
+      var m0 = p.el.querySelector(".msg"); if (m0) m0.remove();
       if (ticks[p.i] !== t || VIEWS[p.v] !== spec) return;
       var D = spec[1] ? group(d, spec[1]) : d; D.prev = d.prev; p.MA = {};
       if (p.v !== "i") [[20, "#b65fa3"], [50, "#e8892c"], [200, "#a8915e"]].forEach(function(m){ var n = m[0], out = [], s = 0; for (var k = 0; k < D.c.length; k++){ s += D.c[k]; if (k >= n) s -= D.c[k - n]; out.push(k >= n - 1 ? s / n : null); } p.MA[n] = [out, m[1]]; });
       var N = Math.min(D.c.length, spec[2]); p.S0 = D.c.length - N; p.D = D; paint(p);
-    }).catch(function(){ p.el.querySelector(".cv").insertAdjacentHTML("beforeend", '<div class="msg">' + T("Chart unavailable", "차트를 불러올 수 없습니다") + '</div>'); });
+    }).catch(function(){ var m1 = p.el.querySelector(".msg"); if (m1) m1.remove(); p.el.querySelector(".cv").insertAdjacentHTML("beforeend", '<div class="msg">' + T("Chart unavailable", "차트를 불러올 수 없습니다") + '</div>'); });
   }
   function paint(p){
     var cv = p.cv, dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
