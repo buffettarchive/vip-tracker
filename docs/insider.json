@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T15:14+09:00",
+  "updated_at": "2026-12-21T15:35+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261221000165",
+  "last_seen": "20261221000177",
   "done": [
     "20261218000053",
     "20261218000056",
@@ -50,6 +50,23 @@
     "20261221000165"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261221000177",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "대성미생물",
+      "stock_code": "036480",
+      "market": "KOSDAQ",
+      "corp_code": "00177320",
+      "repror": "인실리코",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "9,040",
+      "total_cnt": "1,513,680",
+      "irds_rate": "0.23",
+      "hold_rate": "39.83",
+      "method": "장내매수"
+    },
     {
       "rcept_no": "20261221000162",
       "rcept_dt": "2026-12-21",
