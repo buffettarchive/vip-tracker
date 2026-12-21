@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T16:19+09:00",
+  "updated_at": "2026-12-21T16:24+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261221000232",
+  "last_seen": "20261221000249",
   "done": [
     "20261218000053",
     "20261218000056",
@@ -50,9 +50,48 @@
     "20261221000165",
     "20261221000201",
     "20261221000206",
+    "20261221000240",
     "20261221000249"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261221000246",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "제이앤티씨",
+      "stock_code": "204270",
+      "market": "KOSDAQ",
+      "corp_code": "00447575",
+      "repror": "장윤정",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "6,550",
+      "total_cnt": "92,961",
+      "irds_rate": "0.01",
+      "hold_rate": "0.16",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000246&dcm_no=11715158",
+      "dcm_no": "11715158"
+    },
+    {
+      "rcept_no": "20261221000241",
+      "rcept_dt": "2026-12-21",
+      "corp_name": "글로본",
+      "stock_code": "019660",
+      "market": "KOSDAQ",
+      "corp_code": "00159731",
+      "repror": "한상호",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "1,000",
+      "total_cnt": "4,032,096",
+      "irds_rate": "0.01",
+      "hold_rate": "28.92",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261221000241&dcm_no=11715139",
+      "dcm_no": "11715139"
+    },
     {
       "rcept_no": "20261221000232",
       "rcept_dt": "2026-12-21",
