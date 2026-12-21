@@ -134,7 +134,7 @@ def best(tbls, fy):
     for t in tbls:
         i = pick_period(t["periods"], fy)
         for kind, items in bizlib.views(t):
-            if not 2 <= len(items) <= 15:
+            if not 2 <= len(items) <= 15 or any(not re.search(r"[A-Za-z가-힣]", k) for k, _, _ in items):
                 continue
             tot = t["total"][i]
             cand = {"total": tot, "period": t["periods"][i], "items": [[k, v[i]] for k, v, _ in items if v[i]]}

@@ -818,6 +818,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         items = [[BIZ_EN.get(n) or (n if not re.search(r"[가-힣]", n) else None), v / b["total"] * 100] for n, v in b["items"] if v > 0]
         if any(n is None for n, _ in items):
             continue          # 영문 이름이 아직 없으면 싣지 않음 (다음 번역 뒤에)
+        if any(not re.search(r"[A-Za-z가-힣]", n) for n, _ in items):
+            continue          # 이름이 숫자나 비율뿐이면 라벨 열을 잘못 읽은 표
         items.sort(key=lambda x: -x[1])
         if len(items) > 8:
             items = items[:7] + [["Other", sum(x[1] for x in items[7:])]]
