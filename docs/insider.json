@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T14:09+09:00",
+  "updated_at": "2026-12-22T14:19+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261222000235",
+  "last_seen": "20261222000275",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -30,9 +30,49 @@
     "20261222000213",
     "20261222000227",
     "20261222000228",
-    "20261222000235"
+    "20261222000235",
+    "20261222000255",
+    "20261222000275"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261222000272",
+      "rcept_dt": "2026-12-22",
+      "corp_name": "흥국에프엔비",
+      "stock_code": "189980",
+      "market": "KOSDAQ",
+      "corp_code": "00916516",
+      "repror": "오길영",
+      "ofcps": "부사장",
+      "rgist": "비등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "30,996",
+      "total_cnt": "19,349,433",
+      "irds_rate": "0.08",
+      "hold_rate": "48.21",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261222000272&dcm_no=11716708",
+      "dcm_no": "11716708"
+    },
+    {
+      "rcept_no": "20261222000256",
+      "rcept_dt": "2026-12-22",
+      "corp_name": "일동제약",
+      "stock_code": "249420",
+      "market": "KOSPI",
+      "corp_code": "01168383",
+      "repror": "조노제",
+      "ofcps": "상무이사",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "539",
+      "total_cnt": "669",
+      "irds_rate": "0.00",
+      "hold_rate": "0.00",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261222000256&dcm_no=11716616",
+      "dcm_no": "11716616"
+    },
     {
       "rcept_no": "20261222000232",
       "rcept_dt": "2026-12-22",
