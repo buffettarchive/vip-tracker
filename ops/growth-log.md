@@ -16,3 +16,15 @@
 - 장애 수정: 스크리너 시세 갱신(price)이 09:44에 KeyError 'pc'로 멈춤. 재무 지표가 없는 종목에서 빈 값으로 두도록 build_screener.py 한 줄 수정.
 - 색인된 페이지 예시 10개는 모두 /stock/ 페이지이며 최종 크롤링 12/19. /stock/만의 색인 수는 화면에 따로 나오지 않아 미확인.
 - 다음 실행(12/22)의 직접 개선 1건: 위 제안 2) 옛 주소 dashboard.html, guru.html(ko, en 폴더 포함)의 noindex 제거. 사용자에게 다른 말씀이 없으면 적용하겠다고 보고함.
+
+## 2026-12-22
+
+- 해외 실제 이용자(GA4, 12/21 하루): 6명 (Turku 1분 20초 google/organic /stock/000660/, Wroclaw 30초 google/organic /stock/204320/, Jakarta 28초 /stock/033540/, Casablanca 20초 /stock/009150/, Seattle 14초 /, Kolkata 2초 /stock/413390/; 마지막 넷은 direct). 단순 평균 참여 29초. 전일(12/20) 0명. 참여 0초인 Columbus(데이터센터 의심), Tucson은 제외.
+- 해외 google / organic(GA4, 12/21): 2명 (핀란드, 폴란드), 모두 종목 페이지 랜딩. 28일 기준 해외 실제 이용자 약 10명.
+- Search Console(12/20 하루): 클릭 2, 노출 666, CTR 0.3%, 순위 11.1 (12/19: 클릭 1, 노출 209, 순위 12.2). 해외 노출 573(전일 190), 해외 클릭 1(핀란드). 28일: 클릭 7, 노출 1.12천, CTR 0.6%, 순위 12.2.
+- 주목 검색어(12/20): kosdaq: 046120, kospi samsung stock, kospi sk hynix, kospi samsung 등 거래소:코드 형식 검색. /stock/000660/ 노출 41, 순위 17.9.
+- 색인: 생성 1.41천, 미생성 223 (변동 없음).
+- 벤치마크: Finviz AAPL 종목 페이지의 Peers, Held by 티커 hover 상자(data-boxover: 466x219 일봉 차트 + 회사명, 업종, 국가, 시가총액 또는 AUM; 폭 482px, 배경 #22262f, 테두리 #4c5263, 하단 #353945 12px). Peers 제목은 /screener?t=AAPL,MSFT,... 로 연결.
+- 한 일: 종목 페이지 Peers, Held by 코드에 Finviz와 같은 hover 상자 추가(build_stocks.py BOX, stock.js boxShow, stock.css .bo). 옛 주소 dashboard.html, guru.html(ko, en 포함)의 noindex 제거.
+- 관찰: 종목 페이지 2,557개 전부 Business profile 칸이 준비 중 문구(빈 데이터).
+- 제안(미실행): 1) 종목 페이지 Business profile을 DART 사업보고서 사업의 내용 요약으로 채우기 2) Peers 제목 링크를 screener.html?t=자기,동종 목록으로 3) 거래소:코드 검색어에 맞춰 H1 옆과 meta description 첫머리에 KOSDAQ: 046120 형식 노출(어제 제안 1의 근거 보강).
