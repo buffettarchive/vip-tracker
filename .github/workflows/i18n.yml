@@ -13,6 +13,11 @@ on:
     # 15분마다 (다른 수집 작업과 겹치지 않게 7분, 22분, 37분, 52분)
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: 'IndexNow에 sitemap 전체 주소를 제출 (처음 한 번)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -50,7 +55,13 @@ jobs:
           else
             git commit -m "i18n: 영어판 갱신"
             for i in 1 2 3; do
-              git pull --rebase origin main && git push && break
+              git pull --rebase origin main && git push && { echo "PUSHED=1" >> "$GITHUB_ENV"; break; }
               sleep 5
             done
           fi
+      - name: IndexNow (방금 커밋에서 바뀐 페이지를 Bing 등에 알림)
+        if: success()
+        run: |
+          if [ "${{ inputs.indexnow_all }}" = "true" ]; then python ops/indexnow.py --all
+          elif [ "${PUSHED:-}" = "1" ]; then python ops/indexnow.py
+          else echo "새 커밋 없음"; fi
