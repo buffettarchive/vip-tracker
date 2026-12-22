@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T09:19+09:00",
+  "updated_at": "2026-12-22T09:49+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261222000036",
+  "last_seen": "20261222000067",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -18,6 +18,25 @@
     "20261221000357"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261222000067",
+      "rcept_dt": "2026-12-22",
+      "corp_name": "그린생명과학",
+      "stock_code": "114450",
+      "market": "KOSDAQ",
+      "corp_code": "00532059",
+      "repror": "그린케미칼",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "87,871",
+      "total_cnt": "3,023,147",
+      "irds_rate": "0.44",
+      "hold_rate": "15.11",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261222000067&dcm_no=11715933",
+      "dcm_no": "11715933"
+    },
     {
       "rcept_no": "20261222000036",
       "rcept_dt": "2026-12-22",
