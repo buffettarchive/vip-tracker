@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T14:35:05Z",
+  "updated_at": "2026-12-22T15:34:41Z",
   "quotes": {
     "KOSPI": {
       "price": 5173.41,
@@ -14,16 +14,16 @@
       "change_pct": -1.97
     },
     "S&P 500": {
-      "price": 7304.06,
+      "price": 7312.28,
       "prev_close": 7349.16,
-      "change": -45.1,
-      "change_pct": -0.61
+      "change": -36.88,
+      "change_pct": -0.5
     },
     "USD/KRW": {
-      "price": 1338.58,
+      "price": 1337.31,
       "prev_close": 1342.4,
-      "change": -3.82,
-      "change_pct": -0.28
+      "change": -5.09,
+      "change_pct": -0.38
     },
     "KOSPI 200": {
       "price": 792.02,
@@ -32,16 +32,16 @@
       "change_pct": -2.69
     },
     "Nasdaq 100": {
-      "price": 27476.44,
+      "price": 27478.5,
       "prev_close": 27897.92,
-      "change": -421.48,
-      "change_pct": -1.51
+      "change": -419.42,
+      "change_pct": -1.5
     },
     "Dow": {
-      "price": 49789.38,
+      "price": 49814.78,
       "prev_close": 49799.83,
-      "change": -10.45,
-      "change_pct": -0.02
+      "change": 14.95,
+      "change_pct": 0.03
     },
     "Nikkei 225": {
       "price": 61013.6,
@@ -62,46 +62,46 @@
       "change_pct": -0.59
     },
     "Crude Oil": {
-      "price": 84.3,
+      "price": 84.26,
       "prev_close": 81.94,
-      "change": 2.36,
-      "change_pct": 2.88
+      "change": 2.32,
+      "change_pct": 2.83
     },
     "Gold": {
-      "price": 3607.8,
+      "price": 3628.9,
       "prev_close": 3635.9,
-      "change": -28.1,
-      "change_pct": -0.77
+      "change": -7.0,
+      "change_pct": -0.19
     },
     "JPY/KRW": {
-      "price": 8.26,
+      "price": 8.25,
       "prev_close": 8.3,
       "change": -0.05,
-      "change_pct": -0.56
+      "change_pct": -0.61
     },
     "EUR/KRW": {
-      "price": 1432.1,
+      "price": 1430.6,
       "prev_close": 1433.47,
-      "change": -1.37,
-      "change_pct": -0.1
+      "change": -2.87,
+      "change_pct": -0.2
     },
     "CNY/KRW": {
-      "price": 199.54,
+      "price": 199.36,
       "prev_close": 198.63,
-      "change": 0.91,
-      "change_pct": 0.46
+      "change": 0.74,
+      "change_pct": 0.37
     },
     "USD/JPY": {
-      "price": 161.63,
+      "price": 161.58,
       "prev_close": 161.69,
-      "change": -0.06,
-      "change_pct": -0.04
+      "change": -0.11,
+      "change_pct": -0.07
     },
     "10-Year Treasury": {
-      "price": 5.02,
+      "price": 5.01,
       "prev_close": 5.01,
-      "change": 0.01,
-      "change_pct": 0.28
+      "change": 0.0,
+      "change_pct": 0.02
     }
   },
   "intraday": {
