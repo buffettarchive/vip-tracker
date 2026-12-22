@@ -27,4 +27,4 @@
 - 벤치마크: Finviz AAPL 종목 페이지의 Peers, Held by 티커 hover 상자(data-boxover: 466x219 일봉 차트 + 회사명, 업종, 국가, 시가총액 또는 AUM; 폭 482px, 배경 #22262f, 테두리 #4c5263, 하단 #353945 12px). Peers 제목은 /screener?t=AAPL,MSFT,... 로 연결.
 - 한 일: 종목 페이지 Peers, Held by 코드에 Finviz와 같은 hover 상자 추가(build_stocks.py BOX, stock.js boxShow, stock.css .bo). 옛 주소 dashboard.html, guru.html(ko, en 포함)의 noindex 제거.
 - 관찰: 종목 페이지 2,557개 전부 Business profile 칸이 준비 중 문구(빈 데이터).
-- 제안(미실행): 1) 종목 페이지 Business profile을 DART 사업보고서 사업의 내용 요약으로 채우기 2) Peers 제목 링크를 screener.html?t=자기,동종 목록으로 3) 거래소:코드 검색어에 맞춰 H1 옆과 meta description 첫머리에 KOSDAQ: 046120 형식 노출(어제 제안 1의 근거 보강).
+- 제안(미실행): 1) 종목 페이지 Business profile을 DART 사업보고서 사업의 내용 요약으로 채우기 2) Peers 제목 링크를 screener.html?t=자기,동종 목록으로 3) Bing Webmaster Tools 등록과 사이트맵 제출(사용자 계정 작업). 어제 제안 1(title에 KOSPI:005930 형식)은 거래소:코드 검색어 근거로 재요청.
