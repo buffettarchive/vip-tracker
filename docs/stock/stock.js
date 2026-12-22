@@ -91,7 +91,7 @@
   var BOXC = {}, boxEl = null, boxFor = null;
   function boxChart(cv, d, tk){
     var c = canvas(cv), g = c.g, W = c.W, H = c.H, n = Math.min(d.c.length, 100), a = d.c.length - n;
-    var R = W - 52, Lx = 34, Tp = 28, Bt = H - 18, VH = Math.round((Bt - Tp) * .18), lo = Infinity, hi = -Infinity, vmax = 1;
+    var R = W - 52, Lx = 46, Tp = 28, Bt = H - 18, VH = Math.round((Bt - Tp) * .18), lo = Infinity, hi = -Infinity, vmax = 1;
     for (var i = a; i < d.c.length; i++){ lo = Math.min(lo, d.l[i]); hi = Math.max(hi, d.h[i]); vmax = Math.max(vmax, d.v[i] || 0); }
     var span = (hi - lo) || hi * .01 || 1; lo -= span * .05; hi += span * .05; span = hi - lo;
     var cw = (R - Lx) / n, X = function(i){ return Lx + (i - a + .5) * cw; }, Y = function(p){ return Tp + (hi - p) / span * (Bt - Tp); }, vy = function(v){ return Bt - v / vmax * VH; };
@@ -119,9 +119,10 @@
     boxFor = h;
     var info = [D0.boxoverIndustry, D0.boxoverCountry, D0.boxoverValue].filter(Boolean).map(esc).join('<span class="sep">&bull;</span>');
     boxEl.innerHTML = '<canvas width="466" height="219"></canvas><div class="bi"><b>' + esc(D0.boxoverCompany) + '</b>' + info + '</div>';
+    boxEl.classList.add("on");
     var r = h.getBoundingClientRect(), bh = boxEl.offsetHeight, top = r.top - bh - 8 < 0 ? r.bottom + 8 : r.top - bh - 8;
     boxEl.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - boxEl.offsetWidth - 8)) + window.scrollX + "px";
-    boxEl.style.top = top + window.scrollY + "px"; boxEl.classList.add("on");
+    boxEl.style.top = top + window.scrollY + "px";
     var sym = D0.boxoverSym, tk = D0.boxoverTicker, cv = boxEl.querySelector("canvas");
     var p = BOXC[sym] || (BOXC[sym] = fetch(CHART_API + "?s=" + encodeURIComponent(sym) + "&r=2y").then(function(x){ if (!x.ok) throw 0; return x.json(); }).then(function(d){ if (!d || !d.t || d.t.length < 2) throw 0; return d; }));
     p.then(function(d){ if (boxFor === h) boxChart(cv, d, tk); }).catch(function(){ delete BOXC[sym]; if (boxFor === h) cv.remove(); });

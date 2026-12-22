@@ -911,7 +911,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 </main>
 {FOOTER}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=8"></script>
+<script src="stock/stock.js?v=9"></script>
 </body>
 </html>
 """
