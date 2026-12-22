@@ -28,3 +28,5 @@
 - 한 일: 종목 페이지 Peers, Held by 코드에 Finviz와 같은 hover 상자 추가(build_stocks.py BOX, stock.js boxShow, stock.css .bo). 옛 주소 dashboard.html, guru.html(ko, en 포함)의 noindex 제거.
 - 관찰: 종목 페이지 2,557개 전부 Business profile 칸이 준비 중 문구(빈 데이터).
 - 제안(미실행): 1) 종목 페이지 Business profile을 DART 사업보고서 사업의 내용 요약으로 채우기 2) Peers 제목 링크를 screener.html?t=자기,동종 목록으로 3) Bing Webmaster Tools 등록과 사이트맵 제출(사용자 계정 작업). 어제 제안 1(title에 KOSPI:005930 형식)은 거래소:코드 검색어 근거로 재요청.
+- 추가 반영(사용자 승인): 종목 페이지 title을 Name (KOSPI:005930) Stock Price and Quote 형식으로, Peers 제목 링크를 screener.html?t=자기,동종 목록으로 변경(Finviz /screener?t=AAPL,MSFT,...). 배포 확인.
+- 사업 개요 미작성 원인: research.yml의 fetch_ir.py 단계에 ANTHROPIC_API_KEY 시크릿이 비어 있어 작성을 건너뜀(12/21 22:47 UTC 로그). 시크릿 등록 시 하루 400종목씩 자동 작성. Bing 등록은 사용자가 별도 에이전트(피클)에 위임.
