@@ -702,6 +702,24 @@ def profile_html(t, name, ko, prof, notes, lang="en"):
 
 
 PEERS, NAMES = {}, {}
+BOX = {}      # 종목코드 → (회사명, 업종, 값, 차트 심볼): Finviz의 티커 hover 상자(data-boxover-*)용
+
+
+def money(v):
+    """원 단위 금액을 종목 페이지 Market Cap 칸과 같은 형식으로 (₩2.10T)"""
+    if not v:
+        return ""
+    a = abs(v)
+    return "\u20a9" + (f"{v / 1e12:,.2f}T" if a >= 1e12 else f"{v / 1e9:,.2f}B" if a >= 1e9 else f"{v / 1e6:,.2f}M")
+
+
+def boxover(code):
+    """Finviz 티커 링크의 data-boxover-* 속성 (회사명, 업종, 국가, 시가총액 또는 AUM)"""
+    b = BOX.get(code)
+    if not b:
+        return ""
+    return (f' data-boxover-ticker="{code}" data-boxover-company="{esc(b[0])}" data-boxover-industry="{esc(b[1])}"'
+            f' data-boxover-country="South Korea" data-boxover-value="{esc(b[2])}" data-boxover-sym="{b[3]}"')
 
 
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
@@ -801,7 +819,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     data = {"st": sd, "ins": [[ymd(x["rcept_dt"]), float(str(x.get("irds_cnt") or 0).replace(",", "") or 0)] for x in ins[:300]],
             "fil": [[d, no, en] for d, no, nm, en, who in fl[:40]], "ed": [d for d, no, nm, en, who in fl if "잠정)실적" in nm.replace(" ", "")][:8],
             "rt": [[h["d"], h["act"]] for h in (cs.get("hist") or [])][:30],
-            "peers": [[p, NAMES.get(p, "")] for p in PEERS.get(t, [])]}
+            "peers": [[p, NAMES.get(p, "")] + (list(BOX[p]) if p in BOX else []) for p in PEERS.get(t, [])]}
     seg = (prof or {}).get("segments") or {}
     yr = re.search(r"(20\d\d)", ((seg.get("basis") or {}).get("en") or ""))
     if seg.get("items") and yr:
@@ -841,14 +859,14 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     facts_html = '<div class="lnk" style="height:auto;flex-wrap:wrap;justify-content:flex-start;gap:4px 24px;margin-top:8px;color:var(--mut)">' + "".join(f'<span>{k}: <span style="color:var(--tx2)">{v}</span></span>' for k, v in facts) + "</div>"
     # Held by: ETFs holding the stock, largest weight first (finviz.com shows ETFs here)
     hb = (HELDBY.get("by") or {}).get(t) or []
-    hold_tk = "".join(f'<a class="tk" href="/stock/{e}/" title="{esc((HELDBY["etfs"].get(e) or [""])[0])}: {w:.2f}%">{e}</a>' for e, w in hb[:8])
+    hold_tk = "".join(f'<span class="tkh"{boxover(e)}><a class="tk" href="/stock/{e}/">{e}</a></span>' if e in BOX else f'<a class="tk" href="/stock/{e}/" title="{esc((HELDBY["etfs"].get(e) or [""])[0])}: {w:.2f}%">{e}</a>' for e, w in hb[:8])
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
 <link rel="canonical" href="{SITE}/stock/{t}/" />
 <meta property="og:title" content="{esc(name)} ({t}) | koreanstocks" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{SITE}/stock/{t}/" />
-<link rel="stylesheet" href="stock/stock.css?v=6" />
+<link rel="stylesheet" href="stock/stock.css?v=7" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {ADS_HEAD}</head>
 <body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
@@ -893,7 +911,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 </main>
 {FOOTER}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=7"></script>
+<script src="stock/stock.js?v=8"></script>
 </body>
 </html>
 """
@@ -958,6 +976,14 @@ def main():
     global PEERS
     PEERS = peerlib.build(rows, load(f"{CACHE}/peers_manual.json", {}) or {}, load(f"{CACHE}/biz_text.json", {}) or {})
     NAMES.update({r["t"]: r.get("name") or r.get("ko") or "" for r in rows})
+    for r in rows:
+        if r.get("name"):
+            BOX[r["t"]] = (r["name"], r.get("ind") or "", money(r.get("mcap")), r["t"] + (".KS" if r["x"] == "KOSPI" else ".KQ"))
+    _etf = load("docs/etf.json") or {}
+    for x in _etf.get("rows", []):
+        e = dict(zip(_etf["meta"]["fields"], x))
+        if e.get("name") and e["t"] not in BOX:
+            BOX[e["t"]] = (e["name"], "Exchange Traded Fund", ("AUM: " + money(e.get("aum"))) if e.get("aum") else "", e["t"] + ".KS")
 
     # 1) 업종별 시세 묶음 (시장별 시가총액 순위, 업종 PER 중앙값 포함)
     rank = {}

@@ -81,8 +81,57 @@
     var el = $("peers"); if (!el) return;
     var list = QD.peers || [];
     if (!list.length){ el.hidden = true; return; }
-    el.innerHTML += list.map(function(p){ return '<a class="tk" href="stock/' + p[0] + '/" title="' + esc(p[1]) + '"><i>' + p[0].charAt(0) + '<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock' + p[0] + '.svg" alt="" loading="lazy" onerror="this.remove()"></i>' + p[0] + '</a>'; }).join("");
+    el.innerHTML += list.map(function(p){
+      var a = '<a class="tk" href="stock/' + p[0] + '/"' + (p[2] ? "" : ' title="' + esc(p[1]) + '"') + '><i>' + p[0].charAt(0) + '<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock' + p[0] + '.svg" alt="" loading="lazy" onerror="this.remove()"></i>' + p[0] + '</a>';
+      return p[2] ? '<span class="tkh" data-boxover-ticker="' + p[0] + '" data-boxover-company="' + esc(p[2]) + '" data-boxover-industry="' + esc(p[3]) + '" data-boxover-country="South Korea" data-boxover-value="' + esc(p[4]) + '" data-boxover-sym="' + esc(p[5]) + '">' + a + '</span>' : a;
+    }).join("");
   }
+
+  /* ── Ticker hover box, as on finviz.com: daily chart of the last months, then company, industry, country and value ── */
+  var BOXC = {}, boxEl = null, boxFor = null;
+  function boxChart(cv, d, tk){
+    var c = canvas(cv), g = c.g, W = c.W, H = c.H, n = Math.min(d.c.length, 100), a = d.c.length - n;
+    var R = W - 52, Lx = 34, Tp = 28, Bt = H - 18, VH = Math.round((Bt - Tp) * .18), lo = Infinity, hi = -Infinity, vmax = 1;
+    for (var i = a; i < d.c.length; i++){ lo = Math.min(lo, d.l[i]); hi = Math.max(hi, d.h[i]); vmax = Math.max(vmax, d.v[i] || 0); }
+    var span = (hi - lo) || hi * .01 || 1; lo -= span * .05; hi += span * .05; span = hi - lo;
+    var cw = (R - Lx) / n, X = function(i){ return Lx + (i - a + .5) * cw; }, Y = function(p){ return Tp + (hi - p) / span * (Bt - Tp); }, vy = function(v){ return Bt - v / vmax * VH; };
+    g.font = FONT(400, 10); g.textBaseline = "middle";
+    var step = nice(span, 6);
+    for (var k = Math.ceil(lo / step) * step; k <= hi; k += step){ var yy = Math.round(Y(k)) + .5; g.strokeStyle = "rgba(124,130,152,.12)"; g.beginPath(); g.moveTo(Lx, yy); g.lineTo(R, yy); g.stroke(); g.fillStyle = "#a3a8b9"; g.textAlign = "left"; g.fillText(num(k, step < 1 ? 2 : 0), R + 6, yy); }
+    g.textAlign = "right"; g.fillStyle = "#676f85"; [vmax / 2, vmax].forEach(function(v){ g.fillText(F.vol(v), Lx - 4, vy(v)); });
+    var bw = Math.max(1, cw * .62), lastM = -1;
+    for (var j = a; j < d.c.length; j++){
+      var up = d.c[j] >= d.o[j], x = X(j), col = up ? "#34c062" : "#fb5057";
+      g.fillStyle = up ? "rgba(52,192,98,.35)" : "rgba(251,80,87,.35)"; g.fillRect(x - bw / 2, vy(d.v[j] || 0), bw, Bt - vy(d.v[j] || 0));
+      g.strokeStyle = col; g.beginPath(); g.moveTo(Math.round(x) + .5, Y(d.h[j])); g.lineTo(Math.round(x) + .5, Y(d.l[j])); g.stroke();
+      g.fillStyle = col; var y1 = Y(Math.max(d.o[j], d.c[j])), y2 = Y(Math.min(d.o[j], d.c[j])); g.fillRect(x - bw / 2, y1, bw, Math.max(1, y2 - y1));
+      var m = kst(d.t[j]).getUTCMonth(); if (m !== lastM){ if (lastM >= 0){ g.fillStyle = "#a3a8b9"; g.textAlign = "center"; g.fillText(MON[m], x, H - 8); } lastM = m; }
+    }
+    var last = d.c[d.c.length - 1], prev = d.c[d.c.length - 2], ch = last - prev, dl = kst(d.t[d.t.length - 1]);
+    g.textAlign = "left"; g.fillStyle = "#f3f3f5"; g.font = FONT(500, 20); g.fillText(tk, 8, 14);
+    var tw = g.measureText(tk).width; g.font = FONT(400, 10); g.fillStyle = "#a3a8b9"; g.fillText(MON[dl.getUTCMonth()] + " " + dl.getUTCDate(), 16 + tw, 15);
+    g.textAlign = "right"; g.font = FONT(500, 10); g.fillStyle = ch >= 0 ? "#34c062" : "#fb5057"; g.fillText((ch > 0 ? "+" : "") + num(ch) + " (" + (ch > 0 ? "+" : "") + num(ch / prev * 100, 2) + "%)", R, 15);
+    g.save(); g.translate(14, (Tp + Bt) / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.font = FONT(600, 10); g.fillStyle = "#676f85"; g.fillText("DAILY", 0, 0); g.restore();
+  }
+  function boxShow(h){
+    var D0 = h.dataset;
+    if (!boxEl){ boxEl = document.createElement("div"); boxEl.className = "bo"; document.body.appendChild(boxEl); }
+    boxFor = h;
+    var info = [D0.boxoverIndustry, D0.boxoverCountry, D0.boxoverValue].filter(Boolean).map(esc).join('<span class="sep">&bull;</span>');
+    boxEl.innerHTML = '<canvas width="466" height="219"></canvas><div class="bi"><b>' + esc(D0.boxoverCompany) + '</b>' + info + '</div>';
+    var r = h.getBoundingClientRect(), bh = boxEl.offsetHeight, top = r.top - bh - 8 < 0 ? r.bottom + 8 : r.top - bh - 8;
+    boxEl.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - boxEl.offsetWidth - 8)) + window.scrollX + "px";
+    boxEl.style.top = top + window.scrollY + "px"; boxEl.classList.add("on");
+    var sym = D0.boxoverSym, tk = D0.boxoverTicker, cv = boxEl.querySelector("canvas");
+    var p = BOXC[sym] || (BOXC[sym] = fetch(CHART_API + "?s=" + encodeURIComponent(sym) + "&r=2y").then(function(x){ if (!x.ok) throw 0; return x.json(); }).then(function(d){ if (!d || !d.t || d.t.length < 2) throw 0; return d; }));
+    p.then(function(d){ if (boxFor === h) boxChart(cv, d, tk); }).catch(function(){ delete BOXC[sym]; if (boxFor === h) cv.remove(); });
+  }
+  function boxHide(){ boxFor = null; if (boxEl) boxEl.classList.remove("on"); }
+  document.addEventListener("mouseover", function(e){
+    var h = e.target.closest && e.target.closest("[data-boxover-ticker]");
+    if (h && h !== boxFor && matchMedia("(hover: hover)").matches) boxShow(h); else if (!h && boxFor) boxHide();
+  });
+  window.addEventListener("scroll", boxHide, {passive: true});
 
   /* ── Analyst implied upside: summary and per report ── */
   function analyst(){
