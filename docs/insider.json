@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T16:44+09:00",
+  "updated_at": "2026-12-22T16:59+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261222000520",
+  "last_seen": "20261222000546",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -42,9 +42,48 @@
     "20261222000392",
     "20261222000450",
     "20261222000457",
-    "20261222000460"
+    "20261222000460",
+    "20261222000534"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261222000546",
+      "rcept_dt": "2026-12-22",
+      "corp_name": "KSS해운",
+      "stock_code": "044450",
+      "market": "KOSPI",
+      "corp_code": "00160232",
+      "repror": "케이에스에스해운우리사주조합",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "2,154",
+      "total_cnt": "2,948,341",
+      "irds_rate": "0.01",
+      "hold_rate": "13.06",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261222000546&dcm_no=11717549",
+      "dcm_no": "11717549"
+    },
+    {
+      "rcept_no": "20261222000527",
+      "rcept_dt": "2026-12-22",
+      "corp_name": "삼익악기",
+      "stock_code": "002450",
+      "market": "KOSPI",
+      "corp_code": "00127857",
+      "repror": "스페코",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "51,994",
+      "total_cnt": "15,310,056",
+      "irds_rate": "0.06",
+      "hold_rate": "18.38",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261222000527&dcm_no=11717441",
+      "dcm_no": "11717441"
+    },
     {
       "rcept_no": "20261222000520",
       "rcept_dt": "2026-12-22",
