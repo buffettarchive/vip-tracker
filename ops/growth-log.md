@@ -35,3 +35,4 @@
 
 - Bing Webmaster Tools 등록 완료(피클 대행, 사용자 보고): Google Search Console 가져오기로 소유권 확인. sitemap.xml 처리 성공, 발견 URL 3.8K, 오류 0, 경고 0. URL Inspection 결과 홈은 Indexed, /stock/005930/과 /stock/000660/은 Not discovered. 세 URL 모두 색인 요청(일일 할당 100건 중 3건 사용). 데이터 반영까지 최대 48시간.
 - IndexNow 도입: 키 파일 docs/385e932fa0ca98ff544a1f97549a3e76.txt, 제출 스크립트 ops/indexnow.py, i18n.yml에 단계 추가(종목 페이지 갱신 커밋이 push되면 바뀐 HTML 주소만 제출, 수동 실행 시 indexnow_all로 사이트맵 전체 제출). 첫 전체 제출(3,770건)은 403 SiteVerificationNotCompleted(키 확인 대기). 90분 뒤 재시도 예약.
+- IndexNow 재시도(12/22 17:07 UTC 실행): 사이트맵 전체 3,770건 제출, 응답 200(성공). 이후 종목 페이지 갱신 커밋마다 바뀐 주소만 자동 제출.
