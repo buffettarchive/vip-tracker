@@ -738,7 +738,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     tagline = ((prof or {}).get("tagline") or {}).get("en") if prof else None
     desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, " + (esc(tagline) + ". " if tagline else "") +
             "Business profile, revenue mix, ownership and governance, financial statements from DART, analyst targets and insider trading, in English.")
-    title = f"{name} ({t}) Stock Price and Quote | koreanstocks"
+    title = f"{name} ({r['x']}:{t}) Stock Price and Quote | koreanstocks"     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
     # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
     S = lambda v: "static:" + v
     snap_cols = [
@@ -887,7 +887,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     <div class="pane" id="pane"><canvas id="cv"></canvas><div class="leg" id="cleg"></div><div class="zm"><button type="button" data-z="-1" title="Zoom out">&minus;</button><button type="button" data-z="1" title="Zoom in">+</button></div></div>
   </section>
   <div class="ad" data-ad="leader" hidden style="margin-bottom:16px"></div>
-  <div class="lnk"><div class="row" id="peers"><a href="screener.html?ind={quote(r['ind'] or '')}">Peers</a></div><div class="row">{(f'<a href="etf.html?ft=etf">Held by</a>' + hold_tk) if hold_tk else ''}</div><a class="to" href="#statements">Scroll to Statements &darr;</a></div>
+  <div class="lnk"><div class="row" id="peers"><a href="{('screener.html?t=' + ','.join([t] + PEERS.get(t, []))) if PEERS.get(t) else 'screener.html?ind=' + quote(r['ind'] or '')}">Peers</a></div><div class="row">{(f'<a href="etf.html?ft=etf">Held by</a>' + hold_tk) if hold_tk else ''}</div><a class="to" href="#statements">Scroll to Statements &darr;</a></div>
   {snap_html}
   <div class="fa" id="fa"><div class="hd"><div class="seg" data-g="fa"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div></div>
     <div class="box"><div><canvas data-f="eps"></canvas></div><div><canvas data-f="rev"></canvas></div><div><canvas data-f="shs"></canvas></div></div></div>
