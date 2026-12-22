@@ -30,3 +30,7 @@
 - 제안(미실행): 1) 종목 페이지 Business profile을 DART 사업보고서 사업의 내용 요약으로 채우기 2) Peers 제목 링크를 screener.html?t=자기,동종 목록으로 3) Bing Webmaster Tools 등록과 사이트맵 제출(사용자 계정 작업). 어제 제안 1(title에 KOSPI:005930 형식)은 거래소:코드 검색어 근거로 재요청.
 - 추가 반영(사용자 승인): 종목 페이지 title을 Name (KOSPI:005930) Stock Price and Quote 형식으로, Peers 제목 링크를 screener.html?t=자기,동종 목록으로 변경(Finviz /screener?t=AAPL,MSFT,...). 배포 확인.
 - 사업 개요 미작성 원인: research.yml의 fetch_ir.py 단계에 ANTHROPIC_API_KEY 시크릿이 비어 있어 작성을 건너뜀(12/21 22:47 UTC 로그). 시크릿 등록 시 하루 400종목씩 자동 작성. Bing 등록은 사용자가 별도 에이전트(피클)에 위임.
+
+## 2026-12-23
+
+- Bing Webmaster Tools 등록 완료(피클 대행, 사용자 보고): Google Search Console 가져오기로 소유권 확인. sitemap.xml 처리 성공, 발견 URL 3.8K, 오류 0, 경고 0. URL Inspection 결과 홈은 Indexed, /stock/005930/과 /stock/000660/은 Not discovered. 세 URL 모두 색인 요청(일일 할당 100건 중 3건 사용). 데이터 반영까지 최대 48시간.
