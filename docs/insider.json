@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T11:59+09:00",
+  "updated_at": "2026-12-23T13:40+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261223000160",
+  "last_seen": "20261223000197",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -65,6 +65,23 @@
     "20261223000160"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261223000197",
+      "rcept_dt": "2026-12-23",
+      "corp_name": "제이앤티씨",
+      "stock_code": "204270",
+      "market": "KOSDAQ",
+      "corp_code": "00447575",
+      "repror": "장윤정",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "9,010",
+      "total_cnt": "101,971",
+      "irds_rate": "0.01",
+      "hold_rate": "0.17",
+      "method": "장내매수"
+    },
     {
       "rcept_no": "20261223000145",
       "rcept_dt": "2026-12-23",
