@@ -702,24 +702,17 @@ def profile_html(t, name, ko, prof, notes, lang="en"):
 
 
 PEERS, NAMES = {}, {}
-BOX = {}      # 종목코드 → (회사명, 업종, 값, 차트 심볼): Finviz의 티커 hover 상자(data-boxover-*)용
-
-
-def money(v):
-    """원 단위 금액을 종목 페이지 Market Cap 칸과 같은 형식으로 (₩2.10T)"""
-    if not v:
-        return ""
-    a = abs(v)
-    return "\u20a9" + (f"{v / 1e12:,.2f}T" if a >= 1e12 else f"{v / 1e9:,.2f}B" if a >= 1e9 else f"{v / 1e6:,.2f}M")
+BOX = {}      # 종목코드 → (회사명, 업종, 시세 묶음 이름, 차트 심볼): Finviz의 티커 hover 상자(data-boxover-*)용.
+              # 시가총액, AUM은 시세마다 바뀌므로 페이지에 넣지 않고 hover 때 시세 묶음(stock/q/*.json)에서 읽음 (페이지가 매번 다시 쓰이지 않게)
 
 
 def boxover(code):
-    """Finviz 티커 링크의 data-boxover-* 속성 (회사명, 업종, 국가, 시가총액 또는 AUM)"""
+    """Finviz 티커 링크의 data-boxover-* 속성 (회사명, 업종, 국가; 시가총액 또는 AUM은 stock.js가 시세 묶음에서 채움)"""
     b = BOX.get(code)
     if not b:
         return ""
     return (f' data-boxover-ticker="{code}" data-boxover-company="{esc(b[0])}" data-boxover-industry="{esc(b[1])}"'
-            f' data-boxover-country="South Korea" data-boxover-value="{esc(b[2])}" data-boxover-sym="{b[3]}"')
+            f' data-boxover-country="South Korea" data-boxover-q="{b[2]}" data-boxover-sym="{b[3]}"')
 
 
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
@@ -911,7 +904,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 </main>
 {FOOTER}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=9"></script>
+<script src="stock/stock.js?v=10"></script>
 </body>
 </html>
 """
@@ -978,12 +971,12 @@ def main():
     NAMES.update({r["t"]: r.get("name") or r.get("ko") or "" for r in rows})
     for r in rows:
         if r.get("name"):
-            BOX[r["t"]] = (r["name"], r.get("ind") or "", money(r.get("mcap")), r["t"] + (".KS" if r["x"] == "KOSPI" else ".KQ"))
+            BOX[r["t"]] = (r["name"], r.get("ind") or "", slug(r.get("ind")), r["t"] + (".KS" if r["x"] == "KOSPI" else ".KQ"))
     _etf = load("docs/etf.json") or {}
     for x in _etf.get("rows", []):
         e = dict(zip(_etf["meta"]["fields"], x))
         if e.get("name") and e["t"] not in BOX:
-            BOX[e["t"]] = (e["name"], "Exchange Traded Fund", ("AUM: " + money(e.get("aum"))) if e.get("aum") else "", e["t"] + ".KS")
+            BOX[e["t"]] = (e["name"], "Exchange Traded Fund", "etf", e["t"] + ".KS")
 
     # 1) 업종별 시세 묶음 (시장별 시가총액 순위, 업종 PER 중앙값 포함)
     rank = {}

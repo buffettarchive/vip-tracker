@@ -83,12 +83,12 @@
     if (!list.length){ el.hidden = true; return; }
     el.innerHTML += list.map(function(p){
       var a = '<a class="tk" href="stock/' + p[0] + '/"' + (p[2] ? "" : ' title="' + esc(p[1]) + '"') + '><i>' + p[0].charAt(0) + '<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock' + p[0] + '.svg" alt="" loading="lazy" onerror="this.remove()"></i>' + p[0] + '</a>';
-      return p[2] ? '<span class="tkh" data-boxover-ticker="' + p[0] + '" data-boxover-company="' + esc(p[2]) + '" data-boxover-industry="' + esc(p[3]) + '" data-boxover-country="South Korea" data-boxover-value="' + esc(p[4]) + '" data-boxover-sym="' + esc(p[5]) + '">' + a + '</span>' : a;
+      return p[2] ? '<span class="tkh" data-boxover-ticker="' + p[0] + '" data-boxover-company="' + esc(p[2]) + '" data-boxover-industry="' + esc(p[3]) + '" data-boxover-country="South Korea" data-boxover-q="' + esc(p[4]) + '" data-boxover-sym="' + esc(p[5]) + '">' + a + '</span>' : a;
     }).join("");
   }
 
   /* ── Ticker hover box, as on finviz.com: daily chart of the last months, then company, industry, country and value ── */
-  var BOXC = {}, boxEl = null, boxFor = null;
+  var BOXC = {}, BOXQ = {}, boxEl = null, boxFor = null;
   function boxChart(cv, d, tk){
     var c = canvas(cv), g = c.g, W = c.W, H = c.H, n = Math.min(d.c.length, 100), a = d.c.length - n;
     var R = W - 52, Lx = 46, Tp = 28, Bt = H - 18, VH = Math.round((Bt - Tp) * .18), lo = Infinity, hi = -Infinity, vmax = 1;
@@ -117,8 +117,17 @@
     var D0 = h.dataset;
     if (!boxEl){ boxEl = document.createElement("div"); boxEl.className = "bo"; document.body.appendChild(boxEl); }
     boxFor = h;
-    var info = [D0.boxoverIndustry, D0.boxoverCountry, D0.boxoverValue].filter(Boolean).map(esc).join('<span class="sep">&bull;</span>');
-    boxEl.innerHTML = '<canvas width="466" height="219"></canvas><div class="bi"><b>' + esc(D0.boxoverCompany) + '</b>' + info + '</div>';
+    var info = function(v){ return [D0.boxoverIndustry, D0.boxoverCountry, v].filter(Boolean).map(esc).join('<span class="sep">&bull;</span>'); };
+    boxEl.innerHTML = '<canvas width="466" height="219"></canvas><div class="bi"><b>' + esc(D0.boxoverCompany) + '</b><span class="bv">' + info("") + '</span></div>';
+    // market cap (AUM for ETFs) from the same hourly quote file the quote pages read
+    var qs = D0.boxoverQ;
+    if (qs){
+      var qp = BOXQ[qs] || (BOXQ[qs] = fetch("stock/q/" + qs + ".json" + bust).then(function(x){ if (!x.ok) throw 0; return x.json(); }));
+      qp.then(function(j){
+        var i = j.meta.fields.indexOf("mcap"), row = j.rows.filter(function(a){ return a[0] === D0.boxoverTicker; })[0], v = row && i >= 0 ? row[i] : null;
+        if (boxFor === h && v) boxEl.querySelector(".bv").innerHTML = info((qs === "etf" ? "AUM: " : "") + big(v, "\u20a9"));
+      }).catch(function(){ delete BOXQ[qs]; });
+    }
     boxEl.classList.add("on");
     var r = h.getBoundingClientRect(), bh = boxEl.offsetHeight, top = r.top - bh - 8 < 0 ? r.bottom + 8 : r.top - bh - 8;
     boxEl.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - boxEl.offsetWidth - 8)) + window.scrollX + "px";
