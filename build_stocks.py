@@ -855,7 +855,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         if cls_:
             bits.append(f"In the koreanstocks screener it is classified under {esc(cls_)}.")
         if legal and legal.lower() != name.lower():
-            bits.append(f"Its English name in DART filings is {esc(legal)}.")
+            bits.append(f"Its English name in DART filings is {esc(legal.rstrip('.'))}.")
         ceos_ = ceo_names((ifo or {}).get("ceo"))
         if re.fullmatch(r"\d{8}", est):
             bits.append(f"The company was established on {date_en(est)}" + (f" and its {ceo_txt(ceos_)}." if ceos_ else "."))
