@@ -1,0 +1,143 @@
+{
+ "tagline": {
+  "en": "Robot actuator and reducer maker, also selling indoor and outdoor autonomous robots",
+  "ko": "로봇 액츄에이터와 감속기를 제조하고 실내외 자율주행로봇도 판매하는 기업"
+ },
+ "overview": {
+  "en": [
+   "Robotis makes robot components, mainly actuators (joint drive modules sold under the DYNAMIXEL name) and reducers, and also makes and sells indoor and outdoor autonomous mobile robots. It was founded in 1999 and listed on KOSDAQ in 2018 through the technology growth special listing route.",
+   "In 1H23, actuators and related parts accounted for 90.8% of revenue and autonomous robots for 9.2%. Its main customers are overseas defense companies, overseas research institutes, big tech companies and small robot startups, while indoor autonomous robots are sold on a subscription basis to domestic and overseas hotels and government offices. Exports were about 69% of sales as of the 2023 half-year report.",
+   "The report forecasts 2023 consolidated revenue of KRW 28.9bn (+11.8% YoY) and an operating loss of KRW 5.9bn, with losses continuing from the prior year. Competitors in actuators and reducers include Japanese robot component makers such as SMC, Keyence, Omron, Yaskawa, Mitsubishi and Harmonic Drive, and domestic firms Neuromeka, SPG and SBB Tech. The source does not give the company's market share or rank."
+  ],
+  "ko": [
+   "로보티즈는 로봇 부품인 액츄에이터와 감속기를 제조해 판매하고, 실내외 자율주행로봇도 제조해 판매하는 기업이다. 1999년에 설립되었고, 2018년 기술성장기업 특례상장으로 코스닥에 상장했다. 액츄에이터는 DYNAMIXEL이라는 제품명으로 판매된다.",
+   "2023년 상반기 기준 매출 비중은 액츄에이터 등이 90.8%, 자율주행로봇이 9.2%였다. 주 고객은 해외 방산업체, 해외 연구기관, 빅테크, 소형 로봇 스타트업 등이며, 실내 자율주행로봇은 국내외 호텔과 관공서에 구독서비스 형태로 제공된다. 2023년 반기 사업 보고서 기준 수출 비중은 약 69%였다.",
+   "보고서는 2023년 연결 매출액을 289억원(+11.8% YoY), 영업손실을 59억원으로 전망했으며 적자가 지속될 것으로 보았다. 액츄에이터와 감속기의 경쟁사로는 SMC, Keyence, Omron, Yaskawa, Mitsubishi, 하모닉 드라이브 등 일본 로봇 부품사와 뉴로메카, 에스피지, 에스비비테크 등이 언급되었다. 보고서에는 회사의 시장점유율이나 순위가 제시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H23 revenue split",
+   "ko": "2023년 상반기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Actuators and related parts",
+    "ko": "액츄에이터 등",
+    "pct": 90.8
+   },
+   {
+    "en": "Autonomous mobile robots",
+    "ko": "자율주행로봇",
+    "pct": 9.2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "DYNAMIXEL actuators (for example Dynamixel X and Dynamixel P), joint drive modules used as core parts in education, research, service and industrial robots",
+   "ko": "DYNAMIXEL 액츄에이터(Dynamixel X, Dynamixel P 등). 교육용, 연구용, 서비스 및 산업용 로봇의 관절 구동 핵심 부품으로 쓰인다."
+  },
+  {
+   "en": "Reducers (DYD series), which convert motor rotation into torque for precise control, mainly for cobots and service robots",
+   "ko": "감속기(DYD 시리즈). 모터의 회전력을 토크로 바꾸어 정밀 제어를 가능하게 하며, 협동로봇과 서비스로봇에 주로 쓰인다."
+  },
+  {
+   "en": "TurtleBot3, a small R&D robot platform with open-source software and hardware, sold to public institutions, universities and corporate development teams",
+   "ko": "터틀봇3. 오픈소스 소프트웨어와 하드웨어 플랫폼을 갖춘 소형 연구개발용 로봇으로, 공공기관, 대학 연구소, 기업 개발부서에 납품된다."
+  },
+  {
+   "en": "Indoor autonomous robot (named 집개미 in the source), with a robot arm for pressing buttons, transferring items and knocking, used for item delivery and guest service at hotels, sold on subscription",
+   "ko": "실내 자율주행로봇(제품명 집개미). 로봇팔로 버튼 누르기, 물건 이송, 노크 등이 가능하며, 호텔 등에서 물품 이송과 접객에 쓰이고 구독서비스 형태로 제공된다."
+  },
+  {
+   "en": "Outdoor autonomous robot (named 일개미 in the source), a deep-learning-based mobile robot for parcel and food delivery in urban areas, apartment complexes, hotels and government buildings, still at the launch preparation stage",
+   "ko": "실외 자율주행로봇(제품명 일개미). 딥러닝 기반 실외 이동로봇으로 도심지, 아파트단지, 호텔, 관공서에서 택배와 음식료 배송에 쓰이며, 출시를 준비하는 단계이다."
+  }
+ ],
+ "customers": {
+  "en": "According to the report, the company sells mainly to overseas defense companies, overseas research institutes, big tech companies and small robot startups, with the 2023 export share at about 69%. Because the robot industry is still in its early stage, no specific customer accounts for a high share, and individual orders are small. Domestic customers include research institutes, robot startups and Samick THK, mainly for actuators. Indoor autonomous robots are sold on a subscription basis to domestic and overseas hotels and government offices.",
+  "ko": "보고서에 따르면 주로 해외 방산업체, 해외 연구기관, 빅테크, 중소 로봇 스타트업에 매출이 발생하며, 2023년 반기 사업 보고서 기준 수출 비중은 약 69%였다. 로봇 산업이 아직 초기 단계여서 특정 고객의 비중은 높지 않고 고객별 주문 규모도 작은 편이다. 국내 고객은 각종 연구기관, 로봇 스타트업, 삼익THK 등이며 주로 액츄에이터를 구매한다. 실내 자율주행로봇은 국내외 호텔과 관공서에 구독서비스 형태로 제공된다."
+ },
+ "competition": {
+  "en": "The source does not give a market share or rank for the company. Named competitors in actuators and reducers are Japanese robot component makers (SMC, Keyence, Omron, Yaskawa, Mitsubishi, Harmonic Drive), together with Neuromeka, SPG and SBB Tech. In autonomous robots, the source names overseas robot startups and, in Korea, the unlisted companies Newbility and Twinny.",
+  "ko": "보고서에는 회사의 시장점유율이나 순위가 제시되지 않았다. 액츄에이터와 감속기 분야의 경쟁사로는 일본 로봇 부품사(SMC, Keyence, Omron, Yaskawa, Mitsubishi, 하모닉 드라이브 등), 뉴로메카, 에스피지, 에스비비테크가 언급되었다. 자율주행로봇 분야에서는 해외의 각종 로봇 스타트업과 국내 비상장사 뉴빌리티, 트위니가 언급되었다."
+ },
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Founded to pursue robot solutions business.",
+   "ko": "로봇솔루션 사업을 영위하기 위해 ㈜로보티즈가 설립되었다."
+  },
+  {
+   "year": "2003",
+   "en": "Launched DYNAMIXEL, a robot-dedicated actuator.",
+   "ko": "로봇 전용 액츄에이터 DYNAMIXEL을 출시했다."
+  },
+  {
+   "year": "2017",
+   "en": "LG Electronics invested KRW 9.0bn through a rights offering and became the second largest shareholder.",
+   "ko": "LG전자가 유상증자를 통해 90억원을 투자하여 2대 주주가 되었다."
+  },
+  {
+   "year": "2018",
+   "en": "Listed on KOSDAQ through the technology growth special listing route.",
+   "ko": "기술성장기업 특례상장으로 코스닥에 상장했다."
+  },
+  {
+   "year": "2019",
+   "en": "Passed an industrial convergence regulatory sandbox demonstration exemption for outdoor autonomous robots.",
+   "ko": "실외 자율주행로봇에 대해 산업융합 규제 샌드박스 실증특례를 통과했다."
+  },
+  {
+   "year": "2023",
+   "en": "Subscription service for the indoor autonomous robot launched at domestic and overseas hotels and government offices.",
+   "ko": "실내 자율주행로봇 구독서비스가 국내외 호텔과 관공서에 런칭되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects the actuator and reducer business to stay attractive given the broad growth of the robot industry, and it cites the company's technology in robot components.",
+   "ko": "보고서는 로봇산업 전반의 확장성과 성장성을 고려할 때 액츄에이터와 감속기 사업의 매력도가 향후에도 높을 것으로 보았으며, 로봇 부품 분야의 선도적인 기술력을 긍정적으로 평가했다."
+  },
+  {
+   "en": "The report forecasts 2023 consolidated revenue of KRW 28.9bn (+11.8% YoY) and an operating loss of KRW 5.9bn, with actuator sales supported by larger overseas orders while the autonomous robot segment is expected to lag.",
+   "ko": "보고서는 2023년 연결 매출액을 289억원(+11.8% YoY), 영업손실을 59억원으로 전망했다. 액츄에이터 등은 해외고객 주문 확대로 견조할 것으로 보았으나, 자율주행로봇 부문은 다소 미진할 것으로 전망했다."
+  },
+  {
+   "en": "The report expects the first outdoor autonomous robot sales in 2024 and growth in indoor autonomous robot sales, supported by easing regulation and rising customer needs.",
+   "ko": "보고서는 2024년부터 실외 자율주행로봇의 첫 매출이 발생하고 실내 자율주행로봇 매출이 성장할 것으로 기대했다. 관련 규제 완화와 잠재고객의 니즈 증가가 근거로 제시되었다."
+  },
+  {
+   "en": "The report lists two check points: whether the R&D expense ratio to sales declines, and whether cooperation with the LG group strengthens.",
+   "ko": "보고서는 체크 포인트로 매출액 대비 연구개발비 비중의 감소 여부와 LG그룹과의 협력 강화 여부를 제시했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report expects operating losses to continue in 2023, with an operating loss forecast of KRW 5.9bn.",
+   "ko": "보고서는 2023년에도 영업적자가 지속될 것으로 전망했으며, 영업손실 전망치는 59억원이다."
+  },
+  {
+   "en": "The report expects the indoor and outdoor autonomous robot segment to underperform in 2023.",
+   "ko": "보고서는 실내외 자율주행로봇 부문이 2023년에 다소 미진할 것으로 전망했다."
+  },
+  {
+   "en": "According to the report, there is currently no clear business collaboration with LG Electronics, so the expected benefit from renewed cooperation is uncertain.",
+   "ko": "보고서에 따르면 현재 LG전자와 뚜렷한 사업 협업은 없는 것으로 파악되며, 협업이 재개될지는 불확실하다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder group is Kim Byeong-su and others, holding 31.67% as of the report date, down from 32.9% at 1H23 because of convertible bond conversions in the third quarter. LG Electronics holds 7.53%, down from 7.8% at 1H23, and became the second largest shareholder after investing KRW 9.0bn through a rights offering. The dividend yield is shown as 0.0% for all periods in the source.",
+  "ko": "최대주주 및 특수관계인은 김병수 외 1인이며, 보고서 작성 시점 기준 지분은 31.67%이다. 1H23 기준 32.9%였으나 3분기 중 전환사채 전환 등으로 감소했다. LG전자는 7.53%(1H23 기준 7.8%)를 보유하고 있으며, 유상증자로 90억원을 투자해 2대 주주가 되었다. 보고서의 배당수익률은 모든 기간에 대해 0.0%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "69246",
+  "date": "2023-11-09",
+  "title": "로봇 부품과 자율주행로봇으로 도전한다",
+  "page": "https://m.stock.naver.com/research/company/69246"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

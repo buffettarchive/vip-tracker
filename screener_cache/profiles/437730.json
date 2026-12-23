@@ -1,0 +1,190 @@
+{
+ "tagline": {
+  "en": "Maker of motors, controllers and reducers, integrated into smart actuators for EV, defense and robots",
+  "ko": "모터, 제어기, 감속기를 통합한 액추에이터와 파워유닛을 자동차, 방산, 로봇 고객에 공급하는 제조업체"
+ },
+ "overview": {
+  "en": [
+   "Samhyun, founded in September 1988, makes motors, controllers and reducers and integrates them into 3-in-1 smart actuators and smart power units. Its products are used in vehicle electronic parts, unmanned defense systems, and robot joint and drive modules.",
+   "Mobility is the core segment. Per the FY2025 sales table, CVVD accounted for 43% of revenue, DCT 22% and SBW 14%. The report names Hyundai Motor Group and related suppliers as its main mobility customers, and the company supplies products under direct B2B contracts. Total revenue was KRW 95.042bn in FY2025 against KRW 100.448bn in FY2024, and exports were KRW 20.712bn in FY2025. The report gives no market share or ranking for the company. It omits order backlog and price trends, citing confidentiality.",
+   "The report highlights expansion into defense, robots and new subsidiaries. EV Solution is described as providing VCU hardware and software and an EV open platform. KCase Labs, which the report says was brought in as a subsidiary, offers autonomous robot software and modular robot components. The India subsidiary was established in September 2024 and the Changshu, China subsidiary in August 2025."
+  ],
+  "ko": [
+   "삼현은 1988년 9월 창업한 이래 모터, 제어기, 감속기를 생산하고 이를 통합한 3-in-1 스마트 액추에이터와 스마트 파워유닛을 제조한다. 제품은 모빌리티 전장 부품, 무인화 방산, 로봇 관절 및 구동 모듈에 적용된다.",
+   "매출의 중심은 모빌리티 부문이다. 2025년 매출 비중은 CVVD 43%, DCT 22%, SBW 14%였다. 보고서는 주요 모빌리티 고객으로 현대자동차 그룹 및 관련 협력사를 제시하며, 고객과 직접 거래하는 B2B 방식으로 제품을 납품한다고 밝혔다. 매출액은 2025년 950.42억원, 2024년 1,004.48억원이었고, 2025년 수출액은 207.12억원이었다. 보고서는 회사의 시장 점유율이나 순위를 제시하지 않았으며, 수주잔고와 가격 변동 추이는 영업상 비밀을 이유로 생략했다.",
+   "보고서는 방산, 로봇 부문과 신규 법인의 확대를 강조한다. 이브이솔루션은 VCU 하드웨어와 소프트웨어 및 전기차 오픈플랫폼을 제공하는 것으로 기술되어 있다. 케이스랩은 자율주행 로봇 소프트웨어와 모듈형 로봇 부품을 보유하고 있으며, 삼현의 자회사로 편입되었다고 밝혀졌다. 인도 법인은 2024년 9월, 중국 창수 법인은 2025년 8월에 설립되었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "CVVD",
+    "ko": "CVVD",
+    "pct": 43
+   },
+   {
+    "en": "DCT",
+    "ko": "DCT",
+    "pct": 22
+   },
+   {
+    "en": "SBW",
+    "ko": "SBW",
+    "pct": 14
+   },
+   {
+    "en": "Disconnect Motor",
+    "ko": "Disconnect Motor",
+    "pct": 3
+   },
+   {
+    "en": "MR Damper",
+    "ko": "MR Damper",
+    "pct": 0
+   },
+   {
+    "en": "2-speed ATC motor",
+    "ko": "2속 ATC",
+    "pct": 1
+   },
+   {
+    "en": "Defense",
+    "ko": "방산",
+    "pct": 7
+   },
+   {
+    "en": "Robot and aviation",
+    "ko": "로봇/항공",
+    "pct": 2
+   },
+   {
+    "en": "R&D services",
+    "ko": "연구소",
+    "pct": 7
+   },
+   {
+    "en": "Other sales",
+    "ko": "기타매출",
+    "pct": 1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "CVVD: a device that varies valve opening and closing timing in hybrid and conventional engine vehicles, using a motor, sensor and controller to optimize performance and fuel economy",
+   "ko": "CVVD: 하이브리드 차량과 일반 내연기관 차량에 적용되는 밸브 개폐 시간 조절 장치이며, 모터, 센서, 제어기로 엔진 성능과 연비를 최적화한다"
+  },
+  {
+   "en": "DCT motor: performs automatic clutch shifting in a dual clutch transmission, with two motors in one housing to improve heat dissipation",
+   "ko": "DCT 모터: 듀얼 클러치 변속기에서 모터 동작으로 클러치 변속을 자동 수행하며, 하나의 하우징에 모터 두 개를 적용해 방열 특성을 높였다"
+  },
+  {
+   "en": "SBW (Shift-By-Wire): an electronic gear shift system that moves the shifter to the driver's selected position through a motor, used in button, jog shuttle and column shifter types rather than stick shifters",
+   "ko": "SBW(Shift-By-Wire): 운전자의 변속 신호를 받아 모터로 변속 레버를 원하는 위치로 이동시키는 전자식 변속 장치이며, 버튼형, 조그셔틀형, 컬럼형 변속기에 적용된다"
+  },
+  {
+   "en": "Disconnect Motor: separates or connects the electric motor and drive shaft depending on driving conditions in AWD electric vehicles",
+   "ko": "Disconnect Motor: 주행 상황에 따라 전기차의 모터와 구동축을 분리하거나 연결하는 제품이다"
+  },
+  {
+   "en": "MR Damper: an electronic suspension using magneto-rheological fluid to absorb body shocks, described in the report as a next-generation suspension",
+   "ko": "MR Damper: 자기유변유체를 활용해 차체의 충격을 흡수하는 전자식 현가장치이며, 보고서는 차세대 현가장치로 소개했다"
+  },
+  {
+   "en": "2-speed ATC BLAC motor: drives clutch shifting in a 2-speed active transfer case of rear-based 4WD vehicles that distributes power to the front wheels",
+   "ko": "2속 ATC BLAC 모터: 후륜 기반 4WD 차량에서 후륜 동력을 전륜으로 분배하는 2속 ATC 시스템의 클러치 변속을 수행한다"
+  },
+  {
+   "en": "VCU (Vehicle Control Unit): the top-level controller for EV driving and charging that receives motor torque, battery power and charge state data and sends commands to subsystems",
+   "ko": "VCU(Vehicle Control Unit): 전기차의 구동과 충전을 제어하는 최상위 제어기이며, 모터 토크, 배터리 출력, 충전 상태 데이터를 받아 하위 제어기에 명령을 전달한다"
+  },
+  {
+   "en": "Defense products: propulsion motors and controllers for unmanned and defense systems, including air defense missile systems, EOTS and IRST components, unmanned vehicles and unmanned submersibles",
+   "ko": "방산 제품: 중장거리 대공미사일 수평 시스템, EOTS와 IRST 구성품, 무인수색차량, 다목적 무인차량, 무인 잠수정 등의 추진모터와 제어기이다"
+  },
+  {
+   "en": "HAMR (heavy-duty autonomous mobile robot): a robot platform that moves heavy loads between points indoors and outdoors using semantic SLAM navigation and a remote control system",
+   "ko": "HAMR(고하중 AI 자율주행로봇): 관제 시스템을 통해 실내외에서 고중량물을 포인트 간 시맨틱 SLAM 방식으로 운송하는 로봇 플랫폼이다"
+  },
+  {
+   "en": "AMMR (autonomous mobile manipulator robot): combines an autonomous mobile robot and a manipulator to perform loading, unloading and inspection while moving",
+   "ko": "AMMR(자율이동조작로봇): 자율이동로봇과 조작로봇을 통합해 이동과 동시에 적재, 하역, 검사 작업을 수행한다"
+  },
+  {
+   "en": "Humanoid robot joint module: a core drive component that moves the shoulder, elbow, wrist, waist and knee joints of humanoid robots",
+   "ko": "휴머노이드 로봇용 관절모듈: 어깨, 팔꿈치, 손목, 허리, 무릎 등 인간형 로봇의 관절 움직임을 구현하는 핵심 구동부품이다"
+  },
+  {
+   "en": "R&D services: technical development, prototype and testing services for electrification in automotive, defense, robot and AAM industries",
+   "ko": "연구소 용역: 자동차, 방산, 로봇, AAM 산업의 전동화 부문에 대한 기술 용역(개발, 시제품)과 시험 용역이다"
+  }
+ ],
+ "customers": {
+  "en": "The report names Hyundai Motor Group and related suppliers as main mobility customers. The FY2025 customer table uses codes such as A사, F사 and G사 rather than names. CVVD sales of KRW 41.104bn in FY2025 were all domestic and recorded under A사. Exports were KRW 20.712bn in FY2025, with DCT and SBW export sales recorded under F사. The report also says it works with defense system companies, mentions cooperation with the Hanwha group, and says it is in contact with global Tier-1 companies in North America and Europe.",
+  "ko": "보고서가 밝힌 주요 모빌리티 고객은 현대자동차 그룹 및 관련 협력사이다. 2025년 고객별 매출표는 실명 대신 A사, F사, G사 등의 코드로 표기되어 있다. 2025년 CVVD 매출 411.04억원은 전액 국내 매출이며 A사로 기록되었다. 2025년 수출액 207.12억원은 DCT와 SBW 수출분이 F사로 기록되었다. 보고서는 방산 체계 업체와 협업하고 있으며 한화그룹 등과 협력하고 있다고 밝혔고, 북미와 유럽의 글로벌 Tier-1 기업과 접촉 중이라고 밝혔다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1988",
+   "en": "Founded in September 1988 as a maker of motors, controllers and reducers",
+   "ko": "1988년 9월 모터, 제어기, 감속기 제조업체로 창업했다"
+  },
+  {
+   "year": "2014",
+   "en": "Developed the DCT motor, described in the report as the first of its kind in Korea",
+   "ko": "DCT 모터를 개발했으며, 보고서는 국내 최초 제품이라고 밝혔다"
+  },
+  {
+   "year": "2019",
+   "en": "Developed and began mass production of CVVD, described in the report as the world's first",
+   "ko": "CVVD를 개발하고 양산에 성공했으며, 보고서는 세계 최초 제품이라고 밝혔다"
+  },
+  {
+   "year": "2020",
+   "en": "Began supplying the SBW electronic gear shift system for autonomous driving",
+   "ko": "자율주행을 위한 전자식 변속 시스템 SBW의 수주를 확보했다"
+  },
+  {
+   "year": "2024",
+   "en": "Completed establishment of the India subsidiary in September",
+   "ko": "9월에 인도 현지법인 설립을 완료했다"
+  },
+  {
+   "year": "2025",
+   "en": "Established the Changshu, China subsidiary in August and began supplying the 2-speed ATC motor",
+   "ko": "8월에 중국 창수 현지법인을 설립했으며, 2속 ATC 모터 수주를 이어갔다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects the company to secure a substantial order volume over the medium to long term, which it expects to support sales growth and a larger global market share.",
+   "ko": "보고서는 중장기적으로 상당한 수주 물량을 확보할 수 있을 것으로 기대하며, 이것이 매출 성장과 글로벌 시장 점유율 확대에 기여할 것으로 전망했다"
+  },
+  {
+   "en": "The report cites expectations that the global robot market will grow at an average annual rate of more than 10%, and that the domestic market will keep growing.",
+   "ko": "보고서는 글로벌 로봇 시장이 연평균 10% 이상 성장할 것으로 예상되며 국내 시장도 지속 성장이 전망된다고 밝혔다"
+  },
+  {
+   "en": "The report says that after KCase Labs became a subsidiary, the company began vertical integration of robot motion control systems and development of a robot-dedicated platform.",
+   "ko": "보고서에 따르면 케이스랩의 자회사 편입 이후 로봇용 모션제어 시스템의 수직계열화와 로봇 전용 플랫폼 고도화에 착수했다"
+  },
+  {
+   "en": "The report says the company is working with defense system companies on fielding projects and is in talks with global Tier-1 companies in North America and Europe.",
+   "ko": "보고서는 방산 체계 업체와 전력화를 추진하고 있으며, 북미와 유럽의 글로벌 Tier-1 기업과 견적 요청 및 협상 활동을 진행하고 있다고 밝혔다"
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000680",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

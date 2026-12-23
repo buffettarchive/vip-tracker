@@ -1,0 +1,143 @@
+{
+ "tagline": {
+  "en": "Laser equipment maker for semiconductor, display, PCB and battery manufacturing lines",
+  "ko": "반도체, 디스플레이, PCB, 2차전지 제조 공정용 레이저 장비를 공급하는 업체이다"
+ },
+ "overview": {
+  "en": [
+   "Eo Technics was founded in 1989 and listed on KOSDAQ in 2000. It makes laser application equipment used in semiconductor, display, PCB and battery manufacturing. Its core product is the laser marker, and the product line has expanded into laser drilling, cutting, annealing and grooving. The company designs and manufactures its own Fiber, DPSS and DDL laser sources, which the source cites as the basis of its technology and cost competitiveness.",
+   "The company earns revenue by selling equipment to chipmakers, display makers, PCB makers and battery makers. Named customers include Samsung Electronics, Samsung Display, Samsung Electro-Mechanics, LG Display, BOE and ASE. In 2025, laser markers and applied equipment accounted for 74.5% of the product mix and other items for 25.5%, and exports were 52% of the total. FY2025 revenue was KRW 380.9bn (+18.7% YoY), operating profit was KRW 80.8bn and the operating margin was 21.2%.",
+   "In semiconductor laser marking, the source estimates Eo Technics holds a 95% share in Korea and a 60% share overseas. The source names DIT as the main domestic rival in laser annealing, Disco of Japan as the main rival in laser cutting, Mitsubishi, Hitachi and ESI in PCB laser drilling, and AP Systems in display LLO."
+  ],
+  "ko": [
+   "이오테크닉스는 1989년에 설립되었고 2000년에 코스닥 시장에 상장했다. 반도체, 디스플레이, PCB, 제조 공정에 쓰이는 레이저 응용 장비를 만든다. 주력 제품은 레이저 마커이며, 드릴링, 커팅, 어닐링, 그루빙 장비로 제품군을 넓혀 왔다. 핵심 광원인 Fiber, DPSS, DDL 레이저를 자체 설계와 생산하고 있으며, 이를 기술 경쟁력과 원가 경쟁력의 근거로 보고 있다.",
+   "회사는 반도체, 디스플레이, PCB, 2차전지 제조사에 장비를 판매해 매출을 올린다. 주요 고객사로 삼성전자, 삼성디스플레이, 삼성전기, LG디스플레이, BOE, ASE가 언급되었다. 2025년 제품 비중은 레이저마커 및 응용기기 74.5%, 기타 25.5%였고, 수출 비중은 52%였다. 2025년 매출액은 3,809억원(전년 대비 18.7% 증가), 영업이익은 808억원, 영업이익률은 21.2%이다.",
+   "반도체 레이저 마커의 시장 점유율은 국내 95%, 해외 60%로 추정된다고 보고서는 밝혔다. 보고서는 레이저 어닐링의 국내 경쟁사로 디아이티, 레이저 커터의 글로벌 경쟁사로 일본 Disco, PCB 레이저 드릴의 경쟁사로 Mitsubishi, Hitachi, ESI, 디스플레이 LLO의 경쟁사로 AP시스템을 들었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2025 revenue mix",
+   "ko": "2025년 매출 구성"
+  },
+  "items": [
+   {
+    "en": "Laser marker and applied equipment",
+    "ko": "레이저마커 및 응용기기",
+    "pct": 74.5
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 25.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Semiconductor laser marker: non-contact marking on finished packages (legacy marker) and unique IDs on wafers and dies for lot traceability and defect analysis (wafer marker)",
+   "ko": "반도체 레이저 마커: 패키징 완료 제품 표면의 각인(레거시 마커)과 웨이퍼 및 다이 단위의 고유 ID 부여를 통한 로트 추적성 확보(웨이퍼 마커)에 쓰인다"
+  },
+  {
+   "en": "Laser annealing: local ultra-fast heating after ion implantation to restore wafer crystal structure and activate dopants, used in DRAM processes",
+   "ko": "레이저 어닐링: 이온 주입 후 웨이퍼 결정 구조를 복원하고 도펀트를 활성화하기 위해 국소 부위를 빠르게 가열하는 열처리 장비이며, DRAM 공정에 쓰인다"
+  },
+  {
+   "en": "Laser cutter: wafer singulation into individual chips, covering stealth dicing, grooving and full cutting, with the source citing Ultra Short Pulse grooving for HBM supply",
+   "ko": "레이저 커터: 웨이퍼를 개별 칩으로 분리하는 장비이며 스텔스 다이싱, 그루빙, 풀 컷팅을 포함한다. 보고서는 HBM향 초단펄스 그루빙 공급을 언급했다"
+  },
+  {
+   "en": "PCB laser driller: drilling via holes, through holes and blind vias in high-performance PCBs",
+   "ko": "PCB 레이저 드릴: 고성능 PCB에 비아 홀, 관통 홀, 블라인드 비아를 가공하는 장비이다"
+  },
+  {
+   "en": "Display LLO: laser lift-off that separates flexible panels from carrier glass in flexible OLED manufacturing",
+   "ko": "디스플레이 LLO: 플렉시블 OLED 패널 제조에서 캐리어 글라스로부터 패널을 물리적 손상 없이 분리하는 장비이다"
+  },
+  {
+   "en": "Secondary battery notching and welding: electrode cutting for battery tabs and patterns, and tab welding for external terminals or cases",
+   "ko": "2차전지 노칭 및 웰딩: 전극판을 설계 형상으로 절단하고 탭을 외부 단자나 케이스와 용접하는 장비이다"
+  }
+ ],
+ "customers": {
+  "en": "The source names Samsung Electronics, Samsung Display, Samsung Electro-Mechanics, LG Display, BOE and ASE as main customers. Samsung Electronics is named as the supplier of DRAM laser annealing equipment, and LG Display as the main customer for display LLO.",
+  "ko": "보고서는 삼성전자, 삼성디스플레이, 삼성전기, LG디스플레이, BOE, ASE를 주요 고객사로 제시했다. 삼성전자에는 DRAM용 레이저 어닐링 장비가 공급되고 있으며, LG디스플레이는 디스플레이 LLO의 주요 고객사로 언급되었다."
+ },
+ "competition": {
+  "en": "The source estimates a 95% share of the Korean semiconductor laser marker market and 60% overseas. These are the source's estimates, not company-disclosed figures. Named rivals: DIT in domestic laser annealing, Disco of Japan in laser cutting, Mitsubishi, Hitachi and ESI in PCB laser drilling, and AP Systems in display LLO.",
+  "ko": "보고서는 반도체 레이저 마커의 시장 점유율을 국내 95%, 해외 60%로 추정했다. 회사 공시 수치가 아닌 보고서의 추정치이다. 언급된 경쟁사는 레이저 어닐링의 국내 경쟁사 디아이티, 레이저 커터의 일본 Disco, PCB 레이저 드릴의 Mitsubishi, Hitachi, ESI, 디스플레이 LLO의 AP시스템이다."
+ },
+ "milestones": [
+  {
+   "year": "1989",
+   "en": "Founded. The founder, Seong Kyu-dong, is listed as the representative director.",
+   "ko": "설립되었다. 성규동 대표이사가 창업했다고 보고서는 밝혔다."
+  },
+  {
+   "year": "2000",
+   "en": "Listed on KOSDAQ and opened overseas subsidiaries in the United States, Singapore, Taiwan and China during the period covered by the source timeline.",
+   "ko": "코스닥 시장에 상장했다. 같은 시기 미국, 싱가포르, 대만 등에 현지 법인을 설립했다."
+  },
+  {
+   "year": "2008",
+   "en": "Established a corporate entity in Suzhou, China.",
+   "ko": "중국 소주에 법인을 설립했다."
+  },
+  {
+   "year": "2009",
+   "en": "Acquired UK-based Powerlase to internalize laser source and process technology.",
+   "ko": "영국 Powerlase를 인수해 레이저 광원 및 공정 기술을 내재화했다."
+  },
+  {
+   "year": "2011",
+   "en": "Acquired Germany-based Innovavent GmbH, which the source describes as a base for European market response.",
+   "ko": "독일 Innovavent GmbH를 인수했다. 보고서는 유럽 시장 대응 거점으로 설명했다."
+  },
+  {
+   "year": "2014",
+   "en": "Received the 100 million dollar export tower award.",
+   "ko": "1억불 수출의 탑을 수상했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 494.8bn (+29.9% YoY) and operating profit of KRW 130.9bn (+62.1% YoY), with an operating margin of 26.5% (+5.3pp YoY), supported by higher sales and a larger share of semiconductor equipment, which the report describes as more profitable.",
+   "ko": "보고서는 2026년 매출액을 4,948억원(전년 대비 29.9% 증가), 영업이익을 1,309억원(전년 대비 62.1% 증가)으로 전망했다. 매출 확대와 수익성이 상대적으로 높은 반도체 장비 매출 비중 증가에 힘입어 영업이익률은 26.5%(전년 대비 5.3%p 상승)로 예상했다."
+  },
+  {
+   "en": "The report says chiplet-based AI chips create new marking demand on heat sinks and EMI shields, and that a North American GPU company adopted the company's equipment as its standard tool.",
+   "ko": "보고서는 칩렛 구조의 AI 반도체에서 방열판과 EMI 쉴드 등의 마킹 신규 수요가 생기고 있다고 보았다. 북미 GPU 업체가 동사 장비를 표준 장비로 채택했다고 밝혔다."
+  },
+  {
+   "en": "The report expects DRAM laser annealing demand to rise with more EUV tools per line and higher customer DRAM investment, and expects NAND adoption to become full-scale above 400 layers.",
+   "ko": "보고서는 라인당 EUV 장비 대수 증가와 고객사의 DRAM 투자 확대로 DRAM 어닐링 장비 수요가 늘어날 것으로 기대했다. 400단 이상 NAND에서도 채용이 본격화될 것으로 판단했다."
+  },
+  {
+   "en": "The report expects growth from new memory and non-memory customers, including foundry, to become full-scale in 2027 when new fabs open.",
+   "ko": "보고서는 신규 메모리 고객과 파운드리를 포함한 비메모리 고객 확대가 새 팹이 열리는 2027년에 본격화될 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says customers' fab space is constrained, so laser annealing supply volume in 2026 is expected to be similar to the prior level.",
+   "ko": "보고서는 고객사의 Fab 공간이 제약되어 레이저 어닐링 장비 기준 2026년 공급량이 유사할 것으로 보았다."
+  },
+  {
+   "en": "The report expects the expansion into new memory and non-memory customers to become full-scale only from 2027, so the contribution from these customers is delayed.",
+   "ko": "보고서는 신규 메모리 및 비메모리 고객 확대의 본격화 시점을 2027년으로 예상했다. 이들 고객의 실적 기여는 그때까지 늦어질 수 있다."
+  }
+ ],
+ "governance": {
+  "en": "Founder and representative director Seong Kyu-dong holds 28.35% directly. Including related parties, the largest shareholder group holds 31.06%, as of the end of 1Q26 per the source. The source lists a 2026F dividend yield of 0.2%.",
+  "ko": "최대주주인 성규동 대표이사가 개인 지분 28.35%를 보유하고 있으며, 특수관계인을 포함한 최대주주 측 지분은 31.06%이다. 기준 시점은 1Q26말이다. 보고서는 2026년 예상 배당수익률을 0.2%로 제시했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "93637",
+  "date": "2026-06-23",
+  "title": "공정 다변화와 고객사 확대가 만드는 신규 수요",
+  "page": "https://m.stock.naver.com/research/company/93637"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

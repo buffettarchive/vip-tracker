@@ -1,0 +1,160 @@
+{
+ "tagline": {
+  "en": "Cloud, data center and security IT infrastructure provider, grown from domain and hosting services",
+  "ko": "도메인 및 호스팅에서 출발한 클라우드, IDC, 보안 IT 인프라 전문 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Gabia provides integrated IT infrastructure and solutions to business customers, covering cloud (IaaS, SaaS, DaaS), data centers (IDC), security and domains. Its main products are Gabia Cloud, Hiworks and Gabia DaaS. The business started in domain and hosting services.",
+   "Revenue comes from services that are renewed every year rather than bought once, and the report bases the company's growth on this renewal revenue. The 1H26 revenue mix was about 53% cloud and IT, about 31% IX and IDC, and about 12% security. Subsidiaries include KIX (IX and IDC), XGATE (security), SP Soft (Microsoft licenses), Whois (domains and hosting) and Gabia CNS (e-commerce solutions).",
+   "The report describes Gabia as holding CSP, MSP and security control specialist qualifications together, and as a leading domestic domain registration agency. It says the company has high-power infrastructure able to run GPU workloads for AI and HPC demand. Consolidated 1H26 revenue was KRW 173.7bn, up 10.2% year on year, and operating profit was KRW 23.2bn, up 68.0%."
+  ],
+  "ko": [
+   "가비아는 기업 고객에게 IT 인프라와 솔루션을 통합 제공하는 클라우드 및 IT 인프라 전문 기업이다. 도메인과 호스팅 사업에서 출발해 클라우드(IaaS, SaaS, DaaS), 데이터센터(IDC), 보안, 도메인 사업으로 영역을 넓혔다. 주력 제품은 가비아 클라우드, 하이웍스, 가비아 DaaS다.",
+   "매출은 서비스가 1회 구매로 끝나지 않고 매년 연장되는 방식에서 발생한다. 보고서는 이 연장 매출을 기초로 성장이 가능하다고 설명한다. 2026년 반기 기준 매출 비중은 클라우드 및 IT 사업 약 53%, IX 및 IDC 사업 약 31%, 보안 사업 약 12%이다. 종속회사로 케이아이엔엑스(IX, IDC), 엑스게이트(보안), 에스피소프트(마이크로소프트 라이선스), 후이즈(도메인, 호스팅), 가비아씨엔에스(전자상거래 솔루션)가 있다.",
+   "보고서는 가비아가 CSP, MSP, 보안관제 전문기업 자격을 함께 보유한 사업자이며 국내 대표 도메인 등록 기관이라고 평가한다. 고전력 서버와 GPU 운영이 가능한 인프라를 바탕으로 AI 및 고성능 컴퓨팅 수요에 대응할 기반을 마련했다고 설명한다. 2026년 상반기 연결재무제표 기준 매출은 1,737억원으로 전년 동기 대비 10.2% 증가했고, 영업이익은 232억원으로 68.0% 증가했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue mix by service",
+   "ko": "2026년 반기 서비스별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Cloud and IT",
+    "ko": "클라우드 및 IT 사업",
+    "pct": 53
+   },
+   {
+    "en": "IX and IDC",
+    "ko": "IX 및 IDC 사업",
+    "pct": 31
+   },
+   {
+    "en": "Security",
+    "ko": "보안 사업",
+    "pct": 12
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Gabia Cloud (IaaS), cloud infrastructure service",
+   "ko": "가비아 클라우드(IaaS), 클라우드 인프라 서비스"
+  },
+  {
+   "en": "Hiworks (SaaS), business work solution including enterprise generative AI features",
+   "ko": "하이웍스(SaaS), 기업용 업무 솔루션이며 기업용 생성형 AI 기능이 도입되었다"
+  },
+  {
+   "en": "Gabia DaaS, desktop-as-a-service for smart work environments",
+   "ko": "가비아 DaaS, 스마트워크 환경을 위한 서비스형 데스크톱"
+  },
+  {
+   "en": "IX and IDC services, including internet interconnection, data center operation and colocation hosting",
+   "ko": "인터넷 연동(IX) 및 IDC 서비스, 데이터센터 운영과 코로케이션 호스팅을 포함한다"
+  },
+  {
+   "en": "Security services, including 24/7 security control, intrusion response, vulnerability diagnosis, firewall, IPS and web firewall",
+   "ko": "보안 서비스, 24시간 보안관제, 침해 대응, 취약점 진단, 방화벽, IPS, 웹방화벽을 포함한다"
+  },
+  {
+   "en": "Domain services, including domain registration and renewal and management of KR domains as an agency",
+   "ko": "도메인 서비스, 도메인 등록과 연장, KR 도메인 관리 대행을 포함한다"
+  },
+  {
+   "en": "Gabia AI Platform, which supports GPU resource allocation, model training and deployment, and AI chat, an enterprise AI assistant",
+   "ko": "가비아 AI 플랫폼은 GPU 자원 할당부터 모델 학습과 배포까지 지원하며, AI채팅은 기업용 AI 어시스턴트다"
+  },
+  {
+   "en": "NPUaaS, a cloud service based on domestic NPU, launched in April 2026",
+   "ko": "NPUaaS, 국산 NPU 기반 클라우드 서비스로 2026년 4월 출시되었다"
+  }
+ ],
+ "customers": {
+  "en": "The source names public institutions and enterprise customers as its main customers. The source states that no customer accounts for 10% or more of total revenue.",
+  "ko": "보고서는 주요 고객으로 공공기관 및 기업 고객을 제시한다. 총 매출액 대비 비중이 10% 이상인 주요 거래처는 없다고 밝혔다."
+ },
+ "competition": {
+  "en": "The source does not give a market share or market rank for the company. It describes Gabia as a leading domestic domain registration agency and says IT infrastructure buyers favor providers with market dominance and brand recognition. The source names KCS and Namu Technology (나무기술) as peer companies in its valuation comparison, but does not describe them as direct competitors.",
+  "ko": "보고서는 회사의 시장 점유율이나 순위를 제시하지 않았다. 가비아를 국내 대표 도메인 등록 기관으로 설명하며, IT 인프라 고객은 시장 지배력과 브랜드 인지도가 높은 업체를 선호한다고 언급했다. 밸류에이션 비교에서는 케이씨에스와 나무기술을 피어그룹으로 제시했으나 직접 경쟁사로 분류하지는 않았다."
+ },
+ "milestones": [
+  {
+   "year": "1998",
+   "en": "Founded on March 28, 1998.",
+   "ko": "1998년 3월 28일 설립되었다."
+  },
+  {
+   "year": "2005",
+   "en": "Listed on KOSDAQ on October 19, 2005.",
+   "ko": "2005년 10월 19일 코스닥시장에 상장했다."
+  },
+  {
+   "year": "2013",
+   "en": "Entered the cloud market and began providing infrastructure services.",
+   "ko": "클라우드 시장에 진출해 인프라 서비스를 제공하기 시작했다."
+  },
+  {
+   "year": "2017",
+   "en": "Obtained KISA cloud security certification (CSAP) and began public sector digital transformation projects.",
+   "ko": "한국인터넷진흥원의 클라우드 보안인증(CSAP)을 획득하고 공공기관 디지털 전환 사업을 수행하기 시작했다."
+  },
+  {
+   "year": "2023",
+   "en": "Gabia DaaS became the first desktop-as-a-service in Korea to obtain CSAP.",
+   "ko": "가비아 DaaS가 국내 최초로 CSAP를 획득했다."
+  },
+  {
+   "year": "2026",
+   "en": "Launched NPUaaS, a cloud service based on domestic NPU, in April.",
+   "ko": "4월에 국산 NPU 기반 클라우드 서비스 NPUaaS를 출시했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says 1H26 revenue rose 10.2% and operating profit rose 68.0% year on year, and that the IX and IDC unit's operating profit increased sharply and contributed to the group's operating profit gain.",
+   "ko": "보고서는 2026년 상반기 매출이 전년 동기 대비 10.2%, 영업이익이 68.0% 증가했으며, IX 및 IDC 사업 부문의 영업이익이 큰 폭으로 늘어 연결 영업이익 증가에 기여했다고 설명한다."
+  },
+  {
+   "en": "The report views GPU-based AI and HPC infrastructure as a growth driver, citing the Gabia AI Platform, NPUaaS and a strategic partnership with Macquarie Asset Management on a next-generation hyperscale data center platform.",
+   "ko": "보고서는 GPU 기반 AI 및 HPC 인프라를 성장동력으로 보며, 가비아 AI 플랫폼, NPUaaS, 맥쿼리자산운용과의 차세대 하이퍼스케일 데이터센터 플랫폼 전략적 파트너십을 근거로 제시한다."
+  },
+  {
+   "en": "The report notes that the 2025 P/E of 27.6x is lower than KCS at 46.4x, while the P/B of 2.4x is below KCS at 6.0x and above Namu Technology at 1.3x.",
+   "ko": "보고서는 2025년 P/E 27.6배가 케이씨에스 46.4배보다 낮고, P/B 2.4배는 케이씨에스 6.0배보다 낮고 나무기술 1.3배보다 높다고 비교했다."
+  },
+  {
+   "en": "The report says the 2026 tender offer by DCK Investment is a governance variable that needs continued monitoring.",
+   "ko": "보고서는 2026년 7월 공시된 디씨케이인베스트먼트의 공개매수가 지배구조 관련 관찰이 필요한 변수라고 설명한다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says the IT infrastructure market favors dominant and well-known brands, so competitive intensity could affect results.",
+   "ko": "보고서는 IT 인프라 시장이 시장 지배력과 브랜드 인지도가 높은 업체를 선호하는 만큼 경쟁 강도가 실적 변수로 작용할 수 있다고 설명한다."
+  },
+  {
+   "en": "The report says generative AI is lowering the barrier to cyberattacks and making attacks more sophisticated, which creates an ongoing burden of technical response.",
+   "ko": "보고서는 생성형 AI로 사이버 공격의 진입 장벽이 낮아지고 수법이 지능화되어 지속적인 기술 대응 부담이 있다고 설명한다."
+  },
+  {
+   "en": "The source lists management dispute lawsuits and the 2026 tender offer, and the report says this governance situation needs monitoring.",
+   "ko": "보고서 공시 목록에는 경영권 분쟁 관련 소송과 2026년 공개매수가 포함되어 있으며, 보고서는 이 지배구조 상황을 관찰할 필요가 있다고 설명한다."
+  }
+ ],
+ "governance": {
+  "en": "As of June 30, 2026, the largest shareholder is Kim Hong-guk with 18.5% (2,477,042 shares). He founded the company and is co-CEO. Related parties hold 26.9% in total, including executive Jeon Jeong-wan at 4.2%, executive Won Jong-hong at 1.7%, and affiliate SP Soft at 2.2%. Other holders above 5% are The Miri Strategic Fund at 24.2% and Align Partners Asset Management at 14.3%. The employee stock ownership association holds 2.4%. Treasury shares were 344,931 (2.57%), of which 117,200 shares are to be disposed of under RSU grants approved by the board on December 22, 2025. Dividends per share were KRW 80 for 2024 and KRW 100 for 2025, with dividend yields of 0.5% and 0.3%. The source also lists a share transfer agreement involving a change in the largest shareholder signed on July 20, 2026, a tender offer by DCK Investment disclosed in July 2026, and management dispute lawsuits.",
+  "ko": "2026년 6월 30일 기준 최대주주는 김홍국으로 2,477,042주(18.5%)를 보유하고 있으며, 가비아를 설립하고 공동대표이사를 맡고 있다. 특수관계인 합계 지분율은 26.9%이며, 임원 전정완 4.2%, 임원 원종홍 1.7%, 계열회사 에스피소프트 2.2%가 포함된다. 5% 이상 주주는 The Miri Strategic Fund 24.2%, 얼라인파트너스자산운용 14.3%이다. 우리사주조합은 2.4%를 보유한다. 자기주식은 344,931주(2.57%)이며, 이 중 117,200주는 2025년 12월 22일 이사회 결의에 따른 RSU 부여 계약에 따라 처분할 예정이다. 주당 배당금은 2024년 80원, 2025년 100원이었고 배당수익률은 각각 0.5%, 0.3%이다. 보고서는 2026년 7월 20일 최대주주 변경을 수반하는 주식양수도 계약, 2026년 7월 공시된 디씨케이인베스트먼트의 공개매수, 경영권 분쟁 관련 소송을 공시 목록에 포함했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96366",
+  "date": "2026-09-30",
+  "title": "[AI] 클라우드 및 IT 인프라 통합 제공 기업",
+  "page": "https://m.stock.naver.com/research/company/96366"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

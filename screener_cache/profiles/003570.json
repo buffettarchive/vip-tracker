@@ -1,0 +1,71 @@
+{
+ "tagline": {
+  "en": "Maker of defense transmissions, vehicle axles and parts, and gear-cutting machine tools",
+  "ko": "방산용 변속기, 차량 차축 및 부품, 기어가공기 등 공작기계를 생산하는 기업"
+ },
+ "overview": {
+  "en": [
+   "The company reports two business divisions. The transport equipment division covers defense products, including automatic transmissions and howitzers, and vehicle parts, including transmissions and axles. The machinery division sells machine tools such as gear hobbing machines and medium and large vertical lathes. Subsidiaries in the consolidated group also operate in vehicle parts.",
+   "In FY2025 the transport equipment division generated KRW 708.9bn of the KRW 712.0bn total, or 99.6%, and the machinery division generated KRW 3.1bn, or 0.4%. Most vehicle parts are produced on an OEM basis. Sales are made directly, through local exports, direct exports and dealers, on cash terms or bills payable within three months.",
+   "FY2025 sales were KRW 428.6bn domestically and KRW 283.4bn for export. The company produces to short-term customer orders and states that it cannot accurately forecast demand changes driven by the economic environment. It also says it does not manage an order backlog because of security rules in the defense business. The source does not state the company's market share or rank."
+  ],
+  "ko": [
+   "회사는 운수장비와 기계 두 사업부문으로 구분된다. 운수장비 부문은 자동변속기와 화력장비 등 방위산업 제품과 변속기, 차축 등 차량부품을 포함한다. 기계 부문은 기어가공기, 중형 및 대형 수직선반 등 금속가공용 공작기계를 판매한다. 연결대상 종속회사들도 차량부품 사업을 영위한다.",
+   "2025년 매출은 전체 7,120억원 가운데 운수장비 부문이 7,088억원, 비중 99.6%를 차지했고 기계 부문은 31억원, 비중 0.4%였다. 차량부품 상당수는 OEM 방식으로 생산된다. 판매는 본사와 해외법인 영업부서, 특수 영업 부서를 통해 이루어지며 내수판매, 로컬수출, 직수출, 대리점 판매로 나뉜다. 판매조건은 현금 및 3개월 이내 어음이다.",
+   "2025년 매출 중 내수는 4,286억원, 수출은 2,834억원이다. 회사는 단기 주문생산 방식으로 물량을 받으며 대내외 경제환경에 따른 수요 변화를 정확히 예측하기 어렵다고 밝혔다. 방위산업의 보안 관계상 수주상황은 관리하지 않는다고 밝혔다. 원문에는 회사의 시장점유율이나 순위가 나와 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Transport equipment (defense products and vehicle parts)",
+    "ko": "운수장비 (방위산업 제품 및 차량부품)",
+    "pct": 99.6
+   },
+   {
+    "en": "Machinery (machine tools)",
+    "ko": "기계 (공작기계)",
+    "pct": 0.4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Vehicle axles, transmissions, defense products and other parts, produced mainly on an OEM basis for vehicle and defense use",
+   "ko": "차축, 변속기, 방산품 및 기타부품으로 차량 및 방산용에 쓰이며 주로 OEM 방식으로 생산된다"
+  },
+  {
+   "en": "CNC lathes and gear hobbing machines (models H-200 and H-350), used as machine tools",
+   "ko": "CNC선반 및 기어가공기(H-200, H-350 모델)로 공작기계에 쓰인다"
+  }
+ ],
+ "customers": {
+  "en": "Defense: Defense Acquisition Program Administration, Hanwha Aerospace, KAI, Hyundai Rotem and BMC. Vehicle parts: Daimler Truck, MFTBC, Hyundai Motor, Hyundai Mobis, Tata Daewoo Mobility and KG Mobility. Machine tools: domestic and overseas corporate customers.",
+  "ko": "방산: 방위사업청, 한화에어로스페이스, KAI, 현대로템, BMC. 차량부품: 다임러트럭, MFTBC, 현대자동차, 현대모비스, 타타대우모빌리티, KG모빌리티. 공작기계: 국내외 기업체 등."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The company produces to short-term orders and states that it cannot accurately predict demand changes caused by domestic and foreign economic conditions.",
+   "ko": "회사는 단기 주문생산 방식으로 운영되며 대내외 경제환경에 따른 수요 변화를 정확히 예측할 수 없다고 밝혔다."
+  },
+  {
+   "en": "The company does not manage its order backlog, citing security rules in the defense business, so forward visibility of orders is not reported.",
+   "ko": "방위산업의 보안 관계상 회사는 수주상황을 관리하지 않으며 이에 따라 향후 수주 현황은 보고되지 않는다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260219002133",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

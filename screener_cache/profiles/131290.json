@@ -1,0 +1,149 @@
+{
+ "tagline": {
+  "en": "Semiconductor test parts maker supplying probe cards, interface boards and test sockets",
+  "ko": "반도체 테스트 부품 전문기업으로 프로브 카드, 인터페이스 보드, 테스트 소켓을 공급이다"
+ },
+ "overview": {
+  "en": [
+   "Tiesse (KOSDAQ 131290) was founded in 1995 in Cheonan, Chungnam, to develop and manufacture semiconductor test equipment and parts, and listed on KOSDAQ in 2011. Its core products are Probe Cards used in wafer test, Interface Boards used in package test to connect the tester and device under test, and Test Sockets used in package test to connect chips to the Interface Board. It also sells OLED inspection equipment and, through subsidiaries, electronics inspection devices and semiconductor test services.",
+   "Customers are semiconductor makers. The company earns revenue by selling these test parts and equipment. Based on 1H26 consolidated revenue, semiconductor test equipment accounted for 72.3%, electronics inspection devices 22.3%, semiconductor inspection services 2.0% and non-semiconductor production equipment 3.4%. On a standalone basis for 1H26, Probe Card was 47.9%, Interface Board 33.5%, Test Socket 10.3% and OLED inspection equipment 8.2%.",
+   "The report states that Tiesse ranked 7th in Probe Card and 4th in Interface Board by 2025 global sales. The report expects 2026F revenue of KRW 711.3bn (+65.8% YoY) and operating profit of KRW 190.0bn (+286.3% YoY), with operating margin of 26.7%, driven by DRAM and HBM Probe Card supply growth and higher-spec product mix."
+  ],
+  "ko": [
+   "티에스이는 1995년 충남 천안에서 반도체 검사장비 및 부품의 개발과 제조를 목적으로 설립되었고, 2011년 코스닥시장에 상장했다. 주력 제품은 웨이퍼 테스트에 쓰이는 프로브 카드, 패키지 테스트에서 테스터와 피측정 소자를 연결하는 인터페이스 보드, 칩과 인터페이스 보드를 연결하는 테스트 소켓이다. 이 밖에 OLED 검사장비를 판매하며, 종속회사를 통해 전자제품 검사장치와 반도체 검사용역도 제공한다.",
+   "고객은 반도체 업체이며, 이 부품과 장비의 판매를 통해 매출을 올린다. 1H26 연결 매출 기준 반도체 검사장비가 72.3%, 전자제품 검사장치 22.3%, 반도체 검사용역 2.0%, 반도체 외 생산설비 3.4%이다. 1H26 별도 기준 제품별 매출 비중은 프로브 카드 47.9%, 인터페이스 보드 33.5%, 테스트 소켓 10.3%, OLED 검사장비 8.2%이다.",
+   "리포트에 따르면 티에스이는 2025년 글로벌 매출 기준으로 프로브 카드 7위, 인터페이스 보드 4위를 기록했다. 리포트는 2026F 매출액을 7,113억원(+65.8% YoY), 영업이익을 1,900억원(+286.3% YoY), 영업이익률을 26.7%로 전망했다. DRAM과 HBM용 프로브 카드 공급 확대와 고사양 제품 비중 확대가 근거로 제시되었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 consolidated revenue",
+   "ko": "1H26 연결 매출"
+  },
+  "items": [
+   {
+    "en": "Semiconductor test equipment",
+    "ko": "반도체 검사장비",
+    "pct": 72.3
+   },
+   {
+    "en": "Electronics inspection devices",
+    "ko": "전자제품 검사장치",
+    "pct": 22.3
+   },
+   {
+    "en": "Semiconductor inspection services",
+    "ko": "반도체 검사용역",
+    "pct": 2.0
+   },
+   {
+    "en": "Non-semiconductor production equipment",
+    "ko": "반도체 외 생산설비",
+    "pct": 3.4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Probe Card: connects test equipment and wafer in wafer test to check electrical characteristics and defects, used for DRAM, NAND Flash and HBM (High Speed) and non-memory (Vertical Probe Card)",
+   "ko": "프로브 카드: 웨이퍼 테스트에서 테스트 장비와 웨이퍼를 전기적으로 연결해 칩의 전기적 특성과 불량 여부를 검사하는 부품이며, DRAM, NAND Flash, HBM용 고속 제품과 비메모리용 버티컬 프로브 카드를 생산한다"
+  },
+  {
+   "en": "Interface Board: connects the tester and device under test electrically and the handler mechanically in package test, including memory Interface Board (up to 960 devices at once), system chip Load Board, and Burn In Board",
+   "ko": "인터페이스 보드: 패키지 테스트 단계에서 테스터와 피측정 소자를 전기적으로, 핸들러와는 기계적으로 연결하는 부품이며, 메모리용 인터페이스 보드, 시스템반도체용 로드 보드, 번인 보드로 구성된다"
+  },
+  {
+   "en": "Test Socket: connects the packaged chip to the Interface Board in package test, offered in rubber type and pogo type",
+   "ko": "테스트 소켓: 패키지 테스트 공정에서 반도체 칩과 인터페이스 보드를 연결해 전기 신호를 전달하는 부품이며, 러버 타입과 포고 타입으로 구분된다"
+  },
+  {
+   "en": "OLED inspection equipment (Display Test System): measures electrical characteristics of OLED panels and OLEDoS to detect panel defects",
+   "ko": "OLED 검사장비(디스플레이 테스트 시스템): OLED 패널 및 OLEDoS의 전기적 특성을 측정해 패널 불량 여부를 검사하는 장비이다"
+  }
+ ],
+ "customers": {
+  "en": "The source names customer groups but not individual companies. Probe Card customers include Chinese DRAM customers, North American customers for DDR5 and HBM4, and a domestic S company for HBM4, with revenue from the North American and domestic S company HBM4 supply beginning in 1Q26. Interface Board sales cover global memory investment and overseas non-memory customers. Test Socket growth is linked to wider application of Exynos 2600 according to the source.",
+  "ko": "리포트는 개별 기업명 없이 고객군만 제시했다. 프로브 카드는 중국 DRAM 고객, 북미 고객사의 DDR5와 HBM4, 국내 S사의 HBM4에 공급하며, 북미 고객사와 국내 S사 HBM4 매출은 1Q26부터 발생했다. 인터페이스 보드는 글로벌 메모리 투자와 해외 비메모리 고객사를 대상으로 하며, 테스트 소켓은 Exynos 2600 적용 확대가 추가 성장 요인이라고 리포트는 설명했다."
+ },
+ "competition": {
+  "en": "Based on 2025 global sales, the source ranks Tiesse 7th in Probe Card and 4th in Interface Board. The source does not name any competitors.",
+  "ko": "리포트에 따르면 2025년 글로벌 매출 기준으로 프로브 카드는 7위, 인터페이스 보드는 4위이다. 리포트는 경쟁사를 구체적으로 언급하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "1995",
+   "en": "Founded in Cheonan, Chungnam, and began with domestic production of Test Pogo Socket, the first in the industry",
+   "ko": "충남 천안에서 설립되었고, 반도체 칩을 검사장비에 연결하는 테스트 포고 소켓을 업계 최초로 국산화하며 사업을 시작했다"
+  },
+  {
+   "year": "2003",
+   "en": "Developed the 8-inch NAND Flash Probe Card, the first in the industry",
+   "ko": "낸드플래시용 프로브 카드를 업계 최초로 8인치 기준으로 개발했다"
+  },
+  {
+   "year": "2011",
+   "en": "Listed on KOSDAQ",
+   "ko": "코스닥시장에 상장했다"
+  },
+  {
+   "year": "2017",
+   "en": "Interface Board (TIB) was selected as a world-class product, and the company was selected as a World Class 300 company",
+   "ko": "인터페이스 보드 제품(TIB)이 세계일류상품으로 선정되었고, 월드클래스 300 기업으로 선정되었다"
+  },
+  {
+   "year": "2023",
+   "en": "Subsidiary Megatouch listed on KOSDAQ",
+   "ko": "종속회사 메가터치가 코스닥시장에 상장했다"
+  },
+  {
+   "year": "2026",
+   "en": "Selected as a KOSDAQ Rising Star",
+   "ko": "코스닥 라이징스타에 선정되었다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026F revenue of KRW 711.3bn, operating profit of KRW 190.0bn and operating margin of 26.7%, citing higher share of high-spec Probe Card and Interface Board and operating leverage from higher sales.",
+   "ko": "리포트는 2026F 매출액 7,113억원, 영업이익 1,900억원, 영업이익률 26.7%를 전망했으며, 고사양 프로브 카드와 인터페이스 보드 비중 확대와 매출 증가에 따른 영업레버리지를 근거로 제시했다."
+  },
+  {
+   "en": "The report expects 2026 sales to China DRAM customers to roughly double, and Probe Card supply to DRAM and HBM to continue growing with HBM production and new DRAM capacity.",
+   "ko": "리포트는 중국 DRAM 고객향 매출이 2026년 약 2배 증가할 것으로 예상했으며, HBM 양산 물량과 DRAM 신규 CAPA 확대에 따라 프로브 카드 수요가 지속 증가할 것으로 전망했다."
+  },
+  {
+   "en": "The report expects 2026F Probe Card sales of KRW 261.9bn (+82.6%), Interface Board sales of KRW 167.6bn (+77.2%) and Test Socket sales of KRW 56.4bn (+33.1%).",
+   "ko": "리포트는 2026F 프로브 카드 매출을 2,619억원(+82.6%), 인터페이스 보드 매출을 1,676억원(+77.2%), 테스트 소켓 매출을 564억원(+33.1%)으로 예상했다."
+  },
+  {
+   "en": "The report expects affiliate earnings recovery to add to consolidated profit growth.",
+   "ko": "리포트는 관계사 실적 회복이 연결 이익 증가에 기여할 것으로 전망했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source notes that the debate on slowing AI development could in principle slow semiconductor demand, although the report judges the likelihood of a meaningful slowdown to be low.",
+   "ko": "리포트는 AI 개발 속도 조절 논의가 반도체 수요 성장 둔화로 이어질 가능성을 언급했으나, 그 가능성은 낮다고 판단했다."
+  },
+  {
+   "en": "The source identifies Chinese memory makers CXMT and YMTC capacity expansion as a key variable for mid to long term memory supply, with CXMT's share of conventional DRAM supply expected to rise gradually.",
+   "ko": "리포트는 CXMT와 YMTC의 생산능력 확대가 중장기 메모리 공급의 주요 변수이며, conventional DRAM 공급에서 중국 업체 비중이 점차 상승할 것으로 예상했다."
+  },
+  {
+   "en": "The source notes that equipment lead times, new fab ramp-up and product qualification periods limit how quickly memory supply can respond in the short term.",
+   "ko": "리포트는 장비 Lead Time, 신규 Fab의 Ramp-up, 제품 인증 기간 때문에 단기간 내 메모리 공급 증가 폭이 제한적일 것으로 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "As of end of 1H26, founder Kwon Sang-jun, an inside director, held 21.23%, CEO Kim Cheol-ho held 18.15%, and related parties including Kwon Yu-young (5.61%) and Kwon Eun-ji (3.60%) brought the largest shareholder and related party total to 50.33%, which the source says allows the group to pass ordinary resolutions at shareholder meetings alone. In September 2026 Samsung Asset Management newly reported a 6.07% stake, which was disclosed as a simple investment purpose. The source does not mention treasury shares or shareholder returns policy.",
+  "ko": "1H26 말 기준 창업자이자 사내이사인 권상준이 21.23%, 대표이사 김철호가 18.15%, 권유영(5.61%)과 권은지(3.60%) 등 특수관계인을 포함한 최대주주 및 특수관계인 지분 합계는 50.33%이다. 리포트는 이 지분으로 최대주주 측이 주주총회 보통결의를 단독으로 통과시킬 수 있다고 설명했다. 2026년 9월 삼성자산운용이 6.07% 지분을 신규 보고했으며, 보유목적은 단순투자로 공시되었다. 리포트는 자기주식과 주주환원 정책에 대해서는 언급하지 않았다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96401",
+  "date": "2026-10-01",
+  "title": "DRAM과 HBM으로 넓어지는 Probe Card",
+  "page": "https://m.stock.naver.com/research/company/96401"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

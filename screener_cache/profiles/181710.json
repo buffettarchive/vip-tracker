@@ -1,0 +1,146 @@
+{
+ "tagline": {
+  "en": "Games, PAYCO and PG payments, cloud services and ticketing in Korea and Japan",
+  "ko": "게임, 페이코와 PG 결제, 클라우드 서비스, 티켓 예매를 국내와 일본에서 운영하는 기업"
+ },
+ "overview": {
+  "en": [
+   "NHN Corporation and its consolidated group run online and mobile games, the PAYCO simple payment service, PG and VAN payment services, and cloud services (CSP and MSP). The group also operates ticketing, e-commerce and webtoon businesses. Most of its business is service-based and relies on people rather than raw materials, so the source notes that costs cannot be priced in a single unit.",
+   "In FY2025, consolidated operating revenue rose 2.4% year on year to KRW 2,516.2bn. Consolidated operating profit was KRW 132.4bn, a swing back to profit that the source attributes to the removal of one-off items recorded in the prior year, including a bad-debt write-off on a subsidiary receivable. Consolidated net income was KRW 51.9bn. Revenue comes mainly from users buying in-game items, payment and service fees, cloud usage fees, ticket booking commissions and e-commerce platform fees.",
+   "By segment, payments and advertising made up 51.89% of FY2025 revenue, other businesses (cloud, commerce and ticketing) 28.86% and games 19.25%. Domestic revenue accounted for 82.34% of the total. Research and development spending was KRW 162.2bn at the end of 2025, about 6.45% of revenue as stated in the source."
+  ],
+  "ko": [
+   "엔에이치엔은 온라인 및 모바일 게임, 간편결제 페이코, PG 및 VAN 결제 서비스, 클라우드 서비스(CSP 및 MSP)를 연결 기준으로 운영한다. 티켓 판매, 커머스, 웹툰 사업도 함께 영위한다. 사업 대부분이 인적자원을 활용한 서비스 사업이어서 주요 원재료가 없고, 원가를 일괄적으로 산출하기 어렵다고 밝히고 있다.",
+   "2025년 연결 영업수익은 전년 대비 2.4% 증가한 KRW 2,516.2bn이다. 연결 영업이익은 KRW 132.4bn으로 흑자전환했으며, 회사는 전년도에 인식한 종속회사 미수채권 대손상각비 등 일회성 요인이 제거된 데 따른 것이라고 설명하였다. 연결 당기순이익은 KRW 51.9bn이다. 매출은 이용자의 게임 아이템 구매, 결제 및 서비스 수수료, 클라우드 이용료, 티켓 예매 수수료, 쇼핑몰 플랫폼 이용료 등에서 발생한다.",
+   "부문별로는 2025년 매출의 51.89%가 결제 및 광고, 28.86%가 기타(클라우드, 커머스, 티켓판매 등), 19.25%가 게임이다. 국내 매출 비중은 82.34%이다. 2025년 말 기준 연구개발비용은 KRW 162.2bn이며, 이는 매출액의 약 6.45%에 해당한다고 밝히고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Payments and advertising (PAYCO, PG and VAN)",
+    "ko": "결제 및 광고(페이코, PG 및 VAN)",
+    "pct": 51.89
+   },
+   {
+    "en": "Other (cloud, commerce, ticketing)",
+    "ko": "기타(클라우드, 커머스, 티켓판매 등)",
+    "pct": 28.86
+   },
+   {
+    "en": "Games (online and mobile)",
+    "ko": "게임(온라인 및 모바일)",
+    "pct": 19.25
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Hangame web board games such as go-stop and poker, offered through the group's PC online game site",
+   "ko": "한게임 사이트에서 제공하는 고스톱, 포커 등 웹보드 게임"
+  },
+  {
+   "en": "Mobile games developed or published by NHN and NHN PlayArt, including Line Disney Tsum Tsum, Yokai Watch Punipuni, Compass, Ufuru Odyssey and Abyss Dia, sold through in-game item purchases",
+   "ko": "NHN 및 NHN PlayArt가 개발하거나 퍼블리싱하는 모바일 게임(라인디즈니쯔무쯔무, 요괴워치 푸니푸니, Compass, 우파루 오딧세이, 어비스디아 등), 게임 내 아이템 구매로 매출 발생"
+  },
+  {
+   "en": "PAYCO simple payment app, with B2B corporate welfare solutions, PAYCO points and coupons, earning fees on use",
+   "ko": "페이코 간편결제 앱으로, B2B 기업복지솔루션, 페이코 포인트, 쿠폰 사업 포함, 이용 시 수수료 발생"
+  },
+  {
+   "en": "NHN KCP PG and VAN services for online and offline payments, plus POS and kiosk solutions for offline stores",
+   "ko": "온라인 및 오프라인 결제를 위한 엔에이치엔케이씨피의 PG 및 VAN 서비스, 오프라인 매장용 POS 및 키오스크 솔루션"
+  },
+  {
+   "en": "NHN Cloud IaaS, PaaS and SaaS services for public agencies and companies, including GPU cloud and the Cloud Station private cloud product",
+   "ko": "엔에이치엔클라우드의 IaaS, PaaS, SaaS 서비스로 공공기관과 기업 대상이며, GPU 클라우드와 프라이빗 클라우드 상품 클라우드 스테이션 포함"
+  },
+  {
+   "en": "Dooray! collaboration SaaS, with a generative AI feature called Dooray AI",
+   "ko": "협업 플랫폼 두레이(Dooray!) SaaS, 생성형 AI 기능을 접목한 두레이AI 포함"
+  },
+  {
+   "en": "Cloud MSP services and reselling of AWS and GCP offerings in Japan through NHN Techorus",
+   "ko": "엔에이치엔테코러스를 통한 일본 클라우드 MSP 서비스와 AWS, GCP 리셀링"
+  },
+  {
+   "en": "Ticketlink online ticket booking for sports, performances and exhibitions, earning booking fees",
+   "ko": "티켓링크 온라인 티켓 예매 서비스(스포츠, 공연, 전시), 예매 수수료 매출"
+  },
+  {
+   "en": "Godomall 5 and shop by e-commerce solutions for online shops, and the FashionGo fashion marketplace in North America",
+   "ko": "고도몰5와 샵바이 전자상거래 솔루션, 북미 패션 온라인 마켓플레이스 패션고(FashionGo)"
+  },
+  {
+   "en": "Comico webtoon and webnovel platform in Japan, including original works distributed to outside platforms",
+   "ko": "일본의 코미코 웹툰 및 웹소설 플랫폼, 자체 제작 오리지널 작품의 외부 플랫폼 유통 포함"
+  }
+ ],
+ "customers": {
+  "en": "The final customers are mainly many game users and mobile app users. Cloud revenue comes from government ministries and other public agencies and many corporate clients. E-commerce solutions serve shopping mall operators of various sizes. NHN KCP's online payment customers include large domestic commerce platforms and global app market operators.",
+  "ko": "최종 매출처는 다수의 게임 사용자와 모바일 앱 서비스 이용자이다. 클라우드 매출은 정부부처 등 공공기관과 다수의 법인 고객에서 발생한다. 전자상거래 솔루션은 다양한 규모의 쇼핑몰 고객을 통해 매출이 발생한다. 엔에이치엔케이씨피의 온라인 사업 고객사에는 국내 대형 커머스 플랫폼사와 글로벌 앱마켓 운영사 등이 포함된다."
+ },
+ "competition": {
+  "en": "The source gives no market share or rank for the group. It describes NHN KCP as a representative domestic PG company, says NHN Cloud keeps a high win rate in public-sector cloud transition projects, and says NHN Techorus received top partner tiers from AWS in 2021 and from GCP in 2023. No competitors are named.",
+  "ko": "사업 전체에 대한 시장점유율이나 순위는 제시되지 않았다. 엔에이치엔케이씨피는 국내 대표 PG사로 소개되어 있고, 엔에이치엔클라우드는 공공기관 클라우드 전환 사업에서 높은 수주율을 유지한다고 밝혔다. 엔에이치엔테코러스는 2021년 AWS, 2023년 GCP에서 최고 파트너십 등급을 획득했다. 경쟁사는 언급되어 있지 않다."
+ },
+ "milestones": [
+  {
+   "year": "2014",
+   "en": "Line Disney Tsum Tsum, a puzzle game developed with NHN PlayArt, launched in January 2014 and reached 10 million downloads in Japan 62 days after launch",
+   "ko": "NHN PlayArt와 함께 개발한 퍼즐게임 라인디즈니쯔무쯔무가 2014년 1월 출시되었고, 일본에서 출시 62일 만에 천만 다운로드를 달성했다"
+  },
+  {
+   "year": "2015",
+   "en": "The group began its PAYCO simple payment business through NHN PAYCO",
+   "ko": "엔에이치엔페이코를 통해 페이코 간편결제 사업을 시작했다"
+  },
+  {
+   "year": "2021",
+   "en": "NHN Techorus received the top partner tier from AWS",
+   "ko": "엔에이치엔테코러스가 AWS로부터 최고 파트너십 등급을 획득했다"
+  },
+  {
+   "year": "2023",
+   "en": "NHN Cloud began operating the National AI Data Center in Gwangju, gaining GPU service operating experience",
+   "ko": "엔에이치엔클라우드가 광주 소재 국가AI데이터센터 운영을 시작하며 GPU 서비스 운영 경험을 확보했다"
+  },
+  {
+   "year": "2025",
+   "en": "NHN Cloud was selected as the largest builder in the government GPU lease support project run by the Ministry of Science and ICT and NIPA, and the musical Maybe Happy Ending, in which NHN Link invested, won six categories at the Tony Awards in June",
+   "ko": "엔에이치엔클라우드가 과학기술정보통신부와 NIPA 주관 GPU 임차 지원 사업에서 최다 구축사업자로 선정되었고, 엔에이치엔링크가 투자한 뮤지컬 어쩌면 해피엔딩이 6월 토니 어워즈 6개 부문에서 수상했다"
+  },
+  {
+   "year": "2026",
+   "en": "Abyss Dia launched globally in February 2026 after its August 2025 Japan launch",
+   "ko": "어비스디아가 2025년 8월 일본 출시 후 2026년 2월 글로벌 출시되었다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source says NHN Cloud is building 7,656 B200 GPUs for the AI computing resource project, scheduled to start operating in March 2026, and plans to take an active part in government-led AI projects.",
+   "ko": "회사는 엔에이치엔클라우드가 AI컴퓨팅 자원 활용 기반강화 사업을 위해 B200 GPU 7,656장을 구축 중이며, 2026년 3월부터 가동할 예정이고 정부 주도 AI 사업에 적극 참여할 계획이라고 밝혔다."
+  },
+  {
+   "en": "The source says the company plans to develop and globally publish the match-three puzzle game Oshinoko: Match Star in 2026, based on a Japanese IP.",
+   "ko": "회사는 2026년에 일본 최애의아이 IP 기반 쓰리매치 퍼즐게임 최애의 아이: 퍼즐스타를 개발해 글로벌 퍼블리싱할 예정이라고 밝혔다."
+  },
+  {
+   "en": "The source says NHN KCP has about 320,000 merchant locations in its offline payment business.",
+   "ko": "회사는 엔에이치엔케이씨피의 오프라인 결제 사업이 국내 약 32만 개의 가맹점을 보유한다고 밝혔다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001525",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

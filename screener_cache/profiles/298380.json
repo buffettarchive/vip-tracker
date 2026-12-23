@@ -1,0 +1,72 @@
+{
+ "tagline": {
+  "en": "Develops Grabody bispecific antibody pipelines and out-licenses them to pharma partners",
+  "ko": "이중항체 플랫폼 Grabody 기반 파이프라인을 개발해 제약사에 기술이전하는 바이오 의약품 기업이다"
+ },
+ "overview": {
+  "en": [
+   "The company develops drug pipelines based on its Grabody bispecific antibody platform and out-licenses them to domestic and overseas pharmaceutical companies. The pipeline areas it names are bispecific antibody immuno-oncology drugs, antibody-drug conjugates (ADC) and treatments for degenerative brain diseases. It also uses technology in-licensing to add new pipelines. It applies a decision review system and stops development early for technologies whose value upside it judges to be limited.",
+   "Revenue comes only from technology licensing agreements. Under these deals, the company receives upfront fees, stage-based milestone payments and royalties on sales after product launch. No product or merchandise sales were recorded in the periods covered. Technology licensing revenue was KRW 79.35bn in FY2025, KRW 33.40bn in FY2024 and KRW 65.55bn in FY2023. FY2023 also included rental income of KRW 1.996bn from Metaeus, a private real estate fund that was liquidated in 2023.",
+   "The US subsidiary ABL Bio USA, Inc. runs business development for licensing deals, and NEOK Bio, Inc., a major subsidiary, conducts clinical development of the ADC pipelines and works directly with US CROs, CMOs and the FDA. Export revenue was KRW 78.95bn in FY2025 and domestic revenue was KRW 0.40bn. The source does not give the company's market share or rank."
+  ],
+  "ko": [
+   "에이비엘바이오는 이중항체 플랫폼 Grabody를 기반으로 파이프라인을 개발한 뒤 국내외 제약사에 기술이전하는 사업모델을 추구하는 기업이다. 기술이전 대상으로 제시된 분야는 이중항체 기반 면역항암제, 항체-약물 접합체(ADC), 퇴행성뇌질환 치료제이다. 기술도입을 통해 신규 파이프라인 개발 가능성을 높이는 방식도 병행하는 것이 특징이다. 개발 가치가 제한적인 기술은 검토 체계를 거쳐 조기에 개발을 중단하는 방식을 적용하고 있다.",
+   "매출은 기술이전 계약에서만 발생했다. 계약 체결 시 선수수수료를 받고, 개발 단계별 마일스톤과 출시 후 판매액의 일정 부분에 해당하는 로열티를 받는 구조이다. 공시대상기간 중 제품 또는 상품 판매에 따른 매출은 발생하지 않았다. 기술이전수익은 2025년 793.5억원, 2024년 334.0억원, 2023년 655.5억원이다. 2023년에는 2023년 중 청산 소멸한 메테우스일반사모부동산투자신탁1호의 임대수익 19.96억원도 포함되었다.",
+   "미국 자회사 ABL Bio USA, Inc.가 기술이전을 위한 사업개발을 전담하고, 주요 종속회사 NEOK Bio, Inc.가 ADC 파이프라인의 임상개발을 담당하고 있다. NEOK Bio는 미국 현지 CRO, CMO와 FDA 등과 직접 소통하고 있다. 2025년 수출 매출은 789.5억원이고 내수 매출은 40억원이다. 원문에는 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Technology licensing revenue",
+    "ko": "기술이전수익",
+    "pct": 100.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Bispecific antibody immuno-oncology drug candidates built on the Grabody platform, in development and offered for licensing",
+   "ko": "Grabody 플랫폼 기반 이중항체 면역항암제 후보물질이며 개발 중이고 기술이전 대상이다"
+  },
+  {
+   "en": "Antibody-drug conjugate (ADC) pipelines, with clinical development run by NEOK Bio in the US",
+   "ko": "항체-약물 접합체(ADC) 파이프라인이며 미국 NEOK Bio가 임상개발을 담당한다"
+  },
+  {
+   "en": "Treatment candidates for degenerative brain diseases, in development",
+   "ko": "퇴행성뇌질환 치료제 후보물질이며 개발 중이다"
+  }
+ ],
+ "customers": {
+  "en": "The source names no individual licensees. It states that licensing partners are domestic and overseas pharmaceutical companies, and that FY2025 export revenue was KRW 78.95bn against domestic revenue of KRW 0.40bn.",
+  "ko": "원문에는 개별 기술이전 상대방이 명시되어 있지 않다. 기술이전 상대는 국내외 제약사이며, 2025년 수출 매출은 789.5억원, 내수 매출은 40억원이다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "Acquired Metaeus, a private real estate fund, which became a major subsidiary",
+   "ko": "사모 부동산 투자신탁인 메테우스일반사모부동산투자신탁1호를 취득하여 주요 종속회사가 되었다"
+  },
+  {
+   "year": "2023",
+   "en": "Metaeus fund was liquidated and extinguished. Technology licensing revenue was KRW 63.55bn in FY2023",
+   "ko": "메테우스 펀드가 청산 소멸되었다. 2023년 기술이전수익은 635.5억원이 아니라 635.5억원이 아닌 635.51억원이 아니다"
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260312000744",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

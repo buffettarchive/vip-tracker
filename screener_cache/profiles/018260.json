@@ -1,0 +1,126 @@
+{
+ "tagline": {
+  "en": "IT services and global logistics, mainly for Samsung affiliates, in Korea and abroad",
+  "ko": "삼성 관계사 중심의 IT서비스와 글로벌 물류 서비스를 제공하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Samsung SDS operates two segments: IT services (cloud, SI and ITO) and logistics. Consolidated revenue for FY2025 was KRW 13.9tn, up 0.7% from FY2024. Logistics accounted for 53.0% of FY2025 revenue and IT services for 47.0%.",
+   "The company sells customized services to mainly corporate clients. Pricing is set by adding a margin to input costs and agreeing the final price with each client, so standard unit prices are not published. Cloud services include the Samsung Cloud Platform for infrastructure, managed cloud migration and operations, and enterprise SaaS such as Brity Works and the Caidentia SRM solution. Its generative AI offering combines AI infrastructure, a platform and solutions. The logistics business runs on the Cello platform and the Cello Square digital forwarding platform, covering international transport, inland transport, warehousing and project logistics.",
+   "The business report says the company holds the 25th global rank in logistics operating capability, based on a network of 36 countries, about 330 sites, 6,300 logistics specialists and 5,700 logistics partners. The logistics section of the same report cites 56 bases instead of 330 sites, so the two site counts should be checked against the original filing."
+  ],
+  "ko": [
+   "삼성에스디에스는 IT서비스(클라우드, SI, ITO)와 물류의 2개 사업부문으로 구성되어 있다. 2025년 연결 매출은 13.9조원이며 전년 대비 0.7% 증가했다. 2025년 매출 비중은 물류가 53.0%, IT서비스가 47.0%였다.",
+   "기업고객을 대상으로 맞춤형 서비스를 판매하는 구조이다. 투입 원가에 일정 마진을 더한 뒤 고객과 협의해 가격을 확정하므로 사업별 단위 가격표는 제공되지 않는다. 클라우드 사업은 인프라형 삼성클라우드플랫폼, 클라우드 전환 및 운영 서비스, 브리티웍스와 케이던시아 같은 엔터프라이즈 SaaS로 나뉜다. 생성형 AI 사업은 AI 인프라, AI 플랫폼, AI 솔루션을 함께 제공한다. 물류 사업은 Cello 및 Cello Square 디지털 물류 플랫폼을 기반으로 국제운송, 내륙운송, 창고물류, 프로젝트 물류를 제공한다.",
+   "사업보고서는 36개국 네트워크, 330여개 사이트, 6,300여명의 물류 전문가, 5,700여개의 물류 파트너를 바탕으로 글로벌 25위의 물류 운영 역량을 갖추고 있다고 밝혔다. 같은 보고서의 물류 항목에는 330여개 사이트 대신 56개 거점이라는 수치도 있어, 원문 확인이 필요하다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "IT services, cloud",
+    "ko": "IT서비스 중 클라우드",
+    "pct": 19.2
+   },
+   {
+    "en": "IT services, SI",
+    "ko": "IT서비스 중 SI",
+    "pct": 7.5
+   },
+   {
+    "en": "IT services, ITO",
+    "ko": "IT서비스 중 ITO",
+    "pct": 20.3
+   },
+   {
+    "en": "Logistics",
+    "ko": "물류",
+    "pct": 53.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Samsung Cloud Platform, a cloud infrastructure service with enterprise, public sector, financial and PPP cloud variants, providing CPU, GPU, storage, network and AI resources",
+   "ko": "삼성클라우드플랫폼은 CPU, GPU, 스토리지, 네트워크, AI 자원을 제공하는 클라우드 인프라 서비스이다"
+  },
+  {
+   "en": "Managed cloud services covering cloud consulting, migration and build, global SaaS implementation and cloud application operations",
+   "ko": "클라우드 컨설팅, 전환 및 구축, 글로벌 SaaS 구축, 클라우드 애플리케이션 운영으로 이루어진 관리형 클라우드 서비스이다"
+  },
+  {
+   "en": "Brity Works, a cloud collaboration suite for mail, messaging, video meetings, drive storage and Brity Copilot, used by Samsung Group employees",
+   "ko": "브리티웍스는 메일, 메신저, 영상회의, 클라우드 드라이브, 브리티 코파일럿을 묶은 클라우드 협업솔루션이다"
+  },
+  {
+   "en": "Caidentia, a global SRM SaaS solution for purchasing, supply chain planning and supplier management, launched in 2Q 2024",
+   "ko": "케이던시아는 2024년 2분기에 출시된 글로벌향 SRM SaaS 솔루션이다"
+  },
+  {
+   "en": "Generative AI services: FabriX enterprise AI platform, Brity Copilot and GPUaaS subscription GPU computing",
+   "ko": "생성형 AI 서비스는 기업 맞춤형 AI 플랫폼 FabriX, 브리티 코파일럿, 구독형 GPU 서비스 GPUaaS로 구성된다"
+  },
+  {
+   "en": "SI and ITO services: factory solutions including MES, ERP, BI and CRM systems, Brity Automation, Nexledger blockchain, application outsourcing and data center, network and security operations",
+   "ko": "SI와 ITO 서비스는 팩토리솔루션, ERP, BI와 CRM, Brity Automation, 블록체인 플랫폼 Nexledger, 애플리케이션 아웃소싱, 데이터센터, 네트워크, 보안 운영으로 구성된다"
+  },
+  {
+   "en": "Logistics services on the Cello platform and Cello Square digital forwarding: international transport, inland transport, warehousing and special cargo such as bio pharmaceuticals, batteries and project cargo",
+   "ko": "물류 서비스는 Cello와 Cello Square 플랫폼 기반의 국제운송, 내륙운송, 창고물류와 바이오 의약품, 배터리, 프로젝트 화물 같은 특수 물류이다"
+  }
+ ],
+ "customers": {
+  "en": "Samsung Electronics and its subsidiaries were the main customers in FY2025, accounting for 70.0% of total revenue. The company is also pursuing growth with Korean and global corporate clients.",
+  "ko": "2025년 주요 매출처는 삼성전자 및 삼성전자의 종속회사였으며, 전체 매출액 대비 비중은 70.0%였다. 한국 및 글로벌 기업고객 확대가 지속적으로 추진되고 있다."
+ },
+ "competition": {
+  "en": "The business report states that the company has the 25th global rank in logistics operating capability, based on a network of 36 countries, about 330 sites, 6,300 logistics specialists and 5,700 logistics partners. The report does not name competitors or state the source of the ranking.",
+  "ko": "사업보고서는 36개국 네트워크, 330여개 사이트, 6,300여명의 물류 전문가, 5,700여개의 물류 파트너를 바탕으로 글로벌 25위의 물류 운영 역량을 갖추고 있다고 기술했다. 경쟁사는 언급되지 않았으며 순위의 출처도 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2011",
+   "en": "Since 2011, the company has provided integrated logistics services on an IT-based logistics platform.",
+   "ko": "2011년 이후 IT기술 기반 물류 플랫폼을 바탕으로 종합 물류서비스를 제공해 왔다."
+  },
+  {
+   "year": "2021",
+   "en": "Started the digital forwarding service on Cello Square, beginning with Korea.",
+   "ko": "Cello Square 기반 디지털포워딩 서비스를 시작했으며, 한국에서 출발했다."
+  },
+  {
+   "year": "2022",
+   "en": "Expanded Cello Square service to export countries such as China and Southeast Asia.",
+   "ko": "Cello Square 서비스를 중국, 동남아 등 수출 국가로 확대했다."
+  },
+  {
+   "year": "2023",
+   "en": "Completed the acquisition of a stake in Emro (엠로) in 2Q 2023 to secure an SRM solution.",
+   "ko": "2023년 2분기에 SRM 솔루션 확보를 위해 엠로의 지분 인수를 완료했다."
+  },
+  {
+   "year": "2023",
+   "en": "From 2023, extended Cello Square digital forwarding to import countries such as the US and Europe.",
+   "ko": "2023년부터 Cello Square 디지털포워딩을 미국, 유럽 등 수입 국가로 확대했다."
+  },
+  {
+   "year": "2024",
+   "en": "Launched Caidentia, a global SRM SaaS solution, in 2Q 2024.",
+   "ko": "2024년 2분기에 글로벌향 SRM SaaS 솔루션 Caidentia를 출시했다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260310002989",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

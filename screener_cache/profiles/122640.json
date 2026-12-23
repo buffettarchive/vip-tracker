@@ -1,0 +1,152 @@
+{
+ "tagline": {
+  "en": "Semiconductor and display heat treatment equipment maker entering the HPA annealing market",
+  "ko": "반도체와 디스플레이 열처리 장비 업체, 고압 어닐링(HPA) 장비 시장 진입"
+ },
+ "overview": {
+  "en": [
+   "Yesti is a KOSDAQ-listed maker of heat treatment equipment for semiconductors and displays, listed in December 2015. CEO 장동복 founded the company as Yeongin Tech in Hwaseong, Gyeonggi in March 2000. Its equipment is built on pressure control and heat and temperature control technology. Manufacturing sites are in Pyeongtaek, Ansan and Incheon in Korea, and the company has a CS operation in Vietnam.",
+   "Revenue comes from selling equipment in two main segments. For the 3Q25 cumulative period, semiconductor equipment accounted for 60.9% of revenue, display equipment for 16.2%, and other items plus consolidation adjustments for 22.9%. Sales were KRW 100.1bn in 2024. The report forecasts 2025 sales at KRW 86.9bn, down 13.2% YoY. Subsidiaries include Yes Heating Technics, which makes heating jackets for semiconductor process infrastructure, and YDE, which makes diamond abrasives and precision tools for semiconductor processes.",
+   "The HPA (high pressure annealing) tool is Yesti's flagship semiconductor product. The source states that the HPA market was previously dominated by HPSP. Yesti completed HPA development in December 2022. In December 2025 it obtained what the source describes as the first global mass-production delivery reference for HPA, from a Japanese NAND company that the source calls the number one NAND maker in Japan. A delivery to the foundry arm of a major domestic memory company was scheduled for January 2026."
+  ],
+  "ko": [
+   "예스티는 2015년 12월 코스닥 시장에 상장한 반도체 및 디스플레이 열처리 장비 업체이다. 장동복 대표이사가 2000년 3월 ㈜영인테크라는 사명으로 경기도 화성시에 설립하였으며, 압력 제어와 열과 온도 제어 기술을 바탕으로 장비 포트폴리오를 구성했다. 국내 생산시설은 평택, 안산, 인천에 있으며, 해외에는 베트남에 CS 사업장을 두고 있다.",
+   "매출은 반도체 장비와 디스플레이 장비 판매에서 발생한다. 3Q25 누적 기준 매출 비중은 반도체 장비 60.9%, 디스플레이 장비 16.2%, 기타 및 연결조정 22.9%였다. 2024년 매출액은 1,001억원이다. 리포트가 제시한 2025F 매출액은 869억원(-13.2% YoY)이다. 종속회사 중 ㈜예스히팅테크닉스(지분율 59.0%)는 반도체 공정 히팅자켓을, ㈜와이디이이(지분율 75.0%)는 다이아몬드 연마재 등을 생산한다.",
+   "HPA 장비는 예스티의 대표 제품이다. 보고서에 따르면 HPA 시장은 기존에 HPSP가 독점하던 시장이었다. 예스티는 2022년 12월 HPA 장비 개발을 완료했다. 2025년 12월에는 일본 낸드 1위 업체로부터 HPA 장비 글로벌 최초 양산 납품 레퍼런스를 획득했다. 2026년 1월에는 국내 주요 메모리 기업의 파운드리향 납품이 예정되어 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q25 cumulative revenue mix",
+   "ko": "3Q25 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Semiconductor equipment",
+    "ko": "반도체 장비",
+    "pct": 60.9
+   },
+   {
+    "en": "Display equipment",
+    "ko": "디스플레이 장비",
+    "pct": 16.2
+   },
+   {
+    "en": "Other and consolidation adjustments",
+    "ko": "기타 및 연결조정",
+    "pct": 22.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "High pressure annealing (HPA) tool: uses high-pressure hydrogen or deuterium at low temperature to repair interface defects in silicon, used in oxidation and deposition processes",
+   "ko": "고압 어닐링(HPA) 장비: 고압의 수소 또는 중수소를 반도체 실리콘 계면 결함 부위에 침투시켜 결함을 치유하며, 산화 및 증착 공정 등에 사용된다."
+  },
+  {
+   "en": "Furnace: removes contaminants from wafers and stabilizes ions, used before and after EDS testing in HBM back-end processes",
+   "ko": "퍼니스: 웨이퍼의 이물질을 제거하고 이온을 안정화하며, HBM 후공정 EDS 테스트 전후에 사용된다."
+  },
+  {
+   "en": "Pressure cure tool: applies heat and pressure to remove voids and cure insulating resin after underfill, described by the source as essential for the HBM TC-NCF process",
+   "ko": "가압 Cure 장비: 열과 압력을 동시에 가해 기포를 제거하고 절연 수지를 경화하며, HBM 언더필 공정 후에 사용된다. 리포트는 HBM TC-NCF 공정에 필수적인 장비라고 설명했다."
+  },
+  {
+   "en": "NeoCon: humidity control system installed inside the EFEM wafer transfer module, keeping ultra-low humidity to prevent wafer corrosion and defects",
+   "ko": "네오콘: 웨이퍼 이송 장치 EFEM 내부에 장착되어 극저습 상태를 유지하며, 웨이퍼의 부식과 불량을 막는 습도 제어 시스템이다."
+  },
+  {
+   "en": "Autoclave: removes fine bubbles with pressure after a polarizing film or cover glass is bonded to a display panel",
+   "ko": "오토클레이브: 디스플레이 패널에 편광필름 또는 커버 글라스를 합착한 뒤 남은 미세 기포를 압력으로 제거한다."
+  },
+  {
+   "en": "Lamination equipment: precisely bonds multiple layers of film or glass together",
+   "ko": "라미네이션 장비: 여러 층의 필름이나 유리를 정밀하게 붙이는 합착 장비이다."
+  }
+ ],
+ "customers": {
+  "en": "The source names a Japanese NAND company, described as the number one NAND maker in Japan, as the source of Yesti's first global mass-production HPA delivery reference in December 2025. The report expects one HPA unit each to be supplied to a NAND customer and a foundry customer in 2026, with revenue recognized in 2H26. A foundry delivery to a major domestic memory company was scheduled for January 2026. For NeoCon, the source says supply expanded to memory processes and to another domestic customer. For display equipment, the report links orders to UTG-related makers expanding production lines after a North American company launched a foldable smartphone.",
+  "ko": "리포트는 2025년 12월 일본 낸드 1위 업체로부터 HPA 장비 글로벌 최초 양산 납품 레퍼런스를 획득했다고 설명했다. 2026년에는 NAND 업체와 파운드리 업체향으로 각 1대씩 공급이 예정되어 있으며, 하반기 매출 반영이 전망된다. 2026년 1월에는 국내 주요 메모리 기업의 파운드리향 납품이 예정되어 있다. 네오콘은 메모리 공정과 또 다른 국내 고객사로 공급이 확대되었다. 디스플레이 장비는 북미 업체의 폴더블 스마트폰 출시에 따라 UTG 관련 업체들의 생산 라인 확충으로 수주가 이어질 것으로 보았다."
+ },
+ "competition": {
+  "en": "The source says HPSP holds a monopoly position in the HPA market and has recorded operating profit margins (OPM) above 50%. HPSP's sales are cited as KRW 175.0bn for 2025 and KRW 222.7bn for 2026, with the 2026 figure described as market consensus. The source describes Yesti as a new entrant to HPA. It says Yesti's 125-wafer-class tool offers higher throughput than competitors' 75-wafer-class tools. The source notes that the foundry segment is already occupied by a competitor, so competition there is intense, while memory is at an early stage of HPA adoption. The source does not give Yesti's market share.",
+  "ko": "리포트는 HPA 시장이 현재 HPSP의 독점적 지위에 있으며, HPSP가 OPM 50% 이상의 높은 이익률을 기록한다고 설명했다. HPSP 매출액은 2025년 1,750억원, 2026년 2,227억원으로 제시되었으며, 2026년 수치는 시장 컨센서스를 사용한 것이다. 리포트는 예스티의 125매급 장비가 경쟁사의 75매급 장비보다 단위 시간당 생산량이 높다고 설명했다. 파운드리는 경쟁사가 선점하여 경쟁 강도가 강한 반면, 메모리는 HPA 도입 초기 단계로 시장 확대가 용이할 것으로 보았다. 예스티의 시장 점유율은 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded in March 2000 as Yeongin Tech by CEO 장동복 in Hwaseong, Gyeonggi.",
+   "ko": "2000년 3월 대표이사 장동복이 경기도 화성시에 ㈜영인테크를 설립했다."
+  },
+  {
+   "year": "2015",
+   "en": "Listed on KOSDAQ in December 2015, after listing on KONEX in December 2014.",
+   "ko": "2014년 12월 코넥스 상장 후 2015년 12월 코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2021",
+   "en": "Launched a hydrogen business division in March 2021.",
+   "ko": "2021년 3월 수소사업부를 출범했다."
+  },
+  {
+   "year": "2022",
+   "en": "Completed development of the HPA annealing tool in December 2022.",
+   "ko": "2022년 12월 고압어닐장비 개발을 완료했다."
+  },
+  {
+   "year": "2023",
+   "en": "Began HPA customer evaluations in 2023 and started new HBM equipment production in December 2023.",
+   "ko": "2023년 고압어닐장비 고객사 평가를 진행했고, 2023년 12월 HBM 장비 신규생산을 시작했다."
+  },
+  {
+   "year": "2025",
+   "en": "Obtained the first global HPA mass-production delivery reference from a Japanese NAND company in December 2025.",
+   "ko": "2025년 12월 일본 낸드 업체로부터 HPA 장비 글로벌 최초 양산 납품 레퍼런스를 획득했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects HPA deliveries to one NAND customer and one foundry customer in 2026, with revenue recognized in 2H26.",
+   "ko": "리포트는 2026년 NAND 업체와 파운드리 업체향으로 각 1대씩 공급이 예정되어 있고, 하반기 매출 반영을 전망했다."
+  },
+  {
+   "en": "The report forecasts 2026 sales of KRW 142.6bn (+64.1% YoY) and operating profit of KRW 20.7bn (+437.6% YoY), with OPM of 14.5%, up 10.1%p, attributed to a higher share of high-margin equipment.",
+   "ko": "리포트는 2026F 매출액 1,426억원(+64.1% YoY), 영업이익 207억원(+437.6% YoY)을 전망했다. 고마진 장비 매출 비중 증가로 OPM은 전년 대비 10.1%p 개선된 14.5%로 예상했다."
+  },
+  {
+   "en": "The report expects benefits from simultaneous investment by two domestic memory makers in HBM equipment, and says Yesti equipment adoption could expand as HBM4 competition intensifies.",
+   "ko": "리포트는 국내 양사의 동시 투자에 따라 HBM 장비 수혜가 기대된다고 보았다. 2026년 HBM4 주도권 경쟁이 격화될수록 예스티 장비 채택 구간이 확대될 것으로 설명했다."
+  },
+  {
+   "en": "The report expects display equipment orders to continue as UTG-related makers add production lines for a North American foldable smartphone launch.",
+   "ko": "리포트는 북미 업체의 폴더블 스마트폰 출시에 따라 UTG 관련 업체들이 생산 라인을 확충하여 디스플레이 장비 수주가 이어질 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "HPSP filed a patent infringement suit against Yesti in August 2023, which delayed its entry into the HPA market. The source says a non-infringement ruling from IPTAB, in proceedings from late 2024 to the first half of 2025, resolved the patent concern customers had raised.",
+   "ko": "HPSP가 2023년 8월 예스티를 상대로 특허침해소송을 제기하며 HPA 시장 진입이 지연되었다. 리포트는 2024년 말부터 2025년 상반기에 걸친 특허심판원 비침해 판결로 고객사들이 우려하던 특허 리스크가 해소되었다고 설명했다."
+  },
+  {
+   "en": "The source says the foundry segment is already occupied by a competitor, so competition there is intense.",
+   "ko": "리포트는 파운드리는 이미 경쟁사가 선점하고 있어 경쟁 강도가 강하다고 설명했다."
+  },
+  {
+   "en": "The source notes that rising general-purpose DRAM prices may narrow HBM's profitability advantage, which could affect how memory makers allocate capacity between HBM and general products.",
+   "ko": "리포트는 범용 DRAM 가격 상승으로 HBM의 수익성 우위가 축소될 수 있으며, 이에 따라 제조사들이 HBM과 범용 제품 사이의 생산능력 배분을 고민해야 한다고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "As of 3Q25, the largest shareholder is CEO 장동복, who holds 21.27% of common shares and 0.55% of preferred shares. Including related parties, the total stake is 25.56%, with ㈜예스 holding 3.69% and three other related parties holding 0.60%. The dividend yield is shown as 0.0% for each year from 2022 to 2026F.",
+  "ko": "3Q25말 기준 최대주주는 대표이사 장동복으로 보통주 21.27%, 우선주 0.55%를 보유하고 있다. 최대주주 및 특수관계인을 포함한 지분 총계는 25.56%이며, ㈜예스 3.69%와 외 3인 0.60%가 포함된다. 2022년부터 2026F까지 배당수익률은 모두 0.0%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "90781",
+  "date": "2026-03-04",
+  "title": "2026년 HPA 시장 진출의 원년",
+  "page": "https://m.stock.naver.com/research/company/90781"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

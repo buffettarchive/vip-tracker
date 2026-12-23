@@ -1,0 +1,136 @@
+{
+ "tagline": {
+  "en": "Makes memory module PCBs and package substrates for global memory and chip makers",
+  "ko": "글로벌 메모리 및 반도체 기업에 메모리 모듈 PCB와 패키지 기판을 공급하는 PCB 제조사"
+ },
+ "overview": {
+  "en": [
+   "Simmtech was founded in 1987 under the name Chungbuk Electronics and listed on KOSDAQ in 2000. It makes module PCBs (memory modules, SSD modules and SOCAMM PCBs) and package substrates, which connect a chip to the main board. It sells these to global memory makers, system chip companies and OSAT (outsourced assembly and test) firms, and earns revenue from selling boards to these customers.",
+   "As of 3Q26 cumulative consolidated revenue, the module PCB segment accounted for 25.0% and the Package Substrate segment for 75.0%. Package Substrate is the main business, and its sales skew toward memory applications. The report points to a product mix shift toward higher-value products as a factor in improving profitability.",
+   "The report describes Simmtech as a representative Korean player in module PCBs and package substrates but does not give a market share or ranking. In FY2025, consolidated revenue was KRW 1,410.6bn and operating profit was KRW 11.9bn, returning the company to profit after two years of operating losses. For 3Q26 cumulative, revenue was KRW 1,470bn and operating profit was KRW 178.4bn."
+  ],
+  "ko": [
+   "심텍은 1987년 충북전자라는 사명으로 설립했고 2000년 코스닥 시장에 상장했다. 모듈 PCB(메모리 모듈, SSD 모듈, SOCAMM PCB)와 칩과 메인보드를 잇는 패키지 기판을 만들며, 글로벌 메모리 기업, 시스템 반도체 기업, OSAT 기업에 판매하여 수익을 얻는다.",
+   "2026년 3분기 누적 연결 매출 비중은 모듈 PCB 25.0%, 패키지 기판 75.0%이다. 패키지 기판이 주력 사업이며 메모리용 판매 비중이 높다. 보고서는 고부가 제품 중심의 제품믹스 개선을 수익성 개선 요인으로 꼽았다.",
+   "보고서는 심텍을 국내 대표적인 모듈 PCB 및 패키지 기판 강자로 평가했으나 점유율이나 순위는 제시하지 않았다. 2025년 연결 매출액은 14,106억원, 영업이익은 119억원으로 2023년과 2024년 영업적자 이후 흑자로 전환했다. 2026년 3분기 누적 매출액은 1.47조원, 영업이익은 1,784억원이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q26 cumulative consolidated revenue mix",
+   "ko": "2026년 3분기 누적 연결 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Module PCB (memory module, SSD module, SOCAMM PCB)",
+    "ko": "모듈 PCB(메모리 모듈, SSD 모듈, SOCAMM PCB)",
+    "pct": 25.0
+   },
+   {
+    "en": "Package Substrate (memory-focused, Tenting and MSAP types)",
+    "ko": "패키지 기판(메모리용 중심, Tenting 및 MSAP 제품)",
+    "pct": 75.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Memory module PCB (UDIMM, SO-DIMM, RDIMM) that mounts DRAM packages on a board; used in PCs, notebooks, routers and high-end servers",
+   "ko": "메모리 모듈 PCB(UDIMM, SO-DIMM, RDIMM), DRAM 패키지를 기판에 실장한 제품으로 PC, 노트북, 라우터, 고성능 서버에 쓰인다"
+  },
+  {
+   "en": "SSD module PCB, which mounts SSDs on a board; used in notebooks, desktop PCs and servers",
+   "ko": "SSD 모듈 PCB, SSD를 기판에 실장한 제품으로 노트북, 데스크탑, 서버에 쓰인다"
+  },
+  {
+   "en": "SOCAMM PCB, a detachable LPDDR5X memory module for AI servers that is mounted beside server CPUs",
+   "ko": "SOCAMM PCB, LPDDR5X를 탈착형 모듈로 구현한 AI 서버용 메모리 기판으로 서버용 CPU 옆에 장착된다"
+  },
+  {
+   "en": "Package substrate for smartphones, PCs, notebooks, wearables and servers, including MSAP (higher value) and Tenting (lower value) types, and BOC, CSP, FC-CSP, MCP, GDDR and SiP substrates",
+   "ko": "패키지 기판, 스마트폰, PC, 노트북, 웨어러블, 서버에 쓰이며 고부가 MSAP과 저부가 Tenting 제품, BOC, CSP, FC-CSP, MCP, GDDR, SiP용 기판을 포함한다"
+  }
+ ],
+ "customers": {
+  "en": "Memory customers named in the source are Samsung Electronics, SK hynix, Micron and Kioxia. System chip customers named are Intel, MediaTek and Infineon. OSAT companies are also main customers. The source also cites Powertech Technology among customers that have named Simmtech a preferred supplier.",
+  "ko": "메모리 관련 주요 고객은 삼성전자, SK하이닉스, 마이크론, 키옥시아이다. 시스템 반도체 관련 주요 고객은 인텔, 미디어텍, 인피니온이다. OSAT 기업도 주요 고객이다. 보고서는 대만 Powertech Technology 등이 심텍을 우수협력사로 선정했다고 소개했다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1987",
+   "en": "Founded as Chungbuk Electronics; renamed Simmtech in 1995.",
+   "ko": "1987년 충북전자라는 사명으로 설립했고 1995년 현재의 사명으로 변경했다."
+  },
+  {
+   "year": "1996",
+   "en": "Completed Korea's first production line dedicated to BGA (Ball Grid Array) products.",
+   "ko": "1996년 국내 최초로 BGA 전용 생산라인을 완공했다."
+  },
+  {
+   "year": "2000",
+   "en": "Listed on KOSDAQ.",
+   "ko": "2000년 코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2011",
+   "en": "Set up Chinese production subsidiary Shintai Electronics in 2010 and completed its Xi'an plant in 2011.",
+   "ko": "2010년 중국 생산법인 신태전자를 설립했고 2011년 중국 시안 공장을 완공했다."
+  },
+  {
+   "year": "2015",
+   "en": "Split into a holding company, Simmtech Holdings, and an operating company, Simmtech, on July 1, 2015.",
+   "ko": "2015년 7월 1일 인적분할을 통해 지주사 심텍홀딩스와 사업회사 심텍으로 분리했다."
+  },
+  {
+   "year": "2023",
+   "en": "Completed Cheongju head office plant No. 9 in January 2023.",
+   "ko": "2023년 1월 청주 본사 제9공장을 완공했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects the substrate industry upturn to keep improving earnings, citing firm orders from main customers.",
+   "ko": "보고서는 주요 고객사의 기판 주문이 견조할 것으로 보고 기판 업황 호조로 실적 개선이 이어질 것으로 전망했다."
+  },
+  {
+   "en": "The report forecasts 2026F revenue of KRW 2,029.9bn (+43.9% YoY) and operating profit of KRW 282.2bn (+2,277.5% YoY, 13.9% operating margin), and 2027F revenue of KRW 2,379.4bn (+17.2% YoY) and operating profit of KRW 404.6bn (+43.4% YoY).",
+   "ko": "보고서는 2026년 매출액 2조 299억원(+43.9% YoY), 영업이익 2,822억원(+2,277.5% YoY, 영업이익률 13.9%), 2027년 매출액 2조 3,794억원(+17.2% YoY), 영업이익 4,046억원(+43.4% YoY)을 전망했다."
+  },
+  {
+   "en": "The report expects SOCAMM PCB revenue of KRW 145.0bn in 2026F and KRW 300.0bn in 2027F, and sees it as a key driver of growth.",
+   "ko": "보고서는 SOCAMM PCB 매출을 2026년 1,450억원, 2027년 3,000억원으로 전망하며 성장을 이끌 핵심 요인으로 봤다."
+  },
+  {
+   "en": "The report says further selling price increases may be possible from 4Q26 to 1Q27.",
+   "ko": "보고서는 2026년 4분기부터 2027년 1분기 사이 추가적인 판가 인상 가능성이 있다고 기대했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report links the 2023 earnings slump to memory customers cutting production and to inventory adjustments across PC, smartphone and server demand.",
+   "ko": "보고서는 2023년 실적 급락 원인으로 주요 메모리 고객사의 감산과 PC, 스마트폰, 서버 수요 둔화에 따른 재고 조정을 꼽았다."
+  },
+  {
+   "en": "In 2025, increases in gold and other plating material costs were not fully passed on to substrate selling prices, keeping the operating margin at about 0.8%.",
+   "ko": "2025년에는 금 등 도금용 원자재 가격 상승분이 기판 판매가에 충분히 전가되지 못해 영업이익률이 약 0.8%에 머물렀다."
+  },
+  {
+   "en": "The report says memory makers focused capex on HBM in 2024, which limited the profit recovery in general memory and substrates.",
+   "ko": "보고서는 메모리 업체의 설비투자가 HBM 중심으로 집중되면서 2024년 일반 메모리와 기판 분야의 수익성 회복이 제한적이었다고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is Simmtech Holdings, with 31.0% (per the 3Q26 business report), and related parties hold 31.13% in total. Simmtech Holdings is controlled by founder Chairman Jeon Se-ho, who holds 39.91% of it. Co-CEO Jeon Young-seon is Chairman Jeon Se-ho's son.",
+  "ko": "최대주주인 심텍홀딩스가 31.0%를 보유하며, 최대주주 등 특수관계인 지분율은 합계 31.13%이다(3Q26 사업보고서 기준). 심텍홀딩스는 창업자 전세호 회장이 지배하며, 전세호 회장은 심텍홀딩스 지분 39.91%를 보유하고 있다. 전영선 대표이사는 전세호 회장의 아들이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "98857",
+  "date": "2026-12-21",
+  "title": "업황 및 실적 호조세 지속 중",
+  "page": "https://m.stock.naver.com/research/company/98857"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

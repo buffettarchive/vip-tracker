@@ -1,0 +1,148 @@
+{
+ "tagline": {
+  "en": "Maker of semiconductor test sockets used to test chips, majority owned by SKC of the SK group",
+  "ko": "반도체 칩 테스트에 쓰는 테스트 소켓 제조사이며 SK그룹 SKC가 최대주주이다"
+ },
+ "overview": {
+  "en": [
+   "ISC designs and manufactures test sockets, which are consumable parts placed between test equipment and semiconductor chips during final testing. The sockets are used to check chip function and detect defects. The company was founded in 2001 and listed on KOSDAQ in October 2007. Its sockets fall into two main groups: general test sockets, which include pogo type and rubber type, and burn-in sockets, which are used under high temperature and high voltage to screen out early defects.",
+   "ISC earns revenue mainly by selling test sockets, which made up 95.2% of revenue in FY2024. Equipment and materials accounted for 3.8% and real estate and other items for 1.0%. In April 2025 ISC acquired iSemi and TechDream, a back-end equipment maker and a PCB manufacturer, from SK enpulse. The two companies are expected to add module testers, high-speed burn-in testers and HBM-related materials to the lineup. The source says ISC plans to diversify from test sockets into back-end equipment and materials over the medium to long term.",
+   "The source places ISC as the number one company in the rubber type socket market and the sixth largest among the global top seven test socket makers by 2023 revenue, at KRW 140.2bn. It estimates the global test socket market at USD 1.38bn in 2025, growing at 7% a year to USD 2.07bn in 2031, citing Verified Market Reports. Non-memory customers accounted for 85.6% of ISC's socket revenue in 1H25."
+  ],
+  "ko": [
+   "ISC는 최종 패키징을 마친 반도체 칩의 기능 검증과 불량 판별에 쓰이는 테스트 소켓을 설계하고 생산한다. 테스트 소켓은 검사 장비와 칩 사이를 연결하는 소모성 부품이다. 2001년 설립되었고 2007년 10월 코스닥시장에 상장되었다. 소켓은 포고 타입과 러버 타입을 포함하는 일반 테스트 소켓과 고온과 고전압 환경에서 초기 불량을 걸러내는 번인 소켓으로 나뉜다.",
+   "ISC는 주로 테스트 소켓을 판매해 매출을 올리며, 2024년 기준 매출 비중은 테스트 소켓 95.2%, 장비소재 3.8%, 부동산 및 기타 1.0%이다. 2025년 4월 30일에는 SK엔펄스의 후공정 장비 사업체인 아이세미와 PCB 제조사인 테크드림을 인수했다. 두 회사 인수로 모듈 테스터, 하이스피드 번인 테스터, HBM용 소재가 제품 라인업에 추가되었다. 이에 따라 ISC는 중장기적으로 테스트 소켓 중심에서 후공정 장비와 소재 기업으로 사업을 넓힐 계획이라고 밝혔다.",
+   "보고서는 ISC를 러버 타입 소켓 시장 점유율 1위 업체로 제시했다. 2023년 기준 글로벌 상위 7개사 가운데 매출 6위이며 매출액은 1,402억원이다. 시장조사기관 Verified Market Reports를 인용해 글로벌 반도체 테스트 소켓 시장을 2025년 13.8억 달러에서 연평균 7%로 성장해 2031년 20.7억 달러에 이를 것으로 전망했다. 1H25 기준 소켓 매출 중 비메모리향 비중은 85.6%이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2024 revenue by type",
+   "ko": "2024년 매출 형태별 비중"
+  },
+  "items": [
+   {
+    "en": "Test sockets",
+    "ko": "테스트 소켓",
+    "pct": 95.2
+   },
+   {
+    "en": "Equipment and materials",
+    "ko": "장비소재",
+    "pct": 3.8
+   },
+   {
+    "en": "Real estate and others",
+    "ko": "부동산 및 기타",
+    "pct": 1.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Memory test sockets for testing memory devices and packages, covering pitches from 0.2P to 1.0P",
+   "ko": "메모리 디바이스와 패키지를 테스트하는 메모리 테스트 소켓으로, 0.2P부터 1.0P까지 피치를 지원한다"
+  },
+  {
+   "en": "Non-memory (logic) test sockets for AP, CPU, GPU, PMIC, RF and sensor chip testing, supporting pitches of 0.25P and above",
+   "ko": "AP, CPU, GPU, PMIC, RF, 센서 등 비메모리 칩을 테스트하는 비메모리 테스트 소켓으로, 0.25P 이상 피치를 지원한다"
+  },
+  {
+   "en": "Rubber-based burn-in sockets used on burn-in boards to screen for early defects under high temperature and voltage",
+   "ko": "고온과 고전압에서 초기 불량을 검출하도록 번인 보드에 장착해 쓰는 러버 기반 번인 소켓이다"
+  },
+  {
+   "en": "Probe heads, including POGO and MEMS types, for wafer probing",
+   "ko": "웨이퍼 프로빙에 쓰는 POGO 및 MEMS 방식의 프루브 헤드이다"
+  },
+  {
+   "en": "Connectors, camera module sockets and interposers, including custom-built interposers",
+   "ko": "커넥터, 카메라모듈 소켓, 주문 제작형 인터포저 등이다"
+  },
+  {
+   "en": "Module testers, high-speed burn-in testers and cleaning chemicals supplied through iSemi and TechDream, acquired in 2025",
+   "ko": "2025년 인수한 아이세미와 테크드림을 통해 공급하는 모듈 테스터, 하이스피드 번인 테스터, 세정 케미컬이다"
+  }
+ ],
+ "customers": {
+  "en": "ISC's main customers are global non-memory semiconductor companies, including foundries, fabless chip designers and OSATs (outsourced semiconductor assembly and test firms). Non-memory customers made up 85.6% of socket revenue in 1H25. The source says the customers' end markets include data centers, smartphones, PCs and automotive chips. The source notes that customers are sensitive to press coverage, so ISC does not name them. The source expects the iSemi and TechDream acquisitions to broaden the customer base to integrated semiconductor makers.",
+  "ko": "ISC의 주요 고객은 파운드리, 팹리스, OSAT 등 글로벌 비메모리 반도체 기업이다. 1H25 기준 소켓 매출 중 비메모리향 비중은 85.6%이다. 보고서는 고객들이 데이터센터, 스마트폰, PC, 차량용 반도체 등에 쓰이는 비메모리 칩을 만든다고 설명했다. 고객들이 언론 보도에 민감해 ISC는 고객사명을 구체적으로 밝히지 않는다고 보고서는 전했다. 보고서는 아이세미와 테크드림 편입으로 종합반도체 고객군도 늘어날 것으로 예상했다."
+ },
+ "competition": {
+  "en": "The source ranks ISC as the number one company in the rubber type socket market. In 2023 ISC's revenue of KRW 140.2bn placed it sixth among the global top seven test socket makers. Its ranking came behind Cohu (KRW 405.3bn), Leeno (KRW 255.6bn), Winway (KRW 155.8bn), Enplas (KRW 151.8bn) and Yamaichi (KRW 145.4bn), and ahead of Yokowo (KRW 115.8bn). The source cites Global Growth Research that the top five firms, including Cohu, Leeno and Yamaichi, hold more than 60 to 65% of the market. Other named competitors are Leeno Industries and Yokowo in pogo type sockets, TS (티에스이) and Winway in rubber type sockets, and Cohu, Microcontactsol and Okins Electronics in burn-in sockets. The source notes that existing supply references and high upfront investment create high entry barriers.",
+  "ko": "보고서는 ISC를 러버 타입 소켓 시장 점유율 1위 업체로 제시했다. 2023년 기준 ISC의 매출액 1,402억원은 글로벌 상위 7개사 가운데 6위이다. 상위 순위는 Cohu 4,053억원, Leeno 2,556억원, Winway 1,558억원, Enplas 1,518억원, Yamaichi 1,454억원이며 Yokowo는 1,158억원이다. 보고서는 Global Growth Research를 인용해 Cohu, 리노공업, Yamaichi 등 상위 5개 업체가 전체 시장의 60~65% 이상을 차지한다고 밝혔다. 포고 타입은 리노공업, Yokowo, Winway, 티에스이가, 러버 타입은 티에스이와 Winway가, 번인 소켓은 Cohu, 마이크로컨텍솔, 오킨스전자가 주요 업체로 언급되었다. 보고서는 기존 공급 레퍼런스가 중시되고 초기 투자 부담이 커 진입 장벽이 높다고 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2001",
+   "en": "Founded to produce test sockets, the core consumable parts for semiconductor and electronic component test equipment",
+   "ko": "반도체 및 전자부품 검사장비의 핵심 소모부품인 테스트 소켓 생산을 주 목적으로 설립되었다"
+  },
+  {
+   "year": "2007",
+   "en": "Listed on the KOSDAQ market in October",
+   "ko": "10월 코스닥시장에 상장되었다"
+  },
+  {
+   "year": "2021",
+   "en": "Absorbed the subsidiary Gimems through a merger",
+   "ko": "지멤스를 흡수합병했다"
+  },
+  {
+   "year": "2022",
+   "en": "Acquired Prowell",
+   "ko": "프로웰을 인수했다"
+  },
+  {
+   "year": "2023",
+   "en": "Acquired by SKC, a secondary battery, semiconductor and eco-friendly materials company in the SK group, in May. ISC then joined the SK group's large business group subject to mutual investment limits",
+   "ko": "5월 SK그룹의 이차전지, 반도체, 친환경 소재 기업인 SKC에 피인수되어 SK그룹 상호출자제한 기업집단에 편입되었다"
+  },
+  {
+   "year": "2025",
+   "en": "Acquired iSemi and TechDream on April 30 for a total of KRW 41.3bn, expanding into back-end equipment and materials",
+   "ko": "4월 30일 아이세미와 테크드림을 총 413억원에 인수해 후공정 장비와 소재 라인업을 확대했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source expects ISC's FY2025 revenue to reach KRW 209.3bn, up 20.0% year on year, and operating profit to reach KRW 50.2bn, up 12.1%, with revenue expected to hit a record. Test socket sales are expected to benefit from growing AI semiconductor demand.",
+   "ko": "보고서는 2025년 매출액이 2,093억원으로 전년 대비 20.0% 증가하고 영업이익은 502억원으로 12.1% 증가해 사상 최대 매출을 기록할 것으로 전망했다. 주력인 테스트 소켓 매출이 AI 반도체 수요 확대의 수혜를 입을 것으로 예상했다."
+  },
+  {
+   "en": "ISC recorded 1H25 consolidated revenue of KRW 83.4bn, down 1.8% year on year, and operating profit of KRW 20.7bn, down 11.8%. The source attributes the decline to weaker product mix, higher fixed costs and weak first-quarter orders from some customers.",
+   "ko": "ISC의 2025년 상반기 연결 매출액은 834억원으로 전년 대비 1.8% 감소했고 영업이익은 207억원으로 11.8% 감소했다. 보고서는 일부 제품믹스 악화, 고정비 증가, 일부 고객사의 1분기 주문 부진을 원인으로 꼽았다."
+  },
+  {
+   "en": "The source expects iSemi and TechDream to be consolidated from June, with full earnings contribution from 3Q25 onward. The two companies are expected to generate combined 2025 revenue of KRW 50.0bn and operating profit of KRW 5.0bn.",
+   "ko": "보고서는 아이세미와 테크드림이 6월부터 연결 실적에 반영되며 본격적인 실적 기여는 3Q25 이후일 것으로 예상했다. 두 회사의 2025년 합산 매출액은 500억원, 영업이익은 50억원 수준이 기대된다고 밝혔다."
+  },
+  {
+   "en": "The source views ISC's value-up disclosure, which shows a shareholder-friendly approach, as a positive factor.",
+   "ko": "보고서는 주주가치를 중시하는 밸류업 공시를 긍정적인 요인으로 평가했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "A decline in the global economy could reduce demand for semiconductor test sockets, according to the source.",
+   "ko": "보고서에 따르면 글로벌 경기가 하락하면 반도체 테스트 소켓 수요가 줄어들 수 있다."
+  },
+  {
+   "en": "Rubber type sockets are less durable and have lower current capacity than pogo type sockets, because rubber degrades quickly under repeated compression or high temperature. The source says this limits their use mainly to specific package tests such as BGA and LGA.",
+   "ko": "러버 타입 소켓은 반복 압축이나 고온에서 소재가 빠르게 열화되어 포고 타입보다 내구성이 약하고 전류 용량이 낮다. 보고서는 이 한계로 BGA, LGA 등 특정 패키지 테스트에 주로 쓰인다고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "As of the end of 1Q25, ISC's largest shareholder group, SKC and two other related parties, held 48.89%. SKC itself held 45.03%, and the remaining shares were held by others, including Helios No. 8 private equity limited partnership with 3.73% and Kim Jung-ryeol with 0.13%. SKC is a KOSPI-listed company listed in 1997, and its largest shareholder is SK Inc., which holds 40.6% of SKC. SK Inc. is a holding company with 649 consolidated subsidiaries.",
+  "ko": "2025년 1분기 말 기준 ISC의 최대주주 등은 SKC 외 2인으로 지분율 48.89%이다. 이 중 SKC가 45.03%를 보유하며, 헬리오스제8호 사모투자 합자회사가 3.73%, 김정렬이 0.13%를 보유한다. SKC는 1997년 코스피에 상장되었고, SK㈜가 SKC 지분 40.6%를 보유하고 있다. SK㈜는 연결실체 내 종속기업 649개사를 보유한 지주사이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "85726",
+  "date": "2025-08-13",
+  "title": "성장이 기대되는 테스트 소켓 전문기업",
+  "page": "https://m.stock.naver.com/research/company/85726"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

@@ -1,0 +1,135 @@
+{
+ "tagline": {
+  "en": "Cybersecurity software maker of NAC and EDR solutions for public and private clients",
+  "ko": "공공 및 민간 고객을 대상으로 NAC와 EDR 보안 솔루션을 공급하는 사이버 보안 소프트웨어 기업이다."
+ },
+ "overview": {
+  "en": [
+   "Genians, founded in 2005 and listed on KOSDAQ in 2017, develops and sells cybersecurity software that prevents and responds to threats such as hacking and ransomware. Its main products are NAC (network access control), Insights E (an endpoint platform combining EDR and anti-virus), ZTNA (zero trust network access) and GPI (a PC security diagnosis solution). Per the report, 96.5% of revenue in 3Q25 cumulative terms came from domestic sales, so its customers are mainly Korean public and private sector organisations.",
+   "The company earns revenue from network security products (81% of 3Q25 cumulative revenue) and from maintenance and technical support services for those solutions (19%). Consolidated revenue for 3Q25 cumulative was KRW 31.2bn. The report states that the company recorded a 23.9% revenue CAGR from 2005 to 2024 and has reported operating profit every year since its founding. Its only subsidiary, GENIANS USA, Inc. (100% owned, established 2016), posted 3Q25 revenue of KRW 0.9bn and a net loss of KRW 0.3bn.",
+   "The report describes the company as the number one domestic provider of NAC and EDR security solutions. NAC was ranked first on a 2024 Public Procurement Service basis, and the report states that it holds the leading domestic EDR market share without giving a figure. The source also notes that the company entered Gartner's Global Top 5 NAC vendors in 2022 and ranked fourth in global NAC market share in 2023."
+  ],
+  "ko": [
+   "지니언스는 2005년 설립되어 2017년 코스닥에 상장한 사이버 보안 소프트웨어 기업으로, 해킹과 랜섬웨어 같은 사이버 위협을 예방하고 대응하는 솔루션을 개발하고 판매한다. 주요 제품은 NAC, EDR과 백신을 통합한 엔드포인트 보안 플랫폼인 Insights E, ZTNA, PC 보안 진단 솔루션인 GPI이다. 보고서에 따르면 2025년 3분기 누적 기준 매출의 96.5%가 국내에서 발생했으며, 주요 고객은 국내 공공 및 민간 보안 시장의 기관과 기업이다.",
+   "매출은 네트워크 보안 제품(2025년 3분기 누적 매출의 81%)과 해당 솔루션의 유지보수 및 기술지원 용역(19%)에서 발생한다. 2025년 3분기 누적 연결 매출액은 312억원이었다. 보고서는 2005년부터 2024년까지 연평균 매출액 성장률이 23.9%였고, 설립 이후 20년간 영업이익 흑자를 기록했다고 설명했다. 종속회사인 미국 GENIANS USA, INC.는 지분율 100.0%이며, 2016년 설립되었다. 2025년 3분기말 기준 매출액은 9억원, 당기순이익은 -3억원이었다.",
+   "보고서는 지니언스를 국내 1위 NAC 및 EDR 보안 솔루션 업체로 소개했다. NAC는 2024년 조달청 기준 1위로 명시되었고, 국내 EDR 시장 점유율은 1위이나 수치는 제시되지 않았다. 보고서는 또한 2022년 가트너 선정 글로벌 톱5 NAC 업체에 진입했고, 2023년에는 글로벌 NAC 시장 점유율 4위를 기록했다고 설명했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q25 cumulative revenue",
+   "ko": "2025년 3분기 누적 매출"
+  },
+  "items": [
+   {
+    "en": "Network security products (solutions)",
+    "ko": "네트워크 보안 제품(솔루션)",
+    "pct": 81
+   },
+   {
+    "en": "Network security services (maintenance and technical support)",
+    "ko": "네트워크 보안 용역(유지보수 및 기술지원)",
+    "pct": 19
+   },
+   {
+    "en": "Other (leasing)",
+    "ko": "기타(임대)",
+    "pct": 0.01
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "NAC (Network Access Control): identifies devices and users connecting to internal networks and controls access based on security status. The report calls it the company's cash cow product, available on-premise, in cloud and as SaaS.",
+   "ko": "NAC(네트워크 접근 제어): 내부 네트워크에 접속하는 기기와 사용자를 식별하고 보안 상태에 따라 접근을 통제한다. 보고서는 캐시카우 제품으로, 온프레미스, 클라우드, 구독형(SaaS) 방식으로 제공된다고 설명했다."
+  },
+  {
+   "en": "Insights E: endpoint security platform combining EDR and anti-virus, used to detect and respond to unknown threats and known threats on devices, including remote work environments and document leak prevention.",
+   "ko": "Insights E: EDR과 백신(AV)을 통합한 엔드포인트 보안 플랫폼으로, 단말의 알려진 위협과 알려지지 않은 위협을 탐지하고 대응하는 데 쓰인다. 재택근무 환경과 문서 유출 방지에 활용된다고 설명했다."
+  },
+  {
+   "en": "ZTNA (Zero Trust Network Access): verifies access at the application level, so users reach only specific applications instead of the whole network. The report notes it can be applied without changing legacy environments.",
+   "ko": "ZTNA(제로 트러스트 네트워크 액세스): 애플리케이션 수준에서 접근을 검증하여, 사용자가 전체 네트워크가 아닌 특정 애플리케이션에만 접근하도록 한다. 보고서는 기존 환경을 바꾸지 않고 적용할 수 있다고 설명했다."
+  },
+  {
+   "en": "GPI (Genian Policy Inspector): PC security diagnosis solution that automatically checks security settings, vulnerabilities and policy compliance of devices.",
+   "ko": "GPI(Genian Policy Inspector): PC의 보안 설정, 취약점, 정책 준수 여부를 자동으로 점검하고 관리하는 PC 보안 진단 솔루션이다."
+  },
+  {
+   "en": "Cloud-based managed detection and response (MDR) service, which the company entered in February 2025 according to the timeline.",
+   "ko": "클라우드 기반 관리형 탐지 대응(MDR) 서비스로, 타임라인에 따르면 2025년 2월 사업에 진출했다."
+  }
+ ],
+ "customers": {
+  "en": "Public institutions and private companies across sectors. As of end-3Q25, cumulative NAC customers reached 3,000 and cumulative EDR customers exceeded 200. The report cites large EDR references in the public, financial and manufacturing sectors and public sector references for ZTNA. Maintenance and technical support services are provided to customers who adopt its solutions.",
+  "ko": "공공기관과 민간 기업 전반이 고객이다. 2025년 3분기말 기준 NAC 누적 고객 수는 3,000개이며, EDR 누적 고객 수는 200곳 이상이다. 보고서는 EDR의 공공, 금융, 제조 분야 대형 레퍼런스와 ZTNA의 공공 부문 레퍼런스를 언급했다. 용역 매출은 솔루션 도입 고객을 대상으로 한 유지보수 및 기술지원에서 발생한다."
+ },
+ "competition": {
+  "en": "The report ranks the company first in NAC, on a 2024 Public Procurement Service basis, and first in domestic EDR market share, without giving a share figure. Globally, it entered Gartner's Global Top 5 NAC vendors in 2022 and ranked fourth in global NAC market share in 2023. The source does not name any competitors.",
+  "ko": "보고서는 2024년 조달청 기준 NAC 1위, 국내 EDR 시장 점유율 1위로 제시했으며, EDR 점유율 수치는 제시되지 않았다. 글로벌에서는 2022년 가트너 선정 글로벌 톱5 NAC 업체에 진입했고, 2023년 글로벌 NAC 시장 점유율 4위를 기록했다. 보고서는 경쟁사를 명시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2005",
+   "en": "Founded as 지니네트웍스 and launched its first NAC product line, Genian NAC v1.5, in 2006.",
+   "ko": "지니네트웍스로 설립되었으며, 2006년 네트워크 접근제어 솔루션 Genian NAC v1.5를 출시했다."
+  },
+  {
+   "year": "2017",
+   "en": "Listed on KOSDAQ in August 2017. Launched the EDR solution Genian Insights E in February 2017.",
+   "ko": "2017년 2월 EDR 솔루션 Genian Insights E를 출시했고, 2017년 8월 코스닥에 상장했다."
+  },
+  {
+   "year": "2022",
+   "en": "Entered Gartner's Global Top 5 NAC vendors and launched Genian ZTNA, described as the first in Korea.",
+   "ko": "가트너 선정 글로벌 톱5 NAC 업체에 진입했고, 국내 최초로 지니안 ZTNA를 출시했다."
+  },
+  {
+   "year": "2023",
+   "en": "Selected as a KRX KOSDAQ Rising Star for the first of three consecutive years, starting from 2023.",
+   "ko": "한국거래소 코스닥 라이징스타에 선정되었으며, 2023년부터 3년 연속 선정되었다."
+  },
+  {
+   "year": "2024",
+   "en": "Selected as the lead contractor for a zero trust adoption pilot project and acquired a stake in Futuretech Information & Communication.",
+   "ko": "제로 트러스트 도입 시범사업 주관사로 선정되었으며, 퓨쳐텍정보통신 지분을 인수했다."
+  },
+  {
+   "year": "2025",
+   "en": "Launched Genian Insights E integrating its own anti-virus solution with EDR, forming a single platform for known and unknown threats.",
+   "ko": "자체 개발한 백신 솔루션을 EDR과 통합한 Insights E를 출시하여 알려진 위협과 알려지지 않은 위협을 단일 플랫폼으로 방어하는 체계를 갖췄다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 60.1bn, up 16% yoy, and operating profit of KRW 11.5bn, up 53% yoy.",
+   "ko": "보고서는 2026년 매출액을 601억원(전년 대비 16%), 영업이익을 115억원(전년 대비 53%)으로 전망했다."
+  },
+  {
+   "en": "The report attributes expected market growth to government-led demand, tighter regulation and sanctions on companies, wider disclosure of listed companies' security investment, and easing of physical network separation in favour of multi-level security.",
+   "ko": "보고서는 정부 주도의 사이버 보안 시장 성장, 기업에 대한 규제와 제재 강화, 상장기업 보안 투자 공개 범위 확대, 물리적 망분리의 완화와 다층보안체계 전환을 시장 성장 요인으로 제시했다."
+  },
+  {
+   "en": "The report expects NAC, EDR and ZTNA solutions to benefit as zero trust adoption increases.",
+   "ko": "보고서는 제로 트러스트 도입이 확대되면서 NAC, EDR, ZTNA 솔루션이 수혜를 받을 것으로 예상했다."
+  },
+  {
+   "en": "The report cites Precedence Research estimates that the global zero trust market grows from USD 34.3bn in 2024 to USD 161.6bn in 2034, a 16.8% CAGR, and FMI estimates that the global NAC market grows from USD 3.9bn in 2024 to USD 45.6bn in 2034, a 27.8% CAGR.",
+   "ko": "보고서는 Precedence Research 추정으로 전 세계 제로 트러스트 시장이 2024년 343억 달러에서 2034년 1,616억 달러로 연평균 16.8% 성장하고, FMI 추정으로 전 세계 NAC 시장이 2024년 39억 달러에서 2034년 456억 달러로 연평균 27.8% 성장할 것으로 전망했다고 인용했다."
+  }
+ ],
+ "risks": [],
+ "governance": {
+  "en": "As of end-3Q25, representative director Lee Dong-beom held 31.54%, and the largest shareholder and related parties held 39.32% in total. The cover page lists 39.26% for Lee Dong-beom and two related parties. Other holders above 5% are Miri Strategic Emerging Markets Fund LP (15.12%), Morgan Stanley and Co International PLC (5.27%) and Vice President Kim Gye-yeon (7.05%). Lee Dong-beom served as chairman of the Korea Information Security Industry Association from 2020 to February 2024.",
+  "ko": "2025년 3분기말 기준 대표이사 이동범이 지분 31.54%를 보유하며, 최대주주 및 특수관계인 지분율은 총 39.32%이다. 표지에는 이동범 외 2인 지분율이 39.26%로 표시되어 있다. 5% 이상 주주는 해외투자자 THE MIRI STRATEGIC EMERGING MARKETS FUND LP(15.12%), MORGAN STANLEY AND CO INTERNATIONAL PLC(5.27%), 김계연 부사장(7.05%)이다. 이동범 대표이사는 2020년부터 2024년 2월까지 한국정보보호산업협회 회장을 역임했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "89465",
+  "date": "2026-01-27",
+  "title": "사이버 보안 솔루션 NAC, EDR 1위 기업",
+  "page": "https://m.stock.naver.com/research/company/89465"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

@@ -1,0 +1,71 @@
+{
+ "tagline": {
+  "en": "Auto lamps, electrification parts and mirrors for Hyundai, Kia, GM and other carmakers",
+  "ko": "현대차, 기아차, GM 등 완성차업체에 램프, 전동화 부품, 미러를 공급하는 자동차 부품사이다"
+ },
+ "overview": {
+  "en": [
+   "SL Corporation and its 12 consolidated subsidiaries make automotive parts, mainly lamps, electrification parts, mirrors, molds and electronics. Products are supplied to OEMs in Korea and overseas, including Hyundai, Kia, GM, Ford, Stellantis and Geely. The filing notes that the shift to eco-friendly vehicles is accelerating and that the adoption share of LED head lamps and E-Shifters is rising.",
+   "Revenue comes from three segments. In the current term (58th fiscal year), lamp parts were 78.2%, electrification parts 12.2% and other parts 9.6% of total sales of KRW 5,239.9bn, against KRW 4,973.3bn in the prior term (57th fiscal year). Customers place orders with carmakers or module makers, and products are delivered either directly to OEM plants or through local overseas subsidiaries.",
+   "Nine equity-method affiliates are reported separately. Their segment sales total KRW 698.1bn, but the filing describes this as a simple sum used only for segment classification. In the current term, regional sales were KRW 2,641.0bn in Korea, KRW 1,554.5bn in North America and KRW 593.9bn in India."
+  ],
+  "ko": [
+   "에스엘은 지배기업과 12개 종속회사가 자동차 램프, 전동화 부품, 미러, 금형, 전자 제품 등 자동차 부품을 생산하는 기업이다. 제품은 현대차, 기아차, GM, Ford, Stellantis, Geely 등 국내외 완성차업체(OEM)에 납품하는 구조이다. 원문은 친환경차 전환이 빨라지면서 LED 헤드램프와 E-Shifter의 채택 비중이 높아지는 추세이다.",
+   "사업부문 매출은 3개 부문으로 나뉜다. 당기(제58기) 매출액 5,239,939,345천원 중 램프부문이 78.2%, 전동화부문이 12.2%, 기타부문이 9.6%이다. 전기(제57기) 매출액은 4,973,273,970천원이었다. 고객의 주문을 받아 완성차업체 또는 모듈업체에 직접 납품하거나, 해외 현지 법인을 거쳐 공급하는 방식이다.",
+   "지분법이익으로 반영되는 관계기업은 9개사이다. 관계기업의 부문별 매출액 합계는 698,143,052천원이며, 원문은 이를 사업부문 구분을 위한 단순합계 금액이라고 설명했다. 당기 지역별 매출액은 한국 2,640,978,976천원, 북미 1,554,502,906천원, 인도 593,922,446천원이었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Current term (58th fiscal year) sales",
+   "ko": "제58기 당기 매출액"
+  },
+  "items": [
+   {
+    "en": "Lamp parts",
+    "ko": "램프부문",
+    "pct": 78.2
+   },
+   {
+    "en": "Electrification parts",
+    "ko": "전동화부문",
+    "pct": 12.2
+   },
+   {
+    "en": "Mirrors, molds, electronics and other parts",
+    "ko": "기타부문(미러, 금형, 전자 등)",
+    "pct": 9.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Lamp parts, including head lamps, rear lamps, center lamps, HMSL (high mounted stop lamps) and fog lamps, used as vehicle lighting",
+   "ko": "헤드램프, 리어램프, 센터램프, HMSL(고위치 제동등), 포그램프 등 차량 조명용 램프 부품"
+  },
+  {
+   "en": "Electrification parts, including E-Shift and shift levers, battery management systems (BMS) and side body control modules (SBCM)",
+   "ko": "E-Shift 및 시프트 레버, 배터리 관리 시스템(BMS), 사이드 바디 컨트롤 모듈(SBCM) 등 전동화 부품"
+  },
+  {
+   "en": "Mirrors, molds and electronics for carmakers",
+   "ko": "완성차업체에 공급하는 미러, 금형, 전자 제품"
+  }
+ ],
+ "customers": {
+  "en": "Named OEMs include Hyundai, Kia, GM, Ford, Stellantis and Geely. In the current term (58th fiscal year), the filing lists four customers at 10% or more of sales: Hyundai Motor at 17.27%, Hyundai Mobis at 17.27%, GM at 16.10% and Kia at 14.93%. Domestic sales go either directly to OEMs or through module makers, where the OEM leads design and development and the module maker handles assembly and logistics.",
+  "ko": "주요 고객은 현대차, 기아차, GM, Ford, Stellantis, Geely 등이다. 제58기 당기 기준으로 원문은 매출 비중이 10% 이상인 고객 4곳을 제시했으며, 현대자동차 17.27%, 현대모비스 17.27%, GM 16.10%, 기아자동차 14.93%이다. 국내 납품은 OEM 직납과 모듈업체를 통한 납품 두 가지이며, 모듈업체 납품의 경우 설계와 개발은 OEM이 주관하고 모듈업체는 조립 모듈화와 물류를 담당한다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318000781",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

@@ -1,0 +1,149 @@
+{
+ "tagline": {
+  "en": "Korean maker of DAS optical repeaters that extend mobile signal coverage in buildings, mostly exported",
+  "ko": "건물 등 특정 지역의 이동통신 커버리지를 넓히는 광중계기 DAS를 제조하며 대부분 수출하는 통신장비 기업"
+ },
+ "overview": {
+  "en": [
+   "Solid Telecommunications, founded in 1998, makes and sells wired transmission equipment and repeaters for mobile networks. Its main product is the DAS (Distributed Antenna System), an optical repeater that relays base station signals to remote units over fiber. It is used mainly in large buildings, subway lines, airports, stadiums and hospitals. DAS accounted for 72.7% of 2024 revenue.",
+   "The company sells mainly to global mobile carriers, base station makers and neutral hosts, and the report says it focuses its DAS sales on neutral hosts rather than carriers. Exports were 77.1% of 1H25 revenue. Per the 1H25 report, revenue came 88.4% from the wired and wireless telecom equipment segment and 11.6% from other segments. Its subsidiary Solid Win Tech makes aerospace and defense equipment, mainly for the military and the Ministry of National Defense.",
+   "The report expects 2025 consolidated revenue of KRW 290.2bn (-12.4% YoY) and operating profit of KRW 16.1bn (-54.3% YoY), against 2024 revenue of KRW 331.1bn. It attributes the decline to weak subsidiaries that continued from 1H25 and the end of large projects. The report sees the global telecom equipment market shrinking through 2026, with 6G investment as a possible turnaround."
+  ],
+  "ko": [
+   "쏠리드는 1998년 설립된 통신장비 기업으로, 이동통신 네트워크용 유선전송장비와 중계기를 제조하여 판매한다. 주력 제품은 기지국 신호를 광선로로 원격 유닛에 중계하는 광중계기 DAS이며, 대형 빌딩, 지하철, 공항, 경기장, 병원 등에 주로 쓰인다. 2024년 매출에서 DAS가 차지한 비중은 72.7%이다.",
+   "고객은 글로벌 이동통신사업자, 기지국 제조기업, 뉴트럴 호스트이며, 보고서는 이동통신사업자보다 뉴트럴 호스트 중심으로 DAS를 판매한다고 설명했다. 1H25 수출 비중은 77.1%이다. 1H25 기준 매출은 유무선 통신장비 부문 88.4%, 기타 부문 11.6%로 구성되었다. 자회사 쏠리드윈텍은 주로 군과 국방부향 우주항공 및 방위산업 기기를 연구개발하고 제조하여 판매한다.",
+   "보고서는 2025년 매출을 2,902억 원(-12.4% YoY), 영업이익을 161억 원(-54.3% YoY)으로 전망했으며, 2024년 매출은 3,311억 원이었다. 상반기부터 이어진 자회사 부진과 대형 프로젝트 종료가 하반기에도 지속될 것으로 보아 실적을 보수적으로 추정했다. 보고서는 글로벌 통신장비 시장이 2026년까지 하락할 것으로 보고, 이후 6G 투자가 돌파구가 될 것으로 기대했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2024 revenue mix by product",
+   "ko": "2024년 제품별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "DAS (optical repeater, in-building coverage)",
+    "ko": "DAS (광중계기, 건물 내 커버리지)",
+    "pct": 72.7
+   },
+   {
+    "en": "ICS (RF repeater, interference cancellation)",
+    "ko": "ICS (주파수중계기, 간섭 제거)",
+    "pct": 14.6
+   },
+   {
+    "en": "O-RAN (Open RAN radio unit parts)",
+    "ko": "O-RAN (Open RAN 무선유닛 부품)",
+    "pct": 4.4
+   },
+   {
+    "en": "WDM (optical transmission equipment for base stations)",
+    "ko": "WDM (기지국용 유선전송장비)",
+    "pct": 3.4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "DAS (Distributed Antenna System), an optical repeater that extends mobile coverage in large buildings, subways, airports, stadiums and hospitals. It is the main product.",
+   "ko": "DAS (분산안테나시스템) 광중계기로, 대형 빌딩, 지하철, 공항, 경기장, 병원 등의 이동통신 커버리지를 넓히는 데 쓰인다. 주력 제품이다."
+  },
+  {
+   "en": "ICS (Interference Cancellation System), an RF repeater installed in small houses and outdoor rural or island areas to fill coverage gaps without fiber.",
+   "ko": "ICS (주파수중계기)로, 소형 주택이나 산간, 섬 지역 옥외에 설치되어 음영지역을 해소하고 망 효율을 높인다."
+  },
+  {
+   "en": "WDM (Wavelength Division Multiplexing) equipment that links the DU and RU in a base station, used in base station build-outs.",
+   "ko": "WDM (파장분할다중화) 장비로, 기지국 내 DU와 RU를 연결하며 기지국 설비투자 때 주문이 발생한다."
+  },
+  {
+   "en": "O-RAN radio unit (RU) parts sold since 2022 that work with the DU, reducing vendor lock-in and cost for carriers. The company is also developing a combined DAS and O-RAN RU product.",
+   "ko": "2022년부터 판매한 O-RAN 무선유닛(RU) 부품으로, DU와 연동하여 고객사의 비용 절감과 유연한 망 구성을 돕는다. DAS와 O-RAN RU를 결합한 복합 제품도 연구개발 중이다."
+  },
+  {
+   "en": "Aerospace and defense equipment through subsidiary Solid Win Tech, mainly for the military and the Ministry of National Defense.",
+   "ko": "자회사 쏠리드윈텍을 통한 우주항공 및 방위산업 기기로, 주로 군과 국방부향이다."
+  }
+ ],
+ "customers": {
+  "en": "Global mobile carriers, base station makers and neutral hosts. The report says the company sells DAS mainly to neutral hosts, which offer shared network infrastructure across operators, rather than to carriers. Named projects include the London Underground repeater supply and 5G DAS for the 42nd Street shuttle line of New York's MTA. Exports were 77.1% of 1H25 revenue.",
+  "ko": "글로벌 이동통신사업자, 기지국 제조기업, 뉴트럴 호스트이다. 보고서는 특정 통신사에 종속되지 않고 여러 사업자가 망을 공유하는 뉴트럴 호스트를 중심으로 DAS를 판매한다고 설명했다. 언급된 프로젝트는 런던 지하철 중계기 납품과 뉴욕시 MTA 42번가 셔틀 노선의 5G DAS 공급이다. 1H25 수출 비중은 77.1%이다."
+ },
+ "competition": {
+  "en": "The report does not state Solid's market share or rank in DAS. It gives the 2023 global telecom equipment share as Huawei 29%, Nokia 15%, Ericsson 13%, ZTE 11%, about 68% combined. It names other global players including Cisco, Skyworks Solutions, Qualcomm, Intel, NEC, Fujitsu and Samsung Electronics, but as major global firms rather than direct DAS rivals. The report also says the market is dominated by a few players in each country. It cites a global DAS market of about USD 9.9bn in 2024, growing at 18.6% a year from 2025 to 2030 according to the report.",
+  "ko": "보고서는 쏠리드의 DAS 시장점유율이나 순위를 제시하지 않았다. 2023년 기준 글로벌 통신장비 시장점유율은 화웨이 29%, 노키아 15%, 에릭슨 13%, ZTE 11%로 합산 약 68%이다. 시스코, 스카이웍스 솔루션스, 퀄컴, 인텔, NEC, 후지쯔, 삼성전자 등도 글로벌 대기업으로 언급되었으나, 직접적인 DAS 경쟁사로 분류된 것은 아니다. 보고서는 2024년 글로벌 DAS 시장을 약 99억 달러로 제시하고, 2025년부터 2030년까지 연평균 18.6% 성장할 것으로 전망했다."
+ },
+ "milestones": [
+  {
+   "year": "1998",
+   "en": "Founded as Solitech, supplying repeaters to KTF and SKT.",
+   "ko": "쏠리테크라는 사명으로 설립되어 KTF와 SKT에 중계기를 납품하며 성장을 시작했다."
+  },
+  {
+   "year": "2005",
+   "en": "Listed on KOSDAQ.",
+   "ko": "코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2009",
+   "en": "Selected as a repeater supplier to Japanese carrier KDDI, starting its push into overseas sales.",
+   "ko": "일본 이동통신사업자 KDDI의 중계기 납품사로 선정되며 해외 수출을 본격화했다."
+  },
+  {
+   "year": "2021",
+   "en": "Set up subsidiaries in the UK and Germany and was selected as the repeater supplier for the London Underground project.",
+   "ko": "영국과 독일에 현지법인을 설립했고, 런던 지하철 프로젝트의 중계기 납품사로 선정되었다."
+  },
+  {
+   "year": "2024",
+   "en": "Supplied 5G DAS solutions across New York MTA's 42nd Street shuttle line. Its US subsidiary was selected for a US government-supported technology development project, with government funding of about KRW 39.7bn.",
+   "ko": "뉴욕시 MTA 42번가 셔틀 노선 전역에 5G DAS 솔루션을 공급했다. 미국법인 쏠리드기어가 미 정부 지원 기술개발 프로젝트에 선정되어 약 397억 원의 재정지원을 받았다."
+  },
+  {
+   "year": "2025",
+   "en": "Selected as the lead institution for a subtask of a 6G standards-based low Earth orbit satellite communications project in May. Added as a new KOSDAQ Rising Star company in August.",
+   "ko": "5월 6G 국제표준 기반 저궤도 위성통신 시스템 개발 사업의 세부 2과제 주관기관으로 선정되었다. 8월 한국거래소가 선정하는 2025 코스닥 라이징스타 기업으로 신규 선정되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says the company has produced results that stand out among domestic telecom equipment makers, citing its early push into overseas sales from 2009 and an export ratio of 77.1% in 1H25.",
+   "ko": "보고서는 2009년부터 조기에 해외 수출에 나선 점과 1H25 수출 비중 77.1%를 들어, 국내 통신장비 기업 가운데 차별화된 실적을 보인다고 평가했다."
+  },
+  {
+   "en": "The report cites two investment points: R&D to expand into new businesses such as Open RAN and 6G satellite communications, and global competitiveness in DAS to support stable earnings.",
+   "ko": "보고서는 투자포인트로 Open RAN과 6G 위성통신 등 신사업을 위한 연구개발 강화와, 광중계기 DAS 분야의 글로벌 경쟁력을 통한 안정적 실적 지속을 제시했다."
+  },
+  {
+   "en": "The report expects 2025 to be a period of growing pains, with weak subsidiaries and the end of large projects continuing into 2H25, so its earnings estimates are conservative.",
+   "ko": "보고서는 2025년을 성장통의 시기로 보고, 자회사 부진과 대형 프로젝트 종료가 하반기에도 이어질 것으로 보아 실적 추정을 보수적으로 잡았다."
+  },
+  {
+   "en": "The report sees possible customer growth after 2026 from rising demand in Europe excluding the UK and a wider product lineup, and it says the 2025 earnings gap is partly reflected in the share price.",
+   "ko": "보고서는 2026년 이후 영국을 제외한 유럽 수요 증가와 제품 라인업 확대에 따른 고객 증가 가능성을 기대했으며, 2025년 실적 공백에 대한 실망감은 일부 기업가치에 이미 반영되었다고 판단했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Earnings are linked to the global telecom investment cycle, which the report expects to weaken through 2026 as carriers cut network capex.",
+   "ko": "실적이 글로벌 통신 투자 사이클과 연동되어 있으며, 보고서는 2026년까지 이동통신사들의 설비투자가 줄어들 것으로 예상했다."
+  },
+  {
+   "en": "Cuts in domestic telecom equipment investment could shrink the domestic market.",
+   "ko": "국내 통신장비 투자 축소에 따라 국내 시장이 위축될 수 있다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder group is CEO Jeong Jun together with 2 related parties, holding 10.47% as of 1H25 end. Jeong Jun holds 8.32% and the related parties hold 2.14%. Jeong Jun and Lee Seung-hee are co-CEOs, each serving as representative director, and both have led the company since its 1998 founding.",
+  "ko": "최대주주 등은 대표이사 정준 외 2인으로 1H25말 기준 지분 10.47%를 보유하고 있다. 정준 대표이사가 8.32%, 특수관계인이 2.14%를 보유한다. 정준과 이승희는 각자 대표제로 회사를 이끌며, 1998년 창업 이후 현재까지 대표이사를 맡고 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "86444",
+  "date": "2025-09-23",
+  "title": "준비된 통신장비 전문기업",
+  "page": "https://m.stock.naver.com/research/company/86444"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

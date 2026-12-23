@@ -1,0 +1,130 @@
+{
+ "tagline": {
+  "en": "Designs PUF-based security chips and PQC security modules for telecom and IoT customers",
+  "ko": "통신사와 IoT 기기 고객을 위해 PUF 기반 보안칩과 양자내성암호 보안 모듈을 설계하고 제조한다"
+ },
+ "overview": {
+  "en": [
+   "ICTK (아이씨티케이) designs and manufactures security semiconductors and information and communication chips, and also works in software development, information processing and network services, and communication equipment manufacturing. Its core product line is security chips based on VIA PUF technology. According to the report, this technology uses small size variations in via holes formed during chip manufacturing to create a unique ID that cannot be copied, providing a hardware-based root of trust in place of software-based key storage. The company combines this with post-quantum cryptography (PQC) algorithms that meet NIST PQC standards.",
+   "The company earns revenue mainly from selling security chips and security devices, and from service revenue such as development contracts and IP supply. Its portfolio covers three layers: chips, modules and devices, and software solutions. Consolidated revenue for 2025 was KRW 4.02bn, down 39.9% from KRW 6.684bn in 2024, and the operating loss widened to KRW 8.864bn. The report gives a total backlog of KRW 12.76185bn as of the 2025 annual report, including a quantum cryptography solution development contract with a total contract value of KRW 14.627bn, a domestic fabless company IP supply contract of KRW 0.2889bn, and a mobile carrier equipment supply and development contract of KRW 0.04bn.",
+   "The report estimates the embedded security market, including security chips, at about KRW 10tn in 2022, growing at 5.7% per year to about KRW 13tn in 2028. These are the report's forecasts. The report cites a NIST policy to stop using existing public-key cryptography algorithms from 2035 as a driver of the shift toward PQC. The report does not state the company's market share or rank."
+  ],
+  "ko": [
+   "아이씨티케이는 주문형 반도체와 정보통신용 반도체를 설계하고 제조하며, 소프트웨어 개발, 정보처리 및 네트워크 관련 서비스, 통신기기 제조도 주요 사업으로 한다. 핵심 제품군은 VIA PUF 기술을 기반으로 한 보안칩이다. 보고서에 따르면 이 기술은 반도체 제조 공정에서 생기는 VIA 홀의 미세한 크기 편차를 이용해 복제할 수 없는 고유 ID를 만들며, 외부에서 만든 키를 메모리에 저장하는 소프트웨어 방식 대신 하드웨어 기반 신뢰점을 제공한다. 회사는 이를 NIST PQC 표준을 충족하는 양자내성암호 알고리즘과 결합한다.",
+   "매출은 보안칩과 보안디바이스 판매에서 발생하며, 개발 용역과 IP 공급 등은 용역매출로 잡힌다. 제품 체계는 보안칩, 보안 모듈 및 디바이스, 보안 솔루션의 세 계층으로 구성된다. 2025년 연결 기준 매출은 40억2,000만원으로 전년 66억8,400만원 대비 39.9% 감소했고, 영업손실은 88억6,400만원으로 적자폭이 확대됐다. 보고서는 2025년 사업보고서 기준 총 수주잔고를 127억6,185만원으로 제시했으며, 여기에는 수주총액 146억2,700만원의 양자암호 솔루션 개발 용역 계약, 국내 팹리스사 대상 IP 공급용역 계약 2억8,890만원, 이동통신사 대상 장비공급 및 개발용역 계약 4,000만원이 포함된다.",
+   "보고서는 보안칩을 포함한 임베디드 보안 시장을 2022년 기준 약 10조원으로 추산하고, 연평균 5.7% 성장해 2028년에는 약 13조원에 이를 것으로 예측했다. 이는 보고서의 전망이다. 보고서는 NIST가 2035년부터 기존 공개키 암호알고리즘 사용을 중단하는 정책을 발표한 점을 양자내성암호 전환의 배경으로 제시했다. 보고서는 회사의 시장 점유율이나 순위는 제시하지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "G5N, a security chip combining PUF and PQC, aimed at quantum computing threats",
+   "ko": "PUF와 PQC를 결합한 보안칩 G5N으로, 양자컴퓨팅 위협에 대응하기 위한 제품이다"
+  },
+  {
+   "en": "eSIM/USIM, SIM products with device authentication and encryption functions that the report describes as non-clonable",
+   "ko": "eSIM과 USIM으로, 일반 SIM에 기기 인증과 암복호화 기능을 더한 제품이며 보고서는 복제가 불가능하다고 설명했다"
+  },
+  {
+   "en": "G3(K), a chip certified under KCMVP for Korean public and enterprise markets, plus STR for edge device genuine product authentication",
+   "ko": "KCMVP 인증을 받은 G3(K)는 국내 공공 및 기업 시장 대응 제품이며, STR은 엣지 디바이스 정품 인증에 쓰이는 보안칩이다"
+  },
+  {
+   "en": "MTB, a battery genuine product authentication security chip that the report says the company plans to launch in 2026",
+   "ko": "배터리 정품 인증 보안칩 MTB로, 보고서는 2026년 출시를 계획하고 있다고 밝혔다"
+  },
+  {
+   "en": "qTrustPCI, qTrustNet VPN, qTrust USB, qTrustFi and qTrustCombo modules and devices, including LTE and 5G modules, for connected devices",
+   "ko": "qTrustPCI, qTrustNet VPN, qTrust USB, qTrustFi, qTrustCombo 등 모듈과 디바이스 및 LTE 및 5G 모듈로, 연결형 기기에 적용된다"
+  },
+  {
+   "en": "PQC KMS, PQC CA and PQC Library software solutions, which the report says meet FIPS 203 and FIPS 204 standards",
+   "ko": "PQC KMS, PQC CA, PQC Library 소프트웨어 솔루션으로, 보고서는 FIPS 203 및 FIPS 204 표준을 충족한다고 설명했다"
+  }
+ ],
+ "customers": {
+  "en": "The report names mobile carriers and IoT and smart device manufacturers as the main customer groups. Other customers mentioned include overseas customers, a domestic fabless company for IP supply, and public and enterprise users of G3(K).",
+  "ko": "보고서는 이동통신사와 사물인터넷 및 스마트 디바이스 제조사를 주요 고객군으로 제시했다. 이 밖에 해외 고객사, IP 공급 계약의 국내 팹리스사, G3(K)의 국내 공공 및 기업 고객이 언급됐다."
+ },
+ "competition": {
+  "en": "The report does not state a market share or rank for the company. It cites GSA IoT security subgroup selection of the company as a Root of Trust leading company in January 2022 as recognition of its technology. The report names 유비벨록스 as its peer group, with 2025 P/B of 0.7x and P/S of 0.2x. It also cites global semiconductor companies entering the IoT security market as a source of uncertainty.",
+  "ko": "보고서는 회사의 시장 점유율이나 순위를 제시하지 않았다. 대신 2022년 1월 GSA IoT 보안분과에서 Root of Trust 리딩업체로 선정된 점을 기술 인정의 근거로 언급했다. 보고서는 유비벨록스를 피어그룹으로 명시했으며, 2025년 P/B 0.7배와 P/S 0.2배를 나타냈다고 밝혔다. 또한 IoT 보안 시장에 진입하는 글로벌 반도체 기업들을 사업 환경의 불확실성 요인으로 꼽았다."
+ },
+ "milestones": [
+  {
+   "year": "2018",
+   "en": "Merged its subsidiary in March and began mass production of the G3 (Giant-3) security chip in May.",
+   "ko": "3월 자회사 주식회사 아이씨트러스트키를 흡수합병하고, 5월 주력 제품인 G3(Giant-3) 보안칩 양산에 착수했다."
+  },
+  {
+   "year": "2020",
+   "en": "Contributed a VIA PUF technology white paper to the Global Semiconductor Alliance (GSA) in April. In December, PUF security technology was formally listed by ISO as ISO/IEC 20897-1.",
+   "ko": "4월 세계반도체협회(GSA)에 VIA PUF 기술 백서를 기고했으며, 12월 PUF 보안 기술이 ISO/IEC 20897-1로 정식 등재됐다."
+  },
+  {
+   "year": "2022",
+   "en": "Selected as a Root of Trust leading company by the GSA IoT security subgroup in January. In July, the G3 product received KCMVP H/W Level 2 certification. The company also launched a security chip with PQC.",
+   "ko": "1월 GSA IoT 보안분과에서 Root of Trust 리딩업체로 선정됐고, 7월 G3 제품이 KCMVP H/W Level 2 인증을 획득했다. 같은 해 양자내성암호를 탑재한 보안칩을 출시했다."
+  },
+  {
+   "year": "2023",
+   "en": "Signed an MoU with Rambus of the United States in March and proposed joint IP.",
+   "ko": "3월 미국 Rambus와 MoU를 체결하고 공동 IP 제안을 진행했다."
+  },
+  {
+   "year": "2024",
+   "en": "Listed on KOSDAQ on May 17 under the technology growth company special listing route.",
+   "ko": "5월 17일 기술성장기업의 코스닥시장 상장 특례를 통해 코스닥 시장에 신규 상장했다."
+  },
+  {
+   "year": "2025",
+   "en": "Obtained the Common Criteria EAL 6 development environment certification in July.",
+   "ko": "7월 국제 공통평가기준 EAL 6 개발 환경 인증을 획득했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report attributes the 2025 revenue decline mainly to lower sales volumes of security chips and security devices. It cites reduced or delayed orders from end customers and a shift in launch timing by overseas customers. It also says service revenue fell because of the timing gap between finishing one project and winning the next.",
+   "ko": "보고서는 2025년 매출 감소의 주된 원인을 보안칩과 보안디바이스 판매량 감소로 설명했다. 최종 수요처의 발주량 감소 및 발주 지연과 해외 고객사의 제품 출시 시기 조정이 영향을 미쳤다고 보았다. 용역매출은 기존 프로젝트 종료 후 신규 수주 시점 차이로 감소했다고 밝혔다."
+  },
+  {
+   "en": "The report says SG&A rose 12.5% to KRW 10.9bn in 2025 from KRW 9.696bn in 2024, due to higher labor costs from new hires, routine R&D after new product development, and depreciation and amortization related to CC certification. It says the SG&A ratio rose from 145.1% to 271.3%, which drove the wider operating loss.",
+   "ko": "보고서는 판관비가 109억700만원으로 전년 96억9,600만원 대비 12.5% 증가했다고 밝혔다. 신규 인력 채용에 따른 인건비, 신규 제품 개발 완료 후 경상연구개발비, CC 인증 관련 감가상각 및 무형자산상각비가 증가 요인이다. 판관비율은 145.1%에서 271.3%로 올라 영업손실 확대를 주도했다고 설명했다."
+  },
+  {
+   "en": "The report notes that the company's 2025 year-end P/B of 5.2x is higher than the 0.7x of peer 유비벨록스 and the 0.7x of LG유플러스, and its P/S of 55.1x compares with 0.2x and 0.4x for those companies. The report uses P/B and P/S because P/E cannot be compared while the company is loss-making.",
+   "ko": "보고서는 2025년말 P/B 5.2배가 유비벨록스 0.7배 및 LG유플러스 0.7배보다 높고, P/S 55.1배는 각각 0.2배 및 0.4배보다 높다고 밝혔다. 당기순손실이 발생해 P/E 비교가 어렵다는 이유로 P/B와 P/S를 사용했다고 설명했다."
+  },
+  {
+   "en": "The report says the company plans to launch MTB, a battery genuine product authentication security chip, in 2026, and that it continues to expand its portfolio from IoT to next-generation quantum security.",
+   "ko": "보고서는 2026년 배터리 정품 인증 보안칩 MTB 출시를 계획하고 있으며, IoT부터 차세대 양자보안까지 포트폴리오를 확대하고 있다고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says operating losses continue and revenue is limited, so results may swing depending on when contracted work is delivered and whether new customers are won.",
+   "ko": "보고서는 영업손실이 이어지고 매출 규모가 제한적이어서, 수주 계약의 이행 시점과 신규 고객 확보 여부에 따라 실적 변동성이 커질 수 있다고 밝혔다."
+  },
+  {
+   "en": "The report cites global semiconductor companies entering the IoT security market and the pace of technology change as sources of uncertainty for the business.",
+   "ko": "보고서는 IoT 보안 시장에 참여하는 글로벌 반도체 기업들과 기술 변화 속도를 사업 환경의 불확실성 요인으로 꼽았다."
+  },
+  {
+   "en": "The report says a 10% rise in the USD exchange rate at period end would affect pre-tax profit by about KRW 0.2bn.",
+   "ko": "보고서는 기말 기준 USD 환율이 10% 상승하면 법인세비용차감전순손익에 약 2억원의 영향이 발생한다고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "The report names 이정원 as the largest shareholder with 12.05% (1,675,428 shares). Related parties including 이정원 hold 25.98% in total. Other holders listed are 김동현 at 5.25% (unregistered executive), YU SEUNG SAM at 3.31% (registered director), 진봉재 at 2.56% (affiliate executive), and 김동규 and 최병덕 at 1.41% each (technical advisers). The report shows DPS of zero for 2021 through 2025 and a 2025 dividend yield of 0.0%.",
+  "ko": "보고서는 이정원을 최대주주로 제시하며 지분 12.05%(1,675,428주)를 보유한다고 밝혔다. 이정원을 포함한 특수관계인 전체 지분율은 25.98%이며, 그 밖에 김동현 5.25%(미등기임원), YU SEUNG SAM 3.31%(등기임원), 진봉재 2.56%(관계사임원), 김동규 1.41% 및 최병덕 1.41%(기술고문)가 포함된다. 2021년부터 2025년까지 DPS는 0원이며, 2025년 배당수익률은 0.0%다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91386",
+  "date": "2026-04-09",
+  "title": "[AI] PUF 기반 보안칩 및 양자내성암호 기술 전문기업",
+  "page": "https://m.stock.naver.com/research/company/91386"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

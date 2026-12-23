@@ -1,0 +1,66 @@
+{
+ "tagline": {
+  "en": "Electronic components and ESL shelf labels, produced to customer orders",
+  "ko": "고객 주문에 따라 전자부품과 ESL 전자식 가격표시기를 생산 판매"
+ },
+ "overview": {
+  "en": [
+   "SOLUM is headquartered in Yongin, Gyeonggi, and its main business is the research, development and manufacture of electronic components. Its overseas subsidiaries are located in China, Vietnam, Mexico and India, and the source also lists a production subsidiary in Indonesia. The company has two business segments: electronic components, which covers power modules for TVs, adapters, servers, lighting and EV chargers, plus 3IN1 boards, digital signage and tuners; and ICT, which covers ESL (electronic shelf labels) and IoT products.",
+   "For FY2025, consolidated revenue was KRW 1,700.2bn (1,700,246 million won) and the operating income or loss was KRW 46.5bn as stated in the source. The electronic components segment generated KRW 1,125.2bn, or 66.18% of revenue, and the ICT segment generated KRW 575.1bn, or 33.82%. Segment operating results were KRW 2.0bn for electronic components and KRW 44.5bn for ICT. The source does not state the sign of the operating result.",
+   "SOLUM sells directly to customers from its headquarters and overseas corporations, without going through distributors or wholesalers. Production follows customer advance orders, and payment terms are set in individual contracts with each customer. The source states that, as of the report date, there were no long-term supply contracts for order-based production."
+  ],
+  "ko": [
+   "솔루엠의 본사는 경기도 용인시이며, 전자기기 부품의 연구개발과 제조가 주요 사업이다. 해외 종속회사 소재지는 중국, 베트남, 멕시코, 인도이며 인도네시아에도 생산법인이 있다. 사업부문은 TV용 파워모듈, 어댑터, 서버용, 조명용, EV 충전기용 파워모듈과 3IN1보드, 디지털 사이니지, 튜너를 다루는 전자부품 사업부문과 ESL, IoT 제품을 다루는 ICT 사업부문이다.",
+   "2025년 매출은 1,700,246백만원, 영업손익은 46,500백만원이다. 전자부품 사업부문 매출은 1,125,152백만원으로 전체의 66.18%이고, ICT 사업부문 매출은 575,094백만원으로 33.82%이다. 부문별 영업손익은 전자부품 2,011백만원, ICT 44,489백만원이다. 원문에 영업손익의 부호는 표시되어 있지 않다.",
+   "판매는 대리점이나 도매상을 거치지 않고 본사와 해외법인이 거래선에 직접 하는 방식이다. 고객의 선주문에 따라 생산하며, 대금회수 조건은 거래선별 개별 계약조건에 따랐다. 보고서 작성 시점 기준 주문생산에 의한 장기공급계약 수주는 없었다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Power modules for TV SMPS, mobile adapters, servers, lighting and EV chargers",
+   "ko": "TV용 SMPS, 어댑터, 서버용, 조명용, EV 충전기용 파워모듈"
+  },
+  {
+   "en": "3IN1 boards, digital signage and tuners, sold as other products",
+   "ko": "3IN1 보드, 디지털 사이니지, 튜너 등 기타제품"
+  },
+  {
+   "en": "ESL (electronic shelf labels, electronic price display devices)",
+   "ko": "ESL (전자식 가격표시기)"
+  },
+  {
+   "en": "IoT products",
+   "ko": "IoT 제품"
+  },
+  {
+   "en": "Raw materials and raw material kits that can be assembled into finished products, reported as other sales",
+   "ko": "원자재 개별 판매 및 완제품 조립용 원자재 Kit 등 기타매출"
+  }
+ ],
+ "customers": {
+  "en": "The largest customer, A사 and its subsidiaries, accounted for 10% or more of current-period revenue, with sales of KRW 827.0bn (827,048,769 thousand won), and is related to the electronic components segment. The source also names Samsung Electronics entities in the US, Vietnam, Mexico and India as key customers of the overseas production subsidiaries, and ESL customers across several regions.",
+  "ko": "당기 매출의 10% 이상을 차지하는 거래처는 A사와 그 종속기업이며, 해당 매출은 827,048,769천원이다. 이 고객은 전자부품 사업부문과 관련되어 있다. 원문은 해외 생산법인의 주요 거래선으로 삼성전자 미국, 베트남, 멕시코, 인도 법인과 여러 지역의 ESL 거래선을 명시하고 있다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Revenue concentration: A사 and its subsidiaries accounted for 10% or more of current-period revenue, at KRW 827.0bn.",
+   "ko": "매출 집중: A사와 그 종속기업이 당기 매출의 10% 이상을 차지하며 매출은 827,048,769천원이다."
+  },
+  {
+   "en": "No long-term supply contracts: the source states that as of the report date there were no long-term supply contracts for order-based production.",
+   "ko": "장기공급계약 부재: 보고서 작성 시점 기준 주문생산에 의한 장기공급계약 수주는 없었다고 원문에 명시되어 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260325001187",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

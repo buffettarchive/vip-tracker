@@ -1,0 +1,118 @@
+{
+ "tagline": {
+  "en": "Fabless designer of low-power memory chips for IoT, edge devices and automotive",
+  "ko": "IoT와 엣지 디바이스용 저전력 메모리 반도체를 설계하는 팹리스 기업"
+ },
+ "overview": {
+  "en": [
+   "Jeju Semiconductor (080220, KOSDAQ) is a memory fabless company, meaning it designs memory chips and does not manufacture them. Its main products are low-power, low-capacity memory, including SRAM, pSRAM and CRAM, DRAM (LPDDR2 and LPDDR4X) and NAND MCP. Its products are supplied to makers of IoT and edge devices, and automotive is described as a growing main market.",
+   "The company earns revenue by selling these chips to customers. The source says NAND MCP, which combines NAND Flash and DRAM in one package, was the product contributing most to 2022 revenue. A lottery business started in 2018 is not the main business, and it contributed KRW 16.8bn of 2022 revenue of KRW 175.0bn.",
+   "The company operates in a niche part of the memory market. The source estimates the low-power, low-capacity memory market at around KRW 10tn, about 5% of a memory market of around KRW 200tn. Unlike Samsung Electronics and SK hynix, which design and manufacture memory, Jeju Semiconductor only performs the design role."
+  ],
+  "ko": [
+   "제주반도체(080220, 코스닥)는 메모리 반도체를 설계만 하고 제조는 하지 않는 메모리 팹리스 기업이다. 주력 제품은 SRAM, pSRAM, CRAM, DRAM(LPDDR2, LPDDR4X), NAND MCP 등 저전력, 저용량 메모리 반도체이다. 제품은 사물인터넷과 엣지 디바이스 제조사에 공급되며, 차량용 시장은 주력 시장으로 확대되는 중이라고 보고서는 설명한다.",
+   "회사는 이들 칩을 고객에게 판매해 매출을 얻는다. 보고서에 따르면 NAND Flash와 DRAM을 한 패키지로 묶은 NAND MCP가 2022년 매출에 가장 크게 기여한 제품이다. 2018년 시작한 복권 사업은 주력 사업이 아니며, 2022년 매출 1,750억원 중 168억원을 차지했다.",
+   "회사는 메모리 시장의 니치 영역에서 사업을 영위한다. 보고서는 저용량, 저전력 메모리 반도체 시장 규모를 10조원 내외로 추정했고, 이는 200조원 내외인 메모리 반도체 시장의 약 5%에 해당한다고 설명했다. 설계와 제조를 함께 맡는 삼성전자, SK하이닉스와 달리 제주반도체는 설계 역할만 담당한다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "SRAM, pSRAM and CRAM: low-power, low-capacity memory used as buffer memory in mobile phones and in IoT, metering and other devices",
+   "ko": "SRAM, pSRAM, CRAM: 휴대폰 버퍼용 보조 메모리 등 IoT와 원격 검침 등에 쓰이는 저전력, 저용량 메모리이다"
+  },
+  {
+   "en": "DRAM (LPDDR2 and LPDDR4X): low-power, low-capacity, high-reliability mobile DRAM; LPDDR2 is linked to 4G LTE devices and LPDDR4X to 5G devices, per the source",
+   "ko": "DRAM(LPDDR2, LPDDR4X): 저용량, 저전력, 고신뢰성 모바일 DRAM이며, 보고서에 따르면 LPDDR2는 4G LTE 기기, LPDDR4X는 5G 기기에 쓰인다"
+  },
+  {
+   "en": "NAND MCP: multi-chip packages combining NAND Flash with DRAM, supplied in standard and ASIC-type custom specifications",
+   "ko": "NAND MCP: NAND Flash와 DRAM을 결합한 복합칩으로, 범용 제품과 고정 거래선용 주문형(ASIC) 제품으로 공급된다"
+  }
+ ],
+ "customers": {
+  "en": "The main customer named in the source is Thales, a French company in information systems, cybersecurity and data security. Customers are spread across China, Taiwan, Europe and the Americas, and the top 10 customers account for 60 to 70% of revenue. The source notes that many customers are not well known in Korea, and no single customer is large enough to make the revenue trend easy to estimate.",
+  "ko": "보고서가 언급한 주요 고객은 정보 시스템, 사이버 보안, 데이터 보안 기업인 프랑스의 탈레스이다. 고객은 중국, 대만, 유럽, 미주 등에 분포하며 상위 10개 고객사 매출이 전체 매출의 60~70%를 차지한다. 다만 고객 상당수가 국내에 잘 알려져 있지 않고 특정 고객의 기여도가 제한적이어서 매출 방향을 추정하기 어렵다고 보고서는 설명한다."
+ },
+ "competition": {
+  "en": "The source does not give a market share or rank for the company. It estimates the low-power, low-capacity memory market at around KRW 10tn, about 5% of a memory market of around KRW 200tn. Samsung Electronics, SK hynix and Micron are named as traditional memory companies that design and manufacture chips, so the comparison is mainly about business model and product mix rather than direct share.",
+  "ko": "보고서는 회사의 시장 점유율이나 순위를 제시하지 않는다. 저용량, 저전력 메모리 시장 규모는 10조원 내외로 추정했고, 이는 200조원 내외인 메모리 반도체 시장의 약 5%에 해당한다. 보고서는 삼성전자, SK하이닉스, 마이크론을 설계와 제조를 함께 하는 전통적 메모리 기업으로 비교하며, 직접적인 점유율 비교보다는 사업 모델과 제품 구성의 차이를 강조한다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded in April 2000 in Seongnam as Afem Technology, renamed MLSI in September 2000.",
+   "ko": "2000년 4월 성남시에서 아펨스테크놀러지로 설립됐고, 2000년 9월 엠엘에스아이로 사명을 변경했다."
+  },
+  {
+   "year": "2001",
+   "en": "Began supplying 4Mb SRAM in December 2001.",
+   "ko": "2001년 12월 4Mb SRAM 공급을 시작했다."
+  },
+  {
+   "year": "2005",
+   "en": "Listed on KOSDAQ through a public offering in January 2005; moved headquarters to Yeondong, Jeju-si in the same year.",
+   "ko": "2005년 1월 일반공모 유상증자를 통해 코스닥에 상장했고, 같은 해 본사를 제주시 연동으로 이전했다."
+  },
+  {
+   "year": "2008",
+   "en": "Began supplying 32Mb CRAM 1.5 (90nm) in September 2008, developed jointly with an affiliate.",
+   "ko": "2008년 9월 계열사와 공동 개발한 32Mb CRAM 1.5(90nm급) 공급을 시작했다."
+  },
+  {
+   "year": "2013",
+   "en": "Changed company name to Jeju Semiconductor in March 2013.",
+   "ko": "2013년 3월 사명을 제주반도체로 변경했다."
+  },
+  {
+   "year": "2018",
+   "en": "Started a lottery business, which the source describes as not the main business.",
+   "ko": "2018년 복권 사업을 시작했으며, 이는 주력 사업이 아니라고 보고서는 설명한다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2023 revenue of KRW 158.9bn, down 9.2% YoY, and notes that consensus revenue declines for SK hynix and Micron are 46% and 49%.",
+   "ko": "보고서는 2023년 매출을 전년 대비 9.2% 감소한 1,589억원으로 전망했으며, SK하이닉스와 마이크론의 매출 감소율 컨센서스는 각각 46%, 49%라고 언급했다."
+  },
+  {
+   "en": "The report expects 2024 revenue of KRW 180.2bn and operating profit of KRW 23.0bn, supported by a turnaround in the memory industry.",
+   "ko": "보고서는 메모리 반도체 업황 턴어라운드에 힘입어 2024년 매출 1,802억원, 영업이익 230억원을 달성할 것으로 전망했다."
+  },
+  {
+   "en": "The report says the automotive chip share of revenue is expected to rise from single digits to above 10%, helping defend company-wide margins.",
+   "ko": "보고서는 차량용 반도체 매출 비중이 한 자릿수에서 10% 이상으로 늘어나며 전사 마진을 방어할 것으로 보았다."
+  },
+  {
+   "en": "The report notes that edge device demand grows steadily without the swings seen in PC and smartphone demand, which it sees as making results more stable than traditional memory peers.",
+   "ko": "보고서는 엣지 디바이스 시장이 PC, 스마트폰 수요와 달리 부침 없이 꾸준히 성장하며, 이에 따라 실적이 전통적 메모리 기업보다 안정적이라고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue direction is hard to estimate because most customers are not well known in Korea and no single customer contributes enough revenue to show a clear trend, according to the report.",
+   "ko": "보고서에 따르면 고객 대부분이 국내에 잘 알려져 있지 않고 특정 고객의 기여도가 제한적이어서 매출 방향을 추정하기 어렵다."
+  },
+  {
+   "en": "The niche market size is an estimate, since market research firms do not actively track the low-power, low-capacity memory market.",
+   "ko": "저용량, 저전력 메모리 시장은 시장조사 기관이 적극적으로 집계하지 않아 시장 규모가 추정치에 의존한다."
+  },
+  {
+   "en": "The report's 2024 forecast depends on a turnaround in the memory industry.",
+   "ko": "보고서의 2024년 실적 전망은 메모리 반도체 업황 턴어라운드를 전제로 한다."
+  }
+ ],
+ "governance": {
+  "en": "The report lists 박성식 and 5 others as the major shareholder group, holding 12.12%. The report shows a dividend yield of 0.0 for 2020, 2021, 2022, 2023F and 2024F.",
+  "ko": "보고서는 주요주주를 박성식 외 5인으로 표기하며 지분율은 12.12%이다. 2020년부터 2024F까지 배당수익률은 모두 0.0%로 표시됐다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "63647",
+  "date": "2023-04-05",
+  "title": "사물인터넷과 엣지디바이스용 메모리의 겨울은 짧다",
+  "page": "https://m.stock.naver.com/research/company/63647"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

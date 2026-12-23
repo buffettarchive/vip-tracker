@@ -1,0 +1,148 @@
+{
+ "tagline": {
+  "en": "Online ad agency for Facebook and Google RTB media, using its own Adwitt platform",
+  "ko": "자체 플랫폼 Adwitt을 활용해 페이스북, 구글 등 RTB 매체 광고를 대행하는 온라인 광고 대행사이다"
+ },
+ "overview": {
+  "en": [
+   "Wisebirds was founded in 2013 and runs online ad agency work on RTB media such as Facebook and Google. Its services include planning of mobile ads, supply effect analysis and related software development. Its in-house Adwitt platform for Facebook ad optimization lets it operate campaigns directly through Facebook's ad API servers, and the source says it was the first company in Korea selected as a Facebook Marketing Partner with Ad Technology.",
+   "Most revenue comes from ad agency services. In 2Q26, on a separate financial statement net revenue basis, ad agency made up 95.18%, other revenue 4.81% and rental income 0.01%. Its subsidiaries are Wisebirds Japan Inc., an online ad agency in Japan in which it holds 88.33%, and AdEfficiency, a Korean data-driven digital marketing agency in which it holds 100.00%. NEST ADS, its in-house ad server platform, is built for large media companies that lack their own ad server and supports both prepayment and agency account postpaid settlement.",
+   "The source puts online advertising at 62.1% of Korea's 2025 ad market, and the online ad market at KRW 10.72tn in 2025, up 6.1% year on year. FY2025 consolidated revenue was KRW 45.5bn, up 47.9%, and operating profit was KRW 7.6bn. The source describes Wisebirds as performing both digital agency and media rep roles, and names 나스미디어, 인크로스, 에코마케팅 and 아이지에이웍스 as competitors."
+  ],
+  "ko": [
+   "와이즈버즈는 2013년에 설립되었으며, 페이스북, 구글 등 RTB 매체를 기반으로 온라인 광고 대행 업무를 수행한다. 모바일 광고 기획, 공급효과분석 및 관련 소프트웨어 개발도 주요 사업이다. 자체 개발한 페이스북 광고 최적화 플랫폼 Adwitt을 통해 페이스북 광고 API 서버에 직접 접근하여 광고를 운영하며, 국내 최초로 Facebook Marketing Partner with Ad Technology에 선정되었다고 자료는 밝혔다.",
+   "수익은 주로 광고대행에서 발생한다. 2026년 2분기 별도재무제표 순액매출 기준으로 광고대행이 95.18%, 기타가 4.81%, 임대수익이 0.01%를 차지했다. 종속회사는 일본 온라인 광고 대행사인 Wisebirds Japan Inc.(소유지분율 88.33%)와 데이터 기반 디지털마케팅 광고 대행사인 주식회사 애드이피션시(소유지분율 100.00%)이다. 자체 광고서버가 없는 대형 매체사를 대상으로 API 기반 연동이 가능한 NEST ADS는 선결제 시스템과 대행사 계정 후불 시스템을 모두 지원한다.",
+   "자료에 따르면 2025년 국내 광고시장에서 온라인광고가 62.1%를 차지했으며, 2025년 온라인 광고시장 규모는 10조 7,204억원으로 전년 대비 6.1% 성장했다. 2025년 연결 매출액은 455억원으로 전년 대비 47.9% 증가했고, 영업이익은 76억원이었다. 자료는 와이즈버즈가 디지털 대행사와 미디어렙 역할을 모두 수행한다고 설명하며, 경쟁사로 나스미디어, 인크로스, 에코마케팅, 아이지에이웍스를 제시했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2Q26 separate financial statements, net revenue",
+   "ko": "2026년 2분기 별도재무제표 순액매출"
+  },
+  "items": [
+   {
+    "en": "Ad agency",
+    "ko": "광고대행",
+    "pct": 95.18
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 4.81
+   },
+   {
+    "en": "Rental income",
+    "ko": "임대수익",
+    "pct": 0.01
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Adwitt: in-house Facebook ad optimization platform used to run campaigns directly through Facebook's ad API servers",
+   "ko": "Adwitt: 페이스북 광고 API 서버에 직접 접근해 광고를 운영하는 자체 개발 광고 최적화 플랫폼"
+  },
+  {
+   "en": "NEST ADS: in-house ad server platform for large media companies without their own ad server, connected via API, with prepayment and agency postpaid settlement",
+   "ko": "NEST ADS: 자체 광고서버가 없는 대형 매체사가 API로 연동하는 자체 개발 광고 플랫폼으로, 선결제와 대행사 후불 정산을 모두 지원"
+  },
+  {
+   "en": "Online ad agency services on RTB media such as Facebook and Google, including mobile ad planning and supply effect analysis",
+   "ko": "페이스북, 구글 등 RTB 매체 기반 온라인 광고 대행 및 모바일 광고 기획, 공급효과분석 서비스"
+  },
+  {
+   "en": "AdEfficiency services: data-driven search, display, video and mobile app ad agency for digital marketing",
+   "ko": "애드이피션시 서비스: 데이터 기반 검색, 디스플레이, 영상, 모바일 앱 광고 등 디지털마케팅 대행 서비스"
+  },
+  {
+   "en": "Retail media ad solution and closed DSP solution, which the source lists as planned R&D",
+   "ko": "리테일 미디어 광고 솔루션과 폐쇄형(Closed) DSP 솔루션, 자료가 연구개발 계획으로 제시한 제품"
+  }
+ ],
+ "customers": {
+  "en": "Customers are advertisers and advertising agencies. The source names 이노션, 스타컴, 그룹 M, 제일기획, HS AD and SM C&C as agency relationships of at least three years, and 넷마블, 넥슨, 인터파크 and 이베이 as large clients with annual agency relationships of five years or more. It also lists media partnerships including Meta Agency First Partner (Premium tier), Google Premier Partner, 2026 Netflix official partner and TikTok 2026 Deal Agency.",
+  "ko": "고객은 광고주와 광고대행사이다. 자료는 이노션, 스타컴, 그룹 M, 제일기획, HS AD, SM C&C와 최소 3년 이상, 넷마블, 넥슨, 인터파크, 이베이 등 대형 클라이언트와는 5년 이상 연간 대행 관계를 유지한다고 밝혔다. 매체 파트너십으로는 Meta Agency First 파트너사(최상위 Premium 등급), Google Premier Partner, 2026 넷플릭스 공식 파트너, TikTok 2026 Deal Agency 선정을 제시했다."
+ },
+ "competition": {
+  "en": "The source does not state a market share or rank for Wisebirds. It describes the basic requirements in digital agency and media rep work as deep knowledge of digital media, close ties with media companies, credibility and sales capability, and says media rep work has relatively high entry barriers. Competitors named are digital agency and media rep companies focused on RTB media such as Facebook and Google: 나스미디어, 인크로스, 에코마케팅 and 아이지에이웍스. The valuation section names 제일기획 and 이노션 as peers.",
+  "ko": "자료는 와이즈버즈의 시장점유율이나 순위를 제시하지 않았다. 디지털 대행 및 미디어렙 사업의 기본 요소로 디지털 매체 이해도, 매체사와의 긴밀한 관계, 신뢰도, 영업력을 들었으며, 미디어렙 사업은 진입장벽이 상대적으로 높다고 설명했다. 페이스북, 구글 등 RTB 매체 매출이 주력인 경쟁사로 나스미디어, 인크로스, 에코마케팅, 아이지에이웍스가 제시되었다. 밸류에이션 항목에서는 제일기획과 이노션이 피어그룹으로 제시되었다."
+ },
+ "milestones": [
+  {
+   "year": "2013",
+   "en": "Founded in May, completed Facebook PMD certification and development of the Adwitt RTB ad optimization platform",
+   "ko": "5월 설립, Facebook PMD 인증 및 RTB 광고 최적화 플랫폼 Adwitt 개발 완료"
+  },
+  {
+   "year": "2017",
+   "en": "Joined the Dawoo Kiwoom group in December",
+   "ko": "12월 다우키움그룹에 편입"
+  },
+  {
+   "year": "2020",
+   "en": "Completed merger with NH기업인수목적12호 in July and listed on KOSDAQ on August 5 through the merger",
+   "ko": "7월 NH기업인수목적12호와의 합병 등기 완료, 8월 5일 코스닥시장에 합병 상장"
+  },
+  {
+   "year": "2022",
+   "en": "Completed merger with 애드와이 in February, aimed at business diversification and stronger technology in digital advertising",
+   "ko": "2월 애드와이와의 합병 등기 완료, 디지털 광고시장 신성장동력 확보를 목적으로 함"
+  },
+  {
+   "year": "2023",
+   "en": "Acquired a stake in Wisebirds Japan in August",
+   "ko": "8월 와이즈버즈 일본 지분 취득"
+  },
+  {
+   "year": "2024",
+   "en": "Acquired AdEfficiency shares in February (38,000 ordinary shares transferred on February 29), adding search ad capability",
+   "ko": "2월 애드이피션시 보통주 38,000주 양수(2024년 2월 29일자), 검색광고 영역 확보"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source reports 1H26 consolidated revenue of KRW 24.5bn (245억원), up 25.2% from 196억원, and operating profit of KRW 5.8bn (58억원), up 125.4%. Net profit attributable to owners turned to a profit of 22억원 from -22억원 a year earlier.",
+   "ko": "자료는 2026년 상반기 연결 누적 영업수익이 245억원으로 전년 동기 대비 25.2% 증가했고, 영업이익은 58억원으로 125.4% 증가했다고 밝혔다. 지배주주 당기순이익은 전년 동기 -22억원에서 22억원 흑자로 전환했다."
+  },
+  {
+   "en": "The source attributes part of the net profit turnaround to lower financial costs, which fell to 4,261,301,588 won in 1H26 from 6,416,725,975 won a year earlier.",
+   "ko": "자료는 순이익 흑자 전환 과정에서 금융비용이 전년 동기 6,416,725,975원에서 4,261,301,588원으로 감소한 점을 함께 제시했다."
+  },
+  {
+   "en": "The source highlights the Adwitt platform and NEST ADS as the core of the business and cites the 2025 revenue increase of 47.9% as support for the growth outlook.",
+   "ko": "자료는 Adwitt과 NEST ADS를 핵심 강점으로 꼽았으며, 2025년 매출 47.9% 증가를 성장 흐름의 근거로 제시했다."
+  },
+  {
+   "en": "The source estimates the online ad market will grow 7.2% in 2026 to KRW 11.49tn (11조 4,945억원). This is the source's forecast, not a reported figure.",
+   "ko": "자료는 2026년 온라인 광고시장이 2025년 대비 7.2% 성장한 11조 4,945억원 규모에 이를 것으로 추정했다. 이는 자료의 전망치이다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Ad spending is closely tied to domestic economic cycles and seasonal factors. In a downturn, large advertisers may cut marketing budgets or bring work in-house, which the source names as sources of earnings uncertainty.",
+   "ko": "광고비 지출은 국내 경기변동 및 계절적 요인과 밀접하다. 경기 둔화 시 대형 광고주의 마케팅 예산 축소와 인하우스화 흐름은 실적 불확실성 요인이 될 수 있다고 자료는 밝혔다."
+  },
+  {
+   "en": "The source notes that spread of AI-based ad operation automation may reduce the importance of simple execution capability.",
+   "ko": "자료는 AI 기반 운영 자동화 확산에 따라 단순 집행 역량의 중요도가 줄어들 수 있다고 제시했다."
+  },
+  {
+   "en": "The source says campaign management is being restructured around automated, real-time AI algorithms, which requires continued response to technology change.",
+   "ko": "자료에 따르면 캠페인 관리 방식이 AI 알고리즘 중심으로 자동화, 실시간화되고 있어 기술 환경 변화에 지속적으로 대응해야 한다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is 한국정보인증 with 15,349,575 shares (30.42%) as of the 2Q26 disclosure. Its largest shareholder is 다우기술, holding 43.88% of 한국정보인증. Including related parties, the largest shareholder and related parties hold 57.58% in total. Treasury shares were 1,753,747 shares, or 3.48% of shares issued. 2026 disclosures include a treasury share trust agreement signed on May 14, its termination on July 13, and a share cancellation listed on July 21. A 5% holder, 코스톤성장전략M&A 사모투자 합자회사, holds 6.04%. The source shows DPS of 0 for 2023 to 2025 and a FY2025 dividend yield of 0.0%.",
+  "ko": "2026년 2분기 공시 기준 최대주주는 한국정보인증으로 15,349,575주(30.42%)를 보유하고 있으며, 한국정보인증의 최대주주는 지분율 43.88%의 다우기술이다. 특수관계인을 포함한 최대주주 및 특수관계인 합계 지분율은 57.58%이다. 자기주식은 1,753,747주로 발행주식총수 대비 3.48%이다. 2026년에는 5월 14일 자기주식 취득 신탁계약 체결, 7월 13일 신탁계약 해지결과 보고, 7월 21일 주식소각에 따른 변경상장 공시가 있었다. 5% 이상 주주인 코스톤성장전략M&A 사모투자 합자회사는 6.04%를 보유한다. 자료상 2023년부터 2025년까지 DPS는 0원이며, 2025년 배당수익률은 0.0%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96160",
+  "date": "2026-09-16",
+  "title": "[AI] RTB 매체 기반 온라인 광고 대행 전문기업",
+  "page": "https://m.stock.naver.com/research/company/96160"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

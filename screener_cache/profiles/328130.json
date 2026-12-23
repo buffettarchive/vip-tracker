@@ -1,0 +1,152 @@
+{
+ "tagline": {
+  "en": "AI cancer imaging software for hospitals and an AI biomarker platform for drug developers",
+  "ko": "병원용 AI 암 영상진단 솔루션과 제약사용 AI 바이오마커 플랫폼을 운영하는 기업"
+ },
+ "overview": {
+  "en": [
+   "Lunit is a medical AI company founded in 2013 and listed on KOSDAQ in 2022. It sells two core products. Lunit INSIGHT is AI software that detects lesions in chest X-ray and mammography images and assists radiologists in reading them. Lunit SCOPE is an AI imaging biomarker platform that uses digital pathology images to predict response to cancer drugs, mainly for pharmaceutical companies.",
+   "INSIGHT earns revenue through partners such as GE Healthcare, Fujifilm, Philips and Hologic, and through direct sales by subsidiaries in the US and Japan. The company also pursues government contracts (B2G) for national screening programs, with 14 countries secured cumulatively as of end-2025. SCOPE revenue comes mainly from research services, clinical trial analysis and joint projects with global big pharma and CROs, which the source describes as project-based rather than hospital software sales. In May 2024 the company acquired Volpara Health Technologies, which now operates as Lunit International and sells breast cancer screening software in the US.",
+   "The source says INSIGHT is the business with the most established commercialization, supported by its global installed base and the North American breast screening channel. Lunit International reports installations at more than 3,600 medical institutions and coverage of over 40% of US mammography image processing. The source does not provide the company's overall market share or rank."
+  ],
+  "ko": [
+   "루닛은 2013년에 설립되어 2022년 코스닥에 상장된 의료 AI 기업이다. 주요 제품은 두 가지이다. Lunit INSIGHT는 흉부 X-ray와 유방촬영술 영상에서 병변을 탐지해 판독을 보조하는 AI 소프트웨어이며, Lunit SCOPE는 디지털 병리 이미지로 항암제 반응을 예측하는 AI 이미징 바이오마커 플랫폼으로 주로 제약사를 대상으로 한다.",
+   "INSIGHT는 GE Healthcare, Fujifilm, Philips, Hologic 등 파트너를 통한 판매와 미국, 일본 자회사의 직접 판매로 수익을 올린다. 정부기관 대상 B2G 사업도 확대하고 있으며, 2025년 말 기준 누적 14개국의 수주를 확보했다. SCOPE의 매출은 글로벌 제약사와 CRO를 대상으로 한 연구용 서비스, 임상시험 분석, 공동연구 프로젝트에서 발생하며, 출처는 이를 병원 소프트웨어 판매보다 프로젝트 기반 수익으로 설명한다. 2024년 5월에는 Volpara Health Technologies를 인수했으며, 현재 Lunit International로 사명을 바꿔 미국에서 유방암 검진 소프트웨어 사업을 하고 있다.",
+   "출처는 INSIGHT가 글로벌 설치 기반과 북미 유방검진 채널을 바탕으로 상용화가 가장 진척된 사업이라고 설명한다. Lunit International은 3,600개 이상의 도입 의료기관과 미국 유방촬영 영상처리의 40% 이상 커버리지를 보유한 것으로 제시되었다. 출처에는 회사 전체의 시장점유율이나 순위가 제시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Lunit INSIGHT (AI cancer diagnosis)",
+    "ko": "Lunit INSIGHT (AI 암 진단)",
+    "pct": 26.5
+   },
+   {
+    "en": "Lunit International (Volpara, US breast cancer screening software)",
+    "ko": "Lunit International (Volpara, 미국 유방암 검진 소프트웨어)",
+    "pct": 61.0
+   },
+   {
+    "en": "Lunit SCOPE (AI biomarker platform)",
+    "ko": "Lunit SCOPE (AI 바이오마커 플랫폼)",
+    "pct": 12.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Lunit INSIGHT CXR: AI that detects lesions in chest X-ray images and supports reading",
+   "ko": "Lunit INSIGHT CXR: 흉부 X-ray 영상에서 병변을 탐지하고 판독을 보조하는 AI"
+  },
+  {
+   "en": "Lunit INSIGHT MMG: AI support for reading mammography images in breast cancer screening",
+   "ko": "Lunit INSIGHT MMG: 유방암 검진용 유방촬영술 영상 판독을 보조하는 AI"
+  },
+  {
+   "en": "Lunit INSIGHT DBT: AI for 3D digital breast tomosynthesis images, with FDA approval in November 2023 and Korean MFDS approval in April 2025",
+   "ko": "Lunit INSIGHT DBT: 3차원 유방촬영술(DBT) 영상용 AI이며, 2023년 11월 미국 FDA 허가, 2025년 4월 한국 식약처 허가"
+  },
+  {
+   "en": "Lunit INSIGHT RISK: risk assessment combining EMR data with DBT images, with an FDA application filed in December 2025",
+   "ko": "Lunit INSIGHT RISK: EMR 데이터와 DBT 영상을 결합한 위험도 예측 제품이며, 2025년 12월 FDA 허가를 신청했다"
+  },
+  {
+   "en": "Lunit SCOPE IO: predicts response to immuno-oncology drugs from H&E stained slides",
+   "ko": "Lunit SCOPE IO: H&E 염색 슬라이드로 면역항암제 반응성을 예측하는 모듈"
+  },
+  {
+   "en": "Lunit SCOPE uIHC: quantifies protein expression from IHC images for targeted drug biomarkers, including ADCs",
+   "ko": "Lunit SCOPE uIHC: IHC 이미지에서 단백질 발현을 정량화해 ADC를 포함한 표적항암제 바이오마커 분석에 활용하는 모듈"
+  },
+  {
+   "en": "Lunit SCOPE GP: predicts specific genetic mutations from tissue images, used for mutation pre-screening and trial patient enrollment",
+   "ko": "Lunit SCOPE GP: 조직 이미지로 특정 유전자 변이를 예측하는 모듈이며, 변이 사전 스크리닝과 임상시험 환자 등록에 활용된다"
+  }
+ ],
+ "customers": {
+  "en": "Imaging equipment partners (GE Healthcare, Fujifilm, Philips, Hologic) distribute INSIGHT. Medical institutions adopt INSIGHT and Lunit International products, and governments buy screening programs through B2G contracts. Global big pharma, diagnostics companies and CROs are the counterparties for SCOPE research and companion diagnostic work.",
+  "ko": "영상장비 파트너(GE Healthcare, Fujifilm, Philips, Hologic)가 INSIGHT를 유통한다. 의료기관은 INSIGHT와 Lunit International 제품을 도입하며, 정부기관은 B2G 계약으로 검진 사업을 발주한다. SCOPE의 상대는 글로벌 빅파마, 진단사, CRO이다."
+ },
+ "competition": {
+  "en": "The source does not give the company's market share or rank and does not name any competitors. Stated facts: Lunit International reports more than 3,600 adopting institutions and over 40% coverage of US mammography image processing. The source also says North America held a 37.9% share of the global AI medical imaging market in 2024, which is an industry figure and not the company's share.",
+  "ko": "출처는 회사의 시장점유율이나 순위를 제시하지 않았으며 경쟁사명도 언급하지 않았다. 제시된 사실은 Lunit International의 3,600개 이상 도입 의료기관과 미국 유방촬영 영상처리 40% 이상 커버리지이다. 출처는 2024년 북미가 글로벌 AI 의료영상 시장의 37.9%를 차지했다고 밝혔으며, 이는 산업 수치이지 회사의 점유율이 아니다."
+ },
+ "milestones": [
+  {
+   "year": "2013",
+   "en": "Founded in August 2013 as a company named Klde, renamed Lunit in 2015",
+   "ko": "2013년 8월 클디라는 이름으로 설립되었으며, 2015년 루닛으로 사명을 변경했다"
+  },
+  {
+   "year": "2018",
+   "en": "Korean MFDS approval of Lunit INSIGHT CXR Nodule, and establishment of the US subsidiary Lunit USA",
+   "ko": "Lunit INSIGHT CXR Nodule의 한국 식약처 허가를 받았고, 미국 자회사 Lunit USA를 설립했다"
+  },
+  {
+   "year": "2021",
+   "en": "US FDA approval of Lunit INSIGHT CXR Triage",
+   "ko": "Lunit INSIGHT CXR Triage의 미국 FDA 허가를 받았다"
+  },
+  {
+   "year": "2022",
+   "en": "Listed on KOSDAQ through the technology special listing route",
+   "ko": "기술특례 방식으로 코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2024",
+   "en": "Acquired 100% of Volpara Health Technologies of New Zealand in May, later renamed Lunit International",
+   "ko": "2024년 5월 뉴질랜드 Volpara Health Technologies의 지분 100%를 취득했으며, 이후 Lunit International로 사명을 바꿨다"
+  },
+  {
+   "year": "2025",
+   "en": "Filed for FDA approval of Lunit INSIGHT RISK in December",
+   "ko": "12월 Lunit INSIGHT RISK의 FDA 허가를 신청했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report sees 2026 as the year the company moves from revenue growth to testing operating leverage, meaning profit improvement needs to be shown alongside sales growth.",
+   "ko": "출처는 2026년을 외형 성장에서 손익 레버리지를 검증하는 해로 보고, 매출 성장과 함께 손익 개선이 확인되어야 한다고 본다."
+  },
+  {
+   "en": "The report expects 2026 revenue to grow 39% YoY to KRW 115.5bn, and says the company targets a 20% cut in operating costs and an EBITDA profit by year-end.",
+   "ko": "출처는 2026년 매출이 전년 대비 39% 증가해 1,155억원으로 전망된다고 보며, 회사가 운영비를 전년 대비 20% 절감하고 연말 EBITDA 흑자를 목표한다고 설명한다."
+  },
+  {
+   "en": "The report expects INSIGHT to support the earnings base through US upselling, bundling and new contracts, and SCOPE to strengthen mid-to-long-term growth expectations through pharma collaboration revenue and new orders.",
+   "ko": "출처는 INSIGHT가 미국 업셀링, 번들링, 신규 계약을 통해 실적 하단을 지지하고, SCOPE는 제약사 협업 매출과 추가 수주를 통해 중장기 성장 기대를 강화할 것으로 본다."
+  },
+  {
+   "en": "The report says the stock could be re-rated if US revenue growth at INSIGHT and order growth at SCOPE are both confirmed alongside improved profitability.",
+   "ko": "출처는 INSIGHT의 미국 매출 확대와 SCOPE의 수주 증가에 따른 손익 개선이 동시에 확인되면 기업가치가 상향될 가능성이 있다고 본다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source states that SCOPE has not yet reached a stage of large-scale profit generation, and its revenue is project-based with pharma and clinical partners.",
+   "ko": "출처는 SCOPE가 아직 대규모 이익 창출 단계가 아니며, 제약사와 임상 파트너와의 프로젝트 기반 수익에 의존한다고 밝혔다."
+  },
+  {
+   "en": "The source's table shows operating losses in each year from 2022 to 2025, and forecasts a 2026 operating loss of KRW -17.4bn, so profit improvement is the main test for the company.",
+   "ko": "출처의 표는 2022년부터 2025년까지 매년 영업손실을 보여주며, 2026년 영업손실을 -174억원으로 전망하고 있어 손익 개선이 핵심 검증 대상이다."
+  }
+ ],
+ "governance": {
+  "en": "As of 2025.12.31 the largest shareholder is Baek Seung-wook, board chairman, with 1,976,864 shares or 6.76%. Including related parties such as CEO Seo Beom-seok (1.13%) and other executives, the group holds 5,136,641 shares or 17.56% of common stock. Employee stock ownership is 0.01%, and the company holds no treasury shares. In January 2026 the company decided a rights offering and a bonus issue. The rights offering adds 7,906,816 shares, about 27% of total shares, scheduled to list on May 15, 2026, based on the first issue price of KRW 26,750 set on March 17, implying a size of about KRW 211.5bn. The bonus issue equals 100% of issued shares and is scheduled to list on May 26. The source's valuation table shows a dividend yield of 0.0% for each year from 2022 to 2026F.",
+  "ko": "2025년 12월 31일 기준 최대주주는 백승욱 이사회의장으로 1,976,864주, 6.76%를 보유하고 있다. 서범석 대표이사(1.13%) 등 임원을 포함한 특수관계인은 5,136,641주, 보통주의 17.56%를 보유하고 있다. 우리사주는 0.01%이며, 자사주는 보유하고 있지 않다. 2026년 1월 회사는 주주배정 유상증자와 무상증자를 결정했다. 유상증자는 전체 주식수의 약 27%에 해당하는 7,906,816주가 5월 15일 상장될 예정이며, 3월 17일 결정된 1차 발행가액 26,750원 기준으로 약 2,115억원 규모이다. 무상증자는 발행주식수의 100% 규모로 5월 26일 상장될 예정이다. 출처의 밸류에이션 표는 2022년부터 2026F까지 배당수익률을 0.0%로 제시했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91405",
+  "date": "2026-04-10",
+  "title": "성장의 증명, 이제는 수익성을 보여줄 차례",
+  "page": "https://m.stock.naver.com/research/company/91405"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

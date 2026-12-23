@@ -1,0 +1,135 @@
+{
+ "tagline": {
+  "en": "System chip test and back-end services for foundry customers, mainly Samsung Electronics",
+  "ko": "파운드리 고객 대상 시스템 반도체 테스트 및 후공정 서비스 기업"
+ },
+ "overview": {
+  "en": [
+   "Doosan Testa provides test services for non-memory system chips in the back-end stage of chip manufacturing, mainly to foundry customers. It was founded in 2002, listed on KOSDAQ in 2013 and acquired by the Doosan group in 2022. Its services are wafer test and package test, and it runs four plants: Pyeongtaek (headquarters), Anseong, Seo-Anseong and Cheongju (DP division).",
+   "Test revenue is set as test time multiplied by a unit price agreed with the customer. The source gives an application split of mobile 55%, automotive 15%, memory 5%, smartcard IC 3%, AI 2% and other 20%, without stating the period. The company also runs a DP business (wafer backgrinding and recon), which was added after the 2024 acquisition of NGeon, merged into the company in 1Q25 as a business division.",
+   "In FY2025, revenue was KRW 303.9bn (-18.6% YoY) and operating profit was KRW -0.9bn, a swing to loss YoY. The source does not give the company's own market share or rank in test services. Its main customer, Samsung Electronics foundry, held 7.2% of global foundry market share in 2025 and ranked 2nd, according to the source."
+  ],
+  "ko": [
+   "두산테스나는 시스템 반도체(비메모리) 제조 후공정 중 테스트 서비스를 주로 제공하는 기업이다. 2002년 설립되었고, 2013년 코스닥에 상장했으며, 2022년 두산그룹에 인수되었다. 서비스는 웨이퍼 테스트와 패키지 테스트이며, 평택사업장(본사), 안성사업장, 서안성사업장, 청주사업장(DP 사업부) 4곳의 공장을 운영하고 있다.",
+   "테스트 매출은 테스트 시간 X 단가(고객과 협의)로 결정된다. 원문은 용도별 매출 구성을 모바일용 55%, 차량용 15%, 메모리용 5%, Smartcard IC용 3%, AI용 2%, 기타용 20%로 제시했으며, 기준 연도는 명시되지 않았다. 2024년 인수한 엔지온은 2025년 1분기 소규모 합병을 통해 DP 사업부가 되었다.",
+   "2025년 매출은 3,039억 원(전년 대비 -18.6%), 영업이익은 -9억 원으로 전년 대비 적자전환이었다. 원문에는 두산테스나 자체의 시장점유율이나 순위가 제시되지 않았다. 주 고객인 삼성전자 파운드리는 2025년 기준 글로벌 파운드리 시장 점유율 7.2%로 2위를 기록했다고 원문은 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (share of total)",
+   "ko": "2025년 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Wafer test",
+    "ko": "웨이퍼 테스트",
+    "pct": 92.5
+   },
+   {
+    "en": "Package test",
+    "ko": "패키지 테스트",
+    "pct": 5.9
+   },
+   {
+    "en": "DP business",
+    "ko": "DP 사업",
+    "pct": 1.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "SoC test for system chips, with AP and RF as representative products",
+   "ko": "SoC 테스트, 대표 제품은 AP, RF 등이다"
+  },
+  {
+   "en": "CIS test for image sensors that convert light into electrical signals, used in camera modules of smartphones, tablets and digital cameras",
+   "ko": "CIS 테스트, 빛을 전기 신호로 바꾸는 이미지 센서로 스마트폰, 태블릿, 디지털카메라 카메라모듈에 쓰인다"
+  },
+  {
+   "en": "MCU test for general-purpose microcontrollers with built-in memory and simple OS functions",
+   "ko": "MCU 테스트, 메모리와 간단한 OS 기능을 내장한 범용 프로세서 테스트이다"
+  },
+  {
+   "en": "Smartcard IC test for ultra-thin microprocessor and memory chips embedded in plastic cards",
+   "ko": "Smartcard IC 테스트, 플라스틱 카드에 초박형 마이크로프로세서와 메모리를 내장한 제품 테스트이다"
+  },
+  {
+   "en": "DP service, which sorts good dies into the array and wafer size the customer requires, covering wafer backgrinding and recon, with smartphone CIS, mobile DDI and fingerprint sensors as main items",
+   "ko": "DP 서비스, 웨이퍼 백그라인딩과 리컨 공정으로 양품 칩을 고객이 요구하는 배열과 웨이퍼 크기로 제공하며, 스마트폰용 CIS, 모바일 DDI, 지문 센서가 주요 품목이다"
+  }
+ ],
+ "customers": {
+  "en": "Main customers are the Samsung Electronics foundry division (ADAS and AP related chips) and the System LSI division (CIS related). The source estimates Samsung Electronics accounts for over 95 percent of sales. End customers include Samsung Electronics, big tech companies, fabless companies and design houses. The company receives annual plans and 3-month forecasts from customers, manages capacity and materials, and adjusts production schedules after consultation when changes occur.",
+  "ko": "주 고객은 삼성전자 파운드리(ADAS 칩, AP 관련) 사업부와 삼성전자 시스템LSI(CIS 관련) 사업부이다. 원문은 삼성전자향 매출 비중이 95% 이상인 것으로 파악된다고 밝혔다. 최종 고객은 삼성전자, 각종 빅테크, 팹리스, 디자인하우스 기업들이다. 고객으로부터 연간 사업계획과 향후 3개월 예측치를 받아 생산 캐파와 원부자재를 관리하며, 변동 사항이 생기면 고객과 협의해 생산 일정을 조정한다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2002",
+   "en": "Founded and selected as an IT SoC test company by the Ministry of Information and Communication at the time. Set up Korea's first CIS test line in 2002 to 2003.",
+   "ko": "설립되었고, 당시 정통부의 IT SoC 시험업체로 선정되었다. 2002~2003년 국내 최초로 CIS 테스트 라인을 구축했다."
+  },
+  {
+   "year": "2013",
+   "en": "Listed on KOSDAQ and moved headquarters to the Pyeongtaek site. Expanded from CIS test into ADAS chip, mobile AP and memory controller test.",
+   "ko": "코스닥에 상장하고 본점을 평택 사업장으로 이전했다. CIS 중심에서 ADAS 칩, 모바일 AP, 메모리 콘트롤러 테스트로 사업을 넓혔다."
+  },
+  {
+   "year": "2022",
+   "en": "Acquired by the Doosan group, with a purchase price of KRW 460bn.",
+   "ko": "두산그룹에 인수되었다. 인수대금은 4,600억 원이었다."
+  },
+  {
+   "year": "2024",
+   "en": "Acquired NGeon, a system chip back-end specialist, to expand customers and synergies. NGeon became a business division through a small merger in 1Q25.",
+   "ko": "시스템 반도체 후공정 전문기업 엔지온을 인수했다. 엔지온은 2025년 1분기 소규모 합병을 통해 사업부가 되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report highlights two investment points: benefit from wider service customers and products, and medium to long term growth in the DP business.",
+   "ko": "원문은 투자포인트로 서비스 고객과 제품 다변화에 따른 수혜 기대, 중장기적인 DP 사업 성장 기대를 제시했다."
+  },
+  {
+   "en": "The report expects FY2026 revenue of KRW 331.9bn (+9.2% YoY) and operating profit of KRW 26.5bn, a return to profit.",
+   "ko": "원문은 2026년 매출액 3,319억 원(전년 대비 +9.2%)과 영업이익 265억 원(흑자전환)을 전망했다."
+  },
+  {
+   "en": "The report expects revenue growth and profitability improvement in 2027 as large facility investments and new customers take effect, with only moderate improvement in 2026.",
+   "ko": "원문은 기보고된 대형 설비투자 2건과 신규 고객 효과가 반영되는 2027년에 매출 성장과 수익성 개선이 가능하다고 보았으며, 2026년은 완만한 개선이 기대된다고 밝혔다."
+  },
+  {
+   "en": "The report notes the stock rose 113.2% in 2025 and 171.7% from early 2026 to May 12, 2026, trades at a 2026 PER of 149.4x, and says further gains are possible if expected growth materializes despite valuation burden.",
+   "ko": "원문은 주가가 2025년 +113.2%, 2026년 연초부터 2026.05.12까지 +171.7% 상승했으며 2026년 PER은 149.4배라고 밝혔다. 밸류에이션 부담에도 성장 기대가 실현되면 기업가치가 추가 상승할 가능성이 있다고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "High concentration in system chip test services, the main business. The report says this concentration could ease gradually if the DP business stabilizes.",
+   "ko": "주력 사업인 시스템 반도체 테스트 서비스에 대한 집중도가 높다. 원문은 DP 사업의 안정화가 달성되면 이러한 쏠림이 점차 완화될 수 있다고 보았다."
+  },
+  {
+   "en": "Dependence on Samsung Electronics, with sales to Samsung estimated at over 95 percent. The report cites weak smartphone AP sales at the main customer and weak automotive chip demand as negatives for FY2025 results.",
+   "ko": "삼성전자 의존도가 높으며, 삼성전자향 매출 비중은 95% 이상으로 파악된다. 원문은 주 고객의 스마트폰용 AP 판매 부진과 차량용 제품 수요 약세가 2025년 실적에 부정적이었다고 밝혔다."
+  },
+  {
+   "en": "Valuation burden. The report notes the stock trades at a 2026 PER of 149.4x and that the valuation carries risk even if growth expectations are met.",
+   "ko": "밸류에이션 부담이 있다. 원문은 2026년 PER 149.4배로 거래되고 있어 성장 기대가 실현되더라도 밸류에이션 부담이 존재한다고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder group is Doosan Portfolio Holdings with 38.69 percent, and together with three other parties holds 38.93 percent (FY2025 annual report). Doosan Portfolio Holdings is a holding company set up on March 8, 2022 to hold shares in the company, and Doosan Corp (Ltd.) owns 100.0 percent of it. Its financials as of December 31, 2025 show total assets of KRW 535.6bn, total liabilities of KRW 314.8bn, total equity of KRW 220.8bn, revenue of KRW 4.8bn, operating profit of KRW 4.5bn and net loss of KRW -12.5bn.",
+  "ko": "최대주주는 두산포트폴리오홀딩스이며 지분율은 38.69%이다. 최대주주 등은 두산포트폴리오홀딩스 외 3인으로 지분율 38.93%를 보유하고 있다(2025년 연간 사업보고서 기준). 두산포트폴리오홀딩스는 2022년 3월 8일 설립된 지주회사이며, ㈜두산이 지분 100.0%를 보유하고 있다. 2025년 12월 31일 기준 자산총계는 5,356억 원, 부채총계 3,148억 원, 자본총계 2,208억 원, 매출액 48억 원, 영업이익 45억 원, 당기순이익 -125억 원이었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "92973",
+  "date": "2026-05-15",
+  "title": "보릿고개 딛고 다시 성장",
+  "page": "https://m.stock.naver.com/research/company/92973"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

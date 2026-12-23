@@ -1,0 +1,126 @@
+{
+ "tagline": {
+  "en": "Fabless designer of data center SSD controllers, also selling enterprise SSD products",
+  "ko": "데이터센터용 기업용 SSD 컨트롤러를 설계하는 팹리스 기업이며 SSD 완제품도 판매한다"
+ },
+ "overview": {
+  "en": [
+   "FADU is a fabless system semiconductor company, meaning it designs chips without owning production lines. Its core product is the enterprise SSD controller, the chip that manages NAND flash memory inside an SSD. The controller handles parallel data access, error correction, bad block management and power control. The company also sells finished enterprise SSD products that combine its controller with NAND flash, DRAM and PMIC components. Its focus is data center storage, where the source says SSD adoption is growing as AI and hyperscale data centers replace HDDs.",
+   "The company earns revenue mainly from selling SSD controllers and finished SSDs. In FY2025 total revenue was KRW 92.4bn (92,419 million won), of which SSD controllers were KRW 64.2bn (64,153 million won, 69.4%) and finished SSDs were KRW 18.5bn (18,542 million won, 20.1%). Exports accounted for KRW 92.2bn of FY2025 revenue, including indirect exports under purchase confirmations. Customers are mainly NAND memory makers and hyperscale data centers. The source says controller prices are set at first supply and then held for long periods, because customers value meeting technical requirements more than price.",
+   "The source places the company in the enterprise SSD segment, which it describes as a high-end market of about 70 million units per year (2025, company data and Forward Insights). It states that only a small number of technology companies globally hold development and mass production capability in enterprise SSDs. The source does not provide a market share figure for the company."
+  ],
+  "ko": [
+   "파두는 생산 라인 없이 칩을 설계하는 팹리스 시스템 반도체 기업이다. 핵심 제품은 NAND 플래시 메모리를 관리하는 기업용 SSD 컨트롤러이며, 병렬 데이터 처리, 오류 정정, 불량 블록 관리, 전력 관리 등을 담당한다. 기업용 SSD 완제품도 판매하며, 이는 컨트롤러에 NAND 플래시, DRAM, PMIC 등을 결합한 제품이다. 사업보고서는 AI 확산과 초대형 데이터센터에서 HDD를 대체하는 SSD 탑재가 늘고 있다고 설명하고 있다.",
+   "수익은 주로 SSD 컨트롤러와 SSD 완제품 판매에서 발생한다. 2025년 전체 매출은 92,419백만원(924.19억원)이며, 이 중 SSD 컨트롤러가 64,153백만원(69.4%), SSD 완제품이 18,542백만원(20.1%)이다. 2025년 수출액은 92,221백만원이며 구매확인서에 의한 간접수출을 포함한다. 주요 고객은 NAND 메모리 제조사와 하이퍼스케일 데이터센터이다. 사업보고서에 따르면 고객은 가격보다 기술 요건 충족을 더 중시하여 컨트롤러 가격은 최초 공급 시 정해진 뒤 장기간 유지된다.",
+   "사업보고서는 기업용 SSD를 고부가가치 시장으로 설명하며, 연간 약 70백만개 규모로 제시하였다(2025년 기준, 당사 내부자료 및 Forward Insights). 전 세계에서 기업용 SSD의 개발 및 양산 기술을 보유한 기업은 소수에 그친다고 밝혔다. 회사의 시장 점유율은 사업보고서에 제시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue, main products (share of total revenue)",
+   "ko": "2025년 매출, 주요 제품 (전체 매출 대비 비중)"
+  },
+  "items": [
+   {
+    "en": "SSD controller",
+    "ko": "SSD 컨트롤러",
+    "pct": 69.4
+   },
+   {
+    "en": "SSD finished product",
+    "ko": "SSD 완제품",
+    "pct": 20.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Enterprise SSD controllers (PCIe Gen3 to Gen6 NVMe) that manage NAND flash in data center SSDs, sold to NAND memory makers",
+   "ko": "데이터센터 SSD에서 NAND 플래시를 관리하는 PCIe Gen3에서 Gen6 NVMe 기업용 SSD 컨트롤러이며 NAND 메모리 제조사에 판매한다"
+  },
+  {
+   "en": "Enterprise SSD finished products (Bravo Gen3, Delta Gen4, Echo Gen5 and a Gen6 model) for data center storage servers",
+   "ko": "데이터센터 스토리지 서버용 기업용 SSD 완제품이며 Bravo Gen3, Delta Gen4, Echo Gen5 및 Gen6 모델이 있다"
+  }
+ ],
+ "customers": {
+  "en": "NAND memory makers, which qualify and supply the controller, and hyperscale data centers and server OEMs that choose the SSD. The source names NAND makers Samsung Electronics, SK hynix, Solidigm, Micron, Sandisk and Kioxia, and hyperscale data center operators Amazon, Microsoft, Google, Meta, Apple and Oracle as the main market participants that together hold more than 80% of the market. The company's first customer was NAND maker A, and one customer (Customer1) accounted for 58.90% of FY2025 revenue and 32.95% of FY2024 revenue.",
+  "ko": "컨트롤러를 인증하고 공급받는 NAND 메모리 제조사와, SSD 채택을 결정하는 하이퍼스케일 데이터센터 및 서버 OEM이 주요 고객이다. 사업보고서는 시장의 80% 이상을 차지하는 주요 참여자로 NAND 메모리 업체인 삼성전자, SK하이닉스, 솔리다임, 마이크론, 샌디스크, 키옥시아와 하이퍼스케일 데이터센터 업체인 아마존, 마이크로소프트, 구글, 메타, 애플, 오라클을 제시하였다. 최초 고객은 글로벌 낸드 메모리 제조사 A이며, Customer1은 2025년 매출의 58.90%, 2024년 매출의 32.95%를 차지했다."
+ },
+ "competition": {
+  "en": "The source gives no market share figure. It describes the SSD controller market as split between price-focused Taiwanese suppliers (SMI, Phison) and quality-focused US and Korean suppliers (Samsung Electronics, Marvell and the company). It states that only a few global companies have enterprise SSD development and mass production capability. The company's comparison tables, based on company internal data, use anonymized competitors (A to I), and the company states that its products rank ahead of these peers on the four benchmark metrics and on power efficiency.",
+  "ko": "사업보고서에는 시장 점유율 수치가 제시되지 않았다. SSD 컨트롤러 공급사는 가격 경쟁력 중심의 대만 기업(SMI, Phison 등)과 품질 경쟁력 중심의 미국 및 한국 기업(삼성전자, Marvell, 당사)으로 나뉜다고 설명하였다. 회사의 비교표는 당사 내부자료를 기반으로 하며 경쟁사를 A부터 I까지 익명으로 표시하였다. 회사는 4대 성능 지표와 전력효율에서 해당 경쟁사 제품보다 우수하다고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "Exhibited a proof of concept at the first FMS and made its first customer introductions, including Intel",
+   "ko": "첫 FMS에 POC를 출품하고 Intel 등 고객에 처음 회사를 소개했다"
+  },
+  {
+   "year": "2018",
+   "en": "Developed its first product, showed its first controller product at FMS and received an innovation award there. A US subsidiary, FADU Technology Incorporated, was also established in Silicon Valley",
+   "ko": "첫 제품을 개발하고 FMS에 첫 컨트롤러 제품을 출품해 혁신 관련 상을 받았으며, 미국 실리콘밸리에 자회사 FADU Technology Incorporated를 설립했다"
+  },
+  {
+   "year": "2020",
+   "en": "Received another FMS award for its second controller product",
+   "ko": "두 번째 컨트롤러 제품으로 FMS에서 다시 수상했다"
+  },
+  {
+   "year": "2021",
+   "en": "Started supplying its controller to Hyperscale Datacenter A at the end of the year",
+   "ko": "연말부터 하이퍼스케일 데이터센터 A사에 컨트롤러 공급을 시작했다"
+  },
+  {
+   "year": "2024",
+   "en": "Established a China subsidiary, FADU Shanghai Technology Co., Ltd., to target the wider Asian enterprise SSD market",
+   "ko": "범아시아 기업용 SSD 시장 공략을 위해 중국에 자회사 파두상해기술유한공사를 설립했다"
+  },
+  {
+   "year": "2025",
+   "en": "Won the Most Innovative Technology award at FMS for commercializing Flexible Data Placement (FDP) for the first time in the industry, and marked its 10th anniversary",
+   "ko": "업계 최초로 FDP를 상용화해 FMS에서 최고 혁신 기술상을 받았으며 창립 10주년을 맞았다"
+  }
+ ],
+ "points": [
+  {
+   "en": "According to the annual report, the company's controller and SSD products show clear gaps against named peers in real-world performance and rank ahead on power efficiency, based on company internal data.",
+   "ko": "사업보고서에 따르면 당사 컨트롤러와 SSD는 당사 내부자료 기준으로 실제 구동 성능에서 경쟁 제품과 격차를 보이며 전력효율에서도 앞선다."
+  },
+  {
+   "en": "The report states that the company has secured a backlog of USD 69,906 thousand (USD 69.9mn) as of 31 December 2025, out of total orders of USD 88,054 thousand, with delivery dates running through October 2026.",
+   "ko": "사업보고서는 2025년 12월 31일 기준 수주총액 88,054천달러 중 수주잔고가 69,906천달러(69.9백만달러)이며 납기가 2026년 10월까지 걸쳐 있다고 밝혔다."
+  },
+  {
+   "en": "The report says controller pricing has little volatility because customers rank technical requirements above price, so the price agreed at first supply is generally kept for long-term supply.",
+   "ko": "사업보고서는 고객이 가격보다 기술 요건을 우선하므로 컨트롤러 가격 변동성이 거의 없고 최초 공급 시 합의된 가격이 장기간 유지된다고 설명하였다."
+  },
+  {
+   "en": "The report states that the company's own marketing has built ties with the procurement and engineering teams of major customers, and that a hyperscale customer's storage engineering executive has publicly backed the company at its FMS keynotes.",
+   "ko": "사업보고서에 따르면 주요 고객사의 구매 및 엔지니어링 부서와 소통 채널을 확보했으며, 한 하이퍼스케일 고객사의 스토리지 엔지니어링 총괄임원이 FMS 기조연설에서 당사를 공개적으로 지지했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Customer concentration: Customer1 accounted for 58.90% of FY2025 revenue, up from 32.95% in FY2024.",
+   "ko": "고객 집중도: Customer1이 2025년 매출의 58.90%를 차지했으며, 2024년의 32.95%에서 상승했다."
+  },
+  {
+   "en": "The report says NAND memory makers make conservative purchase decisions and tend to rely on existing suppliers, so the company must first win end customers and then obtain their recommendation.",
+   "ko": "사업보고서는 NAND 메모리 업체가 보수적으로 의사결정하며 기존 공급처에 의존하는 경향이 있어 최종 고객의 추천을 먼저 얻어야 한다고 설명하였다."
+  },
+  {
+   "en": "The order for an SSD finished product dated 4 November 2025 was restated in a correction disclosure dated 22 January 2026, after the original disclosure of 5 November 2025.",
+   "ko": "2025년 11월 4일자 SSD 완제품 수주 건은 2025년 11월 5일 최초 공시 이후 2026년 1월 22일 정정 공시로 내용이 수정되었다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001002",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

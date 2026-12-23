@@ -1,0 +1,151 @@
+{
+ "tagline": {
+  "en": "Supplies PECVD deposition and dry cleaning tools for memory fabs, mainly Samsung and SK hynix",
+  "ko": "삼성전자와 SK하이닉스 메모리 공정에 PECVD 증착 및 건식 세정 장비를 공급"
+ },
+ "overview": {
+  "en": [
+   "TES is a Korean semiconductor equipment maker founded in September 2002 and listed on KOSDAQ in May 2008. It develops and manufactures thin-film deposition tools, mainly PECVD systems, and dry etch and cleaning tools used in front-end wafer processing. Its main customers are Samsung Electronics and SK hynix.",
+   "Equipment sales made up 87.3% of 1H26 revenue, and parts and maintenance made up 12.7%. Semiconductors accounted for 98% of 1H26 revenue, with display and UV LED and other businesses at 2%. By application, DRAM was 60% and NAND was 40% of 1H26 revenue. Sales to Chinese memory makers began in 2024. The company has three wholly owned subsidiaries, two of which provide equipment service at Samsung's Xi'an site and SK hynix's Wuxi site. The report views their effect on consolidated results as limited.",
+   "The report names Applied Materials, Lam Research and Tokyo Electron as main competitors. The source does not state TES market share or rank. The report expects 2026 revenue growth to be driven by new DRAM capacity investment, NAND layer-count increases and new tools such as Low-k, BSD and Quad System."
+  ],
+  "ko": [
+   "테스는 2002년 9월 설립되어 2008년 5월 코스닥에 상장한 반도체 장비 업체다. 주로 PECVD 방식의 박막 증착 장비와 전공정 식각 및 세정 장비를 개발하고 제조한다. 주요 고객은 삼성전자와 SK하이닉스다.",
+   "1H26 매출에서 장비 매출은 87.3%, 부품 및 유지보수 매출은 12.7%를 차지했다. 반도체가 98%, 디스플레이 및 UV LED 등 기타가 2%였다. 응용 분야별로는 DRAM이 60%, NAND가 40%였다. 중국 메모리 업체향 장비 매출은 2024년부터 발생했다. 종속회사 3개사는 모두 지분 100%이며, 그중 2개사가 삼성전자 시안 사업장과 SK하이닉스 우시 사업장에 장비 서비스를 제공한다. 보고서는 종속회사가 연결 실적에 미치는 영향이 제한적일 것으로 판단했다.",
+   "보고서는 주요 경쟁사로 Applied Materials, Lam Research, Tokyo Electron을 제시했다. 출처에는 테스의 시장점유율이나 순위가 나와 있지 않다. 보고서는 2026년 매출 성장이 DRAM 신규 CAPA 투자, NAND 적층 단수 증가, Low-k, BSD, Quad System 등 신규 장비에 힘입을 것으로 예상했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue by application",
+   "ko": "2026년 상반기 응용 분야별 매출"
+  },
+  "items": [
+   {
+    "en": "DRAM",
+    "ko": "DRAM",
+    "pct": 60.0
+   },
+   {
+    "en": "NAND",
+    "ko": "NAND",
+    "pct": 40.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "ACL (amorphous carbon layer) PECVD tool, forms hard masks in etch processes for DRAM and NAND",
+   "ko": "ACL(비정질 탄소막) PECVD 장비, DRAM과 NAND 식각 공정의 하드마스크 형성"
+  },
+  {
+   "en": "ARC (anti reflection coating) tool, forms thin films that prevent light scattering in lithography, supplied to SK hynix",
+   "ko": "ARC(반사방지막) 장비, 노광 공정에서 빛의 난반사를 막는 박막 형성, SK하이닉스에 공급"
+  },
+  {
+   "en": "GPE (gas phase etcher) dry cleaning tool, used in DRAM, NAND and logic processes",
+   "ko": "GPE(가스 식각기) 건식 세정 장비, DRAM, NAND, 로직 공정에 사용"
+  },
+  {
+   "en": "BSD (backside deposition) tool, deposits films on the wafer backside to control warpage",
+   "ko": "BSD(후면 증착) 장비, 웨이퍼 후면에 박막을 증착해 휨을 제어"
+  },
+  {
+   "en": "Low-k tool, deposits low dielectric constant insulating films for leading-edge DRAM",
+   "ko": "Low-k 장비, 선단 DRAM용 저유전율 절연막 증착"
+  },
+  {
+   "en": "Quad System PECVD tool, processes four wafers in one chamber, with revenue starting in 2026",
+   "ko": "Quad System PECVD 장비, 한 챔버에서 웨이퍼 4장을 동시 처리하며 2026년부터 매출 발생"
+  },
+  {
+   "en": "TFE (thin film encapsulation) tool for XR OLEDoS displays, and SiC and GaN epitaxy growth tools under marketing",
+   "ko": "XR용 OLEDoS 디스플레이용 TFE 장비, SiC 및 GaN 에피 성장 장비는 양산 적용을 위한 마케팅 진행 중"
+  }
+ ],
+ "customers": {
+  "en": "Samsung Electronics and SK hynix are the main customers. The company also supplies Chinese memory makers, with sales starting in 2024. Its subsidiaries provide equipment service at Samsung's China site in Xi'an and SK hynix's China site in Wuxi.",
+  "ko": "삼성전자와 SK하이닉스가 주요 고객이다. 2024년부터 중국 메모리 업체에도 장비를 공급하고 있다. 종속회사는 삼성전자 중국 시안 사업장과 SK하이닉스 중국 우시 사업장에 장비 서비스를 제공한다."
+ },
+ "competition": {
+  "en": "The source does not state TES market share or rank. Named global competitors are Applied Materials, Lam Research and Tokyo Electron, which the report says hold high market positions in many front-end processes. Product-level competitors listed include AMAT for ACL, Low-k and Quad System, LAM for BSD and Quad System, and TEL for GPE.",
+  "ko": "출처에는 테스의 시장점유율이나 순위가 나와 있지 않다. 경쟁사로는 Applied Materials, Lam Research, Tokyo Electron이 제시되었다. 보고서는 이들이 다수 전공정에서 높은 시장 지위를 유지하고 있다고 설명했다. 제품별로는 ACL, Low-k, Quad System의 경쟁사로 AMAT, BSD, Quad System의 경쟁사로 LAM, GPE의 경쟁사로 TEL이 기재되었다."
+ },
+ "milestones": [
+  {
+   "year": "2002",
+   "en": "Founded in Yongin, Gyeonggi, to develop and manufacture front-end semiconductor equipment",
+   "ko": "경기도 용인에서 반도체 전공정 장비의 개발과 제조를 목적으로 설립"
+  },
+  {
+   "year": "2008",
+   "en": "Listed on KOSDAQ in May",
+   "ko": "5월 코스닥시장 상장"
+  },
+  {
+   "year": "2010",
+   "en": "PECVD ACL equipment was selected as a world-class product by the Ministry of Knowledge Economy",
+   "ko": "PECVD ACL 장비가 지식경제부 세계일류상품으로 선정"
+  },
+  {
+   "year": "2012",
+   "en": "Hybrid GPE dry cleaning equipment applied to mass production in April",
+   "ko": "차세대 하이브리드 GPE 장비가 4월 양산 적용"
+  },
+  {
+   "year": "2022",
+   "en": "Included in the KOSDAQ Global Segment",
+   "ko": "코스닥 글로벌 세그먼트 편입"
+  },
+  {
+   "year": "2026",
+   "en": "Re-included in the KOSDAQ Global Segment in June",
+   "ko": "6월 코스닥 글로벌 세그먼트 재편입"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 484.2bn (+37.9% YoY) and operating profit of KRW 105.1bn (+81.7% YoY).",
+   "ko": "보고서는 2026년 매출액 4,842억 원(+37.9% YoY), 영업이익 1,051억 원(+81.7% YoY)을 전망했다. 환산 시 매출은 KRW 484.2bn, 영업이익은 KRW 105.1bn이다."
+  },
+  {
+   "en": "The report says 1H26 revenue was KRW 220.9bn (+32.6% YoY) and operating profit was KRW 48.2bn (+31.4% YoY). It expects the operating margin to rise to 21.7% from 16.5% in 2025 on fixed-cost leverage.",
+   "ko": "보고서에 따르면 1H26 매출액은 2,209억 원(+32.6% YoY), 영업이익은 482억 원(+31.4% YoY)이었다. 고정비 레버리지 효과로 OPM이 2025년 16.5%에서 21.7%로 오를 것으로 전망했다."
+  },
+  {
+   "en": "The report says order backlog at end 2Q26 was KRW 206.9bn, which it views as giving good visibility for 2H26 revenue.",
+   "ko": "보고서는 2분기말 수주잔고가 2,069억 원으로 하반기 매출 가시성이 높은 수준이라고 평가했다. 환산 시 KRW 206.9bn이다."
+  },
+  {
+   "en": "The report expects new equipment to rise to the late-10 percent range of revenue in 2027, with Quad System and HBM-related BSD supply starting in 2H26.",
+   "ko": "보고서는 2027년 신규 장비 매출 비중이 10% 후반까지 상승할 것으로 예상했다. Quad System과 HBM향 BSD 공급은 2026년 하반기부터 시작될 것으로 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says HBM priority allocation may limit conventional DRAM supply growth even as capacity rises, which could keep DRAM prices high for longer.",
+   "ko": "보고서는 HBM 우선 배분으로 DRAM 신규 캐파가 늘어도 일반 DRAM 공급 증가율이 제한될 수 있다고 지적했다."
+  },
+  {
+   "en": "The report says NAND supply tightness may ease before DRAM does, and that the effect of Chinese DRAM capacity on China-related ACL sales depends on yield ramp speed and domestic demand absorption.",
+   "ko": "보고서는 NAND 공급 부족이 DRAM보다 먼저 완화될 가능성이 있다고 보았다. 중국 DRAM 증설이 중국향 ACL 매출에 미치는 효과는 수율 안정화 속도와 내수 흡수 규모에 따라 달라질 수 있다고 설명했다."
+  },
+  {
+   "en": "The report notes that global peers Applied Materials, Lam Research and Tokyo Electron hold high positions in many processes, and that new tools must pass long customer qualification.",
+   "ko": "보고서는 Applied Materials, Lam Research, Tokyo Electron이 다수 공정에서 높은 지위를 유지하고 있으며, 신규 장비는 고객사의 긴 검증 절차를 거쳐야 한다고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "Founder Joo Sung-il is the largest shareholder with 17.75%, and related parties bring the total to 29.46% at end 1H26. He served as CEO until March 2026 and is now board chairman. Treasury shares were 5.0% (968,194 shares) at end 1H26. Of these, 242,316 shares (1.3%) are for exchangeable bond conversion, with the claim deadline in August 2030, and 725,878 shares (3.7%) will be cancelled or sold by September 2027 under the amended Commercial Act. Shinhan Asset Management (6.23%, July 2026) and Samsung Asset Management (7.33%, September 2026) became 5% holders. Both filed simple investment as their purpose, and their holdings include passive ETF holdings, so the report says they are not held for management participation.",
+  "ko": "창립자인 주숭일 회장이 17.75%를 보유한 최대주주이며, 특수관계인을 포함한 지분율 합계는 1H26말 기준 29.46%이다. 주숭일 회장은 2026년 3월까지 대표이사를 맡았고 현재는 이사회 의장이다. 자기주식은 1H26말 기준 5.0%(968,194주)였다. 이 중 242,316주(1.3%)는 교환사채 교환대상으로 교환청구 기한이 2030년 8월이며, 725,878주(3.7%)는 상법 개정에 따라 2027년 9월까지 소각 또는 매각 등 처리 방향이 정해질 예정이다. 신한자산운용(2026년 7월 6.23%)과 삼성자산운용(2026년 9월 7.33%)이 5% 이상 주주가 되었으며, 두 곳 모두 보유목적을 단순투자로 공시했고 ETF 등 패시브 운용 물량을 포함하고 있어 경영 참여 목적은 아니라고 보고서는 설명했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96196",
+  "date": "2026-09-17",
+  "title": "메모리 투자 확대와 장비 포트폴리오 다변화",
+  "page": "https://m.stock.naver.com/research/company/96196"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

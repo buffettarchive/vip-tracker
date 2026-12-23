@@ -1,0 +1,54 @@
+{
+ "tagline": {
+  "en": "Securities firm: brokerage, trading, derivatives, investment banking, asset management",
+  "ko": "위탁매매, 자기매매, 파생상품, 투자은행, 자산관리를 영위하는 증권사이다."
+ },
+ "overview": {
+  "en": [
+   "Kyobo Securities is a Korean financial investment firm. Its business is split into five reporting segments: brokerage (securities agency and intermediation), proprietary trading (stocks, bonds and index-related trading for its own account), derivatives (exchange-listed and over-the-counter futures and options), investment banking (underwriting, sales, arrangement, M&A brokerage, corporate fundraising advisory, asset securitization and project financing) and other activities (CMA and wrap account asset management, own-fund operations, and leasing of owned real estate).",
+   "For FY2025, the company reported consolidated operating profit of 1,904억원 (KRW 190.4bn) and net income of 1,429억원 (KRW 142.9bn), up 67.2% and 21.4% year on year. On a separate basis, operating profit was 1,802억원 (KRW 180.2bn) and net income was 1,393억원 (KRW 139.3bn), up 7.4% and 1.6%. Consolidated operating revenue in FY2025 was KRW 4,506.8bn, of which the derivatives segment accounted for KRW 3,465.6bn. The other segments were smaller, with the proprietary trading segment at KRW 524.1bn. The derivatives segment recorded operating profit of KRW 42.4bn, and proprietary trading recorded KRW 99.0bn, while the other segment posted an operating loss of KRW 73.7bn.",
+   "The company states that its net capital ratio was 924.6% at December 31, 2025 on a consolidated basis, up 82.9 percentage points from the prior year. Its leverage ratio was 802.8%, and its guarantee balance was below 100% of equity. The company describes its strategy as strengthening brokerage operations, developing new growth areas and building a digital platform as part of its digital transformation."
+  ],
+  "ko": [
+   "교보증권은 국내 금융투자업자이다. 사업은 위탁매매, 자기매매, 장내외파생상품, 투자은행, 기타의 5개 공시 부문으로 나뉜다. 위탁매매는 유가증권의 매매 중개와 대리를 담당하고, 자기매매는 주식, 채권, 주가지수 관련 트레이딩을 자기 계정으로 수행한다. 장내외파생상품은 선물과 옵션 등을 다루며, 투자은행은 인수, 매출, 주선, M&A 중개, 기업자금 조달 자문, 자산유동화, 프로젝트 파이낸싱을 맡는다. 기타 부문은 CMA와 랩어카운트 등 자산관리, 고유자금 운용, 소유 부동산 임대관리를 포함한다.",
+   "2025년 연결 실적 기준 영업이익은 1,904억원, 당기순이익은 1,429억원으로 전년 대비 각각 67.2%, 21.4% 증가했다. 별도 기준으로는 영업이익 1,802억원, 당기순이익 1,393억원으로 각각 7.4%, 1.6% 증가했다. 2025년 연결 영업수익은 4,506,796백만원(약 4조 5,068억원)이며, 이 중 장내외파생상품업이 3,465,617백만원을 차지했다. 파생상품업의 영업이익은 42,367백만원, 자기매매업은 99,015백만원, 기타 부문은 영업손실 73,744백만원이었다.",
+   "회사는 2025년 12월말 연결 기준 순자본비율이 924.6%로 전기 대비 82.9%p 증가했다고 밝혔다. 레버리지비율은 802.8%이며, 채무보증 잔고는 자기자본 대비 100% 미만이라고 설명했다. 회사는 위탁매매업 체질개선, 신성장 동력 육성, 디지털 기반 플랫폼 구축과 Digital Transformation 혁신을 추진하고 있다고 밝혔다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Securities brokerage: agency and intermediation for securities trading by clients",
+   "ko": "고객의 유가증권 매매에 대한 중개와 대리 서비스이다."
+  },
+  {
+   "en": "Proprietary trading: trading in stocks, bonds and stock index-related instruments for the company's own account",
+   "ko": "주식, 채권, 주가지수 관련 상품을 회사 자기 계정으로 거래하는 업무이다."
+  },
+  {
+   "en": "Derivatives: futures and options traded on and off exchanges",
+   "ko": "거래소 내외에서 거래되는 선물과 옵션 등 파생상품 업무이다."
+  },
+  {
+   "en": "Investment banking: underwriting, sales, arrangement, M&A brokerage, corporate fundraising advisory, asset securitization and project financing",
+   "ko": "인수, 매출, 주선, M&A 중개, 기업자금 조달 자문, 자산유동화, 프로젝트 파이낸싱 업무이다."
+  },
+  {
+   "en": "Asset management and other: CMA and wrap accounts, own-fund operations, and leasing management of owned real estate",
+   "ko": "CMA와 랩어카운트 등 자산관리, 고유자금 운용, 소유 부동산 임대관리 업무이다."
+  }
+ ],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260317000550",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

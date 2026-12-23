@@ -1,0 +1,133 @@
+{
+ "tagline": {
+  "en": "Maker of ceramic STF parts for semiconductor probe cards used in wafer testing",
+  "ko": "반도체 웨이퍼 테스트용 프로브카드에 쓰이는 세라믹 STF 부품 제조"
+ },
+ "overview": {
+  "en": [
+   "Seongnam-based Samsung Electro-Mechanics spin-off, founded June 10, 2016 and listed on KOSDAQ in 2021. The company makes ceramic STF (Space Transformer) parts used in probe cards, which test semiconductor wafers. The STF holds the MEMS pins and electrically connects the fine pin spacing to the wider PCB. Per the report, a probe card typically contains one ceramic STF. The company sells STF to domestic and overseas probe card makers.",
+   "Revenue comes from selling ceramic STF to probe card makers. The report shows FY2025 revenue of KRW 78.0bn, operating profit of KRW 14.7bn and an operating margin of 18.8%. FY2025 revenue was split into NAND probe card STF (70.9%) and DRAM probe card STF (27.4%). The report forecasts 2026 revenue of KRW 108.1bn (+38.7% YoY) and operating profit of KRW 28.6bn (+94.8% YoY).",
+   "The report describes DRAM probe cards as a market where foreign suppliers such as MJC (Japan) and Formfactor (US) held most of the share, while domestic makers are gaining ground. The company supplies STF to probe card makers other than Formfactor and MJC, which the report says positions it to benefit from higher memory capacity and wider probe card vendor diversification."
+  ],
+  "ko": [
+   "샘씨엔에스는 2016년 6월 10일 설립되어 2021년 코스닥에 상장한 삼성전기 출신 반도체 검사용 세라믹 STF 제조기업이다. 세라믹 STF는 웨이퍼 테스트에 쓰이는 프로브카드의 부품으로, MEMS 핀을 지지하며 미세한 핀 간격과 넓은 PCB 사이를 전기적으로 연결한다. 보고서에 따르면 프로브카드 한 장에는 일반적으로 세라믹 STF 1개가 탑재된다. 본사는 경기도 성남시 분당에 있다.",
+   "수익은 국내외 프로브카드 제조업체에 세라믹 STF를 판매하는 데서 나온다. 2025년 매출은 780억원, 영업이익은 147억원, 영업이익률은 18.8%이다. 2025년 매출은 NAND용 STF 70.9%, DRAM용 STF 27.4%로 구성됐다. 보고서는 2026년 매출액을 1,081억원(+38.7% YoY), 영업이익을 286억원(+94.8% YoY)으로 전망이다.",
+   "보고서는 DRAM 프로브카드 시장에서 일본 MJC, 미국 Formfactor 등 외산 업체가 높은 점유율을 차지해 왔으나 국내 업체의 점유율이 늘고 있다고 설명이다. 샘씨엔에스는 Formfactor와 MJC를 제외한 프로브카드 업체에 STF를 공급하고 있어, 메모리 CAPA 확대와 프로브카드 업체 다변화의 수혜를 받을 것으로 보고서는 본다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "NAND probe card ceramic STF",
+    "ko": "NAND 프로브 카드용 세라믹 STF",
+    "pct": 70.9
+   },
+   {
+    "en": "DRAM probe card ceramic STF",
+    "ko": "DRAM 프로브 카드용 세라믹 STF",
+    "pct": 27.4
+   },
+   {
+    "en": "Non-memory probe card ceramic STF",
+    "ko": "비메모리 프로브 카드용 세라믹 STF",
+    "pct": 0.3
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 1.4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Ceramic STF (Space Transformer), a probe card component that holds MEMS pins and links fine pin spacing to the PCB during semiconductor wafer testing",
+   "ko": "세라믹 STF(Space Transformer), 반도체 웨이퍼 테스트 시 MEMS 핀을 지지하고 미세한 핀 간격을 PCB와 전기적으로 연결하는 프로브카드 부품"
+  }
+ ],
+ "customers": {
+  "en": "Domestic and overseas probe card makers, whose cards are used by semiconductor makers for wafer testing. The report mentions Samsung Electronics, where the company has been a strategic ceramic STF supplier for probe cards, the increase in Micron supply through JEM, and expected Technoprobe supply in the second half. The company supplies probe card makers other than Formfactor and MJC.",
+  "ko": "국내외 프로브카드 제조업체가 주 고객이며, 이들이 만든 프로브카드는 반도체 제조업체의 웨이퍼 테스트에 쓰인다. 보고서는 프로브카드용 세라믹 STF의 전략적 공급업체였던 삼성전자, JEM을 통한 Micron 물량 증가, 하반기 Technoprobe 공급 본격화를 언급했다. 동사는 Formfactor와 MJC를 제외한 프로브카드 업체에 STF를 공급하고 있다."
+ },
+ "competition": {
+  "en": "The report says DRAM probe card supply has been led by foreign firms, MJC (Japan) and Formfactor (US), while domestic firms are gaining share. It names KI and TSE (티에스이) as domestic gainers and says a Japanese supplier quality issue in 2025 helped KI expand share at Samsung Electronics. The report calls Technoprobe (Italy) the second-largest probe card maker globally. It also describes the company as the only domestic developer and supplier of ceramic STF. No numerical market share for the company is given.",
+  "ko": "보고서는 DRAM 프로브카드 공급이 일본 MJC, 미국 Formfactor 등 외산 업체 중심이었으나 국내 업체의 점유율이 늘고 있다고 설명했다. 국내 업체로는 KI와 티에스이를 언급했으며, 2025년 일본 업체의 일부 품질 이슈로 KI의 삼성전자 내 점유율이 확대됐다고 했다. Technoprobe는 글로벌 프로브카드 점유율 2위라고 보고서는 밝혔다. 보고서는 동사를 국내 유일의 세라믹 STF 개발 및 공급 업체로 소개했으며, 동사의 시장 점유율 수치는 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2007",
+   "en": "Business started in the probe card ceramic substrate unit of Samsung Electro-Mechanics.",
+   "ko": "삼성전기 프로브카드용 세라믹기판 사업부에서 사업이 시작됐다."
+  },
+  {
+   "year": "2016",
+   "en": "Founded on June 10, 2016 and launched as an independent company after the STF business was taken over from Samsung Electro-Mechanics.",
+   "ko": "2016년 6월 10일 설립되었으며, 삼성전기 STF 사업을 인수해 독립 법인으로 출범했다."
+  },
+  {
+   "year": "2017",
+   "en": "Entered the supply chain of an integrated device manufacturer (IDM), expanding its revenue base.",
+   "ko": "글로벌 종합 반도체 기업(IDM)의 공급망에 신규 진입해 매출 기반을 넓혔다."
+  },
+  {
+   "year": "2021",
+   "en": "Listed on the KOSDAQ market.",
+   "ko": "코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2024",
+   "en": "Completed a new plant in Osong, according to the company timeline in the report.",
+   "ko": "오송 신공장을 완공했다."
+  },
+  {
+   "year": "2025",
+   "en": "Selected as a KOSDAQ Rising Star in August 2025, a selection the report describes as made annually by the Korea Exchange for firms with strong technology and growth potential.",
+   "ko": "2025년 8월 코스닥 라이징스타에 선정됐다. 보고서는 이를 우수한 기술력과 성장 가능성을 갖춘 기업을 한국거래소가 매년 선정하는 제도라고 설명했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "According to the report, DRAM probe card STF revenue rose from KRW 12.2bn in 2024 to KRW 21.3bn in 2025, +75.3% YoY.",
+   "ko": "보고서에 따르면 DRAM 프로브카드향 STF 매출은 2024년 122억원에서 2025년 213억원으로 +75.3% YoY 성장했다."
+  },
+  {
+   "en": "The report expects 2026 revenue of KRW 108.1bn (+38.7% YoY), operating profit of KRW 28.6bn (+94.8% YoY) and an operating margin of 26.4% (+7.6%p YoY), helped by a higher share of DRAM-related sales.",
+   "ko": "보고서는 2026년 매출액 1,081억원(+38.7% YoY), 영업이익 286억원(+94.8% YoY), 영업이익률 26.4%(+7.6%p YoY)를 전망이다. DRAM향 매출 비중 증가가 수익성 개선 요인으로 제시됐다."
+  },
+  {
+   "en": "The report expects supply to Technoprobe to start in earnest in the second half, given Technoprobe's second place in global probe card share and its entry into the memory market.",
+   "ko": "보고서는 글로벌 점유율 2위인 Technoprobe의 메모리 시장 진입이 동사에 긍정적이며, 하반기부터 공급이 본격화될 것으로 기대했다."
+  },
+  {
+   "en": "The report cites DRAM capacity additions at Samsung Electronics, SK hynix and Micron, with new fab capacity expected in 2027, as supporting probe card demand.",
+   "ko": "보고서는 삼성전자, SK하이닉스, Micron의 DRAM 투자와 2027년 신규 팹 CAPA 확대가 프로브카드 수요를 뒷받침한다고 봤다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says Technoprobe is still qualifying its probe cards with major DRAM makers, so the timing of that supply is not yet confirmed.",
+   "ko": "보고서는 Technoprobe가 주요 DRAM 업체와 프로브카드 공급을 위한 퀄 테스트를 진행 중인 것으로 파악했다."
+  },
+  {
+   "en": "The report notes that high memory prices create uncertainty for consumer product demand, and that foundry utilization may stay below maximum capacity.",
+   "ko": "보고서는 높은 메모리 가격으로 소비자 제품 수요에 불확실성이 있으며, 8인치와 12인치 파운드리 가동률이 최대 생산능력에 못 미칠 것으로 예상했다."
+  }
+ ],
+ "governance": {
+  "en": "As of end-2025, ㈜와이씨 (listed on KOSDAQ in 2017, a memory wafer test equipment maker) is the largest shareholder with a 38.16% stake. ㈜엑시콘 (listed on KOSDAQ in 2015, a memory back-end test company) is the second-largest shareholder with 20.66%. The report gives the largest shareholder and related parties a combined 59.25%, and also cites a combined stake of about 58.82% for 와이씨 and 엑시콘. The cover page lists 와이아이케이 외 7인 at 57.44%, which the report does not reconcile with the shareholder section. The report's valuation table shows a dividend yield of 0.0% for 2022 through 2026F.",
+  "ko": "2025년말 기준 최대주주는 ㈜와이씨로 지분 38.16%를 보유하고 있다. 2대 주주는 ㈜엑시콘으로 지분 20.66%이다. 보고서는 최대주주 및 특수관계인 지분율을 59.25%로 제시했으며, 와이씨와 엑시콘의 합산 지분율은 약 58.82%라고 함께 밝혔다. 표지에는 와이아이케이 외 7인의 지분율이 57.44%로 표시되어 있으나, 보고서는 이를 본문 주주 구성과 맞춰 설명하지 않았다. 보고서의 밸류에이션 표에서 2022년부터 2026F까지 배당수익률은 0.0%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "92802",
+  "date": "2026-05-13",
+  "title": "DRAM과 함께 고마진으로 복귀",
+  "page": "https://m.stock.naver.com/research/company/92802"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

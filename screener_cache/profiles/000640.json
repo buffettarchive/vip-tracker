@@ -1,0 +1,69 @@
+{
+ "tagline": {
+  "en": "Korean pharma group with OTC brands, logistics, biosimilar contracts and packaging",
+  "ko": "OTC 브랜드, 물류, 바이오시밀러 위탁생산, 포장용기를 영위하는 제약 지주 계열"
+ },
+ "overview": {
+  "en": [
+   "Dong-A Pharmaceutical reports six business segments: a holding company, OTC drugs and quasi-drugs, biosimilars and contract manufacturing, logistics, packaging containers and bottled water, and other businesses such as IT solutions and real estate development. The company states that these units offer different products and services and need different technology and marketing strategies, so they are run separately.",
+   "In the 78th fiscal year (제78기), consolidated revenue was KRW 1,429.77bn. Before intersegment eliminations, OTC drugs and quasi-drugs was the largest segment, with sales of KRW 726.28bn and operating profit of KRW 86.87bn. Logistics recorded sales of KRW 423.83bn and operating profit of KRW 21.04bn. The packaging containers and bottled water segment posted an operating loss of KRW 2.22bn. Intersegment sales of KRW 231.56bn were eliminated in the consolidated total.",
+   "Sales methods differ by segment. OTC products reach consumers through pharmacies and wholesalers, with sales staff visiting pharmacies and wholesalers directly. Biosimilar and contract manufacturing work runs under customer contracts, with production against customer purchase orders and revenue recognized after the customer completes quality approval. Payment is collected within 30 to 60 days of billing. Logistics sells mainly through headquarters and regional units. Packaging and bottled water are produced against customer orders or production plans."
+  ],
+  "ko": [
+   "동아제약은 6개의 보고부문을 두고 있다. 보고부문은 지주사, 일반의약품 및 의약외품, 바이오시밀러 및 위탁의약품, 물류, 포장용기/생수, 기타(IT Solution, 부동산개발사업 등)이다. 회사는 각 부문이 서로 다른 생산품과 용역을 제공하고 요구되는 기술과 마케팅 전략이 달라 분리하여 운영한다고 밝혔다.",
+   "제78기 연결 매출액은 14,297.67억원이다. 부문 간 내부거래 제거 전 기준으로 일반의약품 및 의약외품 부문이 가장 큰 부문이며, 매출은 7,262.83억원, 영업이익은 868.72억원이다. 물류 부문은 매출 4,238.30억원, 영업이익 210.41억원이다. 포장용기/생수 부문은 영업손실 22.16억원을 기록했다. 부문 간 거래 2,315.55억원은 연결 과정에서 제거되었다.",
+   "부문별 판매 방식은 서로 다르다. 일반의약품은 약국과 의약품도매상을 거쳐 소비자에게 판매되며, 영업사원이 약국과 도매상을 직접 방문한다. 바이오시밀러 및 위탁의약품은 고객사와의 계약에 따라 운영되며, 고객사의 구매요청 물량을 생산해 고객사의 품질 승인이 끝난 시점에 매출을 인식한다. 대금은 청구 후 30일에서 60일 이내에 회수한다. 물류는 본사 직할과 지역별 사업부를 통한 직접 판매가 원칙이다. 포장용기/생수는 주문 또는 생산계획에 따라 생산하여 판매한다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Bacchus (박카스), a tonic drink in the OTC segment, 19.43% of consolidated revenue in the 78th fiscal year",
+   "ko": "박카스, 자양강장제이며 제78기 연결 매출액 대비 비율은 19.43%이다"
+  },
+  {
+   "en": "Ohsomol (오쏘몰), a multivitamin",
+   "ko": "오쏘몰, 멀티비타민이다"
+  },
+  {
+   "en": "Panpirin (판피린), a cold medicine",
+   "ko": "판피린, 감기약이다"
+  },
+  {
+   "en": "Gargle (가그린), a mouthwash for oral hygiene",
+   "ko": "가그린, 구강청결제이다"
+  },
+  {
+   "en": "DMB-3115 and other biosimilar products, manufactured under contract and development work",
+   "ko": "DMB-3115 외 바이오시밀러 제품이며 계약생산 및 개발 대상이다"
+  },
+  {
+   "en": "Glass bottles, CAP, PET and CASE packaging containers sold to beverage and other manufacturers",
+   "ko": "유리병, CAP, PET, CASE 등 포장용기이다"
+  },
+  {
+   "en": "Beverages and bottled water under brands such as Rinebasa (라인바싸), Eolbaksa (얼박사), Masinda (마신다) and Cheonyeonsu (천년수)",
+   "ko": "라인바싸, 얼박사, 마신다, 천년수 등 음료 및 생수 제품이다"
+  },
+  {
+   "en": "Logistics services: collection and delivery, transport, and international freight forwarding",
+   "ko": "물류 서비스로 집하 및 배송, 운송, 국제포워딩을 제공한다"
+  }
+ ],
+ "customers": {
+  "en": "For the packaging containers and bottled water segment, the source names Dong-A Pharmaceutical, Dong-A Otsuka, Dong-A ST, Coupang, Pulmuone Saemmul, Dongwon F&B, Coca-Cola and Woongjin Foods as main customers. For biosimilars and contract manufacturing, the source refers only to unnamed customer companies under contracts.",
+  "ko": "포장용기/생수 부문의 주요 거래처로 동아제약, 동아오츠카, 동아ST, 쿠팡, 풀무원샘물, 동원에프앤비, 코카콜라, 웅진식품이 기재되어 있다. 바이오시밀러 및 위탁의약품 부문의 고객사는 사업보고서에 개별 기업명으로 기재되어 있지 않다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001307",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

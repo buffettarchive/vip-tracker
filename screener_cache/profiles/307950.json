@@ -1,0 +1,125 @@
+{
+ "tagline": {
+  "en": "IT services and automotive software, mainly for Hyundai Motor Group affiliates",
+  "ko": "현대차그룹 계열사 중심의 IT 서비스 및 차량용 SW 사업이다"
+ },
+ "overview": {
+  "en": [
+   "Hyundai Autoever is a company with two businesses, IT services and in-vehicle software. The IT services business covers the full cycle of information systems, from IT consulting through construction, operation and maintenance. Its SI division builds corporate information systems, and its ITO (IT outsourcing) division runs, manages and maintains customers' computer systems. The in-vehicle software business centers on a vehicle SW platform and navigation SW, and also covers infotainment, connectivity and precision maps for autonomous driving.",
+   "In FY2025, consolidated revenue was KRW 4,252.1bn. ITO accounted for KRW 1,767.2bn (41.56%), SI for KRW 1,657.2bn (38.97%) and vehicle SW for KRW 827.7bn (19.47%). The report says IT services are mainly priced on the professional engineers assigned, referencing the average SW engineer wages published by the Korea Software Industry Association, project duration and staffing scale. Most ITO revenue comes from long-term contracts with Hyundai Motor Group affiliates, but the scope and fees are renegotiated and the contracts renewed every year. SI revenue comes from project or service contracts, and public projects are awarded through bidding. Vehicle SW is supplied as technical services or as subscription-based technology sales.",
+   "Revenue from companies including Hyundai Motor Company, which the report describes as exercising significant influence, was KRW 4,091.8bn in FY2025 and KRW 3,424.8bn in FY2024. Domestic revenue in FY2025 was KRW 2,711.1bn, with Americas at KRW 806.8bn, Europe at KRW 390.3bn, Asia at KRW 253.7bn and other regions at KRW 90.2bn. The report does not state the company's market share or rank in either business."
+  ],
+  "ko": [
+   "현대오토에버는 IT 서비스 사업과 차량용 SW 사업을 영위하는 기업이다. IT 서비스 사업은 정보시스템의 기획부터 구축, 운영, 유지보수까지 전 과정을 다루며, SI 부문은 기업의 정보화 시스템을 구축하고 ITO 부문은 고객의 전산시스템을 운영, 관리, 유지보수하는 사업이다. 차량용 SW 사업은 차량 SW 플랫폼과 내비게이션 SW를 중심으로 하며, 인포테인먼트, 커넥티비티, 자율주행용 정밀 지도 사업을 포함한다.",
+   "2025년 연결재무제표 기준 매출액은 42,520.7억원이다. ITO 부문이 17,671.7억원(41.56%), SI 부문이 16,571.9억원(38.97%), 차량용 SW 부문이 8,277.0억원(19.47%)이다. 원문에 따르면 IT 서비스의 대가는 주로 투입되는 전문 개발 인력을 기준으로 산정되며, 한국SW산업협회가 공표하는 SW 기술자 평균 임금과 프로젝트 기간, 투입 인력 규모를 고려한다. ITO 매출의 대부분은 현대자동차그룹 계열사와의 장기계약에서 발생하며, 서비스 범위와 용역 대가는 매년 다시 협의하여 갱신하고 있다. SI 매출은 프로젝트 단위 또는 서비스 단위 계약에서 발생하며, 공공사업은 입찰을 거쳐 수주하고 있다. 차량용 SW는 기술용역 또는 구독 형태의 기술판매 방식으로 공급하고 있다.",
+   "현대자동차 등 중대한 영향력을 행사하는 기업을 포함한 계열회사에 대한 매출액은 2025년 40,917.5억원, 2024년 34,247.9억원이다. 2025년 국내 매출은 27,110.7억원이며, 미주 8,068억원대가 아닌 806.8bn원 규모는 80,678.6억원이 아니므로 미주 806.8bn원은 8,067.9억원, 유럽 3,903.0억원, 아시아 2,537.5억원, 기타 901.6억원이다. 원문은 시장 점유율이나 순위를 제시하지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 consolidated revenue",
+   "ko": "2025년 연결재무제표 기준 매출액"
+  },
+  "items": [
+   {
+    "en": "ITO (IT outsourcing): running, managing and maintaining client IT systems",
+    "ko": "ITO 부문: 고객 IT 시스템의 운영, 관리, 유지보수",
+    "pct": 41.56
+   },
+   {
+    "en": "SI (system integration): IT consulting, system design and development",
+    "ko": "SI 부문: IT 컨설팅, 시스템 설계 및 개발",
+    "pct": 38.97
+   },
+   {
+    "en": "Vehicle SW: vehicle SW platform, navigation SW and related products",
+    "ko": "차량용 SW 부문: 차량 SW 플랫폼, 내비게이션 SW 등",
+    "pct": 19.47
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "ITO services: IT system operation and management, IT diagnosis, security and risk services, and computer equipment supply for client business systems",
+   "ko": "ITO 서비스: 고객 업무시스템 운영 및 관리, IT 진단, 보안 및 리스크 서비스, 전산장비 납품"
+  },
+  {
+   "en": "SI services: IT strategy consulting, hardware and software system construction, and IT infrastructure such as ASP, data centers, cloud and networks",
+   "ko": "SI 서비스: IT 전략 컨설팅, 하드웨어 및 소프트웨어를 포함한 시스템 구축, ASP, 데이터센터, 클라우드, 네트워크 등 IT 인프라 및 서비스"
+  },
+  {
+   "en": "mobilgene Classic: AUTOSAR-based middleware that supports application SW and hardware in vehicle controllers, now applied across vehicle domains including electrification and chassis",
+   "ko": "mobilgene Classic: 제어기 내 응용 SW와 하드웨어의 구동을 지원하는 AUTOSAR 기반 미들웨어이며, 전동화와 샤시를 포함한 차량 전 도메인으로 적용이 확대되고 있다"
+  },
+  {
+   "en": "mobilgene Classic 2.0: updated platform following new AUTOSAR specifications, focused on multicore support and functional safety",
+   "ko": "mobilgene Classic 2.0: 새로운 AUTOSAR 사양을 준수하며 멀티코어와 기능 안전에 중점을 둔 플랫폼이다"
+  },
+  {
+   "en": "mobilgene Adaptive: SW platform for autonomous driving and connectivity on high-performance controllers, reported as in mass production",
+   "ko": "mobilgene Adaptive: 자율주행과 커넥티비티를 위한 고성능 제어기용 SW 플랫폼이며, 양산이 시작되었다고 밝혔다"
+  },
+  {
+   "en": "Hyundai ADAS standard SW platform: developed for high-performance ADAS functions in Hyundai, Kia and Genesis vehicles, with applicable models being expanded",
+   "ko": "현대차 ADAS 표준 SW 플랫폼: 현대차, 기아, 제네시스 차량의 고성능 ADAS 기능 구현을 위해 개발되었으며 적용 차종을 확대하고 있다"
+  },
+  {
+   "en": "Navigation SW: route search and guidance, maps, real-time and AI-predicted traffic information, Car Life content and over-the-air updates, supplied factory-fitted or through port installation for exports",
+   "ko": "내비게이션 SW: 경로 탐색 및 안내, 지도, 실시간 및 AI 예측 교통정보, Car Life 콘텐츠, OTA 업데이트 기능을 제공하며 순정 탑재 또는 수출 차량의 항구 장착 방식으로 공급된다"
+  },
+  {
+   "en": "Precision maps for autonomous driving: the report says the company plans to supply these",
+   "ko": "자율주행용 정밀 지도: 원문에 따르면 공급할 예정이다"
+  }
+ ],
+ "customers": {
+  "en": "The main ITO customers are Hyundai Motor Group affiliates, and the report says most ITO revenue comes from long-term contracts with them. Vehicle SW is supplied to Hyundai Motor and Kia R&D divisions and, on similar terms, to Hyundai Mobis, Hyundai KEFICO and Hyundai Transys. Navigation SW and map data are produced to order for Hyundai Motor, Kia and navigation manufacturers. SI public projects are won through bidding. Sales are made directly by the company's sales organization, organized by industry group. Revenue from affiliated companies was KRW 4,091.8bn in FY2025.",
+  "ko": "ITO 부문의 주요 고객은 현대자동차그룹 계열사이며, 원문에 따르면 ITO 매출의 대부분은 이들과의 장기계약에서 발생한다. 차량용 SW는 현대차와 기아 연구개발 부문에 공급되며, 현대모비스, 현대케피코, 현대트랜시스 등에도 유사한 형태로 공급한다. 내비게이션 SW와 지도 정보는 현대차, 기아, 내비게이션 제조업체의 주문에 따라 생산된다. 공공사업 SI 프로젝트는 입찰을 통해 수주한다. 영업은 산업군별로 담당 영업조직이 직접 수행한다. 2025년 계열회사 매출액은 40,917.5억원이다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2013",
+   "en": "Navigation SW was first installed as factory-fitted navigation in vehicles, and supply began through OEM or port installation for exports.",
+   "ko": "순정 내비게이션 SW가 처음 탑재되며 공급이 시작되었다. OEM 방식과 수출 차량용 항구 장착 방식으로 공급된다."
+  },
+  {
+   "year": "2016",
+   "en": "mobilgene Classic began to be applied, starting with body and convenience domains.",
+   "ko": "mobilgene Classic이 바디 및 편의 도메인부터 적용되기 시작했다."
+  },
+  {
+   "year": "2021",
+   "en": "The Hyundai ADAS standard SW platform started to be applied in the second half, and its applicable models have since been expanded.",
+   "ko": "현대차 ADAS 표준 SW 플랫폼이 하반기에 적용을 시작했다."
+  },
+  {
+   "year": "2023",
+   "en": "mobilgene Classic 2.0 development was completed in the second half.",
+   "ko": "하반기에 mobilgene Classic 2.0 개발을 완료했다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report says that as vehicle SW grows in size and complexity and controllers become more interconnected, the importance and quality risk of vehicle SW is rising.",
+   "ko": "원문에 따르면 차량 SW의 규모와 복잡성이 커지고 제어기 간 연계성이 높아지면서 SW의 중요성과 품질 리스크가 높아지고 있다."
+  },
+  {
+   "en": "ITO service scope and fees are renegotiated every year before contracts are renewed, so terms can change from year to year.",
+   "ko": "ITO 서비스 범위와 용역 대가는 매년 다시 협의한 뒤 계약을 갱신하므로 조건이 해마다 달라질 수 있다."
+  },
+  {
+   "en": "For the AWS PPA billing service and hCloud contracts, the stated contract amounts are a minimum commitment or a five-year commitment, and the actual amounts may change with usage.",
+   "ko": "AWS PPA 빌링 서비스와 hCloud 계약은 계약금액이 최소 약정 금액 또는 5년 약정 금액이며, 실제 사용량에 따라 금액이 변동될 수 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001324",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

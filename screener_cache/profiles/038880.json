@@ -1,0 +1,117 @@
+{
+ "tagline": {
+  "en": "Automotive power chips and modules, plus private cloud software",
+  "ko": "자동차 전장용 전력반도체와 모듈, 프라이빗 클라우드 솔루션을 제공하는 기업"
+ },
+ "overview": {
+  "en": [
+   "iA Inc. is a non-memory semiconductor and module company founded in 1993. It makes and sells power semiconductors, power modules and power controllers, mainly for automotive electronics. Named products include a chip that controls seat heating and ventilation, the IBS module that measures battery condition and controls charging and discharging, and the HPM module for high power motor control. The group also includes Trino Technology, founded in 2008, which develops, manufactures and distributes power semiconductor devices such as IGBTs and MOSFETs for electric vehicles, solar inverters and appliances. A second subsidiary, iA Cloud, offers private and hybrid cloud infrastructure, built on its KVM-based cloud technology.",
+   "iA earns revenue from four lines: semiconductors, modules, services and goods and other sales. For FY2025, revenue was KRW 41.2bn, split as semiconductors 57.0%, modules 34.1%, services 6.6% and other 2.3%. Annual revenue was KRW 59.2bn in FY2023 and KRW 50.7bn in FY2024. Exports made up 47.4% of FY2025 revenue and domestic sales 52.6%. Per the source, chips move from the fabrication plant through an agent to iA and then to customers, and are typically paid in cash 1 to 60 days after the invoice date.",
+   "The source cites Yole Intelligence forecasting the global automotive semiconductor market to grow from USD 52bn in 2023 to USD 97bn in 2029, an 11% CAGR. It also reports that automotive power semiconductor sales reached USD 21bn in 2023, up 30.2% year on year. The source does not give iA market share, ranking or named competitors. The sales tables in the source do not show cloud revenue as a separate line."
+  ],
+  "ko": [
+   "아이에이는 1993년 설립된 비메모리 반도체 및 모듈 전문기업이다. 주로 자동차 전장에 적용되는 전력반도체, 전력모듈, 전력제어기를 제조해 판매하며, 시트 열선과 통풍을 제어하는 반도체, 배터리 상태를 측정해 충방전을 제어하는 IBS 모듈, 고전력 모터 제어용 HPM 등이 주요 제품이다. 종속회사 트리노테크놀로지는 2008년 설립되어 전기차, 태양광 인버터, 가전 등에 쓰이는 IGBT와 MOSFET 등 전력반도체 소자를 개발, 제조, 유통한다. 또 다른 종속회사 아이에이클라우드는 KVM 기반 클라우드 기술을 바탕으로 프라이빗 및 하이브리드 클라우드 인프라 솔루션을 제공한다.",
+   "아이에이의 매출은 반도체, 모듈, 용역, 상품 등 기타의 네 부문으로 구성된다. 2025년 매출은 411.8억원으로 반도체 57.0%, 모듈 34.1%, 용역 6.6%, 기타 2.3%였다. 연간 매출은 2023년 591.8억원, 2024년 507.2억원을 기록했다. 2025년 매출 중 수출은 47.4%, 내수는 52.6%였다. 원문에 따르면 칩은 제조 공장에서 대리점을 거쳐 아이에이로 입고된 뒤 고객에게 납품되며, 계산서 발행 후 1일에서 60일 후 현금 결제 등의 조건으로 판매된다.",
+   "원문은 Yole Intelligence를 인용해 글로벌 자동차 반도체 시장이 2023년 520억 달러에서 2029년 970억 달러로 연평균 11% 성장할 것으로 전망했다고 소개한다. 또한 2023년 자동차 시장 내 전력반도체 매출은 210억 달러를 기록했으며 전년 대비 30.2% 성장했다. 다만 원문에는 아이에이의 시장점유율, 순위, 경쟁사 정보가 나와 있지 않다. 원문 매출표에는 클라우드 부문 매출이 별도 항목으로 구분되어 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Automotive semiconductors for car electronics, including a chip that controls seat heating and ventilation (sold to Mobase Electronics per the source)",
+   "ko": "시트 열선과 통풍을 제어하는 등 자동차 전장에 쓰이는 반도체"
+  },
+  {
+   "en": "IBS module that measures battery condition and controls charging and discharging",
+   "ko": "배터리 상태를 정밀 측정하고 충방전을 제어하는 IBS 모듈"
+  },
+  {
+   "en": "HPM module for high power motor control",
+   "ko": "고전력 모터 제어용 HPM 모듈"
+  },
+  {
+   "en": "Trino IGBT power devices, used in electric vehicles, solar inverters and appliances such as air conditioners and induction cooktops",
+   "ko": "전기차, 태양광 인버터, 에어컨과 인덕션 등 가전에 쓰이는 트리노테크놀로지의 IGBT"
+  },
+  {
+   "en": "Trino MV MOSFET and SJ MOSFET, which the source says are planned for supply to appliances and server power supplies",
+   "ko": "가전 및 서버 전원부 등 고속 스위칭 시장으로 공급할 예정인 MV MOSFET과 SJ MOSFET"
+  },
+  {
+   "en": "Cloudia, a private IaaS cloud with separated management, compute and storage domains",
+   "ko": "관리, 연산, 저장 영역을 분리한 프라이빗 IaaS 클라우드 클라우디아"
+  },
+  {
+   "en": "Xenia, an all-in-one PaaS appliance for deploying and managing AI applications, with planned release in the first half of 2026",
+   "ko": "AI 애플리케이션의 배포와 수명주기 관리를 지원하는 올인원 PaaS 어플라이언스 제니아로 2026년 전반기 출시가 예정되어 있다"
+  }
+ ],
+ "customers": {
+  "en": "Per the FY2025 sales table, iA Semiconductor is the named customer for automotive semiconductors (57.0% of FY2025 revenue) and Hyundai Mobis for automotive modules (34.1%). The table lists Hyundai Engineering for goods and other sales (2.3%). Sales through related parties were KRW 10.97bn for semiconductors, or 26.6% of FY2025 revenue, with the related parties named in the source as 아이에이(장가항)반도체기술유한공사 and 아이에이강소전력전자유한공사. Exports were 47.4% of FY2025 revenue.",
+  "ko": "2025년 매출표에 따르면 자동차 전장용 반도체의 주요 거래처는 iA Semiconductor로 2025년 매출의 57.0%를 차지했다. 자동차 전장용 모듈의 주요 거래처는 현대모비스로 34.1%였다. 상품 등 기타 매출의 거래처로는 현대엔지니어링이 2.3%로 표시되어 있다. 특수관계자 대상 반도체 매출은 109.7억원으로 2025년 매출의 26.6%였으며, 특수관계자는 아이에이(장가항)반도체기술유한공사와 아이에이강소전력전자유한공사이다. 2025년 수출 비중은 47.4%였다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1993",
+   "en": "iA was founded as a non-memory semiconductor and module company focused on automotive electronics.",
+   "ko": "아이에이가 자동차 전장 중심의 비메모리 반도체 및 모듈 전문기업으로 설립되었다."
+  },
+  {
+   "year": "2008",
+   "en": "Trino Technology was founded to develop, manufacture and distribute power semiconductor devices.",
+   "ko": "전력반도체 소자의 제조, 개발, 유통을 위해 트리노테크놀로지가 설립되었다."
+  },
+  {
+   "year": "2025",
+   "en": "iA Cloud acquired an IaaS business unit, which the source says brought core cloud technology in-house.",
+   "ko": "아이에이클라우드가 IaaS 사업부문을 인수해 핵심 클라우드 기술을 내재화했다."
+  },
+  {
+   "year": "2026",
+   "en": "The company planned to release the Xenia PaaS appliance in the first half of 2026 and targets a 6% domestic cloud share in 2026.",
+   "ko": "2026년 전반기 제니아 출시를 계획했으며 2026년 국내 클라우드 점유율 목표는 6%이다."
+  },
+  {
+   "year": "2030",
+   "en": "The company targets a 32% domestic cloud market share by 2030.",
+   "ko": "2030년까지 국내 클라우드 시장 점유율 32%를 목표로 하고 있다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source expects power module supply to rise as new vehicle models adopt them, and expects steady growth on that basis.",
+   "ko": "원문은 신규 적용 차종 확대에 따라 전력모듈 공급이 늘어날 것으로 예상했으며, 이를 바탕으로 안정적인 성장세가 이어질 것으로 기대했다."
+  },
+  {
+   "en": "The source cites a forecast for the domestic cloud computing market to grow from USD 9.95bn in 2025 to USD 31.46bn in 2030, a 25.90% CAGR.",
+   "ko": "원문은 국내 클라우드 컴퓨팅 시장이 2025년 99.5억 달러에서 2030년 314.6억 달러로 연평균 25.90% 성장할 것으로 전망했다."
+  },
+  {
+   "en": "The source sets a target to raise domestic cloud market share from 6% in 2026 to 32% in 2030.",
+   "ko": "원문은 국내 클라우드 시장 점유율을 2026년 6%에서 2030년 32%까지 끌어올리는 것을 목표로 했다."
+  },
+  {
+   "en": "The source reports the average module price fell from KRW 6.4 thousand in FY2023 to KRW 5.5 thousand in FY2024 and KRW 4.9 thousand in FY2025, and attributes the decline to lower HPM module sales.",
+   "ko": "원문에 따르면 모듈의 가중평균 가격은 2023년 6.4천원, 2024년 5.5천원, 2025년 4.9천원으로 하락했으며, 원문은 HPM 모듈 매출 감소를 그 원인으로 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source states that module prices fell in each year from FY2023 to FY2025, linked to lower HPM module sales.",
+   "ko": "원문은 2023년부터 2025년까지 모듈 가격이 매년 하락했으며, 이는 HPM 모듈 매출 감소와 관련된다고 밝혔다."
+  },
+  {
+   "en": "The source states that semiconductor selling prices change with mass production volume and exchange rates.",
+   "ko": "원문은 반도체 판매가격이 양산 수량과 환율에 따라 변동된다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001136",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

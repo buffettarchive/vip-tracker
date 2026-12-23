@@ -1,0 +1,141 @@
+{
+ "tagline": {
+  "en": "Neutral B2B internet infrastructure: data centers, IX, CDN and cloud services",
+  "ko": "B2B 대상 중립적 인터넷 인프라 서비스로 데이터센터, IX, CDN, 클라우드를 제공"
+ },
+ "overview": {
+  "en": [
+   "KINX provides neutral internet infrastructure to businesses. It was set up in June 2000 by 16 small domestic ISPs to link their traffic and connect internet lines, and it listed on KOSDAQ in 2011. Its businesses are IDC, IX, CDN and cloud services. In 2022, the standalone revenue mix was IDC 80%, IX 12%, CDN 5%, cloud 2% and other 1%.",
+   "IDC customers are billed monthly for rack space and for network line use, which depends on their traffic level. The report estimates that more than 70% of IDC revenue comes from network line fees and about 20% from space fees. IX customers, mainly ISPs, content providers and cloud providers, pay based on bandwidth tier and the number of line ports. CDN fees depend on the volume of content traffic. The report's financial table shows 2022 revenue of KRW 110.9bn (1,109억원) and operating profit of KRW 25.9bn (259억원).",
+   "The report describes KINX as a neutral operator. Unlike carrier data centers, which are tied to one carrier's network, customers can choose among multiple network providers. The report names the three mobile carriers, large SI affiliates of conglomerates and small to mid-sized IDC firms as domestic competitors, and it gives no market share figure. Internet services company Gabia is the largest shareholder with a 36.3% stake."
+  ],
+  "ko": [
+   "케이아이엔엑스는 기업을 대상으로 중립적 인터넷 인프라 서비스를 제공한다. 2000년 6월 국내 중소 ISP 16개사의 트래픽 연동과 인터넷 회선 접속을 위해 설립되었으며 2011년 코스닥 시장에 상장했다. 사업은 IDC, IX, CDN, 클라우드 서비스로 구성된다. 2022년 별도 기준 서비스별 매출 비중은 IDC 80%, IX 12%, CDN 5%, 클라우드 2%, 기타 1%였다.",
+   "IDC 고객은 임차한 랙 공간에 따른 공간 사용료와 트래픽 수준에 따른 네트워크 회선 사용료를 월별로 부담한다. 보고서는 IDC 매출의 70% 이상이 네트워크 이용료로 구성되고 공간 사용료는 20%를 차지하는 것으로 추정했다. IX 고객은 주로 ISP, 컨텐츠 업체, 클라우드 업체이며 대역폭 등급과 회선 포트 수에 따라 요금을 낸다. CDN 요금은 컨텐츠 트래픽 양에 따라 정해진다. 보고서의 재무표에 따르면 2022년 매출액은 1,109억원, 영업이익은 259억원이다.",
+   "보고서는 이 회사를 중립적 사업자로 분류했다. 특정 통신사 네트워크에 묶인 통신사 데이터센터와 달리 고객이 여러 회선 사업자 중에서 선택할 수 있다고 설명했다. 국내 경쟁 상대로 이동통신 3사, 대기업 SI 계열사, 중소 규모 IDC 기업을 꼽았으며 시장점유율은 제시하지 않았다. 최대주주는 인터넷 서비스 업체 가비아로 지분 36.3%를 보유하고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2022 standalone revenue mix",
+   "ko": "2022년 별도 기준 매출 비중"
+  },
+  "items": [
+   {
+    "en": "IDC (data center and network services)",
+    "ko": "IDC(데이터센터 및 네트워크 서비스)",
+    "pct": 80
+   },
+   {
+    "en": "IX (internet exchange)",
+    "ko": "IX(인터넷 교환 서비스)",
+    "pct": 12
+   },
+   {
+    "en": "CDN (content delivery network)",
+    "ko": "CDN(컨텐츠 전송 네트워크)",
+    "pct": 5
+   },
+   {
+    "en": "Cloud",
+    "ko": "클라우드",
+    "pct": 2
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "IDC: rack space in data centers plus network lines for customer servers, billed monthly on rack space and traffic-linked bandwidth",
+   "ko": "IDC: 데이터센터 랙 공간과 고객 서버용 네트워크 회선을 제공하며 랙 공간과 트래픽 연동 대역폭에 따라 월별로 요금을 부과"
+  },
+  {
+   "en": "IX: switch-based interconnection that lets ISPs exchange traffic with each other at lower cost, priced by bandwidth tier and port count",
+   "ko": "IX: ISP끼리 트래픽을 저비용으로 교환하도록 스위치 장비로 연결하는 서비스이며 대역폭 등급과 포트 수로 요금을 정함"
+  },
+  {
+   "en": "CDN: distributes internet content closer to end users to reduce access delay for customer servers, priced by content traffic",
+   "ko": "CDN: 인터넷 컨텐츠를 사용자 가까이에 분산 전송해 고객 서버의 접속 지연을 줄이며 컨텐츠 트래픽 양으로 요금을 정함"
+  },
+  {
+   "en": "Public cloud (operated since September 2012): virtual servers and software that customers run through an online console without their own physical servers",
+   "ko": "퍼블릭 클라우드(2012년 9월부터 운영): 고객이 물리적 서버 없이 온라인 웹페이지에서 소프트웨어를 설치하고 운영하는 서비스"
+  }
+ ],
+ "customers": {
+  "en": "IX customers include ISPs such as LG HelloVision, Dlive and Hyundai HCN, content providers such as Naver and Kakao, and cloud providers such as Amazon, Microsoft, Google, IBM and Alibaba. The report names AWS, Microsoft, IBM and Naver as major cloud provider customers and Twitch as a content provider customer. For IDC, the main ISP customers are cable operators (MSO).",
+  "ko": "IX 고객은 LG헬로비전, 딜라이브, 현대HCN 등 ISP, 네이버, 카카오 등 컨텐츠 업체, 아마존, MS, 구글, IBM, 알리바바 등 클라우드 업체로 구성된다. 보고서는 IDC 주요 고객으로 AWS, 마이크로소프트, IBM, 네이버 등 클라우드 업체와 트위치 등 컨텐츠 업체를 꼽았다. IDC의 주요 ISP 고객은 종합유선방송사(MSO)로 구성된다고 설명했다."
+ },
+ "competition": {
+  "en": "The report says domestic data center providers fall into three groups: the three mobile carriers, large SI affiliates of conglomerates, and small to mid-sized IDC firms such as KINX. It says carrier data centers run around their own networks, which makes it hard for customers to freely use other network lines. The report gives no market share or rank figure.",
+  "ko": "보고서는 국내 데이터센터 사업자를 이동통신 3사, 대기업 SI 계열사, 케이아이엔엑스 같은 중소 규모 IDC 기업으로 구분했다. 통신사 데이터센터는 자사 네트워크를 중심으로 운영되어 고객이 원하는 네트워크 회선을 자유롭게 쓰기 어렵다고 설명했다. 시장점유율이나 순위는 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded in June by 16 small domestic ISPs to link traffic and connect internet lines.",
+   "ko": "6월 국내 중소 ISP 16개사의 트래픽 연동과 인터넷 회선 접속을 위해 설립되었다."
+  },
+  {
+   "year": "2011",
+   "en": "Listed on the KOSDAQ market.",
+   "ko": "코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2012",
+   "en": "Began operating a public cloud service in September.",
+   "ko": "9월부터 퍼블릭 클라우드 서비스를 운영하기 시작했다."
+  },
+  {
+   "year": "2020",
+   "en": "Started construction of the Gwacheon data center. Site purchase and completion costs are about KRW 160bn (1,600억원).",
+   "ko": "과천 데이터센터 착공을 시작했다. 부지 매입과 준공 등에 투입되는 비용은 약 1,600억원 규모이다."
+  },
+  {
+   "year": "2024",
+   "en": "Gwacheon data center completion targeted for 1H24, according to the report.",
+   "ko": "보고서에 따르면 과천 데이터센터 완공을 2024년 상반기(1H24)로 목표하고 있다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects IDC demand and sales growth to continue, citing AI-driven needs for cloud and data center infrastructure. It forecasts 2023 revenue of 1,235억원 (YoY 11.3%) and operating profit of 292억원.",
+   "ko": "보고서는 AI 적용 확대에 따른 클라우드와 데이터센터 인프라 수요로 IDC 수요와 매출 성장이 이어질 것으로 전망했다. 2023년 매출액은 1,235억원(전년 대비 11.3%), 영업이익은 292억원으로 예상했다."
+  },
+  {
+   "en": "The report says the Gwacheon data center is expected to hold 2,000 to 2,500 racks and draw about 10,000kw or more of power, roughly 3 times current power use.",
+   "ko": "보고서는 과천 데이터센터가 2,000~2,500개 랙을 운영하고 사용 전력량은 약 1만kw 이상으로 현재 전력량의 3배 수준일 것으로 예상했다."
+  },
+  {
+   "en": "The report expects initial occupancy at Gwacheon to exceed the original 30% target, and says full operation could raise KINX's earnings to more than twice current levels.",
+   "ko": "보고서는 과천 데이터센터의 초기 고객 입주율이 기존 목표치인 30%를 웃돌 것으로 예상했고, 풀 가동 시 실적 규모가 현재의 2배 이상으로 늘 수 있다고 봤다."
+  },
+  {
+   "en": "The company owns one data center, Dogok, which is at full capacity, and leases space in other Seoul metropolitan area data centers, where expanding space quickly on customer request has been difficult.",
+   "ko": "회사가 직접 소유한 데이터센터는 도곡 센터 1개이며 도곡 센터는 Full Capa 상태이다. 나머지는 타업체 데이터센터 공간을 임대해 쓰고 있어 고객 요청에 따라 공간을 탄력적으로 넓히기 어려웠다고 보고서는 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report's view of higher earnings depends on the Gwacheon data center being completed around 1H24 and then running at full capacity.",
+   "ko": "보고서의 실적 확대 전망은 과천 데이터센터가 1H24경 완공된 뒤 풀 가동되는 것을 전제로 한다."
+  }
+ ],
+ "governance": {
+  "en": "Internet services company Gabia is the largest shareholder with a 36.3% stake. The report lists Gabia and five others as major shareholders with 40.27% in total. KINX holds a 48.5% stake in its consolidated subsidiary SP Soft, which provides CDN services and acts as a Microsoft distributor.",
+  "ko": "인터넷 서비스 업체 가비아가 지분 36.3%를 보유한 최대주주이다. 보고서는 가비아 외 5인의 주요주주 지분을 합계 40.27%로 제시했다. 케이아이엔엑스는 종속 기업 에스피소프트(CDN 서비스 및 MS 총판)의 지분 48.5%를 보유하고 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "65285",
+  "date": "2023-05-26",
+  "title": "변함없는 IDC 사업 성장성",
+  "page": "https://m.stock.naver.com/research/company/65285"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

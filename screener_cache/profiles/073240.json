@@ -1,0 +1,66 @@
+{
+ "tagline": {
+  "en": "Tire maker selling replacement and OE tires worldwide from 8 plants in four countries",
+  "ko": "8개 생산공장을 기반으로 교체용과 신차용 타이어를 전 세계에 판매하는 타이어 제조기업이다."
+ },
+ "overview": {
+  "en": [
+   "Kumho Tire manufactures and sells tires. Its eight production plants are in Korea (Gwangju, Gokseong, Pyeongtaek), China (Nanjing, Tianjin, Changchun), the United States and Vietnam. Overseas sales are handled by 11 overseas subsidiaries and 13 overseas branches and offices. R&D centers are operated in Korea, China, the United States and Germany, described in the source as five regional R&D centers.",
+   "Revenue comes from replacement tires and original equipment (OE) tires. Domestically, replacement tires are sold to consumers through dealers including the 타이어프로 and KTS networks, and OE tires are supplied to Korean automakers and affiliates. Exports are sold through overseas subsidiaries and trading partners, and OE tires are supplied to overseas automakers. FY2025 revenue was KRW 4,701,282 million (KRW 4,701.3bn) in total, of which tires accounted for KRW 4,694,461 million and non-tire products for KRW 6,821 million.",
+   "Payment terms differ by channel. For automakers, the source gives 70% cash and 30% bills. For replacement tire dealers, it gives 97% cash and 3% bills. For exports, it gives 15% L/C, 15% T/T and 70% D/A. The source states that there were no long-term supply contracts with a material effect on the financial statements as of 2025."
+  ],
+  "ko": [
+   "금호타이어는 타이어를 제조하고 판매하는 기업이다. 생산공장은 한국의 광주, 곡성, 평택, 중국의 남경, 천진, 장춘, 미국, 베트남 등 총 8개이다. 해외 판매는 11개 해외법인과 13개 해외지사 및 사무소가 담당하며, 연구개발은 한국, 중국, 미국, 독일 등 5개 지역의 R&D센터에서 수행한다.",
+   "매출은 교체용 타이어와 신차용(OE) 타이어 판매에서 발생한다. 국내 교체용 타이어는 타이어프로, KTS 등 대리점을 통해 소비자에게 판매되며, 신차용 타이어는 국내 완성차 업체 및 관계회사에 공급된다. 수출은 해외 판매법인과 거래선을 통한 판매와 해외 자동차 회사에 대한 신차용 타이어 공급으로 이루어진다. 2025년 매출은 합계 4,701,282백만원이었으며, 이 중 타이어가 4,694,461백만원, 비타이어가 6,821백만원이었다.",
+   "판매대금 회수 조건은 판매처에 따라 다르다. 완성차 회사에 대해서는 현금 70%, 어음 30%, 교체시장 대리점에 대해서는 현금 97%, 어음 3%로 회수된다. 수출은 L/C 15%, T/T 15%, D/A 70% 비율로 이루어진다. 보고서는 2025년 현재 재무제표에 중요한 영향을 미치는 장기공급계약 수주거래가 없다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (23rd term)",
+   "ko": "2025년 매출(제23기)"
+  },
+  "items": [
+   {
+    "en": "Tires",
+    "ko": "타이어",
+    "pct": 99.9
+   },
+   {
+    "en": "Non-tire products",
+    "ko": "비타이어",
+    "pct": 0.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Vehicle tires sold under the Kumho and Marshal brands, fitted to automobiles",
+   "ko": "Kumho, Marshal 상표로 판매되는 자동차 취부용 타이어이다."
+  },
+  {
+   "en": "Non-tire products (ATB, CMB and others), with uses not described in the source",
+   "ko": "ATB, CMB 등 비타이어 제품이며, 구체적 용도는 원문에 명시되지 않았다."
+  },
+  {
+   "en": "Weighted average tire price of 80,802 won per unit in 2025, compared with 74,897 won in 2024 and 72,634 won in 2023. The source cites selling prices, exchange rates and product mix as causes of change.",
+   "ko": "타이어 가중 평균 가격은 2025년 80,802원/본으로, 2024년 74,897원/본, 2023년 72,634원/본과 비교된다. 원문은 판매 가격, 환율 변동, 제품 구성 변경을 가격 변동 원인으로 제시했다."
+  }
+ ],
+ "customers": {
+  "en": "The source names Hyundai Motor, Kia, the Volkswagen Group (Volkswagen and Audi) and Mercedes-Benz as major customers in 2025. Replacement tires are sold to consumers through dealers, and OE tires go to domestic automakers and affiliates and to overseas automakers.",
+  "ko": "원문은 2025년 주요 매출처로 현대자동차, 기아, 폭스바겐 그룹(폭스바겐, 아우디), 메르세데스 벤츠를 들었다. 교체용 타이어는 대리점을 통해 소비자에게 판매되며, 신차용 타이어는 국내외 완성차 업체에 공급된다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260317000836",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

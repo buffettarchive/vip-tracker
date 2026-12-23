@@ -1,0 +1,172 @@
+{
+ "tagline": {
+  "en": "Maker of optical inspection and repair equipment for semiconductor substrates, sold to order",
+  "ko": "반도체 기판 광학검사 및 수리 장비를 주문 생산 방식으로 판매하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Gigavis makes automated optical inspection (AOI) and automated optical repair (AOR) equipment for semiconductor substrates. The equipment finds defects with optics and repairs them with laser processing to raise yield. The company sells this as a Total Solution covering defect detection, repair and defect data management, and the source describes its customers as global Top-tier substrate makers.",
+   "Revenue comes from product sales of AOI, VRS, AOR, FA automation lines and software, plus after-sales service and a small amount of rental income. Equipment is built to customer order. The company says sales and service are direct, except in Greater China, where it works with local agencies. In 1H26, overseas sales made up a large part of revenue, with Japan (KRW 9.6bn) and the headquarters country (KRW 9.5bn) the largest regions, followed by Taiwan (KRW 5.4bn).",
+   "The source says Gigavis holds a very high market share in FC-BGA, the highest-spec substrate segment that only firms with strict quality control can enter, but it does not give a numeric share. Prismark puts the global FC-BGA market at about USD 6.4bn in 2024 and expects about USD 9.9bn by 2029, a growth rate of about 9.3% a year. These are the source's figures and forecast."
+  ],
+  "ko": [
+   "기가비스는 반도체 기판용 자동광학검사기(AOI)와 자동광학수리기(AOR)를 제작한다. 광학기술로 기판의 결함을 찾고 레이저 가공으로 불량을 수리하여 수율을 높이는 장비이다. 결함 검출, 불량 수리, 결함 데이터 관리를 묶은 Total Solution 형태로 판매하며, 자료는 고객을 글로벌 Top-tier 반도체 기판 제조사로 설명한다.",
+   "매출은 AOI, VRS, AOR, FA 자동화설비, 소프트웨어의 제품 매출과 사후 서비스(AS) 용역 매출, 소액의 임대료 매출로 구성된다. 장비는 고객 주문에 따라 제작된다. 회사는 중화권을 제외하면 설비 판매와 서비스를 직거래로 수행하고, 중화권에서는 현지 에이전시와 협력한다고 밝혔다. 2026년 반기에는 일본 96억원, 본사 소재지 국가 95억원, 대만 54억원 순으로 해외 매출 비중이 컸다.",
+   "자료는 기가비스가 최고 사양 기판인 FC-BGA 분야에서 매우 높은 시장 점유율을 보유한다고 밝혔으나 구체적인 점유율 수치는 제시하지 않았다. 시장조사기관 Prismark에 따르면 글로벌 FC-BGA 시장규모는 2024년 약 64억 달러이며, 2024년부터 2029년까지 연평균 약 9.3% 성장해 2029년 약 99억 달러에 이를 것으로 예상된다. 이는 자료의 수치와 전망이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 consolidated revenue by item",
+   "ko": "2026년 반기 연결 매출 품목별 비중"
+  },
+  "items": [
+   {
+    "en": "AOI (automated optical inspection)",
+    "ko": "AOI",
+    "pct": 49.44
+   },
+   {
+    "en": "FA (in-line automation equipment)",
+    "ko": "FA",
+    "pct": 16.68
+   },
+   {
+    "en": "Services (after-sales service)",
+    "ko": "용역(AS)",
+    "pct": 14.73
+   },
+   {
+    "en": "AOR (automated optical repair)",
+    "ko": "AOR",
+    "pct": 10.49
+   },
+   {
+    "en": "Software",
+    "ko": "SOFTWARE",
+    "pct": 4.56
+   },
+   {
+    "en": "VRS",
+    "ko": "VRS",
+    "pct": 3.58
+   },
+   {
+    "en": "Rental income",
+    "ko": "임대료",
+    "pct": 0.52
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "AOI (automated optical inspection) equipment for finding defects on semiconductor substrates, including InSmart Nano 2/2 and WLP/PLP RDL AOI models",
+   "ko": "반도체 기판의 결함을 광학으로 찾는 AOI 검사장비이며 InSmart Nano 2/2, WLP/PLP RDL AOI 등의 모델이 있다"
+  },
+  {
+   "en": "AOR (automated optical repair) equipment that repairs defects with laser processing, including the SSR-V model",
+   "ko": "레이저 가공으로 불량을 수리하는 AOR 장비이며 SSR-V 모델이 있다"
+  },
+  {
+   "en": "VRS, a separate inspection unit in the company's product range",
+   "ko": "제품 체계에 포함된 단독 설비 VRS이다"
+  },
+  {
+   "en": "FA in-line automation systems such as Loader/Unloader and roll-to-roll lines that link the inspection and repair equipment",
+   "ko": "검사 및 수리 설비를 연결하는 In-Line 자동화 설비인 FA이며 Roll to Roll, Loader/Unloader 등이 있다"
+  },
+  {
+   "en": "Software for operating the equipment, including GVIS CAM, VMS, DTS and GiDC, where GiDC automatically classifies defect types from AOI results",
+   "ko": "설비 운용 소프트웨어인 GVIS CAM, VMS, DTS, GiDC이며 GiDC는 AOI 검사 결과의 불량 유형을 자동 분류한다"
+  },
+  {
+   "en": "After-sales service (AS) for products already sold",
+   "ko": "판매 완료 제품에 대한 사후 서비스(AS) 용역이다"
+  }
+ ],
+ "customers": {
+  "en": "The source describes customers as global Top-tier semiconductor substrate makers, and says the company also targets semiconductor manufacturers and OSATs (outsourced semiconductor assembly and test firms) in new businesses such as WLP, PLP and Glass substrates. The source says demand from NVIDIA, AMD and Qualcomm has increased, but it does not name them as customers. 1H26 revenue by region was Japan KRW 9.6bn, headquarters country KRW 9.5bn, Taiwan KRW 5.4bn, Singapore KRW 2.6bn and other foreign countries KRW 1.2bn.",
+  "ko": "자료는 고객을 글로벌 Top-tier 반도체 기판 제조사로 설명하며, WLP, PLP, Glass 기판 등 신규 사업에서는 반도체 제조사와 OSAT(반도체 후공정 외주업체)를 대상으로 영업한다고 밝혔다. 자료는 NVIDIA, AMD, Qualcomm의 수요가 늘고 있다고 밝혔으나 이들을 고객으로 명시하지는 않았다. 2026년 반기 지역별 매출은 일본 96억원, 본사 소재지 국가 95억원, 대만 54억원, 싱가포르 26억원, 그 밖의 외국 12억원이다."
+ },
+ "competition": {
+  "en": "The source says Gigavis holds a very high market share in FC-BGA inspection and repair, but gives no numeric share or rank. Named peers in the source are INTEKPLUS, Koh Young and PEMTRON, which the source uses as its valuation peer group. The source does not compare market share with these peers.",
+  "ko": "자료는 기가비스가 FC-BGA 검사 및 수리 분야에서 매우 높은 시장 점유율을 보유한다고 밝혔으나 점유율 수치나 순위는 제시하지 않았다. 자료에 언급된 피어그룹은 인텍플러스, 고영, 펨트론이며, 자료는 이를 밸류에이션 비교 대상으로 사용했다. 점유율은 피어와 직접 비교되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2004",
+   "en": "Founded on 18 February 2004.",
+   "ko": "2004년 2월 18일 설립되었다."
+  },
+  {
+   "year": "2021",
+   "en": "Opened a Taiwan office in April and launched the InSmart Extreme HS AOI in August.",
+   "ko": "4월 대만사무소를 설립하고 8월 InSmart Extreme HS(AOI)를 출시했다."
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ in May and opened a China office in June. Launched InSmart Nano 2/2 AOI in December.",
+   "ko": "5월 코스닥에 상장하고 6월 중국사무소를 설립했다. 12월 InSmart Nano 2/2(AOI)를 출시했다."
+  },
+  {
+   "year": "2024",
+   "en": "Launched WLP RDL AOI in March, Via Hole AOI in July.",
+   "ko": "3월 WLP RDL(AOI), 7월 Via Hole(AOI)을 출시했다."
+  },
+  {
+   "year": "2025",
+   "en": "Launched PLP RDL AOI in January and SSR-V AOR in June.",
+   "ko": "1월 PLP RDL(AOI), 6월 SSR-V(AOR)를 출시했다."
+  },
+  {
+   "year": "2025",
+   "en": "Established Singapore and Vietnam subsidiaries in August.",
+   "ko": "8월 싱가포르 법인과 베트남 법인을 설립했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says 1H26 consolidated revenue rose 109.6% to KRW 28.3bn, operating profit reached KRW 5.6bn (KRW 0.1bn a year earlier), and net income attributable to controlling shareholders was KRW 6.6bn, up 502.3%.",
+   "ko": "자료에 따르면 2026년 반기 연결 매출은 전년 동기 대비 109.6% 증가한 283억원, 영업이익은 56억원(전년 동기 1억원), 지배주주순이익은 전년 동기 대비 502.3% 증가한 66억원이다."
+  },
+  {
+   "en": "The report cites 1H26 orders of KRW 76.122bn and an order backlog of KRW 65.266bn for semiconductor substrate inspection and repair equipment.",
+   "ko": "자료는 2026년 반기 반도체 기판 검사 및 수리장비의 당기수주가 76,122백만원, 수주잔고가 65,266백만원이라고 밝혔다."
+  },
+  {
+   "en": "The report attributes rising demand for equipment to AI-driven growth in server and HPC chips, and says demand from NVIDIA, AMD and Qualcomm is increasing.",
+   "ko": "자료는 AI 확산에 따른 서버 및 HPC 등 고성능 반도체 수요 증가가 장비 수요를 높인다고 보았다."
+  },
+  {
+   "en": "The report says the new businesses in WLP, PLP and Glass substrate inspection are still at the technology verification stage, so their results need to be confirmed.",
+   "ko": "자료는 WLP, PLP, Glass 기판 등 신규 사업이 아직 기술 검증 단계에 있어 검증 결과의 확인이 필요하다고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Demand follows the semiconductor cycle, and equipment is built to customer order, which makes demand hard to forecast. The report cites the 2023 to 2024 FC-BGA oversupply, when many makers deferred or cut new capacity investment.",
+   "ko": "수요는 반도체 경기 변동의 영향을 직접 받고 고객 주문에 따라 제작되어 수요 예측이 어렵다. 자료는 2023~2024년 FC-BGA 공급 과잉으로 상당수 업체가 신규 설비 투자를 연기하거나 축소한 사례를 언급했다."
+  },
+  {
+   "en": "The report flags possible strain on raw material supply from customer overbuying and sharp price rises for some items.",
+   "ko": "자료는 수요처의 과매수와 일부 품목의 가격 급등에 따라 원재료 수급 부담이 생길 수 있다고 언급했다."
+  },
+  {
+   "en": "New businesses in WLP, PLP and Glass substrates are still under technology verification, so their outcome is not yet confirmed.",
+   "ko": "WLP, PLP, Glass 기판 등 신규 사업은 아직 기술 검증 중이어서 성과가 확정되지 않았다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder Kim Jong-jun held 17.78% (2,253,742 common shares) as of 30 June 2026. He is a former CEO and now honorary chairman, and the source says the largest shareholder has not changed since the company was founded. Related parties, including CEO Kang Hae-chul (13.85%) and registered director Oh Je-hwan (12.29%), together fell from 60.89% at the start of the period to 47.91% at period end. The company holds no treasury shares, and all 12,675,758 issued shares are treated as tradable. Dividends per share (DPS) were KRW 800 in both 2024 and 2025, and the company disclosed a cash or in-kind dividend decision on 6 February 2026.",
+  "ko": "최대주주 김종준은 2026년 6월 30일 기준 보통주 2,253,742주(지분율 17.78%)를 보유한다. 김종준은 기가비스의 전 대표이사이며 현재 명예회장이고, 자료는 설립일 이후 최대주주 변경 내역이 없다고 밝혔다. 대표이사 강해철(13.85%)과 사내이사 오제환(12.29%) 등 특수관계인의 합계 지분율은 기초 60.89%에서 기말 47.91%로 감소했다. 자기주식은 보유하지 않으며 발행주식 총수 12,675,758주 전량이 유통주식이다. 주당배당금(DPS)은 2024년과 2025년 모두 800원이었고, 2026년 2월 6일 현금, 현물배당 결정이 공시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96112",
+  "date": "2026-09-14",
+  "title": "[AI] 반도체 기판 광학 검사·수리 장비 전문기업",
+  "page": "https://m.stock.naver.com/research/company/96112"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}
