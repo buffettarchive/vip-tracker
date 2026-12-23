@@ -292,10 +292,16 @@ def main():
         if state["failed"].get(f"dart:{t}", 0) >= 2:
             continue
         jobs.append((1, cur.get("checked") or "", t, "dart", c, v))
-    # 리포트 작업은 최신 리포트부터
-    kj = sorted([j for j in jobs if j[0] == 0], key=lambda j: j[1], reverse=True)
+    # 시가총액이 큰 종목부터 (해외 검색 유입이 대형주 이름 검색에서 나옴). 같은 크기면 리포트가 사업보고서보다 먼저
+    kj = [j for j in jobs if j[0] == 0]
     dj = [j for j in jobs if j[0] == 1]
-    jobs = kj + dj
+    try:
+        scr = load("docs/screener.json", {})
+        mi = scr["meta"]["fields"].index("mcap")
+        MC = {x[0]: x[mi] or 0 for x in scr["rows"]}
+    except Exception:
+        MC = {}
+    jobs = sorted(kj + dj, key=lambda j: (-(MC.get(j[2]) or 0), j[0]))
     log(f"작성 대기: 리포트 {len(kj)}종목, 사업보고서 {len(dj)}종목, 이번 실행 최대 {MAX_NEW}")
     done, tin, tout = 0, 0, 0
     for _, _, t, kind, a, b in jobs:

@@ -8,6 +8,10 @@ on:
       ir_max:
         description: 이번 실행에서 새로 작성할 최대 종목 수
         default: "400"
+      profiles_only:
+        description: 기업 프로필 단계만 실행 (지배구조, 재무제표 건너뜀)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,17 +32,19 @@ jobs:
           python-version: '3.12'
       - run: pip install requests && sudo apt-get install -y -qq poppler-utils >/dev/null
       - name: 지배구조
+        if: ${{ !inputs.profiles_only }}
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           GOV_BUDGET: "4000"
         run: python fetch_gov.py
       - name: 전체 재무제표
+        if: ${{ !inputs.profiles_only }}
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           STMT_BUDGET: "7000"
         run: python fetch_stmt.py
       - name: 재무 데이터 검증 (내부 정합성, 네이버 재무 요약과 교차 대조)
-        if: always()
+        if: ${{ always() && !inputs.profiles_only }}
         env:
           XCHECK_MAX: "700"
         run: |
