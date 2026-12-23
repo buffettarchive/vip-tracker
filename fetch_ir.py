@@ -133,13 +133,15 @@ def dart_text(corp):
         return None, ""
     lst = [x for x in (j.get("list") or []) if "기재정정" not in x.get("report_nm", "") or True]
     if not lst:
+        log(f"  {corp} 사업보고서 목록 없음: {j.get('status')} {j.get('message')}")
         return None, ""
     rno = lst[0]["rcept_no"]
     try:
         z = S.get("https://opendart.fss.or.kr/api/document.xml", params={"crtfc_key": DART_KEY, "rcept_no": rno}, timeout=120).content
         zf = zipfile.ZipFile(io.BytesIO(z))
         files = sorted(zf.infolist(), key=lambda i: -i.file_size)
-    except Exception:
+    except Exception as e:
+        log(f"  {corp} {rno} 원문 받기 실패: {e} {z[:160]!r}" if "z" in locals() else f"  {corp} {rno} 원문 받기 실패: {e}")
         return rno, ""
     # 압축 파일 안에 본문과 감사보고서 등 첨부가 함께 있음. 가장 큰 파일이 감사보고서인 회사(현대차, 카카오, KT 등)가 있어
     # 큰 파일부터 차례로 보고 사업 절이 들어 있는 첫 파일을 씀
@@ -152,6 +154,13 @@ def dart_text(corp):
         if len(text) >= 1500:
             return rno, text
         best = max(best, text, key=len)
+    titles = []
+    for info in files[:3]:
+        try:
+            titles += [re.sub(r"<[^>]+>", "", m).strip() for m in re.findall(r"<TITLE[^>]*>.*?</TITLE>", zf.read(info).decode("utf-8", "replace"))][:25]
+        except Exception:
+            pass
+    log(f"  {corp} {rno} 사업 절을 찾지 못함 (파일 {len(files)}개), 제목 예: {' / '.join(titles[:25])[:600]}")
     return rno, best
 
 
