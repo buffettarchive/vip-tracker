@@ -36,3 +36,13 @@
 - Bing Webmaster Tools 등록 완료(피클 대행, 사용자 보고): Google Search Console 가져오기로 소유권 확인. sitemap.xml 처리 성공, 발견 URL 3.8K, 오류 0, 경고 0. URL Inspection 결과 홈은 Indexed, /stock/005930/과 /stock/000660/은 Not discovered. 세 URL 모두 색인 요청(일일 할당 100건 중 3건 사용). 데이터 반영까지 최대 48시간.
 - IndexNow 도입: 키 파일 docs/385e932fa0ca98ff544a1f97549a3e76.txt, 제출 스크립트 ops/indexnow.py, i18n.yml에 단계 추가(종목 페이지 갱신 커밋이 push되면 바뀐 HTML 주소만 제출, 수동 실행 시 indexnow_all로 사이트맵 전체 제출). 첫 전체 제출(3,770건)은 403 SiteVerificationNotCompleted(키 확인 대기). 90분 뒤 재시도 예약.
 - IndexNow 재시도(12/22 17:07 UTC 실행): 사이트맵 전체 3,770건 제출, 응답 200(성공). 이후 종목 페이지 갱신 커밋마다 바뀐 주소만 자동 제출.
+- 해외 실제 이용자(GA4, 12/22 하루): 2명 (Mumbai 12초 direct /stock/005940/, Dubai 0초 direct /stock/234300/ 참여 세션이나 참여 시간 0초). 전일(12/21) 6명, 29초. 제외: Council Bluffs 4, Glenview 4, Osaka 2(모두 비참여 0초), (not set) 1, Kuala Lumpur 1(google/organic, 비참여 3초), Lulea와 Springfield(m.facebook.com 미리보기 봇).
+- 해외 google / organic 실제 이용자(12/22): 0명. 28일(11/25~12/22) 해외 실제 이용자 12명, 그중 google/organic 4명(Berkeley, Seattle, Turku, Wroclaw).
+- 한국(12/22): 3명 (Seoul ig 35초, Busan google/organic 1분 36초 랜딩 /screener.html?t=389020, Bucheon ig 37초).
+- Search Console(12/22 하루, 속보치): 클릭 5, 노출 422, CTR 1.2%, 순위 10.6. 해외 노출 395, 해외 클릭 4(인도, 일본, 말레이시아, 체코). 12/21: 클릭 1, 노출 851, 순위 11.8, 해외 노출 745, 해외 클릭 1(폴란드). 28일(11/28~12/20 확정): 클릭 7, 노출 1.12천.
+- 주목 검색어(12/22): jyp entertainment stock 순위 20.8, sm entertainment stock 25.3, doosan bobcat stock 32.2, sk hynix korea stock 41.5 (회사명 + stock 검색어, 순위 낮음). kosdaq: 060250 클릭 1. /stock/000660/ 노출 16, 순위 37.9.
+- 색인: 생성 1.41천, 미생성 223 (변동 없음).
+- 벤치마크: Finviz MSFT 종목 페이지. title MSFT - Microsoft Corp Stock Price and Quote, meta description은 짧은 고정 문구, canonical은 /stock?t=MSFT, h1 티커 + 회사명, 회사 소개 문단(Microsoft Corp. engages in ...)이 페이지 상단 근처. 시세에는 항상 최신 시각 표시.
+- 발견(데이터 정확성): 화~토 05:20 KST 전체 갱신(full)이 Yahoo에서 1~3일 늦은 일봉을 받아 공개 시세를 되돌림. 12/23 06:23 갱신본 기준일 12/21(전날 17:00엔 12/22), 12/22 07:16 갱신본 기준일 12/18, 12/19 05:58 갱신본 12/17. 다음 price 갱신(09:40 KST)까지 약 4시간, 미국 동부 오후 3시~8시 동안 해외 이용자가 하루 이상 지난 시세를 봄.
+- 한 일: build_screener.py에 전체 갱신의 시세 기준일이 이미 공개된 기준일보다 오래되면 docs/screener.json과 업종 시계열을 덮어쓰지 않는 보호 장치 추가(DART 캐시는 그대로 저장, 다음 price 갱신에서 반영). 토요일 전체 갱신이 막히면 그 DART 변경은 월요일 09:40에 반영됨.
+- 제안(미실행): 1) 종목 페이지 meta description의 Business profile 문구를 실제로 채워진 항목만 나열하도록 수정 2) 회사명 + stock 검색어 대응으로 영문 별칭(JYP Ent., SM Ent. 등)과 한글명을 h2 회사명 줄에 표시하는지 점검, title은 유지 3) screener.html?t= 주소가 검색 결과에 노출되므로 canonical과 noindex 정책 결정.

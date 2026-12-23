@@ -1185,6 +1185,16 @@ def main():
     meta = {"updated": now.isoformat(timespec="minutes"), "fy": fy, "asof": asof, "intraday": intraday,
             "recent": max(cnt, key=cnt.get) if cnt else None, "fx": fx, "count": len(out_rows), "fields": FIELDS}
     os.makedirs("docs", exist_ok=True)
+    # 새벽 전체 갱신 때 Yahoo 일봉이 하루~사흘 늦게 오는 일이 잦아(12/19, 12/22, 12/23 확인) 이미 공개한 시세보다
+    # 오래된 시세로 덮어쓰지 않음. DART 캐시는 위에서 이미 저장했으므로 다음 시세 갱신(price) 때 함께 반영됨
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            old_asof = json.load(f).get("meta", {}).get("asof")
+    except Exception:
+        old_asof = None
+    if not PRICE_ONLY and asof and old_asof and asof < old_asof:
+        log(f"시세 기준일 {asof}이 공개된 {old_asof}보다 오래되어 {OUT}과 업종 시계열을 그대로 둠 (캐시만 갱신)")
+        return
     try:
         group_history(bench.get("Y"))
     except Exception as e:
