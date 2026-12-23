@@ -715,6 +715,12 @@ def boxover(code):
             f' data-boxover-country="South Korea" data-boxover-q="{b[2]}" data-boxover-sym="{b[3]}"')
 
 
+def ceo_txt(names):
+    """chief executive is A / chief executives are A and B"""
+    n = [esc(x) for x in names]
+    return f"chief executive is {n[0]}" if len(n) == 1 else "chief executives are " + ", ".join(n[:-1]) + " and " + n[-1]
+
+
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     t, name, ko = r["t"], r["name"], r["ko"]
     sym = t + (".KS" if r["x"] == "KOSPI" else ".KQ")
@@ -838,9 +844,26 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": ko, "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/"}
     if tagline:
         ld["description"] = tagline
+    legal = re.sub(r"\s+", " ", ((ifo or {}).get("en") or "")).strip()
+    if legal and legal.lower() != name.lower():
+        ld["legalName"] = legal
     prof_block = profile_html(t, name, ko, prof, notes)
-    if not prof_block:
-        prof_block = f'<div class="bp"><p class="prof-empty">A business profile for {esc(name)} is being prepared from its DART filings.</p></div>'
+    if not prof or not (prof.get("overview") or {}).get("en"):
+        # 사업 개요가 아직 없으면 (finviz.com 회사 소개 자리) DART 기업개황과 스크리너 분류에서 확인되는 사실만으로 한 문단
+        bits = [f"{esc(name)} (<span lang=\"ko\">{esc(ko)}</span>) is listed on the {r['x']} market of the Korea Exchange under the ticker {t}."]
+        cls_ = ", ".join(x for x in (r.get("sec"), r.get("ind")) if x)
+        if cls_:
+            bits.append(f"In the koreanstocks screener it is classified under {esc(cls_)}.")
+        if legal and legal.lower() != name.lower():
+            bits.append(f"Its English name in DART filings is {esc(legal)}.")
+        ceos_ = ceo_names((ifo or {}).get("ceo"))
+        if re.fullmatch(r"\d{8}", est):
+            bits.append(f"The company was established on {date_en(est)}" + (f" and its {ceo_txt(ceos_)}." if ceos_ else "."))
+        elif ceos_:
+            bits.append(f"Its {ceo_txt(ceos_)}.")
+        if fye:
+            bits.append(f"Its fiscal year ends in {fye}.")
+        prof_block = f'<div class="bp"><p>{" ".join(bits)}</p></div>' + prof_block
     facts = [("Company", f'{esc(name)} <span lang="ko">{esc(ko)}</span>'), ("Listing", f"{r['x']}: {t}"), ("Industry", esc(", ".join(x for x in (r["sec"], r["ind"]) if x)))]
     ceos = ceo_names((ifo or {}).get("ceo"))
     if ceos:
@@ -853,6 +876,13 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     # Held by: ETFs holding the stock, largest weight first (finviz.com shows ETFs here)
     hb = (HELDBY.get("by") or {}).get(t) or []
     hold_tk = "".join(f'<span class="tkh"{boxover(e)}><a class="tk" href="/stock/{e}/">{e}</a></span>' if e in BOX else f'<a class="tk" href="/stock/{e}/" title="{esc((HELDBY["etfs"].get(e) or [""])[0])}: {w:.2f}%">{e}</a>' for e, w in hb[:8])
+    has = [("business profile", bool(prof and (prof.get("overview") or {}).get("en"))),
+           ("revenue mix", bool((prof and (prof.get("segments") or {}).get("items")) or data.get("dseg") or data.get("dreg"))),
+           ("ownership and governance", bool(g.get("holders"))), ("financial statements from DART", bool(sd)),
+           ("analyst targets", bool(cs.get("hist"))), ("insider trading", bool(ins))]
+    have = [k for k, v in has if v]
+    desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart" + (", " + ", ".join(have[:-1]) + (" and " if len(have) > 1 else "") + have[-1] if have else "") +
+            " in English." + (" " + esc(tagline) + "." if tagline else ""))
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
 <link rel="canonical" href="{SITE}/stock/{t}/" />

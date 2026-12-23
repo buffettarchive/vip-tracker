@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+# Screener result addresses (?t=, ?f=, ?v= ...) are filtered views of the same page, as on finviz.com (Disallow: /screener?*)
+Disallow: /screener.html?
+Disallow: /ko/screener.html?
+Disallow: /etf.html?
+Disallow: /ko/etf.html?
 
 Sitemap: https://koreanstocks.net/sitemap.xml
