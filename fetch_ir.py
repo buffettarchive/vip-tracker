@@ -135,16 +135,26 @@ def dart_text(corp):
     if not lst:
         log(f"  {corp} 사업보고서 목록 없음: {j.get('status')} {j.get('message')}")
         return None, ""
-    rno = lst[0]["rcept_no"]
+    # 가장 최근 보고서부터: 정정 보고서는 감사보고서만 들어 있거나(014 파일 없음 포함) 본문이 없을 수 있어 다음 보고서로 넘어감
+    last = (None, "")
+    for item in lst[:5]:
+        rno, text = doc_sections(corp, item["rcept_no"])
+        if len(text) >= 1500:
+            return rno, text
+        if len(text) > len(last[1]) or last[0] is None:
+            last = (rno, text)
+    return last
+
+
+def doc_sections(corp, rno):
     try:
         z = S.get("https://opendart.fss.or.kr/api/document.xml", params={"crtfc_key": DART_KEY, "rcept_no": rno}, timeout=120).content
         zf = zipfile.ZipFile(io.BytesIO(z))
         files = sorted(zf.infolist(), key=lambda i: -i.file_size)
     except Exception as e:
-        log(f"  {corp} {rno} 원문 받기 실패: {e} {z[:160]!r}" if "z" in locals() else f"  {corp} {rno} 원문 받기 실패: {e}")
+        log(f"  {corp} {rno} 원문 받기 실패: {e} {z[:120]!r}" if "z" in locals() else f"  {corp} {rno} 원문 받기 실패: {e}")
         return rno, ""
-    # 압축 파일 안에 본문과 감사보고서 등 첨부가 함께 있음. 가장 큰 파일이 감사보고서인 회사(현대차, 카카오, KT 등)가 있어
-    # 큰 파일부터 차례로 보고 사업 절이 들어 있는 첫 파일을 씀
+    # 압축 파일 안에 본문과 감사보고서 등 첨부가 함께 있어 큰 파일부터 차례로 보고 사업 절이 들어 있는 첫 파일을 씀
     best = ""
     for info in files:
         try:
@@ -154,13 +164,7 @@ def dart_text(corp):
         if len(text) >= 1500:
             return rno, text
         best = max(best, text, key=len)
-    titles = []
-    for info in files[:3]:
-        try:
-            titles += [re.sub(r"<[^>]+>", "", m).strip() for m in re.findall(r"<TITLE[^>]*>.*?</TITLE>", zf.read(info).decode("utf-8", "replace"))][:25]
-        except Exception:
-            pass
-    log(f"  {corp} {rno} 사업 절을 찾지 못함 (파일 {len(files)}개), 제목 예: {' / '.join(titles[:25])[:600]}")
+    log(f"  {corp} {rno} 사업 절을 찾지 못함 (파일 {len(files)}개)")
     return rno, best
 
 
@@ -171,7 +175,9 @@ def sections(x):
     for p in parts:
         if p.startswith("<TITLE"):
             title = re.sub(r"<[^>]+>", "", p).strip()
-            take = any(title.replace(" ", "").startswith(s.replace(" ", "")) for s in SECTIONS)
+            # 겸업 회사는 1. (제조서비스업)사업의 개요, 1. (금융업)사업의 개요처럼 업종이 괄호로 붙음
+            key = re.sub(r"\([^)]*\)", "", title).replace(" ", "")
+            take = any(key.startswith(s.replace(" ", "")) for s in SECTIONS)
             if take:
                 out.append("\n## " + title + "\n")
             continue
