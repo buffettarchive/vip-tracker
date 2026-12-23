@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T10:29+09:00",
+  "updated_at": "2026-12-23T11:19+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261223000107",
+  "last_seen": "20261223000145",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -64,6 +64,25 @@
     "20261223000107"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261223000145",
+      "rcept_dt": "2026-12-23",
+      "corp_name": "NEW",
+      "stock_code": "160550",
+      "market": "KOSDAQ",
+      "corp_code": "00974927",
+      "repror": "김우택",
+      "ofcps": "회장",
+      "rgist": "등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "379,101",
+      "total_cnt": "10,709,904",
+      "irds_rate": "1.36",
+      "hold_rate": "38.38",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261223000145&dcm_no=11718500",
+      "dcm_no": "11718500"
+    },
     {
       "rcept_no": "20261223000093",
       "rcept_dt": "2026-12-23",
