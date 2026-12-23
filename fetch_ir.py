@@ -191,7 +191,7 @@ Return one JSON object and nothing else, with exactly these keys:
 
 
 def ask(source_label, name, text):
-    body = {"model": MODEL, "max_tokens": 6000, "system": SYSTEM,
+    body = {"model": MODEL, "max_tokens": 16000, "system": SYSTEM,
             "messages": [{"role": "user", "content": f"COMPANY: {name}\nSOURCE: {source_label}\n\nSOURCE TEXT:\n{text}"}]}
     for i in range(4):
         try:
@@ -205,9 +205,11 @@ def ask(source_label, name, text):
             log("API", r.status_code, r.text[:300]); return None, None
         j = r.json()
         out = "".join(c.get("text", "") for c in j.get("content", []) if c.get("type") == "text")
+        if j.get("stop_reason") == "max_tokens":
+            log("  응답이 길이 한도에서 잘림", j.get("usage"))
         m = re.search(r"\{.*\}", out, re.S)
         if not m:
-            continue
+            log("  응답에 JSON 없음"); continue
         try:
             return json.loads(m.group(0)), j.get("usage")
         except Exception:
@@ -304,9 +306,8 @@ def main():
     jobs = sorted(kj + dj, key=lambda j: (-(MC.get(j[2]) or 0), j[0]))
     log(f"작성 대기: 리포트 {len(kj)}종목, 사업보고서 {len(dj)}종목, 이번 실행 최대 {MAX_NEW}")
     done, tin, tout = 0, 0, 0
-    for _, _, t, kind, a, b in jobs:
-        if done >= MAX_NEW:
-            break
+    def work(job):
+        _, _, t, kind, a, b = job
         if kind == "kirs":
             rid, r = a, b
             url = kirs_pdf(rid, r.get("url"))
@@ -318,22 +319,43 @@ def main():
             rno, text = dart_text(c)
             cur = load(f"{PROF}/{t}.json", {})
             if rno and cur.get("source", {}).get("rcept_no") == rno:
-                cur["source"]["checked"] = TODAY.isoformat(); save(f"{PROF}/{t}.json", cur, pretty=True); continue
+                cur["source"]["checked"] = TODAY.isoformat(); save(f"{PROF}/{t}.json", cur, pretty=True); return "same"
             src = {"type": "dart", "rcept_no": rno, "checked": TODAY.isoformat(), "label": "DART annual business report, business overview, products and sales sections"}
             name = f"{v.get('ko')} ({v.get('en')})"
-        res = write_profile(t, name, src, text)
-        key = f"{kind}:{a if kind == 'kirs' else t}"
-        if isinstance(res, dict) or res is None:
-            done += 1
-            if isinstance(res, dict):
-                tin += res.get("input_tokens", 0); tout += res.get("output_tokens", 0)
-            state["failed"].pop(key, None)
-            log(f"  {t} {kind} 작성 ({done})")
-        else:
-            state["failed"][key] = state["failed"].get(key, 0) + 1
-            log(f"  {t} {kind} 실패: {res}")
-        if done % 10 == 0:
-            save(f"{CACHE}/ir_state.json", state)
+        return write_profile(t, name, src, text)
+    # 4개씩 동시에 (사업보고서 내려받기와 API 응답 대기가 대부분이라 순서대로 하면 한 종목에 약 2분)
+    from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+    it, live = iter(jobs), {}
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("IR_WORKERS", "4"))) as ex:
+        while True:
+            while len(live) < ex._max_workers and done + len(live) < MAX_NEW:
+                job = next(it, None)
+                if job is None:
+                    break
+                live[ex.submit(work, job)] = job
+            if not live:
+                break
+            fin, _ = wait(list(live), return_when=FIRST_COMPLETED)
+            for f in fin:
+                _, _, t, kind, a, b = live.pop(f)
+                try:
+                    res = f.result()
+                except Exception as e:
+                    res = f"error {e}"
+                if res == "same":
+                    continue
+                key = f"{kind}:{a if kind == 'kirs' else t}"
+                if isinstance(res, dict) or res is None:
+                    done += 1
+                    if isinstance(res, dict):
+                        tin += res.get("input_tokens", 0); tout += res.get("output_tokens", 0)
+                    state["failed"].pop(key, None)
+                    log(f"  {t} {kind} 작성 ({done})")
+                else:
+                    state["failed"][key] = state["failed"].get(key, 0) + 1
+                    log(f"  {t} {kind} 실패: {res}")
+                if done % 10 == 0:
+                    save(f"{CACHE}/ir_state.json", state)
     save(f"{CACHE}/ir_state.json", state)
     log(f"작성 {done}종목, 입력 {tin:,} 토큰, 출력 {tout:,} 토큰")
 
