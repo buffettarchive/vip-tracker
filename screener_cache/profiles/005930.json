@@ -1,0 +1,58 @@
+{
+ "tagline": {
+  "en": "Maker of TVs, smartphones, memory chips, OLED panels and Harman car electronics",
+  "ko": "TV, 스마트폰, 메모리 반도체, OLED 패널과 Harman 전장 제품을 생산 및 판매하는 전자 기업"
+ },
+ "overview": {
+  "en": [
+   "Samsung Electronics is a global electronics group made up of the parent company and 308 subsidiaries. Of these, 34 are in Korea, including Samsung Display, Samsung Electronics Sales and Samsung Electronics Service. The other 274 are unlisted overseas subsidiaries that handle production, sales and research across the Americas, Europe and CIS, the Middle East and Africa, Asia and China.",
+   "The business has two main parts, set products and components. The DX division makes and sells TVs, monitors, refrigerators, washing machines, air conditioners, smartphones, network systems and PCs. The DS division makes and sells DRAM, NAND Flash and mobile AP chips. SDC makes OLED panels, mainly for smartphones, and Harman makes digital cockpits, car audio and portable and soundbar speakers. In Korea, products are sold through exclusive dealers, retailers, distributors and telecom carriers, and through direct B2B and online sales. Overseas, sales run through sales subsidiaries, dealers, retailers and distributors, along with direct B2B and online sales.",
+   "FY2025 revenue was KRW 333.61tn, up 10.9% from the prior year. By segment, DX accounted for 56.3%, DS for 39.0%, SDC for 8.9% and Harman for 4.7% of total revenue, with inter-segment eliminations at minus 8.9%. The filing gives an average memory selling price increase of about 14% in 2025, while the average TV selling price fell about 5%. The filing does not state the company's market share or ranking in any of its markets."
+  ],
+  "ko": [
+   "삼성전자는 본사와 308개 종속기업으로 구성된 글로벌 전자 기업이다. 종속기업 중 34개는 국내에 있으며 삼성디스플레이, 삼성전자판매, 삼성전자서비스 등이 포함된다. 나머지 274개는 해외에 있는 비상장 종속기업으로, 미주, 유럽 및 CIS, 중동 및 아프리카, 아시아, 중국에서 생산, 판매, 연구 활동을 담당한다.",
+   "사업은 세트 제품과 부품으로 나뉜다. DX 부문은 TV, 모니터, 냉장고, 세탁기, 에어컨, 스마트폰, 네트워크시스템, PC를 생산 및 판매한다. DS 부문은 DRAM, NAND Flash, 모바일AP를 생산 및 판매한다. SDC는 주로 스마트폰용 OLED 패널을, Harman은 디지털 콕핏, 카오디오, 포터블 및 사운드바 스피커 등을 생산 및 판매한다. 국내에서는 전속 대리점, 유통업체, 통신사업자를 통해 제품이 판매되며 B2B 및 온라인 직접판매도 이루어진다. 해외에서는 판매법인을 통해 딜러, 리테일러, 디스트리뷰터에게 판매되며 B2B 및 온라인 직접판매도 이루어진다.",
+   "FY2025 매출은 333조 6,059억원으로 전년 대비 10.9% 증가했다. 부문별 비중은 DX 부문 56.3%, DS 부문 39.0%, SDC 8.9%, Harman 4.7%이며 부문간 내부거래 제거는 △8.9%이다. 자료에 따르면 2025년 메모리 평균 판매가격은 전년 연간 평균 대비 약 14% 상승했고, TV 평균 판매가격은 약 5% 하락했다. 자료에는 주요 시장에서의 점유율이나 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "TVs, monitors, refrigerators, washing machines, air conditioners, smartphones, network systems and PCs (DX division sets)",
+   "ko": "TV, 모니터, 냉장고, 세탁기, 에어컨, 스마트폰, 네트워크시스템, PC (DX 부문 세트 제품)"
+  },
+  {
+   "en": "DRAM, NAND Flash and mobile AP chips used as components (DS division)",
+   "ko": "부품으로 쓰이는 DRAM, NAND Flash, 모바일AP 반도체 (DS 부문)"
+  },
+  {
+   "en": "OLED panels, mainly for smartphones (SDC)",
+   "ko": "주로 스마트폰에 쓰이는 OLED 패널 (SDC)"
+  },
+  {
+   "en": "Digital cockpits, car audio, and portable and soundbar speakers (Harman)",
+   "ko": "디지털 콕핏, 카오디오, 포터블 및 사운드바 스피커 (Harman)"
+  }
+ ],
+ "customers": {
+  "en": "The filing names Alphabet, Apple, Deutsche Telekom, Hong Kong Techtronics and Supreme Electronics as main customers, listed alphabetically. The top five customers together account for about 15% of total revenue. Sales to telecom carriers SK Telecom, KT and LG Uplus are also listed as a domestic channel.",
+  "ko": "자료는 Alphabet, Apple, Deutsche Telekom, Hong Kong Techtronics, Supreme Electronics를 주요 매출처로 제시하며 알파벳순으로 나열했다. 상위 5대 매출처의 매출 비중은 전체 매출의 약 15%이다. 국내 통신사업자로는 SK텔레콤, KT, LG유플러스가 기재되어 있다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The filing says the total order value and contract end date for the Tesla foundry contract may change with customer demand and project progress.",
+   "ko": "자료에 따르면 Tesla 파운드리 계약의 수주총액과 계약 종료일은 고객사 수요 및 사업 경과에 따라 변동될 수 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260310002820",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}

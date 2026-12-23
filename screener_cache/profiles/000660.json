@@ -1,0 +1,61 @@
+{
+ "tagline": {
+  "en": "Global memory chip maker of DRAM and NAND Flash, also running a foundry business",
+  "ko": "DRAM과 NAND 플래시를 주력으로 하는 글로벌 메모리 반도체 기업이며 파운드리 사업도 병행한다"
+ },
+ "overview": {
+  "en": [
+   "SK hynix is a global semiconductor company headquartered in Icheon, Gyeonggi Province. It operates 4 production sites, 3 R&D subsidiaries, and sales subsidiaries and offices in the United States, China, Singapore, Taiwan and Hong Kong. Its main products are memory chips, mainly DRAM and NAND Flash, and it also runs a foundry business alongside them.",
+   "DRAM is a volatile memory that loses stored data when power is cut, while NAND Flash is a non-volatile memory that keeps data without power. Consolidated revenue was KRW 32.7657tn in FY2023, KRW 66.1930tn in FY2024 and KRW 97.1468tn in FY2025. The report reports all FY2025 revenue under the semiconductor segment, with the product line listed as DRAM, NAND Flash and other items.",
+   "The report describes the 2025 memory market as showing unprecedented growth as AI spread across industries and society. It says DRAM demand rose both for HBM and for general DRAM as AI services moved toward inference, and that NAND demand was led by high-capacity enterprise SSDs needed for AI data centers. These are the report's views on the market, not company forecasts."
+  ],
+  "ko": [
+   "SK하이닉스는 경기도 이천시에 본사를 두고 있는 글로벌 반도체 기업이다. 4개의 생산기지, 3개의 연구개발법인, 미국, 중국, 싱가포르, 대만, 홍콩 등의 판매법인과 사무소를 운영하고 있다. 주력 제품은 DRAM과 NAND 플래시를 중심으로 하는 메모리 반도체이며, 파운드리 사업도 병행하고 있다.",
+   "DRAM은 전원이 끊어지면 정보가 지워지는 휘발성 메모리이고, NAND 플래시는 전원이 끊겨도 정보가 남는 비휘발성 메모리이다. 연결 기준 매출액은 2023년(제76기) 32조 7,657억원, 2024년(제77기) 66조 1,930억원, 2025년(제78기) 97조 1,468억원이다. 2025년 매출은 전부 반도체 부문에 속하며 품목은 DRAM, NAND 플래시 등으로 기재되어 있다.",
+   "보고서는 2025년 메모리 시장이 AI 기술의 산업과 사회 전반 확산에 따라 유례없는 성장을 기록했다고 설명한다. AI 서비스가 추론 중심으로 고도화되면서 HBM 수요와 일반 DRAM 수요가 모두 크게 늘었고, NAND는 AI 데이터센터에 필요한 고용량 기업용 SSD가 수요를 이끌었다고 밝히고 있다. 이는 보고서의 시장 관점이며 회사의 전망치가 아니다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Semiconductor segment (DRAM, NAND Flash and other items)",
+    "ko": "반도체 부문 (DRAM, NAND 플래시 등)",
+    "pct": 100.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "DRAM, a volatile memory chip, used in computing devices. The report also cites HBM demand as part of the DRAM growth in 2025.",
+   "ko": "DRAM은 휘발성 메모리 반도체이며 컴퓨팅 기기에 쓰인다. 보고서는 2025년 DRAM 성장의 일부로 HBM 수요를 함께 언급하였다."
+  },
+  {
+   "en": "NAND Flash, a non-volatile memory chip. The report cites high-capacity enterprise SSDs for AI data centers as the main driver of NAND demand.",
+   "ko": "NAND 플래시는 비휘발성 메모리 반도체이다. 보고서는 AI 데이터센터용 고용량 기업용 SSD를 NAND 수요의 주된 요인으로 꼽았다."
+  },
+  {
+   "en": "Foundry business, run alongside the memory business. The source does not describe its products or revenue.",
+   "ko": "메모리 사업과 병행하여 운영하는 파운드리 사업이다. 보고서에는 제품이나 매출에 대한 설명이 없다."
+  }
+ ],
+ "customers": {
+  "en": "DRAM is supplied to major global mobile and computing electronics companies. NAND Flash goes to a wide range of IT consumer products, including global mobile device and IT product makers and producers of SSDs and memory cards. Sales run through direct sales to end users and through distributors. Domestic sales are settled in cash or promissory notes, and exports use letters of credit, D/A or D/P terms. Volumes and prices are agreed with major customers on a monthly or quarterly basis.",
+  "ko": "DRAM은 세계 주요 모바일 및 컴퓨팅 관련 전자 업체에 공급된다. NAND 플래시는 IT 소비자 제품 전반에 수요처가 분포하여 세계적인 모바일 기기 및 IT 제품 제조업체, SSD와 메모리 카드 생산업체 등을 고객으로 두고 있다. 판매는 실수요자에 대한 직판과 대리점을 통한 거래로 나뉜다. 내수는 현금 또는 어음으로 결제하고, 수출은 신용장 또는 D/A, D/P 거래로 이루어진다. 공급 물량과 가격은 주요 고객사와 월별 또는 분기별로 상호 합의하여 정한다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260317000635",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}
