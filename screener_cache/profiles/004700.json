@@ -1,0 +1,84 @@
+{
+ "tagline": {
+  "en": "Leather fabric maker for car seats and steering wheels, selling mainly to OEM suppliers",
+  "ko": "자동차 시트와 스티어링 휠용 피혁원단을 제조하여 완성차 및 OEM 업체에 판매"
+ },
+ "overview": {
+  "en": [
+   "Chokwang Leather makes leather fabric used in car seats and steering wheels. In the 60th term, leather fabric and car seat cut parts accounted for 96.74% of revenue, by-products from leather fabric production for 2.53%, and trading goods such as materials for 0.73%.",
+   "Most raw materials are imported, and the source states that profitability depends largely on international raw material prices, with raw material prices having a large effect on profit and loss. The simple average selling price of leather fabric was KRW 3,208 in the 60th term, KRW 3,166 in the 59th term and KRW 3,089 in the 58th term. The source says prices move with the supply of major raw and sub-materials and the level of demand.",
+   "Sales were KRW 97,205mn domestic and KRW 675mn export in the 60th term, compared with export sales of KRW 2,380mn in the 59th term and KRW 9,538mn in the 58th term. The company sells mostly directly to finished-vehicle makers or to OEM firms they designate, with some sales made through wholesalers or local agents. Two sales teams handle automotive seat and wheel leather."
+  ],
+  "ko": [
+   "조광피혁은 자동차 시트와 스티어링 휠에 쓰이는 피혁원단을 제조한다. 제60기에는 가죽원단 및 Car Seat 재단품이 매출의 96.74%를 차지했고, 가죽원단 생산 과정의 부산물이 2.53%, 자재 등 상품 매출이 0.73%를 차지했다.",
+   "대부분의 원자재를 수입하므로 수익성이 국제 원자재 가격 동향에 크게 좌우된다고 원문은 밝히고 있다. 피혁원단 단순평균 판매가격은 제60기 3,208원, 제59기 3,166원, 제58기 3,089원이었다. 원문에 따르면 가격은 주요 원자재 및 부자재의 공급 여부와 수요 정도에 따라 변동한다.",
+   "제60기 내수 매출은 97,205백만원, 수출 매출은 675백만원이었으며, 수출 매출은 제59기 2,380백만원, 제58기 9,538백만원이었다. 판매는 주로 완성품업체에 직접 판매하거나 완성품업체가 지정하는 OEM업체에 판매하는 방식이며, 일부는 도매상이나 현지 Agent를 통해 판매한다. 자동차 시트와 휠용 가죽원단을 담당하는 영업팀은 두 개로 구성되어 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "60th term revenue (total KRW 97,880mn)",
+   "ko": "제60기 매출 (합계 97,880백만원)"
+  },
+  "items": [
+   {
+    "en": "Leather fabric and car seat cut parts",
+    "ko": "가죽원단 및 Car Seat 재단품",
+    "pct": 96.74
+   },
+   {
+    "en": "By-products from leather fabric production",
+    "ko": "가죽원단 생산 부산물",
+    "pct": 2.53
+   },
+   {
+    "en": "Trading goods such as materials",
+    "ko": "자재 등 상품",
+    "pct": 0.73
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Leather fabric for car seats (SEAT and related uses), the main product made to customer specifications or own designs",
+   "ko": "자동차 시트용 피혁원단 (SEAT 및 관련 용도), 고객 요청 또는 자체 개발 사양에 따라 생산하는 주력 제품"
+  },
+  {
+   "en": "Leather fabric for steering wheels (S/Wheel)",
+   "ko": "스티어링 휠용 피혁원단 (S/Wheel)"
+  },
+  {
+   "en": "By-products generated during leather fabric production, sold domestically",
+   "ko": "가죽원단 생산 중 발생하는 부산물, 국내에서 판매"
+  },
+  {
+   "en": "Trading goods such as materials, sold domestically",
+   "ko": "자재 등 상품, 국내에서 판매"
+  }
+ ],
+ "customers": {
+  "en": "Finished-vehicle makers, which the company supplies directly, and OEM firms designated by finished-vehicle makers. Some sales go through wholesalers or local agents. The source does not name individual customers.",
+  "ko": "완성품업체에 직접 판매하며, 완성품업체가 지정하는 OEM업체에도 판매한다. 일부는 도매상이나 현지 Agent를 통해 판매한다. 원문은 개별 고객사를 명시하지 않았다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Most raw materials are imported, so profitability is heavily affected by international raw material price trends.",
+   "ko": "대부분의 원자재를 수입하므로 수익성이 국제 원자재 가격 동향에 크게 좌우된다."
+  },
+  {
+   "en": "Raw material prices have a large effect on profit and loss, and product prices move with the supply and demand of major raw and sub-materials.",
+   "ko": "원자재 가격이 손익에 큰 영향을 미치며, 주요 원자재 및 부자재의 공급 여부와 수요 정도에 따라 가격이 변동한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000650",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}
