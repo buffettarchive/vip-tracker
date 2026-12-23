@@ -1,0 +1,66 @@
+{
+ "tagline": {
+  "en": "Makes heat exchangers, pressure vessels and towers to order for petrochemical plant equipment",
+  "ko": "석유화학 플랜트용 열교환기, 압력용기, 타워를 주문 방식으로 제작한다"
+ },
+ "overview": {
+  "en": [
+   "DKME operates one business segment, chemical equipment (화공기기). It makes heat exchangers, pressure vessels and towers, which are used to cool or heat fluids and to mix or extract materials in chemical plants. The business is tied to equipment investment in the domestic and overseas petrochemical industry.",
+   "Products are made only after an order is received. The company works on a receive, build, deliver model and does not set standard product prices, because each product differs in specification and raw materials. In the 제45기 year, sales were KRW 133.4bn, of which KRW 129.541bn was export and KRW 3.871bn was domestic. Domestic customers paid 90% in cash and 10% by bill, with an average bill term of 35 days. Export sales were made by T/T remittance or irrevocable letters of credit.",
+   "The source does not state the company's market share or rank. Sales in 제44기 were KRW 136.623bn and in 제43기 were KRW 137.251bn. At the end of the period shown, the heat exchanger order backlog was KRW 55.2bn, after total orders of KRW 188.3bn and deliveries of KRW 133.1bn."
+  ],
+  "ko": [
+   "당사는 화공기기 부문 한 개의 사업부문을 운영한다. 열교환기, 압력용기, 타워를 제작하며, 이들 제품은 화학 플랜트에서 유체의 냉각 및 가열, 원료의 믹서 분류 및 추출에 쓰인다. 사업은 국내외 석유화학 산업의 설비 투자와 밀접하게 연관되어 있다.",
+   "제품은 주문을 받은 후에만 생산한다. 수주, 제작, 납품 순서로 영업이 이루어지며, 제품마다 규격과 원재료가 달라 일률적인 제품 가격을 정하지 않는다. 제45기 매출액은 1,334억원이며, 이 중 수출 매출은 1,295억 4,100만원, 내수 매출은 38억 7,100만원이었다. 내수 거래는 현금 90%, 어음 10%이며 어음 평균 기간은 35일이다. 수출은 T/T송금 방식 또는 취소불능신용장 등에 의해 판매되었다.",
+   "source에 시장 점유율이나 순위는 기재되어 있지 않다. 제44기 매출액은 1,366억 2,300만원, 제43기 매출액은 1,372억 5,100만원이었다. 공시 기준 시점의 열교환기 수주잔고는 552억원이며, 수주총액 1,883억원 중 기납품액은 1,331억원이었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue by business segment, 제45기 (KRW mn)",
+   "ko": "제45기 사업부문별 매출액(백만원)"
+  },
+  "items": [
+   {
+    "en": "Chemical equipment (heat exchangers, pressure vessels, towers)",
+    "ko": "화공기기 부문(열교환기, 압력용기, TOWER 등)",
+    "pct": 100.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Heat exchangers, pressure vessels and towers, used to cool or heat fluids and for mixing and extraction of materials in chemical plants",
+   "ko": "열교환기, 압력용기, TOWER 등 (유체의 냉각 및 가열, 원료의 믹서 분류 및 추출에 사용)"
+  }
+ ],
+ "customers": {
+  "en": "The source does not name individual customers. It states that all sales are made to consumers on the basis of orders. Export and domestic sales are reported separately, with 제45기 export sales of KRW 129.541bn and domestic sales of KRW 3.871bn. The source states that the sales team of 16 people handles the chemical equipment segment.",
+  "ko": "source에 개별 고객사는 기재되어 있지 않다. 모든 매출은 소비자로부터의 주문에 따라 이루어진다고 되어 있다. 제45기 수출 매출은 1,295억 4,100만원, 내수 매출은 38억 7,100만원으로 구분되어 있다. 화공기기 부문 영업담당은 16명이다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Raw material price increases and labor cost increases can move product prices, though the source describes these moves as small.",
+   "ko": "원재료 가격 상승과 인건비 상승은 제품 가격을 변동시킬 수 있으나, source는 그 폭이 작다고 설명한다."
+  },
+  {
+   "en": "The source states that swings in the overall economic cycle of petrochemical equipment producers can cause larger changes in product prices.",
+   "ko": "source는 석유화학 관련 제품 생산업체 전반의 경기 변동에 따라 제품 가격의 변동폭이 커질 수 있다고 밝혔다."
+  },
+  {
+   "en": "The source states that all products are made to order, so sales depend on customers placing new orders after delivered quality.",
+   "ko": "source는 모든 제품이 주문 생산이므로 소비자가 다시 주문하도록 품질 향상에 힘쓰고 있다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260528000864",
+  "checked": "2026-12-23"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-23"
+}
