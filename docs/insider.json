@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T13:44+09:00",
+  "updated_at": "2026-12-23T13:49+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261223000197",
+  "last_seen": "20261223000209",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -65,6 +65,25 @@
     "20261223000160"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261223000209",
+      "rcept_dt": "2026-12-23",
+      "corp_name": "LX인터내셔널",
+      "stock_code": "001120",
+      "market": "KOSPI",
+      "corp_code": "00120076",
+      "repror": "구혁서",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "1,000",
+      "total_cnt": "1,000",
+      "irds_rate": "0.00",
+      "hold_rate": "0.00",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261223000209&dcm_no=11718809",
+      "dcm_no": "11718809"
+    },
     {
       "rcept_no": "20261223000197",
       "rcept_dt": "2026-12-23",
