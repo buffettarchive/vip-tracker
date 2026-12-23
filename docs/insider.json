@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T09:49+09:00",
+  "updated_at": "2026-12-23T10:09+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261223000069",
+  "last_seen": "20261223000093",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -63,6 +63,25 @@
     "20261223000069"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261223000093",
+      "rcept_dt": "2026-12-23",
+      "corp_name": "아이디피",
+      "stock_code": "332370",
+      "market": "KOSDAQ",
+      "corp_code": "01213586",
+      "repror": "아이디스홀딩스",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "4,475",
+      "total_cnt": "6,273,045",
+      "irds_rate": "0.03",
+      "hold_rate": "47.26",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261223000093&dcm_no=11718351",
+      "dcm_no": "11718351"
+    },
     {
       "rcept_no": "20261223000016",
       "rcept_dt": "2026-12-23",
