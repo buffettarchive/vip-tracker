@@ -138,9 +138,24 @@ def dart_text(corp):
     try:
         z = S.get("https://opendart.fss.or.kr/api/document.xml", params={"crtfc_key": DART_KEY, "rcept_no": rno}, timeout=120).content
         zf = zipfile.ZipFile(io.BytesIO(z))
-        x = zf.read(sorted(zf.infolist(), key=lambda i: -i.file_size)[0]).decode("utf-8", "replace")
+        files = sorted(zf.infolist(), key=lambda i: -i.file_size)
     except Exception:
         return rno, ""
+    # 압축 파일 안에 본문과 감사보고서 등 첨부가 함께 있음. 가장 큰 파일이 감사보고서인 회사(현대차, 카카오, KT 등)가 있어
+    # 큰 파일부터 차례로 보고 사업 절이 들어 있는 첫 파일을 씀
+    best = ""
+    for info in files:
+        try:
+            text = sections(zf.read(info).decode("utf-8", "replace"))
+        except Exception:
+            continue
+        if len(text) >= 1500:
+            return rno, text
+        best = max(best, text, key=len)
+    return rno, best
+
+
+def sections(x):
     # 제목(TITLE) 단위로 잘라 필요한 절만
     parts = re.split(r"(<TITLE[^>]*>.*?</TITLE>)", x)
     out, take = [], False
@@ -158,8 +173,7 @@ def dart_text(corp):
             t = re.sub(r"&nbsp;|&#160;", " ", t)
             t = re.sub(r"[ \t]+", " ", t)
             out.append(re.sub(r"\n\s*\n+", "\n", t))
-    text = "".join(out)
-    return rno, text[:30000]
+    return "".join(out)[:30000]
 
 
 # ── 3. 작성 (Claude API) ───────────────────────────────────────
