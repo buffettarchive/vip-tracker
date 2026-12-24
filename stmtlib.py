@@ -190,6 +190,36 @@ def metrics(c, mcap, shares=None):
     q = sd["q"]
     if len(q) >= 5:
         out["epsq"] = growth(q[0]["v"].get("eps"), q[4]["v"].get("eps"))
+    if sd.get("ttm") and len(q) < 8:
+        # 8개 분기가 없어도 보고서의 전년 동기 누적 열로 직전 TTM을 만듦:
+        # TTM = 올해 n분기 누적 + 지난해 연간 - 지난해 n분기 누적, 직전 TTM = 지난해 n분기 누적 + 재작년 연간 - 재작년 n분기 누적
+        p0 = (q[0].get("p") or "") if q else ""
+        m = re.fullmatch(r"([1-3])Q (\d{4})", p0)
+        if m:
+            n, Y = int(m.group(1)), int(m.group(2))
+            rc = {1: "11013", 2: "11012", 3: "11014"}[n]
+            rep = lambda y, r: (((STMT.get((y, r)) or {}).get(c) or {}).get("a") or {})
+            cur, last = rep(Y, rc), rep(Y - 1, rc)
+            fy1, fy2 = rep(Y - 1, "11011"), rep(Y, "11011")
+            def cum(row, prior):
+                if not row:
+                    return None
+                if n == 1:
+                    return row[4] if prior else row[0]
+                return row[5] if prior else row[3]
+            def ttm_pair(k):
+                a1 = (fy1.get(k) or [None])[0]                    # 지난해 연간
+                a2 = (fy1.get(k) or [None, None])[1]              # 재작년 연간 (지난해 사업보고서의 전기 열)
+                c0, c1 = cum(cur.get(k), False), cum(cur.get(k), True)
+                c2 = cum(last.get(k), True)
+                now = c0 + a1 - c1 if None not in (c0, a1, c1) else None
+                prev = c1 + a2 - c2 if None not in (c1, a2, c2) else None
+                return now, prev
+            for k, key in (("rev", "stt"), ("eps", "epst")):
+                now, prev = ttm_pair(k)
+                g_ = growth(now, prev)
+                if g_ is not None:
+                    out[key] = g_
     if sd.get("ttm") and len(q) >= 8:
         prev = {}
         for k in ("rev", "eps"):

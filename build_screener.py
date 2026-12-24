@@ -374,9 +374,12 @@ def per_company(endpoint, name, codes, year, rcode, parse):
 
 
 def parse_shares(rows):
-    for r in rows:
-        if (r.get("se") or "").strip() in ("보통주",):
-            return {"issued": num(r.get("istc_totqy")), "treasury": num(r.get("tesstk_co")), "float": num(r.get("distb_stock_co"))}
+    """주식의 총수: 보통주 행. 구분 이름이 보통주식, 보통 주 등으로 다르게 적힌 회사가 있어(KCC, 두산, 미래에셋증권 등 약 200곳)
+    공백을 빼고 보통이 들어간 행을 찾고, 없으면 합계 행"""
+    for want in ("보통", "합계"):
+        for r in rows:
+            if want in (r.get("se") or "").replace(" ", "") and num(r.get("istc_totqy")):
+                return {"issued": num(r.get("istc_totqy")), "treasury": num(r.get("tesstk_co")), "float": num(r.get("distb_stock_co"))}
     return {}
 
 
@@ -637,6 +640,10 @@ def technicals(rows, bench=None):
            # 종목 페이지 시세표용: 전일 종가, 당일 시가, 고가, 저가, 52주 최고가와 최저가 (원)
            "prev": p, "open": o, "high": h, "low": l,
            "h52": max((r[2] or r[4]) for r in rows[-252:]), "l52": min((r[3] or r[4]) for r in rows[-252:])}
+    # 거래정지 뒤 재개한 날: 직전 봉이 거래량 0(정지 기간)이고 등락이 가격제한폭(30%)을 넘으면, 한국거래소가 재개 기준가를
+    # 새로 정한 것이라(감자, 병합, 정지 해제 평가 등) 정지 전 종가 대비 변동률은 실제 하루 등락이 아님. 기준가를 알 수 없어 비움
+    if len(rows) >= 2 and not (rows[-2][5] or 0) and abs(out["chg"]) > 30.5:
+        out.update({"chg": None, "gap": None, "prev": None, "resumed": True})
     def perf(n):
         return (c / closes[-1 - n] - 1) * 100 if len(closes) > n else None
     out.update({"pw": perf(5), "pm": perf(21), "pq": perf(63), "ph": perf(126), "py": (c / closes[0] - 1) * 100 if len(closes) > 240 else None})
@@ -836,7 +843,7 @@ def month_closes(syms):
         c, sym = item
         for i in range(3):
             try:
-                r = S.get(f"https://query{1 + i % 2}.finance.yahoo.com/v8/finance/chart/{sym}", params={"range": "5y", "interval": "1mo"}, timeout=20)
+                r = S.get(f"https://query{1 + i % 2}.finance.yahoo.com/v8/finance/chart/{sym}", params={"range": "6y", "interval": "1mo"}, timeout=20)   # 5년 수익률(p5y)에 60개월 전 월말 종가가 필요해 6년
                 if r.status_code == 404:
                     return c, None
                 j = r.json()["chart"]["result"][0]
