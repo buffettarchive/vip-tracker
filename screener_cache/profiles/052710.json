@@ -1,0 +1,153 @@
+{
+ "tagline": {
+  "en": "Makes antennas, BLDC motors and MLCC capacitors for phones, cars and AI data centers",
+  "ko": "스마트폰, 전장, AI 데이터센터향 안테나, BLDC 모터, MLCC 등 전자부품 제조"
+ },
+ "overview": {
+  "en": [
+   "Amotech traces its origins to Amos, a company founded in 1994 by CEO Kim Byung-gyu. It merged with two affiliates in 1999 under the Amotech name and listed on KOSDAQ in 2003. The company makes passive electronic components, antennas and BLDC motors. Ceramic chip components and MLCCs are produced at its Incheon site, BLDC motors at Pyeongtaek, and antennas mainly at its Vietnam and China subsidiaries.",
+   "Revenue comes from selling these components to customers. In FY2025 the revenue mix was antenna 41%, motor 31%, MLCC 11% and other 17%. Antennas were historically built for Samsung Electronics smartphones, and motors are mostly sold for automotive use. The company is shifting its growth toward automotive antennas, automotive motors and MLCCs for automotive and AI data center applications.",
+   "The company says it raised its global share in ultra-small chip varistors above 30% after localizing a product that Japanese firms had led. Revenue fell from KRW 315.4bn in 2017 to KRW 198.6bn in 2021 as smartphone shipments stagnated, and the company recorded operating losses for five straight years from 2020 to 2024. It returned to an annual operating profit in FY2025 of KRW 5.5bn, the first since 2019, on stabilized MLCC yields and higher automotive revenue."
+  ],
+  "ko": [
+   "아모텍의 출발점은 1994년 김병규 대표이사가 설립한 (주)아모스이다. 1999년 3사 합병 후 상호를 아모텍으로 바꿨고, 2003년 코스닥에 상장했다. 세라믹 칩 부품과 MLCC는 인천 본사에서, BLDC 모터는 평택 포승 사업장에서 생산하며, 안테나는 베트남과 중국 생산법인이 중심이다.",
+   "수익원은 전자기기용 부품 판매이다. 2025년 매출 비중은 안테나 41%, 모터 31%, MLCC 11%, 기타 17%이다. 안테나는 삼성전자 스마트폰향 NFC, 무선충전 결합 제품이 중심이었고, 모터는 대부분 자동차 전장에서 발생했다. 회사는 성장 축을 전장용 안테나와 모터, 그리고 전장 및 AI 데이터센터향 MLCC로 옮기고 있다.",
+   "회사는 일본 기업이 주도하던 초소형 칩 바리스터를 국산화해 글로벌 점유율을 30% 이상까지 끌어올렸다고 설명했다. 스마트폰 시장 성숙 이후 매출은 2017년 3,154억원에서 2021년 1,986억원으로 줄었고, 2020년부터 2024년까지 5년 연속 영업적자를 기록했다. 2025년에는 영업이익 55억원으로 2019년 이후 처음 연간 영업흑자로 전환했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue mix",
+   "ko": "2025년 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Antenna",
+    "ko": "안테나",
+    "pct": 41
+   },
+   {
+    "en": "Motor",
+    "ko": "모터",
+    "pct": 31
+   },
+   {
+    "en": "MLCC",
+    "ko": "MLCC",
+    "pct": 11
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 17
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Combo antennas combining NFC, MST and wireless charging for Samsung Electronics smartphones, plus GPS/GNSS, UWB, TCU and wireless BMS antennas for cars",
+   "ko": "삼성전자 스마트폰용 NFC, MST, 무선충전 결합 Combo 안테나와 차량용 GPS/GNSS, UWB, TCU, 무선 BMS 안테나"
+  },
+  {
+   "en": "BLDC motors for ADAS ECUs, headlamps, battery cooling fans and in-car sensors",
+   "ko": "ADAS ECU, 헤드램프, 배터리 냉각팬, 차량 내 센서용 BLDC 모터"
+  },
+  {
+   "en": "Motor actuators combining motors with controllers and reducers for seats, monitor movement and air vents, with robot actuators under development",
+   "ko": "시트, 모니터 구동, 에어벤트용 모터 액추에이터이며 로봇용 액추에이터를 개발 중이다"
+  },
+  {
+   "en": "MLCCs for EV BMS, ADAS, charging infrastructure, and AI data center optical modules (BBC for AOC and AEC cables, C0G for power stages)",
+   "ko": "전기차 BMS, ADAS, 충전 인프라용 MLCC와 AOC, AEC 광통신 모듈용 BBC, AI 서버 전력단용 C0G 제품"
+  },
+  {
+   "en": "Chip varistors and ESD protection devices that absorb sudden voltage surges to protect circuits",
+   "ko": "순간 고전압을 흡수해 회로를 보호하는 칩 바리스터와 감전보호소자"
+  }
+ ],
+ "customers": {
+  "en": "The source names Samsung Electronics as the main customer for smartphone NFC and Combo antennas, and BYD for high-capacity MLCCs for EV BMS (from 2022) and ADAS (from January 2025). Marvell approved Amotech's AI MLCC in February 2026, and Coherent began receiving AI MLCC supply in 2Q26. The company is targeting about 15 global companies for new customers, focused on BBC for high-speed optical communication. Early chip varistor sales went to major overseas mobile phone makers.",
+  "ko": "회사가 명시한 주요 고객은 안테나의 삼성전자와 MLCC의 BYD이다. BYD에는 전기차 BMS용 고용량 MLCC를 2022년부터, ADAS향 MLCC를 2025년 1월부터 공급했다. AI용 MLCC는 2026년 2월 Marvell 승인을 받았고, Coherent향 공급은 2026년 2분기에 시작했다. 고속 광통신용 BBC를 중심으로 글로벌 업체 약 15개사에 신규 고객 확보를 추진 중이다. 초기 칩 바리스터는 해외 주요 휴대폰 업체에 공급했다."
+ },
+ "competition": {
+  "en": "The source does not give Amotech's current market share or rank. It states the company raised its global chip varistor share above 30% after localizing the product, which Japanese firms had previously led. In MLCC, the report compares Amotech's high-capacity, C0G and BBC products with a Taiwanese company (H), a Korean company (S) and a Japanese company (T), without naming them. In the AI MLCC supply tightness discussion, the report names Murata, Samsung Electro-Mechanics and Taiyo Yuden, using their book-to-bill ratios as industry indicators.",
+  "ko": "보고서는 아모텍의 현재 시장점유율이나 순위를 제시하지 않았다. 칩 바리스터는 국산화 이후 글로벌 점유율을 30% 이상까지 끌어올렸다고 설명했으며, 이 제품은 이전에 일본 기업이 주도하던 시장이었다. MLCC 성능은 대만 H사, 국내 S사, 일본 T사와 비교했으며 해당 기업명은 보고서에 익명으로 표기됐다. AI용 MLCC 수급 설명에서는 Murata, 삼성전기, Taiyo Yuden의 BB ratio를 업계 지표로 제시했다."
+ },
+ "milestones": [
+  {
+   "year": "2003",
+   "en": "Listed on KOSDAQ after the 1999 merger that formed Amotech",
+   "ko": "1999년 합병 후 2003년 코스닥 상장"
+  },
+  {
+   "year": "2015",
+   "en": "Revenue reached KRW 314.0bn, more than triple 2011 levels after Combo antenna supply to Samsung Electronics",
+   "ko": "삼성전자 Combo 안테나 공급 확대로 2015년 매출 3,140억원 달성"
+  },
+  {
+   "year": "2018",
+   "en": "Entered the MLCC business using its ceramic material and process technology",
+   "ko": "세라믹 소재 및 공정 기술을 기반으로 MLCC 사업에 진출"
+  },
+  {
+   "year": "2020",
+   "en": "Began five consecutive years of operating losses through 2024 as mobile revenue declined",
+   "ko": "모바일 매출 감소와 함께 2020년부터 2024년까지 5년 연속 영업적자 기록"
+  },
+  {
+   "year": "2025",
+   "en": "Returned to an annual operating profit of KRW 5.5bn after MLCC yields stabilized and automotive revenue grew",
+   "ko": "MLCC 수율 안정화와 전장 매출 증가로 영업이익 55억원 흑자 전환"
+  },
+  {
+   "year": "2026",
+   "en": "Received Marvell approval for AI MLCC in February and started Coherent supply in 2Q26",
+   "ko": "2026년 2월 Marvell AI용 MLCC 승인, 2분기 Coherent향 공급 개시"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says the Marvell AI MLCC approval and the start of Coherent supply mark the entry into AI data centers, and it highlights efforts to win new customers among about 15 global companies, focused on BBC for optical communication.",
+   "ko": "보고서는 Marvell 승인과 Coherent향 공급 개시를 AI 데이터센터 시장 진입의 시작으로 보았으며, 광통신용 BBC를 중심으로 글로벌 약 15개사에 신규 고객 확보를 추진한다고 설명했다."
+  },
+  {
+   "en": "The report forecasts FY2026 consolidated revenue of KRW 263.0bn, up 3.6% YoY, and operating profit of KRW 8.3bn, up 51.5%, with an operating margin of 3.2%. It expects profit recovery to be delayed by weak antenna sales in 1H but supported in 2H by AI MLCC growth and product mix.",
+   "ko": "보고서는 2026년 연결 매출 2,630억원(전년 대비 3.6% 증가), 영업이익 83억원(51.5% 증가), 영업이익률 3.2%를 전망했다. 상반기 안테나 부진으로 수익성 회복이 늦어졌으나 하반기에는 AI용 MLCC 확대와 제품 믹스 개선으로 이익이 성장할 것으로 예상했다."
+  },
+  {
+   "en": "The report expects 2026 motor revenue of about KRW 90.0bn and says Amotech plans to enter robot actuators using its automotive BLDC design and mass production experience, possibly with affiliates such as Amoeco Robosystems. It views the timing of commercialization as early as 2027.",
+   "ko": "보고서는 2026년 모터 매출을 약 900억원으로 예상했으며, 자동차용 BLDC 설계와 양산 경험을 바탕으로 로봇 액추에이터 사업에 진출할 계획이라고 설명했다. 계열사 아모에코로보시스템즈와의 협업 가능성도 언급했고, 사업화 시점은 빠르면 2027년으로 보았다."
+  },
+  {
+   "en": "The report names 2027 as the key year, with MLCC utilization and profit improvement as the main variables, alongside further customer approvals and expanded volume.",
+   "ko": "보고서는 2027년을 핵심 변수가 있는 해로 보았으며, MLCC 가동률 상승과 수익성 개선, 추가 고객 승인과 양산 물량 확대를 주요 확인 사항으로 제시했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says Amotech is a late entrant in robot actuators, so winning customer selection from major robot OEMs and securing mass production projects is the key mid to long term variable.",
+   "ko": "보고서는 아모텍이 로봇 액추에이터 시장에서 후발주자라는 점을 들어, 주요 로봇 OEM의 고객사 선정과 양산 프로젝트 확보가 핵심 변수라고 설명했다."
+  },
+  {
+   "en": "Profit recovery in 2026 depends on AI MLCC sales growth and product mix, and the report notes that weak antenna sales already delayed the recovery in 1H26.",
+   "ko": "2026년 수익성 회복은 AI용 MLCC 매출 확대와 제품 믹스에 달려 있으며, 상반기에는 안테나 부진으로 회복이 지연됐다고 보고서는 설명했다."
+  },
+  {
+   "en": "The report says it still needs to confirm whether additional customer approvals and volume expansion will lead to a full-scale MLCC revenue increase in 2027.",
+   "ko": "보고서는 2027년 추가 고객 승인과 양산 물량 확대가 MLCC 매출 본격 성장으로 이어질지 확인이 필요하다고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "According to the source, founder and CEO Kim Byung-gyu is the largest shareholder. Kim and four related parties hold 27.93% of 1,868万 shares after the 2026 rights and bonus issues, and Kim alone holds 17.68%. Related parties include his spouse Lee Hye-ran, executives Jo Won-bok and Oh Nam-jin, and affiliate Amogreentech, which joined as a related party by subscribing to part of the rights issue. Amotech holds 3.88% of Amogreentech, creating a mutual shareholding structure. The report views Amogreentech's participation as aimed at securing friendly shares and stabilizing control. The source states no dividends, with a 0.0% dividend yield for each year shown.",
+  "ko": "보고서에 따르면 창업자인 김병규 대표이사가 최대주주이다. 2026년 유상증자와 무상증자 이후 발행주식수 1,868만주 기준으로 김병규 대표와 특수관계인 4인이 27.93%를 보유하며, 김병규 대표 개인 지분율은 17.68%이다. 특수관계인에는 배우자 이혜란, 임원 조원복과 오남진, 계열사 아모그린텍이 포함된다. 아모그린텍은 유상증자 신주 인수로 특수관계인에 편입됐고, 아모텍은 아모그린텍 지분 3.88%를 보유해 상호 지분 구조가 형성됐다. 보고서는 아모그린텍의 증자 참여를 최대주주 측 우호지분 확보와 지배구조 안정 목적으로 판단했다. 배당수익률은 조회 기간 모두 0.0%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96574",
+  "date": "2026-10-12",
+  "title": "AI 고도화가 이끄는 MLCC 시대",
+  "page": "https://m.stock.naver.com/research/company/96574"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

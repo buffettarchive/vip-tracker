@@ -1,0 +1,160 @@
+{
+ "tagline": {
+  "en": "Korean PG operator that pioneered mobile phone payments, now pursuing stablecoin payments",
+  "ko": "휴대폰 결제를 상용화한 국내 PG사로 스테이블코인 결제를 신사업으로 추진"
+ },
+ "overview": {
+  "en": [
+   "Danal, founded in 1997 and listed on KOSDAQ in July 2004, is a payment gateway (PG) operator. It commercialized mobile phone payments in Korea in 2000 and now offers mobile phone, credit card, account transfer and simple payment options. Danal is the exclusive PG supplier for mobile phone payments within Samsung Pay.",
+   "Danal earns fees linked to payment transaction value from merchants, and records the fees it pays to source companies such as telecoms and card companies as cost of sales. For mobile phone payments, Danal pays merchants before collecting from telecoms and therefore carries funding and bad debt risk. For credit card payments, the card company bears most of the default risk. Commerce accounted for 82.4% of revenue in 3Q26 cumulative, followed by digital content at 13.7% and franchise at 3.9%.",
+   "The source describes Danal's main advantage as payment data and infrastructure accumulated since it entered the mobile payment market early, including more than 25 years of small-value payment data used for its alternative credit scoring model. The source also notes that the 2024 Tmon and Wemakeprice incident weighs on any conclusion that this scoring capability gives Danal superior merchant credit risk management. The source puts Korea's electronic payment service volume at KRW 567tn in 2025, up 13.3%, and KRW 312tn in 1H26, up 12.6%."
+  ],
+  "ko": [
+   "다날은 1997년 설립되어 2004년 7월 코스닥 시장에 상장한 종합 결제대행(PG) 사업자이다. 2000년 국내 최초로 휴대폰 결제 서비스를 상용화했으며, 현재는 휴대폰 결제, 신용카드, 계좌이체, 간편결제 등을 제공하고 있다. 삼성페이 내 휴대폰 결제 서비스의 PG를 독점 공급하고 있다.",
+   "다날은 가맹점으로부터 결제 거래액에 연동된 수수료를 수취하며, 통신사와 신용카드사 등 원천사에 지급하는 수수료는 매출원가로 인식한다. 휴대폰 결제는 통신사로부터 대금을 받기 전에 가맹점에 먼저 지급하는 선정산 방식이어서 자금조달 부담과 대손 리스크를 함께 부담한다. 신용카드 결제는 카드사가 신용위험을 기본적으로 부담한다. 3Q26 누적 기준 매출 비중은 커머스 82.4%, 디지털콘텐츠 13.7%, 프랜차이즈 3.9%이다.",
+   "보고서는 다날의 핵심 경쟁력으로 국내 휴대폰 결제시장에 일찍 진입해 축적한 결제 데이터와 결제 인프라를 꼽았으며, 25년 이상 축적한 소액결제 데이터로 자체 대안신용평가 모델을 개발했다고 설명했다. 다만 2024년 티몬과 위메프 사태를 감안할 때 개인 신용평가 역량이 가맹점 신용위험 관리의 우위로 이어진다고 보기는 어렵다고 판단했다. 보고서에 따르면 2025년 전자지급결제 서비스 이용 금액은 567조원으로 13.3% 증가했으며, 2026년 상반기에는 312조원으로 12.6% 증가했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q26 cumulative revenue",
+   "ko": "2026년 3분기 누적 매출액"
+  },
+  "items": [
+   {
+    "en": "Commerce (PG and electronic payment)",
+    "ko": "커머스(전자지급결제)",
+    "pct": 82.4
+   },
+   {
+    "en": "Digital content (Danal Entertainment)",
+    "ko": "디지털콘텐츠(다날엔터테인먼트)",
+    "pct": 13.7
+   },
+   {
+    "en": "Franchise (Danal F&B, Dalcom coffee)",
+    "ko": "프랜차이즈(다날에프엔비, 달콤)",
+    "pct": 3.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Mobile phone payment PG service for merchants, the company's original and core payment method",
+   "ko": "가맹점에 제공하는 휴대폰 결제 PG 서비스로 다날의 핵심 결제수단이다"
+  },
+  {
+   "en": "Credit card and account transfer payment processing for online merchants",
+   "ko": "온라인 가맹점을 위한 신용카드 및 계좌이체 결제 처리 서비스이다"
+  },
+  {
+   "en": "Dammoeum simple payment and prepaid charging platform, including the Battery card prepaid check card for consumers",
+   "ko": "소비자 대상 선불충전 및 간편결제 플랫폼 다모음과 선불충전식 체크카드 배터리카드이다"
+  },
+  {
+   "en": "Cross-border integrated payment service that lets overseas consumers pay Korean merchants, also covering inbound tourists and foreign residents",
+   "ko": "해외 소비자가 국내 가맹점에 결제할 수 있도록 연결하는 해외통합결제 서비스이며, 방한 관광객과 국내 체류 외국인도 대상에 포함된다"
+  },
+  {
+   "en": "IEUM stablecoin solution platform for financial institutions, currently in technical verification with domestic financial institutions",
+   "ko": "금융기관 대상 스테이블코인 솔루션 플랫폼 이음(IEUM)이며, 국내 금융기관과 기술 검증을 진행 중이다"
+  },
+  {
+   "en": "Alternative credit scoring model (MDS) built on payment data, used for credit risk and delinquency management",
+   "ko": "결제 데이터를 기반으로 개발한 대안신용평가 모델(MDS)로, 신용위험과 연체율 관리에 활용된다"
+  },
+  {
+   "en": "Music and IP content production and distribution, plus the NOVERA fandom commerce platform, through Danal Entertainment",
+   "ko": "다날엔터테인먼트를 통한 음원 및 음반 제작과 유통, IP 콘텐츠 사업, 팬덤 커머스 플랫폼 노베라(NOVERA) 운영이다"
+  },
+  {
+   "en": "Dalcom coffee franchise operated by Danal F&B, earning from company-owned and franchised stores",
+   "ko": "다날에프엔비가 운영하는 커피 프랜차이즈 달콤으로, 직영점과 가맹점 운영, 원부자재 공급, 가맹비와 로열티 수취로 매출을 낸다"
+  }
+ ],
+ "customers": {
+  "en": "Online and offline merchants that use Danal's PG services, consumers who pay through mobile phone, card and account transfer, and data buyers including NICE Credit Rating and 16 financial institutions. The source does not name the largest customer or give customer concentration.",
+  "ko": "다날의 PG 서비스를 이용하는 온라인 및 오프라인 가맹점, 휴대폰과 신용카드, 계좌이체로 결제하는 소비자, 그리고 NICE신용평가와 16개 금융기관 등 데이터 제공 대상이다. 보고서는 최대 고객이나 고객 집중도를 제시하지 않았다."
+ },
+ "competition": {
+  "en": "The company history in the report states that Danal ranked first in Korea's mobile phone payment market share in April 2017, but the source does not give the share figure or its basis. The report names no specific competitors, only noting that Danal trades at a higher valuation than peers because of expectations for stablecoin and other new financial services.",
+  "ko": "보고서의 연혁에 따르면 다날은 2017년 4월 국내 휴대폰 결제 시장 점유율 1위를 기록했으나, 점유율 수치와 산정 기준은 제시되지 않았다. 보고서는 경쟁사를 구체적으로 언급하지 않았으며, 스테이블코인 등 신규 금융서비스에 대한 기대로 경쟁사 대비 높은 밸류에이션을 받고 있다고 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Commercialized mobile phone payment service in Korea, the first in the country",
+   "ko": "국내 최초로 휴대폰 결제 서비스를 상용화했다"
+  },
+  {
+   "year": "2004",
+   "en": "Listed on the KOSDAQ market in July 2004",
+   "ko": "2004년 7월 코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2017",
+   "en": "Ranked first in Korea's mobile phone payment market share, per the company history in the report",
+   "ko": "보고서 연혁에 따르면 국내 휴대폰 결제시장 점유율 1위를 기록했다"
+  },
+  {
+   "year": "2019",
+   "en": "Established Payprotocol, a virtual asset payment service provider, now named Danal Fintech",
+   "ko": "가상자산 결제 서비스를 제공하는 페이코인을 설립했으며, 현재 명칭은 다날핀테크이다"
+  },
+  {
+   "year": "2024",
+   "en": "Entered a strategic partnership with PayPal",
+   "ko": "페이팔과 전략적 파트너십을 체결했다"
+  },
+  {
+   "year": "2025",
+   "en": "Signed a contract in December 2025 to provide Binance Pay in Korea and joined Circle Alliance Program as the first Korean payment company",
+   "ko": "2025년 12월 바이낸스 페이의 국내 서비스 제공 계약을 체결했으며, 국내 결제 기업 최초로 서클의 CAP에 합류했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report sees the stablecoin business as the main investment point, following the Financial Services Commission's public release in November 2026 of the draft Digital Asset Innovation and User Protection Act. It says the stablecoin business's real contribution to corporate value needs a medium to long-term view, since follow-up legislation is still required.",
+   "ko": "보고서는 2026년 11월 금융위원회가 디지털자산업 관련 법률 제정안을 공개한 것을 계기로 스테이블코인 사업을 핵심 투자포인트로 보았다. 다만 후속 입법 절차가 필요한 만큼 기업가치 기여는 중장기적으로 접근해야 한다고 판단했다."
+  },
+  {
+   "en": "The report estimates 2026 revenue of KRW 226.2bn (+0.4% YoY) and operating profit of KRW 1.6bn (-31.5% YoY).",
+   "ko": "보고서는 2026년 매출액을 2,262억원(+0.4% YoY), 영업이익을 16억원(-31.5% YoY)으로 추정했다."
+  },
+  {
+   "en": "The report says restructuring of non-core subsidiaries is ongoing, with Bitcoin Corporation's stake to be sold in stages, Danal F&B undergoing intensive restructuring, and Danal Entertainment targeting an IPO or stake sale after improving profitability. It expects these moves to help mid to long-term profitability and capital allocation efficiency.",
+   "ko": "보고서는 비핵심 사업 구조조정을 진행 중이라고 설명했다. 자회사 비트코퍼레이션은 보유 지분을 단계적으로 매각할 예정이며, 다날에프엔비는 고강도 구조조정 중이고, 다날엔터테인먼트는 수익성 개선 후 IPO 또는 지분매각을 추진할 예정이다. 보고서는 이러한 조치가 중장기 수익성과 자본배분 효율성에 긍정적으로 작용할 것으로 전망했다."
+  },
+  {
+   "en": "The report estimates a 2026 PSR of 1.3x, a premium to peers based on stablecoin expectations. It says keeping this valuation requires recovery in payment profitability and proof that new businesses generate actual income.",
+   "ko": "보고서는 2026년 예상 PSR을 1.3배로 추정했으며, 스테이블코인 등 신사업에 대한 기대로 경쟁사 대비 높은 밸류에이션을 받고 있다고 보았다. 이를 유지하려면 기존 결제사업의 수익성 회복과 신규 사업의 실질적인 수익 창출 성과 확인이 필요하다고 판단했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says the stablecoin business depends on follow-up legislation after the draft act, so its contribution to value may take time.",
+   "ko": "보고서는 스테이블코인 사업이 제정안 이후의 후속 입법에 달려 있어 기업가치 기여에 시간이 걸릴 수 있다고 지적했다."
+  },
+  {
+   "en": "Subsidiary losses have continued, and the report notes consolidated operating profit in 2020 to 2025 was about 30% of separate operating profit.",
+   "ko": "종속기업 적자가 지속되고 있으며, 2020년부터 2025년까지 연결 영업이익은 별도 영업이익의 30% 수준으로 나타났다."
+  },
+  {
+   "en": "Because mobile phone payments are pre-settled, Danal bears funding costs and bad debt risk. The 2024 Tmon and Wemakeprice incident hurt earnings and raised a payment guarantee issue for Tmon.",
+   "ko": "휴대폰 결제는 선정산 구조여서 자금조달 비용과 대손 리스크를 부담한다. 2024년 티몬과 위메프 사태로 실적이 악화되었고, 티몬에 대한 지급보증 문제도 발생했다."
+  }
+ ],
+ "governance": {
+  "en": "As of end September 2026, founder and chairman Park Sung-chan held 11.64% of Danal, and the largest shareholder and related parties together held 11.71%. In December 2025, Danal sold all 2.15 million treasury shares (2.87%) to US asset manager Wyse Asset in a block deal worth KRW 14.7bn at KRW 6,802 per share, to fund stablecoin investment.",
+  "ko": "2026년 9월 말 기준 창업주인 박성찬 회장이 11.64%의 지분을 보유했으며, 최대주주 및 특수관계인 합산 지분율은 11.71%이다. 2025년 12월 다날은 스테이블코인 사업 투자재원 확보를 위해 보유 자기주식 215만주(지분율 2.87%) 전량을 미국 자산운용사 와이스에셋에 주당 6,802원, 총 147억원 규모의 블록딜로 처분했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "98700",
+  "date": "2026-12-10",
+  "title": "스테이블코인으로 모색하는 성장 기회",
+  "page": "https://m.stock.naver.com/research/company/98700"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,143 @@
+{
+ "tagline": {
+  "en": "Supplies data via API and runs payment infrastructure for banks, card firms and fintechs",
+  "ko": "금융과 공공 데이터를 API로 제공하고 간편결제 인프라를 운영하는 데이터 인프라 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Coocon is a business data platform. It collects and standardizes data from finance, public, medical and other fields and provides it through APIs. As of end-2025 it was linked to about 500 institutions in Korea and more than 2,000 institutions in about 40 countries overseas, collecting about 50,000 data types. It has developed about 300 API products, which it sells through its Coocon.net API platform. Its main customers are banks, insurers, securities firms, card companies, big tech companies, general corporations and public institutions.",
+   "The company has two segments, data services and payment services. Data services provide personal, corporate and global data APIs. Payment services provide simple payment and financial VAN services over an electronic finance network linked in real time to more than 90 domestic financial institutions. Revenue in 2025 was KRW 69.5bn, down 4.9% from 2024, with data services at 49.1% and payment services at 50.9%. Operating profit in 2025 was KRW 18.9bn, up 13.7% year on year.",
+   "The report estimates the Korean data industry at KRW 31tn in 2024, growing at an average of 11.3% a year over the past five years. The report does not state Coocon's market share and does not name its competitors."
+  ],
+  "ko": [
+   "쿠콘은 금융, 공공, 의료 등 여러 영역의 데이터를 수집하고 표준화하여 API 형태로 제공하는 비즈니스 데이터 플랫폼 기업이다. 2025년말 기준 국내 약 500개, 해외 40여개국 2,000여 기관과 연계하여 약 5만 종의 데이터를 수집하고, 이를 바탕으로 300여 종의 API상품을 개발해 쿠콘닷넷을 통해 판매하고 있다. 주요 고객은 은행, 보험사, 증권사, 카드사 등 금융기관과 빅테크 기업, 일반기업, 공공기관이다.",
+   "사업은 데이터 서비스와 페이먼트 서비스로 나뉜다. 페이먼트 서비스는 국내 90개 이상 금융기관과 실시간으로 연계된 전자금융 네트워크를 기반으로 간편결제와 금융 VAN 서비스를 제공한다. 2025년 매출액은 695억원으로 전년대비 4.9% 감소했으며, 비중은 데이터 서비스 49.1%, 페이먼트 서비스 50.9%이다. 영업이익은 2025년 189억원으로 전년대비 13.7% 증가했다.",
+   "보고서는 국내 데이터 산업 시장 규모를 2024년 31조원으로 추정했다. 이는 지난 5년간 연평균 11.3% 성장한 규모이다. 보고서는 쿠콘의 시장점유율과 경쟁사를 명시하지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출액"
+  },
+  "items": [
+   {
+    "en": "Data services",
+    "ko": "데이터 서비스",
+    "pct": 49.1
+   },
+   {
+    "en": "Payment services",
+    "ko": "페이먼트 서비스",
+    "pct": 50.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Personal data and MyData API: personal asset, financial, property and health data used for asset management, loan and insurance comparison and product recommendation",
+   "ko": "개인정보 및 마이데이터 API이다. 개인의 자산, 금융, 실물, 건강 데이터를 수집해 개인 자산관리, 대출과 보험 비교, 맞춤형 상품 추천 서비스에 활용된다."
+  },
+  {
+   "en": "Corporate data API: bank, securities and card information for corporate fund management (CMS), linked to ERP and accounting systems, including business closure checks",
+   "ko": "기업정보 API이다. 은행, 증권사, 카드사 정보를 통합해 기업 자금관리 서비스에 제공하며, ERP와 회계 시스템 연계와 사업자 휴폐업 조회에도 쓰인다."
+  },
+  {
+   "en": "Global API: data from about 40 countries and 2,000 institutions, used by overseas fintech personal asset management and by Korean firms and financial institutions abroad for fund monitoring",
+   "ko": "글로벌 API이다. 해외 약 40개국 2,000여 기관과의 연계로 데이터를 제공하며, 해외 핀테크의 개인 자산관리와 해외 진출 국내 기업의 자금 모니터링에 활용된다."
+  },
+  {
+   "en": "Simple payment API: account-based payment that needs one-time account registration and simple authentication, plus 1 won account verification, ARS authentication, cash receipts and ATM deposit and withdrawal (COATM)",
+   "ko": "간편결제 API이다. 최초 1회 출금계좌 등록 후 간편 인증만으로 결제하는 계좌 기반 결제 기능과 1원 계좌 인증, ARS 인증, 현금영수증, COATM 입출금 기능을 제공한다."
+  },
+  {
+   "en": "Electronic finance API: firm banking and virtual account services based on direct links to domestic financial institutions and financial networks, covering corporate fund collection and transfers",
+   "ko": "전자금융 API이다. 국내 금융기관과 금융 전산망의 직접 연동을 기반으로 펌뱅킹과 가상계좌 서비스를 제공하며, 기업 자금 수납과 이체 기능에 쓰인다."
+  }
+ ],
+ "customers": {
+  "en": "The report names banks, insurers, securities firms, card companies, big tech companies, general corporations and public institutions as main customers. Simple payment was first adopted by the home shopping industry and has expanded to distribution, logistics, transport and prepaid payments. Virtual account customers grew from early adopters to public institutions, telecoms, insurers, card companies and e-commerce operators.",
+  "ko": "보고서는 주요 고객으로 은행, 보험사, 증권사, 카드사, 빅테크 기업, 일반기업, 공공기관을 제시했다. 간편결제는 홈쇼핑 업계 도입으로 시작해 유통, 물류, 교통, 선불 결제로 확대되었다. 가상계좌는 공공기관, 통신사, 보험사, 카드사, 전자상거래 업체 등으로 고객군이 넓어졌다."
+ },
+ "competition": {
+  "en": "The report does not give a market share and does not name competitors. It describes Coocon.net as the largest information API platform in Korea and the largest API store in Korea. It cites barriers to entry including a financial institution network of about 200 banks linked since 2006, data scraping technology and ISMS security certification. The report estimates the Korean data industry at KRW 31tn in 2024.",
+  "ko": "보고서는 시장점유율과 경쟁사를 명시하지 않았다. 보고서는 쿠콘닷넷을 국내 최대 정보 API플랫폼이자 국내 최대 API 스토어라고 설명했다. 진입장벽으로는 2006년 이후 구축한 약 200개 은행 연동 네트워크, 데이터 수집과 스크래핑 기술, ISMS 보안 인증이 제시되었다."
+ },
+ "milestones": [
+  {
+   "year": "2006",
+   "en": "Founded and started business with firm banking and virtual account services",
+   "ko": "설립되어 펌뱅킹 및 가상계좌 서비스로 사업을 시작했다"
+  },
+  {
+   "year": "2012",
+   "en": "Registered as an electronic payment business and started operating as a PG provider",
+   "ko": "전자금융업에 등록하고 PG사로서 영업을 시작했다"
+  },
+  {
+   "year": "2016",
+   "en": "Opened the API store Coocon.net",
+   "ko": "API 스토어 쿠콘닷넷을 오픈했다"
+  },
+  {
+   "year": "2018",
+   "en": "Absorbed VAN company KIB Net through merger",
+   "ko": "VAN사 케이아이비넷㈜을 흡수합병했다"
+  },
+  {
+   "year": "2021",
+   "en": "Obtained MyData business license and listed on KOSDAQ",
+   "ko": "마이데이터 사업 허가를 취득하고 코스닥 시장에 신규 상장했다"
+  },
+  {
+   "year": "2024",
+   "en": "Obtained foreign currency transfer business license and built global payment infrastructure",
+   "ko": "외화자금이체업을 취득하고 글로벌 결제 인프라를 구축했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report attributes the margin rise to a shift to SaaS-based business, a higher share of high-margin data business, better payment profitability, and more API calls after open banking (2019) and MyData (2021). It says the operating margin rose from 13% in 2018 to an average of 25.7% since 2020.",
+   "ko": "보고서는 영업이익률 개선 요인으로 SaaS 기반 사업 전환, 고마진 데이터 사업 비중 확대, 페이먼트 사업 수익성 개선, 2019년 오픈뱅킹과 2021년 마이데이터 도입에 따른 API 호출량 증가를 꼽았다. 영업이익률은 2018년 13%에서 2020년 이후 평균 25.7%로 개선되었다."
+  },
+  {
+   "en": "The report estimates 2026 revenue at KRW 75.9bn (+9.2% YoY), operating profit at KRW 20.8bn (+10.5% YoY) and an operating margin of 27.4% (+0.2%p YoY). It expects AI-based internal efficiency and the AI data business to add to profitability.",
+   "ko": "보고서는 2026년 매출액을 759억원(전년대비 9.2% 증가), 영업이익을 208억원(전년대비 10.5% 증가), 영업이익률을 27.4%(전년대비 0.2%p 상승)로 추정했다. AI 기반 내부 운영 효율화와 AI 데이터 사업이 수익성 개선에 기여할 것으로 전망했다."
+  },
+  {
+   "en": "The report says the 2026 PBR of 1.4x is at a discount to the past average of 2.4x.",
+   "ko": "보고서는 2026년 PBR 1.4배가 과거 평균 2.4배 대비 할인된 수준이라고 밝혔다."
+  },
+  {
+   "en": "The report highlights three new businesses, global payment and stablecoin settlement, medical MyData, and AI agent-based data products. It cites over 2 million QR merchants and over 40,000 ATMs as its core network assets, and plans to expand cross-border business.",
+   "ko": "보고서는 신사업으로 글로벌 결제와 스테이블코인 결제, 의료 마이데이터, AI에이전트 기반 데이터 상품을 꼽았다. 핵심 경쟁력으로는 200만개 이상의 QR가맹점과 4만대 이상의 ATM 네트워크를 제시했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says the stablecoin business depends on how legislation develops, which it says needs to be watched.",
+   "ko": "보고서는 스테이블코인 사업이 향후 법제화 과정에 따라 달라지므로 지켜볼 필요가 있다고 밝혔다."
+  },
+  {
+   "en": "The report says medical data is highly sensitive and tightly regulated, so data security and personal information protection are key variables for the medical MyData business.",
+   "ko": "보고서는 의료 데이터는 민감도가 높고 규제가 엄격하여 데이터 보안과 개인정보 보호 체계가 사업의 핵심 변수라고 설명했다."
+  },
+  {
+   "en": "The report notes that digital assets and stablecoins are still in limited use due to regulatory uncertainty and price volatility.",
+   "ko": "보고서는 디지털 자산과 스테이블코인이 규제 불확실성과 변동성 문제로 아직 제한적인 활용 단계에 머물러 있다고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "The report says the largest shareholder, Wipnc Co., Ltd. (위피앤씨), held 21.88% at end-2025 and was set up for the purpose of controlling Coocon. The largest shareholder of Wipnc is chairman Seok Chang-gyu with 23.85%. Related parties hold 8.43% in total, including CEO Kim Jong-hyun (3.81%), chairman Seok (1.44%), and family members and affiliate Webcash (1.98%). Together with the largest shareholder, the total is 30.31%. Treasury shares total 43,784 shares (0.43%) and employee stock ownership totals 1,186 shares (0.01%). Min Chang-won holds 5.08% for simple investment purposes. The cover page lists Wipnc and 10 others at 29.56%, which differs from the 30.31% total in the body of the report.",
+  "ko": "보고서에 따르면 2025년말 기준 최대주주 위피앤씨㈜의 지분율은 21.88%이며, 위피앤씨는 쿠콘 지배를 목적으로 설립된 회사 성격을 띤다. 위피앤씨의 최대주주는 석창규 회장으로 지분율 23.85%이다. 특수관계인 지분율 합계는 8.43%이며, 김종현 대표이사 3.81%, 석창규 회장 1.44%, 계열회사 웹케시 1.98% 등이 포함된다. 최대주주와 특수관계인 합계는 30.31%이다. 자사주는 43,784주(0.43%), 우리사주는 1,186주(0.01%)이다. 민창원씨는 단순 투자 목적으로 5.08%를 보유한다. 표지에는 위피앤씨 외 10인 지분율이 29.56%로 기재되어 본문의 합계 30.31%와 차이가 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91274",
+  "date": "2026-04-07",
+  "title": "신사업을 통한 외형 성장 기대",
+  "page": "https://m.stock.naver.com/research/company/91274"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

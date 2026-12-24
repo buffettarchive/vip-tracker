@@ -1,0 +1,126 @@
+{
+ "tagline": {
+  "en": "DB and APM performance management software, plus AIOps and big data platforms",
+  "ko": "DB 및 APM 성능 관리 소프트웨어와 AIOps, 빅데이터 플랫폼 공급"
+ },
+ "overview": {
+  "en": [
+   "Eksem develops and sells IT performance management software. Its core products are MaxGauge for DB performance management, InterMax for end-to-end transaction tracking (APM), XAIOps for AI-based IT operations (AIOps), EBIGs for big data platforms, Woodpecker for AI analytics built on MLOps, and exemONE for full-stack observability. Customers named in the source include financial institutions, public agencies and large enterprises. The subsidiary Shinciway sells DB security products (Petra series), and the overseas subsidiaries in the US, Japan and China handle software sales and consulting. Revenue comes from software sales, supply and consulting. The source states that exports account for 7 percent of the business.",
+   "The source gives FY2022 revenue of KRW 55.1bn (551억원), FY2023 revenue of KRW 53.9bn (539억원) and FY2024 revenue of KRW 61.2bn (612억원), up 13.6 percent year on year. FY2024 operating profit was KRW 8.8bn (88억원), up 79.8 percent. Cumulative revenue for 3Q25 was KRW 37.8bn (378억원), up from 348억원 in the year-earlier period, while cumulative 3Q25 operating loss was 20억원, similar to the prior year. The source notes that net loss for 3Q25 widened to 16억원 from 10억원 a year earlier.",
+   "The source states that Eksem holds the number one share of the domestic DB performance management market with MaxGauge, supporting 15 DBMS types including cloud DB, and that InterMax holds the top position in the E2E transaction tracking APM market. The source does not give a market share percentage. The company's domestic market reliance is noted as a factor that increases earnings volatility. Domestic competitors named in the source are not specified, but the source identifies global AIOps vendors, large domestic SI and telecom companies, and specialized small firms as competitors in the broader markets."
+  ],
+  "ko": [
+   "엑셈은 IT 성능 관리 소프트웨어를 개발하고 판매하는 기업이다. 주요 제품은 DB 성능 관리 솔루션 맥스게이지, E2E 거래 추적 APM 솔루션 인터맥스, AI 기반 IT 운영 지능화 솔루션 XAIOps, 빅데이터 플랫폼 이빅스, MLOps 기반 AI 분석 플랫폼 우드페커, 풀스택 옵저버빌리티 솔루션 exemONE이다. 자료에 언급된 주요 고객은 금융권, 공공기관, 대기업 등이다. 종속회사 신시웨이는 페트라 시리즈 DB 보안 솔루션을 판매하며, 미국, 일본, 중국 해외 법인은 소프트웨어 판매와 컨설팅을 수행한다. 수익은 소프트웨어 판매, 공급 및 컨설팅에서 발생한다. 자료에 따르면 수출 비중은 7%이다.",
+   "자료에 따르면 매출액은 2022년 551억원, 2023년 539억원, 2024년 612억원이며, 2024년 매출액은 전년 대비 13.6% 증가했다. 2024년 영업이익은 88억원으로 전년 대비 79.8% 증가했다. 2025년 3분기 누적 매출액은 378억원으로 전년동기 348억원 대비 증가했고, 누적 영업손실은 20억원으로 전년동기와 유사했다. 3분기 누적 당기순손실은 16억원으로 전년동기 10억원 대비 적자폭이 확대됐다.",
+   "자료에 따르면 맥스게이지는 국내 DB 성능 관리 시장에서 점유율 1위를 유지하고 있으며, 클라우드 DB를 포함해 15종의 DBMS를 지원한다. 인터맥스는 E2E 거래 추적 APM 시장에서 1위로 제시되었으나, 자료에 점유율 수치는 나와 있지 않다. 자료는 국내 시장 의존도가 높아 실적 변동성이 커질 수 있다고 지적한다. 자료에 특정 국내 경쟁사 이름은 없으며, 글로벌 AIOps 벤더, 국내 대형 SI 및 통신 기업, 전문 중소기업이 경쟁하는 구도로 설명되어 있다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "MaxGauge: DB performance management for monitoring multiple DBMS types including cloud DB",
+   "ko": "맥스게이지: 클라우드 DB를 포함한 여러 DBMS를 모니터링하는 DB 성능 관리 솔루션"
+  },
+  {
+   "en": "InterMax: E2E transaction tracking APM that monitors from user request to backend",
+   "ko": "인터맥스: 사용자 요청부터 백엔드까지 거래를 추적하는 E2E APM 솔루션"
+  },
+  {
+   "en": "XAIOps: AI-based IT operations intelligence for fault prediction and root cause analysis",
+   "ko": "XAIOps: 장애 예측과 근본 원인 분석을 지원하는 AI 기반 IT 운영 지능화 솔루션"
+  },
+  {
+   "en": "EBIGs: big data platform for collecting, storing and analyzing data",
+   "ko": "이빅스(EBIGs): 데이터 수집, 적재, 분석을 지원하는 빅데이터 플랫폼"
+  },
+  {
+   "en": "Woodpecker: self-service AI analytics platform based on MLOps, covering collection through visualization",
+   "ko": "우드페커(Woodpecker): MLOps 기반 셀프서비스 AI 분석 플랫폼으로 수집부터 시각화까지 지원"
+  },
+  {
+   "en": "exemONE: build-type all-in-one full-stack observability solution for hybrid and multi-cloud environments",
+   "ko": "exemONE: 하이브리드 및 멀티 클라우드 환경의 인프라부터 애플리케이션까지 통합 모니터링하는 구축형 올인원 솔루션"
+  }
+ ],
+ "customers": {
+  "en": "The source says Eksem has about 1,090 customers in Korea and overseas, including core government agencies, four Tier 1 banks and large card companies. Its main customers are financial institutions, public agencies and large enterprises. As of 3Q25, exemONE had 50 customers, including a very large global electronics company, large financial institutions, Tier 1 and Tier 2 financial firms, metropolitan local governments and central government agencies.",
+  "ko": "자료에 따르면 엑셈은 국내외 약 1,090여 곳의 고객사를 보유하고 있으며, 핵심 정부기관, 제1금융권 은행 4곳, 대형 카드사 등이 포함된다. 주요 고객은 금융권, 공공기관, 대기업이다. 2025년 3분기 말 기준 exemONE 고객은 50곳이며, 초대형 글로벌 전자기업, 대형 금융기관, 제1~2금융사, 광역 지방자치단체, 중앙행정기관 등이 포함된다."
+ },
+ "competition": {
+  "en": "The source states that Eksem holds the number one share of the domestic DB performance management market, based on MaxGauge, and that InterMax holds the top position in the E2E transaction tracking APM market. No percentage share is given. Competitors named in the source are not individual companies. In the broader market, the source describes a few domestic vendors competing with global vendors, with global AIOps vendors and domestic firms with proprietary AI models in intelligent monitoring, global vendors, large domestic SI and telecom companies and specialized small firms in big data.",
+  "ko": "자료는 맥스게이지를 기반으로 엑셈이 국내 DB 성능 관리 시장 점유율 1위를 유지하고 있다고 밝히며, 인터맥스가 E2E 거래 추적 APM 시장에서 1위라고 설명한다. 점유율 수치는 제시되지 않았다. 자료에 개별 경쟁사 이름은 없다. 넓은 시장에서는 소수 국내 벤더가 글로벌 경쟁사와 경쟁하는 구도로 설명되며, 지능형 모니터링에서는 글로벌 AIOps 벤더와 자체 AI 모델을 보유한 국내 기업, 빅데이터에서는 글로벌 벤더, 국내 대형 SI 및 통신 기업, 전문 중소기업이 경쟁하는 것으로 설명된다."
+ },
+ "milestones": [
+  {
+   "year": "2001",
+   "en": "Founded to design, develop and sell database tuning software and provide consulting",
+   "ko": "데이터베이스 튜닝 소프트웨어의 설계, 개발, 판매 및 컨설팅을 목적으로 설립"
+  },
+  {
+   "year": "2015",
+   "en": "Listed on the KOSDAQ market in June",
+   "ko": "6월 코스닥 시장에 상장"
+  },
+  {
+   "year": "2016",
+   "en": "Acquired Cloudine, a big data platform company, to enter big data integration management",
+   "ko": "빅데이터 플랫폼 기업 클라우다인을 인수합병하여 빅데이터 통합 관리 시장에 진출"
+  },
+  {
+   "year": "2019",
+   "en": "Launched XAIOps, combining AI and cloud technology for IT operations intelligence",
+   "ko": "AI와 클라우드 기술을 결합한 AI 기반 IT 운영 지능화 솔루션 XAIOps 출시"
+  },
+  {
+   "year": "2022",
+   "en": "Launched the EBIGs big data platform",
+   "ko": "빅데이터 플랫폼 이빅스(EBIGs) 출시"
+  },
+  {
+   "year": "2024",
+   "en": "Launched exemONE in April to enter the full-stack observability market",
+   "ko": "4월 풀스택 옵저버빌리티 시장 진입을 위한 엑셈원(exemONE) 출시"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report notes that cumulative 3Q25 revenue rose to KRW 37.8bn (378억원) from 348억원 a year earlier, while cumulative operating loss was similar to the prior year at 20억원.",
+   "ko": "보고서는 2025년 3분기 누적 매출액이 전년동기 348억원에서 378억원으로 증가했고, 누적 영업손실은 전년과 유사한 20억원이었다고 밝혔다."
+  },
+  {
+   "en": "The report says standalone 3Q25 revenue rose to 135억원 from 123억원, while standalone operating profit stayed at 5억원, similar to the prior year.",
+   "ko": "보고서에 따르면 2025년 3분기 단독 매출액은 전년동기 123억원에서 135억원으로 증가했으나, 단독 영업이익은 전년동기와 유사한 5억원을 유지했다."
+  },
+  {
+   "en": "The report's valuation comparison with peer Moadata shows P/B of 1.2x for both companies, while Eksem's P/S of 2.3x is higher than Moadata's 1.2x. Moadata posted an operating loss, so P/E is not comparable for it, and the report reads Eksem's valuation as reflecting its relatively stable profitability.",
+   "ko": "보고서의 피어그룹 비교에 따르면 엑셈과 모아데이타의 P/B는 모두 1.2배이며, 엑셈의 P/S 2.3배는 모아데이타의 1.2배보다 높다. 모아데이타는 적자로 P/E 비교가 불가능하며, 보고서는 엑셈의 밸류에이션이 상대적으로 안정적인 수익성을 반영한다고 본다."
+  },
+  {
+   "en": "The report says the stock closed at 2,030원 on December 22, 2025, 19.8 percent below the 6-month high of 2,530원 on September 12, 2025, and underperformed the KOSDAQ index over the period from June 23 to December 22, 2025.",
+   "ko": "보고서에 따르면 엑셈 주가는 2025년 12월 22일 2,030원으로, 2025년 9월 12일 6개월 최고가 2,530원 대비 19.8% 하락한 수준이며, 2025년 6월 23일부터 12월 22일까지 코스닥 지수 상승률에 비해 부진했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "High dependence on the domestic market means that global economic swings or cuts in domestic IT investment could widen earnings volatility.",
+   "ko": "국내 시장 의존도가 높아 글로벌 경기 변동이나 국내 IT 투자 축소 시 실적 변동성이 커질 수 있다."
+  },
+  {
+   "en": "The shift to cloud could reduce demand for existing on-premise solutions.",
+   "ko": "클라우드 전환이 가속화되면서 기존 온프레미스 기반 솔루션의 수요가 감소할 가능성이 있다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is CEO Jo Jong-am, who holds 36.66 percent (261,970,511 shares). His child Jo Hyeon-seo holds 6,773 shares (0.01 percent), bringing total related-party ownership to 36.67 percent. Jo Jong-am is the only shareholder holding 5 percent or more, and the remaining shares are dispersed among minority shareholders.",
+  "ko": "최대주주는 조종암 대표로 2억 6,197만 511주(36.66%)를 보유하고 있다. 자녀 조현서가 6,773주(0.01%)를 보유하고 있으며, 특수관계인 전체 지분율은 36.67%이다. 5% 이상 주주는 조종암 대표가 유일하며, 나머지 지분은 소액주주에게 분산되어 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "88982",
+  "date": "2026-01-09",
+  "title": "[AI] IT 성능 관리 솔루션 전문 기업",
+  "page": "https://m.stock.naver.com/research/company/88982"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,156 @@
+{
+ "tagline": {
+  "en": "Semiconductor test parts maker of burn-in and test sockets, pogo pins and collets",
+  "ko": "번인 소켓, 테스트 소켓, 포고핀, 콜렛 등 반도체 테스트 부품을 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Okins Electronics was founded in 1998 by CEO Jeon Jin-guk, a former Texas Instruments employee, with the goal of localizing burn-in sockets in Korea. The company makes semiconductor test components, including burn-in sockets, test sockets, MEMS probe pins (pogo pins), magnetic collets and connectors, and it also runs wafer and package test services. It was listed on KOSDAQ in 2014.",
+   "Most revenue comes from the BiTS division, which makes semiconductor test sockets. Per the source, BiTS accounted for 89.6% of 3Q25 cumulative revenue, the semiconductor test services division for 7.1% and other businesses for 3.3%. The source notes that burn-in sockets are consumable parts replaced on a recurring basis regardless of equipment order cycles.",
+   "The source places the company in the memory and high-bandwidth segment of test parts and says it is expanding share in memory and interposer sockets. It also says Okins became the effective sole supplier of magnetic collets to Samsung Electronics after a six-vendor qualification process, and that it supplies Korean memory makers with burn-in sockets for CLT test equipment."
+  ],
+  "ko": [
+   "오킨스전자는 텍사스 인스트루먼트 출신 전진국 대표이사가 1998년 번인 소켓 국산화를 목표로 설립한 기업이다. 번인 소켓, 테스트 소켓, MEMS 프로브핀(포고핀), 마그네틱 콜렛, 커넥터 등 반도체 테스트 부품을 만들고, 웨이퍼 및 패키지 테스트 용역도 제공한다. 2014년 코스닥 시장에 상장했다.",
+   "매출의 대부분은 테스트 소켓을 만드는 BiTS 사업부에서 나온다. 출처 자료에 따르면 3Q25 누적 매출 비중은 BiTS 사업부 89.6%, 반도체 테스트 사업부 7.1%, 기타 3.3%였다. 자료는 번인 소켓이 장비 수주 사이클과 무관하게 지속적으로 교체 수요가 발생하는 소모성 부품이라고 설명했다.",
+   "자료는 동사가 메모리 및 고대역폭 영역의 테스트 부품에서 점유율을 확대하고 있다고 설명했다. 또한 삼성전자 마그네틱 콜렛 공급에서 6개 업체가 경쟁한 끝에 사실상 솔벤더 지위를 확보했다고 밝혔으며, 국내 메모리 업체의 CLT 장비용 번인 소켓도 공급하고 있다고 전했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q25 cumulative revenue share",
+   "ko": "3Q25 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "BiTS division (burn-in and test socket manufacturing)",
+    "ko": "BiTS 사업부 (반도체 검사용 소켓 제조)",
+    "pct": 89.6
+   },
+   {
+    "en": "Semiconductor test services (wafer and package test)",
+    "ko": "반도체 테스트 사업부 (웨이퍼 및 패키지 테스트 용역)",
+    "pct": 7.1
+   },
+   {
+    "en": "Other (mainly connectors)",
+    "ko": "기타 (주로 커넥터)",
+    "pct": 3.3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Burn-in sockets: consumable parts used in burn-in testers for DRAM and NAND stress testing, including CLT equipment sockets",
+   "ko": "번인 소켓: 번인 테스터에 장착되어 DRAM 및 NAND 스트레스 테스트에 쓰이는 소모성 부품으로, CLT 장비용 소켓을 포함한다"
+  },
+  {
+   "en": "Test sockets: consumables that connect the semiconductor package to the test board at final test, including low frequency test sockets and interposer sockets",
+   "ko": "테스트 소켓: 최종 검사 단계에서 반도체 패키지와 테스트 보드를 연결하는 소모성 부품으로, 저주파 테스트 소켓과 인터포저용 소켓을 포함한다"
+  },
+  {
+   "en": "MEMS probe pins (pogo pins): spring pins mounted on the interposer of probe cards for wafer testing, supplied to MEK",
+   "ko": "MEMS 프로브핀(포고핀): 웨이퍼 테스트용 프로브카드 인터포저에 실장되는 스프링 핀으로, MEK에 공급된다"
+  },
+  {
+   "en": "Magnetic collets: consumable pick-up tools used to pick and place chips and to stack and bond dies, with separate DRAM and HBM products where HBM ASP is higher",
+   "ko": "마그네틱 콜렛: 칩을 집어 옮기거나 다이를 적층하고 본딩할 때 쓰는 소모성 픽업 툴로, DRAM용과 HBM용으로 나뉘며 HBM용 ASP가 더 높다"
+  },
+  {
+   "en": "COK (Change Over Kit): part that holds the package under the magnetic collet, with stable annual sales of about KRW 3.0bn per the source",
+   "ko": "COK(Change Over Kit): 마그네틱 콜렛 아래에서 패키지를 잡아주는 부품으로, 자료에 따르면 연간 약 30억 원 규모의 매출이 안정적으로 발생한다"
+  },
+  {
+   "en": "Connectors: automotive connectors (Hyundai and Kia SQ certified) and 5G communication connectors developed with Sensorview",
+   "ko": "커넥터: 현대자동차 및 기아자동차 SQ 인증을 받은 자동차 커넥터와 센서뷰와 협업해 개발한 5G 통신용 커넥터이다"
+  },
+  {
+   "en": "Wafer and package test services: contract test processing for about 30 companies, with package test about 70 percent of the service mix and annual sales of about KRW 5.0bn per the source",
+   "ko": "웨이퍼 및 패키지 테스트 용역: 30여 개 업체를 대상으로 하는 임가공 테스트 서비스로, 패키지 테스트 비중은 약 70% 수준이며 연간 약 50억 원의 매출을 기록한다고 자료는 밝혔다"
+  }
+ ],
+ "customers": {
+  "en": "Burn-in sockets are sold mainly to Samsung Electronics, China's CXMT and test equipment makers. Magnetic collets are supplied to Samsung Electronics, SK hynix, Micron, and several OSATs and equipment makers including Hanwha Semitech and Techwing. Test sockets are supplied to test equipment and handler makers such as Advantest, Unitest, TFE, Exicon, Neosem and Techwing. Pogo pins are supplied to MEK, which builds probe cards for memory makers including Samsung Electronics. Test services serve TP Semi, which handles package testing for BYD in China, and about 30 other companies including Solum, IK Semicon and Abov Semiconductor.",
+  "ko": "번인 소켓은 주로 삼성전자, 중국 CXMT, 테스트 장비 업체에 납품한다. 마그네틱 콜렛은 삼성전자, SK하이닉스, 마이크론과 OSAT 및 한화세미텍, 테크윙 등 장비 업체에 공급한다. 테스트 소켓은 Advantest, 유니테스트, 티에프이, 엑시콘, 네오셈, 테크윙 등 테스트 장비 및 핸들러 업체에 공급한다. 포고핀은 삼성전자 등 메모리 기업에 납품되는 프로브카드를 만드는 MEK에 공급한다. 테스트 서비스는 중국 BYD향 패키지 테스트를 맡는 TP세미와 솔루엠, 아이케이세미콘, 어보브반도체 등 30여 개 업체를 고객으로 둔다."
+ },
+ "competition": {
+  "en": "The source does not give a company-level market share for the company. It says the company is expanding share in memory and high-bandwidth interface sockets. Named competitors: for burn-in sockets, Enplas, Yamaichi and BOYD (US), with MCS as the main domestic rival; for global test sockets, Winway, Leeno Industrial, Cohu, Yamaichi and ISC; for test services, Doosan Tesna. For probe cards, the source estimates the top three global makers (FormFactor, Technoprobe, MJC) held about 70 percent share in 2024, and it says Korean memory probe card makers trail overseas peers somewhat in DRAM and HBM.",
+  "ko": "자료는 동사의 기업 단위 시장점유율을 제시하지 않았다. 메모리 및 고대역폭 인터페이스 소켓에서 점유율을 확대하고 있다고만 설명했다. 경쟁사로는 번인 소켓에서 Enplas, Yamaichi, BOYD(미국)가 있고 국내에서는 MCS가 주요 경쟁사이다. 글로벌 테스트 소켓에서는 Winway, 리노공업, Cohu, Yamaichi, ISC가 언급되었다. 테스트 서비스에서는 두산테스나가 대표적인 유사업체이다. 프로브카드는 글로벌 Top3 기업의 점유율이 2024년 약 70%로 추정되었고, 국내 메모리 업체는 DRAM 및 HBM에서 해외 업체와 격차가 다소 있는 것으로 파악되었다."
+ },
+ "milestones": [
+  {
+   "year": "1998",
+   "en": "Founded and localized burn-in socket production in Korea for the first time",
+   "ko": "설립되고 국내 최초로 번인 소켓 국산화에 성공했다"
+  },
+  {
+   "year": "2005",
+   "en": "Established a factory in Suzhou, China",
+   "ko": "중국 쑤저우 공장을 설립했다"
+  },
+  {
+   "year": "2014",
+   "en": "Listed on the KOSDAQ market",
+   "ko": "코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2018",
+   "en": "Received Samsung Electronics approval to supply magnetic collets, which the source says secured new annual revenue of about KRW 10.0bn",
+   "ko": "삼성전자 마그네틱 콜렛 공급 승인을 받아 자료에 따르면 연간 100억 원 규모의 신규 매출원을 확보했다"
+  },
+  {
+   "year": "2022",
+   "en": "Obtained Hyundai and Kia SQ certification and entered the automotive connector market",
+   "ko": "현대기아차 SQ 인증을 받고 자동차 커넥터 시장에 진출했다"
+  },
+  {
+   "year": "2025",
+   "en": "Won a January 2025 order for LPDDR5 burn-in sockets worth KRW 6.65bn",
+   "ko": "2025년 1월 LPDDR5용 번인 소켓 66.5억 원 규모를 수주했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source expects 2026F revenue of KRW 140.5bn (+48.9% YoY) and operating profit of KRW 20.7bn (+71.6% YoY).",
+   "ko": "자료는 2026년 매출액 1,405억 원(+48.9% YoY)과 영업이익 207억 원(+71.6% YoY)을 전망했다."
+  },
+  {
+   "en": "The source expects the BiTS division to grow 48.9% YoY to KRW 124.5bn in 2026, driven by CLT memory sockets and connectors, AI-related test sockets at a major domestic customer, pogo pin share gains at MEK, and wider use of magnetic collets for HBM customers.",
+   "ko": "자료는 BiTS 사업부가 2026년 전년 대비 48.9% 성장한 1,245억 원을 기록할 것으로 전망했다. 그 요인으로 CLT향 메모리 소켓 및 커넥터, 국내 주요 고객사의 AI향 테스트 소켓, MEK향 포고핀 점유율 확대, HBM 메모리 3사향 마그네틱 콜렛 확대를 꼽았다."
+  },
+  {
+   "en": "The source expects OPM of 14.7% in 2026F, up 1.9 percentage points YoY, on higher sales of high-margin products and stable SG&A ratios.",
+   "ko": "자료는 고마진 제품 매출 비중 확대와 판관비율 안정화에 따라 2026F OPM이 14.7%(+1.9%p YoY)에 이를 것으로 전망했다."
+  },
+  {
+   "en": "The source forecasts HBM final demand to grow 60% in 2026 and 40% in 2027, and cites Advantest's 2026 memory test market estimate of USD 2.2 to 2.7bn (about +20% YoY at the midpoint) as support for test demand growth.",
+   "ko": "자료는 HBM 최종 수요가 2026년 +60%, 2027년 +40% YoY 성장할 것으로 예상했다. 또한 Advantest가 제시한 2026년 메모리 테스트 시장 규모 22~27억 달러(중간값 기준 YoY +20%)를 테스트 수요 성장의 근거로 들었다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source says Korean memory probe card makers trail overseas peers somewhat in DRAM and HBM, and that the probe card market has high entry barriers.",
+   "ko": "자료는 국내 메모리 프로브카드 업체가 DRAM 및 HBM 분야에서 해외 업체와 격차가 다소 있으며 진입 장벽이 높은 시장이라고 설명했다."
+  },
+  {
+   "en": "The test services business requires large equipment investment, and the company invests about KRW 2.0 to 3.0bn per year to expand and maintain facilities, according to the source.",
+   "ko": "테스트 사업은 대규모 설비 투자가 필수적이며, 동사는 설비 확충과 유지보수를 위해 매년 20~30억 원 규모를 투자하고 있다고 자료는 밝혔다."
+  },
+  {
+   "en": "Remaining convertible bonds with a cumulative balance of about KRW 2.7bn could add dilution, although the source considers overhang risk limited because part of the balance is held by friendly holders.",
+   "ko": "잔여 전환사채의 누적 잔액 약 27억 원은 희석 요인이 될 수 있으나, 자료는 잔여 물량 일부가 우호 지분 성격의 법인에 있어 오버행 리스크가 제한적일 것으로 예상했다."
+  }
+ ],
+ "governance": {
+  "en": "As of 3Q25, founder and CEO Jeon Jin-guk was the largest shareholder with 12.72%. Related parties, including him, held 17.13% in total, including 2.75% held by spouse Hwang Jeong-jin and three executives. JPK held 5.68%. The company issued about KRW 18.0bn of convertible bonds in September 2023, of which about KRW 15.3bn converted, leaving a cumulative balance of about KRW 2.7bn. The source's forecast table shows a dividend yield of 0.0% for each year from 2022 to 2026F.",
+  "ko": "3Q25말 기준 창립자이자 대표이사인 전진국이 12.72%를 보유한 최대주주이다. 배우자 황정진 2.75%와 임원 3명을 포함한 특수관계인 지분 합계는 17.13%이다. ㈜제이피케이는 5.68%를 보유했다. 2023년 9월 약 180억 원 규모의 전환사채를 발행해 약 153억 원이 전환되었고, 누적 CB 잔액은 약 27억 원이다. 자료의 재무표에서 2022년부터 2026F까지 배당수익률은 0.0%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "90544",
+  "date": "2026-02-19",
+  "title": "반도체 테스트 시장의 올라운더",
+  "page": "https://m.stock.naver.com/research/company/90544"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

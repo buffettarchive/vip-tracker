@@ -1,0 +1,177 @@
+{
+ "tagline": {
+  "en": "Maker of telecom test gear, now also automotive chip distribution and defense electronics",
+  "ko": "통신 시험, 계측장비 기업으로, 자동차 반도체 유통과 방산 전자 제품으로 사업을 넓히고 있다"
+ },
+ "overview": {
+  "en": [
+   "LIG아큐버 (formerly Innowireless, renamed in March 2026) makes test and measurement equipment and software for mobile networks. Its product lines also include small cells, defense electronics, satellite communication test equipment and automotive businesses. The company was founded in September 2000 and listed on KOSDAQ in 2005. Its traditional customers are mobile carriers and smartphone makers, and since 2023 to 2024 defense firms such as LIG D&A and automotive parts makers have been added.",
+   "The company earns revenue by selling test equipment, monitoring software, small cell base stations and defense modules, and from measurement services and rental income. In FY2025 consolidated revenue was KRW 186.1bn, down 1.9% YoY, and operating loss was KRW 1.1bn, a swing from operating profit in FY2024. The mobile carrier business accounted for 52.3% of FY2025 revenue and the Automotive business for 47.7%.",
+   "The Automotive business is mostly run by Myungsung Lifix, acquired in January 2024. Myungsung Lifix distributes automotive semiconductors from global chipmakers such as MPS and Microchip, designs customer-specific modules, and supplies them to automotive parts makers. Wetis, acquired in January 2024, develops V2X test equipment and had FY2025 revenue of about KRW 1.5bn. At the end of 2025 the company had nine consolidated subsidiaries, seven of them overseas, selling and servicing telecom test equipment."
+  ],
+  "ko": [
+   "LIG아큐버는 2026년 3월 이노와이어리스에서 사명을 바꾼 기업으로, 이동통신망용 시험 및 계측 장비와 소프트웨어를 만든다. 스몰셀, 방산 전자 제품, 위성통신 시험 장비와 Automotive 사업도 함께 영위하고 있다. 2000년 9월 설립되었고 2005년 코스닥에 상장했다. 전통적으로 고객은 이동통신사업자와 스마트폰 업체였으며, 2023년과 2024년 무렵부터 LIG D&A 등 방위산업 기업과 완성차 및 전장부품사가 고객으로 더해졌다.",
+   "회사는 시험 장비, 모니터링 솔루션, 스몰셀, 방산 모듈을 판매하고, 측정 용역과 임대료 수입으로 매출을 얻는다. 2025년 연결 매출액은 186.1억원으로 전년 대비 1.9% 감소했고, 영업손실은 11억원으로 2024년 영업이익에서 적자로 전환했다. 2025년 매출 비중은 이동통신 사업부문 52.3%, Automotive 사업부문 47.7%였다.",
+   "Automotive 사업은 2024년 1월 인수한 명성라이픽스가 대부분 담당한다. 명성라이픽스는 MPS, Microchip 등 글로벌 차량용 칩셋 업체의 반도체를 유통하고, 고객 맞춤형 모듈을 설계해 부품사에 공급한다. 같은 시기 인수한 웨이티즈는 V2X 시험 장비를 만들며 2025년 연매출은 약 15억원이다. 2025년 말 기준 연결 종속회사는 9개사이며, 이 중 7개사가 해외법인으로 통신용 시험 및 계측장비의 판매와 서비스를 한다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 consolidated revenue share",
+   "ko": "2025년 연결 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Wireless network optimization",
+    "ko": "무선망 최적화 제품군",
+    "pct": 21.2
+   },
+   {
+    "en": "Big data and AI solutions",
+    "ko": "빅데이터/AI 솔루션 제품군",
+    "pct": 5.6
+   },
+   {
+    "en": "Telecom T&M",
+    "ko": "통신 T&M 제품군",
+    "pct": 3.9
+   },
+   {
+    "en": "Small cells",
+    "ko": "스몰셀 제품군",
+    "pct": 9.6
+   },
+   {
+    "en": "Defense",
+    "ko": "방산 제품군",
+    "pct": 6.8
+   },
+   {
+    "en": "Services and others",
+    "ko": "용역 및 기타",
+    "pct": 5.2
+   },
+   {
+    "en": "Automotive",
+    "ko": "Automotive 사업부문",
+    "pct": 47.7
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "XCAL and XCAL-Mobile wireless network quality measurement solutions that collect and analyze radio data between base stations and handsets, used by carriers and device and chipset makers",
+   "ko": "XCAL, XCAL-Mobile 등 기지국과 단말기 사이의 무선 전파 및 송수신 데이터를 수집하는 무선망 품질 측정 솔루션이다. 이동통신사, 단말기, 기지국, 칩셋 제조사가 주요 고객이다"
+  },
+  {
+   "en": "XCAP and XCAP-Cloud wireless network data analysis solutions that turn measurement data into analysis outputs",
+   "ko": "XCAP, XCAP-Cloud 등 측정 데이터를 가공해 분석 결과로 제공하는 무선망 품질 분석 솔루션이다"
+  },
+  {
+   "en": "AEGIS core network big data solution for 3G, 4G and 5G that monitors network faults and service quality in real time, plus AEGIS-O for open RAN equipment evaluation",
+   "ko": "AEGIS는 3G, 4G, 5G용 코어망 빅데이터 측정 및 분석 솔루션으로 망 장애 자동 복구 등을 제공한다. AEGIS-O는 오픈랜 장비의 성능과 상호 호환성을 평가한다"
+  },
+  {
+   "en": "XCAL-MTS and XCAT lab automation and portable measurement equipment for network testing and base station maintenance",
+   "ko": "XCAL-MTS 등 실험실에서 현장 무선 환경을 재현하는 네트워크 시험 자동화 장비와, XCAT-IXA 등 기지국 측정과 유지보수용 휴대용 계측장비이다"
+  },
+  {
+   "en": "Small cells, ultra-small base stations used to fill coverage gaps and disperse traffic, mainly sold to domestic and overseas carriers",
+   "ko": "음영지역 커버와 트래픽 분산에 쓰이는 초소형 기지국 제품으로, 국내외 이동통신사업자가 주 고객이다"
+  },
+  {
+   "en": "Defense electronics including XSOM high-speed digital signal conversion module and FPGA-based receiver platforms",
+   "ko": "XSOM 등 고속 디지털 신호 변환 모듈과 FPGA 기반 수신 플랫폼 등 디지털 송수신기와 전자전 제품이다"
+  },
+  {
+   "en": "XCAT-SPACE channel emulator for testing 5G NTN and satellite direct-to-device communication",
+   "ko": "XCAT-SPACE는 5G NTN과 위성 직접 통신 시험에 쓰이는 채널 에뮬레이터이다"
+  },
+  {
+   "en": "Automotive semiconductor distribution and custom modules through Myungsung Lifix, and V2X test equipment through Wetis",
+   "ko": "명성라이픽스의 차량용 반도체 유통과 맞춤형 모듈, 웨이티즈의 V2X 시험 장비이다"
+  }
+ ],
+ "customers": {
+  "en": "Traditionally mobile carriers and smartphone makers. Since 2023 defense firms such as LIG D&A have been added, and since 2024 automotive and parts makers. Named automotive customers include Hyundai Mobilis, Trulyopto, Winnercom and LG Electronics. The top five customers accounted for 47.18% of FY2025 revenue. Wetis supplies V2X solutions to domestic and foreign automakers and local governments, among others.",
+  "ko": "전통적으로 이동통신사업자와 스마트폰 업체가 고객이었다. 2023년경부터 LIG D&A 등 방위산업 기업이, 2024년부터 완성차 및 전장부품사가 고객으로 더해졌다. 원문에 명시된 자동차 고객은 현대모비스, Trulyopto, Winnercom, LG전자 등이다. 2025년 기준 상위 5대 매출처의 매출 비중은 47.18%이다. 웨이티즈는 V2X 연구개발 스타트업, 국내외 완성차 기업, 지방자치단체 등에 솔루션을 납품한다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded in September as Innowireless, initially focused on wireless network quality measurement solutions.",
+   "ko": "2000년 9월 이노와이어리스라는 사명으로 설립되었으며, 초기에는 무선망 품질 측정 솔루션을 주력으로 했다."
+  },
+  {
+   "year": "2005",
+   "en": "Listed on the KOSDAQ market.",
+   "ko": "코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2020",
+   "en": "LIG Nex1 became the largest shareholder in November, and the company was formally included in the LIG group as an affiliate.",
+   "ko": "2020년 11월 LIG넥스원이 최대주주가 되며 LIG그룹 계열회사로 정식 편입되었다."
+  },
+  {
+   "year": "2023",
+   "en": "Started the defense business, linked to the LIG group's core businesses.",
+   "ko": "LIG그룹의 주력 사업과 연관된 방산 사업을 시작했다."
+  },
+  {
+   "year": "2024",
+   "en": "Acquired Myungsung Lifix and Wetis in January to start the Automotive business.",
+   "ko": "2024년 1월 명성라이픽스와 웨이티즈를 인수해 Automotive 사업을 시작했다."
+  },
+  {
+   "year": "2026",
+   "en": "Changed the company name from Innowireless to LIG아큐버 in March to unify group identity and signal expansion into new businesses such as satellite communications.",
+   "ko": "2026년 3월 이노와이어리스에서 LIG아큐버로 사명을 바꾸었으며, 그룹 아이덴티티 통합과 위성통신 등 신사업 확장을 알리기 위한 것이었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects wireless network optimization and big data and AI solution sales to recover as domestic carriers invest in 5G SA networks, and defense sales to grow strongly through LIG D&A.",
+   "ko": "보고서는 국내 통신사의 5G SA 투자가 본격화되면 무선망 최적화와 빅데이터/AI 솔루션 실적이 회복되고, LIG D&A를 기반으로 한 방산 매출이 고성장할 것으로 전망했다."
+  },
+  {
+   "en": "The report expects the Automotive business to continue to act as a cash cow.",
+   "ko": "보고서는 Automotive 사업부문이 지속적으로 캐시카우 역할을 할 것으로 기대했다."
+  },
+  {
+   "en": "The report forecasts FY2026 revenue of KRW 222.7bn, up 19.7% YoY, and operating profit of KRW 10.5bn, a return to profit from the FY2025 operating loss.",
+   "ko": "보고서는 2026년 매출액을 222.7억원으로 전년 대비 19.7% 증가, 영업이익을 105억원으로 흑자전환할 것으로 예상했다."
+  },
+  {
+   "en": "The report states the stock traded at a 2026F PER of 21.3x and says enterprise value could rise if carrier investment and defense growth materialize as expected.",
+   "ko": "보고서는 2026년 예상 PER을 21.3배로 제시하며, 통신사 투자 회복과 방산 고성장이 이어지면 기업가치가 상승할 가능성이 있다고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report notes that if mobile carriers defer network upgrade investment, the company's results and outlook could be negatively affected.",
+   "ko": "보고서는 이동통신사업자의 네트워크 고도화 투자가 이연되면 동사의 실적과 전망에 부정적일 수 있다고 지적했다."
+  },
+  {
+   "en": "Revenue is concentrated, with the top five customers accounting for 47.18% of FY2025 revenue.",
+   "ko": "매출이 특정 고객에 집중되어 있으며, 2025년 상위 5대 매출처의 비중은 47.18%이다."
+  },
+  {
+   "en": "The source notes that V2X revenue at Wetis is small, about KRW 1.5bn in FY2025, because the autonomous driving market has not yet fully developed.",
+   "ko": "원문은 자율주행 시장이 아직 본격화되지 않아 웨이티즈의 V2X 매출 규모는 2025년 연매출 약 15억원으로 미미하다고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "According to the FY2025 annual report cited in the source, the largest shareholder is ㈜LIG with a 30.0% stake, and the largest shareholder group including six other holders owns 30.11%. ㈜LIG is the holding company of the LIG group. In the source's table, FY2025 operating profit was KRW 94.9bn and net income was KRW 108.1bn for ㈜LIG. The source shows a dividend yield of 0.4% for FY2025 and 0.4% for 2026F. The source does not discuss treasury shares.",
+  "ko": "원문이 인용한 2025년 사업보고서 기준으로 최대주주는 ㈜LIG로 지분율은 30.0%이며, 최대주주 등은 ㈜LIG 외 6인으로 지분율 30.11%이다. ㈜LIG는 LIG그룹의 지주회사이다. 원문 표에 따르면 ㈜LIG의 2025년 영업이익은 949억원, 당기순이익은 1,081억원이다. 배당수익률은 2025년 0.4%, 2026년 예상 0.4%로 제시되었다. 원문은 자기주식에 대해서는 다루지 않았다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "93858",
+  "date": "2026-07-03",
+  "title": "매출 및 이익 성장 재개",
+  "page": "https://m.stock.naver.com/research/company/93858"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

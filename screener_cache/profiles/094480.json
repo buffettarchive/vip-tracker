@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Payment gateway (PG) operator for mobile and card payments, plus gift vouchers and digital finance",
+  "ko": "휴대폰과 신용카드 결제를 처리하는 PG사이며 모바일 상품권과 디지털 금융도 영위하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Galaxia MoneyTree is a payment gateway (PG) company that routes online payments for merchants, mainly mobile phone and credit card payments. Its business has three segments: electronic payment, O2O (mobile gift vouchers, coupons and prepaid payment), and other businesses (the Moneytree platform, blockchain and NFT). The company was founded as Barobision in October 1994 and listed on KOSDAQ in July 2007.",
+   "The company earns fees as a fixed percentage of transaction value. According to the source, it charges merchants an average of 1-2% on credit card payments and 4-5% on mobile phone payments. For mobile phone payments, the company settles with merchants before receiving funds from carriers, so it bears the bad debt risk. Revenue in 1H22 cumulative was split 68.0% electronic payment, 23.7% O2O and 8.3% other.",
+   "On market size, the source states that mobile phone micropayment volume grew from KRW 1.8tn in 2010 to KRW 4.8tn in 2019, an 11.8% annual rate, but growth slowed from 2020. The report says credit card based e-payment makes up 81% of the market and that the company has started selling it actively. The source also states that the company holds the number one share of mobile gift vouchers."
+  ],
+  "ko": [
+   "갤럭시아머니트리는 가맹점을 대신해 온라인 결제를 중개하는 PG사이며, 주로 휴대폰과 신용카드 결제를 처리한다. 사업은 전자결제, O2O(모바일 상품권, 쿠폰, 선불결제), 기타사업(머니트리 플랫폼, 블록체인, NFT)으로 나뉜다. 1994년 10월 바로비젼㈜으로 설립되었으며 2007년 7월 코스닥에 상장했다.",
+   "수익은 결제 금액에 정률로 부과하는 수수료에서 발생한다. 보고서에 따르면 신용카드 결제는 가맹점에 평균 1~2%, 휴대폰 결제는 4~5% 수수료를 부과한다. 휴대폰 결제는 통신사로부터 대금을 받기 전에 가맹점에 먼저 정산하는 구조이므로 대손 위험을 동사가 부담한다. 2022년 3분기 누적 매출은 전자결제 68.0%, O2O 23.7%, 기타 8.3%로 구성되었다.",
+   "시장 측면에서 보고서는 휴대폰 소액결제 거래대금이 2010년 1.8조원에서 2019년 4.8조원으로 연평균 11.8% 성장했으나 2020년 이후 성장률이 둔화되었다고 밝혔다. 신용카드 기반 전자지급결제는 시장의 81%를 차지한다고 보고서가 밝혔다. 또한 모바일 상품권 시장에서 동사가 점유율 1위라고 보고서가 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue split, 3Q22 cumulative",
+   "ko": "2022년 3분기 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Electronic payment (PG)",
+    "ko": "전자결제(PG)",
+    "pct": 68.0
+   },
+   {
+    "en": "O2O (mobile gift vouchers, coupons, prepaid payment)",
+    "ko": "O2O(모바일 상품권, 쿠폰, 선불결제)",
+    "pct": 23.7
+   },
+   {
+    "en": "Other (Moneytree platform, blockchain and NFT)",
+    "ko": "기타(머니트리 플랫폼, 블록체인, NFT)",
+    "pct": 8.3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Electronic payment gateway: routes mobile phone, credit card and account transfer payments between merchants and card issuers or carriers, and earns a fee on each transaction",
+   "ko": "전자결제 게이트웨이: 휴대폰, 신용카드, 계좌이체 결제를 가맹점과 카드사 또는 통신사 사이에서 처리하며 거래마다 수수료를 받는다"
+  },
+  {
+   "en": "Mobile gift vouchers and coupons: converts paper vouchers into mobile form and sells them through B2B and B2C distribution channels for a fee of about 3-4%",
+   "ko": "모바일 상품권 및 쿠폰: 종이 상품권을 모바일 형태로 발행하고 B2B, B2C 유통채널을 통해 약 3~4% 수수료를 받고 판매한다"
+  },
+  {
+   "en": "Prepaid payment, including convenience store payment: prepaid balances usable online, and online orders paid in cash at convenience stores, with fees of about 3-4% and 2-3% respectively",
+   "ko": "선불결제(편의점 결제 포함): 충전한 금액을 온라인에서 사용하고, 온라인 주문을 편의점에서 현금으로 결제하며 각각 약 3~4%, 2~3% 수수료를 받는다"
+  },
+  {
+   "en": "Moneytree platform: a consumer payment app that combines scattered points and vouchers into Moneytree Cash for ATM withdrawal, transfers and payments; a Moneytree card was launched in early March 2023 for use at about 3 million offline stores like a debit card",
+   "ko": "머니트리 플랫폼: 흩어진 포인트와 상품권을 머니트리 캐시로 전환해 ATM 출금, 송금, 결제에 쓰는 생활금융 앱이다. 2023년 3월초 약 300만 오프라인 매장에서 체크카드처럼 쓰는 머니트리 카드를 출시했다"
+  },
+  {
+   "en": "Blockchain and NFT: the subsidiary Galaxia Metaverse operates the digital currency GXA as an operating agent, and Galaxia Next runs the MetaGalaxia NFT marketplace",
+   "ko": "블록체인 및 NFT: 자회사 갤럭시아메타버스가 디지털 화폐 갤럭시아(GXA)의 운영을 대행하고, 갤럭시아넥스트가 NFT 마켓 플랫폼 메타갤럭시아를 운영한다"
+  }
+ ],
+ "customers": {
+  "en": "Merchants pay the company fees to process their payments. Named partners in the source include Woowa Brothers (우아한형제들) and eBay Korea (이베이코리아) for payment services and XL Games (엑스엘게임즈) for an earlier payment contract. Voucher distribution uses B2B channels such as Samsung Electronics and LG Electronics and B2C channels such as KakaoTalk and TMON. Prepaid convenience store payment targets minors and foreigners who find card issuance difficult, with small overseas remittance as the largest use, and the company has partnerships with five firms including Zmoney Trans (지머니트랜스) and Hanpass (한패스).",
+  "ko": "가맹점이 결제 처리에 대해 수수료를 지급한다. 보고서에 언급된 결제 계약 파트너는 우아한형제들, 이베이코리아, 엑스엘게임즈이다. 상품권 유통은 삼성전자, LG전자 같은 B2B 채널과 카카오톡, 티몬 같은 B2C 채널을 통해 이루어진다. 편의점 선불결제의 수요층은 카드 발급이 어려운 미성년자와 외국인이며, 소액 해외송금이 가장 큰 비중을 차지한다. 해외송금 업체인 지머니트랜스, 한패스 등 5개 업체와 제휴를 맺었다."
+ },
+ "competition": {
+  "en": "The source states that the company holds the number one market share in mobile gift vouchers, but it does not give the share figure or the basis for the ranking. No competitors are named in the source. Credit card based e-payment is described as 81% of the payment market, which is the market the company is expanding into.",
+  "ko": "보고서는 모바일 상품권 시장에서 동사가 점유율 1위라고 밝혔으나 점유율 수치와 산정 근거는 제시하지 않았다. 보고서에 경쟁사는 언급되지 않았다. 신용카드 기반 전자지급결제는 전체 결제 시장의 81%이며, 동사는 이 시장에서 영업을 확대하고 있다."
+ },
+ "milestones": [
+  {
+   "year": "1994",
+   "en": "Founded in October 1994 as Barobision, originally to make and sell hardware and software.",
+   "ko": "1994년 10월 바로비젼㈜으로 설립되었으며 당초 하드웨어 및 소프트웨어 제조, 도매를 목적으로 했다."
+  },
+  {
+   "year": "2007",
+   "en": "Listed on KOSDAQ in July 2007.",
+   "ko": "2007년 7월 코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2008",
+   "en": "Became part of the Hyosung group after the largest shareholder changed to Hyosung ITX.",
+   "ko": "2008년 9월 최대주주가 효성ITX㈜로 변경되며 효성그룹 계열사에 편입되었다."
+  },
+  {
+   "year": "2017",
+   "en": "Launched the Moneytree mobile living finance platform, which combines points, vouchers and coupons.",
+   "ko": "포인트, 상품권, 쿠폰을 모은 모바일 생활금융 플랫폼 머니트리 서비스를 오픈했다."
+  },
+  {
+   "year": "2021",
+   "en": "Established Galaxia Metaverse, a blockchain subsidiary, in May 2021, and launched the MetaGalaxia NFT marketplace in November 2021.",
+   "ko": "2021년 5월 블록체인 전문 자회사 갤럭시아메타버스㈜를 설립했고, 11월 NFT 마켓 플랫폼 메타갤럭시아를 런칭했다."
+  },
+  {
+   "year": "2022",
+   "en": "Established Galaxia Next and transferred the NFT business to it. Also established GALAXIA SG PTE. LTD. in Singapore in March 2022.",
+   "ko": "2022년 갤럭시아넥스트㈜를 설립하고 NFT 사업을 양도받게 했으며, 3월에는 싱가포르 법인 GALAXIA SG PTE. LTD.를 설립했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects revenue growth from the payment market. It forecasts electronic payment revenue to rise 18.3% in 2023, after mobile payment growth slowed from 2020 and the company began pushing credit card based payment services.",
+   "ko": "보고서는 전자지급결제 시장 성장에 따른 매출 증가를 기대했다. 2020년 이후 휴대폰 결제 성장이 둔화되자 동사가 신용카드 기반 서비스 영업을 시작했으며, 2023년 전자결제 매출이 18.3% 증가할 것으로 전망했다."
+  },
+  {
+   "en": "The report expects new revenue sources from digital finance. It notes the digital finance unit is currently loss-making but expects it to become a new profit source as the industry grows.",
+   "ko": "보고서는 디지털 금융 사업을 통한 매출원 다변화를 기대했다. 현재 디지털 금융은 적자 사업부이나 산업이 성장함에 따라 새로운 이익원으로 부각될 것으로 예상했다."
+  },
+  {
+   "en": "The report estimates 2023 revenue of KRW 130.7bn (+16.5% YoY) and operating profit of KRW 9.3bn (+7.9% YoY), with an operating margin of 7.1% (down 0.6 percentage points YoY).",
+   "ko": "보고서는 2023년 매출액을 1,307억원(+16.5%YoY), 영업이익을 93억원(+7.9%YoY), 영업이익률을 7.1%(-0.6%pYoY)로 추정했다."
+  },
+  {
+   "en": "The report puts the 2023 expected PBR at 2.5x, slightly above the company's average of 2.2x since 2011, and expects a re-rating if results from the STO business become visible.",
+   "ko": "보고서는 2023년 예상 PBR을 2.5배로 제시했으며 이는 2011년 이후 평균 2.2배보다 소폭 높다고 밝혔다. STO 사업 성과가 가시화되면 주가 재평가가 이루어질 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report flags the possibility of more intense competition in the payment market.",
+   "ko": "보고서는 지급결제 시장의 경쟁이 격화될 개연성을 리스크 요인으로 꼽았다."
+  },
+  {
+   "en": "The report flags the possibility that financial authorities delay the introduction of the STO system.",
+   "ko": "보고서는 금융당국의 STO 제도 도입 시기가 지연될 가능성을 리스크 요인으로 꼽았다."
+  }
+ ],
+ "governance": {
+  "en": "As of end September 2022, the largest shareholder was Cho Hyun-joon of Hyosung Corp with 32.99%. Including his spouse Tina Mikyung Lee (0.9%), related parties held 33.99%. Hyosung ITX held 16.7% and Trinity Asset Management held 8.41%. In November 2022, Hyosung ITX sold 12.4% to Galaxia SM, which became the second largest shareholder. The source says the sale was made to resolve a violation of the holding company conduct restriction rules under the Fair Trade Act. The cover lists Galaxia SM and three others as major shareholders with 54.65%.",
+  "ko": "2022년 9월말 기준 최대주주는 ㈜효성의 조현준 대표이사로 지분율 32.99%이다. 배우자 Tina Mikyung Lee의 지분 0.9%를 포함한 특수관계자 지분율은 33.99%이다. 효성ITX㈜가 16.7%, 트리니티에셋매니지먼트㈜가 8.41%를 보유했다. 2022년 11월 효성ITX㈜가 지분 12.4%를 ㈜갤럭시아에스엠에 매각하면서 ㈜갤럭시아에스엠이 2대 주주가 되었다. 보고서는 이 매각이 공정거래법상 지주회사 행위제한 규정 위반을 해소하기 위한 것이라고 밝혔다. 표지에는 갤럭시아에스엠 외 3인의 주요주주 지분율이 54.65%로 표시되어 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "63392",
+  "date": "2023-03-15",
+  "title": "STO(Security Token Offering) 사업에 대한 기대",
+  "page": "https://m.stock.naver.com/research/company/63392"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

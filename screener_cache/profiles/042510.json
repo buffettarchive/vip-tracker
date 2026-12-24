@@ -1,0 +1,152 @@
+{
+ "tagline": {
+  "en": "Korean biometric authentication and mobile ID security provider with white-hat consulting",
+  "ko": "FIDO 생체인증 기반 보안 인증 솔루션, 모바일 신분증, 화이트햇 컨설팅 전문기업"
+ },
+ "overview": {
+  "en": [
+   "Founded in October 2012, the company provides security authentication solutions built on FIDO biometric authentication to financial companies, public institutions and general corporations. Under FIDO, biometric data stays on the user's device and authentication uses public key signatures, so only the authentication result is exchanged. The source says this reduces risks tied to passwords, such as reuse, server breaches and phishing.",
+   "Revenue comes from two segments. The solution segment covers zero trust and national network security (N2SF) solutions. The service segment covers white-hat consulting, IDaaS authentication and blockchain services (BaaS). In FY2025, consolidated revenue was KRW 63.8bn (+2.0% YoY) and operating profit was KRW 2.8bn (+41.4% YoY). The report forecasts 2026 revenue of KRW 69.9bn (+9.6% YoY) and operating profit of KRW 4.5bn (+60.4% YoY).",
+   "According to the source, the OnePass solution holds the number one share of the domestic biometric authentication market, which the source estimates at 80%. New growth areas include agentic AI security, which the company plans to launch in 2H26 with revenue expected from 2027. For overseas business, the company is pursuing Southeast Asia and South America first, and is working to win a mobile ID project in Indonesia."
+  ],
+  "ko": [
+   "라온시큐어는 2012년 10월 설립된 보안 인증 솔루션 전문기업이다. FIDO 생체인증 기술을 기반으로 금융사, 공공기관, 일반 기업에 인증 솔루션을 제공한다. FIDO는 생체정보를 기기에 저장하고 공개키 전자서명으로 인증 결과만 주고받는 방식이어서, 보고서는 비밀번호 방식의 재사용, 서버 유출, 피싱 위험을 낮춘다고 설명했다.",
+   "매출은 솔루션 사업 부문과 서비스 사업 부문에서 발생한다. 솔루션 사업은 제로 트러스트와 국가망보안체계 구현 솔루션으로 구성되며, 서비스 사업은 화이트햇 컨설팅, IDaaS 인증, 블록체인서비스로 나뉜다. 2025년 연결 매출은 638억 원(전년 대비 +2.0%), 영업이익은 28억 원(+41.4%)이었다. 보고서는 2026년 매출 699억 원(+9.6%), 영업이익 45억 원(+60.4%)을 전망했다.",
+   "보고서에 따르면 OnePass 솔루션은 국내 생체인증 시장에서 점유율 1위를 지속 중이며, 점유율은 80% 추정치이다. 신사업으로는 에이전틱 AI 보안을 2H26 중 런칭할 계획이며 2027년부터 매출 발생을 기대하고 있다. 해외 사업은 동남아와 남미를 우선 모색하고 있으며, 인도네시아 모바일 신분증 사업 수주를 추진 중이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 consolidated revenue",
+   "ko": "2025년 연결 매출"
+  },
+  "items": [
+   {
+    "en": "Service segment (white-hat consulting, IDaaS authentication, blockchain service BaaS)",
+    "ko": "서비스 사업 부문 (화이트햇 컨설팅, IDaaS 인증, 블록체인서비스)",
+    "pct": 51.3
+   },
+   {
+    "en": "Solution segment (zero trust and N2SF solutions, PC, mobile and ubiquitous PKI security)",
+    "ko": "솔루션 사업 부문 (제로 트러스트 및 N2SF 솔루션, PC, 모바일, 유비쿼터스 PKI 보안)",
+    "pct": 49.5
+   },
+   {
+    "en": "Consolidation adjustments for subsidiaries",
+    "ko": "연결대상 종속회사 연결조정",
+    "pct": -0.8
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "OnePass, TouchEn and TouchEn mTransKey: mobile security products offering FIDO biometric identity verification, with OnePass certified by the FIDO Alliance as a multi-factor authentication solution",
+   "ko": "OnePass, TouchEn, TouchEn mTransKey: FIDO 생체인증 기반 신원 확인을 모바일 환경에서 제공하는 보안 제품이며, OnePass는 FIDO 얼라이언스 인증을 받은 다중인증 솔루션이다."
+  },
+  {
+   "en": "TouchEn, TouchEn Key and TransKey: PC security products for keyboard security, web security, anti-virus and firewall in online services",
+   "ko": "TouchEn, TouchEn Key, TransKey: 온라인 서비스 환경에서 키보드 보안, 웹보안, 백신, 방화벽 기능을 제공하는 PC 보안 제품이다."
+  },
+  {
+   "en": "Key#biz and Key#XML: ubiquitous PKI products providing cryptographic authentication and electronic signatures for online services",
+   "ko": "Key#biz, Key#XML: 온라인 서비스에서 암호인증과 전자서명 기능을 제공하는 유비쿼터스 PKI 제품이다."
+  },
+  {
+   "en": "USIM smart authentication and smart anti-phishing (MobiSign): issues and stores public certificates on smartphone USIM and helps block phishing fraud",
+   "ko": "USIM 스마트인증, 스마트안티피싱 모비싸인: 스마트폰 USIM에 공동인증서를 발급, 저장하고 피싱 사기를 차단하는 서비스 제품이다."
+  },
+  {
+   "en": "OmniOne Digital ID, OmniOne CX and OmniOne Enterprise: blockchain-based digital ID platform for issuing and verifying identities and credentials, including mobile ID",
+   "ko": "OmniOne Digital ID, OmniOne CX, OmniOne Enterprise: 신원과 자격을 발급하고 검증하는 블록체인 기반 디지털 ID 플랫폼이며 모바일 신분증 구축에 쓰인다."
+  },
+  {
+   "en": "White-hat consulting services, including Laon IS Consulting, Laon Risk Proof and the subscription penetration testing service Laon PTaaS launched in 2025",
+   "ko": "라온 IS 컨설팅, 라온 Risk Proof, 2025년 출시된 구독형 모의해킹 서비스 라온 PTaaS 등 화이트햇 컨설팅 서비스이다."
+  }
+ ],
+ "customers": {
+  "en": "According to the source, the company serves more than 1,000 major domestic public institutions, financial public enterprises, financial companies and large corporations. Overseas public and financial customers are expected to grow gradually as the Southeast Asia business expands.",
+  "ko": "보고서에 따르면 국내 1,000여 개 주요 공공기관, 금융 공기업, 금융사, 일반 대기업이 고객이다. 중장기적으로 동남아 중심 해외 사업이 확대되면 해외 공공기관과 금융사 고객도 점진적으로 늘어날 수 있다고 보고서는 전망했다."
+ },
+ "competition": {
+  "en": "Per the source, the OnePass solution holds the number one share of the domestic biometric authentication market, which the source estimates at 80%. The source does not name specific competitors. It does cite lower profitability compared with competitors as a risk factor.",
+  "ko": "보고서에 따르면 OnePass 솔루션은 국내 생체인증 시장에서 점유율 1위를 지속 중이며 점유율은 80% 추정치이다. 보고서는 경쟁사를 구체적으로 언급하지 않았다. 다만 경쟁사 대비 낮은 수익성을 리스크 요인으로 제시했다."
+ },
+ "milestones": [
+  {
+   "year": "2012",
+   "en": "Founded in October 2012. Revenue for the year was KRW 13.9bn.",
+   "ko": "2012년 10월 설립되었으며 당해 연매출은 139억 원이었다."
+  },
+  {
+   "year": "2017",
+   "en": "Annual revenue grew to KRW 21.2bn. The company had reached over 20 million FIDO biometric authentication users and more than 1,000 domestic and overseas customers during 2012 to 2017.",
+   "ko": "연매출이 212억 원으로 성장했으며, 2012년부터 2017년 사이 FIDO 생체인증 사용자 2,000만 명 이상과 국내외 고객사 1,000곳 이상을 확보했다."
+  },
+  {
+   "year": "2021",
+   "en": "Began commercial operation of mobile ID products designed and developed for Korea.",
+   "ko": "국내 모바일 신분증 제품을 설계, 개발해 2021년부터 상용화에 성공했다."
+  },
+  {
+   "year": "2023",
+   "en": "Annual revenue reached KRW 51.8bn, surpassing KRW 50bn for the first time 11 years after founding.",
+   "ko": "연매출 518억 원을 기록하며 설립 11년 만에 연매출 500억 원을 돌파했다."
+  },
+  {
+   "year": "2025",
+   "en": "Launched the subscription penetration testing service Laon PTaaS. Consolidated revenue for FY2025 was KRW 63.8bn.",
+   "ko": "구독형 모의해킹 서비스 라온 PTaaS를 출시했으며 2025년 연결 매출은 638억 원이었다."
+  },
+  {
+   "year": "2026",
+   "en": "Planned launch of the agentic AI security business in 2H26, with revenue expected from 2027, according to the source.",
+   "ko": "보고서에 따르면 에이전틱 AI 보안 신사업을 2H26 중 런칭할 계획이며 2027년부터 매출 발생을 기대하고 있다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report cites growth in the mobile ID business as the first investment point.",
+   "ko": "보고서는 모바일 신분증 사업의 성장성을 첫 번째 투자포인트로 제시했다."
+  },
+  {
+   "en": "The report expects growth in the white-hat consulting business as the second investment point.",
+   "ko": "보고서는 화이트햇 컨설팅 사업의 성장을 두 번째 투자포인트로 기대했다."
+  },
+  {
+   "en": "The report expects new businesses, including post-quantum cryptography solutions and agentic AI security, to support medium to long-term growth.",
+   "ko": "보고서는 양자내성암호 솔루션과 에이전틱 AI 보안을 포함한 신사업이 중장기 성장을 뒷받침할 것으로 기대했다."
+  },
+  {
+   "en": "The report notes the stock traded at a 2026 PER of 17.8x and says valuation could rise if white-hat penetration testing technology advances, overseas mobile ID orders become visible, or AI security automation commercialization becomes clear.",
+   "ko": "보고서는 2026년 PER이 17.8배 수준으로 거래 중이라고 밝히면서, 모의해킹 기술 고도화, 해외 모바일 신분증 수주 가시화, 에이전틱 AI 보안 자동화 사업화가 확인되면 기업가치가 상승할 수 있다고 봤다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report identifies lower profitability compared with competitors as a risk factor.",
+   "ko": "보고서는 경쟁사 대비 낮은 수익성을 리스크 요인으로 제시했다."
+  },
+  {
+   "en": "The report's upside case depends on overseas mobile ID orders becoming visible, which the source does not yet confirm, and the company is still pursuing the Indonesia project.",
+   "ko": "보고서의 상승 시나리오는 해외 모바일 신분증 수주가 가시화되는 것을 전제로 하며, 보고서는 인도네시아 사업 수주를 아직 추진 중이라고 밝혔다."
+  },
+  {
+   "en": "Revenue from the agentic AI security business is expected from 2027, so its contribution depends on the timing of the planned 2H26 launch.",
+   "ko": "에이전틱 AI 보안 사업의 매출은 2027년부터 기대되므로, 2H26 중 계획된 런칭 일정에 따라 기여 시점이 달라질 수 있다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is Lee Soon-hyung, the representative director, who holds 17.26%. As of 1Q26, the largest shareholder and related parties together held 39.01%, and the source separately shows affiliate Laon Corporation at 16.49%. The source shows a dividend yield of 0.0% for 2022 through 2026F.",
+  "ko": "최대주주는 이순형 대표이사로 지분 17.26%를 보유하고 있다. 1Q26 기준 최대주주 및 특수관계인 지분은 39.01%이며, 보고서는 관계사 라온코퍼레이션 지분을 16.49%로 별도 표시했다. 배당수익률은 2022년부터 2026F까지 0.0%로 나타났다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "93638",
+  "date": "2026-06-23",
+  "title": "성장하고 있는 AI 보안, 인증 플랫폼 강소기업",
+  "page": "https://m.stock.naver.com/research/company/93638"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

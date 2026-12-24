@@ -1,0 +1,114 @@
+{
+ "tagline": {
+  "en": "Licenses video codec chip IP (H.264, H.265, AV1) to global fabless chip designers",
+  "ko": "글로벌 팹리스 기업에 H.264, H.265, AV1 등 비디오 코덱 IP를 라이선스 형태로 공급"
+ },
+ "overview": {
+  "en": [
+   "Chips&Media designs video codec IP, which is circuit design know-how for compressing and decompressing video data, and licenses it to semiconductor designers. It does not manufacture chips itself. Its core products are international standard codec IP such as H.264, H.265 (HEVC) and AV1, supplied to customers in mobile, automotive, digital TV and set-top box, security camera and data center applications.",
+   "Revenue consists of license revenue and royalty revenue. License revenue is an upfront payment a customer makes to use the IP in chip design, and it varies by year depending on the number and size of contracts. Royalty revenue is tied to chip mass production and shipment volumes, so it accumulates as customers ship more chips. Cost of revenue was 0.0% of revenue in 2025, and SG&A was 75.5% of revenue, so SG&A is the main cost item.",
+   "The source describes the video codec IP market as an oligopoly of a few global specialized IP companies. Domestic peers Openedge Technology and Qualitas Semiconductor both reported operating losses in 2025, while Chips&Media reported an operating profit. The source does not disclose Chips&Media's market share."
+  ],
+  "ko": [
+   "칩스앤미디어는 영상 데이터를 압축하고 복원하는 회로 설계 자산인 비디오 코덱 IP를 설계해 반도체 설계 기업에 라이선스 형태로 공급하는 팹리스 IP 기업이다. 칩을 직접 제조하지 않으며, H.264, H.265(HEVC), AV1 등 국제 표준 코덱 IP를 모바일, 자동차, 디지털TV 및 셋톱박스, 보안카메라, 데이터센터 등 응용 분야의 고객사에 제공한다.",
+   "수익은 라이선스 수익과 로열티 수익으로 나뉜다. 라이선스 수익은 고객사가 칩 설계에 IP를 활용하기 위해 내는 초기 계약금으로, 계약 건수와 규모에 따라 연도별 변동성이 있다. 로열티 수익은 고객사의 칩 양산과 출하량에 연동되어 고객사가 칩을 더 많이 출하할수록 누적된다. 2025년 매출원가율은 0.0%였으며, 판매관리비율은 75.5%로 판매관리비가 주요 비용 항목이다.",
+   "자료는 비디오 코덱 IP 시장을 글로벌 소수 전문 IP 기업이 경쟁하는 과점 구조로 설명한다. 국내 경쟁사인 오픈엣지테크놀로지와 퀄리타스반도체는 2025년에 영업손실을 기록했으나, 칩스앤미디어는 영업이익을 기록했다. 자료에는 칩스앤미디어의 시장점유율이 제시되어 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "H.264, H.265 (HEVC) and AV1 video codec IP, licensed to chip designers for video compression and decompression in mobile, automotive, TV and set-top box, security camera and data center chips",
+   "ko": "H.264, H.265(HEVC), AV1 비디오 코덱 IP, 모바일, 자동차, TV 및 셋톱박스, 보안카메라, 데이터센터 칩의 영상 압축과 복원에 쓰이도록 칩 설계사에 라이선스 공급"
+  },
+  {
+   "en": "Video IP linked to NPU (neural processing unit), which the source says the company is developing to extend the range of semiconductor platforms it can serve",
+   "ko": "자료에 따르면 적용 가능한 반도체 플랫폼 범위를 넓히기 위해 개발 중인 NPU 연동 비디오 IP"
+  }
+ ],
+ "customers": {
+  "en": "Global fabless chip designers and system semiconductor design companies. Major customer groups are companies designing mobile application processors (AP), automotive semiconductors and smart TV SoCs. The company holds customers across Asia, North America and Europe. The source also says it is expanding into security cameras and data centers, and into automotive electronics and ADAS chip designers.",
+  "ko": "글로벌 팹리스 기업과 시스템반도체 설계 기업이 주요 고객이다. 주요 고객군은 모바일 AP, 자동차 반도체, 스마트TV SoC를 설계하는 기업이며, 아시아, 북미, 유럽 등 여러 지역에 걸쳐 다수의 고객사를 보유한다. 자료는 보안카메라, 데이터센터, 자동차 전장 및 ADAS 칩 설계사 등으로 고객 기반을 넓히고 있다고 설명한다."
+ },
+ "competition": {
+  "en": "The source does not disclose Chips&Media's market share or rank. It describes the video codec IP market as an oligopoly of a few global specialized IP firms. Named domestic peers are Openedge Technology (394280) and Qualitas Semiconductor (432720), both loss-making in 2025. The source also names Verisilicon, a Chinese company, as a rising competitor in video codec IP. It names ARM, Synopsys and Cadence as leaders in CPU, GPU and interface IP, which are not the company's core segment.",
+  "ko": "자료에는 칩스앤미디어의 시장점유율이나 순위가 제시되어 있지 않다. 자료는 비디오 코덱 IP 시장을 글로벌 소수 전문 IP 기업이 경쟁하는 과점 구조로 설명한다. 국내 피어 기업은 오픈엣지테크놀로지(394280)와 퀄리타스반도체(432720)이며, 두 기업 모두 2025년 적자를 기록했다. 자료는 비디오 코덱 IP 분야에서 중국계 Verisilicon과의 경쟁이 심화되고 있다고 밝히고, CPU, GPU 및 인터페이스 IP 분야에서는 ARM, Synopsys, Cadence가 높은 점유율을 유지하고 있다고 설명한다."
+ },
+ "milestones": [
+  {
+   "year": "2003",
+   "en": "Founded. From the start it developed mainstream standard codec IP such as MPEG-4 and H.264 and began supplying fabless and IDM customers in Korea and abroad.",
+   "ko": "설립. 설립 초기부터 MPEG-4, H.264 등 주류 표준 코덱 IP를 개발해 국내외 팹리스 및 IDM 고객사에 공급하기 시작했다."
+  },
+  {
+   "year": "2015",
+   "en": "Listed on KOSDAQ on August 5, 2015, becoming a public company.",
+   "ko": "2015년 8월 5일 코스닥 시장에 상장하며 공개 기업으로 전환했다."
+  },
+  {
+   "year": "2021",
+   "en": "Revenue of about KRW 20bn, as stated in the source.",
+   "ko": "매출액 약 200억원을 기록했다고 자료는 밝힌다."
+  },
+  {
+   "year": "2023",
+   "en": "Revenue KRW 27.569bn and operating profit KRW 7.774bn, an operating margin of 28.2%.",
+   "ko": "매출액 275억6,900만원, 영업이익 77억7,400만원, 영업이익률 28.2%를 기록했다."
+  },
+  {
+   "year": "2024",
+   "en": "Revenue declined 1.8% to KRW 27.075bn, with operating margin of 19.5%. The source describes this as a temporary slowdown.",
+   "ko": "매출액이 1.8% 감소한 270억7,500만원, 영업이익률 19.5%를 기록했다. 자료는 이를 일시적 둔화로 설명한다."
+  },
+  {
+   "year": "2025",
+   "en": "Revenue KRW 28.467bn, up 5.1% year on year. Operating profit KRW 6.964bn, up 31.9%, with operating margin of 24.5%.",
+   "ko": "매출액 284억6,700만원으로 전년 대비 5.1% 증가했다. 영업이익은 69억6,400만원으로 31.9% 증가했으며, 영업이익률은 24.5%였다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says 2025 net income fell to KRW 5.923bn from KRW 10.009bn, mainly because of a KRW 3.183bn loss from subsidiaries and associates, even though operating margin rose to 24.5%.",
+   "ko": "자료는 2025년 당기순이익이 100억900만원에서 59억2,300만원으로 감소한 것이 종속 및 관계기업 관련 손익의 31억8,300만원 손실이 주된 원인이라고 설명한다. 같은 기간 영업이익률은 24.5%로 상승했다."
+  },
+  {
+   "en": "The report says the accumulation of royalty revenue as customers ship more chips is the key variable for future results.",
+   "ko": "자료는 고객사의 출하 증가에 따른 로열티 수익의 누적 확대 여부가 향후 실적의 핵심 변수가 될 것으로 본다."
+  },
+  {
+   "en": "The report expects on-device AI, autonomous driving and high-resolution video processing demand to increase the adoption of video codec IP.",
+   "ko": "자료는 온디바이스 AI와 자율주행 분야의 고화질 영상처리 수요 확대가 비디오 코덱 IP 채택을 늘릴 것으로 전망한다."
+  },
+  {
+   "en": "The report notes that Openedge Technology and Qualitas Semiconductor have remained loss-making, while the company reported a positive 2025 ROE of 7.4%.",
+   "ko": "자료는 오픈엣지테크놀로지와 퀄리타스반도체가 적자 상태가 지속된 반면, 칩스앤미디어는 2025년 ROE 7.4%를 기록했다고 짚는다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source says customer investment cuts during a global semiconductor cycle could increase volatility in license and royalty revenue.",
+   "ko": "자료는 글로벌 반도체 경기 사이클에 따른 고객사 투자 축소 시 라이선스 및 로열티 수익의 변동성이 커질 수 있다고 밝힌다."
+  },
+  {
+   "en": "The source says intensifying competition with large global IP companies such as ARM and Cadence could pressure profitability.",
+   "ko": "자료는 ARM, Cadence 등 글로벌 대형 IP 기업과의 경쟁 심화가 수익성 압박 요인이 될 수 있다고 밝힌다."
+  },
+  {
+   "en": "The source says spread of open-source codec standards such as AV1 could change the paid codec license market, and that the speed of developing IP for new standards is a key variable. It also notes that US-China trade disputes and supply chain changes could cause customers to change design schedules or volumes.",
+   "ko": "자료는 AV1 등 오픈소스 코덱 표준의 확산이 유료 코덱 라이선스 시장의 구조를 바꿀 수 있으며, 신규 표준 대응 IP 개발 속도가 중요한 변수라고 밝힌다. 또한 미중 무역 분쟁과 공급망 재편이 고객사의 설계 일정이나 물량 변경을 불러올 수 있다고 언급한다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder Han Tu Semiconductor Investment Co., Ltd. (한투반도체투자주식회사) holds about 31.26%. Related parties other than the largest shareholder hold about 2.98%, and other shareholders hold about 65.76%. The source describes the shareholder structure as relatively dispersed rather than concentrated around a specific controlling holder. Dividend per share was KRW 116 in 2025 (dividend yield 0.6%), KRW 100 in 2024 and KRW 0 in 2023.",
+  "ko": "최대주주 한투반도체투자주식회사가 약 31.26%를 보유하고 있으며, 최대주주를 제외한 특수관계인 지분은 약 2.98%다. 기타 주주 비중은 약 65.76%다. 자료는 특정 최대주주 중심의 집중 구조라기보다 비교적 분산된 주주 구성으로 본다. 주당배당금은 2025년 116원(배당수익률 0.6%), 2024년 100원, 2023년 0원이었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91442",
+  "date": "2026-04-13",
+  "title": "[AI] 비디오 코덱 IP 전문 반도체 설계 기업",
+  "page": "https://m.stock.naver.com/research/company/91442"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,62 @@
+{
+ "tagline": {
+  "en": "Sells construction rebar made in a 120-ton electric furnace and rolling mill",
+  "ko": "120톤 전기로와 압연설비로 건설용 철근을 생산해 판매하는 철강사이다"
+ },
+ "overview": {
+  "en": [
+   "KISCO operates a 120-ton electric furnace and rolling mill to produce rebar used in building structures. It sells the rebar to construction companies, distributors and the Public Procurement Service (PPS). The company reports a single operating segment.",
+   "FY2025 (18th term) revenue was KRW 486.6bn, down KRW 113.4bn or 18.90% from the prior year. Rebar accounted for 93.96% of total revenue. The company calculates its average selling price as total sales divided by total volume, and the average rebar price fell from KRW 838,286 per ton in the 17th term to KRW 768,503 per ton in the 18th term. The company attributes this mainly to lower rebar market selling prices.",
+   "Sales are mainly domestic and are based on orders and planned production. Domestic payment is made in cash or bills. Export sales were recorded only in the 16th and 17th terms, and none were recorded in the 18th term. The source does not give the company's market share or rank."
+  ],
+  "ko": [
+   "한국철강은 120톤 전기로와 압연설비로 건축구조용 철근을 생산해 건설사, 유통상, 조달청 등에 판매하는 철강사이다. 보고서상 영업부문은 단일하다.",
+   "2025년(제18기) 매출은 4,866억원으로 전년 대비 1,134억원, 18.90% 감소했다. 철근 제품이 총매출의 93.96%를 차지했다. 평균 판매가격은 총매출액을 총판매수량으로 나눈 값으로 산출하며, 철근 평균 가격은 제17기 톤당 838,286원에서 제18기 768,503원으로 하락했다. 회사는 철근 시장 판매가격의 하락을 주요 원인으로 제시했다.",
+   "판매는 주로 국내에서 주문 및 계획생산 방식으로 이루어지며, 내수 결제는 현금 및 어음으로 이루어진다. 수출 실적은 제16기와 제17기에만 있고 제18기에는 없다. 보고서에는 시장점유율이나 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Rebar for building structures, produced at the company's 120-ton electric furnace and rolling mill and sold to construction companies and distributors",
+   "ko": "120톤 전기로와 압연설비에서 생산해 건설사와 유통상에 판매하는 건축구조용 철근"
+  },
+  {
+   "en": "Rebar purchased from others and resold, for building structure use",
+   "ko": "외부에서 매입해 재판매하는 건축구조용 철근 상품"
+  },
+  {
+   "en": "Oxygen and other items, recorded as other revenue",
+   "ko": "기타 매출로 기록된 산소 외 품목"
+  }
+ ],
+ "customers": {
+  "en": "The main customers are construction companies, distributors and the Public Procurement Service. The three largest customers named are (주)대우건설 (Daewoo Construction), 현대건설(주) (Hyundai E&C) and (주)태영건설 (Taeyoung E&C), at 5.28%, 4.85% and 4.55% of sales respectively. The source notes these are the customers with the largest share of domestic and domestic-local sales.",
+  "ko": "주요 고객은 건설사, 유통상, 조달청이다. 가장 큰 매출처는 (주)대우건설, 현대건설(주), (주)태영건설이며 매출액 대비 비중은 각각 5.28%, 4.85%, 4.55%이다. 보고서는 이들이 내수 및 내수로컬 매출에서 큰 부분을 차지하는 거래처라고 설명했다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The company cites a worsening domestic construction market and higher business risk as a result.",
+   "ko": "보고서는 국내 건설업 경기 악화로 경영상 리스크가 증가했다고 밝혔다."
+  },
+  {
+   "en": "The company cites intensifying volatility in raw material prices.",
+   "ko": "보고서는 원자재 가격 변동이 심화되고 있다고 밝혔다."
+  },
+  {
+   "en": "Falling rebar market selling prices reduced the average selling price, which the company identifies as the main cause of the price decline.",
+   "ko": "철근 시장 판매가격 하락으로 평균 판매가격이 낮아졌으며, 회사는 이를 주요 원인으로 제시했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319001021",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

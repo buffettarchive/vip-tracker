@@ -1,0 +1,135 @@
+{
+ "tagline": {
+  "en": "Wafer transfer equipment maker (CTS, EFEM, LPM) with high memory customer exposure in Korea",
+  "ko": "반도체 웨이퍼 이송장비(CTS, EFEM, LPM) 제조사, 국내 메모리 업체 매출 비중 높음"
+ },
+ "overview": {
+  "en": [
+   "Cymechs makes and sells wafer transfer equipment for semiconductor front-end and back-end processes. Its main products are CTS (Cluster Tool System), EFEM (Equipment Front End Module) and LPM (Load Port Module), built to each customer's specification. The company was founded in 2005 and listed on KOSDAQ in 2015.",
+   "Revenue comes from equipment sold to memory chipmakers, foundries and OSATs. In FY2025, domestic sales were 85% of revenue and exports were 15%. The report estimates that domestic memory customers account for about 70 to 80% of revenue on an end-customer basis, so memory investment has the largest effect on results. Cymechs was selected as a Samsung Electronics EFEM standard supplier in 2008.",
+   "The report estimates the global EFEM and Sorters market at about USD 4.19bn in 2026. Rorze and Brooks Automation together hold more than 60% of the market, and Rorze is described as the dominant leader. Among domestic suppliers, the report names Cymechs, Rochesystems (로체시스템즈) and Raon Robotics (라온로보틱스)."
+  ],
+  "ko": [
+   "싸이맥스는 반도체 전공정과 후공정의 웨이퍼 이송장비를 제조하고 판매한다. 주요 품목은 CTS(Cluster Tool System), EFEM(Equipment Front End Module), LPM(Load Port Module)이며, 고객사 요구사양에 맞춘 시스템으로 공급한다. 2005년 설립되었고 2015년 코스닥시장에 상장했다.",
+   "매출은 메모리 반도체 업체, 파운드리, OSAT 업체에 장비를 판매하여 발생한다. 2025년 매출은 국내 85%, 수출 15%였다. 보고서는 최종 고객사 기준 국내 메모리 업체향 매출이 약 70~80%에 달한다고 보았으며, 따라서 메모리 투자가 실적에 가장 큰 영향을 준다고 판단했다. 2008년 삼성전자 EFEM 표준화 업체로 선정되었다.",
+   "보고서는 글로벌 EFEM 및 Sorters 시장 규모를 2026년 약 41.9억 달러로 추정했다. Rorze와 Brooks Automation이 합산 60% 이상을 점유하며, Rorze는 지배적 1위 업체로 제시되었다. 국내 주요 공급사로는 싸이맥스, 로체시스템즈, 라온로보틱스가 거론되었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue by destination",
+   "ko": "2025년 매출 기준 지역별 비중"
+  },
+  "items": [
+   {
+    "en": "Domestic sales",
+    "ko": "국내 매출",
+    "pct": 85
+   },
+   {
+    "en": "Export sales",
+    "ko": "수출 매출",
+    "pct": 15
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "CTS (Cluster Tool System): wafer transfer system linking the overhead hoist to process modules, combining EFEM, load lock chamber and vacuum transfer module",
+   "ko": "CTS(Cluster Tool System): OHT에서 받은 FOUP의 웨이퍼를 공정 장비까지 옮기는 이송 시스템으로, EFEM, 로드락 챔버, VTM으로 구성된다"
+  },
+  {
+   "en": "EFEM (Equipment Front End Module): atmospheric front-end interface that pulls wafers from FOUPs and aligns them before the next step, made up of LPM, ATM robot and aligner",
+   "ko": "EFEM(Equipment Front End Module): 대기 상태에서 FOUP의 웨이퍼를 꺼내 정렬하고 다음 단계로 넘기는 전단부 모듈로, LPM, ATM 로봇, Aligner로 구성된다"
+  },
+  {
+   "en": "LPM (Load Port Module): opens and closes FOUP doors, maps wafer count and position, and can include N2 purge to control humidity",
+   "ko": "LPM(Load Port Module): FOUP 도어를 열고 닫으며 웨이퍼 개수와 위치를 매핑하고, 습도를 줄이는 N2 Purge 기능을 적용할 수 있다"
+  },
+  {
+   "en": "Next-generation products VFEM, Slim EFEM and EDM (rotor-based dehumidification module), which the report sees as a route to more customers",
+   "ko": "차세대 제품인 VFEM, Slim EFEM, EDM(로터 기반 제습모듈)으로, 보고서는 고객사 확대 수단으로 기대했다"
+  }
+ ],
+ "customers": {
+  "en": "Supplies domestic memory makers, US and Chinese DRAM makers, and foundry and OSAT companies. The report estimates domestic memory customers at about 70 to 80% of revenue on an end-customer basis. Samsung Electronics is a designated EFEM standard supplier.",
+  "ko": "국내 메모리 업체, 미국 및 중국 DRAM 업체, 파운드리 및 OSAT 업체에 장비를 공급한다. 보고서는 최종 고객사 기준 국내 메모리 업체향 매출이 약 70~80%에 달한다고 보았다. 삼성전자의 EFEM 표준화 공급사로 선정되어 있다."
+ },
+ "competition": {
+  "en": "The report does not state Cymechs' overall market share. It says Cymechs holds a high share within Samsung's EFEM supply volume. The report names Cymechs, Rochesystems and Raon Robotics as the main domestic suppliers. Globally, it names Rorze (Japan) as the dominant leader, Brooks Automation (US, taken private by THL in 2022) and Hirata (Japan). Rochesystems is a Rorze subsidiary with a larger display share, and Raon Robotics is a vacuum robot specialist.",
+  "ko": "보고서는 싸이맥스의 전체 시장점유율을 제시하지 않았다. 다만 삼성전자 EFEM 공급 물량 내에서 높은 점유율을 보이고 있다고 언급했다. 국내 주요 공급사로 싸이맥스, 로체시스템즈, 라온로보틱스를 꼽았다. 글로벌에서는 Rorze(일본)가 지배적 1위, Brooks Automation(미국, 2022년 사모펀드 THL 인수로 비상장 전환), Hirata(일본)를 언급했다. 로체시스템즈는 Rorze의 자회사이며 디스플레이 매출 비중이 높고, 라온로보틱스는 진공 로봇 전문사이다."
+ },
+ "milestones": [
+  {
+   "year": "2005",
+   "en": "Founded in December 2005 to make and sell semiconductor equipment and industrial robots.",
+   "ko": "2005년 12월 반도체 관련장비 및 산업용 로봇의 제조와 판매를 목적으로 설립되었다."
+  },
+  {
+   "year": "2008",
+   "en": "Selected as a Samsung Electronics EFEM standard supplier, and registered as a Hynix supplier.",
+   "ko": "삼성전자 EFEM 표준화 업체로 선정되었고, 하이닉스반도체 협력업체로 등록되었다."
+  },
+  {
+   "year": "2013",
+   "en": "Completed development of a 450mm large-diameter wafer transfer device.",
+   "ko": "450mm 대구경 웨이퍼 이송장치 개발을 완료했다."
+  },
+  {
+   "year": "2015",
+   "en": "Listed on the KOSDAQ market of the Korea Exchange in June 2015.",
+   "ko": "2015년 6월 한국거래소 코스닥시장에 상장했다."
+  },
+  {
+   "year": "2020",
+   "en": "Absorbed Cyborglab through a merger in February 2020.",
+   "ko": "2020년 2월 사이보그랩을 흡수합병했다."
+  },
+  {
+   "year": "2021",
+   "en": "Changed from a small enterprise to a mid-sized enterprise in April 2021.",
+   "ko": "2021년 4월 중소기업에서 중견기업으로 전환했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report forecasts 2026F revenue of KRW 232.1bn (+41.1% YoY) and operating profit of KRW 35.6bn (+52.7% YoY), with OPM of 15.4%, citing revenue leverage and a higher back-end mix.",
+   "ko": "보고서는 2026F 매출 2,321억원(+41.1% YoY), 영업이익 356억원(+52.7% YoY), OPM 15.4%를 전망했으며, 매출 레버리지와 후공정 믹스 개선을 근거로 들었다."
+  },
+  {
+   "en": "The report expects front-end capex at Samsung P4 and SK hynix M15X to lift front-end equipment sales in 2026, with HBM back-end investment added in the second half.",
+   "ko": "보고서는 삼성전자 P4와 SK하이닉스 M15X의 전공정 투자로 2026년 전공정 장비 매출이 성장하고, 하반기에는 HBM향 후공정 투자가 더해질 것으로 전망했다."
+  },
+  {
+   "en": "The report sees next-generation products (VFEM, Slim EFEM, EDM) as a medium-term growth driver for entering overseas equipment makers as customers.",
+   "ko": "보고서는 차세대 제품(VFEM, Slim EFEM, EDM)을 통한 해외 장비사 신규 진입을 중장기 성장동력으로 기대했다."
+  },
+  {
+   "en": "The report notes that back-end equipment carries higher unit prices and margins than front-end equipment, because the company internalizes the ATM robot and EFEM has more ports.",
+   "ko": "보고서는 후공정 장비가 ATM 로봇 내재화와 EFEM의 포트 수 증가로 전공정 장비보다 단가와 수익성이 높다고 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue depends heavily on memory capex. The report estimates domestic memory customers at about 70 to 80% of revenue on an end-customer basis.",
+   "ko": "매출이 메모리 투자에 크게 의존한다. 보고서는 최종 고객사 기준 국내 메모리 업체향 매출을 약 70~80%로 추정했다."
+  },
+  {
+   "en": "Orders move with Samsung Electronics' new fab investment, because the company's order volume grows alongside Samsung's EFEM supply volume.",
+   "ko": "삼성전자의 신규 Fab 투자에 따라 수주가 함께 움직이며, 삼성전자 EFEM 공급 물량에 연동된다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is Ji Control Systems (인지컨트롤스) with 21.71% as of end March 2026. The company became part of the Ji Control Systems group after the largest shareholder changed in June 2009. The largest shareholder and related parties together hold 47.39%. Other listed holders include Jung Hye-eun 14.91%, Jung Hye-seung 6.24%, Ji Display 2.75%, Utech Solution 1.00% and Jung Jang-hwan 0.79%.",
+  "ko": "최대주주는 인지컨트롤스(주)로 2026년 3월말 기준 지분 21.71%를 보유했다. 2009년 6월 최대주주가 변경되면서 인지컨트롤스 기업집단에 편입되었다. 최대주주 및 특수관계인 지분율은 47.39%이다. 정혜은 14.91%, 정혜승 6.24%, 인지디스플레이 2.75%, 유텍솔루션 1.00%, 정장환 0.79%가 함께 보고되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "93955",
+  "date": "2026-07-08",
+  "title": "전공정 재개, 후공정은 지속",
+  "page": "https://m.stock.naver.com/research/company/93955"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

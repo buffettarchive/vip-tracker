@@ -1,0 +1,135 @@
+{
+ "tagline": {
+  "en": "Back-end semiconductor packaging and final test firm, mainly serving SK hynix and Samsung",
+  "ko": "반도체 후공정 패키징과 테스트를 제공하는 전문 기업이다. 주요 고객은 SK하이닉스와 삼성전자이다"
+ },
+ "overview": {
+  "en": [
+   "Eapact (200470, KOSDAQ) is a semiconductor back-end company. It performs packaging, which mounts a chip on a substrate and makes its electrical connections, and final test, which checks packaged ICs for electrical and functional faults. It works on outsourced orders from integrated device manufacturers (IDMs) and fabless chip designers.",
+   "In FY2025, revenue was KRW 111.0bn, up 28.0% from KRW 86.7bn in FY2024. Operating profit was KRW 5.3bn (operating margin 4.7%) and profit attributable to controlling shareholders was KRW 5.2bn, a turnaround from losses in FY2024 (operating loss KRW 21.5bn, net loss KRW 50.7bn). Packaging accounted for 71.66% and testing for 23.65% of FY2025 revenue, together 95.31%. The report attributes the revenue growth to higher outsourcing volumes from key customers as AI-driven memory demand recovered the semiconductor market. The company added packaging in 2022 by acquiring the packaging business of Ateesemicon, which allowed it to offer packaging and test together as a turn-key solution.",
+   "The report describes the packaging supply market as dominated by a few firms, with local subsidiaries of multinational companies and a small number of domestic companies. It says packaging suppliers depend on production plans and orders from large IDMs such as Samsung Electronics and SK hynix. No market share figure for Eapact is given in the source."
+  ],
+  "ko": [
+   "에이팩트(200470, 코스닥)는 반도체 후공정 기업이다. 칩을 기판에 탑재해 전기적으로 연결하는 패키징과, 패키지 상태의 IC에 전기적 특성과 기능 이상 여부를 검사하는 파이널 테스트를 수행한다. 종합반도체 회사(IDM)와 팹리스 업체로부터 외주 주문을 받아 용역을 제공하는 구조이다.",
+   "2025년 매출액은 1,110억원으로 전년(867억원) 대비 28.0% 증가했다. 영업이익은 53억원(영업이익률 4.7%), 지배주주 당기순이익은 52억원으로 흑자 전환했다. 2024년에는 영업손실 215억원, 당기순손실 507억원을 기록했었다. 2025년 매출에서 반도체 패키징이 71.66%, 반도체 테스트가 23.65%를 차지했으며 두 부문 합계는 95.31%이다. 보고서는 AI 발 메모리 수요로 반도체 경기가 회복되면서 주요 고객사의 외주 물량이 늘어난 것이 매출 증가의 배경이라고 설명했다. 회사는 2022년 에이티세미콘으로부터 패키징 사업을 양수해 패키징과 테스트를 일괄 제공하는 체제를 갖췄다.",
+   "보고서는 패키징 공급시장이 소수 업체 중심으로 형성되어 있고, 다국적 기업의 현지 법인과 소수의 국내 중소기업으로 구성되어 있다고 설명했다. 패키징 업체들은 삼성전자와 SK하이닉스 등 대형 IDM의 생산계획과 수주에 의존한다고 밝혔다. 원문에는 에이팩트의 시장점유율 수치가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Semiconductor packaging",
+    "ko": "반도체 패키징",
+    "pct": 71.66
+   },
+   {
+    "en": "Semiconductor test",
+    "ko": "반도체 테스트",
+    "pct": 23.65
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Semiconductor packaging: mounts chips on substrates for electrical connection and function. Package types named are DIP, SOP, QFP, BGA and FC, covering both memory and non-memory chips.",
+   "ko": "반도체 패키징: 칩을 기판에 탑재해 전기적으로 연결하고 기능을 부여하는 공정이다. DIP, SOP, QFP, BGA, FC 등의 패키지 유형을 다루며 메모리와 비메모리 제품을 모두 포함한다."
+  },
+  {
+   "en": "Semiconductor final test: electrical and functional inspection of packaged ICs. Covers NAND, eNAND, MCP, eMCP, DRAM (DDR4, DDR5), mobile DRAM (LPDDR), graphics DRAM (GDDR) and system ICs such as MCU and BMIC.",
+   "ko": "반도체 파이널 테스트: 패키지 상태 IC의 전기적 특성과 기능 이상 여부를 검사하는 용역이다. NAND, eNAND, MCP, eMCP, DRAM(DDR4, DDR5), 모바일 DRAM(LPDDR), 그래픽 DRAM(GDDR), MCU와 BMIC 등 시스템 IC를 대상으로 한다."
+  },
+  {
+   "en": "Turn-key solution: packaging and test offered together as a single supplier, from back grinding of wafers through packaging and test.",
+   "ko": "턴키 솔루션: 웨이퍼 두께를 얇게 만드는 백그라인드부터 패키징과 테스트까지 한 업체가 일괄 처리하는 체제이다."
+  }
+ ],
+ "customers": {
+  "en": "Named customers are SK hynix and Samsung Electronics, with whom the company has transacted since its founding (Samsung orders from the second half of 2021), plus LX Semicon, Silicon Mitus, Jeju Semiconductor and Dongsim Semiconductor. The source describes customers ranging from large IDMs to small and mid-sized fabless firms. The company also has ongoing overseas sales, and the report says it is diversifying its customer base. The report notes that heavy dependence on a few large customers makes results volatile when their investment plans or order volumes change.",
+  "ko": "주요 고객은 SK하이닉스와 삼성전자이며, SK하이닉스와는 설립 이후 지속적으로 거래해 왔고 삼성전자로부터는 2021년 하반기부터 수주를 받았다. 그 밖에 LX세미콘, 실리콘마이터스, 제주반도체, 동심반도체가 언급되었다. 국내외 대형 IDM부터 중소형 팹리스까지 고객군이 다양하며, 해외 고객 매출도 지속적으로 발생한다고 원문은 밝혔다. 보고서는 소수 대형 고객사에 대한 매출 의존도가 높아 해당 고객의 투자 계획이나 발주 변동 시 실적 변동성이 커질 수 있다고 지적했다."
+ },
+ "competition": {
+  "en": "The source gives no market share figure. It says the packaging industry is dominated by a few firms and competition for orders is intense. Competitiveness is based on equipment and process capability, response speed for short lead times, quality control and cost. The company cites cost advantage from used equipment and ISO and IATF certifications. The report names Hana Micron and SFA as peer group companies for valuation comparison, but does not compare their business scale or market share with Eapact.",
+  "ko": "원문에는 시장점유율 수치가 제시되어 있지 않다. 패키징 산업은 소수 업체 중심으로 과점화되어 있으며 수주 경쟁이 치열하다고 설명했다. 경쟁력 요소로는 공정과 설비 대응 능력, 단납기 대응, 품질관리, 원가 수준이 꼽혔고 회사는 중고 장비 도입으로 고정비를 낮춘 원가경쟁력을 강조했다. 보고서는 밸류에이션 비교 대상으로 하나마이크론과 에스에프에이를 피어그룹으로 제시했으나, 사업 규모나 시장점유율 비교는 제시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2007",
+   "en": "Founded on 20 June by member companies of the SK hynix association to outsource chip testing for SK hynix.",
+   "ko": "6월 20일 SK하이닉스 협의회 회원사들이 SK하이닉스의 반도체 테스트 외주를 위해 공동 출자해 설립되었다."
+  },
+  {
+   "year": "2007",
+   "en": "Began full-scale semiconductor test services in November.",
+   "ko": "11월부터 반도체 테스트 서비스를 본격적으로 제공하기 시작했다."
+  },
+  {
+   "year": "2014",
+   "en": "Listed on KOSDAQ on 26 December.",
+   "ko": "12월 26일 코스닥에 상장되었다."
+  },
+  {
+   "year": "2021",
+   "en": "Began receiving orders from Samsung Electronics in the second half.",
+   "ko": "하반기부터 삼성전자로부터 수주를 받기 시작했다."
+  },
+  {
+   "year": "2022",
+   "en": "Acquired the packaging business of Ateesemicon, adding packaging and creating a turn-key packaging and test structure.",
+   "ko": "에이티세미콘으로부터 패키징 사업을 양수해 패키징 부문을 추가하고 패키징과 테스트를 일괄 제공하는 체제를 갖췄다."
+  },
+  {
+   "year": "2025",
+   "en": "Revenue rose 28.0% to KRW 111.0bn and the company returned to operating and net profit.",
+   "ko": "매출액이 28.0% 증가한 1,110억원을 기록했고, 영업이익과 당기순이익이 모두 흑자로 전환했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says the company is shifting from memory toward non-memory chips and from DIP and SOP packages toward higher-value BGA, FC and QFP packages.",
+   "ko": "보고서는 회사가 메모리 중심에서 비메모리 반도체로, DIP와 SOP에서 고부가가치 BGA, FC, QFP 패키지로 제품 구성을 넓히고 있다고 설명했다."
+  },
+  {
+   "en": "The report expects growth in HBM and AI accelerator demand to drive outsourced back-end volumes across the industry.",
+   "ko": "보고서는 HBM과 AI 가속기용 반도체 수요 확대가 업계 전반의 후공정 외주 물량 증가를 이끌 것으로 본다고 밝혔다."
+  },
+  {
+   "en": "The report says the company opened a sales office in Pangyo to expand orders from System IC fabless companies, and it is pursuing non-memory System IC back-end test as a medium to long term growth driver.",
+   "ko": "보고서는 회사가 System IC 팹리스 대상 수주를 늘리기 위해 판교에 영업사무소를 열었으며, 비메모리 System IC 후공정 테스트 진출을 중장기 성장 동력으로 삼고 있다고 설명했다."
+  },
+  {
+   "en": "The report compares valuation with Hana Micron and SFA. Eapact's FY2025 P/E of 55.0x is above Hana Micron at 44.8x and SFA at 15.2x. Its EV/EBITDA of 23.9x is also above Hana Micron at 10.3x and SFA at 7.8x.",
+   "ko": "보고서는 하나마이크론과 에스에프에이와 밸류에이션을 비교했다. 에이팩트의 2025년 P/E 55.0배는 하나마이크론 44.8배, 에스에프에이 15.2배보다 높고, EV/EBITDA 23.9배도 하나마이크론 10.3배, 에스에프에이 7.8배보다 높다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Customer concentration: the source says heavy reliance on a few large customers, SK hynix and Samsung Electronics, could increase earnings volatility if their investment plans or order volumes change.",
+   "ko": "고객 집중: SK하이닉스와 삼성전자 등 소수 대형 고객에 대한 매출 의존도가 높아, 해당 고객의 투자 계획이나 발주 물량이 바뀌면 실적 변동성이 커질 수 있다."
+  },
+  {
+   "en": "Market risk: the company is exposed to FX and interest rate risk. At FY2025 year end, USD receivables converted to KRW were KRW 236.7mn and USD cash converted to KRW was KRW 239.1mn. A 5% rise in USD would affect pre-tax profit by KRW 225.2mn. Variable-rate borrowings were KRW 33.6bn, and a 0.5 percentage point rise in rates would increase interest expense by KRW 168.0mn.",
+   "ko": "시장위험: 환율과 이자율 변동에 노출되어 있다. 2025년 결산 기준 USD 매출채권 원화 환산액은 23억6,272만원, USD 현금성자산 원화 환산액은 23억9,070만원이다. USD 환율이 5% 오르면 법인세비용차감전순손익에 2억2,516만원의 영향이 생긴다. 변동이자부 차입금은 336억원이며, 금리가 0.5%P 오르면 이자비용이 1억6,800만원 늘어난다."
+  },
+  {
+   "en": "Debt burden: the source says total borrowings of about KRW 95.0bn are a financial burden that could affect profitability and liquidity. Debt-to-equity was 159.09% and net debt-to-equity was 112.34% at FY2025 year end.",
+   "ko": "재무 부담: 총차입금 약 950억원이 수익성과 유동성에 영향을 줄 수 있는 요인이라고 원문은 밝혔다. 2025년 결산 기준 부채비율은 159.09%, 순차입금비율은 112.34%이다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is Mutual Growth (뮤츄얼그로우쓰) with 23,440,780 shares, or 55.33%. The related party Aurora Partners (오로라파트너스) bought 20,000 shares (0.05%) on the market on 26 September 2025, so the largest shareholder and related parties together hold 55.38%, or 23,460,780 shares. Shares outstanding were 42,362,093 at 31 December 2025, with treasury shares of 1,064 (0.0025%). A DART filing on 6 April 2026 titled Share purchase and sale agreement accompanying a change in largest shareholder was listed. The source shows a dividend yield of 0.0% and DPS of 0 for each year from 2021 to 2025.",
+  "ko": "최대주주는 뮤츄얼그로우쓰로 23,440,780주(55.33%)를 보유하고 있다. 특수관계인 오로라파트너스는 2025년 9월 26일 장내에서 20,000주(0.05%)를 매수했으며, 최대주주와 특수관계인 합계 지분율은 55.38%, 보유 주식 수는 23,460,780주이다. 2025년 12월 31일 기준 발행주식 총수는 42,362,093주이고 자기주식은 1,064주(0.0025%)이다. 2026년 4월 6일에는 최대주주 변경을 수반하는 주식양수도 계약 체결 공시가 있었다. 2021년부터 2025년까지 배당수익률은 0.0%, DPS는 0원이었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91925",
+  "date": "2026-04-27",
+  "title": "[AI] 반도체 후공정 패키징 및 테스트 턴키 솔루션 전문기업",
+  "page": "https://m.stock.naver.com/research/company/91925"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

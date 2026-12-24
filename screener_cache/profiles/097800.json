@@ -1,0 +1,140 @@
+{
+ "tagline": {
+  "en": "Outsourced semiconductor packaging and testing, mainly for Samsung Electronics DRAM",
+  "ko": "삼성전자 DRAM 등을 대상으로 반도체 패키징과 테스트를 맡는 외주 기업"
+ },
+ "overview": {
+  "en": [
+   "Winpac, founded in 2002 and listed on KOSDAQ in 2013, is a semiconductor back-end company. It performs packaging, which cuts wafers into individual chips and connects and protects them, and testing, which checks the electrical function of chips before shipment. It does this as an outsourced service for chip makers rather than selling its own chips.",
+   "Per the report, packaging accounted for 82.5% of 1H24 revenue, testing for 16.6% and goods for 0.9%. The report says memory makes up a large part of the mix, with DRAM the largest. Samsung Electronics related sales are about 50% of total revenue. Other named customers are Jeju Semiconductor and Above Semiconductor, which is also the largest shareholder.",
+   "The report estimates 2024 revenue at KRW 94.3bn (+9.4% YoY) and an operating loss of KRW 16.3bn. FY2023 actual revenue was KRW 86.2bn (-43.5% YoY) with an operating loss of KRW 22.9bn. The report expects losses to continue for the full year because annual revenue still does not cover fixed costs, but it expects a return to profit in 4Q24, the quarter with the largest revenue."
+  ],
+  "ko": [
+   "윈팩은 2002년 설립되고 2013년 코스닥에 상장한 반도체 후공정 기업이다. 웨이퍼를 칩 단위로 잘라 보호하고 전기적으로 연결하는 패키징과, 출하 전에 칩의 전기적 기능을 검사하는 테스트를 수행한다. 칩을 직접 판매하지 않고 반도체 업체의 물량을 위탁받아 처리하는 외주 기업이다.",
+   "보고서에 따르면 2024년 상반기 매출 비중은 패키징 82.5%, 테스트 16.6%, 상품 0.9%이다. 메모리 비중이 높고 그중 DRAM 비중이 가장 크다고 설명했다. 삼성전자향 매출이 전체 매출의 약 50%를 차지한다. 제주반도체와 최대주주인 어보브반도체도 주요 고객사로 명시되었다.",
+   "보고서는 2024년 매출액을 943억원(+9.4% YoY), 영업손실을 163억원으로 전망했다. 2023년 실적은 매출액 862억원(-43.5% YoY), 영업이익 -229억원이었다. 보고서는 연간 매출이 고정비를 아직 충당하지 못해 연간 적자가 지속될 것으로 보았으나, 매출이 가장 큰 4분기에는 흑자 전환을 예상했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H24 revenue share",
+   "ko": "2024년 상반기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Packaging",
+    "ko": "패키징",
+    "pct": 82.5
+   },
+   {
+    "en": "Test",
+    "ko": "테스트",
+    "pct": 16.6
+   },
+   {
+    "en": "Goods",
+    "ko": "상품",
+    "pct": 0.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "DRAM and other memory packaging (BOC, COB, MCP, CI-MCP, E-NAND, eMMC, flip chip, uMCP and others), which cuts and connects chips for memory makers",
+   "ko": "DRAM 및 기타 메모리 패키징(BOC, COB, MCP, CI-MCP, E-NAND, eMMC, 플립칩, uMCP 등), 칩을 단품화하고 연결하는 공정"
+  },
+  {
+   "en": "Semiconductor testing (wafer, package and module tests, covering DC, AC, function, mounting and reliability tests), which checks chips before shipment",
+   "ko": "반도체 테스트(웨이퍼, 패키지, 모듈 테스트이며 DC, AC, 기능, 실장, 신뢰성 테스트 포함), 출하 전 칩의 기능을 검사하는 공정"
+  },
+  {
+   "en": "Sensor, T-CON and POP packaging products, listed among the packaging types the company has diversified into",
+   "ko": "센서, T-CON, POP 등 패키징 제품, 사업 다각화 과정에서 추가된 품목으로 제시됨"
+  }
+ ],
+ "customers": {
+  "en": "Samsung Electronics is the main customer for packaging, and related sales are about 50% of total revenue. Other named customers are Jeju Semiconductor, which uses the company for testing and packaging, and Above Semiconductor, an MCU designer that is also the largest shareholder. The report says the company is also seeking new fabless customers in Korea and abroad.",
+  "ko": "패키징의 주요 고객사는 삼성전자이며 삼성전자향 매출은 전체 매출의 약 50%이다. 그 밖에 제주반도체가 패키징과 테스트를 맡기는 고객사로 명시되었다. 최대주주인 어보브반도체도 주요 고객사이다. 자료는 국내외 팹리스 기업을 대상으로 신규 고객 확보 영업을 진행 중이라고 설명했다."
+ },
+ "competition": {
+  "en": "The source does not give the company's market share or industry rank. It names ASE, Amkor and JCET as the global top three OSATs, which are investing mainly in advanced packaging. It notes that Korean OSATs remain focused on legacy memory.",
+  "ko": "자료에는 회사의 시장 점유율이나 업계 순위가 나와 있지 않다. 글로벌 1~3위 OSAT로 ASE, Amkor, JCET를 명시했으며, 이들은 Advanced Packaging 중심으로 투자하고 있다고 설명했다. 국내 OSAT들은 여전히 레거시 메모리 중심으로 사업을 진행한다고 덧붙였다."
+ },
+ "milestones": [
+  {
+   "year": "2002",
+   "en": "Founded as I-Pack (Ipack Co., Ltd.) in April 2002",
+   "ko": "2002년 4월 주식회사 아이팩으로 설립"
+  },
+  {
+   "year": "2005",
+   "en": "Started mass production of DRAM (DDR2) FBGA BOC type packaging",
+   "ko": "DRAM(DDR2) FBGA BOC Type 패키징 양산 개시"
+  },
+  {
+   "year": "2013",
+   "en": "Listed on the KOSDAQ market in March 2013",
+   "ko": "2013년 3월 코스닥 시장 상장"
+  },
+  {
+   "year": "2019",
+   "en": "Began supplying flip chip products to SK hynix in March 2019",
+   "ko": "2019년 3월 SK하이닉스에 플립칩 양산 제품 납품 개시"
+  },
+  {
+   "year": "2021",
+   "en": "Largest shareholder changed to Above Semiconductor in December 2021, after the control stake was acquired from TLI",
+   "ko": "2021년 12월 최대주주가 TLI에서 어보브반도체로 변경"
+  },
+  {
+   "year": "2022",
+   "en": "Above Semiconductor took part in a rights offering in October 2022",
+   "ko": "2022년 10월 어보브반도체 참여 유상증자 실시"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2024 revenue of KRW 94.3bn (+9.4% YoY) and an operating loss of KRW 16.3bn, with losses continuing for the full year.",
+   "ko": "보고서는 2024년 매출액을 943억원(+9.4% YoY), 영업손실을 163억원으로 전망했다."
+  },
+  {
+   "en": "The report expects packaging revenue of KRW 76.5bn in 2024 (+8.1% YoY) and test revenue to rise 18.9% YoY.",
+   "ko": "보고서는 2024년 패키지 부문 매출액을 765억원(+8.1% YoY), 테스트 매출액을 +18.9% YoY로 전망했다."
+  },
+  {
+   "en": "The report expects Samsung DRAM utilization to recover to its last peak level by 4Q24, with a return to profit in 4Q24.",
+   "ko": "보고서는 삼성전자 DRAM 가동률이 4분기에 직전 peak까지 회복되고, 4분기에 흑자 전환할 것으로 예상했다."
+  },
+  {
+   "en": "The report expects Above Semiconductor MCU shipments to grow on solid results from Samsung and LG appliances and rising AI appliance demand, which could lift the company's test volumes.",
+   "ko": "보고서는 어보브반도체 MCU 출하량이 삼성전자와 LG전자 가전 실적과 AI 가전 수요 증가로 확대되어 테스트 물량도 늘 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Concentration on Samsung Electronics, with related sales at about 50% of revenue, so results depend on Samsung's utilization and capacity investment decisions.",
+   "ko": "삼성전자 집중도가 높아 삼성전자향 매출이 약 50%이며, 실적이 삼성전자의 가동률과 CAPA 투자 여부에 좌우된다."
+  },
+  {
+   "en": "Results weakened when Samsung cut production in 2023, which the report cites as the cause of the company's weak performance that year.",
+   "ko": "2023년 삼성전자의 감산으로 동사의 실적이 부진했다고 자료는 설명했다."
+  },
+  {
+   "en": "Annual revenue does not yet cover fixed costs, and the report expects operating losses to continue for the full year of 2024.",
+   "ko": "연간 매출액이 고정비를 아직 충당하지 못하며, 보고서는 2024년 연간 적자가 지속될 것으로 전망했다."
+  }
+ ],
+ "governance": {
+  "en": "Above Semiconductor is the largest shareholder with 38.31% as of the end of 2Q24. Including related parties, CEOs Choi Won (0.15%) and Shin Dong-ho (0.13%), the total stake is 38.59%. Above Semiconductor took control from TLI in December 2021. The company's dividend yield is shown as 0.0% for FY2020 through FY2024F.",
+  "ko": "2024년 2분기말 기준 최대주주는 어보브반도체로 지분율은 38.31%이다. 대표이사 최원(0.15%)과 신동호(0.13%)를 포함한 최대주주 및 특수관계인 지분율은 38.59%이다. 어보브반도체는 2021년 12월 티엘아이로부터 경영권 지분을 인수했다. 배당수익률은 2020년부터 2024F까지 0.0%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "76947",
+  "date": "2024-09-02",
+  "title": "점진적 회복 예상",
+  "page": "https://m.stock.naver.com/research/company/76947"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

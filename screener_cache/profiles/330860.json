@@ -1,0 +1,148 @@
+{
+ "tagline": {
+  "en": "System chip back-end test firm, mainly PMIC wafer testing, spun off from Nepes in 2019",
+  "ko": "시스템반도체 후공정 테스트 전문기업, PMIC 웨이퍼 테스트 중심, 2019년 네패스 물적분할 설립"
+ },
+ "overview": {
+  "en": [
+   "Nepes Arc is a back-end test company for system semiconductors. Its test division was spun off from its parent Nepes in April 2019, and it listed on KOSDAQ in November 2020. It provides wafer test services for PMIC, SoC, DDI and RF chips and package test services for DDI chips, with PMIC testing accounting for a high share of its work.",
+   "Test prices are set as the hourly rate for each tester, which the source says rises with equipment price and performance, multiplied by the test time per wafer or per package chip. Test time differs by customer and device. Revenue was KRW 114.1bn in 2025, down 4.3% YoY, and operating profit was KRW 4.8bn. Wafer test made up 99.1% of 2025 revenue.",
+   "The source estimates the global OSAT market at USD 45.3bn in 2025 and USD 50.1bn in 2026, up 10.6%. It states that ASE, Amkor and JCET held about 71.2% of the OSAT market in 2025."
+  ],
+  "ko": [
+   "네패스아크는 시스템반도체 후공정 테스트 전문기업이다. 모회사 네패스의 테스트 사업부문이 2019년 4월 물적분할되어 설립되었고, 2020년 11월 코스닥 시장에 상장했다. PMIC, SoC, DDI, RF 칩의 웨이퍼 테스트와 DDI 칩의 패키지 테스트를 제공하며, 이 중 PMIC 테스트 비중이 높다.",
+   "테스트 단가는 장비별 시간당 단가에 웨이퍼 장당 또는 패키지 칩당 테스트 시간을 곱해 산정된다. 보고서는 시간당 단가가 장비 가격과 성능에 비례한다고 설명했다. 테스트 시간은 고객사와 제품 특성에 따라 달라진다. 2025년 매출은 1,141억원으로 전년 대비 4.3% 감소했고, 영업이익은 48억원이었다. 2025년 매출의 99.1%는 웨이퍼 테스트에서 발생했다.",
+   "보고서는 글로벌 OSAT 시장이 2025년 453억 달러에서 2026년 501억 달러로 전년 대비 10.6% 성장할 것으로 추정했다. 같은 자료에서 ASE, Amkor, JCET 3개사가 2025년 전체 OSAT 시장의 약 71.2%를 점유했다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Wafer test",
+    "ko": "웨이퍼 테스트",
+    "pct": 99.1
+   },
+   {
+    "en": "Package test",
+    "ko": "패키지 테스트",
+    "pct": 0.4
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 0.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "PMIC wafer test: power management chips for mobile, automotive and SSD use, the company's largest test category",
+   "ko": "PMIC 웨이퍼 테스트: 모바일, 자동차, SSD용 전력반도체 테스트이며 가장 큰 테스트 항목이다"
+  },
+  {
+   "en": "DDI wafer and package test: display driver chips for LCD and OLED in mobile, TV and automotive displays",
+   "ko": "DDI 웨이퍼 및 패키지 테스트: 모바일, TV, 차량용 LCD와 OLED 디스플레이 구동칩 테스트이다"
+  },
+  {
+   "en": "SoC, MCU, DSP and ISP wafer test: system ICs",
+   "ko": "SoC, MCU, DSP, ISP 웨이퍼 테스트: 시스템 IC 테스트이다"
+  },
+  {
+   "en": "RF wafer test: 5G wireless transceiver chips",
+   "ko": "RF 웨이퍼 테스트: 5G 무선 트랜시버 칩 테스트이다"
+  },
+  {
+   "en": "AI semiconductor test, listed among the company's main product groups",
+   "ko": "AI 반도체 테스트: 주력 제품군에 포함되어 있다"
+  },
+  {
+   "en": "Supporting services: test program development, probe card and PIB development and maintenance, IT system infrastructure support, and integrated bump, test and package turnkey service",
+   "ko": "부가 서비스: 테스트 프로그램 개발, 프로브 카드 및 PIB 개발과 유지보수, IT 시스템 인프라 지원, 범프, 테스트, 패키지 통합 턴키 서비스이다"
+  }
+ ],
+ "customers": {
+  "en": "The source does not name Nepes Arc's major customers. It describes them as companies whose in-house AP chips are used in the regular and plus models of flagship smartphones, which the report expects to increase AP and PMIC test volume. The parent Nepes is described as having Samsung Electronics and NXP among its customers, but the source does not attribute these to Nepes Arc.",
+  "ko": "보고서는 네패스아크의 주요 고객사를 이름으로 밝히지 않았다. 주요 고객사의 자체 AP가 플래그십 스마트폰의 일반형과 플러스 모델에 탑재되며 AP와 PMIC 테스트 물량이 늘어날 것으로 예상했다. 모회사 네패스의 고객사로 삼성전자와 NXP가 언급되었으나, 자료는 이를 네패스아크의 고객사로 제시하지 않았다."
+ },
+ "competition": {
+  "en": "The source gives no market share or rank for Nepes Arc itself and does not name its direct test competitors. At the industry level, it names ASE, Amkor and JCET as the top three OSAT companies, which held about 71.2% of the OSAT market in 2025.",
+  "ko": "보고서는 네패스아크 자체의 점유율이나 순위를 제시하지 않았으며 직접 경쟁사도 명시하지 않았다. 업계 전반에서는 ASE, Amkor, JCET 3개사가 2025년 OSAT 시장의 약 71.2%를 점유했다고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "The business originated in Nepes test division, starting 6-inch DDI testing",
+   "ko": "모회사 네패스 테스트 사업부가 6인치 DDI 테스트를 시작하며 사업의 출발점이 되었다"
+  },
+  {
+   "year": "2012",
+   "en": "Started 8-inch PMIC testing, extending into power semiconductors",
+   "ko": "8인치 PMIC 테스트를 시작하며 전력반도체 영역으로 확장했다"
+  },
+  {
+   "year": "2013",
+   "en": "Expanded production infrastructure through the ns2 Campus relocation",
+   "ko": "ns2 캠퍼스 확장 이설을 통해 생산 인프라를 대폭 확충했다"
+  },
+  {
+   "year": "2019",
+   "en": "Nepes Arc was established through a spin-off from Nepes in April and began 12-inch OLED DDI testing",
+   "ko": "4월 네패스의 물적분할로 네패스아크가 설립되었고, 12인치 OLED DDI 테스트를 시작했다"
+  },
+  {
+   "year": "2020",
+   "en": "Listed on KOSDAQ, set up a corporate R&D center and started AP testing",
+   "ko": "코스닥 시장에 상장하고 기업부설연구소를 설립했으며 AP 테스트를 시작했다"
+  },
+  {
+   "year": "2023",
+   "en": "Completed a new plant in Cheongan, Goesan, Chungcheongbuk-do and relocated headquarters there",
+   "ko": "충청북도 괴산군 청안면에 신공장을 준공하고 본사를 이전했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report forecasts 2026F revenue of KRW 136.4bn (+19.5% YoY), operating profit of KRW 20.4bn (+329.3% YoY) and an operating margin of 15.0%.",
+   "ko": "보고서는 2026F 매출액을 1,364억원(전년 대비 +19.5%), 영업이익을 204억원(+329.3%), 영업이익률을 15.0%로 전망했다."
+  },
+  {
+   "en": "The report expects AP and PMIC test volume to rise as major customers' in-house AP chips enter the regular and plus models of flagship smartphones.",
+   "ko": "보고서는 주요 고객사의 자체 AP가 플래그십 스마트폰의 일반형과 플러스 모델에 탑재되면서 AP와 PMIC 테스트 물량이 늘어날 것으로 예상했다."
+  },
+  {
+   "en": "The report says the number of PMICs per device is rising, by about 1.5 to 2 times compared with before.",
+   "ko": "보고서는 기기당 PMIC 탑재 수가 기존 대비 약 1.5배에서 2배가량 증가하는 추세라고 설명했다."
+  },
+  {
+   "en": "The report judges that the parent's AI server PMIC may be supplied within the year and that the company may test it. If confirmed, the report sees diversification from smartphones into AI servers.",
+   "ko": "보고서는 모회사가 공급 중인 AI 서버향 PMIC가 연내 공급될 가능성이 있으며, 이 제품의 테스트 서비스도 가능하다고 판단했다. 공급이 확정되면 스마트폰 중심에서 AI 서버로 다각화될 것으로 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report notes that the company is not yet providing test services for the AI server PMIC supplied by its parent, so this expansion is not yet confirmed.",
+   "ko": "보고서는 모회사가 공급하는 AI 서버향 PMIC의 테스트 서비스가 아직 진행되지 않고 있어 이 확대는 아직 확정되지 않았다고 설명했다."
+  },
+  {
+   "en": "The report's 2026F profit improvement depends on lower depreciation and higher utilization, which the report expects.",
+   "ko": "보고서의 2026F 이익 개선은 설비자산 감가상각비 감소와 가동률 상승에 기반하며, 이는 보고서가 전망한 요인이다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is Nepes (㈜네패스), which held 37.22% of Nepes Arc at the end of 2025. The source gives no information on treasury shares. It shows a dividend yield of 0.0% for 2022 to 2026F.",
+  "ko": "최대주주는 ㈜네패스로 2025년말 기준 지분 37.22%를 보유하고 있다. 자료에는 자기주식 관련 정보가 없으며, 2022년부터 2026F까지 배당수익률이 0.0%로 표시되어 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91841",
+  "date": "2026-04-24",
+  "title": "본격적인 턴어라운드",
+  "page": "https://m.stock.naver.com/research/company/91841"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

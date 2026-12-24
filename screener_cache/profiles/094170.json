@@ -1,0 +1,170 @@
+{
+ "tagline": {
+  "en": "Fabless designer of smartphone camera OIS and AF driver ICs and automotive chips",
+  "ko": "스마트폰 카메라 OIS, AF 드라이버 IC 등을 설계하는 팹리스 시스템 반도체 기업"
+ },
+ "overview": {
+  "en": [
+   "The company (KOSDAQ 094170) is a fabless system semiconductor firm. It designs its own chips, sends them to foundries for manufacturing, and sells the finished chips to customers, without owning production facilities. Its main products are OIS (optical image stabilization) driver ICs and AF (autofocus) driver ICs for the precision motors in smartphone cameras. It also covers haptic driver ICs for automotive touch feedback, BLDC, and VCSEL driver ICs for LIDAR.",
+   "Revenue comes from sales to Korean smartphone set makers, Korean and Chinese smartphone module makers, and automotive electronics suppliers, which in turn supply car makers. 1H26 revenue was KRW 56.9bn, down 5.5% from the prior-year half. OIS Driver IC accounted for 57% and AF Driver IC for 30% of that revenue, and Korea accounted for 80.2%. The company is also developing D-SaLife, a saliva-based glucose measurement system for diabetes diagnosis. The report says it is in the commercialization stage, with a prototype, patents registered in Europe, India and the US, and a clinical trial application filed with the Ministry of Food and Drug Safety in July 2026.",
+   "The report does not state the company's market share or market rank. It notes that the AF Driver IC was selected as a world-class product by the Ministry of Trade, Industry and Energy in 2014, and that the company received a USD 70mn export award in 2024. For valuation comparison, the report names Above Semiconductor and LX Semicon as peers."
+  ],
+  "ko": [
+   "동운아나텍은 시스템 반도체의 설계와 완성품 판매만을 전문으로 하는 팹리스 기업이다. 생산설비 없이 칩을 자체 설계한 뒤 파운드리에 위탁 생산하고, 완성된 반도체를 고객사에 판매한다. 주력 제품은 스마트폰 카메라 내 정밀 모터에 들어가는 OIS Driver IC와 AF Driver IC이며, 자동차 전장에 적용되는 Haptic IC, BLDC, LIDAR용 VCSEL IC 등도 주요 사업으로 한다.",
+   "수익은 국내 스마트폰 Set 제조사, 국내 및 중국 스마트폰 모듈업체, 자동차 전장업체 등에 대한 판매에서 발생한다. 2026년 반기 매출은 569억원으로 전년 동기 대비 5.5% 감소했다. 품목별로는 OIS Driver IC가 57%, AF Driver IC가 30%를 차지했으며, 지역별로는 국내 매출이 80.2%였다. 헬스케어 신규사업인 타액 기반 당 측정 시스템 D-SaLife는 보고서상 시제품 개발과 특허 등록을 거쳐 상용화 절차를 진행하는 단계이며, 2026년 7월 식품의약품안전처에 임상신청서를 제출했다.",
+   "보고서는 회사의 시장 점유율이나 순위를 제시하지 않았다. 다만 AF Driver IC가 2014년 산업통상자원부 세계일류상품으로 선정되었다는 점과 2024년 7천만불 수출의탑을 수상했다는 점을 언급했다. 밸류에이션 비교를 위한 피어그룹으로는 어보브반도체와 LX세미콘을 제시했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue (2026 half-year, separate basis)",
+   "ko": "2026년 반기 매출 (별도기준)"
+  },
+  "items": [
+   {
+    "en": "OIS Driver IC",
+    "ko": "OIS Driver IC",
+    "pct": 57
+   },
+   {
+    "en": "AF Driver IC",
+    "ko": "AF Driver IC",
+    "pct": 30
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 9
+   },
+   {
+    "en": "Haptic Driver IC",
+    "ko": "Haptic Driver IC",
+    "pct": 2
+   },
+   {
+    "en": "LED lighting Driver IC",
+    "ko": "LED 조명 Driver IC",
+    "pct": 2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "OIS Driver IC: drives the precision motor in smartphone cameras for optical image stabilization against hand shake",
+   "ko": "스마트폰 카메라 정밀 모터를 구동해 손떨림을 보정하는 OIS Driver IC"
+  },
+  {
+   "en": "AF Driver IC: drives the smartphone camera motor for autofocus",
+   "ko": "스마트폰 카메라의 자동초점 기능을 위한 AF Driver IC"
+  },
+  {
+   "en": "Haptic Driver IC: provides vibration feedback for touch controls in vehicles",
+   "ko": "차량 내 터치 방식 조작에 진동 피드백을 제공하는 Haptic Driver IC"
+  },
+  {
+   "en": "LED lighting Driver IC",
+   "ko": "LED 조명 Driver IC"
+  },
+  {
+   "en": "4CH OIS Controller Driver IC: the company plans mass production in 2026",
+   "ko": "2026년 양산을 계획한 4CH OIS Controller Driver IC"
+  },
+  {
+   "en": "BDC (Body Domain Controller): developed for integrated vehicle body control modules, with mass production being prepared",
+   "ko": "차체 통합제어 모듈 적용을 목표로 양산을 준비 중인 BDC (Body Domain Controller)"
+  },
+  {
+   "en": "VCSEL Driver IC for LIDAR, targeting autonomous driving, robotics, semiconductor equipment and port crane automation",
+   "ko": "자율주행, 지능형 로봇, 반도체 장비, 항만 크레인 등에 적용을 목표로 하는 LIDAR용 VCSEL Driver IC"
+  },
+  {
+   "en": "D-SaLife: saliva-based glucose measurement system with a sample container, test strip and reader, in the clinical and licensing stage",
+   "ko": "타액 채취 용기, 시험지 스트립, 리더기로 구성된 타액 기반 당 측정 시스템 D-SaLife"
+  }
+ ],
+ "customers": {
+  "en": "Smartphone set makers in Korea, smartphone module makers in Korea and China, and automotive electronics suppliers in Korea, which supply car makers. 1H26 revenue by region: Korea KRW 45.7bn (80.2%), China KRW 9.1bn, Taiwan KRW 0.9bn. The report says the company is pursuing additional global customers.",
+  "ko": "국내 스마트폰 Set 제조사, 국내 및 중국 스마트폰 모듈업체, 자동차 완성업체에 공급하는 국내 자동차 전장업체. 2026년 반기 지역별 매출은 국내 457억원(80.2%), 중국 91억원, 대만 9억원이다. 보고서는 기존 판매업체 외에 추가적인 글로벌 거래선 확보를 추진 중이라고 밝혔다."
+ },
+ "competition": {
+  "en": "The report does not state a market share or market rank. It names Above Semiconductor and LX Semicon as the peer group used for valuation comparison. Its only recognition cited is the 2014 world-class product designation for the AF Driver IC.",
+  "ko": "보고서는 시장 점유율이나 순위를 제시하지 않았다. 밸류에이션 비교 피어그룹으로 어보브반도체와 LX세미콘을 제시했으며, 언급된 대외 인정은 2014년 AF Driver IC의 세계일류상품 선정이 유일하다."
+ },
+ "milestones": [
+  {
+   "year": "2006",
+   "en": "Established through an internal spin-off of the semiconductor manufacturing division of Dongun International",
+   "ko": "동운인터내셔널의 반도체 제조사업부문이 인적분할되어 설립"
+  },
+  {
+   "year": "2015",
+   "en": "Listed on KOSDAQ in June",
+   "ko": "6월 코스닥시장 상장 완료"
+  },
+  {
+   "year": "2019",
+   "en": "Established a joint venture with Shenzhen Challwoon Semiconductor in July",
+   "ko": "7월 SHENZHEN CHALLWOON SEMICONDUCTOR 합자법인(JV) 설립"
+  },
+  {
+   "year": "2022",
+   "en": "Obtained GMP certification for in vitro diagnostic medical devices in September, for the saliva glucose system",
+   "ko": "9월 체외진단 의료기기 제조 및 품질관리 기준(GMP) 인증 획득"
+  },
+  {
+   "year": "2024",
+   "en": "Received the USD 70mn export award at the 61st Trade Day in December",
+   "ko": "12월 제61회 무역의 날에서 7천만불 수출의탑 수상"
+  },
+  {
+   "year": "2026",
+   "en": "US patent for the saliva glucose measurement system registered in February. Clinical trial application for D-SaLife submitted to the Ministry of Food and Drug Safety in July",
+   "ko": "2월 타액당 측정시스템 미국 특허 등록, 7월 D-SaLife 식품의약품안전처 임상신청서 제출"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report notes that 1H26 operating profit turned to a loss of KRW -6.9bn on lower AF and OIS orders from customers and higher labor and R&D costs. Net profit rose to KRW 20.4bn, helped by gains on disposal of available-for-sale securities among other items.",
+   "ko": "보고서에 따르면 2026년 반기 영업이익은 고객사 AF, OIS 주문량 감소와 인건비 및 R&D 비용 증가로 -69억원의 적자로 전환했으며, 매도가능증권처분이익 등으로 당기순이익은 204억원을 기록했다."
+  },
+  {
+   "en": "The report says the 2025 P/E of 587.8x is high compared with peers (Above Semiconductor 21.3x, LX Semicon 9.7x), because 2025 net income fell 95.9%, which reduced the denominator of the ratio.",
+   "ko": "보고서는 2025년 P/E 587.8배가 어보브반도체 21.3배, LX세미콘 9.7배보다 높은 이유로 2025년 당기순이익이 95.9% 감소해 지표 산정의 분모가 줄어든 점을 들었다."
+  },
+  {
+   "en": "The report cites growth drivers the company plans: mass production of the 4CH OIS Controller Driver IC in 2026, preparation of BDC mass production, and a planned 2026 licensing of D-SaLife.",
+   "ko": "보고서는 회사가 계획한 성장동력으로 2026년 4CH OIS Controller Driver IC 양산, BDC 양산 준비, 2026년 D-SaLife 라이센싱 계획을 제시했다."
+  },
+  {
+   "en": "The report states that it was generated using artificial intelligence and that its publisher does not guarantee its accuracy or completeness.",
+   "ko": "보고서는 인공지능 기술을 사용해 생성되었으며, 발행사가 정확성이나 완전성을 보장할 수 없다고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Demand for smartphone cameras is volatile, and the report says this could affect future results. 1H26 revenue fell on lower AF and OIS orders.",
+   "ko": "스마트폰 수요 변동성이 있으며 향후 실적에 영향을 미칠 수 있다. 2026년 반기에는 AF, OIS 주문량 감소로 매출이 하락했다."
+  },
+  {
+   "en": "R&D spending rose, and the R&D ratio to revenue reached 20.62% in 1H26, which the report identifies as a source of earnings uncertainty.",
+   "ko": "R&D 비용이 증가해 2026년 반기 매출 대비 연구개발비 비율이 20.62%까지 상승했으며, 보고서는 이를 실적 불확실성 요인으로 꼽았다."
+  },
+  {
+   "en": "Progress of clinical trials and regulatory approval for the healthcare business could affect future results.",
+   "ko": "헬스케어 사업의 임상 및 인허가 절차 진행 경과가 향후 실적에 영향을 미칠 수 있다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is CEO 김동철, holding 2,789,051 common shares, or 13.34%, as of June 30, 2026. Including related parties, total holdings are 3,574,068 shares, or 17.09%. Treasury shares total 695,491 shares, or 3.33% of total issued shares. The company decided on a cash or in-kind dividend on February 12, 2026, and the valuation table shows DPS of KRW 170 for 2025, with a dividend yield of 0.6%. The CEO has led the company since July 2006, after previous roles at the Samsung Electronics semiconductor planning office and Dongun International.",
+  "ko": "최대주주는 김동철 대표이사로, 2026년 6월 30일 기준 보통주 2,789,051주(지분율 13.34%)를 보유하고 있다. 특수관계인 전체 소유주식수는 3,574,068주로 지분율 17.09%이다. 자기주식은 695,491주로 발행주식총수 대비 3.33%이다. 2026년 2월 12일 현금, 현물배당 결정이 공시되었으며, 밸류에이션 표의 2025년 DPS는 170원, 배당수익률은 0.6%이다. 김동철 대표이사는 2006년 7월부터 대표이사를 맡고 있으며, 삼성전자 반도체사업부 기획실과 동운인터내셔널 대표이사를 거쳤다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96167",
+  "date": "2026-09-16",
+  "title": "[AI] 스마트폰 카메라용 IC 팹리스 전문기업",
+  "page": "https://m.stock.naver.com/research/company/96167"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

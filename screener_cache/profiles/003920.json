@@ -1,0 +1,91 @@
+{
+ "tagline": {
+  "en": "Dairy processor selling milk, milk powder and other products in Korea and abroad",
+  "ko": "국내외에 우유, 분유 등 유제품과 기타 제품을 판매하는 유가공 업체이다"
+ },
+ "overview": {
+  "en": [
+   "Namyang Dairy Products is a dairy processor that operates 5 manufacturing facilities. Its business is split by product type into three segments: milk (우유류), milk powder (분유류) and other products. The milk segment includes 맛있는우유GT, the milk powder segment includes 임페리얼XO and 아이엠마더, and the other segment includes 몸이가벼워지는시간17차, 드빈치치즈 and products of subsidiaries such as 백미당아이앤씨 (ice cream and coffee), 건강한사람들 (beverage production and OEM) and 금양흥업 (real estate management and leasing).",
+   "The company sells through distributors and specialty stores (대리점 전문점), direct sales, exports and e-commerce. It has 10 sales offices in provinces and metropolitan cities across Korea, and its sales strategy focuses on product quality, advertising and promotions by channel.",
+   "In the 62nd fiscal year (제62기), consolidated revenue was KRW 914.1bn (9,141억원). Domestic sales were KRW 874.5bn and export sales were KRW 39.6bn. Revenue was KRW 996.8bn in the 60th fiscal year (제60기) and KRW 952.8bn in the 61st fiscal year (제61기). The source does not state the company's market share or ranking within the Korean dairy market."
+  ],
+  "ko": [
+   "남양유업은 총 5곳의 제조시설을 보유한 유가공 전문업체이다. 제품 형태에 따라 우유류, 분유류, 기타의 세 사업부문으로 나뉘며, 우유류에는 맛있는우유GT, 분유류에는 임페리얼XO와 아이엠마더, 기타에는 몸이가벼워지는시간17차와 드빈치치즈 등이 포함된다. 기타 부문에는 백미당아이앤씨(아이스크림 및 커피 제조판매), 건강한사람들(음료 생산 및 OEM), 금양흥업(부동산 경영 및 임대업) 등 계열 사업도 포함된다.",
+   "판매 경로는 대리점(전문점), 직판, 수출, E-커머스 등이다. 전국 도 및 특별시, 광역시에 10개 영업사업장을 두고 있으며, 제품 품질 향상과 광고 및 프로모션을 통한 경로별 판매 활성화에 역점을 두고 있다고 보고서에 기재되어 있다.",
+   "제62기 연결 매출은 9,141억원이며, 내수 매출은 8,745억원, 수출 매출은 396억원이다. 제61기 매출은 9,528억원, 제60기 매출은 9,968억원이었다. 보고서에는 국내 유제품 시장 내 점유율이나 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "62nd fiscal year (제62기) revenue",
+   "ko": "제62기 매출"
+  },
+  "items": [
+   {
+    "en": "Milk (우유류)",
+    "ko": "우유류",
+    "pct": 54.0
+   },
+   {
+    "en": "Milk powder (분유류)",
+    "ko": "분유류",
+    "pct": 21.1
+   },
+   {
+    "en": "Other (기타)",
+    "ko": "기타",
+    "pct": 24.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "맛있는우유GT, a liquid milk product classified under the milk segment",
+   "ko": "맛있는우유GT, 우유류로 분류되는 액상 우유 제품"
+  },
+  {
+   "en": "임페리얼 XO, a milk powder product classified under the milk powder segment",
+   "ko": "임페리얼 XO, 분유류로 분류되는 분유 제품"
+  },
+  {
+   "en": "아이엠마더, a milk powder product listed under the milk powder segment",
+   "ko": "아이엠마더, 분유류에 포함된 분유 제품"
+  },
+  {
+   "en": "몸이가벼워지는시간17차, a product in the other segment",
+   "ko": "몸이가벼워지는시간17차, 기타 부문의 제품"
+  },
+  {
+   "en": "드빈치치즈, a product in the other segment",
+   "ko": "드빈치치즈, 기타 부문의 제품"
+  },
+  {
+   "en": "Ice cream and coffee manufactured and sold by subsidiary 백미당아이앤씨",
+   "ko": "계열사 백미당아이앤씨가 제조 판매하는 아이스크림 및 커피"
+  },
+  {
+   "en": "Beverage production and OEM services by subsidiary 건강한사람들",
+   "ko": "계열사 건강한사람들의 음료 생산 및 OEM"
+  },
+  {
+   "en": "Real estate management and leasing by subsidiary 금양흥업",
+   "ko": "계열사 금양흥업의 부동산 경영 및 임대업"
+  }
+ ],
+ "customers": {
+  "en": "The source does not name individual customers. It describes sales through distributors and specialty stores, direct sales, exports and e-commerce. Domestic sales were KRW 874.5bn and export sales were KRW 39.6bn in the 62nd fiscal year.",
+  "ko": "보고서에 개별 고객은 명시되어 있지 않다. 판매 경로는 대리점(전문점), 직판, 수출, E-커머스이며, 제62기 내수 매출은 8,745억원, 수출 매출은 396억원이다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319001235",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

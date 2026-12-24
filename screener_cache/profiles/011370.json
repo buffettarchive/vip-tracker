@@ -1,0 +1,77 @@
+{
+ "tagline": {
+  "en": "Korean general contractor doing building and civil works, plus self-funded apartment sales",
+  "ko": "건축과 토목 공사를 수행하고 자체 아파트 분양사업을 함께 영위하는 종합 건설업체"
+ },
+ "overview": {
+  "en": [
+   "Seohan is a Korean general construction company. The source lists its main businesses as building construction, civil engineering, and other businesses, with the other group labeled 부동산임대업 외 (real estate leasing and others) in the source.",
+   "Revenue in the 50th fiscal term (제50기) was about KRW 645.1bn. The company earns this from contract construction (도급공사) for building and civil works, self-funded apartment sales projects (자체분양공사), and rental and other items. Apartment sales were 56.01% of term 50 revenue, building contracts 30.85%, civil works 11.72%, and other items 1.42%. Note that the overview text states apartment sales at 50.01% of revenue, while the sales table gives 56.01%. The table figure matches the stated amounts, so this profile uses 56.01%.",
+   "Revenue fell from KRW 749.4bn in 제49기 to KRW 645.1bn in 제50기. Domestic building contracts fell from 392,785 million won to 199,039 million won over the same period, while self-funded apartment sales rose from 291,617 million won to 361,324 million won. The source gives an order backlog of 1,556,647 million won (KRW 1,556.6bn) against a total order amount of 2,192,617 million won and delivered amount of 635,971 million won. The source does not state the date of the backlog figures. Of the backlog, building works account for 580,031 million won, civil works for 449,327 million won, and apartment sales for 527,289 million won."
+  ],
+  "ko": [
+   "서한은 건축, 토목 및 기타(부동산임대업 외) 사업을 주요사업으로 영위하는 종합 건설업체이다.",
+   "제50기 매출은 약 6,451억원, 즉 KRW 645.1bn이다. 매출은 건축과 토목의 도급공사, 자체분양공사, 임대 및 기타 항목에서 발생한다. 제50기 매출 중 아파트 분양사업이 56.01%, 건축공사가 30.85%, 토목공사가 11.72%, 기타가 1.42%를 차지했다. 사업의 개요 항목에는 분양공사 비율이 50.01%로 기재되어 있으나, 매출 표의 수치는 56.01%이며 이는 금액과 일치한다. 본 프로파일은 56.01%를 사용했다.",
+   "매출은 제49기 7,494억원에서 제50기 약 6,451억원으로 감소했다. 같은 기간 국내 도급 건축공사 매출은 392,785백만원에서 199,039백만원으로 줄었고, 자체분양공사 매출은 291,617백만원에서 361,324백만원으로 늘었다. 수주잔고는 1,556,647백만원(KRW 1,556.6bn)이며, 수주총액은 2,192,617백만원, 기납품액은 635,971백만원으로 기재되어 있다. 수주 잔고의 기준일은 원문에 명시되어 있지 않다. 잔고는 건축공사 580,031백만원, 토목공사 449,327백만원, 분양공사 527,289백만원으로 구성된다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Term 50 (제50기) revenue share",
+   "ko": "제50기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Apartment sales (self-funded apartment projects, 분양공사)",
+    "ko": "분양공사(자체분양 아파트 분양사업)",
+    "pct": 56.01
+   },
+   {
+    "en": "Building construction (contract works, 건축공사)",
+    "ko": "건축공사(도급공사)",
+    "pct": 30.85
+   },
+   {
+    "en": "Civil engineering (contract works, 토목공사)",
+    "ko": "토목공사(도급공사)",
+    "pct": 11.72
+   },
+   {
+    "en": "Other items (분양제비용 외)",
+    "ko": "기타(분양제비용 외)",
+    "pct": 1.42
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Building construction services under contract works (건축공사 건설용역), contracted construction of buildings",
+   "ko": "도급공사 방식의 건축공사 건설용역"
+  },
+  {
+   "en": "Civil engineering services under contract works (토목공사 건설용역)",
+   "ko": "도급공사 방식의 토목공사 건설용역"
+  },
+  {
+   "en": "Self-funded apartment sales projects (자체분양공사, 아파트 분양사업), where the company develops apartments and sells them",
+   "ko": "자체 개발 아파트를 분양하는 자체분양공사(아파트 분양사업)"
+  },
+  {
+   "en": "Rental and other items (임대 and 분양제비용 외), as listed in the source",
+   "ko": "임대 및 분양제비용 외 기타 항목"
+  }
+ ],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001404",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,149 @@
+{
+ "tagline": {
+  "en": "Supplies embedded development tools and software to automotive and electronics customers",
+  "ko": "자동차, 전자 등 고객에게 임베디드 개발 툴과 S/W 솔루션을 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Founded in 1994, MDS Tech supplies the development tools, technical support and consulting, and the OS and application software that customers need when building embedded software or embedded systems. The business has centred on bringing overseas software already proven abroad into the Korean market.",
+   "Revenue comes from three main segments plus other business. The 1H23 revenue mix was 22.0% embedded development solutions, 38.7% embedded S/W solutions, 19.6% industrial automation solutions and 19.7% other. For development solutions, the company takes supply and licence rights from overseas partners under long-term exclusive contracts, adds its own features, and provides training and technical support with the tools. The report describes this as a knowledge-based engineering service rather than simple distribution. The company is the Korean distributor for major OS products, namely Mobilgine, a Hyundai Motor Group OS developed by Hyundai AutoEver, and Microsoft Windows Embedded.",
+   "The report forecasts FY2023 consolidated revenue of KRW 151.5bn (-1.3% YoY) and operating profit of KRW 8.1bn (-0.7% YoY). The group has 12 consolidated subsidiaries, all unlisted. The core subsidiaries are MDS Intelligence, which sells IoT and security solutions, and Telladin, which supplies mobile and vehicle communication modules."
+  ],
+  "ko": [
+   "MDS테크는 1994년 설립된 임베디드 S/W 기업이다. 고객이 임베디드 S/W 또는 임베디드 시스템을 개발할 때 필요한 개발 툴, 기술지원, 컨설팅과 OS 및 애플리케이션 등 S/W 솔루션을 공급한다. 해외에서 이미 검증된 S/W를 국내에 판매하는 사업에 주력해 왔다.",
+   "매출은 세 개 주력 부문과 기타로 구분된다. 2023년 반기 매출 비중은 임베디드 시스템 개발 솔루션 22.0%, 임베디드 S/W 솔루션 38.7%, 산업자동화 솔루션 19.6%, 기타 19.7%이다. 개발 솔루션은 해외 파트너와 장기 독점 공급 및 라이선스 계약을 맺어 제품을 공급받고, 자체 부가기능을 더한 뒤 교육과 기술지원을 함께 제공하는 방식이다. 보고서는 이를 단순 유통이 아닌 지식기반 엔지니어링 서비스 사업이라고 설명했다. 국내에서는 현대오토에버가 개발한 현대차그룹 OS 모빌진과 MS 윈도우 임베디드 OS의 총판을 맡고 있다.",
+   "보고서는 2023년 연결 매출액을 1,515억원(전년 대비 -1.3%), 영업이익을 81억원(전년 대비 -0.7%)으로 전망했다. 연결 종속기업은 총 12개사이며 모두 비상장사이다. 핵심 자회사는 IoT 및 보안 솔루션을 판매하는 MDS인텔리전스와 모바일 및 차량용 통신 모듈을 공급하는 텔라딘이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue mix, 1H23",
+   "ko": "2023년 반기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Embedded development solutions",
+    "ko": "임베디드 시스템 개발 솔루션",
+    "pct": 22.0
+   },
+   {
+    "en": "Embedded S/W solutions",
+    "ko": "임베디드 S/W 솔루션",
+    "pct": 38.7
+   },
+   {
+    "en": "Industrial automation solutions",
+    "ko": "산업자동화 솔루션",
+    "pct": 19.6
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 19.7
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Embedded development tools, technical support and consulting, used to design, build, verify and test embedded software, often with company-developed add-on features and training",
+   "ko": "임베디드 S/W의 설계, 구현, 검증, 시험에 쓰이는 개발 툴과 기술지원, 컨설팅이며 자체 부가기능과 교육이 함께 제공된다"
+  },
+  {
+   "en": "Embedded OS and application software, including Mobilgine and Microsoft Windows Embedded, used in mobile terminals, smart cars, navigation, POS and ATM devices",
+   "ko": "모빌진과 MS 윈도우 임베디드 등 OS 및 애플리케이션 S/W이며 휴대폰, 스마트카, 내비게이션, POS, ATM 등에 쓰인다"
+  },
+  {
+   "en": "Industrial automation (smart factory) solutions, including thermal camera video analysis software and AI hardware, mainly for steel and power plant customers",
+   "ko": "열화상 카메라 기반 영상분석 S/W와 AI H/W 등 산업자동화(스마트팩토리) 솔루션이며 주요 고객은 철강, 발전소 기업이다"
+  },
+  {
+   "en": "IoT and AI platforms, solutions and security solutions sold through MDS Intelligence",
+   "ko": "MDS인텔리전스를 통해 공급하는 IoT 및 AI 플랫폼과 솔루션, 보안 솔루션이다"
+  }
+ ],
+ "customers": {
+  "en": "The company says it has about 3,000 customers across automotive, defense and aerospace, mobile and digital devices, industrial automation, medical, government and research institutions, and universities. Named automotive customers include Hyundai Motor, Hyundai Mobis, Samsung SDI and LG Electronics. Named defense and aerospace customers include the Defense Acquisition Program Administration and Korean Air. Named industrial and medical customers include Samsung Display, Hyundai Steel and POSCO DX. By industry, the 2022 annual revenue mix was automotive 17.5%, electronics 44.7%, machinery and robotics 9.7%, defense and aviation 4.0%, wired and wireless communications 14.1% and other 10.0%.",
+  "ko": "고객은 자동차, 국방/항공, 모바일 및 디지털 기기, 산업자동화, 의료, 정부 및 연구기관, 대학 등 약 3,000개이다. 자동차 고객으로는 현대차, 현대모비스, 삼성SDI, LG전자 등이 있다. 국방/항공 고객으로는 방위사업청, 대한항공 등이 있다. 산업 및 의료 고객으로는 삼성디스플레이, 현대제철, 포스코DX 등이 있다. 2022년 연간 기준 산업별 매출 비중은 자동차향 17.5%, 전자향 44.7%, 기계로봇향 9.7%, 국방/항공향 4.0%, 유무선통신향 14.1%, 기타 10.0%이다."
+ },
+ "competition": {
+  "en": "The report does not state a market share or rank for the company. Named competitors are SureSoft Tech in test and verification solutions, Linkgenesis and Konic Automation in smart factory solutions, and Nuriflex and Omnisystem in remote meter reading solutions.",
+  "ko": "보고서는 시장 점유율이나 순위를 제시하지 않았다. 경쟁사로는 시험검증 솔루션 분야의 슈어소프트테크, 스마트팩토리 솔루션 분야의 링크제니시스와 코닉오토메이션, 원격검침 솔루션 분야의 누리플렉스와 옴니시스템이 꼽혔다."
+ },
+ "milestones": [
+  {
+   "year": "1994",
+   "en": "Founded",
+   "ko": "설립"
+  },
+  {
+   "year": "1998",
+   "en": "Converted to a corporation and began selling Microsoft Windows Embedded OS in Korea under a partnership with Microsoft",
+   "ko": "법인 전환, MS 윈도우 임베디드 OS 국내 판매 시작"
+  },
+  {
+   "year": "2006",
+   "en": "Listed on KOSDAQ",
+   "ko": "코스닥 상장"
+  },
+  {
+   "year": "2016",
+   "en": "Acquired Telladin, a wireless communications company, to strengthen its IoT business",
+   "ko": "IoT 사업 강화를 위해 무선통신기업 텔라딘 인수"
+  },
+  {
+   "year": "2020",
+   "en": "Set up a separate intelligent IoT and AI division through a spin-off",
+   "ko": "지능형 IoT, AI 부문 분할 신설"
+  },
+  {
+   "year": "2022",
+   "en": "Largest shareholder changed to Playgram, which bought a 32.45% stake in July 2022 for KRW 95.0bn",
+   "ko": "최대주주가 플레이그램으로 변경, 2022년 7월 32.45% 지분을 950억원에 매입"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects FY2023 revenue to decline slightly, with the first-half revenue drop partly recovered in the second half through growth in the embedded S/W solutions, industrial automation and other segments.",
+   "ko": "보고서는 2023년 매출이 소폭 감소하겠지만 상반기 감소분을 하반기에 일부 만회하고, 하반기에는 임베디드 S/W 솔루션, 산업자동화 솔루션, 기타 부문의 성장을 기대했다."
+  },
+  {
+   "en": "The report expects FY2023 operating profit to stay at the prior-year level of KRW 8.1bn.",
+   "ko": "보고서는 2023년 영업이익이 전년과 비슷한 81억원으로 추정된다고 밝혔다."
+  },
+  {
+   "en": "The report names three conditions for medium-term earnings improvement: growth of subsidiaries, growth of the NVIDIA-related business, and rising demand for the Mobilgine in-vehicle software.",
+   "ko": "보고서는 중장기 실적 개선의 전제 조건으로 자회사 성장 여부, 엔비디아 관련 사업 성장 여부, 차량용 S/W 모빌진의 수요 확대 여부를 꼽았다."
+  },
+  {
+   "en": "Citing Global Market Insights, MarketsandMarkets and Precedence Research, the report says the global embedded S/W market is expected to grow from USD 15.0bn in 2022 to USD 40.0bn in 2032, the global IoT market from USD 300.3bn in 2021 to USD 650.5bn in 2026, and the global smart factory market from USD 129.7bn in 2022 to USD 322.0bn in 2032.",
+   "ko": "보고서는 시장조사기관 자료를 인용해 글로벌 임베디드 S/W 시장이 2022년 150억달러에서 2032년 400억달러로, 글로벌 IoT 시장이 2021년 3,003억달러에서 2026년 6,505억달러로, 글로벌 스마트팩토리 시장이 2022년 1,297억달러에서 2032년 3,220억달러로 성장할 것으로 전망했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue fell year on year in 1H23, according to the report, and the report expects only a partial recovery in the second half.",
+   "ko": "보고서에 따르면 2023년 상반기 매출은 전년 대비 감소했으며, 하반기 회복도 일부에 그칠 것으로 전망되었다."
+  },
+  {
+   "en": "The report says the earnings outlook depends on subsidiary growth, the NVIDIA-related business and demand for Mobilgine, which it names as conditions for improvement.",
+   "ko": "보고서는 실적 개선이 자회사 성장, 엔비디아 관련 사업, 모빌진 수요 확대에 달려 있다고 판단했다."
+  },
+  {
+   "en": "Net profit attributable to controlling shareholders was KRW -5.0bn in 2021 and KRW -6.8bn in 2022, according to the report's table, while the report forecasts KRW 7.5bn for 2023.",
+   "ko": "보고서 표에 따르면 지배주주순이익은 2021년 -50억원, 2022년 -68억원이었으며, 2023년은 75억원으로 전망되었다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is Playgram, a KOSDAQ-listed company with MRO supply and video content businesses, which held 22.5% as of the 1H23 business report. Playgram bought a 32.45% stake in July 2022 for KRW 95.0bn to secure new growth engines, then sold 7.25% in September 2022 and 2.7% in December 2022 to improve cash liquidity. Korea Securities Finance holds 6.26%.",
+  "ko": "최대주주는 MRO 사업과 영상 콘텐츠 사업을 하는 코스닥 상장사 플레이그램이며, 2023년 반기 사업보고서 기준 지분 22.5%를 보유하고 있다. 플레이그램은 2022년 7월 신성장동력 확보를 목적으로 32.45% 지분을 950억원에 매입했고, 같은 해 9월 7.25%, 12월 2.7%를 현금 유동성 확보를 위해 매각했다. 한국증권금융은 6.26%를 보유하고 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "67759",
+  "date": "2023-09-11",
+  "title": "전통의 임베디드 솔루션 강자",
+  "page": "https://m.stock.naver.com/research/company/67759"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

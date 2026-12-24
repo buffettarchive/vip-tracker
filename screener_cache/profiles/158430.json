@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Fintech security and authentication software for banks, card firms and brokers, plus a share in the PASS platform",
+  "ko": "은행, 카드사, 증권사 대상 핀테크 보안 및 인증 솔루션 제공 기업, PASS 플랫폼 수익 일부 보유"
+ },
+ "overview": {
+  "en": [
+   "Atone was founded in 1999 and provides fintech security and authentication solutions, mainly to banks, card companies and securities firms. It started by developing and supplying next-generation internet banking software for financial companies, and later expanded into mobile OTP and certificate services, and into PASS-related work with customers.",
+   "The company reports four revenue segments: fintech security solutions (41.36%), fintech platform (17.25%), smart finance (4.78%), and consolidated subsidiaries and other (36.61%), based on the 1Q24 business report. In the fintech platform segment, Atone plans, develops, operates and markets services on platforms such as the PASS app and NH Nonghyup Bank's smart banking. When platform customers use these services, Atone recognizes the revenue and distributes a set share to the platform owner.",
+   "The report explains that the public certificate system was abolished under a June 2020 revision of the Electronic Signature Act, which opened the identity verification market to private certificates. It describes the PASS app of the three mobile carriers as a de facto monopoly in identity verification. Atone operates and manages PASS app and certificate services and shares related revenue with the three carriers. The report expects revenue and operating profit growth to continue in 2024."
+  ],
+  "ko": [
+   "아톤은 1999년에 설립되었으며, 은행, 카드사, 증권사 등 금융기관을 대상으로 핀테크 보안 및 인증 솔루션을 제공한다. 설립 초기에는 금융사향 차세대 인터넷뱅킹 소프트웨어를 개발해 공급하였고, 이후 모바일 OTP와 인증서 서비스, PASS 관련 고객 협업으로 사업을 넓혔다.",
+   "1Q24 사업보고서 기준 매출 비중은 핀테크 보안 솔루션 41.36%, 핀테크 플랫폼 17.25%, 스마트금융 4.78%, 연결 및 기타 36.61%이다. 핀테크 플랫폼 부문에서는 PASS 앱, NH농협은행의 스마트뱅킹 및 올원뱅크 등 플랫폼의 핀테크 서비스를 기획, 개발, 운영, 마케팅한다. 플랫폼 고객이 서비스를 이용하면 아톤이 매출을 인식하고, 일정 비율을 플랫폼 소유 사업자에게 배분한다.",
+   "보고서에 따르면 2020년 6월 전자서명법 전부 개정으로 공인인증서 제도가 폐지되어 본인인증 시장에 민간 인증서가 자리 잡았다. 보고서는 이동통신 3사의 PASS 앱이 본인확인 시장을 사실상 독점한다고 설명한다. 아톤은 PASS 앱과 인증서 서비스를 운영 및 관리하며 관련 매출을 이동통신 3사와 나눈다. 보고서는 2024년에도 실적 성장을 기대한다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue mix, per 1Q24 business report",
+   "ko": "매출 비중, 1Q24 사업보고서 기준"
+  },
+  "items": [
+   {
+    "en": "Fintech security solutions",
+    "ko": "핀테크 보안 솔루션",
+    "pct": 41.36
+   },
+   {
+    "en": "Fintech platform",
+    "ko": "핀테크 플랫폼",
+    "pct": 17.25
+   },
+   {
+    "en": "Smart finance",
+    "ko": "스마트금융",
+    "pct": 4.78
+   },
+   {
+    "en": "Consolidated subsidiaries and other",
+    "ko": "연결 및 기타",
+    "pct": 36.61
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "mSafeBOX: software-based security medium that runs authentication services in a protected area of the mobile device",
+   "ko": "mSafeBOX: 모바일 기기 내 보호된 영역에서 인증 서비스를 실행하는 소프트웨어형 보안매체 솔루션"
+  },
+  {
+   "en": "ATON mOTP: mobile one-time password solution for financial transactions",
+   "ko": "ATON mOTP: 금융거래용 모바일 일회용 비밀번호 솔루션"
+  },
+  {
+   "en": "ATON mPKI: private certificate solution supporting standard electronic signatures for login and transactions",
+   "ko": "ATON mPKI: 로그인 및 업무거래에 쓰이는 사설인증서 솔루션"
+  },
+  {
+   "en": "PASS app and certificate services: planning, development, operation and marketing, operated jointly with the three mobile carriers",
+   "ko": "PASS 앱 및 인증서 서비스: 이동통신 3사와 공동으로 기획, 개발, 운영, 마케팅을 담당하는 본인확인 서비스"
+  },
+  {
+   "en": "Smart finance: building and operating smart finance systems for financial institutions and general companies, described as software and system SI projects",
+   "ko": "스마트금융: 금융기관 및 일반 기업을 대상으로 스마트금융 시스템을 구축 및 운영하는 SI 사업"
+  },
+  {
+   "en": "Tmoney solution: IC chip driver software embedded in Tmoney transit cards",
+   "ko": "티머니 솔루션: 티머니 교통카드 IC칩 구동을 위한 소프트웨어 솔루션"
+  }
+ ],
+ "customers": {
+  "en": "Main customers are large domestic banks, card companies and securities firms. Public bodies such as the National Tax Service and the Ministry of the Interior and Safety, and the three mobile carriers, are also key customers. Overseas, Atone has followed Korean financial companies abroad, and over the medium to long term it plans to win overseas customers directly.",
+  "ko": "주요 고객은 국내 대형 은행, 카드사, 증권사 등 금융기업이다. 국세청, 행정안전부 등 공공기관과 이동통신 3사도 주력 고객이다. 해외에서는 국내 금융사의 해외 진출과 함께 진출하고 있으며, 중장기적으로는 해외 고객을 직접 유치할 계획이다."
+ },
+ "competition": {
+  "en": "The report says the identity verification market is effectively monopolized by the PASS service of SKT, KT and LG U+. There are 24 identity verification agencies. Kakao and Naver operate in the private certificate market but are not designated identity verification agencies, so they rely on external services such as PASS for identity checks. The report does not give Atone's market share.",
+  "ko": "보고서는 SKT, KT, LG유플러스가 운영하는 PASS가 본인확인 시장을 사실상 독점한다고 설명한다. 현재 본인확인기관은 총 24개이다. 카카오와 네이버는 민간 인증서 시장에서 활동하지만 본인확인기관으로 지정되지 않아 PASS 등 타사 서비스에 의존한다. 보고서에는 아톤의 시장 점유율이 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Founded on 13 October 1999. Began by supplying next-generation internet banking software to financial companies.",
+   "ko": "1999년 10월 13일 설립. 금융사향 차세대 인터넷뱅킹 소프트웨어를 개발해 공급하며 출발했다."
+  },
+  {
+   "year": "2012",
+   "en": "Between 2012 and 2016, commercialized software-based secure element in Korea and developed mobile OTP and a financial private certificate.",
+   "ko": "2012년부터 2016년 사이 국내 최초 소프트웨어 기반 SE를 상용화하고, 모바일 OTP와 금융권 사설인증서를 개발해 납품했다."
+  },
+  {
+   "year": "2017",
+   "en": "Between 2017 and 2019, built Shinhan Bank's mobile OTP and extended it to Vietnam, Japan and Cambodia. Selected as a joint operator of the PASS certificate.",
+   "ko": "2017년부터 2019년 사이 신한은행 모바일 OTP를 구축하고 베트남, 일본, 캄보디아로 확대했다. PASS 인증서 공동 사업자로 선정되었다."
+  },
+  {
+   "year": "2020",
+   "en": "From 2020, completed an electronic signature certification system for IBK Industrial Bank and received approval as an NH Nonghyup Bank electronic signature certification provider.",
+   "ko": "2020년부터 IBK기업은행향 전자서명 인증사업자 시스템 구축을 완료하고, NH농협은행향 전자서명 인증사업자 인허가를 완료했다."
+  },
+  {
+   "year": "2023",
+   "en": "Acquired DS E, a manufacturer of industrial plastic boxes, at the end of 2023.",
+   "ko": "2023년 말 산업용 플라스틱 박스 제조 전문기업 디에스이를 인수했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report highlights high competitiveness in fintech security solutions.",
+   "ko": "보고서는 핀테크 보안 솔루션 사업의 높은 경쟁력을 투자포인트로 꼽았다."
+  },
+  {
+   "en": "The report highlights continued growth of the PASS app and certificate business.",
+   "ko": "보고서는 PASS 앱과 인증서 사업의 지속적인 성장을 투자포인트로 꼽았다."
+  },
+  {
+   "en": "The report expects growth from consolidated subsidiaries.",
+   "ko": "보고서는 연결 종속회사의 성장을 기대했다."
+  },
+  {
+   "en": "The report forecasts FY2024 revenue of KRW 66.2bn (+20.4% YoY) and operating profit of KRW 14.1bn (+23.9% YoY). It attributes revenue growth to stable growth in fintech security solutions and fintech platform, and steady growth at consolidated subsidiaries. It attributes operating profit growth to higher sales, reduced low-margin business, the new consolidation of subsidiaries and profit improvement at some consolidated companies.",
+   "ko": "보고서는 2024년 매출액을 662억원(+20.4% YoY), 영업이익을 141억원(+23.9% YoY)으로 전망했다. 매출 성장은 핀테크 보안 솔루션 및 핀테크 플랫폼의 안정적 성장과 연결 종속회사의 견조한 성장에 따른 것으로 보았다. 영업이익 성장은 매출 증가, 저마진 사업 축소, 연결 종속회사 신규 반영 및 일부 연결대상 기업의 이익 개선에 따른 것으로 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report notes the need for new growth drivers beyond the core fintech security services and the PASS business.",
+   "ko": "보고서는 주력 사업인 핀테크 보안 서비스와 PASS 사업 외에 신규 성장동력이 필요하다는 점을 리스크 요인으로 제시했다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is CEO Kim Jong-seo, with 25.55%. Together with three related parties, the total stake is 33.35% (1Q24 business report). Kim founded Atone in 1999 and has served as CEO since then.",
+  "ko": "최대주주는 김종서 대표이사로 지분 25.55%를 보유하며, 특수관계인 3인을 합한 지분은 33.35%이다(2024년 1분기 사업보고서 기준). 김종서 대표이사는 1999년 아톤을 설립한 이후 현재까지 대표이사직을 맡고 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "76457",
+  "date": "2024-08-12",
+  "title": "핀테크계의 스마트한 강소 기업",
+  "page": "https://m.stock.naver.com/research/company/76457"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,140 @@
+{
+ "tagline": {
+  "en": "Telecom equipment maker selling fronthaul and broadband access gear to carriers",
+  "ko": "이동통신 및 유선 통신사업자에게 프론트홀과 브로드밴드 액세스 장비를 공급하는 통신장비 업체이다"
+ },
+ "overview": {
+  "en": [
+   "Eh Chi Eff Ar (에치에프알, KOSDAQ 230240) was spun off from SK Telecom's in-house venture in 2000 and develops and manufactures wired and wireless telecom equipment. It sells mainly to telecom carriers. Its products fall into two groups: Mobile Access (wireless) and Broadband Access (wired).",
+   "Mobile Access accounted for 78% and Broadband Access for 22% of revenue in the cumulative period to 3Q22. Overseas sales were 80% of revenue in the same period, and sales to North American carriers Verizon and AT&T rose sharply in 2021 and 2022. In Korea, the main customers are SK Telecom, SK Broadband and KT, which the company serves through its in-house sales team. Overseas, the company sells through local telecom equipment vendors in the US and Japan and through a local reseller in Malaysia.",
+   "The report estimates 2022 revenue at KRW 349.3bn (+69.3% YoY) and operating profit at KRW 89.3bn. For 2023 it estimates revenue at KRW 320.2bn (-8.3% YoY) and operating profit at KRW 73.6bn (-17.6% YoY), and describes these as conservative estimates. The report does not give the company's market share or ranking."
+  ],
+  "ko": [
+   "에치에프알은 2000년 SK텔레콤의 사내 벤처에서 분화되어 설립된 유무선 정보통신 장비 개발 및 제조 기업이다. 주로 통신사업자에게 장비를 판매하며, 제품은 모바일 액세스(무선)와 브로드밴드 액세스(유선) 부문으로 나뉜다.",
+   "2022년 3분기 누적 기준 매출 비중은 모바일 액세스 78%, 브로드밴드 액세스 22%였다. 같은 기간 해외 매출 비중은 80%였으며, 2021년과 2022년에는 북미 통신사업자 Verizon과 AT&T향 매출이 크게 늘었다. 국내에서는 SK텔레콤, SK브로드밴드, KT가 주요 고객이며 내부 영업조직을 통해 직접 판매한다. 해외에서는 미국과 일본의 현지 통신장비 벤더를 거쳐 납품하고, 말레이시아에서는 현지 재판매 업체를 통해 판매한다.",
+   "리포트는 2022년 매출액을 3,493억원(전년 대비 +69.3%), 영업이익을 893억원으로 추정했다. 2023년에는 매출액 3,202억원(전년 대비 -8.3%), 영업이익 736억원(전년 대비 -17.6%)으로 추정하고, 이를 보수적 추정이라고 설명했다. 리포트는 회사의 시장점유율이나 순위를 제시하지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue split, cumulative 3Q22",
+   "ko": "2022년 3분기 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Mobile Access (wireless products)",
+    "ko": "모바일 액세스 부문(무선 관련 제품)",
+    "pct": 78
+   },
+   {
+    "en": "Broadband Access (wired products)",
+    "ko": "브로드밴드 액세스 부문(유선 관련 제품)",
+    "pct": 22
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Fronthaul transmission equipment (4G LTE SCAN-WM, flexiHaul, 5G-PON, packet fronthaul). It splits a base station into a radio unit and a digital unit linked by optical line, which the company says reduces carrier investment cost.",
+   "ko": "프론트홀 전송장비(4G LTE SCAN-WM, flexiHaul, 5G-PON, 패킷 프론트홀 등). 일체형이던 기지국을 전파를 송수신하는 RU와 데이터를 처리하는 DU로 나누고 광선로로 연결하는 제품으로, 고객사의 투자비 절감을 위해 만들어졌다고 설명했다."
+  },
+  {
+   "en": "In-building repeaters for large buildings, including an elevator-mounted unit, the TRIO unit installed in basements to extend coverage, and a 5G Active Relay that carries 5G signals indoors (28GHz band).",
+   "ko": "인빌딩 중계기. 엘리베이터 내 설치 장비, 건물 지하 커버리지 확대용 TRIO, 인빌딩 공간에 5G 신호를 전달하는 5G Active Relay(28GHz 대역 전용)가 있다."
+  },
+  {
+   "en": "OLT (Optical Line Terminal), a centralized unit installed at carrier offices that the company says can serve up to 3,000 subscribers. It sells small to large capacity models.",
+   "ko": "OLT(Optical Line Terminal). 통신사업자 국사에 설치되는 중앙 집중형 장비로 최대 3천 명의 가입자에게 서비스할 수 있다고 설명했으며, 소용량부터 대용량까지 판매한다."
+  },
+  {
+   "en": "ONU (Optical Network Unit), installed in apartment building basements to give individual subscribers Giga-class internet. It can raise speeds without replacing existing UTP cable.",
+   "ko": "ONU(Optical Network Unit). 아파트 동 지하 등에 설치되어 가입자에게 Giga급 인터넷을 제공하며, 기존 UTP 케이블을 교체하지 않고 속도를 높일 수 있다고 설명했다."
+  },
+  {
+   "en": "ONT (Optical Network Terminal) and WiFi access points installed in homes for internet, IPTV and VoIP, along with CPE devices that raise speeds.",
+   "ko": "ONT(Optical Network Terminal)와 WiFi AP 장비. 가정 내에 설치되어 인터넷, IPTV, VoIP 서비스를 제공하며, 속도 증속용 CPE 장비도 포함된다."
+  },
+  {
+   "en": "XGS-PON and NG-PON2 next-generation G-PON solutions that raise network speed over existing optical cable. The report says NG-PON2 supports downstream speeds up to 40Gbps and was commercialized in 2020.",
+   "ko": "XGS-PON 및 NG-PON2 차세대 G-PON 솔루션. 기존 광케이블을 활용해 네트워크 속도를 높이며, 리포트는 NG-PON2가 하향 40Gbps 수준까지 지원하고 2020년 상용화되었다고 설명했다."
+  }
+ ],
+ "customers": {
+  "en": "In Korea, SK Telecom, SK Broadband and KT, sold directly through the in-house sales team, with enterprise and public customers served directly or through partners. Overseas, Verizon and AT&T in North America, reached through local telecom equipment vendors in the US and Japan, and a local reseller in Malaysia. The report says the main fronthaul customers are carriers in Korea, the US and Japan.",
+  "ko": "국내에서는 SK텔레콤, SK브로드밴드, KT가 주요 고객이며 내부 영업조직을 통해 직접 판매한다. 기업 및 공공시장은 직접 판매하거나 필요시 협력사와 제휴해 판매한다. 해외에서는 북미의 Verizon과 AT&T가 주요 고객이며, 미국과 일본에서는 현지 통신장비 벤더를 거쳐, 말레이시아에서는 현지 재판매 업체를 거쳐 판매한다. 리포트는 주요 프론트홀 고객이 한국, 미국, 일본의 이동통신사업자라고 설명했다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded as a spin-off from SK Telecom's in-house venture to develop and manufacture wired and wireless telecom equipment.",
+   "ko": "SK텔레콤 사내 벤처에서 분화되어 유무선 정보통신 장비 개발 및 제조를 목적으로 설립되었다."
+  },
+  {
+   "year": "2010",
+   "en": "Acquired 지피시스 Co., Ltd. in May, starting full-scale development of switching equipment, and acquired 에스엔에이치 in July, starting sales of wired equipment to KT.",
+   "ko": "5월 지피시스 인수로 스위칭 장비군 개발을 본격화했고, 7월 에스엔에이치 인수로 KT향 유선장비 매출을 개시했다."
+  },
+  {
+   "year": "2013",
+   "en": "Commercialized C-RAN technology, which the report describes as a world first.",
+   "ko": "세계 최초로 C-RAN 기술을 상용화했다고 리포트가 설명했다."
+  },
+  {
+   "year": "2018",
+   "en": "Listed on KOSDAQ through a SPAC merger in November.",
+   "ko": "11월 스팩합병을 통해 코스닥시장에 상장했다."
+  },
+  {
+   "year": "2020",
+   "en": "Acquired a stake in Ntels, a software company supplying operation support systems to telecom operators. The stake was 20.03% as of 30 Sep 2022.",
+   "ko": "통신사향 운용지원시스템 공급 소프트웨어 기업 엔텔스의 지분을 인수했다. 2022년 9월 30일 기준 지분율은 20.03%이다."
+  },
+  {
+   "year": "2021",
+   "en": "Received a large order from Verizon, which the report says drove strong results in 2021 and 2022.",
+   "ko": "Verizon으로부터 대량 주문을 받았으며, 리포트는 이로 인해 2021년과 2022년 실적이 크게 성장했다고 설명했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2022 to be a standout year, driven by large fronthaul orders and deliveries to a North American customer and by a higher exchange rate.",
+   "ko": "리포트는 북미 고객사의 프론트홀 대규모 주문 및 납품 효과와 환율 상승에 힘입어 2022년이 돋보이는 실적을 보일 것으로 예상했다."
+  },
+  {
+   "en": "The report expects 2023 earnings to decline from 2022, but not sharply. It cites expected growth in in-building repeater sales, cost reduction efforts, partial easing of raw material sourcing costs, and benefits from growth in telecom equipment demand.",
+   "ko": "리포트는 2023년 실적이 전년보다 감소하지만 급격한 하락은 제한적일 것으로 전망했다. 인빌딩 중계기 판매 확대, 비용절감 노력, 원재료 소싱 부담 일부 완화, 통신장비 수요 성장 수혜를 근거로 들었다."
+  },
+  {
+   "en": "The report cites a forecast from Ericsson that global mobile data traffic will grow from 58.5 EB per month in 2020 to 380.3 EB per month in 2027, more than six times. It expects continued carrier spending on telecom equipment to handle this growth.",
+   "ko": "리포트는 에릭슨 자료를 인용해 전세계 모바일 데이터 트래픽이 2020년 월 58.5EB에서 2027년 월 380.3EB로 6배 이상 늘어날 것으로 전망했다. 이에 따라 통신사업자의 통신장비 투자도 지속될 것으로 예상했다."
+  },
+  {
+   "en": "The report cites Maximize Market Research's estimate that the global 5G base station market will grow from USD 11.2bn in 2021 to USD 140.6bn in 2029, a CAGR of 37.2%. It also says robotics, autonomous driving and XR growth will require faster telecom environments.",
+   "ko": "리포트는 Maximize Market Research 자료를 인용해 글로벌 5G 기지국 시장이 2021년 112억달러(USD 11.2bn)에서 2029년 1,406억달러(USD 140.6bn)로 성장하고, 연평균 성장률이 37.2%에 이를 것으로 전망했다. 또한 로봇, 자율주행, XR 산업 성장이 더 빠른 통신환경을 요구할 것으로 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report notes that large volume orders from a North American customer may gradually decline, which is the reason for its conservative 2023 estimates.",
+   "ko": "리포트는 북미 고객사 대량 물량이 점진적으로 감소할 가능성을 지적했으며, 이를 2023년 보수적 실적 추정의 이유로 들었다."
+  },
+  {
+   "en": "The report refers to a burden from raw material sourcing, and says only part of it is expected to ease.",
+   "ko": "리포트는 원재료 소싱 부담이 있으며 이 부담이 일부만 완화될 것으로 보았다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is 정종민 and one other party, holding 31.9% as of 30 Sep 2022 according to the report. The company data box shows 30.26% for the largest shareholder group (price date 27 Jan 2023). The founder 정종민 is CEO. He holds a KAIST engineering PhD and was a senior researcher at SK Telecom before founding the company. Dividend yield was 0.0% for 2019 through 2023F.",
+  "ko": "최대주주는 정종민 외 1인이며, 리포트 기준 2022년 9월 30일 현재 지분율은 31.9%이다. 기업 데이터 표에는 주요주주 지분율이 30.26%로 나와 있다(현재주가 기준일 1/27). 설립자인 정종민은 현재 대표이사이며, KAIST 공학박사 출신으로 SK텔레콤 선임연구원을 거쳐 회사를 설립했다. 배당수익률은 2019년부터 2023F까지 0.0%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "62370",
+  "date": "2023-02-01",
+  "title": "지속적으로 진화하는 통신장비업계 맏형",
+  "page": "https://m.stock.naver.com/research/company/62370"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

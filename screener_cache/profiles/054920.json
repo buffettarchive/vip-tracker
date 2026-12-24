@@ -1,0 +1,178 @@
+{
+ "tagline": {
+  "en": "Authentication and encryption software, plus gold wholesale through a subsidiary",
+  "ko": "인증 및 암호화 보안 솔루션과 자회사를 통한 금 도매 사업"
+ },
+ "overview": {
+  "en": [
+   "The security business sells PKI, simple authentication, biometric authentication, data encryption, mobile security and integrated authentication solutions and services. Revenue comes mainly from licenses and services under individual customer contracts and contracts through partners. Its main customers are financial institutions such as banks, securities firms and investment trust and futures companies, along with government agencies, general corporations and e-commerce businesses. Sales are made through direct visits and proposals, and through partner alliances that bid on projects. Revenue is recognized after inspection is complete, when a sales tax invoice is issued, unless the contract has advance or interim payments.",
+   "The gold business is run by the consolidated subsidiary Hancom Gold Exchange, which operates physical gold wholesale and a digital gold trading platform, and also offers P2P and other non-face-to-face trading channels. According to the source's product table, gold and gold-related products (including jewelry) accounted for 97.65% of current-term revenue, making this the largest part of consolidated sales. Sales of these products are directly linked to international gold prices and exchange rates.",
+   "The company states that cryptographic authentication is a technology-intensive field where new entrants are practically impossible, and that it holds proprietary core technology and a record of government and financial sector projects. The source does not give a market share or market rank for the security business."
+  ],
+  "ko": [
+   "보안 사업부문은 PKI, 간편인증, 생체인증, 데이터 암호화, 모바일 보안, 통합인증 솔루션과 서비스를 판매하는 사업이다. 매출은 고객사와의 개별 계약과 파트너사를 통한 계약에 따른 라이선스 및 용역 형태로 발생한다. 주요 고객은 은행, 증권사, 투신 및 선물사 등 금융기관과 정부공공기관, 일반기업, 전자상거래업체이다. 판매는 고객 직접 방문과 제안을 통한 직접 판매와 관련업체와의 업무제휴를 통한 입찰 참여 방식으로 이루어진다. 계약상 선급금이나 중도금이 없는 경우 검수 완료 후 매출세금계산서를 발행하는 시점에 매출이 인식된다.",
+   "금 사업부문은 연결 종속회사인 한컴금거래소가 운영하며, 실물 금 도매와 디지털 금 거래 플랫폼, P2P 등 비대면 거래 채널을 영위하는 사업이다. 보고서의 제품별 매출 표에 따르면 금 및 금 관련 상품(주얼리 포함)이 당기 매출의 97.65%를 차지하여 연결 매출에서 가장 큰 비중이다. 해당 상품의 판매는 국제 금 시세와 환율에 직접 연동된다.",
+   "회사는 암호인증 분야가 고도의 기술 집약적 영역이라 신규 진입이 사실상 불가능하며, 독보적인 원천 기술과 국책 및 금융권 구축 실적을 보유하고 있다고 밝혔다. 보고서에는 보안 사업부문의 시장 점유율이나 시장 순위가 나타나 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Current-term (당기) consolidated revenue, total KRW 771.2bn (K-IFRS consolidated)",
+   "ko": "당기 연결 매출 771,217백만원 (K-IFRS 연결)"
+  },
+  "items": [
+   {
+    "en": "Gold and gold-related products, including jewelry",
+    "ko": "금 및 금 관련 상품, 주얼리",
+    "pct": 97.65
+   },
+   {
+    "en": "Rental revenue",
+    "ko": "임대 매출",
+    "pct": 0.73
+   },
+   {
+    "en": "Data security (structured and unstructured data encryption)",
+    "ko": "데이터보안",
+    "pct": 0.49
+   },
+   {
+    "en": "PKI authentication",
+    "ko": "PKI인증",
+    "pct": 0.32
+   },
+   {
+    "en": "Simple authentication",
+    "ko": "간편인증",
+    "pct": 0.17
+   },
+   {
+    "en": "Mobile security",
+    "ko": "모바일보안",
+    "pct": 0.16
+   },
+   {
+    "en": "Integrated authentication",
+    "ko": "통합인증",
+    "pct": 0.15
+   },
+   {
+    "en": "Other security solutions",
+    "ko": "기타 보안 솔루션",
+    "pct": 0.13
+   },
+   {
+    "en": "Other security solution products",
+    "ko": "기타 보안솔루션 상품",
+    "pct": 0.13
+   },
+   {
+    "en": "Biometric authentication",
+    "ko": "생체인증",
+    "pct": 0.07
+   },
+   {
+    "en": "Other services and products",
+    "ko": "기타 서비스 및 상품",
+    "pct": 0.01
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Hancom xPKI: CA, RA and OCSP services for building a private PKI infrastructure, covering user management and certificate issuance, management, verification and revocation list generation",
+   "ko": "Hancom xPKI: 사설 PKI 인프라 구축을 위한 CA, RA, OCSP 제공 솔루션으로 사용자 관리와 인증서 발급, 관리, 검증, 폐기 목록 생성을 지원한다"
+  },
+  {
+   "en": "AnySign PC: Non-ActiveX public certificate authentication and encryption for web session protection",
+   "ko": "AnySign PC: 웹 구간 암호화를 위해 Non-ActiveX 기반으로 공동인증과 암복호화를 수행하는 제품이다"
+  },
+  {
+   "en": "AnySign Lite: web-standard public certificate authentication and electronic signature without separate installation",
+   "ko": "AnySign Lite: 별도 설치 없이 웹 표준 방식으로 공동인증과 전자서명 기능을 제공하는 제품이다"
+  },
+  {
+   "en": "AnyPIN: web-based simple authentication (PIN, pattern) across various devices",
+   "ko": "AnyPIN: 다양한 기기와 웹 환경에서 PIN과 패턴 방식의 간편인증을 제공하는 제품이다"
+  },
+  {
+   "en": "AnySign Lite +: integrated simple authentication supporting both public certificates and simple certificates",
+   "ko": "AnySign Lite +: 공동인증서와 간편인증서를 모두 지원하는 통합 간편인증 제품이다"
+  },
+  {
+   "en": "withAuth: relay service connecting simple authentication, electronic signature and identity verification from multiple electronic signature certification providers",
+   "ko": "withAuth: 여러 전자서명인증사업자의 간편인증, 전자서명, 본인확인을 연결하는 중계 서비스이다"
+  },
+  {
+   "en": "Hancom Auth: face authentication and identity verification for non-face-to-face identity checks, with passive liveness detection against face spoofing",
+   "ko": "Hancom Auth: 비대면 본인확인을 위한 안면인증 및 신원인증 솔루션으로, 얼굴 위변조 탐지를 위한 패시브 라이브니스 기능을 갖추고 있다"
+  },
+  {
+   "en": "Hancom Pass: FIDO-compliant multi-factor biometric authentication supporting voice, fingerprint, palm print and face",
+   "ko": "Hancom Pass: FIDO 표준을 준수하는 다중 인증용 생체인증 솔루션으로 음성, 지문, 장문, 안면 인증을 지원한다"
+  },
+  {
+   "en": "Hancom xDB: integrated structured and unstructured data encryption for database, file and storage encryption",
+   "ko": "Hancom xDB: 정형 및 비정형 데이터를 통합 암호화하며 DB, 파일, 스토리지 암호화를 지원하는 솔루션이다"
+  },
+  {
+   "en": "Hancom xConnect: encryption of communication between mobile and wired or wireless devices such as CD and ATM machines, and between servers, to protect against eavesdropping and tampering",
+   "ko": "Hancom xConnect: 모바일, CD와 ATM 등 유무선 기기 간 통신 구간과 서버 간 네트워크 구간을 암호화하는 솔루션이다"
+  },
+  {
+   "en": "Hancom xSmart: electronic signature and communication encryption for various smart devices",
+   "ko": "Hancom xSmart: 다양한 스마트 기기 환경에서 전자서명과 구간 암호화를 제공하는 솔루션이다"
+  },
+  {
+   "en": "Hancom xKeypad: prevents exposure and tampering of personal and financial data entered during electronic financial transactions",
+   "ko": "Hancom xKeypad: 전자금융 거래 시 입력되는 개인정보와 금융정보의 노출과 변조를 방지하는 솔루션이다"
+  },
+  {
+   "en": "SafeIdentity: integrated login or service account authentication and access rights management",
+   "ko": "SafeIdentity: 로그인 또는 서비스 계정의 통합인증과 권한관리 기능을 제공하는 솔루션이다"
+  },
+  {
+   "en": "Gold and gold-related products, including jewelry, sold through the subsidiary Hancom Gold Exchange (wholesale and digital gold platform)",
+   "ko": "금 및 금 관련 상품과 주얼리로, 종속회사 한컴금거래소가 도매와 디지털 금 거래 플랫폼을 통해 판매한다"
+  }
+ ],
+ "customers": {
+  "en": "Main customers for the security business are financial institutions (banks, securities firms, investment trust and futures companies), government and public agencies, general corporations, and e-commerce businesses. Sales are made through direct visits and proposals, and through partner companies bidding on projects. The source states that gold products are sold through the subsidiary's wholesale and digital platform channels; it does not name individual gold customers.",
+  "ko": "보안 사업의 주요 고객은 은행, 증권사, 투신 및 선물사 등 금융기관과 정부공공기관, 일반기업, 전자상거래업체이다. 판매는 고객 직접 방문과 제안, 그리고 협력업체의 입찰 참여를 통해 이루어진다. 금 상품은 자회사의 도매 및 디지털 플랫폼 채널을 통해 판매된다고 보고서에 나타나 있으며, 개별 금 고객은 명시되어 있지 않다."
+ },
+ "competition": {
+  "en": "The company states that cryptographic authentication is a technology-intensive field where new entrants are practically impossible, and that it holds proprietary core technology and government and financial sector reference projects. The source gives no market share or market rank for the security business and names no competitors.",
+  "ko": "회사는 암호인증 분야가 기술 집약적이어서 신규 업체의 진입이 사실상 불가능하다고 밝혔으며, 독보적인 원천 기술과 국책 및 금융권 구축 실적을 보유하고 있다고 설명하였다. 보고서에는 보안 사업의 시장 점유율이나 순위, 경쟁사명이 나타나 있지 않다."
+ },
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Launched Hancom xConnect v4.0 and Hancom xDB v5.0 with post-quantum cryptography (PQC) technology, aimed at quantum computing attacks",
+   "ko": "양자컴퓨팅 공격에 대비한 양자내성암호 기술을 탑재한 한컴 엑스커넥트 v4.0과 한컴 엑스디비 v5.0을 출시하였다"
+  },
+  {
+   "year": "2025",
+   "en": "Hancom Auth received GS certification grade 1 in July, which the company says opened the way into public and financial markets",
+   "ko": "2025년 7월 Hancom Auth가 GS인증 1등급을 획득하였으며, 회사는 이를 공공 및 금융 시장 진출의 발판으로 설명하였다"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Gold product sales are directly linked to international gold prices and exchange rates and other external macroeconomic indicators, so prices change in real time",
+   "ko": "금 상품 매출은 국제 금 시세와 환율 등 대외 거시경제 지표에 직접 연동되어 가격이 실시간으로 변동한다고 보고서는 밝혔다"
+  },
+  {
+   "en": "The source states that it is difficult to provide an accurate sales trend for gold products because of these real-time price movements",
+   "ko": "보고서는 이러한 실시간 가격 변동으로 인해 금 상품의 정확한 판매 추이를 제공하기 어렵다고 밝혔다"
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260814002876",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

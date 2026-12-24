@@ -1,0 +1,142 @@
+{
+ "tagline": {
+  "en": "Makes printed circuit boards for semiconductor testing, mainly Probe Card PCBs sold to TSE and Korea Instrument",
+  "ko": "반도체 검사용 인쇄회로기판을 제조하며 주력은 Probe Card PCB이고 주요 고객사는 티에스이, Korea Instrument이다"
+ },
+ "overview": {
+  "en": [
+   "Taiger Elec (219130, KOSDAQ) makes printed circuit boards used in semiconductor testing. It was founded in 1991 as Sinhwa Industry and listed on KOSDAQ in September 2015. Its products fall into four PCB types: Probe Card PCB, which connects the tester to wafer pads during wafer testing, Load Board PCB, which connects the tester to packaged chips, Socket Board PCB, which interfaces between the product and the Load Board to test more devices at once, and Burn-in Board PCB, which carries signals during high and low temperature reliability tests.",
+   "The company earns revenue by selling these boards to semiconductor test equipment and test socket makers. Based on cumulative revenue for 3Q23, Probe Card PCB accounted for 53%, Load Board PCB 20%, Socket Board PCB 8% and Burn-in Board PCB 18%. Named major customers are TSE and Korea Instrument. Exports were 29.5% and domestic sales 70.2% of revenue for 3Q23 cumulative. High-end Probe Card PCBs are produced at a Vietnam plant that was originally set up in 2007 as a TSE subsidiary and renamed Megaelec in 2021. The source states that TSE is the largest shareholder.",
+   "The report forecasts revenue of KRW 48.6bn for 2023 with an operating loss of KRW 3.8bn, and revenue of KRW 56.1bn for 2024 (+15.6% YoY) with operating profit of KRW 3.1bn and an operating margin of 5.5%. It attributes the 2024 recovery mainly to Probe Card PCB sales growth. The source notes that Probe Card demand depends more on new capacity and technology transitions than on utilization rates, and that the absence of new NAND capacity limits how far Probe Card profits can recover."
+  ],
+  "ko": [
+   "타이거일렉(219130, 코스닥)은 반도체 검사에 쓰이는 인쇄회로기판을 제조한다. 1991년 신화산업으로 설립되었고 2015년 9월 코스닥에 상장했다. 제품은 Probe Card PCB, Load Board PCB, Socket Board PCB, Burn-in Board PCB 네 가지로 나뉜다. Probe Card PCB는 웨이퍼 검사 시 테스트 장비와 웨이퍼 패드를 연결하고, Load Board PCB는 테스터와 패키지된 칩을 연결한다. Socket Board PCB는 제품과 Load Board 사이를 잇는 인터페이스로 동시에 검사하는 제품 수를 늘리는 데 쓰인다. Burn-in Board PCB는 고온과 저온 신뢰성 시험에서 신호를 제품에 전달한다.",
+   "매출은 이러한 기판을 반도체 검사 장비와 검사 소켓 업체에 판매해 발생한다. 3Q23 누적 매출 비중은 Probe Card PCB 53%, Load Board PCB 20%, Socket Board PCB 8%, Burn-in Board PCB 18%이다. 주요 고객사는 티에스이와 Korea Instrument로 명시되어 있다. 3Q23 누적 기준 수출 비중은 29.5%, 국내 비중은 70.2%이다. 고사양 Probe Card PCB는 2007년 티에스이 베트남 법인으로 설립되어 2021년 메가일렉으로 상호가 바뀐 베트남 공장에서 생산된다. 최대주주는 티에스이이다.",
+   "보고서는 2023년 매출액 486억원, 영업손실 38억원을 전망했고, 2024년 매출액 561억원(+15.6% YoY), 영업이익 31억원, 영업이익률 5.5%를 전망했다. 2024년 실적 개선은 Probe Card PCB 매출 성장에 힘입은 것으로 보았다. 다만 Probe Card 수요는 가동률보다 신규 CAPA와 테크 전환의 영향이 크며, NAND 신규 CAPA가 없어 Probe Card 실적 회복 폭이 제한된다고 보았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Cumulative revenue share, 3Q23",
+   "ko": "3Q23 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Probe Card PCB",
+    "ko": "Probe Card PCB",
+    "pct": 53
+   },
+   {
+    "en": "Load Board PCB",
+    "ko": "Load Board PCB",
+    "pct": 20
+   },
+   {
+    "en": "Burn-in Board PCB",
+    "ko": "Burn-in Board PCB",
+    "pct": 18
+   },
+   {
+    "en": "Socket Board PCB",
+    "ko": "Socket Board PCB",
+    "pct": 8
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Probe Card PCB: high-layer PCB that carries signals between the tester and the probe pins that touch wafer pads during wafer testing",
+   "ko": "Probe Card PCB: 웨이퍼 검사 시 테스트 장비와 웨이퍼 패드에 접촉하는 탐침을 잇는 고다층 인쇄회로기판"
+  },
+  {
+   "en": "Load Board PCB: board that connects the tester to the packaged chip under test and carries electrical signals in package testing",
+   "ko": "Load Board PCB: 패키지 테스트 단계에서 테스터와 피측정 소자를 전기적으로 연결하는 기판"
+  },
+  {
+   "en": "Socket Board PCB: interface board between the product and the Load Board that increases the number of devices tested at the same time",
+   "ko": "Socket Board PCB: 제품과 Load Board를 연결하는 인터페이스 기판으로 동시 검사 수를 늘리는 데 쓰이는 제품"
+  },
+  {
+   "en": "Burn-in Board PCB: interface board used in high and low temperature burn-in reliability tests that passes signals from the burn-in equipment to the device",
+   "ko": "Burn-in Board PCB: 고온과 저온 신뢰성 확보를 위한 번인 공정에서 장비 신호를 제품에 전달하는 인터페이스 기판"
+  }
+ ],
+ "customers": {
+  "en": "Named major customers are TSE and Korea Instrument. For 3Q23 cumulative revenue, exports were 29.5% and domestic sales 70.2%. The report notes that the DRAM customer utilization rate has been rising since 4Q23, and that Probe Card PCB sales are expected to benefit from new capacity and technology transitions at customers.",
+  "ko": "주요 고객사는 티에스이와 Korea Instrument이다. 3Q23 누적 기준 수출 비중은 29.5%, 국내 비중은 70.2%이다. 보고서는 고객사 가동률이 4Q23부터 DRAM을 시작으로 상승하고 있다고 언급했으며, Probe Card PCB는 고객사의 신규 CAPA와 테크 전환의 영향을 더 크게 받는다고 보았다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1991",
+   "en": "Founded as Sinhwa Industry and later renamed Samho System in 1996",
+   "ko": "신화산업으로 설립되었고 1996년 삼호시스템으로 상호를 변경했다"
+  },
+  {
+   "year": "2011",
+   "en": "Became a subsidiary of TSE, a semiconductor and OLED test parts maker",
+   "ko": "반도체 및 OLED 테스트 부품업체인 티에스이의 자회사로 편입되었다"
+  },
+  {
+   "year": "2013",
+   "en": "Changed the name to Tiger Elec and acquired 100 percent of Ultratech, a PCB maker that was merged in 2016",
+   "ko": "상호를 타이거일렉으로 변경했고 PCB 제조업체 울트라텍 지분 100%를 취득했으며 2016년 흡수합병했다"
+  },
+  {
+   "year": "2015",
+   "en": "Listed on KOSDAQ in September",
+   "ko": "9월 코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2020",
+   "en": "Invested in equipment at the Vietnam production plant in September",
+   "ko": "9월 베트남 공장 장비 투자를 진행했다"
+  },
+  {
+   "year": "2023",
+   "en": "Passed the qualification by US FormFactor for DRAM-use Probe Card PCB",
+   "ko": "미국 FormFactor에 DRAM향 Probe Card PCB 퀄 테스트를 통과했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects NAND utilization to recover from 1Q24 with gradual expansion through year end, but says Probe Card PCB is driven more by new capacity and technology transition than by utilization",
+   "ko": "보고서는 NAND 가동률이 1Q24부터 일부 회복되어 연말까지 점진적으로 확대될 것으로 기대했으나, Probe Card PCB는 가동률보다 신규 CAPA와 테크 전환의 영향이 크다고 보았다"
+  },
+  {
+   "en": "The report forecasts 2024 revenue of KRW 56.1bn (+15.6% YoY) and operating profit of KRW 3.1bn, a turnaround from a loss",
+   "ko": "보고서는 2024년 매출액 561억원(+15.6% YoY)과 흑자전환한 영업이익 31억원을 전망했다"
+  },
+  {
+   "en": "The report expects the operating margin to improve to 5.5%, the same level as 2022, on Probe Card PCB sales growth, and says the Vietnam plant yield has improved substantially",
+   "ko": "보고서는 Probe Card PCB 매출 성장에 힘입어 영업이익률이 2022년과 같은 5.5%로 개선될 것으로 보았고, 베트남 공장의 수율도 많이 개선되었다고 언급했다"
+  },
+  {
+   "en": "The report views the 2024 memory market as a recovery led by pricing, with the source expecting DRAM utilization to return to pre-cut CAPA levels by 3Q24, while NAND recovery is seen as limited",
+   "ko": "보고서는 2024년 메모리 시장이 가격 중심으로 회복될 것으로 보았고, DRAM은 3Q24에 감산 이전 CAPA 수준으로 돌아갈 것으로 예상했으나 NAND는 회복 폭이 제한적일 것으로 보았다"
+  }
+ ],
+ "risks": [
+  {
+   "en": "The absence of new NAND capacity may limit how far utilization recovery can lift Probe Card PCB profits, according to the report",
+   "ko": "보고서에 따르면 NAND 신규 CAPA가 없어 가동률 회복이 Probe Card PCB 실적 개선 폭을 제한할 수 있다"
+  },
+  {
+   "en": "The report says memory capex is expected to decline in 2024 from 2023 and remains conservative, with NAND capex forecast to fall 7.1% YoY",
+   "ko": "보고서는 2024년 메모리 CAPEX가 2023년보다 감소하고 보수적이라고 보았으며, NAND CAPEX는 -7.1% YoY 감소할 것으로 전망했다"
+  }
+ ],
+ "governance": {
+  "en": "As of end September 2023, TSE, the largest shareholder, held 43.7 percent. Representative director Lee Kyung-seop held 8.4 percent. Together with related parties, the largest shareholder group held 52.1 percent.",
+  "ko": "2023년 9월 말 기준 최대주주 티에스이의 지분율은 43.7%이다. 대표이사 이경섭의 지분율은 8.4%이며, 최대주주 및 특수관계인의 지분율 합은 52.1%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "70821",
+  "date": "2024-01-24",
+  "title": "NAND 가동률 회복 이후 신규 투자를 기다리며",
+  "page": "https://m.stock.naver.com/research/company/70821"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

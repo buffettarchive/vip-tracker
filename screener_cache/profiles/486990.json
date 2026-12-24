@@ -1,0 +1,135 @@
+{
+ "tagline": {
+  "en": "AI model compression platform and vision AI solutions for running AI across diverse hardware",
+  "ko": "다양한 하드웨어에서 AI가 구동되도록 모델을 경량화하는 플랫폼과 AI 솔루션을 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Nota was founded in April 2015 by KAIST researchers in Daejeon and operates two businesses built on the same AI model optimization technology. The NetsPresso Platform automates the work of converting a trained AI model into a form that runs on a specific chip or device, including compression, conversion, compilation and performance validation. The NetsPresso Solution is a set of application products for specific industries, including intelligent transport systems (ITS), industrial safety, driver monitoring (DMS), face recognition (FR) and intelligent video analytics, with the Nota Vision Agent (NVA) now being extended by combining it with a vision language model.",
+   "The platform earns annual subscription licenses. Nota retains ownership and grants usage rights, with fees set for the contract period and revenue recognized by project progress. The report notes that optimization must be repeated whenever a new chip or device is released, so customers' chip generation cycles drive recurring revenue. The solution earns project revenue plus royalties based on the number of video analysis channels, installation regions and devices, along with annual maintenance. The report says solutions carry lower profitability than the platform because they require developers to be assigned to each customer environment, although field data from solutions is used to improve the platform and some solution customers have expanded into platform licenses.",
+   "The report describes the market for AI model optimization as at an early stage. Most competitors are unlisted or do not separately disclose related revenue, so quantitative comparison is difficult. The report does not state Nota's market share or rank."
+  ],
+  "ko": [
+   "노타는 2015년 4월 KAIST 출신 연구진이 대전에서 설립한 기업으로, 동일한 AI 모델 최적화 기술을 바탕으로 두 가지 사업을 영위하고 있다. NetsPresso Platform은 학습된 AI 모델을 특정 칩이나 기기에서 구동 가능한 형태로 바꾸는 작업인 경량화, 변환, 컴파일, 성능 검증을 자동화한 도구이다. NetsPresso Solution은 지능형 교통체계(ITS), 산업안전, 운전자 모니터링(DMS), 안면인식(FR), 지능형 영상분석 등 산업별 응용 제품군이며, 비전언어모델(VLM)을 결합한 노타 비전 에이전트(NVA)를 중심으로 확장하고 있다.",
+   "플랫폼은 연간 구독형 라이선스로 수익을 얻는다. 소유권은 노타가 보유하고 사용권만 제공하며, 계약 기간의 사용 금액을 정하고 투입 진행률에 따라 수익을 인식한다. 보고서는 하드웨어가 새로 출시될 때마다 최적화 작업이 다시 필요하여 고객사의 칩 세대 교체 주기가 매출 재발생 주기가 된다고 설명한다. 솔루션은 개별 프로젝트 수행 매출과 분석 영상 채널 수, 설치 지역, 탑재 디바이스 수에 따른 로열티, 연간 유지보수의 조합으로 수익을 얻는다. 솔루션은 고객 환경에 맞춘 개발 인력 투입이 수반되어 플랫폼보다 수익성이 낮다고 보고서는 설명하며, 솔루션 현장 데이터는 플랫폼 고도화에 활용되고 일부 솔루션 고객은 플랫폼 라이선스 계약으로 확장되었다고 밝힌다.",
+   "보고서는 AI 모델 최적화 시장이 아직 초기 단계라고 평가한다. 경쟁사 대다수가 비상장이거나 관련 매출을 별도로 공시하지 않아 정량적 비교가 어렵다. 보고서에는 노타의 시장 점유율이나 순위가 제시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "NetsPresso Platform",
+    "ko": "NetsPresso Platform (플랫폼)",
+    "pct": 41
+   },
+   {
+    "en": "NetsPresso Solution",
+    "ko": "NetsPresso Solution (솔루션)",
+    "pct": 59
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "NetsPresso Platform: automated tool that compresses, converts, compiles and validates trained AI models for specific hardware, sold as annual subscription licenses",
+   "ko": "NetsPresso Platform: 학습된 AI 모델을 특정 하드웨어에서 구동하도록 경량화, 변환, 컴파일, 성능 검증을 자동화한 도구로 연간 구독형 라이선스로 제공된다"
+  },
+  {
+   "en": "NetsPresso Solution: industry application products for intelligent transport (ITS), industrial safety, driver monitoring (DMS), face recognition (FR) and intelligent video analytics",
+   "ko": "NetsPresso Solution: 지능형 교통체계(ITS), 산업안전, 운전자 모니터링(DMS), 안면인식(FR), 지능형 영상분석 등 산업별 응용 제품군이다"
+  },
+  {
+   "en": "Nota Vision Agent (NVA): solution combining a large language model with vision analysis for contextual judgment, question answering and video search",
+   "ko": "노타 비전 에이전트(NVA): 대규모 언어모델을 결합해 맥락 추론, 질의응답, 영상 검색을 지원하는 솔루션이다"
+  }
+ ],
+ "customers": {
+  "en": "Platform customers named in the source are semiconductor companies and semiconductor IP companies, including Samsung Electronics, Arm and Renesas. Furiosa AI was also supplied with the platform. Solution references include the Daejeon ITS project, a 3,000-household apartment access control project, industrial safety at shipyards and manufacturing sites, and a Dubai traffic project. Domestic solution sales also use reseller contracts with companies such as Kolon Benit.",
+  "ko": "플랫폼 주요 고객은 삼성전자, Arm, Renesas 등 반도체 제조사와 반도체 IP 기업이며, 퓨리오사AI에도 플랫폼이 공급되었다. 솔루션 레퍼런스로는 대전시 ITS 사업, 3,000세대 규모 아파트 출입통제, 조선, 제조 현장 산업안전, 두바이 교통 프로젝트가 제시되었다. 국내 영업은 코오롱베니트 등과 리셀러 계약을 맺어 외부 채널을 함께 활용한다."
+ },
+ "competition": {
+  "en": "The source does not state Nota's market share or rank. It names global competitors that were acquired by chip companies: Deci AI (Israel, GPU optimization) by NVIDIA, Neural Magic (US, CPU pruning-based compression) by Red Hat, Deeplite (Canada) by an automotive semiconductor company, Edge Impulse and Nexa AI by Qualcomm, and Squeezebits in Korea by AI chip company Rebellions. The report says the core competitiveness in this market lies in the breadth to combine techniques for each case and practical experience across many heterogeneous hardware types.",
+  "ko": "보고서는 노타의 시장 점유율이나 순위를 제시하지 않았다. 보고서가 언급한 경쟁사로는 GPU 최적화를 담당한 이스라엘 Deci AI(NVIDIA에 인수), CPU 가지치기 기반 경량화를 제공한 미국 Neural Magic(Red Hat에 인수), 캐나다 Deeplite(전장 반도체 기업에 인수), 초저전력 MCU 영역의 Edge Impulse와 Nexa AI(Qualcomm이 인수), 국내 스퀴즈비츠(AI 반도체 기업 리벨리온에 인수)가 있다. 보고서는 이 시장의 핵심 경쟁력이 특정 기법 보유 여부가 아니라 상황에 맞춰 기법을 조합하는 범용성과 다수의 이기종 하드웨어에서 쌓은 실전 경험에 있다고 설명한다."
+ },
+ "milestones": [
+  {
+   "year": "2015",
+   "en": "Founded in April by KAIST researchers in Daejeon as an AI software company, initially aimed at a smartphone keyboard solution",
+   "ko": "2015년 4월 KAIST 출신 연구진이 대전에서 AI 소프트웨어 기업으로 설립했으며, 초기에는 스마트폰 키보드 오타 감소 솔루션을 목표로 했다"
+  },
+  {
+   "year": "2018",
+   "en": "Decided to pivot to AI model optimization and compression technology over 2017 to 2018",
+   "ko": "2017년부터 2018년에 걸쳐 AI 모델 최적화 및 경량화 기술 전문 기업으로 피봇을 결정했다"
+  },
+  {
+   "year": "2022",
+   "en": "Released the official version of its own platform NetsPresso and established a US subsidiary, after starting to productize optimization work that had been done per project",
+   "ko": "미국법인을 설립하고 자체 플랫폼 NetsPresso의 공식 버전을 출시했으며, 프로젝트 단위로 수행하던 경량화 작업을 플랫폼 형태로 제품화하기 시작했다"
+  },
+  {
+   "year": "2024",
+   "en": "Began recording platform revenue from global semiconductor customers including Samsung Electronics, Arm and Renesas after the platform was commercialized in the second half of 2023",
+   "ko": "2023년 하반기 플랫폼 제품화 이후 2024년부터 삼성전자, Arm, Renesas 등 글로벌 반도체 기업을 고객으로 확보하며 플랫폼 매출이 잡히기 시작했다"
+  },
+  {
+   "year": "2025",
+   "en": "Listed on KOSDAQ on November 3 through the technology-special listing route, with a confirmed offering price of KRW 9,100",
+   "ko": "2025년 11월 3일 기술특례 방식으로 코스닥에 상장했으며, 확정공모가는 9,100원이었다"
+  },
+  {
+   "year": "2026",
+   "en": "Signed a software license agreement with Arm in March, moving from technology verification to licensing, and expanded from edge devices to cloud infrastructure after obtaining AWS partner status",
+   "ko": "2026년 3월 Arm과 소프트웨어 라이선스 계약을 체결했고, AWS 공인 파트너 자격을 확보해 적용 대상을 엣지 디바이스에서 클라우드 인프라로 넓혔다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report cites the Galaxy S26 as evidence that AI models can run on devices after compression and optimization, with models including Google Gemini-family models optimized for Samsung Exynos through the Nota platform.",
+   "ko": "보고서는 갤럭시 S26이 경량화, 최적화를 거쳐 기기에서 AI 모델이 구현될 수 있음을 보여준 사례이며, 구글 제미나이 계열 모델을 포함한 탑재 모델들이 노타 플랫폼을 거쳐 엑시노스에 맞춰 최적화되었다고 설명한다."
+  },
+  {
+   "en": "The report says the platform enabled AI models to run in the AWS Inferentia inference chip environment, which it presents as evidence of the platform's value in the cloud and of potential expansion into the hyperscaler ecosystem.",
+   "ko": "보고서는 노타 플랫폼으로 AI 모델이 AWS 추론 전용 칩 인퍼런시아 환경에서 구동되었다고 설명하며, 이를 클라우드에서의 플랫폼 가치를 보여준 사례이자 하이퍼스케일러 생태계 확장 가능성을 높인 사례로 평가한다."
+  },
+  {
+   "en": "The report notes that revenue grew at an average annual rate of 91% over the past two years and expects continued revenue growth in 2026, forecasting 2026 revenue of KRW 22.3bn (+70.2% YoY) and operating loss of KRW -12.5bn with a narrower deficit.",
+   "ko": "보고서는 최근 2년 연평균 매출액 성장률이 91%였다고 기록하며, 2026년에도 지속적인 매출 성장이 예상된다고 보고 2026년 매출액 223억원(YoY +70.2%), 영업이익 -125억원(적자 축소)을 전망한다."
+  },
+  {
+   "en": "The report describes the current PSR as high relative to industry peers, which it flags as a point to watch.",
+   "ko": "보고서는 PSR이 동종 업계 대비 높게 형성되어 있다는 점을 유의할 부분으로 제시한다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report states that operating losses continue, with a 2026 forecast operating loss of KRW -12.5bn, and that the platform business is currently loss-making at the operating level as shown in the financial table.",
+   "ko": "보고서는 2026년 영업이익을 -125억원으로 전망하는 등 영업적자가 이어지고 있다고 설명한다."
+  },
+  {
+   "en": "The report notes that semiconductor companies are acquiring independent solution vendors, which may narrow customer choice, and that chip companies building optimization capability in-house may reduce the incentive to adopt external vendors.",
+   "ko": "보고서는 반도체 기업들이 독립 솔루션 벤더를 인수하고 있어 다양한 하드웨어를 활용해야 하는 고객의 선택지가 좁아질 수 있으며, 반도체 기업이 내부 최적화 역량을 확보하면 외부 벤더 도입 유인이 줄어들 수 있다고 지적한다."
+  },
+  {
+   "en": "The report states that the solution business has lower profitability than the platform because it requires developers to be assigned to individual customer environments.",
+   "ko": "보고서는 솔루션 부문이 고객 환경에 맞춘 개발 인력 투입이 수반되어 플랫폼보다 수익성이 낮다고 설명한다."
+  }
+ ],
+ "governance": {
+  "en": "As of March 31, 2026, the largest shareholder was CTO Kim Taeho with an 11.95% stake (2,550,000 shares). CEO Chae Myungsoo held 7.88% (1,682,400 shares). Their combined stake was 19.83%. The report states that the company holds no employee stock ownership or treasury shares.",
+  "ko": "2026년 3월 31일 기준 최대주주는 김태호 최고기술책임자(CTO)로 지분율 11.95%(2,550,000주)를 보유했으며, 채명수 대표이사가 7.88%(1,682,400주)를 보유했다. 두 사람의 합산 지분율은 19.83%이다. 보고서는 우리사주 및 자사주 보유 비중이 없다고 밝혔다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "95248",
+  "date": "2026-08-07",
+  "title": "AI 경량화·최적화 구현 기업",
+  "page": "https://m.stock.naver.com/research/company/95248"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,152 @@
+{
+ "tagline": {
+  "en": "Smart card maker and operator of a local currency payment platform in Korea",
+  "ko": "스마트카드 제조와 지역화폐 결제 플랫폼을 운영하는 핀테크 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Konai is a fintech company with two core businesses. The smart card business (DID) supplies cards built on the company's own IC chip OS and card manufacturing technology to financial and public institutions in Korea and abroad. The platform business runs local currency payment infrastructure, covering card issuance, approval, settlement and merchant management, and serves local governments (B2G), consumers (B2C) and companies (B2B).",
+   "Revenue in 1H26 came 61.6% from smart cards, 25.9% from the platform and 12.5% from other businesses, which include MVNO, mobility, blockchain and STO. By region, domestic sales were 56.4% and exports were 43.6% of revenue, with the Americas at 36.7% of total revenue. The company earns recurring payment revenue from the platform, and the source states that metal cards carry a higher ASP and profitability than standard PVC cards, which is the main growth driver in the smart card segment.",
+   "The source ranks Konai as a global Top 4 smart card maker and says it serves more than 3 billion users worldwide. In the platform business, the source describes Konai as the largest local currency platform operator in Korea, with 2025 annual payment transaction value of KRW 12tn and a domestic market share of 45%. The platform serves more than 65 local governments. The source also notes that the company has invested more than KRW 100bn since 2016 in its own EMV-based payment platform."
+  ],
+  "ko": [
+   "코나아이는 두 가지 핵심 사업을 영위하는 핀테크 기업이다. 스마트카드(DID) 사업은 자체 IC칩 OS와 카드 제조 기술을 기반으로 국내외 금융기관 및 공공기관에 제품을 공급한다. 플랫폼 사업은 카드 발급, 승인, 정산과 가맹점 관리를 포함한 지역화폐 결제 인프라를 운영하며, 지방자치단체(B2G), 소비자(B2C), 기업(B2B) 고객을 대상으로 한다.",
+   "2026년 상반기 매출 비중은 스마트카드 61.6%, 플랫폼 25.9%, 기타 12.5%이며, 기타에는 MVNO, 모빌리티, 블록체인과 STO 등 신규사업이 포함된다. 지역별로는 내수 56.4%, 수출 43.6%이며, 미주는 전체 매출의 36.7%이다. 플랫폼에서는 반복적인 결제 수익을 확보하고 있으며, 원문은 메탈카드가 일반 PVC 카드보다 높은 ASP와 수익성을 확보할 수 있어 스마트카드 부문의 핵심 성장동력이라고 설명했다.",
+   "원문은 코나아이를 글로벌 Top 4 스마트카드 제조 사업자로 소개하며, 전 세계 30억명 이상의 사용자를 보유하고 있다고 밝혔다. 플랫폼 사업에서는 국내 최대 지역화폐 플랫폼 사업자로 소개하며, 2025년 지역화폐 플랫폼 연간 결제 거래대금 12조원과 국내 시장점유율 45%를 제시했다. 플랫폼은 65개 이상 지방자치단체에 공급 중이며, 2016년 이후 1,000억원 이상을 투자해 EMV 기반 자체 결제 플랫폼을 구축했다고 설명했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue share",
+   "ko": "2026년 상반기 매출액 비중"
+  },
+  "items": [
+   {
+    "en": "Smart card (DID)",
+    "ko": "스마트카드(DID)",
+    "pct": 61.6
+   },
+   {
+    "en": "Platform",
+    "ko": "플랫폼",
+    "pct": 25.9
+   },
+   {
+    "en": "Other (new businesses)",
+    "ko": "기타(신규사업)",
+    "pct": 12.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Smart cards (DID) including COB cards, credit and check cards, hi-pass cards and e-passports, supplied to financial and public institutions for payment, identification and security",
+   "ko": "COB 카드, 신용, 체크카드, 하이패스카드, 전자여권 등 결제, 인증, 보안용 스마트카드를 금융기관 및 공공기관에 공급"
+  },
+  {
+   "en": "Metal cards, a premium card line with higher ASP and profitability than PVC cards, supplied to card issuers",
+   "ko": "PVC 카드 대비 높은 ASP와 수익성을 확보할 수 있는 프리미엄 메탈카드, 카드 발급사에 공급"
+  },
+  {
+   "en": "Local currency issuance and payment platform (B2G) for local governments, extended to delivery, taxi calling, donations and surveys",
+   "ko": "지방자치단체를 대상으로 한 지역화폐 발급 및 결제 플랫폼(B2G), 배달, 택시 호출, 기부, 설문조사 등 지역 서비스와 연계"
+  },
+  {
+   "en": "Kona Card (B2C) prepaid payment service and Kona Biz (B2B) payout platform for welfare points, incentives and allowances",
+   "ko": "코나카드(B2C) 선불결제 서비스와 코나비즈(B2B) 복지포인트, 성과급, 수당 지급 플랫폼"
+  },
+  {
+   "en": "Kona Plate, an Open API payment infrastructure that lets outside companies issue their own branded prepaid cards and payment services",
+   "ko": "외부 기업이 Open API를 통해 자체 브랜드 선불카드와 결제 서비스를 구축하도록 지원하는 코나플레이트"
+  },
+  {
+   "en": "New businesses: MONA MVNO brand, mobility services through Kona Mobility, automotive secure element and OTA platform plans, and stablecoin and STO projects",
+   "ko": "신규사업: 알뜰폰 브랜드 MONA, 코나모빌리티를 통한 모빌리티 서비스, 자동차 전장 및 OTA 플랫폼 계획, 스테이블코인과 STO 추진"
+  }
+ ],
+ "customers": {
+  "en": "Smart card customers are financial and public institutions in Korea and abroad. The source names Revolut (Europe, long-term contract), American Express and JP Morgan Chase as metal card customers, and says JP Morgan Chase supplier onboarding was completed. Platform customers are local governments (B2G), and the platform also serves consumers through Kona Card and companies through Kona Biz and Kona Plate.",
+  "ko": "스마트카드 고객은 국내외 금융기관과 공공기관이다. 원문은 메탈카드 고객으로 유럽의 Revolut(장기 계약), American Express, JP Morgan Chase를 제시했으며, JP Morgan Chase의 공급업체 온보딩을 완료했다고 밝혔다. 플랫폼 고객은 지방자치단체이며, 코나카드와 코나비즈, 코나플레이트를 통해 소비자와 기업 고객에게도 서비스를 제공한다."
+ },
+ "competition": {
+  "en": "Market position as stated in the source: global Top 4 smart card maker, and the largest domestic local currency platform operator with a 45% domestic market share based on 2025 annual payment transaction value of KRW 12tn. The source attributes its market dominance to its vertically integrated cost structure and high switching costs. The source does not name any competitors.",
+  "ko": "원문이 제시한 시장 위치는 글로벌 Top 4 스마트카드 제조 사업자이며, 2025년 지역화폐 플랫폼 연간 결제 거래대금 12조원을 기준으로 국내 시장점유율 45%를 차지하는 국내 최대 지역화폐 플랫폼 사업자이다. 원문은 결제 밸류체인의 수직계열화에 따른 원가 경쟁력과 높은 전환비용을 시장 지배력의 근거로 제시했다. 원문은 경쟁사를 명시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "1998",
+   "en": "Founded, and developed a domestic integrated bus and subway transit system early on",
+   "ko": "설립, 설립 초기 국내 최초 버스 및 지하철 통합 교통시스템 개발"
+  },
+  {
+   "year": "2001",
+   "en": "Listed on the KOSDAQ market",
+   "ko": "코스닥 시장 상장"
+  },
+  {
+   "year": "2003",
+   "en": "Developed its own COS (Chip Operating System) for smart cards on a global platform, expanding from card manufacturing into IC chip-based security and authentication",
+   "ko": "글로벌플랫폼 기반 스마트카드 COS를 자체 개발하고 IC칩 기반 보안 및 인증 사업으로 영역 확대"
+  },
+  {
+   "year": "2018",
+   "en": "Started the IC card-type local currency business in Incheon",
+   "ko": "인천에서 IC카드형 지역화폐 사업 시작"
+  },
+  {
+   "year": "2019",
+   "en": "Selected as an operator for 28 cities and counties in the Gyeonggi local currency program, which expanded the platform business in earnest",
+   "ko": "경기지역화폐 28개 시, 군 사업자로 선정되며 지역화폐 플랫폼 사업이 본격 확대"
+  },
+  {
+   "year": "2024",
+   "en": "Kona M was incorporated as a wholly owned subsidiary of the company, and handles smart card and metal card production and R&D",
+   "ko": "코나엠이 완전자회사로 편입되었으며, 스마트카드 및 메탈카드의 생산과 R&D를 담당"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source names two investment points: (1) higher profitability and a wider growth base through metal cards, and (2) the local currency platform business, where operating leverage is expanding under policy support.",
+   "ko": "원문은 투자포인트로 (1) 메탈카드를 통한 수익성 제고와 성장기반 확대, (2) 정책적 지원 하에 영업레버리지가 확대되고 있는 지역화폐 플랫폼 사업을 제시했다."
+  },
+  {
+   "en": "The report forecasts 2026 revenue of KRW 352.5bn (+14.0% YoY) and operating profit of KRW 104.7bn (+17.8% YoY). Its forecast PER for 2026 is 6.4x, which the report describes as near the valuation low since 2022.",
+   "ko": "원문은 2026년 매출액 3,525억원(+14.0% YoY), 영업이익 1,047억원(+17.8% YoY)을 예상했다. 2026년 예상 PER은 6.4배로, 원문은 2022년 이후 밸류에이션 저점 부근으로 판단했다."
+  },
+  {
+   "en": "The report says that re-rating needs confidence in growth from RFP and renewal wins with major global smart business customers in the short term, and proof that high profitability can be sustained in the medium to long term.",
+   "ko": "원문은 밸류에이션 리레이팅을 위해 단기적으로는 글로벌 스마트사업의 주요 고객사와 RFP 및 재계약 성공을 통한 성장 확신이, 중장기적으로는 높은 수익성의 지속 가능성 입증이 필요하다고 보았다."
+  },
+  {
+   "en": "The company is currently running RFPs with major customers, and the report expects the share price to rebound if these are concluded successfully.",
+   "ko": "회사는 현재 주요 고객사와 RFP를 진행 중이며, 원문은 성공적으로 마무리될 경우 주가 반등을 기대했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Growth confidence depends on winning RFPs and renewals with major global smart card customers, according to the report.",
+   "ko": "원문에 따르면 성장 확신은 글로벌 스마트카드 주요 고객사와의 RFP 및 재계약 성공에 달려 있다."
+  },
+  {
+   "en": "The report says the sustainability of high profitability has yet to be proven over the medium to long term.",
+   "ko": "원문은 높은 수익성의 지속 가능성이 중장기적으로 아직 입증되지 않았다고 밝혔다."
+  },
+  {
+   "en": "The report says growth in premium cards may be constrained in Europe, where card payment fee regulation is relatively strong, and that metal card growth rates will differ by region.",
+   "ko": "원문은 카드 결제수수료 규제가 상대적으로 강한 유럽에서는 프리미엄 카드 확대에 제약이 있으며, 메탈카드 성장 속도는 지역별로 차별화될 것으로 예상했다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder Jo Jung-il, the founder and representative director, holds 34.27% (4,991,059 shares) as of end-June 2026. Related parties hold 5.24%, bringing the total to 39.51%. Related parties named in the source are Jo Nam-hee (eldest daughter, 2.38%, executive director in business planning) and Jo Jae-hyun (eldest son, 2.59%, head of overseas DID business). Treasury shares are 308,656 shares (2.12%) and the employee stock ownership association holds 0.06%. The National Pension Service holds 6.16%.",
+  "ko": "최대주주인 조정일 대표이사는 창업주이며, 2026년 6월말 기준 4,991,059주(지분율 34.27%)를 보유했다. 특수관계인 지분율은 5.24%이며, 최대주주와 특수관계인의 합계 지분율은 39.51%이다. 원문이 명시한 특수관계인은 장녀 조남희(2.38%, 경영기획부문 부문장 상무이사)와 장남 조재현(2.59%, DID 해외사업 총괄 상무)이다. 자사주는 308,656주(지분율 2.12%), 우리사주조합은 0.06%를 보유했으며, 국민연금기금은 6.16%를 보유했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96698",
+  "date": "2026-10-14",
+  "title": "실적 성장의 변곡점",
+  "page": "https://m.stock.naver.com/research/company/96698"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

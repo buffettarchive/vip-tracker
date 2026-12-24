@@ -1,0 +1,163 @@
+{
+ "tagline": {
+  "en": "Memory chip test equipment maker, with HBM burn-in testers and a solar EPC business",
+  "ko": "메모리 반도체 검사장비와 태양광 EPC를 영위하는 코스닥 기업"
+ },
+ "overview": {
+  "en": [
+   "Unitest develops, manufactures and sells semiconductor test equipment, mainly for memory chips. Its core product is the burn-in tester, which runs chips at high and low temperatures to screen out early failures. The company also sells component, module, SSD and wafer testers. Its subsidiaries in Taiwan and the US handle equipment sales and maintenance, which the report describes as customer service bases in those regions.",
+   "The second business is solar. Unitest carries out solar power plant construction as an EPC turnkey provider, bidding for government and private-investment projects and handling permits, construction and after-sales management. It is also developing perovskite solar cells. In the FY2025 revenue mix, memory test equipment accounted for 74.3% and solar for 22.4%.",
+   "Revenue was KRW 110.2bn in FY2025 with an operating loss of KRW 21.1bn. The report expects FY2026 revenue of KRW 205.1bn (+86.1% YoY) and operating profit of KRW 19.9bn, with an OP margin of 9.7%. The report attributes the turn to the HBM burn-in tester and higher-margin new equipment sales. The source does not state the company's market share or rank."
+  ],
+  "ko": [
+   "유니테스트는 메모리 반도체를 중심으로 검사장비를 개발, 생산, 판매하는 기업이다. 핵심 제품인 번인 테스터는 칩을 고온과 저온 상태에서 구동해 초기 불량을 걸러내는 장비이다. 이 밖에 컴포넌트, 모듈, SSD, 웨이퍼 테스터를 판매한다. 대만과 미국 자회사는 장비 판매와 유지보수를 맡고 있으며, 보고서는 이를 해당 지역의 고객 대응 거점으로 설명하고 있다.",
+   "두 번째 사업은 태양광이다. 정부와 민자사업의 EPC 입찰에 참여해 인허가, 시공, 사후관리까지 턴키 형태로 수행하고 있다. 또한 페로브스카이트 태양전지를 개발 중이다. 2025년 매출 비중은 메모리 테스트 장비 74.3%, 태양광 22.4%였다.",
+   "2025년 매출은 1,102억원, 영업손실은 211억원이었다. 보고서는 2026년 매출 2,051억원(+86.1% YoY), 영업이익 199억원, 영업이익률 9.7%를 전망하고 있다. 흑자전환의 배경으로 HBM 번인 테스터와 수익성이 높은 신규 장비 매출을 꼽았다. 보고서에는 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Memory component test and high-speed burn-in test equipment",
+    "ko": "메모리 컴포넌트 및 고속 번인 테스트 장비",
+    "pct": 74.3
+   },
+   {
+    "en": "Solar (EPC)",
+    "ko": "태양광 (EPC)",
+    "pct": 22.4
+   },
+   {
+    "en": "Memory module test equipment",
+    "ko": "메모리 모듈 테스트 장비",
+    "pct": 0.3
+   },
+   {
+    "en": "JIG, socket and guide products",
+    "ko": "JIG류 및 소켓, 가이드 등",
+    "pct": 0.6
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 2.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "High-speed burn-in tester: runs memory chips at high and low temperatures to screen out early failures",
+   "ko": "고속 번인 테스터: 메모리 칩을 고온과 저온에서 구동해 초기 불량을 걸러내는 장비"
+  },
+  {
+   "en": "HBM burn-in tester: the new product the report expects to drive earnings, with mass production qualification completed in 1Q26",
+   "ko": "HBM 번인 테스터: 보고서가 실적을 견인할 것으로 본 신규 제품이며 2026년 1분기 양산 퀄을 완료했다"
+  },
+  {
+   "en": "Memory component tester: checks the electrical performance of individual chips, including speed, read and write, and refresh",
+   "ko": "메모리 컴포넌트 테스터: 개별 칩 상태에서 속도, 데이터 읽기 쓰기, 리프레시 등 전기적 성능을 검사하는 장비"
+  },
+  {
+   "en": "Memory module tester: checks multi-chip memory modules in several test slots at the same time",
+   "ko": "메모리 모듈 테스터: 여러 칩으로 구성된 메모리 모듈을 다수의 슬롯에서 동시에 검사하는 장비"
+  },
+  {
+   "en": "SSD tester: detects initial defects through read and write speed, data integrity and endurance tests",
+   "ko": "SSD 테스터: 읽기 쓰기 속도, 데이터 무결성, 수명 테스트로 SSD의 초기 불량을 검출하는 장비"
+  },
+  {
+   "en": "Wafer tester: checks electrical performance at wafer stage before back-end processing",
+   "ko": "웨이퍼 테스터: 후공정 이전 웨이퍼 상태에서 전기적 성능을 검사하는 장비"
+  },
+  {
+   "en": "Solar EPC and perovskite solar cells: power plant construction, with perovskite cells under development",
+   "ko": "태양광 EPC 및 페로브스카이트 태양전지: 발전소 시공과 차세대 태양전지 개발"
+  }
+ ],
+ "customers": {
+  "en": "The report names SK hynix as a customer, which placed an order for HBM4 burn-in testers worth KRW 29.16bn in May 2026. It also cites Chinese DRAM makers, whose fab investment linked to their IPOs supports demand for DRAM burn-in equipment. Solar projects are awarded through bids for government and private-investment EPC projects.",
+  "ko": "보고서에서 고객사로 언급된 SK하이닉스는 2026년 5월 HBM4 번인 테스터 291.6억원 규모의 공급을 발주했다. 중국 DRAM 업체도 언급되었으며, 해당 업체들의 IPO에 따른 Fab 투자 확대가 중국향 DRAM 번인 장비 수요를 뒷받침하는 것으로 보고 있다. 태양광 사업은 정부와 민자사업의 EPC 입찰을 통해 수주한다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded as IS OA Tech, a semiconductor test equipment maker.",
+   "ko": "반도체 검사장비 전문 기업으로 아이에스오에이테크라는 이름으로 설립되었다."
+  },
+  {
+   "year": "2006",
+   "en": "Listed on KOSDAQ in December 2006.",
+   "ko": "2006년 12월 코스닥시장에 상장했다."
+  },
+  {
+   "year": "2009",
+   "en": "Entered the solar power business in December 2009, and launched the UNI930 high-speed burn-in equipment in September.",
+   "ko": "2009년 12월 태양광발전 사업에 진출했고, 같은 해 9월 고속 번인장비 UNI930을 개발했다."
+  },
+  {
+   "year": "2013",
+   "en": "Acquired Testian, a non-memory test equipment maker, to enter the system chip market.",
+   "ko": "비메모리 검사장비 업체 테스티안을 인수해 시스템반도체 시장에 진입했다."
+  },
+  {
+   "year": "2021",
+   "en": "Completed the Pyeongtaek plant in December 2021.",
+   "ko": "2021년 12월 평택공장을 준공했다."
+  },
+  {
+   "year": "2026",
+   "en": "Completed mass production qualification for the HBM4 burn-in tester in 1Q26, and disclosed a KRW 29.16bn order from SK hynix in May.",
+   "ko": "2026년 1분기 HBM4 번인 테스터 양산 퀄을 완료했고, 5월 SK하이닉스향 291.6억원 수주를 공시했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects the HBM4 burn-in tester to become a new growth driver, after development in early 2025 and mass production qualification in 1Q26, with additional supply expected in 2H as SK hynix keeps investing in HBM.",
+   "ko": "보고서는 HBM4 번인 테스터가 2025년 초 개발을 거쳐 2026년 1분기 양산 퀄을 마쳤으며, SK하이닉스의 지속적인 HBM 투자에 따라 하반기 추가 공급이 예상되어 신규 성장 동력이 될 것으로 보고 있다."
+  },
+  {
+   "en": "The report expects FY2026 revenue of KRW 205.1bn (+86.1% YoY) and operating profit of KRW 19.9bn, turning profitable from an operating loss in FY2025.",
+   "ko": "보고서는 2026년 매출 2,051억원(+86.1% YoY), 영업이익 199억원을 전망하며, 2025년 영업손실에서 흑자로 전환될 것으로 보고 있다."
+  },
+  {
+   "en": "The report expects DRAM burn-in equipment for China to remain firm, supported by fab investment from Chinese DRAM makers following their IPOs.",
+   "ko": "보고서는 중국 DRAM 업체의 IPO에 따른 Fab 투자 확대로 중국향 DRAM 번인 장비 매출이 견조할 것으로 전망하고 있다."
+  },
+  {
+   "en": "The report expects SSD tester demand to be mainly replacement-driven, as the generational transition is not yet active, and expects solar sales to fall slightly short of KRW 50bn because of delays from stricter safety rules for public works.",
+   "ko": "보고서는 SSD 테스터가 세대 전환이 활발하지 않아 교체 수요 중심으로 이루어질 것으로 보고 있다. 또한 관급공사 안전규정 강화에 따른 선행공정 지연으로 태양광 매출이 연간 500억원을 소폭 하회할 것으로 전망하고 있다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Solar sales are expected to fall slightly short of KRW 50bn because stricter safety rules for public works delay upstream processes.",
+   "ko": "관급공사 안전규정 강화에 따른 선행공정 지연으로 태양광 매출이 연간 500억원을 소폭 하회할 것으로 전망된다."
+  },
+  {
+   "en": "SSD tester demand is expected to depend mainly on replacement cycles, since the generational transition is not yet active.",
+   "ko": "세대 전환이 활발하지 않아 SSD 테스터 수요는 교체 수요 중심으로 이루어질 것으로 전망된다."
+  },
+  {
+   "en": "The company posted an operating loss of KRW 21.1bn and an ROE of -19.3% in FY2025, so the expected profit turn depends on the FY2026 forecast.",
+   "ko": "2025년 영업손실은 211억원, ROE는 -19.3%였으며, 흑자전환은 2026년 전망치에 기반한 것이다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is CEO Kim Jong-hyun, who holds 19.02% directly, and including related parties the total is 19.75% according to the shareholder section. The report cover lists Kim Jong-hyun and 7 others at 20.68%, which differs from the body text. VIP Asset Management holds 7.76% as of end-March 2026. Since March 2025 the company has been run by two CEOs, with Ahn Su-hong. The dividend yield in the report is 0.0% for 2022, 2024, 2025 and 2026F, and 1.1% for 2023.",
+  "ko": "최대주주는 김종현 대표이사로 개인 지분 19.02%를 보유하고 있으며, 특수관계인을 포함한 지분 합계는 본문 기준 19.75%이다. 다만 보고서 표지에는 김종현 외 7인 지분이 20.68%로 표시되어 있어 본문 수치와 차이가 있다. 2026년 3월말 기준 ㈜브이아이피자산운용이 7.76%를 보유하고 있다. 2025년 3월부터 안수홍 대표이사와 함께하는 각자대표 체제로 운영되고 있다. 배당수익률은 2022년, 2024년, 2025년, 2026F 모두 0.0%이며, 2023년에는 1.1%로 제시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "94389",
+  "date": "2026-07-24",
+  "title": "HBM Burn-in 테스터가 여는 실적 턴어라운드",
+  "page": "https://m.stock.naver.com/research/company/94389"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,89 @@
+{
+ "tagline": {
+  "en": "South Korean contractor for civil, building, plant and housing projects, mainly domestic",
+  "ko": "토목, 건축, 플랜트, 주택 및 개발 사업을 수행하는 건설사이며 매출은 주로 국내에서 발생한다"
+ },
+ "overview": {
+  "en": [
+   "Kumho E&C is a construction company whose main business is construction. It reports as a single segment, with company-wide disclosure only. Revenue is broken down by project type into civil works, buildings, plants, housing and development, overseas projects and other revenue. Building and civil works are contracted projects, and revenue is recognized using the percentage-of-completion method.",
+   "In FY2025 the company recorded revenue of KRW 2,018.5bn, up from KRW 1,914.2bn in FY2024. Domestic revenue was KRW 1,945.5bn and overseas revenue was KRW 73.0bn in FY2025. Gross profit was KRW 127.2bn in FY2025, compared with a gross loss of KRW 94.4bn in FY2024. Civil works gross profit was a loss of KRW 4.0bn in FY2025, while building gross profit rose to KRW 117.8bn.",
+   "The contract balance, meaning work still to be completed, totaled KRW 8,044.3bn in the order summary, of which domestic contracts were KRW 7,915.2bn and overseas contracts KRW 129.1bn. Of the domestic balance, building contracts accounted for KRW 6,234.5bn and civil works for KRW 1,680.8bn. The source does not state a market share or industry rank for the company."
+  ],
+  "ko": [
+   "금호건설은 건설업을 주된 사업으로 하는 회사이다. 단일 보고부문으로 기업 전체 수준의 정보를 공시한다. 매출은 토목, 건축, 플랜트, 주택 및 개발, 해외, 기타 항목으로 나뉘어 공시된다. 건축과 토목 공사는 도급 방식이며 수익은 공사진행률에 따라 인식한다.",
+   "2025년 매출은 2,018,488백만원으로 2024년 1,914,191백만원보다 증가했다. 2025년 국내 매출은 1,945,529백만원, 해외 매출은 72,959백만원이다. 2025년 매출총이익은 127,234백만원으로, 2024년 매출총손실 94,375백만원에서 흑자로 전환했다. 2025년 토목 매출총손실은 4,037백만원이었고 건축 매출총이익은 117,837백만원이었다.",
+   "수주현황 요약 기준 계약잔액은 총 8,044,293백만원이며, 국내 7,915,228백만원과 해외 129,065백만원으로 구성된다. 국내 계약잔액 중 건축이 6,234,465백만원, 토목이 1,680,763백만원이다. 원문에는 시장점유율이나 업계 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Civil works, plants and environment",
+    "ko": "토목/플랜트/환경",
+    "pct": 37.9
+   },
+   {
+    "en": "Building construction",
+    "ko": "건축",
+    "pct": 16.6
+   },
+   {
+    "en": "Housing and development",
+    "ko": "주택/개발",
+    "pct": 40.4
+   },
+   {
+    "en": "Overseas",
+    "ko": "해외",
+    "pct": 3.6
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 1.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Civil works, plants and environment projects: KRW 766.3bn of FY2025 revenue (37.9%), grouped in one category in the source",
+   "ko": "토목/플랜트/환경 사업: 2025년 매출 766,346백만원(37.9%)이며 원문에서 하나의 범주로 묶여 있다"
+  },
+  {
+   "en": "Building construction: KRW 334.9bn of FY2025 revenue (16.6%)",
+   "ko": "건축 공사: 2025년 매출 334,896백만원(16.6%)이다"
+  },
+  {
+   "en": "Housing and development: KRW 814.9bn of FY2025 revenue (40.4%), the largest category; the source gives the label only without further detail",
+   "ko": "주택/개발: 2025년 매출 814,868백만원(40.4%)으로 가장 큰 범주이며 원문은 항목명만 제시한다"
+  },
+  {
+   "en": "Overseas construction: KRW 73.0bn of FY2025 revenue (3.6%), from 6 overseas civil works contracts",
+   "ko": "해외 건설: 2025년 매출 72,959백만원(3.6%)이며 해외 토목 도급공사 6건이다"
+  },
+  {
+   "en": "Other revenue, labeled non-operating in the source: KRW 29.4bn (1.5%)",
+   "ko": "기타 매출: 원문에서 운영 외로 표시된 29,419백만원(1.5%)이다"
+  }
+ ],
+ "customers": {
+  "en": "Domestic building contracts include public sector clients (관급), with 25 projects and revenue of KRW 104.8bn in FY2025, and private clients (민간), with 113 projects and revenue of KRW 1,044.9bn. All 86 domestic civil works projects are listed as public sector (관급) contracts, with revenue of KRW 766.3bn. Overseas civil works comprised 6 projects. The source does not name individual clients.",
+  "ko": "국내 건축 도급공사는 관급 25건(2025년 매출 104,843백만원)과 민간 113건(2025년 매출 1,044,921백만원)으로 구분된다. 국내 토목 도급공사 86건은 모두 관급으로 분류되며 매출은 766,346백만원이다. 해외 토목 도급공사는 6건이다. 원문은 개별 발주처를 명시하지 않는다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001135",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

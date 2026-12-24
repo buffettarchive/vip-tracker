@@ -1,0 +1,152 @@
+{
+ "tagline": {
+  "en": "Korean certificate authority selling e-signature, PKI, OTP and e-document services, plus an online ad agency unit",
+  "ko": "공동인증서, PKI, OTP 등 인증보안 사업과 온라인 광고 대행 사업을 함께 영위하는 기업"
+ },
+ "overview": {
+  "en": [
+   "The company describes itself as the first certification authority in Korea. Its authentication security segment issues public certificates (공동인증서) and server certificates, sells PKI solution toolkits with maintenance, sells SSL server certificates, supplies OTP products, and runs the e-contract service 싸인오케이. The e-document business was added on May 1, 2024 through a merger with 디지털존, and it sells university internet certificate issuance and hospital medical certificate issuance services.",
+   "The advertising segment consists of 주식회사 와이즈버즈, WISEBIRDS JAPAN INC and 주식회사 에드이피션시. 와이즈버즈 runs RTB-based online ad agency work, its own Facebook ad optimization platform Adwitt, and real estate rental income. 에드이피션시 provides digital marketing agency services covering search, display, video and mobile app ads. The company also built the NEST ADS ad server, which it offers to large media companies through API integration.",
+   "Consolidated revenue for FY2025 was 138,465,829 thousand won. Advertising accounted for 32.78% of consolidated revenue in FY2025, up from 25.16% in FY2024, and certificates accounted for 34.05%."
+  ],
+  "ko": [
+   "회사는 국내 최초의 인증기관으로 소개되어 있으며, 인증보안 부문에서 공동인증서와 서버인증서 발급, PKI 솔루션 툴킷 및 유지보수 판매, SSL 판매, OTP 제품 공급, 전자계약 서비스 싸인오케이를 영위한다. 전자문서 사업은 2024년 5월 1일 디지털존과의 합병으로 추가되었으며, 대학 인터넷증명 발급과 병원 의료증명서 발급 서비스를 판매한다.",
+   "광고 부문은 주식회사 와이즈버즈, WISEBIRDS JAPAN INC, 주식회사 에드이피션시로 구성된다. 와이즈버즈는 RTB 매체 기반 온라인 광고 대행, 자체 페이스북 광고 최적화 플랫폼 Adwitt, 부동산 임대수익을 주요 사업으로 한다. 에드이피션시는 검색, 디스플레이, 영상, 모바일 앱 광고를 포함한 디지털 마케팅 대행 서비스를 제공한다. 또한 NEST ADS 광고 서버를 자체 개발해 대형 매체사에 API 기반으로 제공한다.",
+   "2025년(제27기) 연결 매출은 138,465,829천원이다. 광고 부문은 2025년 연결 매출의 32.78%를 차지해 2024년 25.16%에서 비중이 올랐으며, 인증서 부문은 34.05%를 차지했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 consolidated revenue (제27기)",
+   "ko": "2025년(제27기) 연결 매출"
+  },
+  "items": [
+   {
+    "en": "Certificates",
+    "ko": "인증서",
+    "pct": 34.05
+   },
+   {
+    "en": "Solutions",
+    "ko": "솔루션",
+    "pct": 2.06
+   },
+   {
+    "en": "Authentication security (OTP and financial solutions)",
+    "ko": "인증보안",
+    "pct": 11.46
+   },
+   {
+    "en": "Advertising",
+    "ko": "광고",
+    "pct": 32.78
+   },
+   {
+    "en": "E-documents",
+    "ko": "전자문서",
+    "pct": 10.81
+   },
+   {
+    "en": "Others (SSL, 싸인오케이 and other businesses)",
+    "ko": "기타",
+    "pct": 12.1
+   },
+   {
+    "en": "Consolidation adjustments",
+    "ko": "연결조정",
+    "pct": -3.26
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Public certificates (공동인증서) and server certificates, used for electronic bidding, e-tax invoices and internet banking",
+   "ko": "공동인증서와 서버인증서 발급으로, 전자입찰, 전자세금계산서, 인터넷뱅킹 등에 사용된다"
+  },
+  {
+   "en": "PKI solutions (CA, RA, SG SecuKit and others), used mainly for online commerce systems such as e-procurement, e-contracts and e-tax invoices",
+   "ko": "PKI 솔루션(CA, RA, SG SecuKit 등)으로, 전자구매, 전자계약, 전자세금계산서 등 온라인 상거래 시스템에 주로 쓰인다"
+  },
+  {
+   "en": "Hardware OTP tokens (Sole ID models, including a card type and a voice OTP for visually impaired users) and software OTP (Any OTP, Secure AnyOTP, BIOTP) for one-time password authentication",
+   "ko": "하드웨어 OTP(카드형, 토큰형, 음성형 등)와 소프트웨어 OTP(Any OTP, Secure AnyOTP, BIOTP)로, 일회용 비밀번호 인증에 쓰인다"
+  },
+  {
+   "en": "Grippin Tower authentication server software, which verifies one-time passwords for banks and companies",
+   "ko": "Grippin Tower 인증서버 소프트웨어로, 은행과 기업의 일회용 비밀번호 인증에 쓰인다"
+  },
+  {
+   "en": "SSL (secure server certificates) for encrypting data exchanged between web browsers and web servers",
+   "ko": "SSL 보안서버인증서로, 웹 브라우저와 웹서버 간 데이터를 암호화해 주고받는 데 쓰인다"
+  },
+  {
+   "en": "싸인오케이 e-contract service, where parties sign documents remotely through KakaoTalk or email",
+   "ko": "싸인오케이 전자계약 서비스로, 계약 참여자가 카카오톡이나 메일로 서명해 비대면으로 계약을 완료한다"
+  },
+  {
+   "en": "Online, kiosk and fax certificate issuance for universities, and medical certificate, medical record copy and checkup result delivery services for hospitals",
+   "ko": "대학의 온라인, 무인발급기, 팩스 증명서 발급과 병원의 의료증명서, 의무기록사본, 검진결과서 발송 서비스이다"
+  },
+  {
+   "en": "Online ad agency services and the Adwitt Facebook ad optimization platform, used to plan, run and analyse digital ad campaigns",
+   "ko": "온라인 광고 대행 서비스와 Adwitt 페이스북 광고 최적화 플랫폼으로, 디지털 광고 캠페인의 기획, 집행, 분석에 쓰인다"
+  },
+  {
+   "en": "NEST ADS ad server platform, which media companies use to run their own ad sales through prepaid or agency billing",
+   "ko": "NEST ADS 광고 서버 플랫폼으로, 매체사가 자체 광고 판매를 운영하는 데 쓰이며 선결제와 대행사 후불 방식을 지원한다"
+  }
+ ],
+ "customers": {
+  "en": "For the authentication security business, the source says the company supplies banks and companies, and that most of the banks and companies it supplies use the Grippin Tower server. Its PKI solutions are listed for public institutions, financial institutions, companies and education. Certificate and document services serve individuals, universities and hospitals. For advertising, customers are advertising agencies that buy media on behalf of advertisers (media rep business), with 이노션, 스타컴, 그룹엠, 제일기획 and SM C&C named as partners, and direct advertisers (performance business), where the source names game companies 넷마블, NC소프트 and 넥슨 and app and commerce advertisers 스노우 and 틴더.",
+  "ko": "인증보안 사업에서 회사는 은행과 기업에 제품을 납품하며, 납품 대상 은행과 기업의 대부분이 Grippin Tower 인증서버를 사용한다고 밝혔다. PKI 솔루션의 주요 사이트는 공공, 금융, 기업, 교육으로 기재되어 있다. 증명서 발급 사업은 민원인, 대학, 병원을 대상으로 한다. 광고 사업에서 미디어렙 부문의 고객은 광고주의 광고 집행을 대행하는 광고대행사이며 이노션, 스타컴, 그룹엠, 제일기획, SM C&C가 파트너로 언급되어 있다. 퍼포먼스 부문의 고객은 광고주이며 넷마블, NC소프트, 넥슨 등 게임사와 스노우, 틴더 등 커머스 및 앱 광고주가 언급되어 있다."
+ },
+ "competition": {
+  "en": "The source gives no market share or ranking for the certificate, OTP or PKI businesses and does not name competitors in those markets. It describes the company as the first certification authority in Korea. For advertising, it states that 와이즈버즈 was selected as the first Korean company designated Facebook Marketing Partner with Ad Technology. For NEST ADS, the source contrasts the product with ad exchanges and SSP intermediaries used by smaller media companies, without naming competitors.",
+  "ko": "원문에는 인증서, OTP, PKI 사업의 시장점유율이나 순위가 기재되어 있지 않으며, 해당 시장의 경쟁사도 언급되어 있지 않다. 회사는 국내 최초의 인증기관으로 소개되어 있다. 광고 부문에서는 와이즈버즈가 국내 최초로 Facebook Marketing Partner with Ad Technology에 선정되었다고 밝혔다. NEST ADS에 대해서는 중소 매체사가 사용하는 애드익스체인지와 SSP 중개 서비스와 비교하고 있으며, 경쟁사는 명시되어 있지 않다."
+ },
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "A NEST ADS project with 캠프모바일 for the Band service began in April 2016 and ran to October 2017, under a system integration service and RS billing model.",
+   "ko": "2016년 4월 캠프모바일의 밴드 서비스를 대상으로 NEST ADS 프로젝트가 시작되어 2017년 10월까지 진행되었다. 시스템 구축 서비스와 RS 청구 방식이었다."
+  },
+  {
+   "year": "2017",
+   "en": "The source says the company ran a joint success case with an advertiser around a large new game launch.",
+   "ko": "원문에 따르면 회사는 대형 신작 게임 출시와 관련해 광고주와 함께 성공 사례를 진행했다."
+  },
+  {
+   "year": "2019",
+   "en": "The source says the company produced digital ad creative for a Burger King TV campaign, covering all media except TV.",
+   "ko": "원문에 따르면 회사는 버거킹 TV광고 캠페인의 디지털 광고 소재를 제작했으며, TV를 제외한 모든 광고 매체의 소재를 직접 제작했다."
+  },
+  {
+   "year": "2024",
+   "en": "On May 1, 2024 the company merged with 디지털존, which ran the e-document business, and the e-document segment was added.",
+   "ko": "2024년 5월 1일 전자문서 사업을 영위하는 디지털존과 합병하면서 전자문서 사업부문이 추가되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source states that performance advertising is more exposed to external variables than the media rep business.",
+   "ko": "원문에 따르면 퍼포먼스 광고 사업은 미디어렙 사업보다 외부 변동 요인의 영향을 더 많이 받는다."
+  },
+  {
+   "en": "The source states that large game company clients may sharply reduce or stop ad budgets in periods without new game launches or during lower-priority launches.",
+   "ko": "원문에 따르면 대형 게임사 고객은 신작 출시가 없는 시기나 중요도가 낮은 게임 출시 시기에 광고 예산을 대폭 줄이거나 집행하지 않을 수 있다."
+  },
+  {
+   "en": "The source states that commerce and app advertisers are highly sensitive to sales indicators and frequently change agencies and bidding arrangements.",
+   "ko": "원문에 따르면 커머스 및 앱 광고주는 매출 지표에 민감해 광고대행사 교체와 비딩을 통해 수시로 변화를 반복한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001623",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

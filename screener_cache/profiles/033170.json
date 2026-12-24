@@ -1,0 +1,142 @@
+{
+ "tagline": {
+  "en": "Chip packaging and test firm supplying BGA and flip chip packages to Samsung and LG",
+  "ko": "삼성전자와 LG전자에 BGA, 플립칩 패키지를 공급하는 반도체 패키징 및 테스트 업체"
+ },
+ "overview": {
+  "en": [
+   "Signetics is a semiconductor packaging and test company founded in 1966 and listed on KOSDAQ in 2010. It packages integrated circuits using lead frame, substrate and flip chip technologies and runs performance tests on them.",
+   "The company earns revenue from the packaging volume it produces for customers. The source names Samsung Electronics, LG Electronics and North American semiconductor fabless companies as its main customers. In 1Q24, memory accounted for 54.9% of revenue and non-memory for 45.1%. Overseas sales are handled through a US subsidiary in Fremont, California, which the company owns 100%.",
+   "According to the report, packaging volume tracks chip shipments. The source attributes weak 2023 results to sharp production cuts by customers. The source does not state the company's market share or rank."
+  ],
+  "ko": [
+   "시그네틱스는 1966년에 설립되어 2010년 KOSDAQ에 상장한 반도체 패키징 및 테스트 업체이다. 리드프레임, 서브스트레이트, 플립칩 기술로 집적회로를 패키징하고 성능 검사를 수행한다.",
+   "매출은 고객사를 위해 생산한 패키지 물량에서 발생한다. 원문은 주요 고객사로 삼성전자, LG전자, 북미 반도체 Fabless 기업을 꼽았다. 2024년 1분기 매출에서 메모리는 54.9%, 비메모리는 45.1%를 차지했다. 해외 영업은 캘리포니아 프리몬트에 있는 지분 100% 종속회사 SIGNETICS HIGH TECHNOLOGY USA INC를 통해 수행한다.",
+   "보고서에 따르면 패키지 물량은 칩 출하량과 직결된다. 원문은 2023년 실적 부진의 원인을 고객사의 강한 감산으로 보았다. 원문에는 동사의 시장점유율이나 순위가 나와 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1Q24 revenue mix by product",
+   "ko": "2024년 1분기 제품별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "BGA",
+    "ko": "BGA",
+    "pct": 56.8
+   },
+   {
+    "en": "Flip chip",
+    "ko": "플립칩",
+    "pct": 36.5
+   },
+   {
+    "en": "LGA",
+    "ko": "LGA",
+    "pct": 4.6
+   },
+   {
+    "en": "Non-BGA",
+    "ko": "Non-BGA",
+    "pct": 2.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Lead frame packages, where a chip is attached to a lead frame. The source says they are used for products that do not need high-speed electrical characteristics because they are cheaper to make.",
+   "ko": "리드프레임 패키지이다. 칩을 리드프레임에 부착하는 방식이며, 고속 전기적 특성이 필요하지 않은 제품에 쓰이고 제조 비용이 낮다고 원문은 설명한다."
+  },
+  {
+   "en": "Substrate packages, which use a multilayer substrate for wiring. The source says they offer better electrical characteristics and smaller size than lead frame packages. BGA is the most common form and LGA is also used.",
+   "ko": "서브스트레이트 패키지이다. 다층 배선 기판을 사용하며, 원문에 따르면 리드프레임 패키지보다 전기적 특성이 우수하고 크기를 작게 만들 수 있다. 가장 일반적인 형태는 BGA이며 LGA도 사용된다."
+  },
+  {
+   "en": "Flip chip packages, where bumps on the chip are attached face down to a substrate. The source says this allows a shorter electrical path and a smaller package, and it is used in high-density boards.",
+   "ko": "플립칩 패키지이다. 칩의 범프를 뒤집어 서브스트레이트 등에 부착하는 방식이며, 원문에 따르면 전기 신호 경로가 짧고 패키지 면적을 줄일 수 있어 고밀도 기판에 적용된다."
+  }
+ ],
+ "customers": {
+  "en": "The source names Samsung Electronics, LG Electronics and North American semiconductor fabless companies as main customers. Mobile products make up a large share of the company's sales, according to the report.",
+  "ko": "원문은 주요 고객사로 삼성전자, LG전자, 북미 반도체 Fabless 기업을 꼽았다. 원문에 따르면 모바일 제품 비중이 높다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1966",
+   "en": "Founded as Signetics Korea, fully funded by the US firm Signetics. Production started in 1967.",
+   "ko": "미국 시그네틱스 사의 전액 투자로 시그네틱스 코리아로 설립되었다. 1967년 반도체 생산을 시작했다."
+  },
+  {
+   "year": "1974",
+   "en": "Acquired by Philips of the Netherlands and renamed Philips Signetics Korea.",
+   "ko": "네덜란드 필립스 사에 인수되어 필립스시그네틱스코리아로 사명을 변경했다."
+  },
+  {
+   "year": "1995",
+   "en": "Paju plant completed.",
+   "ko": "파주공장이 준공되었다."
+  },
+  {
+   "year": "1998",
+   "en": "Designated for a work-out and restructured after financial difficulties at its parent Geopyeong Group.",
+   "ko": "모그룹 거평그룹의 재무적 곤경으로 기업개선작업 대상으로 선정되어 구조조정을 겪었다."
+  },
+  {
+   "year": "2000",
+   "en": "Acquired by the Youngpoong Group.",
+   "ko": "영풍그룹에 인수되었다."
+  },
+  {
+   "year": "2010",
+   "en": "Listed on the KOSDAQ market on November 26, 2010.",
+   "ko": "2010년 11월 26일 KOSDAQ 시장에 상장했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2024 revenue of KRW 182.6bn, down 1.6% YoY, and an operating loss of KRW 14.6bn, with OPM at -8.0%, similar to the prior year, as cost reductions continue.",
+   "ko": "보고서는 2024년 매출액을 1,826억원(-1.6% YoY), 영업손실을 146억원으로 전망했다. 원가 절감이 이어져 OPM은 전년 수준인 -8.0%를 예상했다."
+  },
+  {
+   "en": "The report expects DDR5 packaging mass production for Samsung Electronics to begin in 4Q24, and expects second-half earnings to improve from the first half.",
+   "ko": "보고서는 삼성전자향 DDR5 패키징 양산이 4분기에 개시될 것으로 전망했으며, 하반기 실적이 상반기 대비 개선될 것으로 기대했다."
+  },
+  {
+   "en": "The report expects the company's volume recovery to lag Samsung's overall DRAM utilization recovery, because its sales are weighted toward mobile products where PC and mobile DRAM demand recovers more slowly.",
+   "ko": "보고서는 PC와 모바일 DRAM의 가동률 회복이 완만하고 동사 매출에는 모바일 제품 비중이 높아, 물량 회복이 삼성전자 DRAM 전체 가동률 회복보다 더딜 것으로 예상했다."
+  },
+  {
+   "en": "The report expects Samsung DRAM wafer capacity to rise 16.9% in 2024 after utilization recovers from the first quarter, which it expects to support packaging volume for the company.",
+   "ko": "보고서는 삼성전자 DRAM의 가동률이 1분기부터 회복되면서 2024년 Wafer CAPA가 16.9% 증가할 것으로 전망했으며, 이것이 동사의 패키지 물량 확대로 이어질 것으로 기대했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "According to the report, PC and mobile DRAM utilization recovers slowly, and the company's high share of mobile products may keep its volume recovery behind the overall DRAM recovery.",
+   "ko": "보고서에 따르면 PC와 모바일 DRAM의 가동률 회복이 완만하고, 모바일 제품 비중이 높아 동사의 물량 회복이 더딜 수 있다."
+  },
+  {
+   "en": "The report forecasts an operating loss of KRW 14.6bn for 2024, so losses are expected to continue despite cost reductions.",
+   "ko": "보고서는 2024년 영업손실을 146억원으로 전망해 원가 절감에도 적자가 지속될 것으로 예상했다."
+  },
+  {
+   "en": "The source attributes weak 2023 results to customers cutting production sharply, showing dependence on customer utilization.",
+   "ko": "원문은 2023년 실적 부진을 고객사의 강한 감산 때문으로 보아, 고객사 가동률에 대한 의존도가 높음을 보여준다."
+  }
+ ],
+ "governance": {
+  "en": "As of 1Q24, Terranix is the largest shareholder with 35.30%, and related parties together hold 37.89%. Terranix is an electronic components affiliate of Youngpoong and also a major subsidiary of Korea Circuit. Youngpoong Electronics holds 2.46%.",
+  "ko": "2024년 1분기말 기준 최대주주 테라닉스가 35.30%를 보유하고 특수관계인 지분 합계는 37.89%이다. 테라닉스는 영풍의 전자부품 부문 계열사이며 코리아써키트의 주요 종속회사이기도 하다. 영풍전자는 2.46%를 보유한다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "75973",
+  "date": "2024-08-01",
+  "title": "DDR5 패키징으로 회복 기대",
+  "page": "https://m.stock.naver.com/research/company/75973"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

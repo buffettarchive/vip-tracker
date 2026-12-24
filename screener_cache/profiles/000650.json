@@ -1,0 +1,61 @@
+{
+ "tagline": {
+  "en": "Intercity express bus operator earning most revenue from nationwide passenger fares",
+  "ko": "전국 고속버스 노선에서 여객운송 서비스를 제공하는 고속버스 운송사이다."
+ },
+ "overview": {
+  "en": [
+   "The company provides intercity express bus passenger transport. Passenger transport accounted for 96.1% of revenue in the 78th term (제78기), according to the annual business report.",
+   "Passenger tickets are sold directly at the company's terminals, through the internet, and through a mobile app, with reservations available up to one month before travel. The company also introduced the E-Pass system, which allows on-board ticket purchase by credit card or transit card. Rental income (1.5%) and commission and other income (2.4%) make up the remainder of revenue.",
+   "The report states there are 8 intercity bus companies and 116 routes in the industry. Operating frequencies on designated routes are adjusted jointly, which the report says limits the market. The company owns terminals and carries out ongoing repairs to aging passenger facilities there."
+  ],
+  "ko": [
+   "천일고속은 고속버스 여객운송 서비스를 제공하는 고속버스 운송사이다. 공시에 따르면 여객운송이 제78기 매출의 96.1%를 차지했다.",
+   "승차권은 터미널 직접 판매, 인터넷, 모바일앱을 통해 판매되며 이용일 1개월 전부터 예약 및 예매가 가능한 시스템을 운영했다. 차량에서 신용카드 또는 교통카드로 발권하는 E-Pass 시스템도 도입했다. 나머지 매출은 임대 수입 1.5%와 수수료수입 외 기타수입 2.4%로 구성된다.",
+   "공시는 업계에 고속버스 회사 8개사와 노선 116개가 있다고 밝혔다. 지정 노선의 운행횟수를 공동으로 조정하여 시장이 제한된다고 공시했다. 회사는 자가시설 터미널의 노후 편의시설에 대해 지속적으로 보수 공사를 시행했다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Intercity express bus passenger transport using the latest buses, backed by systematic crew training. Passenger transport revenue was KRW 43.79bn in the 78th term (제78기).",
+   "ko": "최신 장비인 고속버스를 투입한 시외 여객운송 서비스이며 체계적인 승무원 교육을 실시한다. 제78기 여객운송 매출은 43,794,961천원(KRW 43.79bn)이다."
+  },
+  {
+   "en": "Rental business, with income of KRW 0.66bn in the 78th term (제78기). The report does not detail the leased assets.",
+   "ko": "임대사업으로 제78기 임대 매출은 660,568천원(KRW 0.66bn)이다. 공시에는 임대 대상 자산이 자세히 나오지 않았다."
+  },
+  {
+   "en": "Commission and other income, with KRW 1.09bn in the 78th term (제78기).",
+   "ko": "수수료수입 외 기타수입으로 제78기 금액은 1,094,737천원(KRW 1.09bn)이다."
+  }
+ ],
+ "customers": {
+  "en": "Intercity bus passengers who buy tickets at the company's terminals, online or through the mobile app. The report does not name corporate customers.",
+  "ko": "터미널, 인터넷 또는 모바일앱에서 승차권을 구매하는 고속버스 이용객이다. 공시에는 법인 고객이 언급되지 않았다."
+ },
+ "competition": {
+  "en": "The report counts 8 intercity bus companies and 116 routes in the industry, and says route frequencies are jointly adjusted on designated routes. It names rail and intercity buses as competing transport modes. The company states premium bus introduction is meant to secure an edge over these modes. No market share or rank is given.",
+  "ko": "공시는 업계에 고속버스 회사 8개사와 노선 116개가 있다고 밝혔다. 지정 노선의 운행횟수가 공동으로 조정된다. 공시는 철도와 시외버스 등을 경쟁 운송수단으로 언급했으며, 회사는 프리미엄버스 도입으로 이들과의 경쟁에서 우위를 확보하려 한다고 밝혔다. 시장 점유율이나 순위는 공시에 나오지 않았다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "According to the report, operating frequencies on designated routes are jointly adjusted, which makes the market very limited.",
+   "ko": "공시는 노선별 운행횟수가 공동으로 조정되어 시장이 매우 제한된다고 밝혔다."
+  },
+  {
+   "en": "The report notes competition from other transport modes such as rail and intercity buses.",
+   "ko": "공시에 따르면 철도와 시외버스 등 타 운송수단과의 경쟁이 존재한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000972",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

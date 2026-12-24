@@ -1,0 +1,162 @@
+{
+ "tagline": {
+  "en": "EMR vendor for clinics and pharmacies, with B2B commerce, pharma data and a patient app",
+  "ko": "병의원과 약국 대상 EMR 공급, 의료소모품 유통, 제약 데이터, 똑닥 앱 운영"
+ },
+ "overview": {
+  "en": [
+   "GC메디아이 is a healthcare company founded in 1994 and listed on KOSDAQ in 1997. It belongs to the GC group, where it provides medical IT infrastructure, data and AI services. Its predecessor Medidas launched Euisarang, which the report describes as the first clinic EMR (electronic medical record) in Korea, in 1993. The company changed its name from Ubicare to GC메디아이 in March 2026.",
+   "The company earns money mainly from EMR usage fees and add-on services for clinics, such as patient CRM and card payment terminals. It also earns from commerce, where its B2B platforms sell medical consumables and pharmaceuticals to clinics and pharmacies, from data and marketing services sold to pharma companies using prescription data, and from the Ddokdoc patient booking app run by subsidiary Vibros (비브로스). The report says the company plans to add platform listing fees, API connection fees, data use and targeted advertising as new revenue streams.",
+   "In clinic EMR, the company's overview cites about 16,000 clinics (44% share) and about 8,000 pharmacies (33% share), while its business section cites about 8,300 pharmacies. The 2025 revenue split is EMR 41%, commerce 26%, data and marketing 5%, platform 3% and other 25%, according to the report."
+  ],
+  "ko": [
+   "GC메디아이는 1994년 설립된 헬스케어 전문 기업으로, 1997년 코스닥에 상장했다. GC그룹 안에서 의료 IT 인프라와 데이터, AI 허브 역할을 맡고 있다. 전신인 메디다스가 1993년 국내 최초 병의원용 EMR인 의사랑을 출시했으며, 2026년 3월 사명을 유비케어에서 GC메디아이로 변경했다.",
+   "주요 수익은 병의원에 부과하는 EMR 사용료와 환자관리 CRM, 카드결제 단말기 같은 부가서비스에서 발생한다. 병의원과 약국을 대상으로 한 B2B 쇼핑몰에서 의료소모품과 의약품을 유통하는 커머스 사업과, 제약사 대상 처방 데이터 분석 및 마케팅 사업도 수익원이다. 자회사 비브로스가 운영하는 똑닥 예약 앱도 플랫폼 사업으로 포함된다. 보고서는 플랫폼 입점 수수료, API 연동 수수료, 의료 데이터 활용, 타깃 광고 등으로 수익원을 늘릴 계획이라고 설명했다.",
+   "EMR 부문에서 개요 기준으로 병의원 약 1만6천 개(시장점유율 44%)와 약국 약 8천 개(시장점유율 33%)를 고객으로 두고 있다. 사업 설명에서는 약국 약 8,300개로 기재되어 있다. 2025년 매출 비중은 EMR 41%, 커머스 플랫폼 26%, 데이터 및 마케팅 5%, 플랫폼 3%, 기타 25%이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2025 revenue share",
+   "ko": "2025년 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Medical infrastructure (EMR)",
+    "ko": "메디컬 인프라(EMR)",
+    "pct": 41
+   },
+   {
+    "en": "Commerce platform",
+    "ko": "커머스 플랫폼",
+    "pct": 26
+   },
+   {
+    "en": "Data and marketing (Ubist)",
+    "ko": "데이터 및 마케팅(유비스트)",
+    "pct": 5
+   },
+   {
+    "en": "Platform (Ddokdoc)",
+    "ko": "플랫폼(똑닥)",
+    "pct": 3
+   },
+   {
+    "en": "Other (subsidiaries and others)",
+    "ko": "기타(종속회사 등)",
+    "pct": 25
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Euisarang (의사랑) EMR for clinics, covering all medical specialties, used for treatment records, reception and insurance claims",
+   "ko": "병의원용 EMR 의사랑, 모든 진료과를 지원하며 진료, 접수, 청구 업무에 사용된다"
+  },
+  {
+   "en": "Pharmacy EMR under the U Pharm (유팜) brand, used for dispensing, management and claims, plus a 2D barcode add-on with about 60% share per the report",
+   "ko": "약국용 EMR 유팜, 조제, 경영, 청구 업무에 사용되며 약국용 2D 바코드 부가서비스는 약 60% 시장점유율이라고 보고서는 밝혔다"
+  },
+  {
+   "en": "Medical consumables and pharmaceutical B2B platform Misomall (미소몰닷컴) and pharmacy online mall Upharmmall (유팜몰), linked to EMR ordering",
+   "ko": "의료소모품과 의약품을 판매하는 B2B 쇼핑몰 미소몰닷컴과 약국 전용 온라인몰 유팜몰, EMR과 연계된 자동 주문 기능을 갖추었다"
+  },
+  {
+   "en": "UBIST healthcare prescription data analytics and marketing tools for pharma companies, including market sizing and targeted campaigns",
+   "ko": "제약사 대상 처방 데이터 분석 솔루션 UBIST와 타깃 마케팅, 웨비나 등 디지털 마케팅 도구"
+  },
+  {
+   "en": "Ddokdoc (똑닥) appointment, reception, queue and payment app for patients, run by subsidiary Vibros",
+   "ko": "환자용 예약, 접수, 대기, 결제 앱 똑닥으로 자회사 비브로스가 운영한다"
+  },
+  {
+   "en": "Hecton Project (헥톤프로젝트) EMR Doctors for nursing and oriental hospitals, and silver care service Tto Hana Gajok (또 하나의 가족)",
+   "ko": "요양 및 한방병원용 EMR 닥터스와 실버케어 서비스 또 하나의 가족을 자회사 헥톤프로젝트가 운영한다"
+  }
+ ],
+ "customers": {
+  "en": "Clinics (병의원) and pharmacies are the core EMR and commerce customers. Pharma companies buy UBIST data and marketing services, with about 120 pharma companies cited as receiving market analysis. Patients use the Ddokdoc app, with 11 million cumulative members, 1 million paid members and 1.26 million MAU in Q1 2026 per the report. Miso Mall had about 30,000 customers, according to the report.",
+  "ko": "병의원과 약국이 EMR과 커머스의 핵심 고객이다. 제약사는 UBIST 데이터와 마케팅 서비스를 이용하며, 보고서는 약 120여 개 제약사에 시장 분석 정보를 제공한다고 밝혔다. 환자는 똑닥을 이용하며, 2026년 3월말 누적 회원 1,100만명, 유료회원 100만명이고 2026년 1분기 MAU는 126만명이다. 미소몰닷컴은 약 3만 개 고객을 확보했다고 보고서는 밝혔다."
+ },
+ "competition": {
+  "en": "Clinic EMR: the report ranks Euisarang first, with about 15,000 clinics (about 45% share) in its segment table, while its overview cites 44%. Named competitors are Bitcomputer (비트컴퓨터), Easys Healthcare (이지스헬스케어), Pointnix (포인트닉스) and startups such as SENACLE (세나클) and MediBlock (메디블록). Large and mid-size hospitals: the report names EzCareTech (이지케어텍) as holding more than half of the top 10 large hospitals, with Pyunghwa IS (평화이즈) and in-house systems at hospitals such as Asan and Samsung also active.",
+  "ko": "의원급 EMR에서 보고서는 의사랑이 1위라고 밝혔으며, 세그먼트 표에서는 약 1.5만 개 의원(45% 내외)을 점유한다고 기재했다. 개요에서는 병의원 시장점유율을 44%로 제시했다. 경쟁사는 비트컴퓨터, 이지스헬스케어, 포인트닉스와 세나클, 메디블록 등 스타트업이다. 상급종합 및 대형병원 HIS에서는 이지케어텍이 10대 대형병원의 절반 이상을 점유한다고 보고서는 밝혔으며, 평화이즈와 아산, 삼성 등 자체개발 시스템도 경쟁한다."
+ },
+ "milestones": [
+  {
+   "year": "1993",
+   "en": "Launched Euisarang, described as the first clinic EMR in Korea, through predecessor Medidas",
+   "ko": "전신 메디다스가 국내 최초 병의원용 EMR 의사랑을 출시했다"
+  },
+  {
+   "year": "1997",
+   "en": "Listed on KOSDAQ",
+   "ko": "코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2017",
+   "en": "Affiliate Vibros launched the Ddokdoc hospital booking and reception app nationwide",
+   "ko": "관계회사 비브로스가 병의원 예약 및 접수 앱 똑닥 서비스를 시작했다"
+  },
+  {
+   "year": "2020",
+   "en": "Largest shareholder changed to GC Care, placing the company in the GC group digital healthcare strategy",
+   "ko": "최대주주가 GC케어로 변경되어 GC그룹의 디지털 헬스케어 전략 계열사로 편입되었다"
+  },
+  {
+   "year": "2024",
+   "en": "Built an AI contact center system, described as the first in the EMR industry",
+   "ko": "EMR 업계 최초로 AI 컨택센터 시스템을 구축했다"
+  },
+  {
+   "year": "2026",
+   "en": "Changed company name from Ubicare to GC메디아이 in March",
+   "ko": "3월 사명을 유비케어에서 GC메디아이로 변경했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report estimates 2026 revenue of KRW 207.6bn (+5.0% YoY) and operating profit of KRW 10.8bn (+43.5% YoY).",
+   "ko": "보고서는 2026년 매출액을 2,076억원(+5.0% YoY), 영업이익을 108억원(+43.5% YoY)으로 추정했다."
+  },
+  {
+   "en": "The report says the 2026 expected PBR of 1.1x sits at the low end of the valuation range and names sustainable ROE improvement from the business model shift as the key variable for a rerating.",
+   "ko": "보고서는 2026년 예상 PBR 1.1배가 밸류에이션 하단에 위치한다고 보았으며, 사업모델 전환에 따른 지속 가능 ROE 개선 여부가 주가 리레이팅의 핵심 변수라고 설명했다."
+  },
+  {
+   "en": "The report says the company launched Euisarang AI 1.0 this year to add AI to its EMR, and plans to launch Euisarang AI 2.0 as a cloud-based AI EMR next year, moving from a software supplier toward a platform business.",
+   "ko": "보고서는 올해 의사랑 AI 1.0을 출시해 EMR에 AI를 적용하고, 내년에 클라우드 기반 의사랑 AI 2.0을 출시할 계획이라고 설명했다."
+  },
+  {
+   "en": "The report says the company is pursuing cost cuts through workforce and organisation efficiency, a revised agency fee structure and restructuring of non-profitable businesses, and expects the cost structure to improve in the short term.",
+   "ko": "보고서는 인력과 조직 효율화, 대리점 수수료 체계 개편, 비수익 사업 구조조정을 병행하며 단기적으로 비용 구조가 개선될 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Operating margin fell from 12.2% in 2020 to 3.8% in 2025, which the report attributes mainly to a rising SG&A ratio.",
+   "ko": "영업이익률은 2020년 12.2%에서 2025년 3.8%로 하락했으며, 보고서는 판관비율 상승이 주된 원인이라고 설명했다."
+  },
+  {
+   "en": "The commerce platform segment recorded an operating margin of -5.4% in 2025, according to the report.",
+   "ko": "커머스 플랫폼 부문의 2025년 영업이익률은 -5.4%였다고 보고서는 밝혔다."
+  },
+  {
+   "en": "The report says the rerating depends on whether ROE improves sustainably, and forecasts 2026 ROE at 3.2% against 30.7% in 2025.",
+   "ko": "보고서는 주가 리레이팅이 지속 가능한 ROE 개선 여부에 달려 있다고 보았으며, 2026년 ROE를 3.2%로 전망했다. 2025년 ROE는 30.7%였다."
+  }
+ ],
+ "governance": {
+  "en": "As of end March 2026, the largest shareholder ㈜GC케어 held 52.65%, and the total with related parties was 53.02%. The company held 1,413,299 treasury shares, equal to 2.71%. The report says GC케어 is the digital healthcare platform affiliate of the GC group and that its own largest shareholder is ㈜녹십자홀딩스. The report forecasts a 2026 dividend yield of 1.6%.",
+  "ko": "2026년 3월말 기준 최대주주 ㈜GC케어의 지분율은 52.65%이며, 특수관계인을 포함한 합계는 53.02%이다. 자사주는 1,413,299주로 지분율 2.71%에 해당한다. GC케어의 최대주주는 ㈜녹십자홀딩스이다. 보고서는 2026년 배당수익률을 1.6%로 전망했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "95517",
+  "date": "2026-08-13",
+  "title": "Medical OS를 통한 플랫폼 기업으로의 도약",
+  "page": "https://m.stock.naver.com/research/company/95517"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

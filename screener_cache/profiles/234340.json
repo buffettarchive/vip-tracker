@@ -1,0 +1,152 @@
+{
+ "tagline": {
+  "en": "Korean fintech for virtual accounts, account-based easy payments and PG services",
+  "ko": "가상계좌, 계좌 기반 간편현금결제, PG 등 전자금융 결제 인프라를 제공하는 핀테크 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Hecto Financial is a Korean fintech company that provides electronic finance and payment platform services. It was founded on October 9, 2000 and listed on KOSDAQ on July 12, 2019. The company first entered online payments through virtual account relay and bulk transfer (펌뱅킹) services, then expanded into account-based easy cash payment, PG (electronic payment gateway), data API services and cross-border FX settlement.",
+   "Revenue is reported by service line. In 1Q26, PG accounted for 42.80% of consolidated revenue and easy cash payment for 31.64%. FY2025 revenue was KRW 187.4bn, operating profit KRW 15.6bn and net profit attributable to controlling shareholders KRW 9.3bn. In 1Q26, revenue was KRW 57.5bn and operating profit KRW 9.1bn. The source mentions fee cut pressure in the simple payment market as a factor for profitability but does not describe the fee structure in detail.",
+   "The source describes the company as the only domestic firm that directly operates a large bank's virtual account system, which it presents as the core competitive advantage of the company. The source does not state a market share or market rank for the company."
+  ],
+  "ko": [
+   "헥토파이낸셜은 전자금융 및 결제 플랫폼을 제공하는 핀테크 기업이다. 2000년 10월 9일 설립되었고 2019년 7월 12일 코스닥시장에 상장했다. 가상계좌 중계서비스와 펌뱅킹을 기반으로 온라인 결제시장에 진입한 뒤, 계좌 기반 간편현금결제, PG(전자지급결제대행), 데이터 API, 크로스보더 외화정산 서비스로 사업 영역을 넓혔다.",
+   "매출은 서비스별로 공시되고 있다. 2026년 1분기 기준 PG가 연결 매출의 42.80%, 간편현금결제가 31.64%를 차지했다. 2025년 매출액은 1,874억원, 영업이익은 156억원, 지배주주순이익은 93억원이었다. 2026년 1분기 매출액은 575억원, 영업이익은 91억원이었다. 해당 자료는 간편결제 시장의 경쟁 심화와 수수료 인하 압력이 수익성 변동 요인이 될 수 있다고 언급했으나 수수료 체계를 상세히 설명하지는 않았다.",
+   "해당 자료는 국내에서 유일하게 대형은행의 가상계좌 시스템을 직접 운영하고 있다는 점을 핵심 경쟁우위로 평가했다. 다만 자료에는 회사의 시장점유율이나 순위가 명시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1Q26 share of revenue",
+   "ko": "2026년 1분기 서비스별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "PG (electronic payment gateway)",
+    "ko": "PG(전자지급결제대행)",
+    "pct": 42.8
+   },
+   {
+    "en": "Easy cash payment",
+    "ko": "간편현금결제",
+    "pct": 31.64
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 10.31
+   },
+   {
+    "en": "Virtual account",
+    "ko": "가상계좌",
+    "pct": 9.88
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Easy cash payment: after a one-time account registration, users pay with a password or biometric authentication. It is an account-based cash payment, unlike card-centric payments.",
+   "ko": "간편현금결제: 최초 1회 계좌 등록 후 비밀번호나 생체인증으로 결제하는 계좌 기반 현금 결제 서비스이다. 카드 중심 결제와 차별화된다."
+  },
+  {
+   "en": "PG (electronic payment gateway): lets users pay securely on the internet with credit cards and other payment methods. It is used as core payment infrastructure for e-commerce.",
+   "ko": "PG(전자지급결제대행): 인터넷 환경에서 신용카드 등 다양한 결제수단으로 안전하게 결제하도록 지원하는 전자지불서비스이다. 전자상거래 결제 인프라로 운영된다."
+  },
+  {
+   "en": "Virtual account: assigns dedicated accounts to customers and sends real-time deposit notifications, automating payment collection. It is used for government tax and fine payments, crypto exchanges and STO (security token) payments.",
+   "ko": "가상계좌: 고객별 전용 계좌를 부여하고 입금 내역을 실시간으로 통보해 수납을 자동화하는 서비스이다. 세금과 범칙금 납부, 가상자산거래소, 토큰증권(STO) 결제 등에 활용된다."
+  },
+  {
+   "en": "Bulk transfer (펌뱅킹): processes large volumes of payouts such as salaries, refunds and expenses in real time for businesses.",
+   "ko": "펌뱅킹: 급여, 환불, 경비 등 대량 지급거래를 실시간으로 처리하는 기업형 금융 인프라이다."
+  },
+  {
+   "en": "Data API services: provide financial, public and commerce data to platforms and financial institutions in a standardized connection format.",
+   "ko": "데이터 API 서비스: 금융, 공공, 커머스 데이터를 표준화된 연결 방식으로 플랫폼과 금융기관에 제공하는 서비스이다."
+  },
+  {
+   "en": "Cross-border FX settlement: launched in 2023 to settle payments between overseas e-commerce platforms and domestic businesses. It is operated under a specialized foreign exchange business license.",
+   "ko": "크로스보더 외화정산: 2023년 출시된 서비스로 해외 전자상거래 플랫폼과 국내 사업자 간 정산을 담당한다. 전문외국환업 라이선스를 기반으로 운영된다."
+  }
+ ],
+ "customers": {
+  "en": "The source names financial institutions (with automatic transfer agency contracts), online platforms, merchants and users for its payment services. For cross-border settlement, the customers are global platform companies and domestic businesses. Government agencies and private companies use virtual accounts for payment automation. Financial institutions, platforms and big tech firms are named as customers of the data services.",
+  "ko": "해당 자료는 결제 서비스의 고객으로 금융기관(자동이체 대행 계약 기준), 온라인 플랫폼, 가맹점, 이용자를 언급했다. 크로스보더 정산은 글로벌 플랫폼사와 국내 사업자가 대상이다. 정부기관과 민간기업은 가상계좌를 수납 자동화에 활용하고 있다. 데이터 서비스의 고객으로는 금융기관, 플랫폼, 빅테크 기업이 언급되었다."
+ },
+ "competition": {
+  "en": "The source does not state a market share or rank for the company. It names NHN KCP and 다날 as peer group companies used for valuation comparison. In 2025, the company's ROE of 5.9% was described as mid-level among the peers (NHN KCP 16.3%, 다날 -21.2%). The source also cites competition intensifying in the simple payment market.",
+  "ko": "해당 자료에는 회사의 시장점유율이나 순위가 명시되어 있지 않다. 밸류에이션 비교를 위한 피어그룹으로 NHN KCP와 다날을 제시했다. 2025년 ROE 5.9%는 피어 중간 수준으로 언급되었다(NHN KCP 16.3%, 다날 -21.2%). 자료는 간편결제 시장의 경쟁 심화도 언급했다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded on October 9, 2000.",
+   "ko": "2000년 10월 9일 설립되었다."
+  },
+  {
+   "year": "2019",
+   "en": "Listed on KOSDAQ on July 12, 2019.",
+   "ko": "2019년 7월 12일 코스닥시장에 상장했다."
+  },
+  {
+   "year": "2023",
+   "en": "Launched the cross-border FX settlement service to meet domestic settlement demand from global platform companies.",
+   "ko": "글로벌 플랫폼사의 국내 정산 수요에 대응해 크로스보더 외화정산 서비스를 출시했다."
+  },
+  {
+   "year": "2025",
+   "en": "Decided a free share issue (무상증자) on July 10, 2025, with the new shares listed on August 13, 2025, according to the disclosure list.",
+   "ko": "2025년 7월 10일 무상증자를 결정했고 2025년 8월 13일 추가상장했다(공시 목록 기준)."
+  },
+  {
+   "year": "2026",
+   "en": "Reported 1Q26 revenue of KRW 57.5bn, up 25.0% year on year, and operating profit of KRW 9.1bn, up 149.8%.",
+   "ko": "2026년 1분기 매출액 575억원(전년동기 대비 25.0% 증가), 영업이익 91억원(전년동기 대비 149.8% 증가)을 기록했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source says 1Q26 operating margin rose from 8.0% to 15.9%, and it describes the overall earnings trend as strengthened.",
+   "ko": "해당 자료는 2026년 1분기 영업이익률이 8.0%에서 15.9%로 상승했으며 전반적인 실적 흐름이 강화되었다고 평가했다."
+  },
+  {
+   "en": "The source states that directly operating a large bank's virtual account system reduces dependence on financial institutions and raises service responsiveness.",
+   "ko": "해당 자료는 가상계좌 시스템을 직접 운영하는 구조가 금융기관 의존도를 낮추고 서비스 대응력을 높이는 요소라고 설명했다."
+  },
+  {
+   "en": "The source sees cross-border FX settlement and data API services as growth axes, with the possibility of a shift toward a platform-type revenue model.",
+   "ko": "해당 자료는 크로스보더 외화정산과 데이터 API를 성장 축으로 보고 플랫폼형 수익 구조로 전환할 가능성이 있다고 밝혔다."
+  },
+  {
+   "en": "The source compares 2025 valuation with peers: P/E of 23.2x versus 13.2x for NHN KCP, and P/B of 1.3x versus 2.0x for NHN KCP and 1.8x for 다날.",
+   "ko": "해당 자료는 2025년 밸류에이션을 비교했다. P/E는 23.2배로 NHN KCP의 13.2배보다 높았고, P/B는 1.3배로 NHN KCP 2.0배 및 다날 1.8배보다 낮았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Competition in the simple payment market is intensifying and fee cut pressure could affect profitability, according to the source.",
+   "ko": "해당 자료에 따르면 간편결제 시장 경쟁 심화와 수수료 인하 압력이 수익성 변동 요인으로 작용할 수 있다."
+  },
+  {
+   "en": "Changes in financial regulation and the possibility of security incidents are named by the source as factors that add to earnings uncertainty.",
+   "ko": "해당 자료는 금융 규제 변화와 보안 사고 발생 가능성을 실적 불확실성을 높이는 요소로 꼽았다."
+  },
+  {
+   "en": "The source states that a global economic slowdown could reduce e-commerce transaction volume, which would add to earnings uncertainty.",
+   "ko": "해당 자료는 글로벌 경기 둔화로 전자상거래 거래액이 감소할 수 있다고 언급하며 이를 실적 불확실성 요인으로 꼽았다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is (주)헥토이노베이션 with 38.50% (5,378,400 shares). Including related parties, the combined stake is 41.01%, with 이경민 at 1.98% and 최종원 at 0.29%. Dividend per share was KRW 220 in 2025, down from KRW 237 in 2024, and the dividend yield was 1.4% in 2025 (2.4% in 2024). The disclosure list shows a cash and in-kind dividend decision dated March 11, 2026, several treasury share disposal decisions in 2025 and 2026, and a free share issue in 2025, without further detail in the source.",
+  "ko": "최대주주는 (주)헥토이노베이션으로 5,378,400주, 38.50%를 보유하고 있다. 특수관계인을 포함한 합산 지분율은 41.01%이며, 이경민 1.98%, 최종원 0.29% 등이다. 주당배당금(DPS)은 2025년 220원으로 2024년 237원에서 감소했고, 배당수익률은 2025년 1.4%(2024년 2.4%)였다. 공시 목록에는 2026년 3월 11일 현금, 현물배당 결정, 2025년과 2026년의 자기주식 처분 결정, 2025년 무상증자 등이 나타나 있으나 자료에 세부 내용은 없다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "93340",
+  "date": "2026-05-29",
+  "title": "[AI] 전자결제 및 핀테크 금융 서비스 결합 사업",
+  "page": "https://m.stock.naver.com/research/company/93340"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

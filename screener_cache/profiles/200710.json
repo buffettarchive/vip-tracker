@@ -1,0 +1,141 @@
+{
+ "tagline": {
+  "en": "Design house linking fabless chip designers with Samsung Foundry for ASIC and SoC chips",
+  "ko": "팹리스 고객과 삼성전자 파운드리 사이에서 ASIC, SoC 설계와 양산을 돕는 디자인 하우스"
+ },
+ "overview": {
+  "en": [
+   "Founded in 2002, the company is a design solution partner (DSP), also known as a design house. It sits between foundries such as TSMC and Samsung Electronics, which manufacture chips, and fabless companies such as NVIDIA, Qualcomm and AMD, which design them. The fabless customer makes the main chip design, and the DSP handles detailed design optimized for mass production, along with packaging and test design. The company develops ASIC (custom chips) and SoC (system on chip) projects together with its customers.",
+   "Revenue comes from two types of work. Development services are contracts to design chips for mass production, and revenue is recognized by progress, with payment usually in advance, interim and final installments. Products are mass-produced chips supplied either as wafers or as turnkey finished chips (wafer fabrication through packaging and test). Product revenue is recognized on delivery, with cash payment generally within 30 days. In 1Q24, development services made up 74.9% of revenue and products 21.1%.",
+   "The company moved from TSMC to Samsung Foundry in 2020, terminating its TSMC VCA status in March 2020 and registering as a Samsung Foundry DSP in November 2020. Consolidated revenue fell 39.0% to KRW 100.2bn in FY2023, and operating profit turned into a loss of KRW 17.4bn. The report forecasts FY2024 revenue of KRW 142.0bn (up 41.8%) and an operating loss of KRW 2.5bn, with the loss expected to narrow from the prior year."
+  ],
+  "ko": [
+   "2002년 설립된 이 기업은 디자인솔루션파트너(DSP), 곧 디자인 하우스이다. 반도체를 생산하는 TSMC, 삼성전자 같은 파운드리와 반도체를 설계하는 엔비디아, 퀄컴, AMD 같은 팹리스 사이에서 가교 역할을 맡는다. 팹리스가 주요 설계를 맡고, DSP는 양산에 최적화된 세부 설계와 패키징 및 테스트 관련 설계를 담당한다. 고객과 함께 ASIC(주문형 반도체), SoC(여러 기능을 하나의 칩으로 구현한 반도체) 과제를 수행한다.",
+   "수익은 두 가지 형태의 사업에서 발생한다. 개발 용역은 양산을 위한 반도체 설계 계약이며, 진행률에 따라 매출을 인식하고 선금, 중도금, 잔금으로 대금을 받는다. 제품은 웨이퍼 공급 또는 웨이퍼 제작부터 패키징, 테스트까지 마친 완제품을 납품하는 턴키 방식으로 양산품을 공급한다. 제품 매출은 납품 시점에 인식하며 통상 30일 내 현금 결제된다. 1Q24 기준 용역(개발) 매출 비중은 74.9%, 제품(양산) 비중은 21.1%였다.",
+   "2020년 TSMC VCA 지위를 해지한 뒤 삼성전자 파운드리와 DSP 협력 관계를 맺었다. 2020년 3월 TSMC VCA를 해지했고 2020년 11월 삼성전자 DSP로 등록했다. 2023년 연결 매출액은 전년 대비 39.0% 감소한 1,002억원이었고 영업이익은 174억원 적자로 전환했다. 보고서는 2024년 매출액을 1,420억원(+41.8% YoY), 영업이익을 25억원 적자로 전망했으며, 적자 규모는 전년 대비 축소될 것으로 보았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1Q24 revenue",
+   "ko": "1Q24 기준 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Development services (용역)",
+    "ko": "용역(개발)",
+    "pct": 74.9
+   },
+   {
+    "en": "Products, mass production (제품)",
+    "ko": "제품(양산)",
+    "pct": 21.1
+   },
+   {
+    "en": "Other (기타)",
+    "ko": "기타",
+    "pct": 4.0
+   },
+   {
+    "en": "Goods (상품)",
+    "ko": "상품",
+    "pct": 0.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "ASIC and SoC design services: optimizing chip designs for mass production on a development contract with the fabless customer",
+   "ko": "ASIC 및 SoC 설계 용역: 팹리스 고객과의 개발 용역 계약에 따라 양산에 맞춰 칩 설계를 최적화"
+  },
+  {
+   "en": "Wafer supply: mass-produced chips supplied as wafers under a customer order plan",
+   "ko": "웨이퍼 제작 공급: 고객의 사전 주문 계획에 따라 양산한 웨이퍼 형태 제품 공급"
+  },
+  {
+   "en": "Turnkey supply: finished chips with wafer fabrication, packaging and testing completed, delivered to the customer",
+   "ko": "턴키 공급: 웨이퍼 제작, 패키징, 테스트까지 완료한 완제품을 고객에 납품"
+  }
+ ],
+ "customers": {
+  "en": "Mostly domestic Fabless chip companies, and the report expects overseas Fabless customers to increase. Customer names are generally not disclosed at the customer's request, although some customers allow media exposure for marketing purposes.",
+  "ko": "주고객은 대부분 국내 팹리스 기업이며, 보고서는 해외 팹리스 고객이 점차 늘어날 것으로 기대했다. 고객 요청에 따라 고객명은 대외적으로 알리지 않는 것이 일반적이며, 일부 고객은 마케팅 목적으로 언론 노출을 허용하기도 한다."
+ },
+ "competition": {
+  "en": "The source gives no market share or industry rank for the company. In its industry map, the report lists 가온칩스 and 세미파이브 alongside 에이디테크놀로지 as DSP companies. The report also states that competition among DSPs within Samsung Foundry is unavoidable.",
+  "ko": "보고서에는 회사의 시장점유율이나 순위가 제시되지 않았다. 업계 구도도에서 보고서는 가온칩스, 세미파이브를 에이디테크놀로지와 함께 DSP 기업으로 예시했다. 보고서는 삼성전자 파운드리 내 DSP 간 경쟁은 불가피하다고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2002",
+   "en": "Founded as a system chip design solution partner (DSP)",
+   "ko": "시스템 반도체 DSP 기업으로 설립"
+  },
+  {
+   "year": "2009",
+   "en": "Designated as a TSMC VCA (Value Chain Aggregator) after a 2005 DCA agreement with TSMC",
+   "ko": "2005년 TSMC와 DCA 계약 체결 후 2009년 TSMC VCA로 지정"
+  },
+  {
+   "year": "2014",
+   "en": "Listed on the KOSDAQ market",
+   "ko": "코스닥 시장 상장"
+  },
+  {
+   "year": "2017",
+   "en": "Designated as an ARM ADP (Approved Design Partner)",
+   "ko": "ARM ADP(Approved Design Partner)로 지정"
+  },
+  {
+   "year": "2020",
+   "en": "Terminated TSMC VCA status in March and registered as a Samsung Electronics DSP in November",
+   "ko": "3월 TSMC VCA 해지, 11월 삼성전자 DSP 등록"
+  },
+  {
+   "year": "2022",
+   "en": "Selected by Samsung Foundry as a Best Engineering DSP",
+   "ko": "삼성파운드리 베스트엔지니어링 DSP 선정"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects growth to accompany the expansion of the DSP industry.",
+   "ko": "보고서는 DSP 산업 성장과 함께 회사도 성장할 것으로 기대했다."
+  },
+  {
+   "en": "The report expects synergy with Samsung Foundry to become full-fledged.",
+   "ko": "보고서는 삼성전자 파운드리와의 시너지가 본격화될 것으로 기대했다."
+  },
+  {
+   "en": "The report expects revenue growth in FY2024 from turnkey projects ordered last year and mass-production projects expected in 2H24, and an increasing share of high-value AI and HPC projects.",
+   "ko": "보고서는 2024년 매출 성장이 작년 수주한 턴키 프로젝트의 매출 인식과 하반기 양산 프로젝트에서 나오고, AI, HPC 등 고부가 프로젝트 비중도 늘 것으로 기대했다."
+  },
+  {
+   "en": "The report expects the operating loss to continue in 2024 but to shrink compared with the prior year.",
+   "ko": "보고서는 2024년 영업적자가 지속되겠지만 전년 대비 규모는 축소될 것으로 전망했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Competition among DSPs within Samsung Foundry is unavoidable.",
+   "ko": "삼성전자 파운드리 내 DSP 간 경쟁은 불가피하다."
+  },
+  {
+   "en": "Results are linked to the chip design capability and schedule of the fabless customers.",
+   "ko": "실적이 팹리스 고객의 칩 설계 능력과 일정에 연동된다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder Kim Jun-seok, CEO, holds 17.77% as of end-March 2024. The largest shareholder and related parties together hold 18.0% (1Q24 business report). Treasury shares are 2.9% as of end-March 2024. Kim has served as CEO since founding the company in 2002.",
+  "ko": "최대주주인 김준석 대표이사가 2024년 3월말 기준 17.77%를 보유하고 있다. 최대주주와 기타 특수관계인 2인의 지분 합은 18.0%이다(2024년 1분기 사업보고서 기준). 자사주 비중은 2024년 3월말 기준 2.9%이다. 김준석 대표이사는 2002년 창업 이래 현재까지 대표이사직을 맡고 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "75185",
+  "date": "2024-07-11",
+  "title": "다시 일어서는 디자인 하우스 유망주",
+  "page": "https://m.stock.naver.com/research/company/75185"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,70 @@
+{
+ "tagline": {
+  "en": "Runs the FLO music streaming service and sells artist merchandise, light sticks and concert goods",
+  "ko": "FLO 음악 스트리밍 서비스를 운영하고 아티스트 MD와 공연 사업을 영위한다"
+ },
+ "overview": {
+  "en": [
+   "Dreamus Company reports two business segments. The music service segment (KRW 112.9bn, 50.18% of FY2025 revenue) runs the FLO online music platform, which sells subscription plans, and also distributes records and digital content under agreements with record producers. The MD and performance segment (KRW 112.1bn, 49.82%) plans and sells artist IP-based products, including wireless-controlled LED light sticks, concert goods, photobooks and season greetings, and plans and produces concerts.",
+   "By channel, the music service segment earns most of its revenue online through subscription plan sales and music distribution (48.46%), with offline B2B and record distribution at 1.72%. The MD and performance segment sells mainly offline through concerts and on-site sales (45.56%), with online open market sales at 4.26%. The company states that it keeps seeking new partner sales channels for FLO and that it obtains artist IP from agencies to make and sell products. Exports were KRW 57.1bn in FY2025, of which KRW 55.4bn came from MD and performance.",
+   "The business report does not state Dreamus Company's market share or rank in either segment."
+  ],
+  "ko": [
+   "드림어스컴퍼니는 두 개의 사업부문을 보고한다. 음악서비스 부문은 2025년 매출 1,128억원(전체의 50.18%)을 기록했으며, 온라인 음악 플랫폼 FLO를 운영하여 이용권을 판매하고, 음반 제작자와의 계약에 따라 음반 및 디지털 콘텐츠를 유통한다. MD, 공연 부문은 2025년 매출 1,121억원(49.82%)을 기록했으며, 아티스트 IP를 활용한 무선제어 LED 응원봉, 공연굿즈, 포토북, 시즌그리팅 등을 기획하여 판매하고 공연을 기획 및 제작한다.",
+   "채널별로 보면 음악서비스 부문은 이용권 판매와 음원 유통을 중심으로 온라인에서 48.46%의 비중을 차지하며, B2B와 음반 유통 등 오프라인은 1.72%이다. MD, 공연 부문은 공연과 현장 판매 등 오프라인이 45.56%이고, 오픈마켓 판매 등 온라인은 4.26%이다. 회사는 FLO의 제휴 판매채널을 지속적으로 발굴하고 확대하고 있으며, 소속사로부터 아티스트 IP를 확보해 상품을 제작하여 판매한다고 밝혔다. 2025년 수출액은 571억원이었으며, 이 중 554억원이 MD, 공연 부문에서 발생했다.",
+   "사업보고서에는 두 부문의 시장점유율이나 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Music service segment (FLO music service, record and digital content distribution)",
+    "ko": "음악서비스 부문 (FLO 음악서비스, 음반 및 디지털 콘텐츠 유통)",
+    "pct": 50.18
+   },
+   {
+    "en": "MD and performance segment (LED light sticks, goods, concert planning and production)",
+    "ko": "MD, 공연 부문 (LED 응원봉, 굿즈, 공연 기획 및 제작)",
+    "pct": 49.82
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "FLO music streaming subscriptions (all-in-one plan with offline playback, unlimited listening, 300-listen plan and mobile unlimited plan) for listening to music on demand. Per the source, FLO prices (KRW thousand, excluding VAT) were 11 for the all-in-one plan, 8 for unlimited listening, 5 for 300 listens and 7 for mobile unlimited, unchanged across the 25th to 27th business terms.",
+   "ko": "FLO 음악 스트리밍 이용권(오프라인 재생 포함 올인원 이용권, 무제한 듣기, 300회 듣기, 모바일 무제한 듣기)이다. 사업보고서 기준 FLO 가격은 부가세 제외 올인원 이용권 11천원, 무제한 듣기 8천원, 300회 듣기 5천원, 모바일 무제한 듣기 7천원이며, 제25기부터 제27기까지 동일하다."
+  },
+  {
+   "en": "Record and digital content distribution, where revenue comes from fees under individual contracts with artists and rights holders.",
+   "ko": "음반 및 디지털 콘텐츠 유통이다. 개별 계약을 체결한 아티스트의 음반 및 디지털 콘텐츠 유통에 따른 수수료로 매출이 발생한다."
+  },
+  {
+   "en": "Artist MD products such as wireless-controlled LED light sticks, concert goods, photobooks and season greetings, made from artist IP obtained from agencies.",
+   "ko": "무선제어 LED 응원봉, 공연굿즈, 포토북, 시즌그리팅 등 소속사로부터 확보한 아티스트 IP를 활용한 MD 상품이다."
+  },
+  {
+   "en": "Concert planning and production.",
+   "ko": "공연 기획 및 제작이다."
+  }
+ ],
+ "customers": {
+  "en": "The business report states that the music service and MD and performance segments mainly serve B2C and B2B customers, record rights holders and music service providers.",
+  "ko": "사업보고서에 따르면 음악서비스 부문과 MD, 공연 부문은 주로 B2C 및 B2B 고객, 음반 권리사, 음원서비스 업체를 대상으로 한다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000743",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

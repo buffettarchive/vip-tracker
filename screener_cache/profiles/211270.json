@@ -1,0 +1,139 @@
+{
+ "tagline": {
+  "en": "Satellite phone and M2M terminals, plus satellite body and payload manufacturing",
+  "ko": "위성통신 단말기 및 위성 본체와 탑재체 제조 기업"
+ },
+ "overview": {
+  "en": [
+   "AP위성 runs two divisions. The communications division generated KRW 30.8bn in FY2025 revenue (64% share) by developing and producing satellite communication terminals, including handheld satellite phones and M2M devices. Its main customers are Thuraya (UAE) and Inmarsat (UK). The satellite division generated KRW 17.1bn (36% share) by developing and manufacturing satellite bodies and payloads. Its main customers are the Korea Aerospace Research Institute, Hanwha Systems and ETRI.",
+   "The communications division has supplied Thuraya on an exclusive basis since 2003. In October 2025 it signed its first Inmarsat order, a terminal development and supply contract worth KRW 14.6bn. Revenue in the satellite division follows government-led programs. The report explains that satellite manufacturers recognize revenue on a percentage-of-completion basis, so there is typically a 1 to 3 year gap between an order and its effect on results.",
+   "FY2025 revenue fell 18.5% year on year to KRW 47.8bn, and operating profit was KRW -4.3bn, the first annual loss since the company was founded. The report attributes this to a Thuraya-3 failure combined with a gap in government program orders. For 2026, the report forecasts revenue of KRW 63.1bn (+32.0%) and operating profit of KRW 8.7bn (OPM 13.8%)."
+  ],
+  "ko": [
+   "AP위성은 두 개의 사업부를 운영한다. 통신 사업부는 2025년 매출 308억원, 매출 비중 64%로 위성통신 단말기를 개발 및 생산하며, 위성 휴대폰과 M2M 단말기가 대표 제품이다. 주요 고객은 아랍에미리트의 Thuraya와 영국의 Inmarsat이다. 위성 사업부는 2025년 매출 171억원, 매출 비중 36%로 위성 본체와 탑재체를 개발 및 제조하며, 주요 고객은 한국항공우주연구원, 한화시스템, 한국전자통신연구원이다.",
+   "통신 사업부는 2003년부터 Thuraya에 독점적으로 단말기를 납품해 왔다. 2025년 10월에는 Inmarsat과 146억원 규모의 단말기 개발 및 납품 계약을 처음 체결했다. 위성 사업부의 매출은 정부 발주 사업에 따라 움직인다. 보고서는 위성 제조 산업에서 매출이 진행률 기준으로 인식되어 수주 시점과 실적 반영 사이에 통상 1~3년의 시차가 발생한다고 설명했다.",
+   "2025년 매출은 전년 대비 18.5% 감소한 478억원이었고, 영업이익은 -43억원으로 설립 이래 첫 연간 적자였다. 보고서는 Thuraya-3 고장과 국책사업 발주 공백이 겹친 결과라고 분석했다. 보고서는 2026년 매출 631억원(+32.0%), 영업이익 87억원(OPM 13.8%)을 전망했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Communications division (satellite communication terminals)",
+    "ko": "통신 사업부 (위성통신 단말기)",
+    "pct": 64
+   },
+   {
+    "en": "Satellite division (satellite bodies and payloads)",
+    "ko": "위성 사업부 (위성 본체 및 탑재체)",
+    "pct": 36
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Handheld satellite phones and M2M satellite terminals, built around a Baseband Modem SoC that the company designs in-house",
+   "ko": "자체 설계한 Baseband Modem SoC를 탑재한 위성 휴대폰 및 M2M 위성통신 단말기"
+  },
+  {
+   "en": "Satellite bodies covering structure, attitude control, thermal control and propulsion systems",
+   "ko": "구조, 자세제어, 열제어, 추진 시스템을 포함하는 위성 본체"
+  },
+  {
+   "en": "Payload equipment such as on-board computers, high-speed data handling units (PDHU) and ground test equipment (EGSE)",
+   "ko": "탑재컴퓨터, 고속자료처리장치(PDHU), 지상시험지원장비(EGSE) 등 탑재체 장비"
+  },
+  {
+   "en": "Satellites and payloads for national programs named in the report, including the Korean satellite navigation system (KPS) and the AIS payload for satellite constellations",
+   "ko": "보고서가 언급한 한국형 위성항법시스템(KPS)과 군집위성용 AIS 탑재체 등 국책사업용 위성 및 탑재체"
+  }
+ ],
+ "customers": {
+  "en": "Communications division: Thuraya (UAE), supplied exclusively since 2003, and Inmarsat (UK), with its first order in October 2025 worth KRW 14.6bn. Satellite division: the Korea Aerospace Research Institute, Hanwha Systems and ETRI. The report expects the Inmarsat order to end the company's dependence on a single customer.",
+  "ko": "통신 사업부는 2003년부터 독점 납품한 Thuraya(아랍에미리트)와 2025년 10월 첫 수주를 받은 Inmarsat(영국)이 고객이다. 위성 사업부는 한국항공우주연구원, 한화시스템, 한국전자통신연구원이 주요 고객이다. 보고서는 Inmarsat 수주로 단일 고객 의존에서 벗어날 것으로 기대했다."
+ },
+ "competition": {
+  "en": "Terminals: the report says only a few global firms, including Hughes, Motorola and Qualcomm, can design the baseband modem SoC, and AP위성 is one of them. Satellite manufacturing: the report says AP위성 has the largest domestic delivery track record in OBC, SDR and EGSE equipment. Only two domestic firms hold flight software, AP위성 and 세트렉아이. Direct competition with 세트렉아이 at the full-satellite stage is described as early. SAR payloads are mainly handled by 한화시스템, and SAR sensors and communication and radar systems by LIG넥스원.",
+  "ko": "단말기 부문에서 보고서는 Hughes, Motorola, Qualcomm 등 전 세계 소수 기업만 베이스밴드 모뎀 SoC를 설계할 수 있으며 AP위성이 그중 하나라고 설명했다. 위성 제조 부문에서는 AP위성이 OBC, SDR, EGSE 분야 국내 최다 납품 이력을 보유한다고 보고서는 밝혔다. 플라이트 소프트웨어는 국내에서 AP위성과 세트렉아이 두 곳만 보유하고 있다. 완제품 단계에서 세트렉아이와의 직접 경쟁은 초기 단계라고 보고서는 설명했다. SAR 탑재체는 주로 한화시스템이, SAR 센서와 통신 및 레이더 체계는 LIG넥스원이 담당한다."
+ },
+ "milestones": [
+  {
+   "year": "2003",
+   "en": "Signed a contract with UAE-based Thuraya for satellite phone development, marking entry into the communications business",
+   "ko": "UAE의 Thuraya와 위성 휴대폰 개발 계약을 체결하며 통신 사업에 진출했다"
+  },
+  {
+   "year": "2010",
+   "en": "Became the first private company to lead the body development of the Arirang 3A satellite",
+   "ko": "민간 기업 최초로 아리랑 3A호 위성 본체 개발을 주관했다"
+  },
+  {
+   "year": "2016",
+   "en": "Listed on KOSDAQ, merged AP우주항공 and changed its name to AP위성",
+   "ko": "코스닥에 상장하고 AP우주항공을 합병하여 사명을 AP위성으로 변경했다"
+  },
+  {
+   "year": "2022",
+   "en": "Successfully launched the Nuri performance verification satellite (PV-SAT), about 180kg",
+   "ko": "약 180kg급 소형 위성인 누리호 성능검증위성(PV-SAT) 발사에 성공했다"
+  },
+  {
+   "year": "2024",
+   "en": "Contec acquired 3,729,400 shares (24.72%) from founder Ryu Jang-soo and HOMS in July, becoming the largest shareholder",
+   "ko": "7월 컨텍이 류장수 회장과 홈스로부터 총 3,729,400주(지분율 24.72%)를 인수하여 최대주주가 되었다"
+  },
+  {
+   "year": "2025",
+   "en": "Set up an in-house AIT (assembly, integration and test) center in October to replace leased facilities",
+   "ko": "10월 임차 시설을 대체하는 자체 AIT(조립, 통합, 시험) 센터를 구축했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 63.1bn (+32.0%) and operating profit of KRW 8.7bn (OPM 13.8%), a V-shaped recovery from 2025.",
+   "ko": "보고서는 2026년 매출 631억원(+32.0%), 영업이익 87억원(OPM 13.8%)으로 2025년 적자에서 V자 회복을 전망했다."
+  },
+  {
+   "en": "The report expects the satellite division to move from development to mass production in 2026, with repeat KPS deliveries and periodic re-orders of 40 AIS payloads.",
+   "ko": "보고서는 위성 사업부가 2026년 KPS 장기 반복 납품과 AIS 탑재체 40기 재발주를 바탕으로 개발 중심에서 양산 체계로 전환할 것으로 전망했다."
+  },
+  {
+   "en": "The report expects Thuraya-4 service resumption to normalize base revenue, which it puts at about KRW 30bn per year.",
+   "ko": "보고서는 Thuraya-4 서비스 재개로 연간 약 300억원 규모의 기저 매출이 정상화될 것으로 보았다."
+  },
+  {
+   "en": "The report notes that the FY2026E PER of 28.9x is well below the 95.8x of domestic aerospace peers, and sees room for a higher multiple as the satellite division starts contributing profit.",
+   "ko": "보고서는 2026년 예상 PER 28.9배가 국내 우주항공 피어 95.8배 대비 뚜렷한 할인 구간이라고 보았으며, 위성 사업부의 이익 기여가 시작되면 멀티플 확장 여지가 있다고 판단했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Government program orders can slip from their original schedule, and the timing of backlog conversion into revenue depends on program progress, according to the report.",
+   "ko": "보고서에 따르면 국책사업 발주 일정은 예정보다 지연될 수 있으며, 수주잔고의 매출 전환 시점은 사업 진행 상황에 따라 유동적이다."
+  },
+  {
+   "en": "The report says LEO broadband is drawing general internet and broadband demand away from GEO satellite markets, although military, disaster and maritime uses are less affected.",
+   "ko": "보고서는 LEO 브로드밴드가 범용 인터넷 및 브로드밴드 수요를 GEO 시장에서 이탈시키고 있다고 설명했으며, 군사, 재난, 해양 분야는 상대적으로 영향이 적다고 보았다."
+  },
+  {
+   "en": "The 2025 loss was linked to a Thuraya-3 failure and a gap in government orders at the same time, showing exposure to the timing of operator and program cycles.",
+   "ko": "2025년 적자는 Thuraya-3 고장과 국책사업 발주 공백이 겹친 결과이며, 사업자와 국책사업의 일정에 실적이 크게 좌우되는 구조를 보여준다."
+  }
+ ],
+ "governance": {
+  "en": "Contec holds 3,729,400 shares, or 24.73% at end-2025, after acquiring them in July 2024 from founder Ryu Jang-soo and HOMS. Ryu holds 8.01% and HOMS holds 7.86% at end-2025. The largest shareholder and related parties hold 25.23% combined, and treasury shares account for 5.63%. Contec provides total solutions for satellite data, and the report judges the acquisition aimed at building a vertical structure in the space industry, with AP위성 in upstream manufacturing.",
+  "ko": "컨텍은 2024년 7월 류장수 회장과 홈스로부터 주식을 인수하여 2025년 말 기준 3,729,400주, 지분율 24.73%를 보유하고 있다. 2025년 말 기준 류장수 전 회장은 8.01%, 홈스는 7.86%를 보유했다. 최대주주와 특수관계인의 합산 지분율은 25.23%이며, 자기주식은 5.63%이다. 보고서는 컨텍이 위성 데이터 토탈 솔루션 기업으로서 AP위성을 인수해 우주산업의 수직 계열화를 목표로 한 것으로 판단했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91013",
+  "date": "2026-03-23",
+  "title": "위성 양산 전환과 통신 고객 다변화 주목",
+  "page": "https://m.stock.naver.com/research/company/91013"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

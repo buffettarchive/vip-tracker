@@ -1,0 +1,124 @@
+{
+ "tagline": {
+  "en": "Security software for servers, cloud, zero trust, endpoints and applications",
+  "ko": "서버, 클라우드, 제로트러스트, 엔드포인트, 응용 분야의 보안 솔루션 기업"
+ },
+ "overview": {
+  "en": [
+   "SGA Solutions describes itself as an integrated security solutions company. Its products are built on a secure operating system and cover server security, cloud security, zero trust security, endpoint security, system security gateways, application security and security visualization. Its customers span public institutions and private industries.",
+   "In FY2025 consolidated revenue of KRW 61,635,674 thousand, security solutions accounted for 27.96%, services (maintenance and development) for 14.30%, product distribution (embedded OS and others, including Microsoft) for 23.09%, and investment and financial income for 34.65%. The investment segment is run mainly through (주)액시스인베스트먼트, a new technology business finance company that earns from IPOs and M&A exits. Solutions are sold directly to large clients, where engineers install and build the software, and indirectly through distributors and authorized resellers. Payment terms are generally 30 to 60 days for direct sales and 60 to 90 days for indirect sales.",
+   "The source does not name competitors or give a market share for the group. It does state that Patch Chaser was the first domestic patch management product to obtain CC certification, that DALOC has been supplied to several central government ministries, and that the SecureGuard product line is supplied to about 800 customers."
+  ],
+  "ko": [
+   "SGA솔루션즈는 통합 보안 솔루션 전문 기업으로 소개된다. 보안 운영체제를 기반으로 한 서버보안, 클라우드보안, 제로 트러스트 보안, 엔드포인트 보안, 시스템 보안 게이트웨이, 응용보안, 보안 시각화 솔루션을 제공한다. 고객은 공공과 민간을 아우른다.",
+   "2025년 연결 매출 61,635,674천원 가운데 솔루션이 27.96%, 용역(유지보수 및 개발)이 14.30%, 상품(임베디드OS 등 IT 유통)이 23.09%, 투자 및 금융수익이 34.65%를 차지했다. 투자 부문은 주요 종속회사인 (주)액시스인베스트먼트가 맡고 있으며, 이 회사는 신기술사업금융회사로서 IPO와 M&A를 통한 투자 회수로 수익을 얻는다. 솔루션은 대형 고객에게 직접 판매되며 전문 엔지니어가 현장에서 설치와 구축을 수행한다. 간접 판매는 소프트웨어 유통업체와 특약점을 통해 이루어진다. 결제 조건은 직접 판매가 현금 지급 기준 30일 또는 60일, 간접 판매가 60일 또는 90일 이내로 일반적으로 설정된다.",
+   "원문은 경쟁사를 명시하지 않으며 시장 점유율도 제시하지 않는다. 다만 Patch Chaser가 국내 최초로 CC 인증을 획득한 패치관리시스템이라고 밝히고 있으며, DALOC은 다수의 중앙행정부처에 공급되었다고 밝히고 있다. SecureGuard 제품군은 약 800여 개 고객사에 공급되었다고 밝히고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 consolidated revenue",
+   "ko": "2025년 연결 매출"
+  },
+  "items": [
+   {
+    "en": "Security solutions",
+    "ko": "솔루션",
+    "pct": 27.96
+   },
+   {
+    "en": "Services (maintenance and development)",
+    "ko": "용역(유지보수 및 개발)",
+    "pct": 14.3
+   },
+   {
+    "en": "Product distribution (embedded OS and others)",
+    "ko": "상품(임베디드OS 등 유통)",
+    "pct": 23.09
+   },
+   {
+    "en": "Investment and financial income",
+    "ko": "투자 및 금융수익",
+    "pct": 34.65
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Server security (RedCastle): user behavior based access control at the OS kernel level, detecting and blocking attacks that signature based tools may miss",
+   "ko": "서버보안(RedCastle): 운영체제 커널 수준에서 사용자 행위 기반 접근통제를 구현해 시그니처 기반 솔루션이 탐지하기 어려운 공격을 탐지하고 차단한다."
+  },
+  {
+   "en": "Cloud workload protection (vAegis for virtual machines, cAegis for containers): integrated protection across hybrid and multi cloud environments",
+   "ko": "클라우드보안(vAegis, cAegis): 가상머신과 컨테이너 환경을 보호하며, 두 제품을 통합해 하이브리드 및 멀티 클라우드 환경 전반을 보호한다."
+  },
+  {
+   "en": "Zero trust security (SGA ZTA): integrated management of users, devices, accounts and permissions, and protection of enterprise resources",
+   "ko": "제로 트러스트 보안(SGA ZTA): 사용자, 디바이스, 계정 및 권한 관리와 엔터프라이즈 리소스 보호를 통합 관리한다."
+  },
+  {
+   "en": "Application security: TrustCertificate for verifying electronic documents and detecting forgery, TrustChannel FIDO for biometric authentication, and RootChain blockchain platform for smart contracts and token issuance",
+   "ko": "응용보안: 전자문서의 위변조 여부와 위치를 검증하는 TrustCertificate, 생체인식 기반 인증 TrustChannel FIDO, 스마트컨트랙트와 토큰 생성이 가능한 블록체인 플랫폼 RootChain을 제공한다."
+  },
+  {
+   "en": "Endpoint security (Patch Chaser patch management, DALOC network separation, VirusChaser10 AI anti-virus): used mainly by public institutions",
+   "ko": "엔드포인트 보안(Patch Chaser 패치관리, DALOC 망분리, VirusChaser10 AI 백신): 주로 공공기관이 사용한다."
+  },
+  {
+   "en": "System access control (SecureGuard AM, PM, IM, VPN, OTP, CCTV PM): access management, password and account management, VPN and additional authentication",
+   "ko": "시스템 접근제어(SecureGuard AM, PM, IM, VPN, OTP, CCTV PM): 접근 관리, 패스워드 및 계정 관리, 가상사설망과 추가 인증, CCTV 관제센터 보안에 쓰인다."
+  },
+  {
+   "en": "High density 2D barcodes (Voiceye Code): voice conversion barcodes for printed documents used by elderly and visually impaired users, and document forgery prevention and product authentication barcodes",
+   "ko": "고밀도 2차원 바코드(Voiceye Code): 인쇄물에 삽입해 음성으로 정보를 전달하는 바코드와 위변조 방지, 유통 이력, 정품 인증, 신분증 검증에 쓰이는 바코드를 제공한다."
+  }
+ ],
+ "customers": {
+  "en": "Public institutions, public corporations and agencies, financial institutions, enterprises and education providers. The source states that endpoint security is mainly sold to public institutions and that the SecureGuard line serves about 800 customers, including public institutions, financial institutions and enterprises. Central government ministries have used DALOC and government ministries use the TrustCertificate internet certificate issuance system.",
+  "ko": "공공기관, 공사, 공단, 산하기관, 금융기관, 기업, 교육기관 등이다. 원문은 엔드포인트 보안이 주로 공공기관에 판매된다고 밝히고 있으며, SecureGuard 제품군은 공공기관, 금융기관, 기업 등 약 800여 개 고객사에 공급되었다고 밝히고 있다. 또한 DALOC은 다수의 중앙행정부처에 공급되었고, TrustCertificate는 정부부처 인터넷증명발급 시스템 등에 제공되고 있다."
+ },
+ "competition": {
+  "en": "The source does not give a market share or market rank for the group, and it does not name competitors. It does state that Patch Chaser was the first product in Korea to obtain CC certification in the patch management category, and that DALOC has been supplied to several central government ministries.",
+  "ko": "원문은 그룹의 시장 점유율이나 시장 순위를 제시하지 않으며 경쟁사도 명시하지 않는다. 다만 Patch Chaser가 국내 최초로 CC 인증을 획득한 패치관리 제품이라고 밝히고 있으며, DALOC은 다수의 중앙행정부처에 공급되었다고 밝히고 있다."
+ },
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "Merged with 바이러스체이서 to enter the endpoint security business, later run through the subsidiary 에스지에이이피에스(주).",
+   "ko": "바이러스체이서와 합병해 엔드포인트 보안 사업에 진출했으며, 이후 자회사 에스지에이이피에스(주)를 통해 사업을 운영했다."
+  },
+  {
+   "year": "2022",
+   "en": "Acquired 에스지앤(주), a system access control solutions company.",
+   "ko": "시스템 접근제어 솔루션 전문기업인 에스지앤(주)을 인수했다."
+  },
+  {
+   "year": "2023",
+   "en": "After the Financial Services Commission formalized the institutionalization of security tokens (STO), the company made a strategic investment in (주)펀블, which has STO expertise, and planned new STO related business combining blockchain and zero trust security.",
+   "ko": "금융위원회가 토큰증권(STO)의 제도화를 공식화한 뒤, STO 전문성을 보유한 (주)펀블에 전략적 투자를 단행하고 블록체인과 차세대 보안을 결합한 STO 관련 신사업을 추진 계획으로 밝혔다."
+  },
+  {
+   "year": "2025",
+   "en": "Merged 에스지앤(주) into 에스지에이솔루션즈(주), with a merger date of October 1, 2025.",
+   "ko": "2025년 10월 1일을 합병기일로 에스지앤(주)을 에스지에이솔루션즈(주)에 흡수합병했다."
+  },
+  {
+   "year": "2026",
+   "en": "Merged 에스지에이이피에스(주) into 에스지에이솔루션즈(주), with a merger date of January 1, 2026. The endpoint security business is now run directly by the group.",
+   "ko": "2026년 1월 1일을 합병기일로 에스지에이이피에스(주)를 에스지에이솔루션즈(주)에 흡수합병했으며, 현재 엔드포인트 보안 사업은 직접 수행되고 있다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": {
+  "en": "The source describes the group structure. Listed subsidiaries and affiliates include 보이스아이(주), 에스지에이이피에스(주), (주)크레온유니티, (주)펀블, (주)액시스인베스트먼트 and 에스지에이퓨처스(주). Two subsidiaries were merged into 에스지에이솔루션즈(주), in October 2025 and January 2026. The source does not discuss the largest shareholder, shareholder returns or treasury shares.",
+  "ko": "원문은 그룹 구조를 설명한다. 종속회사 및 관련 법인으로 보이스아이(주), 에스지에이이피에스(주), (주)크레온유니티, (주)펀블, (주)액시스인베스트먼트, 에스지에이퓨처스(주)가 열거된다. 에스지앤(주)은 2025년 10월, 에스지에이이피에스(주)는 2026년 1월 1일 기준으로 에스지에이솔루션즈(주)에 흡수합병되었다. 원문은 최대주주, 주주환원, 자기주식에 대해서는 설명하지 않는다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001335",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

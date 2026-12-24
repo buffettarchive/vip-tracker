@@ -1,0 +1,66 @@
+{
+ "tagline": {
+  "en": "Korean securities firm in financial investment, competing in stock brokerage",
+  "ko": "금융투자업을 영위하는 국내 증권사이며 주식 위탁매매 시장에서 경쟁한다"
+ },
+ "overview": {
+  "en": [
+   "SANGSANGIN Investment & Securities operates in Korea's financial investment industry, as described in its annual business report. The source describes the industry as one that connects companies seeking long-term funding with investors, and offers investment opportunities in stocks, bonds and other financial assets.",
+   "The source says the business earns more when the composite stock index rises during economic upswings and earns less when conditions weaken. Brokerage commission rates have fallen steadily because entry barriers are low and competition is intense. The source does not give a revenue split by business line, so the mix of income sources cannot be confirmed from this text.",
+   "On market position, the source reports the company's share of stock brokerage contracts for each of the last five periods, with 0.16% for 제73기 as the latest figure. It does not state a market rank. The source describes the market as perfectly competitive."
+  ],
+  "ko": [
+   "상상인증권은 사업보고서에 따라 국내 금융투자업을 영위한다. 원문은 해당 산업이 장기 자금이 필요한 기업과 투자자를 직접 연결하며, 주식과 채권 등 금융자산에 대한 투자 기회를 제공하는 산업이라고 설명한다.",
+   "원문에 따르면 경기가 상승하고 종합주가지수가 오르면 수익이 늘어나고, 경기가 하강하면 수익 창출이 둔화된다. 진입장벽이 낮고 경쟁이 극심하여 위탁매매 수수료율은 지속적으로 하락하고 있다. 원문에는 사업부문별 매출 비중이 나와 있지 않아 수익원의 구성은 이 본문만으로는 확인되지 않는다.",
+   "시장 위치와 관련하여 원문은 최근 다섯 개 기간의 주식약정 점유율을 제시하며, 가장 최근 기수인 제73기는 0.16%이다. 시장 순위는 명시되어 있지 않다. 원문은 시장을 완전경쟁시장으로 규정한다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": {
+  "en": "The source describes the market as perfectly competitive, with low entry barriers and falling brokerage commission rates. The company's share of stock brokerage contracts (주식약정 점유율) is reported as 0.16% for 제73기, 0.09% for 제72기, 0.16% for 제71기, 0.18% for 제70기 and 0.09% for 제69기. The source does not state a market rank. It names no specific competitors but refers to fintech firms that have entered the securities business. The contract amount figures in the source table are not clearly legible, so they are not shown here.",
+  "ko": "원문은 시장을 완전경쟁시장으로 규정하며, 진입장벽이 낮고 위탁매매 수수료율이 하락하고 있다고 설명한다. 주식약정 점유율은 제73기 0.16%, 제72기 0.09%, 제71기 0.16%, 제70기 0.18%, 제69기 0.09%로 제시되어 있다. 시장 순위는 명시되어 있지 않다. 특정 경쟁사는 이름이 나오지 않으며, 핀테크 기업의 증권업 진출이 경쟁 요인으로 언급되어 있다. 원문 표의 약정금액 수치는 판독이 어려워 여기에는 싣지 않았다."
+ },
+ "milestones": [],
+ "points": [
+  {
+   "en": "The source says uncertainty in the domestic stock market has persisted and widened, citing global interest rate hikes, a long period of strong dollar and high exchange rates, and a property market downturn.",
+   "ko": "원문은 각국의 금리 인상에 따른 경기침체, 장기간 이어진 강달러와 높은 환율, 부동산 경기 하락을 이유로 국내 주식시장의 불확실성이 지속 및 확대되고 있다고 설명한다."
+  },
+  {
+   "en": "The source notes that concerns over real estate project financing (PF) defaults have focused attention on the financial soundness of financial investment firms.",
+   "ko": "원문에 따르면 부동산 PF 부실 확대 이슈로 금융투자업자의 재무건전성에 관심이 집중되고 있다."
+  },
+  {
+   "en": "The source says firms are pushing digital transformation to compete with fintech entrants, and expects non-face-to-face and digital-centered innovation in the securities industry to continue.",
+   "ko": "원문은 핀테크 기업의 증권업 진출에 맞서 금융투자업자들이 디지털 전환에 힘쓰고 있으며, 비대면과 디지털 중심의 혁신 흐름이 계속될 것으로 전망한다고 밝힌다."
+  },
+  {
+   "en": "The source states that there are no new business plans or outlook to report for the period.",
+   "ko": "원문은 신규 사업 등의 내용 및 전망에 대해 해당사항이 없다고 밝힌다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Uncertainty in the domestic stock market from global interest rate hikes, a strong dollar with high exchange rates, and a property market downturn.",
+   "ko": "각국의 금리 인상, 높은 환율을 동반한 강달러, 부동산 경기 하락에 따른 국내 주식시장의 불확실성이다."
+  },
+  {
+   "en": "Attention on the financial soundness of financial investment firms because of real estate project financing (PF) defaults.",
+   "ko": "부동산 PF 부실 확대에 따라 금융투자업자의 재무건전성에 대한 관심이 높아진 점이다."
+  },
+  {
+   "en": "Low entry barriers and intense competition, including fintech entrants, which keep brokerage commission rates falling.",
+   "ko": "낮은 진입장벽과 핀테크 기업을 포함한 극심한 경쟁으로 위탁매매 수수료율이 지속적으로 하락하는 점이다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318000969",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

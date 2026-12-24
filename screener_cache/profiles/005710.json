@@ -1,0 +1,78 @@
+{
+ "tagline": {
+  "en": "Automotive seat maker for Kia models, with subsidiaries in China, Russia and Vietnam",
+  "ko": "기아 차량용 자동차 시트를 생산하며 중국, 러시아, 베트남에 자회사를 둔 시트 제조사이다"
+ },
+ "overview": {
+  "en": [
+   "Daewon Sanup was founded in September 1968 to make and sell seats of various kinds. It reports a single business segment, automotive seats. In Korea it produces seats for Kia models named in the filing, including Carnival, Niro, Stonic and Morning.",
+   "The company has subsidiaries in China, Russia and Vietnam that make automotive seats locally. It sells directly to automakers through order-based deliveries for both domestic and export sales, with orders placed online as needed. In the current term (당기), Korea accounted for 86.6% of revenue, Russia 6.0%, China 4.4% and Vietnam 3.0%. The company states it aims to grow into a leading seat maker, but the filing gives no market share or ranking.",
+   "Financials as reported, with the filing labeling periods only as 당기 (current term) and 전기 (prior term): revenue KRW 1,058.9bn (current) vs KRW 931.5bn (prior); operating profit KRW 70.8bn vs KRW 75.0bn; net income KRW 76.9bn vs KRW 72.5bn; total assets KRW 757.1bn vs KRW 711.7bn."
+  ],
+  "ko": [
+   "대원산업은 1968년 9월에 각종 시트의 제작과 판매를 목적으로 설립되었다. 사업부문은 자동차 시트 단일 사업이다. 국내에서는 보고서에 기재된 기아(주) 차량인 카니발, 니로, 스토닉, 모닝 등의 시트를 생산한다.",
+   "중국, 러시아, 베트남에 자회사를 두고 현지 자동차용 시트를 생산한다. 자동차 생산업체에 직접 판매하며 내수와 수출 모두 주문에 의한 납품 방식이다. 주문은 온라인 망을 통해 수시로 이루어진다. 당기 매출에서 한국이 86.6%, 러시아가 6.0%, 중국이 4.4%, 베트남이 3.0%를 차지했다. 회사는 선도기업으로 성장하겠다는 목표를 밝혔으나 보고서에는 시장점유율이나 순위가 기재되어 있지 않다.",
+   "보고서는 기간을 당기와 전기로만 표시하며, 당기 기준 매출액은 10,589.3억원, 전기는 9,314.7억원이다. 영업이익은 당기 707.5억원, 전기 749.8억원이다. 당기순이익은 당기 768.6억원, 전기 725.3억원이다. 자산총계는 당기 7,570.7억원, 전기 7,117.3억원이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Current term (당기) revenue by country",
+   "ko": "당기 매출 국가별 비중"
+  },
+  "items": [
+   {
+    "en": "Korea",
+    "ko": "한국",
+    "pct": 86.6
+   },
+   {
+    "en": "Russia",
+    "ko": "러시아",
+    "pct": 6.0
+   },
+   {
+    "en": "China",
+    "ko": "중국",
+    "pct": 4.4
+   },
+   {
+    "en": "Vietnam",
+    "ko": "베트남",
+    "pct": 3.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Automotive seats for Kia models, including Carnival, Niro, Stonic and Morning, supplied to automakers",
+   "ko": "카니발, 니로, 스토닉, 모닝 등 기아 차량용 자동차 시트이며 자동차 생산업체에 공급한다"
+  },
+  {
+   "en": "Automotive seats produced locally by subsidiaries in China, Russia and Vietnam",
+   "ko": "중국, 러시아, 베트남 자회사가 현지에서 생산하는 자동차용 시트이다"
+  }
+ ],
+ "customers": {
+  "en": "Automakers, with Kia (기아(주)) named as the vehicle maker for the domestic models. Sales are direct to automakers for both domestic and export markets.",
+  "ko": "자동차 생산업체이며, 국내 차종의 완성차 업체로 기아(주)가 기재되어 있다. 내수와 수출 모두 자동차 생산업체에 직접 판매한다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1968",
+   "en": "Founded in September 1968 to produce and sell seats of various kinds",
+   "ko": "1968년 9월 각종 시트의 제작과 판매를 목적으로 설립되었다"
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260312001127",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

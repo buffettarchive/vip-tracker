@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Software verification tools and testing services for auto, defense and energy clients",
+  "ko": "자동차, 국방, 원자력 등 고신뢰 고위험 소프트웨어의 검증 툴과 서비스 기업이다"
+ },
+ "overview": {
+  "en": [
+   "The company was founded in 2002 and listed on KOSDAQ in April 2023 through a merger with NH SPAC 22. It develops automated tools that verify the safety of mission-critical software, meaning software that must meet functional safety standards, and provides verification services based on those tools. Its clients come from automotive, nuclear and energy, defense, aerospace, rail, shipbuilding, robotics, and communications and public sectors.",
+   "Revenue comes from licensing and maintenance of its verification solutions, and from time-based subscriptions. According to the source, verification solution products make up about 30% of total revenue and verification services about 70%, so the company's core business is performing software verification for clients rather than selling tools directly.",
+   "According to the source, the company is not aware of any domestic competitor. Overseas vendors offer verification tools for individual areas such as models, code and systems, and a few small firms import and resell these tools, but the source describes them as not large. The company has been a supplier to Hyundai Motor Group since around 2010, and Hyundai Motor holds a 7.32% stake as of 3Q25."
+  ],
+  "ko": [
+   "슈어소프트테크는 2002년 설립되어 2023년 4월 엔에이치스팩22호와 합병하며 코스닥에 상장했다. 기능안전 국제표준에 따라 개발되는 고신뢰 고위험 소프트웨어의 안전성을 검증하는 자동화 툴을 개발하고, 이를 활용한 검증 서비스를 제공한다. 고객은 자동차, 원자력 및 에너지, 국방, 항공우주, 철도, 조선, 로봇, 통신 및 공공 분야에 걸쳐 있다.",
+   "수익은 검증 솔루션의 라이선스 및 유지보수 판매와 기간 단위 구독 방식에서 발생한다. 보고서에 따르면 검증 솔루션 제품 매출은 전체의 약 30%, 검증 서비스 매출은 약 70% 비중이다. 툴을 고객에게 직접 판매하기보다 고객의 소프트웨어 검증을 종합적으로 수행하는 서비스가 사업의 주력이다.",
+   "보고서는 국내에 경쟁사가 아직 존재하지 않는 것으로 파악했다. 모델, 코드, 시스템 검증 분야별로 툴을 일부 제공하는 해외업체가 있고, 이를 들여와 서비스하는 군소 기업이 있으나 규모는 크지 않은 것으로 보인다고 밝혔다. 현대차그룹에는 2010년경부터 검증 툴과 서비스를 제공해 왔으며, 현대자동차는 3Q25말 기준 지분 7.32%를 보유했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q25 cumulative consolidated revenue by product",
+   "ko": "3Q25 누적 연결 매출의 제품별 비중"
+  },
+  "items": [
+   {
+    "en": "S/W testing and verification (code, system, model and future technology verification solutions)",
+    "ko": "S/W시험검증 부문(코드검증, 시스템검증, 모델검증, 미래기술검증 솔루션)",
+    "pct": 67.3
+   },
+   {
+    "en": "Big data and AI (AI & Bigdata, AI Ops)",
+    "ko": "빅데이터/AI 부문(AI & Bigdata, AI Ops)",
+    "pct": 32.6
+   },
+   {
+    "en": "Other",
+    "ko": "기타 부문",
+    "pct": 0.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Model verification solution: automated tools (Model Inspector, Model Verifier) that detect static and dynamic errors at the model stage before coding, plus third-party model verification services",
+   "ko": "모델 검증 솔루션: 코딩 전 모델 단계에서 정적, 동적 오류를 검출하는 자동화 소프트웨어(Model Inspector, Model Verifier)와 이를 활용한 3자 모델 검증 서비스"
+  },
+  {
+   "en": "Code verification solution: tools that detect static and dynamic errors in source code (Controller Tester, STATIC) and monitor and trace verification activities (COVER, VPES, VSPICE), plus third-party code verification services",
+   "ko": "코드 검증 솔루션: 소스 코드의 정적, 동적 오류를 검출하는 도구(Controller Tester, STATIC)와 시험검증 활동을 모니터링하고 추적하는 도구(COVER, VPES, VSPICE), 그리고 3자 코드 검증 서비스"
+  },
+  {
+   "en": "System verification solution: tools for testing module composition and interaction (AESOP, AUTORACT) and for robustness tests such as fault injection and load testing (FIT, PROV), plus third-party system verification services",
+   "ko": "시스템 검증 솔루션: 소프트웨어 모듈의 구성과 상호작용을 시험하는 도구(AESOP, AUTORACT)와 결함주입시험, 부하시험 등 시스템 강건성을 시험하는 도구(FIT, PROV), 그리고 3자 시스템 검증 서비스"
+  },
+  {
+   "en": "Future technology verification solution: verification tools and services for autonomous vehicles, connected cars and battery-based power storage, covering simulation, connectivity and cybersecurity verification (VISTA, ADI, SIMVA, AUTOSIM, FUZZIT)",
+   "ko": "미래기술 검증 솔루션: 자율주행차, 커넥티드카, 배터리 기반 전력저장장치 등의 검증 도구와 서비스로, 시뮬레이션, 커넥티비티, 사이버보안 검증을 포함한다(VISTA, ADI, SIMVA, AUTOSIM, FUZZIT)"
+  },
+  {
+   "en": "Big data and AI products (AI & Bigdata, AI Ops), reported as a separate product segment; the source does not describe these products in detail",
+   "ko": "빅데이터/AI 제품(AI & Bigdata, AI Ops)으로, 별도 제품 부문으로 보고되었으며 보고서에는 세부 제품 설명이 없다"
+  }
+ ],
+ "customers": {
+  "en": "The source gives 3Q25 cumulative consolidated revenue by industry: automotive 52.5%, defense and aerospace 7.6%, nuclear and energy 3.7%, new business and other 4.7%, and communications and public sector (big data and AI) 31.5%. Named automotive clients are Hyundai Motor Group and its parts suppliers, LG Electronics, KT, and Chinese automakers and parts makers. Named nuclear and energy clients are Doosan Enerbility, LS Electric, POSCO DX and Korea Hydro & Nuclear Power. Named defense, aerospace, rail and robotics clients are the Defense Acquisition Program Administration, Hanwha Systems, Hanwha Aerospace, KAI, LIG Nex1, Hyundai Rotem, Dawonsys, Satrec Initiative and various robotics startups. Named communications and public clients are NH Nonghyup, KB Kookmin Bank, KDB and SK Telecom. The source notes that the communications and public share may grow.",
+  "ko": "보고서에 따르면 3Q25 누적 연결 기준 산업별 매출 비중은 자동차 52.5%, 국방/우주항공 7.6%, 원자력/에너지 3.7%, 신사업/기타 4.7%, 통신/공공(빅데이터/AI) 31.5%이다. 자동차 고객은 현대차그룹과 관련 부품사, LG전자, KT, 중국 완성차 및 부품사이다. 원자력/에너지 고객은 두산에너빌리티, LS산전, 포스코DX, 한국수력원자력이다. 국방/우주항공/철도/로봇 고객은 방위사업청, 한화시스템, 한화에어로스페이스, KAI, LIG넥스원, 현대로템, 다원시스, 쎄트렉아이 및 로봇 스타트업이다. 통신/공공 고객은 농협, KB국민은행, 산업은행, SKT이다. 보고서는 통신/공공 비중이 증가할 가능성이 있다고 밝혔다."
+ },
+ "competition": {
+  "en": "According to the source, the company has no domestic competitor at present, which it attributes to high entry barriers in dynamic testing and White-Box testing, since these require access to clients' sensitive business information and structure. Competitors are overseas vendors that offer verification tools for models, code or systems individually, and small firms that import and resell such tools, which the source describes as not large in scale. The source states that the company's White-Box testing source technology is its point of differentiation from domestic and foreign competitors. No market share figure is given in the source.",
+  "ko": "보고서는 동적 테스팅과 White-Box 테스팅이 고객의 민감한 사업 정보와 구조를 다루기 때문에 진입장벽이 비교적 높아 현재 국내 경쟁사가 없는 것으로 파악했다. 경쟁 상대는 모델, 코드, 시스템 검증 분야별로 툴을 일부 제공하는 해외업체와 이를 들여와 서비스하는 군소 기업이다. 보고서는 White-Box 테스팅 원천기술이 국내외 경쟁사 대비 차별화 요소라고 보았다. 보고서에는 시장점유율 수치가 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2002",
+   "en": "Founded.",
+   "ko": "설립되었다."
+  },
+  {
+   "year": "2010",
+   "en": "Began providing vehicle software safety verification tools and services to Hyundai Motor Group, around this year.",
+   "ko": "2010년경 현대차그룹에 차량 소프트웨어 안전성 검증 툴과 서비스를 제공하기 시작했다."
+  },
+  {
+   "year": "2012",
+   "en": "Hyundai Motor made an equity investment in the company.",
+   "ko": "현대자동차가 지분 투자를 했다."
+  },
+  {
+   "year": "2014",
+   "en": "Established the US subsidiary V-cubed Solutions Inc.",
+   "ko": "미국법인 V-cubed Solutions Inc를 설립했다."
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ in April through a merger with NH SPAC 22. Acquired AI and big data company Mobizen in August.",
+   "ko": "4월 엔에이치스팩22호와 합병하며 코스닥에 상장했고, 8월 AI/빅데이터 전문기업 모비젠을 인수했다."
+  },
+  {
+   "year": "2025",
+   "en": "Made a strategic investment in physical AI startup Blic in July and acquired graphics solution startup Graphica in December.",
+   "ko": "7월 피지컬AI 스타트업 블릭에 전략적 투자를 했고, 12월 그래픽 솔루션 스타트업 그래피카를 인수했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report views the company as differentiated in software verification and expects steady earnings growth, supported by expanded collaboration with key clients and growth from its subsidiaries.",
+   "ko": "보고서는 소프트웨어 검증 분야의 차별화된 기술력을 근거로 주요 고객과의 협업 확대와 연결 자회사의 성장이 실적 개선으로 이어질 것으로 판단했다."
+  },
+  {
+   "en": "The report expects 2025 consolidated revenue of KRW 91.2bn (+2.7% YoY) and operating profit of KRW 9.9bn (+25.5% YoY).",
+   "ko": "보고서는 2025년 연간 연결 기준 매출액 912억원(+2.7% YoY), 영업이익 99억원(+25.5% YoY)을 기대했다."
+  },
+  {
+   "en": "The report expects 2026 consolidated revenue of KRW 102.4bn (+12.3% YoY) and operating profit of KRW 12.2bn (+23.2% YoY), citing growth in automotive software verification demand as key client SDV development expands.",
+   "ko": "보고서는 2026년 연간 연결 기준 매출액 1,024억원(+12.3% YoY), 영업이익 122억원(+23.2% YoY)을 전망했으며, 주요 고객의 SDV 개발 확대에 따른 자동차 소프트웨어 검증 수요 증가를 근거로 제시했다."
+  },
+  {
+   "en": "The report cites a global autonomous driving market of USD 86.5bn in 2025, expected to reach USD 214.3bn in 2030 at a CAGR of 19.9% (GrandViewResearch), and expects 2026 to be the start of a full autonomous driving era.",
+   "ko": "보고서는 글로벌 자율주행 시장이 2025년 865억달러에서 2030년 2,143억달러로 연평균 19.9% 성장할 것으로 전망했다(GrandViewResearch 인용). 2026년은 본격적인 자율주행 시대의 원년이 될 것으로 판단했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source names a possible slowdown in the pace of autonomous driving market growth.",
+   "ko": "보고서가 제시한 리스크는 자율주행 시장 성장 속도가 조절될 가능성이다."
+  },
+  {
+   "en": "The source names difficulty in recruiting software specialists.",
+   "ko": "보고서가 제시한 리스크는 소프트웨어 전문인력 구인이 어려운 점이다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is Bae Hyun-seop, founder and CEO, who held 33.54% as of 3Q25 per the business report. The largest shareholder and related persons, 15 individuals in total including registered directors and relatives, held 41.83% in aggregate. Hyundai Motor held 7.32% as of 3Q25. In September 2023 Hyundai Motor sold 7.46% (3.85 million shares) off-market at KRW 9,838 per share, for a total of KRW 37.88bn, and the source reports no further change in its stake since. The source's valuation table shows a dividend yield of 0.0% for 2023 through 2026F.",
+  "ko": "최대주주는 창업자이자 대표이사인 배현섭으로 3Q25말 사업보고서 기준 지분 33.54%를 보유했다. 최대주주 등은 배현섭 대표이사 외 15인으로 합계 41.83%이다(등기임원, 친인척 등으로 구성). 현대자동차는 3Q25말 기준 7.32%를 보유했다. 현대자동차는 2023년 9월 5일 기존 보유분의 절반인 7.46%(385만주)를 시간외 매매로 주당 9,838원, 총 378.8억원에 매각했으며, 이후 지분 변동은 없다고 보고서는 밝혔다. 보고서 밸류에이션 표의 배당수익률은 2023년부터 2026F까지 0.0%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "89209",
+  "date": "2026-01-16",
+  "title": "소프트웨어 검증 분야를 선도하는 작지만 알찬 기업",
+  "page": "https://m.stock.naver.com/research/company/89209"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

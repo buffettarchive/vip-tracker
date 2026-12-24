@@ -1,0 +1,89 @@
+{
+ "tagline": {
+  "en": "Hong Kong holding company whose operating unit makes optical protective, adhesive and auto films",
+  "ko": "홍콩 설립 지주회사이며 실질영업자회사는 광학보호필름, 광학접착필름, 자동차필름 등을 제조 판매한다"
+ },
+ "overview": {
+  "en": [
+   "GRT is a non-financial holding company incorporated in Hong Kong. Its operating subsidiary mainly develops, manufactures and sells packaging film and optical protective film. The business is centred on optical film, with ongoing R&D aimed at higher-value precision coating products, which the source lists as optical protective film, PE amorphous protective film and 3D display optical film.",
+   "Revenue comes from direct sales to customers. The company handles the full sales cycle itself, from customer analysis and market development through pricing, order processing, logistics and customs, after-sales service and monthly reconciliation with customers. Product sales are reported by product line in RMB, with optical protective film the largest line in the 14th fiscal year (제14기) at 51.46% of sales.",
+   "In the 14th fiscal year (제14기), total revenue was RMB 5,792,170 thousand (RMB 5.79bn) and total cost of sales was RMB 4,373,744 thousand, a cost ratio of 75.51%. The source does not state the company's market share or rank."
+  ],
+  "ko": [
+   "지주회사이면서 홍콩에 설립된 비금융 법인이다. 실질영업자회사는 포장필름과 광학보호필름의 개발, 제조, 판매를 주로 담당한다. 광학필름을 중심으로 연구개발을 이어가며 고부가가치 정밀코팅제품인 광학보호필름, PE무결정체 보호막, 3D 디스플레이 광학필름 등을 생산 판매하는 것으로 보고서에 기재되어 있다.",
+   "매출은 고객에 대한 직접판매로 발생한다. 고객 분석과 시장 개척부터 가격책정, 주문 처리, 운송 및 통관, 사후 관리, 매월 정산까지 판매 절차 전반을 자체적으로 수행한다. 제품별 매출은 위안화 기준으로 공시되며 제14기 기준 광학보호필름이 51.46%로 가장 큰 비중을 차지했다.",
+   "제14기 총매출은 5,792,170천RMB(약 5.79bn RMB)이고 매출원가는 4,373,744천RMB, 원가율은 75.51%였다. 보고서에는 시장점유율이나 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Share of FY14 (제14기) sales",
+   "ko": "제14기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Optical protective film",
+    "ko": "광학보호필름",
+    "pct": 51.46
+   },
+   {
+    "en": "Auto film",
+    "ko": "자동차필름",
+    "pct": 23.61
+   },
+   {
+    "en": "Optical adhesive film",
+    "ko": "광학접착필름",
+    "pct": 17.73
+   },
+   {
+    "en": "Packaging film",
+    "ko": "포장필름",
+    "pct": 4.61
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 2.57
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Optical protective film: high-value precision coated film, the largest product line by sales in FY14 (제14기)",
+   "ko": "광학보호필름: 고부가가치 정밀코팅 필름으로 제14기 매출 기준 가장 큰 제품군이다"
+  },
+  {
+   "en": "Optical adhesive film: optical film product line reported separately in the sales tables",
+   "ko": "광학접착필름: 매출표에 별도로 집계되는 광학필름 제품군이다"
+  },
+  {
+   "en": "Auto film: product line reported separately in the sales tables",
+   "ko": "자동차필름: 매출표에 별도로 집계되는 제품군이다"
+  },
+  {
+   "en": "Packaging film: product line reported separately in the sales tables",
+   "ko": "포장필름: 매출표에 별도로 집계되는 제품군이다"
+  },
+  {
+   "en": "PE amorphous protective film and 3D display optical film: named as products under continued development",
+   "ko": "PE무결정체 보호막과 3D 디스플레이 광학필름: 지속적인 연구개발 대상으로 언급된 제품이다"
+  }
+ ],
+ "customers": {
+  "en": "Sales are made directly to customers. The section does not name individual customers and describes customer analysis and credit limit management as part of the sales process.",
+  "ko": "매출은 고객에 대한 직접판매로 이루어진다. 본 항목에서는 개별 고객이 거론되지 않으며, 고객 분석과 여신한도 및 매출채권 관리를 판매 절차의 일부로 설명하고 있다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20261028000493",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

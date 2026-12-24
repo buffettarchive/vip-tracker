@@ -1,0 +1,80 @@
+{
+ "tagline": {
+  "en": "Maker of beds and furniture, sold mainly through a dealer network across South Korea",
+  "ko": "침대와 가구를 제조하고 전국 대리점을 통해 주로 판매하는 업체이다"
+ },
+ "overview": {
+  "en": [
+   "AceBed's main businesses are manufacturing and selling beds and furniture, plus real estate sales and leasing. In FY2025, beds accounted for 89.24% of segment revenue (KRW 283.1bn), furniture for 10.71% (KRW 34.0bn), and other items for 0.05%, out of total revenue of KRW 317.3bn.",
+   "Finished products are delivered directly to company-operated direct stores or dealers. According to the source, more than 300 dealers nationwide account for about 95% of sales, and order sales account for about 5%. Dealer payments are collected twice a month by electronic bill or cash. In FY2025, production capacity was KRW 132.8bn and production output was KRW 88.7bn, an average utilization rate of 68.02%.",
+   "The source does not give the company's market share or industry rank. It reports R&D spending of KRW 1.83bn in FY2025, about 0.58% of revenue, directed at durable mattress development, new materials, and process and quality improvements."
+  ],
+  "ko": [
+   "에이스침대는 침대와 가구의 제조 및 판매, 그리고 부동산 매매 및 임대업을 주요 사업으로 영위한다. 2025년 사업부문별 매출은 침대 283,126,934천원(89.24%), 가구 33,967,628천원(10.71%), 기타 172,499천원(0.05%)이며, 전체 매출은 317,267,061천원이다.",
+   "생산된 제품은 직영점 또는 대리점 등에 직접 납품된다. 원문에 따르면 전국 대리점 등 300여개를 통한 판매가 약 95%, 주문판매가 약 5%를 차지한다. 대리점 매출은 월 2회 전자어음 및 현금으로 수금된다. 2025년 생산능력은 132,800,000천원, 생산실적은 88,697,165천원으로 평균 가동률은 68.02%이다.",
+   "원문에는 시장점유율이나 업계 순위가 제시되어 있지 않다. 2025년 연구개발비용은 1,829,966천원으로 매출의 약 0.58%에 해당하며, 내구성이 강화된 매트리스 개발, 신규소재 개발, 공정 및 품질 개선에 사용되고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue by business segment",
+   "ko": "2025년 사업부문별 매출"
+  },
+  "items": [
+   {
+    "en": "Beds",
+    "ko": "침대",
+    "pct": 89.24
+   },
+   {
+    "en": "Furniture",
+    "ko": "가구",
+    "pct": 10.71
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 0.05
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Beds, the main product manufactured by the company. The source does not give specific end uses or brand names for the product.",
+   "ko": "침대로, 회사의 주요 생산 제품이다. 원문에는 구체적인 용도와 주요 상표가 기재되어 있지 않다."
+  },
+  {
+   "en": "Furniture, including manufactured furniture (KRW 1.35bn in FY2025 product sales table) and traded furniture",
+   "ko": "가구로, 2025년 제품 매출 1,348,887천원과 상품 매출이 포함된다."
+  },
+  {
+   "en": "Merchandise (상품) of beds and furniture, reported as a separate sales category at KRW 32.6bn in FY2025. The source does not state how this merchandise is sourced.",
+   "ko": "침대 및 가구 상품으로, 2025년 상품 매출은 32,620,733천원이다. 원문에는 상품의 조달 경로가 기재되어 있지 않다."
+  }
+ ],
+ "customers": {
+  "en": "Dealers (more than 300 nationwide, about 95% of sales) and company-operated direct stores. Order sales account for about 5%. The source does not name individual customers.",
+  "ko": "전국 대리점 300여개 이상(매출의 약 95%)과 직영점이다. 주문판매는 약 5%를 차지한다. 원문에는 개별 고객사가 언급되어 있지 않다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source attributes the rise in average bed unit prices in FY2025 to changes in raw material prices and exchange rates.",
+   "ko": "원문은 2025년 침대 평균단가 상승의 원인을 원재료 가격 및 환율 변동으로 설명한다."
+  },
+  {
+   "en": "The source states that the company continuously monitors compliance with the Waste Management Act, the Occupational Safety and Health Act and other government regulations.",
+   "ko": "원문에 따르면 회사는 폐기물관리법, 산업안전보건법 등 관련 법령과 정부 규제 준수를 위해 지속적으로 모니터링하고 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260309001785",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}
