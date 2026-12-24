@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T19:34:42Z",
+  "updated_at": "2026-12-24T20:34:37Z",
   "quotes": {
     "KOSPI": {
       "price": 5246.43,
@@ -20,10 +20,10 @@
       "change_pct": 0.71
     },
     "USD/KRW": {
-      "price": 1332.99,
+      "price": 1333.39,
       "prev_close": 1336.33,
-      "change": -3.34,
-      "change_pct": -0.25
+      "change": -2.94,
+      "change_pct": -0.22
     },
     "KOSPI 200": {
       "price": 803.61,
@@ -77,13 +77,13 @@
       "price": 8.21,
       "prev_close": 8.27,
       "change": -0.06,
-      "change_pct": -0.71
+      "change_pct": -0.72
     },
     "EUR/KRW": {
-      "price": 1426.9,
+      "price": 1426.6,
       "prev_close": 1430.51,
-      "change": -3.61,
-      "change_pct": -0.25
+      "change": -3.91,
+      "change_pct": -0.27
     },
     "CNY/KRW": {
       "price": 199.52,
@@ -92,16 +92,16 @@
       "change_pct": 0.1
     },
     "USD/JPY": {
-      "price": 161.92,
+      "price": 161.93,
       "prev_close": 161.61,
-      "change": 0.31,
-      "change_pct": 0.19
+      "change": 0.32,
+      "change_pct": 0.2
     },
     "10-Year Treasury": {
       "price": 5.03,
       "prev_close": 5.03,
       "change": 0.0,
-      "change_pct": 0.04
+      "change_pct": 0.0
     },
     "Korea 10Y": {
       "price": 3.644,
@@ -2106,7 +2106,7 @@
         1342.4,
         1331.51,
         1336.33,
-        1332.99
+        1333.04
       ],
       "src": "Yahoo Finance"
     },
