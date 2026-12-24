@@ -141,7 +141,7 @@ def parse_doc(rno):
             rows.append({"reason": reason, "date": f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) >= 8 else "",
                          "kind": clean(r_[c_kind]) if c_kind is not None else "", "qty": q,
                          "after": num(r_[c_after]) if c_after is not None else None,
-                         "price": num(r_[c_price]) if c_price is not None else None})
+                         "price": abs(num(r_[c_price])) if c_price is not None and num(r_[c_price]) is not None else None})      # 단가는 부호 없음 (일부 공시가 -257,500처럼 적음)
         if rows:
             break
     return "ok", rows
