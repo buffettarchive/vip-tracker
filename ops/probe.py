@@ -1,8 +1,8 @@
-"""ops/probe.py - 네이버 일별 시세 (Yahoo 시세가 멈춘 신규 상장 종목 대체용)"""
-import requests
+"""ops/probe.py - 네이버 integration의 시가총액, 상장주식수 항목 확인"""
+import requests, json
 S = requests.Session(); S.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
-for t in ("476040", "0130H0"):
-    for url, p in (("https://m.stock.naver.com/api/stock/%s/price" % t, {"pageSize": 5, "page": 1}),
-                   ("https://api.stock.naver.com/chart/domestic/item/%s/day" % t, {"startDateTime": "202612010000", "endDateTime": "202612242359"})):
-        r = S.get(url, params=p, timeout=20)
-        print(t, url.split("/")[-1], r.status_code, r.text[:700].replace("\n", " "))
+for t in ("229640", "0131D0", "088980"):
+    j = S.get(f"https://m.stock.naver.com/api/stock/{t}/integration", timeout=20).json()
+    print(t, [(x.get("code"), x.get("key"), x.get("value")) for x in j.get("totalInfos") or []])
+    b = S.get(f"https://m.stock.naver.com/api/stock/{t}/basic", timeout=20).json()
+    print(t, "basic", {k: b.get(k) for k in ("closePrice", "marketValue", "listedStockCount", "stockExchangeType") if k in b}, [k for k in b][:40])
