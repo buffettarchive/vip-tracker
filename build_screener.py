@@ -374,11 +374,11 @@ def per_company(endpoint, name, codes, year, rcode, parse):
 
 
 def parse_shares(rows):
-    """주식의 총수: 보통주 행. 구분 이름이 보통주식, 보통 주 등으로 다르게 적힌 회사가 있어(KCC, 두산, 미래에셋증권 등 약 200곳)
-    공백을 빼고 보통이 들어간 행을 찾고, 없으면 합계 행"""
-    for want in ("보통", "합계"):
+    """주식의 총수: 보통주 행. 구분 이름이 보통주식, 보통주(미래에셋증권), 의결권 있는 주식 등으로 다르게 적힌 회사가 있어
+    (KCC, 두산, 미래에셋증권 등 약 200곳, DART 응답으로 확인) 공백과 줄바꿈을 빼고 찾음. 없으면 합계 행"""
+    for want in ("보통", "의결권있는", "합계"):          # KCC처럼 보통주 대신 의결권 있는 주식으로 적는 회사도 있음 (합계는 우선주 포함)
         for r in rows:
-            if want in (r.get("se") or "").replace(" ", "") and num(r.get("istc_totqy")):
+            if want in re.sub(r"\s+", "", r.get("se") or "") and num(r.get("istc_totqy")):
                 return {"issued": num(r.get("istc_totqy")), "treasury": num(r.get("tesstk_co")), "float": num(r.get("distb_stock_co"))}
     return {}
 
