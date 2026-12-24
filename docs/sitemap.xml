@@ -71,6 +71,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://koreanstocks.net/vip.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://koreanstocks.net/pricing.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://koreanstocks.net/contact.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://koreanstocks.net/stock/005930/</loc>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>

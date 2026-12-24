@@ -10,7 +10,7 @@ build_shell.py - 모든 페이지에 Finviz식 머리말(로고, 검색창, 메�
 """
 import os, re
 
-PAGES = ["index.html", "screener.html", "etf.html", "vip.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "terms.html", "refund.html", "pricing.html", "account.html", "calendar.html", "watchlist.html", "portfolio.html", "charts.html"]
+PAGES = ["index.html", "screener.html", "etf.html", "vip.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "contact.html", "terms.html", "refund.html", "pricing.html", "account.html", "calendar.html", "watchlist.html", "portfolio.html", "charts.html"]
 NAV = [("index.html", "./", "Home", "홈"), ("screener.html", "screener.html", "Stock Screener", "주식 스크리너"), ("etf.html", "etf.html", "ETF Screener", "ETF 스크리너"), ("vip.html", "vip.html", "VIP Screener", "VIP 스크리너"),
        ("map.html", "map.html", "Maps", "지도"), ("charts.html", "charts.html", "Charts", "차트"), ("news.html", "news.html", "News", "뉴스"), ("groups.html", "groups.html", "Groups", "업종"),
        ("insider.html", "insider.html", "Insider", "내부자"), ("watchlist.html", "watchlist.html", "Watchlist", "관심종목"), ("portfolio.html", "portfolio.html", "Portfolio", "포트폴리오"), ("calendar.html", "calendar.html", "Calendar", "일정")]
@@ -54,7 +54,7 @@ def top(page, ko, self_url=None):
         navs.append(f'    <a class="nl{" on" if f == page else ""}" href="{h}">{k if ko else en}</a>')
     other = page if page in PAGES and page not in ("index.html", "404.html") else ""
     en_href = self_url or other or "./"
-    ko_href = "ko/" + other
+    ko_href = "ko/" + (other if other not in ("privacy.html", "contact.html", "terms.html", "refund.html") else "")   # 영문만 있는 페이지는 한국어판 홈으로
     ph = "종목 코드, 회사명, 영문명 검색" if ko else "Search ticker, company or Korean name"
     return f'''<script src="/ks-config.js?v=2"></script>
 <script src="/auth.js?v=1" defer></script>
@@ -78,13 +78,14 @@ def top(page, ko, self_url=None):
     <div class="fv-flex"></div>
     <div class="fv-status" id="fv-status"></div>
     <a class="nl" href="''' + pre + '''pricing.html">''' + ('요금제' if ko else 'Pricing') + '''</a>
+    <a class="nl" href="contact.html">''' + ('문의' if ko else 'Contact') + '''</a>
   </div>
 </nav>'''
 
 
 def foot(ko):
     pre = "ko/" if ko else ""
-    links = '<span></span>'.join([f'<a href="{pre}{h}">{k if ko else en}</a>' for f, h, en, k in NAV[1:]] + ['<a href="privacy.html">' + ("개인정보 처리방침" if ko else "Privacy") + '</a>'])
+    links = '<span></span>'.join([f'<a href="{pre}{h}">{k if ko else en}</a>' for f, h, en, k in NAV[1:]] + ['<a href="contact.html">' + ("문의" if ko else "Contact") + '</a>', '<a href="privacy.html">' + ("개인정보 처리방침" if ko else "Privacy") + '</a>'])
     note = ("한국거래소 시세는 지연 시세입니다. 공시는 금융감독원 전자공시시스템(DART)에서 가져옵니다." if ko
             else "Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system.")
     return f'''<footer class="fv-foot">
@@ -177,7 +178,7 @@ def main():
         en = fill(html, p, False)
         if en != html:
             open(src, "w", encoding="utf-8").write(en)
-        if p in ("404.html", "privacy.html", "terms.html", "refund.html"):
+        if p in ("404.html", "privacy.html", "contact.html", "terms.html", "refund.html"):
             continue
         ko = to_ko(fill(html, p, True), p)
         open(f"docs/ko/{p}", "w", encoding="utf-8").write(ko)

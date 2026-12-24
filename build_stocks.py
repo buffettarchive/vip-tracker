@@ -1069,7 +1069,7 @@ def main():
     # 3) 사이트맵: 기본 페이지 + 종목 페이지
     base = [("/", "hourly", "1.0"), ("/screener.html", "daily", "0.9"), ("/etf.html", "daily", "0.9"), ("/news.html", "hourly", "0.8"), ("/calendar.html", "daily", "0.8"), ("/charts.html", "weekly", "0.6"), ("/map.html", "hourly", "0.9"), ("/groups.html", "daily", "0.8"),
             ("/insider.html", "hourly", "0.9"), ("/ko/", "hourly", "0.8"), ("/ko/screener.html", "daily", "0.7"), ("/ko/map.html", "hourly", "0.7"),
-            ("/ko/groups.html", "daily", "0.7"), ("/ko/insider.html", "hourly", "0.8")]
+            ("/ko/groups.html", "daily", "0.7"), ("/ko/insider.html", "hourly", "0.8"), ("/vip.html", "daily", "0.8"), ("/pricing.html", "monthly", "0.4"), ("/contact.html", "yearly", "0.3")]
     urls = [f"  <url>\n    <loc>{SITE}{p.replace('&', '&amp;')}</loc>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>" for p, f, pr in base]
     for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)):
         if by_t.get(r["t"]):
