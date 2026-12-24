@@ -79,7 +79,7 @@ def changed():
                              capture_output=True, text=True, check=True).stdout.split()
     except Exception as e:
         print("[indexnow] git diff 실패:", e)
-        return []
+        return None             # 태그를 옮기지 않음
     return [url_of(p) for p in out if p.endswith(".html") and indexable(p)]
 
 
@@ -113,6 +113,8 @@ def main():
         print("[indexnow] docs/ 아래 키 파일 없음, 건너뜀")
         return
     urls = from_sitemap() if "--all" in sys.argv else changed()
+    if urls is None:
+        return
     urls = list(dict.fromkeys(urls))
     print(f"[indexnow] 대상 {len(urls)}건", *urls[:5], "..." if len(urls) > 5 else "", sep="\n  ")
     if "--dry" in sys.argv:
