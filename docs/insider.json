@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T13:59+09:00",
+  "updated_at": "2026-12-24T14:19+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261224000183",
+  "last_seen": "20261224000203",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -95,6 +95,25 @@
     "20261224000183"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261224000203",
+      "rcept_dt": "2026-12-24",
+      "corp_name": "동화기업",
+      "stock_code": "025900",
+      "market": "KOSDAQ",
+      "corp_code": "00173032",
+      "repror": "더블유에프제1차",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "5,763,531",
+      "total_cnt": "5,763,531",
+      "irds_rate": "11.40",
+      "hold_rate": "11.40",
+      "method": "시간외매매",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261224000203&dcm_no=11721087",
+      "dcm_no": "11721087"
+    },
     {
       "rcept_no": "20261224000171",
       "rcept_dt": "2026-12-24",
