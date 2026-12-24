@@ -517,6 +517,32 @@ def yahoo(sym):
     return None
 
 
+def naver_daily(code):
+    """네이버 증권 일봉 1년 (Yahoo 시세가 멈춘 종목 대체). Yahoo와 같은 (시각, 시가, 고가, 저가, 종가, 거래량) 형식, 시각은 KST 09:00"""
+    end = dt.datetime.now(KST)
+    try:
+        j = S.get(f"https://api.stock.naver.com/chart/domestic/item/{code}/day",
+                  params={"startDateTime": (end - dt.timedelta(days=372)).strftime("%Y%m%d") + "0000", "endDateTime": end.strftime("%Y%m%d") + "2359"}, timeout=20).json()
+    except Exception:
+        return None
+    rows = []
+    for x in j or []:
+        try:
+            d = dt.datetime.strptime(x["localDate"], "%Y%m%d").replace(hour=9, tzinfo=KST)
+            rows.append((int(d.timestamp()), x["openPrice"], x["highPrice"], x["lowPrice"], x["closePrice"], x.get("accumulatedTradingVolume") or 0))
+        except Exception:
+            continue
+    return rows if len(rows) >= 2 else None
+
+
+def stale(rows):
+    """Yahoo 일봉이 멈춘 경우: 마지막 종가가 비었거나, 최근 5개 봉이 거래량 0에 같은 종가 (신규 상장 종목에서 몇 주씩 이어진 사례 확인)"""
+    if not rows or len(rows) < 5:
+        return True                      # 상장 첫 주이거나 Yahoo가 봉을 거의 주지 않음
+    last = rows[-5:]
+    return len(last) == 5 and all(not (r[5] or 0) for r in last) and len({r[4] for r in last}) == 1
+
+
 def candle(rows):
     """마지막 봉의 캔들 모양 (Finviz Candlestick 필터와 같은 이름)"""
     if len(rows) < 3:
@@ -982,11 +1008,18 @@ def main():
         log(f"월말 종가 {len(mc)}곳")
     tech = {}
     t0 = time.time()
+    def with_naver(c, rows):
+        if stale(rows):
+            nrows = naver_daily(listed[c]["stock"])
+            if nrows and (not rows or len(nrows) >= 2 and not (len(nrows) >= 5 and stale(nrows))):
+                YF_STATS["naver"] = YF_STATS.get("naver", 0) + 1
+                return nrows
+        return rows
     with ThreadPoolExecutor(6) as ex:
         futs = {ex.submit(yahoo, s): c for c, s in syms.items()}
         for f in as_completed(futs):
             c = futs[f]
-            rows = f.result()
+            rows = with_naver(c, f.result())
             if rows:
                 tech[c] = technicals(rows, bench.get(info[c]["cls"]))
                 HIST[c] = [(t, cl, v) for t, o, h, l, cl, v in rows]
@@ -997,7 +1030,7 @@ def main():
     if miss:
         time.sleep(3)
         for c in miss:
-            rows = yahoo(syms[c])
+            rows = with_naver(c, yahoo(syms[c]))
             if rows:
                 tech[c] = technicals(rows, bench.get(info[c]["cls"]))
                 HIST[c] = [(t, cl, v) for t, o, h, l, cl, v in rows]
