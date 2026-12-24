@@ -1214,7 +1214,10 @@ def main():
         if prev_doc["meta"].get("fields") == FIELDS and (prev_doc["meta"].get("asof") or "") >= (TODAY - dt.timedelta(days=5)).isoformat():
             have = {r_[0] for r_ in out_rows}
             want = {listed[c]["stock"] for c in codes if c not in tech}
-            kept = [r_ for r_ in prev_doc["rows"] if r_[0] in want and r_[0] not in have]
+            kept = [list(r_) for r_ in prev_doc["rows"] if r_[0] in want and r_[0] not in have]
+            ii = FIELDS.index("ipo")
+            for r_ in kept:                      # 상장일은 시세와 따로 받으므로 유지 행에도 최신 값
+                r_[ii] = r_[ii] or (ALLT.get(r_[0]) or {}).get("first")
             out_rows.extend(kept)
             if kept:
                 log(f"시세를 받지 못한 {len(want)}곳 중 {len(kept)}곳은 직전 공개본 행 유지: {', '.join(r_[0] for r_ in kept)}")
