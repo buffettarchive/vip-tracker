@@ -193,7 +193,7 @@ async function deeplTr(env, texts) {
 async function geminiTr(env, texts) {
   const key = env && env.GEMINI_KEY;
   if (!key || Date.now() < geminiOffUntil) return null;
-  const models = [...new Set([env.GEMINI_MODEL, "gemini-flash-lite-latest", "gemini-flash-latest"].filter(Boolean))];
+  const models = [...new Set([env.GEMINI_MODEL, "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"].filter(Boolean))];
   for (const m of models) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {

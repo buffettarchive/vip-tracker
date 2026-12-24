@@ -3,7 +3,7 @@
 환경 변수
   DEEPL_API_KEY   DeepL 키 (없거나 월 한도 90%를 넘었거나 456 등 오류면 Gemini로 넘어감)
   GEMINI_API_KEY  Google AI Studio 키 (없으면 Gemini 단계는 건너뜀)
-  GEMINI_MODEL    선택. 기본 gemini-flash-lite-latest, 404면 gemini-flash-latest
+  GEMINI_MODEL    선택. 기본 gemini-3.1-flash-lite, 404면 gemini-3.5-flash-lite, gemini-flash-lite-latest
 
 translate(texts) → 입력과 같은 순서의 리스트. 번역하지 못한 항목은 None.
 SDK 없이 REST만 사용한다.
@@ -17,7 +17,7 @@ import requests
 
 DEEPL_KEY = os.environ.get("DEEPL_API_KEY", "")
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODELS = [m for m in dict.fromkeys([os.environ.get("GEMINI_MODEL", ""), "gemini-flash-lite-latest", "gemini-flash-latest"]) if m]
+GEMINI_MODELS = [m for m in dict.fromkeys([os.environ.get("GEMINI_MODEL", ""), "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]) if m]
 DEEPL_LIMIT_RATIO = 0.9
 GEMINI_GAP = 4.5               # 무료 티어 분당 요청 한도 보호 (초)
 
