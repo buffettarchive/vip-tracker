@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T10:55+09:00",
+  "updated_at": "2026-12-24T11:30+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261224000111",
+  "last_seen": "20261224000130",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -93,6 +93,23 @@
     "20261224000111"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261224000130",
+      "rcept_dt": "2026-12-24",
+      "corp_name": "에스켐",
+      "stock_code": "475660",
+      "market": "KOSDAQ",
+      "corp_code": "01383779",
+      "repror": "최각규",
+      "ofcps": "이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "1,876",
+      "total_cnt": "2,896",
+      "irds_rate": "0.03",
+      "hold_rate": "0.04",
+      "method": "장내매수"
+    },
     {
       "rcept_no": "20261224000107",
       "rcept_dt": "2026-12-24",
