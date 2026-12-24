@@ -843,7 +843,7 @@ def tidy_company(eng):
 
 
 def en_name(cached, dart):
-    """사이트 사전 이름이 우선. 단 DART 영문명과 겹치는 단어가 하나도 없으면 상호 변경으로 보고 DART 이름
+    """dart는 고유번호 목록(corps.json, 매일 갱신)의 영문명. 기업개황 캐시(company.json)는 상호 변경이 늦게 반영됨. 사이트 사전 이름이 우선. 단 DART 영문명과 겹치는 단어가 하나도 없으면 상호 변경으로 보고 DART 이름
     (온길 넥스트가 옛 이름 Joyworks&, DK센텔리안이 DongKookPharmaceutical로 남아 있던 문제)"""
     if not cached or not dart:
         return cached or dart
@@ -1155,7 +1155,7 @@ def main():
         dps = (divs.get(c) or {}).get("dps")
         sg = sig.get(c, {})
         row = {
-            "t": v["stock"], "name": en_name(EN.get(c), tidy_company(ifo.get("en") or v["en"])) or v["ko"], "ko": v["ko"], "x": "KOSPI" if ifo["cls"] == "Y" else "KOSDAQ",
+            "t": v["stock"], "name": en_name(EN.get(c), tidy_company(v.get("en") or ifo.get("en"))) or v["ko"], "ko": v["ko"], "x": "KOSPI" if ifo["cls"] == "Y" else "KOSDAQ",
             "sec": sec, "ind": ind, "indk": indk, "mcap": mcap, "mcap_usd": mcap / fx if (mcap and fx) else None,
             "price": price, "chg": tc.get("chg"), "vol": tc.get("vol"), "avgvol": tc.get("avgvol"), "relvol": tc.get("relvol"),
             "pe": ratio(mcap, ni) if (ni and ni > 0) else None, "ps": ratio(mcap, sales) if (sales and sales > 0) else None,
