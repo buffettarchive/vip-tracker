@@ -1,0 +1,86 @@
+{
+ "tagline": {
+  "en": "Maker of semiconductor lead frames and package substrates for back-end chip packaging",
+  "ko": "반도체 후공정용 리드프레임과 Package Substrate를 생산하는 업체"
+ },
+ "overview": {
+  "en": [
+   "Haesung DS produces Substrates, the structural packaging materials used to assemble semiconductor chips. Substrates are split by raw material into lead frames and Package Substrates. Lead frames are further divided by pattern forming method into SLF (stamped) and ELF (etched). The company reports a single business segment, semiconductor Substrates, and is classified under C26 (manufacture of electronic components, computers, and communication equipment) under the Korean Standard Industrial Classification.",
+   "For FY2025 on a consolidated basis, the company reported revenue of about KRW 653.4bn (KRW 653,397mn) and operating profit of about KRW 46.5bn. Lead frames accounted for 75.61% of FY2025 revenue and Package Substrates for 24.39%. Export revenue was KRW 634,665mn in FY2025, with domestic sales of KRW 18,732mn. Customers are chip makers (IDMs) and outsourced assembly and test providers (OSATs), most of which have plants in China and Southeast Asia, which is why the company describes most of its revenue as exports. Orders are generally placed with 1 to 2 months lead time, and the source states there were no long-term supply contracts as of the report date.",
+   "The company states that it leads the global lead frame market, citing its quality reliability and its proprietary PPF plating technology, and that it continues to grow in automotive semiconductor lead frames, a segment with strict quality requirements. The source does not give a market share or rank figure for this claim. The company also develops graphene (CVD and flake), but the source shows no graphene revenue for FY2025 and only KRW 27mn in FY2024."
+  ],
+  "ko": [
+   "해성디에스는 반도체 패키징에 쓰이는 구조재료인 반도체 Substrate를 생산하는 후공정 업체이다. Substrate는 원재료에 따라 리드프레임과 Package Substrate로 나뉜다. 리드프레임은 패턴 성형 방식에 따라 SLF와 ELF로 구분된다. 회사는 반도체 Substrate 단일 사업부문을 영위하며, 한국산업표준분류상 C26 코드인 전자부품, 컴퓨터, 영상, 음향 및 통신장비 제조업으로 분류된다.",
+   "2025년 연결재무제표 기준 매출은 약 6,534억원, 영업이익은 약 465억원을 기록했다. 2025년 매출 구성은 리드프레임 75.61%, Package Substrate 24.39%였다. 2025년 수출 매출은 634,665백만원, 내수 매출은 18,732백만원이었다. 주요 고객은 종합반도체업체(IDM)와 조립외주업체(OSAT)이며, 이들 대부분이 중국과 동남아시아에 생산공장을 두고 있어 매출의 대부분이 수출이다. 고객 주문은 통상 1~2개월 내 납품하는 형식으로 수주하며, 공시서류작성기준일 현재 장기공급 계약에 따른 수주현황은 없다.",
+   "회사는 높은 품질 신뢰성과 독자적인 PPF 도금 기술을 바탕으로 세계 리드프레임 시장을 선도하고 있다고 밝혔다. 자동차용 반도체 리드프레임 부문에서도 지속적인 성장을 이어가고 있다고 설명했다. 다만 원문에는 시장점유율이나 순위에 관한 수치가 제시되어 있지 않다. 그래핀은 CVD와 Flake 방식으로 개발 중이며, 2025년 그래핀 매출은 발생하지 않았고 2024년 매출은 27백만원이었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (consolidated)",
+   "ko": "2025년 매출 (연결재무제표 기준)"
+  },
+  "items": [
+   {
+    "en": "Lead frames",
+    "ko": "리드프레임",
+    "pct": 75.61
+   },
+   {
+    "en": "Package Substrate",
+    "ko": "Package Substrate",
+    "pct": 24.39
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Lead frame, SLF (stamped): semiconductor packaging material for TR, IC, QFP and LOC packages, used in automotive and mobile devices",
+   "ko": "리드프레임 SLF(스탬핑 방식): TR, IC, QFP, LOC 패키지에 쓰이는 반도체 패키징 재료로 자동차용 및 모바일 기기 등에 사용"
+  },
+  {
+   "en": "Lead frame, ELF (etched): semiconductor packaging material for IC, QFP, QFN, LED and Rt-QFN packages",
+   "ko": "리드프레임 ELF(에칭 방식): IC, QFP, QFN, LED, Rt-QFN 등에 쓰이는 반도체 패키징 재료"
+  },
+  {
+   "en": "Package Substrate: memory semiconductor packaging material for FBGA, FC-FBGA and COB packages, used in PCs, servers and mobile devices",
+   "ko": "Package Substrate: FBGA, FC-FBGA, COB 등에 쓰이는 메모리 반도체 패키징 재료로 PC, 서버, 모바일 등에 사용"
+  },
+  {
+   "en": "Graphene (CVD and flake): under development, with applications described for sensors, EMI shielding, moisture barrier films and battery electrode materials. No FY2025 revenue",
+   "ko": "그래핀(CVD 및 Flake): 개발 진행 중이며 센서, 전자파 차폐, 수분 투과방지 필름, 배터리 전극 소재 등 응용처가 제시되었다. 2025년 매출은 없음"
+  }
+ ],
+ "customers": {
+  "en": "Lead frame customers include the IDMs Infineon, ST Micro and NXP, and the OSATs ASE, Amkor, SPIL, JCET and UTAC. Package Substrate customers include Samsung Electronics and SK hynix, which have plants in Korea and China. The company omits the share of each customer in total revenue, citing competitive sensitivity.",
+  "ko": "리드프레임의 주요 매출처는 Infineon, ST Micro, NXP 등 종합반도체업체(IDM)와 ASE, Amkor, SPIL, JCET, UTAC 등 조립외주업체(OSAT)이다. Package Substrate의 주요 매출처는 삼성전자와 SK하이닉스이다. 회사는 매출처별 비중을 경쟁적 지위를 위협할 수 있다는 이유로 공개하지 않았다."
+ },
+ "competition": {
+  "en": "The company states it leads the global lead frame market, based on its quality reliability and proprietary PPF plating technology. The source gives no market share or rank figure, and no competitors are named.",
+  "ko": "회사는 높은 품질 신뢰성과 독자적인 PPF 도금 기술을 근거로 세계 리드프레임 시장을 선도하고 있다고 밝혔다. 원문에는 시장점유율이나 순위 수치와 경쟁사명이 제시되어 있지 않다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Demand depends on the sales conditions of the IDM and OSAT customers that buy from the company, and on the electronics market cycle. The source notes that demand volatility has recently decreased as chip use across devices has diversified.",
+   "ko": "수요가 주요 고객인 IDM과 OSAT의 영업현황과 전자제품 시장의 경기 흐름에 민감하다. 원문은 반도체 사용기기가 다변화되면서 최근 수요변동성이 축소되고 있다고 설명했다."
+  },
+  {
+   "en": "Most revenue is export, so the company is exposed to foreign exchange risk. It manages this through local currency trading, matching receipts and payments in the same currency, and a dedicated FX risk team.",
+   "ko": "매출 대부분이 수출이어서 외환리스크에 노출되어 있다. 회사는 현지통화 거래, 입금과 지출 통화 일치, 전담 인원을 통해 이를 관리하고 있다고 밝혔다."
+  },
+  {
+   "en": "Raw material price fluctuations affect results. The company links its selling prices to raw material prices, and the source notes that Substrate prices vary sharply by product and track the LME price of the underlying metal.",
+   "ko": "원소재 시세 변동이 실적에 영향을 준다. 회사는 제품 판매가격에 원소재 시세를 연동하는 방식으로 대응하고 있다고 밝혔으며, 원문은 Substrate 판매가격이 제품별로 크게 다르고 LME 원자재 가격 변동에 따라 달라진다고 설명했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001527",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

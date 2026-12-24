@@ -1,0 +1,49 @@
+{
+ "tagline": {
+  "en": "SPAC that plans to merge with an unlisted company and list the merged entity on KOSDAQ",
+  "ko": "비상장 기업과 합병해 코스닥 상장을 추진하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Mirae Asset Vision Special Purpose Acquisition 5 Company is a special purpose acquisition company (SPAC) formed to merge with an unlisted company. The source describes its purpose as finding unlisted companies with core technology and global competitiveness and merging with them. The source does not describe any products, services or sales of the company itself. As of the report date, the company was not negotiating with any merger target.",
+   "In a merger, the target's shareholders receive the company's common shares according to the merger ratio, with the merger value calculated under the Financial Investment Services and Capital Markets Act rules. The public offering proceeds are deposited with Korea Securities Finance at 100% of the offering amount. The source states that part of the KRW 2.5bn invested by public investors may be used for merger costs, and that these costs are not expected to affect the escrowed funds.",
+   "The articles list 15 industry groups, including renewable energy, biopharma and medical devices, IT and semiconductors, and automotive parts, as focus areas for mid-sized and small companies with growth potential. The company states it has not fixed a target industry. If the merger registration is not completed within 36 months from the first share payment date, the company dissolves and returns escrowed funds to investors."
+  ],
+  "ko": [
+   "미래에셋비전스팩5호는 비상장 기업과의 합병을 목적으로 설립된 기업인수목적회사(SPAC)이다. 원천기술력을 갖추고 글로벌 경쟁력이 있는 비상장 법인을 발굴해 합병함으로써 성장을 지원하고 주주가치를 높이는 것을 목적으로 한다. 원문에는 회사 자체의 제품, 서비스 또는 매출에 관한 내용이 기재되어 있지 않다. 보고서 제출일 현재 합병대상회사를 선정하기 위한 협의는 진행하고 있지 않은 것으로 기재되어 있다.",
+   "합병 시 합병대상법인의 주주에게는 법규에서 정한 합병가액과 합병비율에 따라 회사의 보통주가 교부된다. 공모금액의 100%는 한국증권금융에 예치되어 있다. 원문에 따르면 공모 투자자의 투자금 25억원 중 일부가 합병 관련 비용으로 사용될 수 있으며, 이는 예치자금에 영향을 미치지 않을 것으로 설명되어 있다.",
+   "정관에는 신재생에너지, 바이오제약, 의료기기, IT 및 반도체, 자동차 부품 제조 등 15개 산업군이 성장성 높은 중소, 중견기업의 합병 중점 산업군으로 규정되어 있다. 다만 회사는 합병대상의 업종을 특정하지 않았다고 밝혔다. 최초 주권 주금납입일부터 36개월 이내에 합병등기를 완료하지 못하면 회사는 해산하고 예치자금 등을 투자자에게 지급한다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger registration is not completed within 36 months from the first share payment date, the company must dissolve and return escrowed funds to investors.",
+   "ko": "최초 주권 주금납입일부터 36개월 이내에 합병등기를 완료하지 못하면 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "If no preliminary listing review application for the merger is filed at least 6 months before the term expires, or the required merger filing is not made, the company is designated as a managed issue stock. If the reason is not resolved within 1 month of that designation, the listing is abolished.",
+   "ko": "존속기한 만료 6개월 이전까지 합병을 위한 상장예비심사를 신청하지 않거나 합병결의에 따른 신고를 하지 않으면 관리종목으로 지정되며, 지정 후 1개월 이내에 사유가 해소되지 않으면 상장이 폐지된다."
+  },
+  {
+   "en": "The merger requires approval by a special resolution at a shareholders meeting, meaning at least two-thirds of the votes of shareholders present, and that approval must represent at least one-third of total issued shares.",
+   "ko": "합병에는 주주총회 특별결의가 필요하며, 출석 주주 의결권의 3분의 2 이상과 발행주식총수의 3분의 1 이상의 승인이 요구된다."
+  }
+ ],
+ "governance": {
+  "en": "The source states that founding shareholders and pre-offering shareholders agreed to abstain from voting on the merger or to delegate their votes to Korea Securities Depository in proportion to other shareholders' votes, and that they cannot exercise appraisal rights on any shares they hold. If the company dissolves, escrowed funds are paid to investors in proportion to their holdings, with pre-offering shares excluded from that payment.",
+  "ko": "원문에 따르면 발기주주와 공모전 주주는 합병 승인 안건에 대해 의결권을 행사하지 않거나 한국예탁결제원에 의결권을 위임해 다른 주주의 의결 내용에 영향을 미치지 않도록 행사하기로 약정했으며, 보유 주식에 대해 주식매수청구권을 행사할 수 없다. 회사가 해산하는 경우 예치자금 등은 보유 비율에 따라 투자자에게 지급되며, 공모 이전에 취득한 주식은 지급 대상에서 제외된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260316000061",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

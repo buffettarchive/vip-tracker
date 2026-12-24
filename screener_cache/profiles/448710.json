@@ -1,0 +1,155 @@
+{
+ "tagline": {
+  "en": "Designs single board computers and defense embedded systems sold to Korean defense primes",
+  "ko": "국내 방산업체에 싱글보드컴퓨터와 방산용 임베디드 시스템을 공급하는 업체"
+ },
+ "overview": {
+  "en": [
+   "The company designs and makes single board computers (SBC) and embedded computer systems for weapon systems. Embedded systems are computers built into electromechanical equipment and must run reliably in harsh conditions such as extreme temperatures, humidity, shock and electromagnetic interference. The company was founded in May 1999 to localize imported SBCs used in Korean weapon systems. It has developed about 50 types of SBC, which the source says have been applied to the K2 tank, Cheongung, KF21 and Jangbogo submarine.",
+   "The company earns revenue by selling SBCs, military display units, weapon system onboard computer units, weapon system integration systems, and engineering services to domestic defense prime contractors. The source says all company revenue is domestic. Its main customers named in the source are LIG Nex1, Hyundai Rotem, Hanwha Systems and Korea Aerospace Industries. Its products are also spun off into civilian areas such as railway signaling, HVDC control and energy storage system controllers. Based on the source's breakdown for the first nine months of 2023, SBCs accounted for the largest share of revenue at 26.9 percent, followed by military display units at 25.7 percent.",
+   "The source expects the order backlog of its main customers to keep growing as Korean weapon systems such as Cheongung II, K2 tank and FA-50 expand exports to the Middle East and Europe. It says defense exports carry higher profitability than domestic sales for defense makers. The company's operating margin rose from 6.7 percent in 2022 to 17.2 percent in 2023, which the source attributes to a higher share of high margin revenue from the third quarter of 2023 onward. The source does not state the company's market share."
+  ],
+  "ko": [
+   "코츠테크놀로지는 싱글보드컴퓨터(SBC)와 무기체계용 임베디드 컴퓨터 시스템을 개발하고 제조한다. 임베디드 시스템은 전자 기계 제품 안에 탑재되는 컴퓨터 시스템으로, 극고온, 극저온, 고습도 등 열악한 환경에서도 안정적으로 작동해야 한다. 회사는 국내 무기체계에 쓰이던 외산 SBC를 국산화하기 위해 1999년 5월에 설립되었다. 약 50여 종의 SBC를 개발했으며, K2 전차, 천궁, KF21, 장보고 잠수함 등에 적용되었다고 보고서는 밝히고 있다.",
+   "회사는 SBC, 군용전시기, 무기체계탑재용 컴퓨터장치, 무기체계 시스템, 용역 등을 국내 주요 방산 무기체계 업체에 판매해 수익을 낸다. 보고서에 따르면 전사 매출은 모두 내수에서 발생한다. 보고서가 언급한 주요 고객사는 LIG넥스원, 현대로템, 한화시스템, 한국항공우주이다. 방산 기술을 바탕으로 철도 신호, 초고압 직류송전 제어, 에너지저장장치 제어 등 민수 분야로도 사업을 넓히고 있다. 2023년 3분기 누적 기준 매출 비중은 SBC가 26.9%로 가장 크고, 군용전시기가 25.7%로 그 뒤를 잇는다.",
+   "보고서는 천궁Ⅱ, K2 전차, FA-50 등 국산 무기체계의 중동 및 유럽 수출이 확대되면서 주력 고객사의 수주잔고가 계속 늘어날 것으로 전망한다. 무기체계 해외 수출은 내수보다 수익성이 높아 방산업체 이익 개선에 기여한다고 보고서는 설명한다. 회사의 영업이익률은 2022년 6.7%에서 2023년 17.2%로 상승했으며, 보고서는 2023년 3분기 이후 고마진 매출 비중이 늘어난 데 따른 것으로 본다. 보고서는 회사의 시장점유율은 제시하지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue share, first nine months of 2023 (3Q23 cumulative)",
+   "ko": "2023년 3분기 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Single board computers (SBC)",
+    "ko": "싱글보드컴퓨터(SBC)",
+    "pct": 26.9
+   },
+   {
+    "en": "Military display units",
+    "ko": "군용전시기",
+    "pct": 25.7
+   },
+   {
+    "en": "Weapon system onboard computer units",
+    "ko": "무기체계탑재용 컴퓨터장치",
+    "pct": 17.0
+   },
+   {
+    "en": "Weapon system integration systems",
+    "ko": "무기체계 시스템",
+    "pct": 8.2
+   },
+   {
+    "en": "Civilian business",
+    "ko": "민간사업",
+    "pct": 1.6
+   },
+   {
+    "en": "Service revenue",
+    "ko": "용역매출",
+    "pct": 12.1
+   },
+   {
+    "en": "Other revenue",
+    "ko": "기타매출",
+    "pct": 8.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Single board computers: compact, low power defense computers combining processors, memory and I/O on one circuit board, designed for harsh environments and used in K2 tank, Cheongung, KF21 and Jangbogo submarine systems",
+   "ko": "싱글보드컴퓨터: 프로세서, 메모리, 입출력 기능을 하나의 회로기판에 구성한 소형 저전력 방산용 컴퓨터로, K2 전차, 천궁, KF21, 장보고 잠수함 등에 적용된다"
+  },
+  {
+   "en": "Military display units: devices that show battlefield and system information for command and control, fire control, naval combat systems and artillery, used in K2 tank since its initial mass production in 2010",
+   "ko": "군용전시기: 작전 통제, 사격통제, 함정 전투체계, 포병 지휘통제 등에서 전장 상황과 시스템 정보를 표시하는 장치로, 2010년 K2 전차 초도 양산에 도입되었다"
+  },
+  {
+   "en": "Weapon system onboard computer units: complete computer units that perform fire control, operation control, turret drive control and communication control, such as an integrated vehicle control computer for K2 tank",
+   "ko": "무기체계탑재용 컴퓨터장치: 사격통제, 운용통제, 포탑구동제어, 통신제어 등을 수행하는 완제품 컴퓨터로, K2 전차용 통합형차량제어컴퓨터 등이 있다"
+  },
+  {
+   "en": "Weapon system integration systems: equipment that integrates and controls power, communication and digital or analog signals among weapon system components, such as a system control unit for military satellite communications",
+   "ko": "무기체계 시스템: 무기체계를 구성하는 장비 간 전원, 통신신호, 디지털 및 아날로그 신호를 통합 제어하는 장비로, 군위성통신체계의 시스템 제어 장치 등이 있다"
+  },
+  {
+   "en": "Civilian spin-off products: railway signaling interlocking devices, HVDC control systems, KEPCO AMI gateway, energy storage system controllers and collaborative robot development, as described in the source",
+   "ko": "민수 전환 제품: 철도 신호 전자연동장치, 초고압 직류송전 제어기, 한전 AMI Gateway, ESS 제어장치, 협동로봇 연구개발 등으로 보고서에 소개되었다"
+  }
+ ],
+ "customers": {
+  "en": "Main customers named in the source are LIG Nex1, Hyundai Rotem, Hanwha Systems and Korea Aerospace Industries, all domestic defense weapon system developers. The source states all company revenue is generated domestically.",
+  "ko": "보고서가 밝힌 주요 고객사는 LIG넥스원, 현대로템, 한화시스템, 한국항공우주이며, 모두 국내 주요 무기체계 개발업체이다. 보고서에 따르면 전사 매출은 모두 내수에서 발생한다."
+ },
+ "competition": {
+  "en": "The source does not state the company's market share or industry rank. It names Curtiss-Wright (US), Mercury Systems (US) and Abaco Systems (unlisted) as global SBC specialists. The source says these competitors serve large global defense makers such as Lockheed Martin, Boeing and Raytheon Technologies.",
+  "ko": "보고서는 회사의 시장점유율이나 업계 순위를 제시하지 않았다. 글로벌 SBC 전문업체로 Curtiss-Wright(미국), Mercury Systems(미국), Abaco Systems(비상장)를 언급했으며, 이들은 Lockheed Martin, Boeing, Raytheon Technologies 등 글로벌 대형 방산업체를 고객으로 둔다고 보고서는 설명한다."
+ },
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Founded in May 1999 to localize imported single board computers used in Korean weapon systems",
+   "ko": "외산 싱글보드컴퓨터의 국산화를 목적으로 1999년 5월 설립되었다"
+  },
+  {
+   "year": "2003",
+   "en": "Took part in the Korean K2 tank development program, developing SBCs and military display units",
+   "ko": "한국군 K2 전차 개발 사업에 참여해 싱글보드컴퓨터와 군용전시기를 개발했다"
+  },
+  {
+   "year": "2010",
+   "en": "Supplied weapon system onboard computer units for the Jangbogo submarine and guided weapons program",
+   "ko": "장보고 잠수함 및 유도무기 사업에 무기체계탑재용 컴퓨터장치를 공급했다"
+  },
+  {
+   "year": "2021",
+   "en": "Selected as lead developer for localizing the onboard computer unit for the Cheonma guided weapon, with development targeted for completion by the end of 2024 according to the source",
+   "ko": "유도무기사업(천마)의 무기체계탑재용 컴퓨터장치 국산화 개발 과제 주관사로 선정되었으며, 보고서는 2024년 말 개발 완료를 목표로 한다고 밝혔다"
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ in August 2023 at KRW 13,000 per share, above the top of the indicative range, with a subscription competition ratio of 1,837 to 1",
+   "ko": "2023년 8월 코스닥에 상장했으며, 공모가는 희망밴드 상단을 넘는 13,000원으로 확정되었고 수요예측 경쟁률은 1,837:1이었다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report estimates 2024 revenue at KRW 65.6bn (YoY +27.6 percent) and operating profit at KRW 11.4bn (YoY +29.2 percent), citing stable growth based on the order backlog.",
+   "ko": "보고서는 2024년 매출액을 656억원(YoY +27.6%), 영업이익을 114억원(YoY +29.2%)으로 추정했으며, 수주잔고에 기반한 안정적 성장을 전망했다."
+  },
+  {
+   "en": "As of the third quarter of 2023, the source says at least KRW 57.4bn of the order backlog is expected to be recognized as 2024 revenue.",
+   "ko": "보고서는 2023년 3분기 기준으로 2024년에 매출로 인식될 수주잔고가 최소 574억원 확보되었다고 밝혔다."
+  },
+  {
+   "en": "The report says operating margin rose from 6.7 percent in 2022 to 17.2 percent in 2023, as the share of high margin revenue grew from the third quarter of 2023.",
+   "ko": "보고서는 고마진 매출 비중 확대에 힘입어 영업이익률이 2022년 6.7%에서 2023년 17.2%로 상승했다고 설명했다."
+  },
+  {
+   "en": "The report notes that an amendment to the Export-Import Bank Act, which would expand financial support capacity for large defense exports, passed a National Assembly subcommittee, which it views positively for defense sector sentiment.",
+   "ko": "보고서는 대규모 방산 수출에 대한 금융 지원 여력을 늘리는 수은법 개정안이 국회 소위를 통과한 점을 방산 업종 투자심리에 긍정적으로 평가했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source notes that Korean defense exports fell 24 percent in 2023 because the delivery of the second Poland contract, worth about KRW 30tn, was delayed. The source expects the contract to resume in the first half of 2024.",
+   "ko": "보고서에 따르면 폴란드 2차 계약(약 30조원 규모) 이행이 지연되면서 2023년 한국 방산 수출금액은 전년 대비 24% 감소했다. 보고서는 2024년 상반기 중 해당 계약이 재개될 것으로 예상했다."
+  }
+ ],
+ "governance": {
+  "en": "As of the end of the third quarter of 2023, the source identifies CEO Cho Ji-won as the largest shareholder with a 25.64 percent stake. Related parties hold 48.4 percent in total. TS2018-12 M&A Investment Partnership held 14.60 percent and executive Hwang Byeong-chang held 10.96 percent. As of 19 January 2024, the partnership's stake was 8.88 percent. The cover page lists Cho Ji-won and 10 others at 34.05 percent. The report's valuation table shows a dividend yield of 0.0 for 2023F and 2024F.",
+  "ko": "보고서는 2023년 3분기 말 기준 최대주주를 조지원 대표이사(지분율 25.64%)로 기재했다. 최대주주 및 특수관계인 지분율은 합계 48.4%이다. 티에스2018-12M&A투자조합이 14.60%, 황병창 임원이 10.96%를 보유했다. 2024년 1월 19일 기준 투자조합의 지분율은 8.88%이다. 표지에는 조지원 외 10인 지분율이 34.05%로 표시되어 있다. 보고서의 밸류에이션 표에서 2023F와 2024F 배당수익률은 모두 0.0%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "71988",
+  "date": "2024-02-27",
+  "title": "K-방산 수출 확대 및 방산 SW 국산화 수혜주",
+  "page": "https://m.stock.naver.com/research/company/71988"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

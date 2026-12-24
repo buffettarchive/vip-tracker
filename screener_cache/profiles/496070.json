@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC with no operating business, formed to merge with a target company",
+  "ko": "운영 사업이 없는 코스닥 상장 기업인수목적회사로 합병 대상 회사를 찾는 중이다"
+ },
+ "overview": {
+  "en": [
+   "Shinhan 16th Special Purpose Acquisition Company was established on 15 October 2024. Under the Capital Markets Act, its listed shares on the KOSDAQ market are meant to be followed by a merger with another company. The company's stated sole business purpose is this merger, and it runs no other business.",
+   "The company has no products, customers or sales to report. Its value depends on completing a merger. Under the merger terms described in the report, shareholders of the target company would receive the company's common shares in exchange for their shares, at a merger value and ratio set under law. The merger must be a pure merger, and the company cannot merge with a target through a simplified or small-scale merger or a new-entity merger.",
+   "As of the report, no specific merger target or merger schedule had been confirmed. The company said it is looking for targets in sectors listed in its articles, including electronics and communications, software and services, bio pharmaceuticals and medical devices, secondary batteries, games and entertainment, mobile, renewable energy, auto parts, and new materials and nano convergence. Its articles do not limit targets by industry or region, and it may also pursue companies outside these sectors."
+  ],
+  "ko": [
+   "신한제16호스팩은 2024년 10월 15일 설립되었다. 자본시장과 금융투자업에 관한 법률에 따라 주권을 코스닥시장에 상장한 뒤 다른 회사와 합병하는 것을 유일한 사업목적으로 하며, 그 외 별도의 사업은 영위하지 않는다.",
+   "제품, 고객, 매출은 보고되지 않았다. 가치는 합병 완료에 달려 있다. 보고서에 따르면 합병 대상 법인의 주주는 법규에서 정한 합병가액과 합병비율에 따라 보유 주식을 당사 보통주와 교환하게 된다. 합병은 순수 합병 방식으로만 가능하며, 간이합병이나 소규모 합병, 신설합병 방식은 허용되지 않는다.",
+   "보고서 작성 시점 기준으로 구체적인 합병 대상과 합병 일정은 확정되지 않았다. 당사는 정관에 열거된 전자/통신, 소프트웨어/서비스, 바이오제약, 의료기기, 2차전지, 게임/엔터테인먼트, 모바일, 신재생에너지, 자동차 부품, 신소재, 나노융합 등의 산업을 중심으로 대상을 찾고 있다고 밝혔다. 정관상 업종과 지역을 한정하지는 않으며, 중점 산업군 밖의 우량 회사와도 합병할 수 있다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Established on 15 October 2024 as a special purpose acquisition company.",
+   "ko": "2024년 10월 15일 기업인수목적회사로 설립되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "As of the report, no specific merger target or merger schedule had been confirmed.",
+   "ko": "보고서 작성 시점 기준으로 구체적인 합병 대상과 합병 일정은 확정되지 않았다."
+  },
+  {
+   "en": "If the merger is not registered within 36 months of the payment date for the IPO shares, the company will be dissolved and the escrowed funds returned to investors under its articles.",
+   "ko": "최초 모집 주권의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 정관에 따라 회사가 해산되고 예치자금이 투자자에게 지급된다."
+  },
+  {
+   "en": "If the shares are delisted before the merger registration is completed, dissolution proceedings will begin under the articles.",
+   "ko": "합병등기 완료 전에 주권이 상장폐지되면 정관에 따라 해산 절차가 진행된다."
+  }
+ ],
+ "governance": {
+  "en": "Under the articles, if the company dissolves, the escrowed funds, including interest or dividends, are paid to shareholders in proportion to their holdings. Public shareholders receive priority in any residual distribution up to the issue price of the IPO shares. Under the shareholders agreement, founding shareholders must not exercise voting rights on the merger approval, and they cannot exercise appraisal rights, including on shares acquired after the company's formation. The company plans to deposit 100% of the offering amount with KB Kookmin Bank.",
+  "ko": "정관에 따르면 해산 시 이자나 배당금을 포함한 예치자금은 보유 비율에 따라 주주에게 지급된다. 잔여재산은 공모주식 발행가액까지 공모주주에게 우선 분배된다. 주주등간 계약에 따라 발기주주는 합병승인 안건에 의결권을 행사할 수 없으며, 설립 후 취득한 주식을 포함하여 주식매수청구권도 행사할 수 없다. 당사는 공모금액의 100%를 KB국민은행에 예치할 계획이다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311004395",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

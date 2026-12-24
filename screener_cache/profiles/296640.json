@@ -1,0 +1,118 @@
+{
+ "tagline": {
+  "en": "Low-code software for business rules, insurance claims and product management in Korea",
+  "ko": "비즈니스 룰, 보험금 청구, 상품 관리를 위한 로우코드 소프트웨어"
+ },
+ "overview": {
+  "en": [
+   "Innorules (KOSDAQ 296640) develops low-code digital transformation software that reduces the need for programming, so that business staff without IT training can define and change business rules. Founded in 2007, it was first used by insurers, and its clients now also include manufacturing, public, distribution, service, healthcare and education companies. The company listed on KOSDAQ in the second half of 2022.",
+   "The company earns software license revenue when it sells products such as InnoRules and InnoProduct. Licenses are either general (perpetual, with a technical fee paid separately) or subscription (periodic fees, with no separate technical fee). It also earns SW professional services revenue from customization, consulting, and solution build and operation work, and SW technical fee revenue billed annually at the rate set at license sale. The source states that InnoRules and InnoProduct made up 93.1% of revenue in 2021 and 93.5% in 1H22.",
+   "According to the source, the Korean low-code and no-code market is still at an early stage, and the listed company and the private Korea Xpert (2022 revenue KRW 11.5bn) together are estimated at only a few hundred hundred-million won in annual revenue. The source regards IBM as the company's practical competitor in Korea. Gartner estimates the global low-code and no-code market at USD 26.9bn in 2023, up 19.6% from 2022."
+  ],
+  "ko": [
+   "이노룰스(코스닥 296640)는 프로그램 코딩을 최소화해 IT 교육을 받지 않은 실무자도 업무 규칙을 정의하고 변경할 수 있게 하는 로우코드 디지털 전환 소프트웨어를 개발한다. 2007년 설립 당시 보험사를 주요 고객으로 시작했으며, 현재는 제조, 공공, 유통, 서비스, 헬스케어, 교육 등으로 고객사 범위가 넓어졌다. 2022년 하반기에 코스닥에 상장했다.",
+   "회사는 InnoRules, InnoProduct 등 제품을 판매할 때 소프트웨어 라이선스 매출을 인식한다. 라이선스는 일반 라이선스(약정된 Core 범위 내 사용, 기술료 별도 지급)와 서브스크립션 라이선스(기간별 요금 지불, 기술료 별도 없음)로 나뉜다. 구축 과정의 컨설팅, 솔루션 구축 및 운영 용역은 SW 프로페셔널 서비스 매출로, 제품 판매 후 연 요율로 청구되는 기술료는 SW 기술료 매출로 인식된다. 자료에 따르면 InnoRules와 InnoProduct는 2021년 매출의 93.1%, 2022년 반기 매출의 93.5%를 차지했다.",
+   "자료에 따르면 한국의 로우코드 및 노코드 시장은 아직 초기 단계이며, 상장사와 비상장사 코리아엑스퍼트(2022년 매출 KRW 11.5bn)의 연간 매출을 합쳐도 수백억 원 수준으로 추정된다. 자료는 한국 시장에서 이노룰스의 사실상 경쟁사로 IBM을 꼽았다. 가트너는 2023년 글로벌 로우코드 및 노코드 시장 규모를 269억 달러로 전망했으며, 이는 2022년보다 19.6% 증가한 수치이다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "InnoRules: low-code business rule engine that lets non-IT staff manage rules such as insurance benefit calculation and review without programming",
+   "ko": "InnoRules: 프로그래밍 없이 보험금 계산, 심사 등 업무 규칙을 관리하는 로우코드 업무 규칙 엔진"
+  },
+  {
+   "en": "InnoProduct: rule-based automation of product information for financial services (insurance, securities, banking) and travel and leisure products, using a reusable parts pool",
+   "ko": "InnoProduct: 금융 서비스(보험, 증권, 은행)와 여행, 레저 상품의 정보를 부품 풀 기반으로 자동화하는 시스템"
+  },
+  {
+   "en": "InnoClaim: automation of insurance claim payment that digitizes policy terms, finds the applicable contract and calculates the payout",
+   "ko": "InnoClaim: 약관 정보를 디지털화해 가입 계약을 찾고 보험금을 자동 계산, 지급하는 보험금 지급 자동화 시스템"
+  },
+  {
+   "en": "InnoPLM: workflow-based product lifecycle management from product planning to sales analysis, linked with InnoProduct",
+   "ko": "InnoPLM: 상품 기획부터 판매 분석까지 워크플로 기반으로 관리하며 InnoProduct와 연동되는 상품 생명주기 관리 시스템"
+  },
+  {
+   "en": "InnoMUS: insurance-specific disease underwriting automation that digitizes disease review criteria to speed up and standardize policy screening",
+   "ko": "InnoMUS: 질병 심사 기준을 디지털화해 보험 계약 심사를 자동화하는 보험업 특화 질병 심사 시스템"
+  }
+ ],
+ "customers": {
+  "en": "Insurers were the original customers. The company has since added manufacturing, public, distribution, service, healthcare and education clients. Named examples in the source are Daegyo, whose ERP system the company first built to pay teacher allowances and fees, and SOMPO JAPAN, Japan's largest non-life insurer, which adopted InnoRules and InnoProduct for its next-generation system opened in March 2021. In July 2023 the company signed an MOU with KCNET, a customs logistics IT firm, to jointly pursue a digital transformation based customs electronic system platform project.",
+  "ko": "창업 당시 주요 고객은 보험사였으며, 이후 제조, 공공, 유통, 서비스, 헬스케어, 교육 등으로 고객사가 확대되었다. 자료에 명시된 고객사는 첫 프로젝트를 수행한 대교와 일본 최대 손해보험회사 손보재팬(SOMPO JAPAN)이다. 손보재팬은 이노룰스와 이노프로덕트를 도입해 2021년 3월 차세대 시스템을 오픈했다. 2023년 7월에는 관세청 통관, 물류 전문 IT 기업 케이씨넷과 DX 기반 관세 전자시스템 선진화 플랫폼 사업을 공동 추진하는 MOU를 체결했다."
+ },
+ "competition": {
+  "en": "The source does not give a market share for the company. It states that in Korea the company's practical competitor is IBM, and that the private Korea Xpert, which has a partnership with FICO, is the other notable low-code player, with combined revenue still in the hundreds of hundred-million won. The source describes the Korean low-code and no-code market as early stage. Samsung SDS is named only as a leading RPA supplier in Korea, which the source treats as a separate market from the company's LCAP segment.",
+  "ko": "자료에는 회사의 시장 점유율이 제시되지 않았다. 자료는 한국에서 이노룰스의 사실상 경쟁사로 IBM을 꼽았으며, FICO와 우호적 관계를 맺은 비상장사 코리아엑스퍼트를 함께 언급했다. 두 회사의 연간 매출을 합산해도 수백억 원 수준으로 추정된다고 밝혔다. 삼성SDS는 한국 RPA 시장의 대표 공급사로만 언급되었으며, 자료는 RPA를 이노룰스가 속한 LCAP 시장과 구분된 시장으로 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2007",
+   "en": "Founded and launched InnoRules, initially targeting insurers with BRMS technology",
+   "ko": "설립되어 보험사를 주요 고객으로 BRMS 기술 기반 InnoRules를 출시함"
+  },
+  {
+   "year": "2016",
+   "en": "Won a competitive bid at SOMPO JAPAN for digital transformation software, and launched InnoPLM",
+   "ko": "손보재팬의 디지털 전환 소프트웨어 경쟁입찰에서 수주에 성공하고 InnoPLM을 출시함"
+  },
+  {
+   "year": "2018",
+   "en": "Signed a strategic investment agreement with Hitachi, receiving a capital investment of KRW 730m",
+   "ko": "히타치제작소와 전략적 투자계약을 체결해 7.3억 원의 자본투자를 유치함"
+  },
+  {
+   "year": "2021",
+   "en": "SOMPO JAPAN opened its next-generation system using InnoRules and InnoProduct in March, and InnoMUS was launched",
+   "ko": "3월 손보재팬이 이노룰스와 이노프로덕트를 적용한 차세대 시스템을 오픈했으며, InnoMUS를 출시함"
+  },
+  {
+   "year": "2022",
+   "en": "Listed on KOSDAQ on October 7, with institutional demand forecast at 1,495 to 1",
+   "ko": "10월 7일 코스닥에 상장했으며, 기관투자자 대상 수요 예측 경쟁률은 1,495대 1이었음"
+  },
+  {
+   "year": "2023",
+   "en": "Signed an MOU with KCNET to jointly pursue a DX based customs electronic system platform project",
+   "ko": "케이씨넷과 DX 기반 관세 전자시스템 선진화 플랫폼 사업 공동 추진을 위한 MOU를 체결함"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source expects 2023 revenue of KRW 15.6bn (down 4% YoY) and operating profit of KRW 1.2bn (down 6% YoY), mainly due to lower software license revenue after strong pandemic-period demand.",
+   "ko": "자료는 2023년 매출 KRW 15.6bn(전년 대비 4% 감소)과 영업이익 KRW 1.2bn(전년 대비 6% 감소)을 전망했으며, 팬데믹 시기 견조했던 소프트웨어 라이선스 매출이 상대적으로 줄어든 것이 주요 원인이라고 밝혔다."
+  },
+  {
+   "en": "The source expects a turnaround in 2024, with forecast revenue of KRW 17.9bn (up 15.0%) and operating profit of KRW 2.0bn.",
+   "ko": "자료는 2024년 실적 턴어라운드를 전망했으며, 매출 KRW 17.9bn(15.0% 증가)과 영업이익 KRW 2.0bn을 예상했다."
+  },
+  {
+   "en": "The source attributes the expected 2024 recovery to clients adopting advanced AI technology for efficiency and digital transformation, with insurance fraud prediction systems given as an example.",
+   "ko": "자료는 2024년 회복의 배경으로 고객사들이 고도화된 AI 기술을 활용해 업무 효율화와 디지털 전환을 추진하는 점을 꼽았으며, 보험 사기 예측 시스템을 예로 들었다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source expects 2023 revenue and operating profit to decline as software license sales slow after strong pandemic-period demand.",
+   "ko": "자료는 팬데믹 시기 견조했던 소프트웨어 라이선스 매출이 둔화하면서 2023년 매출과 영업이익이 감소할 것으로 전망했다."
+  },
+  {
+   "en": "The source describes the Korean low-code and no-code market as at an early stage, with combined revenue of the main players estimated only in the hundreds of hundred-million won.",
+   "ko": "자료는 한국의 로우코드 및 노코드 시장이 초기 단계이며, 주요 업체의 합산 매출이 수백억 원 규모로 추정된다고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder group is Kim Gil-gon and 8 others, with a combined stake of 21.24%. CEO Kim Gil-gon holds 11.86%, and vice president Sim Hyeon-seop holds 10.69%. The source also shows an employee stock ownership association stake and a foreign strategic investor stake, which it attributes to Hitachi's investment.",
+  "ko": "최대주주 측은 김길곤 외 8인으로 지분율 합계 21.24%이며, 김길곤 대표이사가 11.86%, 심현섭 부사장이 10.69%를 보유한다. 자료는 히타치제작소의 전략적 투자 지분과 우리사주조합 지분도 주주 구성에 포함했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "66527",
+  "date": "2023-07-28",
+  "title": "코딩을 못하는 실무자를 위한 맞춤형 솔루션 제공",
+  "page": "https://m.stock.naver.com/research/company/66527"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

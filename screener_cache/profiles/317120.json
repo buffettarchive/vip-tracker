@@ -1,0 +1,148 @@
+{
+ "tagline": {
+  "en": "Automotive communication chips for Hi-pass and V2X, plus in-vehicle security solutions",
+  "ko": "하이패스 칩과 V2X 통신 솔루션을 공급하는 차량용 통신 반도체 및 보안 솔루션 업체"
+ },
+ "overview": {
+  "en": [
+   "Lanix was founded in 2003 and listed on KOSDAQ in 2019 through the technology special listing route. It designs automotive communication system semiconductors and IoT security solutions. Its main revenue source is DSRC chips for Hi-pass (Korean electronic toll collection) terminals, which the report calls its cash cow. Its ETC chips are supplied to Hyundai, Kia and major imported vehicles. New businesses under preparation include V2X communication solutions and in-vehicle security.",
+   "In 3Q24 cumulative revenue, automotive communication accounted for 94.9%, bio smart health for 4.4% and other for 0.7%. Healthcare products include a 60GHz radar motion detector, smartwatch, pendant mPERS, smart scale and portable drug detector. A Shanghai subsidiary, 100% owned and set up in January 2021, handles local response and sales for the Chinese ETC market. The report says the company is pursuing Chinese market entry through a planned joint venture.",
+   "The report describes Lanix as the only V2X total solution provider in the industry, covering modem and security chips, RF chips, software and hardware (RSU and OBU). It says the company supports both V2X and DSRC (WAVE) communication. The report also states that outside China only Qualcomm and Autotalks are developing 5G V2X chips, and both develop modem chips only, relying on other firms for RF chips, security chips and software. The report cites a share of about 90% of the domestic before-market for Hi-pass DSRC products."
+  ],
+  "ko": [
+   "라닉스는 2003년에 설립되어 2019년 코스닥 시장에 기술특례로 상장했다. 차량용 통신 시스템 반도체와 IoT 보안 솔루션을 설계하는 업체이다. 주요 매출원은 하이패스 단말기에 장착되는 DSRC 칩이며, 보고서는 이를 캐시카우로 설명했다. ETC 칩은 현대차, 기아차 및 주요 수입 자동차에 공급된다. 준비 중인 신사업은 V2X 통신 솔루션과 차량 보안 솔루션이다.",
+   "2024년 3분기 누적 매출 비중은 자동차 통신 94.9%, 바이오 스마트 헬스 4.4%, 기타 0.7%였다. 헬스케어 제품에는 60GHz 레이다 동작감지기, 스마트워치, 펜던트 mPERS, 스마트체중계, 휴대용 마약 탐지기 등이 포함된다. 2021년 1월 설립된 상하이 종속회사(지분 100%)가 중국 ETC 시장의 현지 대응과 영업을 담당한다. 보고서는 중국 내 합작법인 설립을 통한 중국 시장 진출을 추진 중이라고 밝혔다.",
+   "보고서는 라닉스를 업계 유일의 V2X 토탈 솔루션 제공 업체로 설명하며, 통신 모뎀과 보안 칩, RF 칩, 소프트웨어와 하드웨어(RSU, OBU)를 모두 보유한다고 밝혔다. V2X와 DSRC(WAVE) 두 방식 모두 대응 가능하다고 보았다. 또한 중국 업체를 제외하면 Qualcomm과 Autotalks만이 5G V2X 기술을 개발 중이며, 두 회사는 통신 모뎀 칩만 자체 개발하고 RF 칩, 보안 칩과 소프트웨어는 타사 솔루션을 사용한다고 설명했다. 국내 하이패스용 DSRC 제품의 비포 마켓 약 90%를 점유 중이라는 점도 제시했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q24 cumulative revenue mix",
+   "ko": "2024년 3분기 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Automotive communication",
+    "ko": "자동차 통신",
+    "pct": 94.9
+   },
+   {
+    "en": "Bio smart health",
+    "ko": "바이오 스마트 헬스",
+    "pct": 4.4
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 0.7
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "ETC (Hi-pass) chips, DSRC SoC for toll terminals, sold for installation in vehicles and as the main cash cow",
+   "ko": "하이패스 단말기용 ETC 칩 및 DSRC SoC, 차량 장착용으로 공급되는 주요 캐시카우"
+  },
+  {
+   "en": "V2X modem chips, V2X software platform, V2X hardware (RSU and OBU) and IMFAS network chips for connected and autonomous vehicles",
+   "ko": "V2X 모뎀 칩, V2X 소프트웨어 플랫폼, V2X 하드웨어(RSU, OBU), IMFAS 네트워크 칩으로 자율주행 및 커넥티드 차량에 쓰인다"
+  },
+  {
+   "en": "HSM (Hardware Security Module) IP for automotive MCUs, under development, planned for licensing and for security MCU products used in military drones and smart factories",
+   "ko": "자동차 MCU용 HSM IP로 개발 진행 중이며, 차량용 MCU에 라이선스 판매하고 군 드론, 스마트 팩토리용 보안 MCU에도 적용할 계획이다"
+  },
+  {
+   "en": "Post-quantum cryptography (PQC) IP and a QRNG-based quantum security chip (ES), supplied as a custom semiconductor in 1H24",
+   "ko": "양자내성암호(PQC) IP와 QRNG 내장 양자보안 칩(ES)으로, 2024년 상반기에 고객주문형 반도체로 공급되었다"
+  },
+  {
+   "en": "Healthcare products: 60GHz radar motion detector, smartwatch, pendant mPERS, smart scale and portable drug detector",
+   "ko": "헬스케어 제품: 60GHz 레이다 동작감지기, 스마트워치, 펜던트 mPERS, 스마트체중계, 휴대용 마약 탐지기"
+  }
+ ],
+ "customers": {
+  "en": "The report names Hyundai, Kia and major imported vehicle makers as recipients of the company's ETC chips. For the V2X business, the report says automakers are adopting V2X and names Audi, Volkswagen and Hyundai as developing V2X technology, without stating supply relationships. The company is also applying V2X to logistics automation in domestic smart factories. The report says it is discussing a 2027 mass-production target for a security MCU with a domestic automaker. The 2024 low-price ETC bid withdrawal was by a customer the source does not name.",
+  "ko": "보고서는 ETC 칩 공급처로 현대차, 기아차 및 주요 수입 자동차 업체를 제시했다. V2X 사업과 관련해서는 Audi, 폭스바겐, 현대차가 V2X 기술을 개발 중이라고 언급했으나 공급 관계는 밝히지 않았다. 국내 스마트 팩토리의 물류 자동화에도 V2X 적용을 추진 중이다. 보고서는 국내 자동차 업체와 2027년 양산을 목표로 보안 MCU 개발을 협의 중으로 파악된다고 밝혔다. 2024년 저가 ETC 입찰을 포기한 고객사는 보고서에서 밝혀지지 않았다."
+ },
+ "competition": {
+  "en": "The report calls Lanix the only V2X total solution provider in the industry and the only domestic company able to supply V2X solutions, which it says positions the company as an alternative to foreign suppliers for domestic customers. Outside China, the report says only Qualcomm and Autotalks are developing 5G V2X chips, and both make modem chips only. The report cites a share of about 90% of the domestic before-market for Hi-pass DSRC products. No share ranking for the V2X business is given.",
+  "ko": "보고서는 라닉스를 업계 유일의 V2X 토탈 솔루션 제공 업체이자 국내 유일의 V2X 솔루션 공급 가능 업체로 설명하며, 국내 고객사에게 외산 업체의 대안이 될 수 있다고 판단했다. 중국 업체를 제외하면 Qualcomm과 Autotalks만이 5G V2X 기술을 개발 중이며, 두 회사는 통신 모뎀 칩만 자체 개발한다고 밝혔다. 하이패스용 DSRC 제품의 국내 비포 마켓 약 90%를 점유 중이라고 제시했다. V2X 사업의 시장 점유율 순위는 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2003",
+   "en": "Company founded as an automotive communication semiconductor and IoT security firm",
+   "ko": "차량용 통신 반도체 및 IoT 보안 솔루션 업체로 설립되었다"
+  },
+  {
+   "year": "2007",
+   "en": "Commercialized the MaaT I DSRC SoC for Hi-pass terminals, the start of meaningful revenue",
+   "ko": "하이패스 단말기용 DSRC SoC(MaaT I)를 상용화하며 본격적인 매출을 창출하기 시작했다"
+  },
+  {
+   "year": "2017",
+   "en": "Started development of V2X communication solutions for autonomous vehicles",
+   "ko": "자율주행차용 V2X 통신 솔루션 개발을 시작했다"
+  },
+  {
+   "year": "2019",
+   "en": "Listed on KOSDAQ through the technology special listing route and launched N-WAVE V2X solution",
+   "ko": "코스닥 시장에 기술특례로 상장했고, N-WAVE V2X 통신 솔루션을 출시했다"
+  },
+  {
+   "year": "2020",
+   "en": "Became the first to obtain KCMVP Grade 2 certification for the RS2332 security crypto chip",
+   "ko": "보안암호칩(RS2332) KCMVP 2등급 인증을 최초로 획득했다"
+  },
+  {
+   "year": "2024",
+   "en": "Delivered OBUs for an autonomous vehicle project in Gangneung City",
+   "ko": "강릉시 자율주행차량용 OBU를 납품했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects FY2024 revenue of KRW 6.67bn, down 42.2% YoY, and an operating loss of KRW 5.64bn, with losses continuing.",
+   "ko": "보고서는 2024년 매출액을 66.7억원(전년 대비 -42.2%), 영업손실을 56.4억원(적자 지속)으로 전망했다."
+  },
+  {
+   "en": "The report says the customer's withdrawal from low-price ETC bids reduced volumes in 2024, an effect it expects to last through 2025, with supply resuming from 2026 on new secure chips.",
+   "ko": "보고서는 고객사의 저가 ETC 입찰 포기로 2024년 물량이 감소했으며, 이 영향이 2025년까지 이어지고 보안이 강화된 신규 칩으로 2026년부터 공급이 재개될 것으로 기대했다."
+  },
+  {
+   "en": "The report expects 60GHz radar healthcare revenue to begin as early as the fourth quarter of 2024.",
+   "ko": "보고서는 60GHz 레이다 헬스케어 매출이 빠르면 2024년 4분기에 발생할 것으로 예상했다."
+  },
+  {
+   "en": "The report notes that the Hi-pass usage rate was 90.1% in 2023, and that the Korea Expressway Corporation targets 92% by 2027.",
+   "ko": "보고서는 2023년 하이패스 이용률이 90.1%였으며, 한국도로공사가 2027년까지 92%를 목표로 한다고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Domestic ETC volumes may stay low through 2025 after the customer withdrew from low-price bids, according to the report.",
+   "ko": "보고서에 따르면 고객사의 저가 입찰 포기로 국내 ETC 물량이 2025년까지 낮게 유지될 수 있다."
+  },
+  {
+   "en": "The company is expected to keep posting operating losses in 2024, per the report's forecast.",
+   "ko": "보고서의 전망에 따르면 2024년에도 영업적자가 지속될 것으로 예상된다."
+  },
+  {
+   "en": "The report says the planned China joint venture is an offset to the short-term domestic ETC decline, and the market entry is still in progress.",
+   "ko": "보고서는 중국 내 합작법인 설립이 단기적인 국내 ETC 매출 감소를 상쇄할 계획이라고 설명했으나, 중국 진출은 아직 추진 중이다."
+  }
+ ],
+ "governance": {
+  "en": "As of end 3Q24, Choi Seung-wook, representative director, was the largest shareholder with 24.37%. Together with five related parties, including executive director Jung Hong-gu, the combined stake of the largest shareholder and related parties was 27.10%. The report's valuation table shows a dividend yield of 0.0% for each year from 2020 to 2024F.",
+  "ko": "2024년 3분기말 기준 최대주주는 최승욱 대표이사로 지분율 24.37%이다. 정홍구 상무이사를 포함한 특수관계인 5인과의 합산 지분율은 27.10%이다. 보고서의 재무지표 표에 따르면 2020년부터 2024년 예상치까지 배당수익률은 매년 0.0%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "79058",
+  "date": "2024-11-26",
+  "title": "V2X 시장 개화시 수혜 기대",
+  "page": "https://m.stock.naver.com/research/company/79058"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,157 @@
+{
+ "tagline": {
+  "en": "Smart factory and test automation software, mainly for memory chip equipment makers",
+  "ko": "메모리 반도체 장비업체 중심의 스마트팩토리 및 검증자동화 소프트웨어 개발, 공급"
+ },
+ "overview": {
+  "en": [
+   "Linkgenesis was founded in 2003 and develops and sells software for smart factories and verification automation. It listed on KONEX in July 2016 and moved to KOSDAQ in February 2018. In February 2023, IDIS Powertel acquired a 20.66% stake from the former largest shareholder for KRW 23.6bn, and the company became an affiliate of the IDIS Group.",
+   "Revenue comes from software sold to manufacturers. In FY2025, the semiconductor production software segment accounted for 84.3% of revenue and verification automation for 15.7%. Within the semiconductor segment, memory chip equipment makers and integrated semiconductor companies account for more than 80%. The core product is a communication driver that connects chip production equipment to host computers under international standards. The company also sells AI vision, factory data and automated testing products.",
+   "At 1H26, the company had three consolidated subsidiaries. BKLab (51.0% stake) provides automated test equipment and is included in verification automation. MSystems Robotics (50.41% stake) develops sensor software and is developing AI vision inspection and autonomous manufacturing robots, and it is included in the semiconductor software segment. Link Investment (71.94% stake) was resolved for dissolution in July 2026, and the report expects two subsidiaries from the 3Q26 report. The report cites a global smart factory software market forecast of USD 62.9bn by 2031, growing at an annual rate of 7.45%. The source does not give the company's market share or ranking."
+  ],
+  "ko": [
+   "링크제니시스는 2003년 설립된 스마트팩토리 소프트웨어 및 검증자동화 솔루션 기업이다. 2016년 7월 코넥스에 상장했고 2018년 2월 코스닥으로 이전 상장했다. 2023년 2월 아이디스파워텔이 기존 최대주주 등이 보유한 지분 20.66%를 236억원에 인수하면서 아이디스그룹 계열사로 편입됐다.",
+   "매출은 제조업체에 공급하는 소프트웨어에서 발생한다. 2025년 매출에서 반도체생산 등 S/W 부문이 84.3%, 검증자동화 부문이 15.7%를 차지했다. 반도체생산 등 S/W 부문에서는 메모리 반도체 장비기업과 종합반도체 기업향이 80% 이상을 차지한다. 주력 제품은 국제표준 규격에 따라 반도체 생산장비와 호스트 컴퓨터를 연결하는 통신 드라이버다. 이 밖에 AI 영상 분석, 공장 데이터 수집 및 자동화 시험 관련 제품을 판매한다.",
+   "2026년 상반기말 기준 연결 종속기업은 3개사였다. 비케이랩(지분율 51.0%)은 자동화 시험 장비와 솔루션을 제공하며 검증자동화 부문에 포함된다. 엠시스로보틱스(지분율 50.41%)는 센서용 소프트웨어를 개발하며 AI 비전 검사와 AI 자율제조 로봇 분야를 개척 중이고 반도체생산 등 S/W 부문에 포함된다. 링크인베스트먼트(지분율 71.94%)는 2026년 7월 해산이 결정되었고, 보고서는 2026년 3분기부터 연결 종속기업이 2개사 체제일 것으로 전망했다. 보고서는 2031년까지 글로벌 스마트팩토리 소프트웨어 시장이 629.0억 달러 규모로 연평균 7.45% 성장할 것으로 전망했다. 보고서에는 동사의 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Semiconductor production and other S/W segment",
+    "ko": "반도체생산 등 S/W 부문",
+    "pct": 84.3
+   },
+   {
+    "en": "Verification automation segment",
+    "ko": "검증자동화 부문",
+    "pct": 15.7
+   },
+   {
+    "en": "Other (web and app services)",
+    "ko": "기타(웹/앱 서비스) 부문",
+    "pct": 0.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "XComPRO: communication driver for SECS standard messaging between semiconductor and flat panel display equipment and host systems",
+   "ko": "XComPRO: 반도체 및 평판 디스플레이 장비와 호스트 간 SECS 표준 통신을 지원하는 드라이버"
+  },
+  {
+   "en": "XGemPRO: GEM communication and control driver for equipment systems, supporting the SEMI E30 GEM specification",
+   "ko": "XGemPRO: 장비 시스템의 GEM 통신 및 제어를 지원하는 드라이버, SEMI E30 GEM 사양 지원"
+  },
+  {
+   "en": "XGemULTRA: upgraded version of XGemPRO with 64-bit support and updated SEMI standards",
+   "ko": "XGemULTRA: XGemPRO의 업그레이드 버전으로 64비트 지원과 최신 SEMI 표준을 반영"
+  },
+  {
+   "en": "LOOKAZ: platform for collecting, analyzing and monitoring equipment and process data in real time, used to build smart factories",
+   "ko": "LOOKAZ: 설비와 공정 데이터를 수집, 분석, 실시간 모니터링하여 스마트공장 구축에 쓰이는 솔루션"
+  },
+  {
+   "en": "VLAD: deep learning AI image analysis software used for inspection in semiconductor, automotive parts, display and other industries",
+   "ko": "VLAD: 딥러닝 기반 AI 영상 분석 소프트웨어로 반도체, 자동차 부품 등의 검사에 적용"
+  },
+  {
+   "en": "AUTOBE MAT: non-intrusive verification automation solution for testing automotive, semiconductor, mobile, appliance, defense and IoT systems",
+   "ko": "AUTOBE MAT: 자동차, 반도체, 모바일, 가전, 방산, IoT 시스템의 시험을 자동화하는 비침투 방식 검증 솔루션"
+  },
+  {
+   "en": "AUTOBE MAT Manager: central system to remotely control multiple MAT units, manage test settings and collect results",
+   "ko": "AUTOBE MAT Manager: 다수의 MAT를 원격 제어하고 시험 환경과 결과를 중앙에서 관리하는 시스템"
+  },
+  {
+   "en": "AUTOBE RPA: software that automates repetitive manual office processes",
+   "ko": "AUTOBE RPA: 반복적인 수작업 업무 프로세스를 자동화하는 소프트웨어"
+  }
+ ],
+ "customers": {
+  "en": "In the semiconductor production software segment, memory chip equipment makers and integrated semiconductor companies make up more than 80%. The report puts secondary battery related customers in the mid-10% range and display customers below 5%, and expects development and supply to remain centered on memory chip customers for a considerable period. The verification automation segment is described as serving automotive, home appliance, IT and mobile systems. The company history section names Hyundai Motor, Hyundai Mobis, SK Telecom, Samsung Electronics and LG Electronics among customers the company has supplied in the past.",
+  "ko": "반도체생산 등 S/W 부문에서는 메모리 반도체 장비기업과 종합반도체 기업향이 80% 이상을 차지한다. 보고서는 이차전지향을 10% 중반, 디스플레이향을 5% 미만으로 보았고, 상당 기간 메모리 반도체향 중심으로 개발과 공급이 이루어질 것으로 전망했다. 검증자동화 부문은 자동차, 가전, IT, 모바일 시스템 등에 적용되는 것으로 소개되었다. 회사 연혁에는 현대차, 현대모비스, SK텔레콤, 삼성전자, LG전자 등에 솔루션을 공급한 내용이 기재되어 있다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2003",
+   "en": "Founded in December 2003 to develop software for production information automation and system verification automation",
+   "ko": "2003년 12월 생산정보 자동화와 시스템 검증자동화 소프트웨어 개발을 목적으로 설립"
+  },
+  {
+   "year": "2016",
+   "en": "Listed on the KONEX market in July 2016",
+   "ko": "2016년 7월 코넥스 시장 상장"
+  },
+  {
+   "year": "2018",
+   "en": "Transferred listing to KOSDAQ in February 2018",
+   "ko": "2018년 2월 코스닥 시장으로 이전 상장"
+  },
+  {
+   "year": "2023",
+   "en": "IDIS Powertel acquired a 20.66% stake for KRW 23.6bn, and the company became part of the IDIS Group",
+   "ko": "2023년 2월 아이디스파워텔이 지분 20.66%를 236억원에 인수하여 아이디스그룹 계열사로 편입"
+  },
+  {
+   "year": "2024",
+   "en": "Acquired a stake in MSystems Lab on May 30, 2024, which became a consolidated subsidiary",
+   "ko": "2024년 5월 30일 엠시스랩 지분을 취득하여 연결 종속기업으로 편입"
+  },
+  {
+   "year": "2026",
+   "en": "Shareholders resolved on July 23, 2026 to dissolve Link Investment, registered on July 29, 2026",
+   "ko": "2026년 7월 23일 링크인베스트먼트 해산 주주총회 결의, 7월 29일 등기"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report cites the AI-driven memory chip upturn, including expected fab investment and process conversion at Samsung Electronics and SK hynix, as an opportunity for equipment makers and smart factory software companies.",
+   "ko": "보고서는 AI발 메모리 반도체 업황 호조에 따른 삼성전자와 SK하이닉스의 팹 투자와 공정 전환이 장기간 이어질 것으로 보고, 장비업체와 스마트팩토리 소프트웨어 기업에 성장 기회가 확대된다고 보았다."
+  },
+  {
+   "en": "The report expects 2026 revenue of KRW 20.5bn (+21.1% YoY) and operating profit of KRW 5.1bn (+322.5% YoY). The report notes 1H26 revenue of KRW 9.2bn and operating profit of KRW 2.2bn, and expects the second half, the peak season, to support results.",
+   "ko": "보고서는 2026년 매출액 205억원(+21.1% YoY), 영업이익 51억원(+322.5% YoY)을 전망했다. 2026년 상반기 매출액 92억원, 영업이익 22억원을 이미 달성했으며 성수기인 하반기 실적 호조를 기대했다."
+  },
+  {
+   "en": "The report expects the connected subsidiaries BKLab and MSystems Robotics to grow and contribute to profits, and expects new customer development.",
+   "ko": "보고서는 연결 자회사인 비케이랩과 엠시스로보틱스의 성장과 이익 기여, 신규 고객 개척을 기대했다."
+  },
+  {
+   "en": "At a 2026F PER of 6.2x, the report views the stock as far below the KOSDAQ average of 22.6x and the sector average of 26.2x. The report says the discount is expected to narrow if core software revenue and subsidiary growth prove sustained.",
+   "ko": "보고서는 2026년 예상 PER 6.2배를 코스닥 22.6배, 동종업종 평균 26.2배와 비교해 크게 낮은 것으로 보았다. 본사 소프트웨어 매출과 연결 자회사의 성장이 지속된다면 할인이 점차 해소될 것으로 전망했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says market doubts about the company's scale and growth, together with weak overall KOSDAQ performance, are weighing on its valuation.",
+   "ko": "보고서는 외형 규모와 성장성에 대한 시장의 의구심과 코스닥 시장 전반의 부진이 기업가치에 부담으로 작용한다고 보았다."
+  },
+  {
+   "en": "The report notes that annual revenue below KRW 20bn and low growth have led the company's multiple to be discounted.",
+   "ko": "보고서는 연매출 200억원 미만의 작은 외형과 낮은 성장성으로 동사의 멀티플이 할인을 받고 있다고 설명했다."
+  },
+  {
+   "en": "The report expects software development and supply to stay centered on memory chip customers for a considerable period, which concentrates revenue in one customer group.",
+   "ko": "보고서는 상당 기간 메모리 반도체향 중심으로 소프트웨어 개발과 공급이 이루어질 것으로 전망해 매출이 특정 고객군에 집중되어 있음을 보여준다."
+  }
+ ],
+ "governance": {
+  "en": "The report lists IDIS Powertel and two others as the major shareholders with a combined 30.53% stake. In February 2023, IDIS Powertel acquired a 20.66% stake from the former largest shareholder and others for KRW 23.6bn. The report shows a dividend yield of 0.0% for 2022 through 2026F. The source does not discuss treasury shares.",
+  "ko": "보고서는 아이디스파워텔 외 2인이 주요주주로 30.53%를 보유한다고 기재했다. 2023년 2월 아이디스파워텔은 기존 최대주주 등이 보유한 지분 20.66%를 236억원에 인수했다. 보고서의 배당수익률은 2022년부터 2026F까지 모두 0.0%로 표기되었다. 자기주식에 대한 내용은 보고서에 나와 있지 않다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96222",
+  "date": "2026-09-18",
+  "title": "반도체 업황 개선 수혜 소프트웨어 기업",
+  "page": "https://m.stock.naver.com/research/company/96222"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

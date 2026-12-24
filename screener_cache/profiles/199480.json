@@ -1,0 +1,92 @@
+{
+ "tagline": {
+  "en": "Core banking software vendor for banks and financial firms in Korea and overseas",
+  "ko": "국내외 은행과 금융회사에 코어뱅킹 등 금융 소프트웨어를 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Bankware Global develops core financial software for banks and other financial institutions. The software handles customer and product records and processes loans, deposits, installment finance, cards and other financial product transactions. The company also offers consulting, system design, construction and operation of core systems built on its software as a total solution. The company states that it has supplied more than 100 financial institutions in Korea and abroad.",
+   "The company earns revenue in two ways. Software licenses are sold for perpetual use, with one-time license and build revenue, and these are followed by recurring revenue. Maintenance fees are collected annually as a share of the purchase amount, overseas subscription (SaaS) is billed monthly on usage, and custom build (SWSI) and application management (AMS) services are billed separately. The source states that license and SWSI sales create one-time revenue, while SW maintenance and AMS create multi-year recurring revenue (ARR).",
+   "The company states that it is the only core banking system software company in Korea and that it has grown revenue at an average annual rate of 30.66% since its founding. It targets leadership in Korea's core financial system software market and says its overseas business focuses on auto finance in China, credit cards and regional banks in Japan, and small and mid-sized banks in Southeast Asia, working with overseas partners."
+  ],
+  "ko": [
+   "뱅크웨어글로벌은 은행 및 금융회사를 대상으로 코어뱅킹 등 금융 소프트웨어를 개발해 공급하는 금융 소프트웨어 전문 기업이다. 고객 및 상품 정보를 관리하고 여신, 수신, 할부금융, 카드 등 금융상품 거래를 처리하는 소프트웨어를 자체 기술로 개발했다. 이를 바탕으로 코어시스템 구축 컨설팅, 설계, 구축, 운영을 포함한 토탈 솔루션을 함께 제공하고 있다. 회사는 국내외 100여 금융기관에 공급했다고 밝혔다.",
+   "매출은 두 축으로 발생한다. 소프트웨어 라이선스는 영구 사용권으로 판매되어 일회성 매출이 발생하고, 이후 매년 도입 금액의 일정 비율을 받는 유지보수 매출이 이어진다. 해외에서는 사용량에 따라 매월 요금을 청구하는 구독형 서비스(SaaS)를 운영하며, 맞춤 시스템 구축(SWSI)과 운영관리(AMS) 서비스도 제공한다. 보고서는 라이선스와 SWSI가 일회성 매출을, SW 유지보수와 AMS가 다년간 반복 매출(ARR)을 발생시킨다고 설명했다.",
+   "회사는 설립 이후 연평균 30.66%의 매출 성장을 이뤘다고 밝혔으며, 국내 유일의 코어뱅킹 시스템 소프트웨어 기업이라고 설명했다. 국내에서는 코어뱅킹을 포함한 금융 코어시스템 소프트웨어 시장의 리더를 목표로 하고 있다. 해외에서는 중국 자동차금융, 일본 신용카드 및 지방은행, 동남아 중소형 은행 시장에서 해외 파트너와 함께 클라우드 솔루션과 구독형 소프트웨어 판매에 집중하고 있다고 밝혔다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "BX-CBP core banking package: the company's main software, used to process customer, product, deposit, loan and lending transactions; the base for other financial software",
+   "ko": "BX-CBP 코어뱅킹 패키지: 회사의 주력 소프트웨어로 고객, 상품, 수신, 여신 거래를 처리하며 다른 금융 소프트웨어의 기반이 된다"
+  },
+  {
+   "en": "BX-RBS retail banking package: loan, deposit and foreign exchange processing for small and mid-sized banks, internet banks and savings banks",
+   "ko": "BX-RBS 리테일뱅킹 패키지: 중소형 은행, 인터넷은행, 저축은행의 여신, 수신, 외환 업무를 처리한다"
+  },
+  {
+   "en": "BX-AFS installment and lease finance package: for card, capital and leasing firms that lend against assets, covering auto and durable goods installments and leases, receivables and factoring",
+   "ko": "BX-AFS 할부리스금융 패키지: 카드, 캐피탈, 리스사를 위해 자산 담보 여신, 자동차 및 내구재 할부와 리스, 매입채권, 팩토링 업무를 지원한다"
+  },
+  {
+   "en": "BX-LOS loan origination and screening: loan application and credit review for financial institutions, often run separately from the core banking system",
+   "ko": "BX-LOS 여신 신청 및 심사: 금융기관의 여신 신청과 심사를 지원하며, 흔히 코어뱅킹과 분리되어 운영된다"
+  },
+  {
+   "en": "BX-ERP financial HR and accounting: for real estate trust companies, asset managers and small financial firms",
+   "ko": "BX-ERP 금융 인사 및 회계: 부동산신탁사, 자산운용사, 중소 금융사를 위한 인사, 회계, 펀드 및 리츠 관리 소프트웨어이다"
+  },
+  {
+   "en": "BADA banking SaaS: cloud banking service for savings banks, rural banks, consumer lenders and microfinance firms in Southeast Asia, launched in 2020",
+   "ko": "BADA 뱅킹 SaaS: 2020년 출시된 동남아 저축은행, 농촌은행, 여신금융사, 마이크로 금융기관용 클라우드 뱅킹 서비스이다"
+  },
+  {
+   "en": "H-ALIS credit card core system: co-developed with Hyundai Card for the Japanese credit card market, covering application to settlement and card loan processing",
+   "ko": "H-ALIS 신용카드 코어 시스템: 현대카드와 공동 개발한 카드 업무 패키지로, 일본 신용카드 시장을 겨냥하며 가입부터 청구, 입금, 카드론까지 처리한다"
+  },
+  {
+   "en": "BX-CoCore: cloud-based microservice core banking solution for banks and lenders, offered on major cloud platforms",
+   "ko": "BX-CoCore: 은행 및 여수신 기관을 위한 클라우드 기반 마이크로서비스 코어뱅킹 솔루션이며 주요 클라우드 환경에서 제공된다"
+  },
+  {
+   "en": "Platform and other tools: BXM Java framework, BX-CA AI coding assistant, BX-I interface integrator, EZGator secure file transfer, BX-CC COBOL to Java conversion and BX-Q# test coverage tools",
+   "ko": "플랫폼 및 기타 도구: BXM 자바 프레임워크, BX-CA AI 코딩 도구, BX-I 대내외 인터페이스, EZGator 파일 송수신, BX-CC 코볼의 자바 전환, BX-Q# 테스트 커버리지 도구 등이다"
+  }
+ ],
+ "customers": {
+  "en": "Banks, card companies, securities firms, holding companies and public institutions in Korea, usually large and mid-sized financial firms that build core systems. Named overseas customers in the source are Line Bank Taiwan and BPI Banko in the Philippines. In Japan, the card core system is supplied through Bankware Japan and a local SI company. Korean projects are also often awarded through financial group IT affiliates or SI companies, such as Woori FIS, Hana TI and NH Information System, named in the source.",
+  "ko": "국내에서는 은행, 카드사, 증권사, 지주사, 공공기관이 주요 고객이며, 주로 코어시스템을 구축하는 중대형 금융회사이다. 보고서가 명시한 해외 직접 고객은 대만 라인뱅크와 필리핀 BPI Banko이다. 일본 신용카드 코어 시스템은 자회사 Bankware Japan과 현지 SI 기업을 통해 공급된다. 국내 사업은 우리FIS, 하나티아이, 농협정보시스템 등 금융그룹 IT자회사나 SI 기업을 통해서도 판매된다."
+ },
+ "competition": {
+  "en": "The company states that it is the only core banking system software company in Korea and that its Asian business covers seven countries and more than 100 financial institutions and companies. It also states that its BX PF product holds a unique position in Asia in technical completeness and versatility. The source does not name competitors or give a market share or rank from an independent source.",
+  "ko": "회사는 국내 유일의 코어뱅킹 시스템 소프트웨어 기업이라고 밝혔으며, 아시아 7개국 100여 금융기관과 사기업에 공급했다고 설명했다. 또한 BX PF는 기술 완성도와 범용성 측면에서 아시아에서 독보적인 지위에 있다고 밝혔다. 보고서는 경쟁사 이름이나 독립 기관이 집계한 시장점유율 또는 순위를 제시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "Developed the BX-CBP core banking package for the first time; it has since been upgraded to v6.2.",
+   "ko": "코어뱅킹 패키지 BX-CBP를 처음 개발했으며, 이후 업그레이드를 거쳐 v6.2까지 출시했다."
+  },
+  {
+   "year": "2020",
+   "en": "Launched the BADA banking SaaS service for Southeast Asian small financial institutions.",
+   "ko": "동남아 중소 금융기관을 위한 뱅킹 SaaS 서비스 BADA를 출시했다."
+  },
+  {
+   "year": "2022",
+   "en": "Received the 10 million USD export tower award and was solely selected for the Ministry of Trade, Industry and Energy World Class Plus program.",
+   "ko": "천만불 수출의 탑을 수상했으며, 산업자원부 월드클래스 플러스 기업으로 단독 선정되었다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260828001550",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

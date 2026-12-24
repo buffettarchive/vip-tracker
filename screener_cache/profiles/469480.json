@@ -1,0 +1,48 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC with no operations, seeking a merger target in designated growth sectors",
+  "ko": "영업 활동 없이 지정 성장산업의 합병대상 기업을 찾는 코스닥 상장 기업인수목적회사"
+ },
+ "overview": {
+  "en": [
+   "IBKS No.24 is a special purpose acquisition company (SPAC). Its only stated business purpose is to list its shares on the KOSDAQ market and then merge with another company. It does not run any other business. As of this report, the company has not selected a merger target and is not negotiating with any candidate, so the merger timetable is not fixed.",
+   "The company does not earn operating revenue. Its operating funds are KRW 2.0bn in total, made up of share issuance proceeds and convertible bond proceeds. The public offering proceeds of KRW 8.0bn were placed in full in trust at the Yeouido branch of Kookmin Bank. Under the articles, the merger target's valuation or total assets must be at least 80% of the trust amount.",
+   "The sponsor is IBK Investment & Securities, which the report describes as specialized in finding and supporting small and mid-sized companies. The other promoters are described as asset management businesses with networks and experience across industries. The articles list ten priority sectors, including software and services, displays, mobile, games, bio and medical, renewable energy, electronics and communications, materials, cosmetics, and other industries with future growth potential. The report does not limit the target by industry or region in its business section.",
+   "The report estimates that the maximum expected costs over a three-year assumed term are about KRW 833m if a merger succeeds and about KRW 294m if the company is liquidated. The report states that both amounts can be covered within the KRW 2.0bn of available funds."
+  ],
+  "ko": [
+   "IBKS제24호스팩은 기업인수목적회사(SPAC)이다. 회사의 유일한 사업목적은 코스닥시장에 주권을 상장한 뒤 다른 회사와 합병하는 것이며, 그 외 별도의 사업은 영위하지 않는다. 보고서 작성 시점 기준으로 합병대상 회사를 선정하지 않았고 협상 중인 대상도 없어 합병 일정은 확정되지 않았다.",
+   "회사는 영업수익을 얻지 않는다. 운영자금 총액은 20억원이며, 주식 발행 대금과 전환사채 발행 대금으로 구성된다. 공모자금 80억원은 전액 국민은행 여의도 영업부에 신탁되었다. 정관상 합병대상법인의 합병가액 또는 최근 사업연도말 자산총액은 예치 또는 신탁된 금액의 100분의 80 이상이어야 한다.",
+   "스폰서는 아이비케이투자증권㈜이며, 중소 및 중견기업 발굴과 지원에 특화된 조직과 인력을 보유하고 있다고 보고서는 밝혔다. 스폰서를 제외한 다른 발기인은 자산운용업을 영위하며 산업별 네트워크와 투자 경험을 보유하고 있다고 기재되었다. 정관에는 소프트웨어/서비스, 디스플레이, 모바일, 게임, 바이오/의료, 신재생에너지, 전자/통신, 소재, 화장품 및 기타 미래 성장동력을 갖춘 산업 등 10개 중점 산업군이 명시되어 있다. 사업 항목에서는 합병대상의 업종과 지역을 한정하지 않는다고 밝혔다.",
+   "보고서는 3년을 존속기한으로 가정한 최대 예상 비용을 합병 성공 시 약 8억3,300만원, 청산 시 약 2억9,400만원으로 추정하였다. 보고서는 두 금액 모두 운영자금 총액 20억원 범위 내에서 충당할 수 있다고 판단하였다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger is not completed within 36 months from the payment date of the initial offering, the company must dissolve and return trust funds to shareholders. The report also states that failing to file the merger listing review application at least 6 months before the term ends can lead to designation as a managed stock, and delisting if the reason is not resolved within 1 month.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사는 해산하고 예치자금을 주주에게 지급해야 한다. 보고서는 존속기한 만료 6개월 전까지 합병 상장예비심사를 신청하지 않으면 관리종목으로 지정되며, 지정 후 1개월 이내에 사유가 해소되지 않으면 상장폐지된다고 밝혔다."
+  },
+  {
+   "en": "As of the report date, the company has not selected a merger target and is not considering or negotiating with any candidate, so the timing of a merger is not fixed.",
+   "ko": "보고서 작성 시점 기준으로 합병대상 회사를 선정하지 않았고 검토 중이거나 협의 중인 대상도 없어 합병 시기는 확정되지 않았다."
+  },
+  {
+   "en": "The merger requires approval by a special resolution of the shareholders meeting, with at least two thirds of the votes cast and a share count of at least one third of total issued shares. The report also states that the company cannot merge with companies on the excluded list in its articles.",
+   "ko": "합병에는 주주총회 특별결의가 필요하며, 출석 주주 의결권의 3분의 2 이상 승인과 발행주식총수의 3분의 1 이상의 찬성이 요구된다. 보고서는 정관에서 정한 제외 대상 회사와는 합병할 수 없다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260310002005",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

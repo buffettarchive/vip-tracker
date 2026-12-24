@@ -1,0 +1,72 @@
+{
+ "tagline": {
+  "en": "AI video analytics for public control centers, mainly sold to Korean government agencies",
+  "ko": "공공 관제센터용 AI 영상분석 솔루션을 국내 공공기관에 주로 판매"
+ },
+ "overview": {
+  "en": [
+   "INNODEP applies AI to video from surveillance cameras, including data on incidents and crime, logistics routes and traffic volume, and delivers the results into control center systems for end users. Its main products are AI solutions for control systems, including VURIX for large public infrastructure and VUCATCHER and TMS for data platforms, along with its own solutions for private market customers. Its products are sold mainly to public agencies, and the company also sells SW solutions and NVRs to partners and end users.",
+   "The company earns revenue by selling video recognition, data platform, traffic and maintenance products, mainly through the Public Procurement Service Naratjangteo system and institutional procurement systems under third-party unit price, multiple-supplier and lump-sum contracts. Pricing is negotiated or set by bidding based on project scale, service level and client requests, not by standard manufacturing pricing. Revenue was KRW 70.744bn in FY2025, of which KRW 66.851bn was domestic and KRW 3.892bn was export. FY2024 revenue was KRW 86.776bn and FY2023 revenue was KRW 84.033bn, with FY2023 on a separate financial statements basis and FY2024 onward on a consolidated basis.",
+   "The report states that INNODEP operates about 50% or more of local government integrated control centers in Korea. It is attempting to expand into private and overseas markets, including Latin America, North America and Japan. Its consolidated subsidiary AltiSolution runs unmanned traffic enforcement and smart intersection businesses and holds 21 domestic patents (19 registered, 2 pending). Order backlog at the report filing date was about KRW 18.4bn, and the report states that individual order details are confidential."
+  ],
+  "ko": [
+   "이노뎁은 감시카메라 등 영상장치에서 수집된 사고 및 범죄, 물류 이동경로, 통행량 분석 데이터 등을 인공지능 기술로 분석해 관제시스템에 구현하는 것이 주력 사업이다. 주요 제품은 대형 공공 인프라용 VURIX, 데이터 플랫폼용 VUCATCHER와 TMS, 민간 시장 대상 자체 솔루션이며, 주로 공공기관에 판매하고 있다. 파트너와 최종 사용자에게 SW 솔루션과 NVR도 판매한다.",
+   "이노뎁은 영상인식, 데이터 플랫폼, 교통, 유지보수 등의 제품을 판매해 수익을 얻으며, 주로 조달청 나라장터와 기관 자체시스템을 통해 제3자단가, 다수공급자계약, 총액계약 방식으로 판매한다. 가격은 일반 제조업과 달리 프로젝트 규모, 제공 서비스 수준, 고객사 요청에 따라 협의 또는 입찰로 결정된다. 2025년 매출액은 704억 4,400만원으로 내수 668억 5,100만원, 수출 38억 9,200만원이었다. 2024년 매출액은 867억 7,600만원, 2023년 매출액은 840억 3,300만원이며, 2023년은 별도재무제표 기준, 2024년부터는 연결재무제표 기준으로 집계되었다.",
+   "보고서에 따르면 이노뎁은 국내 지방자치단체 통합관제센터의 약 50% 이상을 운영하고 있다. 민간 및 해외 시장으로 확대를 시도하고 있으며, 대상 지역은 중남미, 북미, 일본 등이다. 연결대상 종속회사 알티솔루션은 무인교통단속시스템과 스마트 교차로 사업을 영위하며 국내특허 21건(등록 19건, 출원 2건)을 보유하고 있다. 보고서 제출일 현재 수주잔고는 약 184억원이며, 상세 수주 내용은 기밀이라 별도 기재하지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "VURIX, AI video recognition solution for large public infrastructure, identifying objects and behaviour under specific conditions and integrating different video data for users. Sold with parking control and access control within the video recognition segment.",
+   "ko": "VURIX는 대형 공공 인프라에 최적화된 AI 영상인식 솔루션으로, 특정 환경에서의 행위와 객체를 식별하고 여러 영상데이터를 통합해 정보를 제공하는 데 쓰인다. 영상인식 부문에서 주차관제, 출입통제와 함께 판매된다."
+  },
+  {
+   "en": "VUCATCHER and TMS, data platform solutions that visualize city infrastructure data, provide real-time status and time-series analysis for risk warnings, and run a GIS-based asset management platform for government use.",
+   "ko": "VUCATCHER와 TMS는 데이터 플랫폼 솔루션으로, 도시 인프라 데이터를 시각화해 실시간 현황과 시계열 분석, 위험 경고를 제공하며 GIS 기반 정부 자산관리 통합플랫폼에 쓰인다."
+  },
+  {
+   "en": "QNX and unmanned traffic enforcement systems, used in smart solutions such as smart intersections and crosswalks, and intelligent transport systems that apply electronic control and communications to traffic facilities.",
+   "ko": "QNX와 무인교통단속시스템은 스마트 교차로, 횡단보도 등 스마트 솔루션과 교통시설에 전자제어 및 통신 기술을 접목한 지능형 교통시스템(ITS)에 쓰인다."
+  },
+  {
+   "en": "Hardware for building the data platform, recognized as video surveillance equipment for revenue purposes, and maintenance services.",
+   "ko": "데이터 플랫폼 구축에 필요한 하드웨어는 매출 인식 시 영상감시장치로 분류되며, 유지보수 서비스도 제공한다."
+  }
+ ],
+ "customers": {
+  "en": "In FY2025, 85% of company revenue came from domestic public institutions. At the subsidiary AltiSolution, 81% of 2025 revenue came from domestic public institutions and 19% from private sector projects. The subsidiary names police agencies and local governments among its main customers.",
+  "ko": "2025년 이노뎁 매출의 85%는 국내 공공기관에서 발생했다. 종속회사 알티솔루션의 2025년 매출은 81%가 국내 공공기관, 19%가 민수사업에서 발생했으며, 주요 매출처는 경찰청 및 지방자치단체 등이다."
+ },
+ "competition": {
+  "en": "The report states that INNODEP operates about 50% or more of local government integrated control centers in Korea, which it describes as market dominance. The report does not name competitors.",
+  "ko": "보고서에 따르면 이노뎁은 국내 지방자치단체 통합관제센터의 약 50% 이상을 운영하고 있으며, 이를 시장 지배력으로 설명했다. 보고서는 경쟁사를 명시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2020",
+   "en": "In November 2020, subsidiary AltiSolution was designated an excellent product by the Public Procurement Service.",
+   "ko": "2020년 11월 종속회사 알티솔루션이 조달청 우수제품으로 지정되었다."
+  },
+  {
+   "year": "2023",
+   "en": "In June 2023, AltiSolution received a Prime Minister commendation for excellent small and medium enterprises.",
+   "ko": "2023년 6월 알티솔루션이 우수중소기업 국무총리 포상을 받았다."
+  },
+  {
+   "year": "2025",
+   "en": "In December 2025, AltiSolution received a police commissioner commendation.",
+   "ko": "2025년 12월 알티솔루션이 경찰청장상을 받았다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323000880",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,143 @@
+{
+ "tagline": {
+  "en": "Makes MEMS-based Probe Cards for chip testing, mainly NAND supplied to SK hynix",
+  "ko": "MEMS 기반 반도체 검사용 Probe Card 제조, 주요 고객은 SK하이닉스"
+ },
+ "overview": {
+  "en": [
+   "The company was founded in August 2000 as (주)엠투엔 and is a MEMS-based Probe Card specialist. It changed its name to 마이크로투나노 in 2022 and listed on KOSDAQ in April 2023 under the technology growth special listing route. A Probe Card connects a wafer to test equipment so that each chip can be checked for electrical function and defects. Because cards are built to each chip's circuit and pad layout, a new card is needed when a device is launched or its generation changes.",
+   "Probe Cards accounted for 95.7% of 1H26 revenue and MEMS foundry services for 4.3%. By memory type, NAND accounted for 93.4% and DRAM for 2.3% of company revenue in 1H26. SK hynix is the main customer. China-related sales rose from KRW 2.26bn in 2025 to KRW 5.16bn in 1H26, with G company the main Chinese account.",
+   "Revenue in 2025 was KRW 22.2bn (+119.0% YoY) with an operating loss of KRW 3.4bn. The source describes the global Probe Card market as concentrated among top suppliers, including FormFactor, Technoprobe and MJC, which have held the top three positions since 2021."
+  ],
+  "ko": [
+   "마이크로투나노는 2000년 8월 (주)엠투엔으로 설립된 MEMS 기반 Probe Card 전문기업이다. 2022년 현재의 사명으로 변경했고, 2023년 4월 코스닥시장에 상장했다. Probe Card는 웨이퍼와 테스트 장비를 전기적으로 연결해 개별 칩의 정상 작동 여부와 불량을 검사하는 핵심 부품이다. 칩의 회로와 Pad 배열에 맞춰 제작되므로 신규 디바이스 출시나 세대 전환 때마다 새 Probe Card를 다시 제작해야 하는 부품이다.",
+   "매출은 1H26 기준 Probe Card가 95.7%, MEMS 파운드리가 4.3%를 차지했다. 전사 매출 기준으로 NAND용 Probe Card 비중은 93.4%, DRAM용은 2.3%였다. 주요 고객사는 SK하이닉스이며, 중국향 매출액은 2025년 22.6억 원에서 1H26 51.6억 원으로 증가했다. 중국향 매출은 G사가 주도하고 있다.",
+   "2025년 매출액은 222억 원(YoY +119.0%)이었고 영업손실은 34억 원이었다. 보고서는 세계 Probe Card 시장이 FormFactor, Technoprobe, MJC 등 상위 업체 중심으로 형성되어 있으며, 이들이 2021년 이후 상위 3위를 유지하고 있다고 설명했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue",
+   "ko": "1H26 매출"
+  },
+  "items": [
+   {
+    "en": "Probe Card",
+    "ko": "Probe Card",
+    "pct": 95.7
+   },
+   {
+    "en": "MEMS Foundry",
+    "ko": "MEMS 파운드리",
+    "pct": 4.3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "NAND Probe Card, the main product, used to test NAND chips for SK hynix",
+   "ko": "NAND Probe Card, 주력 제품으로 SK하이닉스 NAND 칩 검사에 사용"
+  },
+  {
+   "en": "DRAM Probe Card, mass production started in 2021 and used for DRAM including DDR5 according to the source",
+   "ko": "DRAM Probe Card, 2021년 양산을 시작했으며 보고서 기준 DDR5 등 DRAM 검사에 사용"
+  },
+  {
+   "en": "HBM Probe Card, HBM3E EDS qualification from SK hynix in April 2025, HBM3E KGSD qualification completed and HBM4 qualification in progress",
+   "ko": "HBM Probe Card, 2025년 4월 SK하이닉스로부터 HBM3E EDS 공정 퀄리피케이션 획득, HBM3E KGSD 인증 완료, HBM4 인증 진행"
+  },
+  {
+   "en": "CIS Probe Card for image sensors",
+   "ko": "CIS(이미지센서)용 Probe Card"
+  },
+  {
+   "en": "MEMS foundry products such as Microneedle, pressure sensors and V-Groove, supplied to medical devices, sensors and optical communications",
+   "ko": "MEMS 파운드리 제품인 Microneedle, 압력센서, V-Groove를 의료기기, 센서, 광통신 분야에 공급"
+  }
+ ],
+ "customers": {
+  "en": "SK hynix is the main customer for NAND Probe Cards. The source expects new Solidigm supply in 2027, after Solidigm previously sourced NAND Probe Cards from FormFactor and TSE. In China, G company accounted for more than half of 1H26 China-related sales, and the rest came from several other Chinese customers. The source notes that Chinese customers take longer to complete inspection after delivery, so revenue recognition lags delivery.",
+  "ko": "주요 고객사는 NAND Probe Card를 공급받는 SK하이닉스이다. 보고서는 2027년 Solidigm향 신규 공급을 전망했으며, Solidigm은 기존에 FormFactor와 티에스이 등으로부터 NAND Probe Card를 공급받았다. 중국에서는 1H26 중국향 매출액의 절반 이상이 G사에서 발생했으며, 나머지는 중국 내 다수 고객사로 구성되었다. 중국 고객사는 국내 고객사보다 검수 기간이 길어 납품 이후 매출 인식까지 시차가 발생하는 구조는 아니고, 검수 완료 시점이 매출 인식 규모를 결정하는 방식이다."
+ },
+ "competition": {
+  "en": "The source ranks 2025 global Probe Card revenue as FormFactor (US, USD 638m), Technoprobe (Italy, USD 481m), MJC (Japan, USD 467m), MPI (Taiwan, USD 295m), JEM (Japan, USD 193m), with TSE (Korea) 7th at USD 98m. The source does not give the company's share of the global market. It says the company holds the highest share of the SK hynix NAND Probe Card market, without a figure. Named competitors are FormFactor, MJC, JEM, Korea Instrument, TSE and PMT (피엠티).",
+  "ko": "보고서 기준 2025년 글로벌 Probe Card 매출은 FormFactor(미국) 6.38억 달러, Technoprobe(이탈리아) 4.81억 달러, MJC(일본) 4.67억 달러, MPI(대만) 2.95억 달러, JEM(일본) 1.93억 달러 순이며 티에스이가 0.98억 달러로 7위였다. 동사의 글로벌 시장점유율 수치는 제시되지 않았다. 보고서는 SK하이닉스 NAND Probe Card 시장에서 동사가 가장 높은 점유율을 확보했다고 설명했다. 경쟁사는 FormFactor, MJC, JEM, Korea Instrument, 티에스이, 피엠티 등이다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded as (주)엠투엔 with 황규호 as CEO, starting MEMS parts and foundry work.",
+   "ko": "황규호 대표이사가 (주)엠투엔을 설립하고 MEMS 부품과 파운드리 사업을 시작했다."
+  },
+  {
+   "year": "2007",
+   "en": "Registered as an SK hynix supplier and began mass delivery of Probe Cards.",
+   "ko": "SK하이닉스 협력업체로 등록되고 Probe Card 양산 납품을 시작했다."
+  },
+  {
+   "year": "2015",
+   "en": "Acquired the Probe Card business division of Mico SnP through an asset transfer agreement, securing equipment and patents.",
+   "ko": "미코SnP의 Probe Card 사업부문을 자산양수도 방식으로 인수해 설비와 특허권을 확보했다."
+  },
+  {
+   "year": "2021",
+   "en": "Began mass production of DRAM Probe Cards.",
+   "ko": "DRAM용 Probe Card 양산을 시작했다."
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ through the technology growth special listing route.",
+   "ko": "기술성장기업 특례를 통해 코스닥시장에 상장했다."
+  },
+  {
+   "year": "2025",
+   "en": "Obtained HBM3E EDS process Probe Card qualification from SK hynix in April.",
+   "ko": "4월 SK하이닉스로부터 HBM3E EDS 공정용 Probe Card 퀄리피케이션을 획득했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026F revenue of KRW 39.4bn (+77.1% YoY) and operating profit of KRW 1.9bn, a return to profit, with an operating margin of 4.9%, driven by higher NAND Probe Card orders and supply to Chinese customers.",
+   "ko": "보고서는 2026F 매출액을 394억 원(YoY +77.1%), 영업이익을 19억 원(흑자전환)으로 전망했으며, 영업이익률은 4.9%로 전망했다. NAND Probe Card 발주 증가와 중국 고객사향 공급 확대가 매출을 이끌 것으로 전망했다."
+  },
+  {
+   "en": "The report expects profitability to improve only modestly in 2026 because prices of PCB, MLCC and other key materials are rising and labor costs are increasing.",
+   "ko": "보고서는 PCB, MLCC 등 주요 원부자재 가격 상승과 인건비 증가로 2026년 수익성 개선은 제한적일 것으로 전망했다."
+  },
+  {
+   "en": "The report expects 2027F revenue of KRW 49.6bn (+26.0% YoY) and operating profit of KRW 4.7bn (+144.0% YoY), with an operating margin of 9.4%, driven by SK hynix NAND tech transition and new Solidigm supply.",
+   "ko": "보고서는 2027F 매출액을 496억 원(YoY +26.0%), 영업이익을 47억 원(YoY +144.0%)으로 전망했으며, 영업이익률은 9.4%로 전망했다. SK하이닉스의 NAND Tech 전환투자와 Solidigm향 신규 공급이 실적을 이끌 것으로 전망했다."
+  },
+  {
+   "en": "The report says the company completed HBM3E KGSD Probe Card qualification, is in HBM4 qualification and is preparing an HBF Probe Card.",
+   "ko": "보고서는 동사가 HBM3E KGSD Probe Card 인증을 완료했고 HBM4 인증을 진행 중이며 HBF용 Probe Card도 준비하고 있다고 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "According to the source, rising PCB and MLCC prices and higher labor costs limit any recovery in profitability.",
+   "ko": "보고서에 따르면 PCB, MLCC 가격 상승과 인건비 증가로 수익성 회복이 제한적이다."
+  },
+  {
+   "en": "Chinese customers take longer to complete inspection, so revenue is recognized after a lag and the timing of customer acceptance determines the size of recognized sales.",
+   "ko": "중국 고객사는 검수 기간이 길어 납품 이후 매출 인식에 시차가 발생하며, 검수 완료 시점이 인식 규모를 결정한다."
+  },
+  {
+   "en": "Revenue depends heavily on SK hynix NAND investment and on G company, which accounted for more than half of 1H26 China-related sales, and the source notes that China growth is meant to reduce dependence on domestic NAND investment.",
+   "ko": "매출은 SK하이닉스의 국내 NAND 투자와 1H26 중국향 매출의 절반 이상을 차지한 G사에 대한 의존도가 높다."
+  }
+ ],
+ "governance": {
+  "en": "The founder and CEO 황규호 is the largest shareholder with 27.08% (1,602,770 shares) at end-1H26. Including related parties such as executive vice president 이학주 (3.93%) and independent directors 성우경 (0.17%) and 성환진 (0.12%), the total is 31.30%. 박영근 held 5.68% and in July 2026 reported 6.63% including three related persons, for simple investment purposes. There are no treasury shares and no employee stock ownership association shares. Small shareholders held 43.81% across 13,667 holders. The source table shows a dividend yield of 0.0% for all years shown.",
+  "ko": "창업자 황규호 대표이사가 1H26말 기준 27.08%(1,602,770주)를 보유한 최대주주이다. 이학주 부사장(3.93%)과 성우경(0.17%), 성환진(0.12%) 독립이사 등 특수관계인을 포함한 지분 합계는 31.30%이다. 박영근은 5.68%를 보유했으며 2026년 7월 특별관계자 3명을 포함해 6.63%를 보고했고 보유목적은 단순투자이다. 1H26말 자기주식은 없고 우리사주조합 지분도 없었다. 소액주주는 13,667명으로 43.81%를 보유했다. 보고서 표의 배당수익률은 제시된 모든 연도에서 0.0%였다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "97054",
+  "date": "2026-10-27",
+  "title": "NAND 고단화 수요에 신규 고객 공급이 더해진다",
+  "page": "https://m.stock.naver.com/research/company/97054"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,124 @@
+{
+ "tagline": {
+  "en": "Voice AI firm supplying in-car voice platforms, AI call center (AICC) solutions and AI education engines",
+  "ko": "음성 AI 기업으로 차량용 음성 플랫폼, AI 콜센터(AICC) 솔루션, AI 에듀테크 엔진을 공급한다"
+ },
+ "overview": {
+  "en": [
+   "MediaZen develops voice-based AI technology. Its largest business is in-car voice recognition, where it provides a multilingual voice engine and a voice dialogue interface that lets drivers control navigation and other functions by voice. The company describes its platform as a common design for domestic, North American and European vehicles. It works with major automakers and first-tier vendors and builds customized voice solutions for them.",
+   "Outside automotive, the company sells AI engines for speech-to-text (STT), text-to-speech (TTS), text analysis (TA) and summarization. These are delivered as single-engine licenses or as integrated packages in its AICC business, which includes a call bot and an LLM-based agent support system. Its AI education business sells AI-based English assessment engines and learning content. According to the report, revenue comes from engine license sales and from development service fees for customized solutions. FY2025 revenue was KRW 22.8bn, of which vehicle voice system development services accounted for 48.0 percent.",
+   "The report states that the company maintains the largest share among domestic companies in the global in-car voice recognition market. It does not give the figure or the basis for this claim."
+  ],
+  "ko": [
+   "차량용 음성인식 플랫폼은 다국어 음성 엔진과 내비게이션 등 기능을 음성으로 제어하는 대화 인터페이스를 제공하는 사업이다. 보고서는 이 플랫폼이 내수, 북미, 유럽에 공통으로 적용되는 공용 플랫폼이라고 설명했다. 주요 완성차 기업과 1차 벤더를 고객으로 두고 맞춤형 음성 솔루션을 공급하는 구조이다.",
+   "차량 외 AI 솔루션 사업은 STT, TTS, 대화 분석(TA), 요약 엔진을 단품 라이선스 또는 통합 패키지로 판매하는 방식이다. 통합 패키지는 콜봇과 LLM 기반 상담 지원 시스템인 AICC LLM으로 구성된다. AI 에듀테크 사업은 AI 기반 영어 평가 엔진과 교육 콘텐츠를 판매한다. 보고서에 따르면 수익은 엔진 라이선스 판매와 맞춤형 개발 용역비에서 발생한다. 2025년 매출은 22,781백만원(KRW 22.8bn)이었으며, 이 중 차량 음성 시스템 개발 용역이 48.0%를 차지했다.",
+   "시장 위치와 관련하여 보고서는 글로벌 차량용 음성인식 시장에서 국내 업체 중 최대 점유율을 유지하고 있다고 밝혔다. 다만 점유율 수치와 산정 근거는 제시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Vehicle voice system development (voice recognition and synthesis software development services)",
+    "ko": "차량 음성 시스템 개발(음성인식/합성 SW개발 용역)",
+    "pct": 48.0
+   },
+   {
+    "en": "Other (including overseas equipment supply)",
+    "ko": "기타(해외 기자재 납품 등)",
+    "pct": 40.1
+   },
+   {
+    "en": "Vehicle voice solution sales",
+    "ko": "차량용 음성 솔루션 판매",
+    "pct": 8.1
+   },
+   {
+    "en": "AI solution sales and development",
+    "ko": "AI 솔루션 판매 및 개발",
+    "pct": 3.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Vehicle voice system development: voice recognition and synthesis software development services for automakers, production start 2000",
+   "ko": "차량 음성 시스템 개발: 완성차 고객을 위한 음성인식 및 합성 소프트웨어 개발 용역, 2000년 생산 개시"
+  },
+  {
+   "en": "Vehicle voice solution sales: in-car voice solution applied to and sold within customer products, sales start 2008",
+   "ko": "차량용 음성 솔루션 판매: 고유 솔루션을 고객사 제품에 적용하여 판매, 2008년 판매 개시"
+  },
+  {
+   "en": "AI engines (STT, TTS, TA, Summarization): sold as single licenses or as packages for call center and customer service systems",
+   "ko": "AI 엔진(STT, TTS, TA, Summarization): 단품 라이선스 또는 콜센터, 고객 응대 시스템용 패키지로 판매"
+  },
+  {
+   "en": "Callbot solution and AICC LLM: automated customer consultation and LLM-based agent support, built on the AI engines",
+   "ko": "콜봇 솔루션 및 AICC LLM: AI 엔진을 결합한 자동 상담 시스템과 거대언어모델 기반 상담 지원 시스템"
+  },
+  {
+   "en": "AI education products: SpeechPro, VocaPro and GrammarPro evaluation engines, Rokitoki Readers and Rokitoki Phonics learning programs, and the eBagel service launched with partners NE Neunghyul and YBM",
+   "ko": "AI 교육 제품: SpeechPro, VocaPro, GrammarPro 평가 엔진, 로키토키 리더스 및 로키토키 파닉스 학습 프로그램, NE능률과 YBM과 제휴하여 출시한 이베이글 서비스"
+  }
+ ],
+ "customers": {
+  "en": "In-car voice: major automakers and first-tier vendors in Korea, with whom it has strategic partnerships. AICC: large domestic call center operators, which integrate the company's engines into their services. AI education: educational companies and learning platforms that license its engines, large private language institutes, and the digital textbook project. ODA-related work: domestic and overseas public institutions, developing countries and international organizations. The report also lists AICC target industries as finance, healthcare, IT and public institutions.",
+  "ko": "차량 음성 사업은 주요 완성차 기업과 1차 벤더가 고객이다. AICC 사업은 국내 유수의 콜센터 전문 기업과 협업하여 음성 AI 솔루션을 납품한다. AI 에듀테크 사업은 교육 기업과 학습 플랫폼에 엔진 라이선스를 판매하며, 대형 어학원과 디지털 교과서 사업에도 참여하고 있다. NI 사업은 국내외 공공기관, 해외 개발도상국, 국제기구가 발주하는 공적 개발원조 사업과 관련된다. 보고서는 AICC의 목표 산업으로 금융, 의료, IT, 공공기관을 제시했다."
+ },
+ "competition": {
+  "en": "The company states that it maintains the largest share among domestic companies in the global in-car voice recognition market. The report gives no figure, data source or ranking basis for this claim. No competitors are named in the source.",
+  "ko": "회사는 글로벌 차량용 음성인식 시장에서 국내 업체 중 최대 점유율을 유지하고 있다고 밝혔다. 보고서에는 이 주장의 점유율 수치, 자료 출처, 산정 근거가 제시되지 않았다. 원문에는 경쟁사가 명시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Began production and sales of vehicle voice system development services",
+   "ko": "차량 음성 시스템 개발 제품의 생산 및 판매를 개시했다"
+  },
+  {
+   "year": "2008",
+   "en": "Began sales of vehicle voice solutions",
+   "ko": "차량용 음성 솔루션 판매를 개시했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The company says that replacing its STT engine with an E2E (end-to-end) method gave it a technology advantage over competitors.",
+   "ko": "보고서는 E2E 방식으로 STT 엔진을 전면 교체하여 경쟁사 대비 기술 경쟁력을 확보했다고 밝혔다."
+  },
+  {
+   "en": "The report expects the value of the AI education area to rise quickly under the government's digital textbook policy, and expects revenue to increase as the company expands its own solutions.",
+   "ko": "보고서는 정부의 디지털 교과서 전환 정책에 따라 AI 교육 분야의 가치가 빠르게 높아지고 있으며, 자체 솔루션 확대로 매출 증대가 기대된다고 전망했다."
+  },
+  {
+   "en": "The order table shows total order value of KRW 29,962mn, delivered amount of KRW 22,781mn and an order backlog of KRW 7,181mn.",
+   "ko": "수주현황 표에 따르면 수주총액은 29,962백만원, 기납품액은 22,781백만원, 수주잔고는 7,181백만원이다."
+  },
+  {
+   "en": "The company plans to extend its Korean AI pronunciation, fluency and vocabulary evaluation engines and to offer AI Korean evaluation technology on a SaaS basis in global markets.",
+   "ko": "회사는 AI 한국어 발음평가 엔진에 이어 유창성 및 어휘 평가 엔진을 출시하고, AI 한국어 평가 기술을 SaaS 기반으로 해외에 확장할 계획이다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Customers' internal development plans may change with market demand, which could alter their specification and demand requirements.",
+   "ko": "시장 수요에 따라 고객사의 내부 개발 계획이 변경될 수 있으며, 이에 따라 고객사의 요구 사양과 수요가 바뀔 가능성이 있다."
+  },
+  {
+   "en": "Solution revenue depends on customers' sales performance, and the company's new overseas customer wins may affect solution revenue after development is completed.",
+   "ko": "솔루션 매출은 고객사의 판매 증감에 따라 변동될 수 있으며, 해외 신규 고객사 확보 성과에 따라 개발 완료 이후 솔루션 매출이 달라질 수 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320000218",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

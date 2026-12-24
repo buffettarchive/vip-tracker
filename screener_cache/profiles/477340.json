@@ -1,0 +1,60 @@
+{
+ "tagline": {
+  "en": "SPAC formed in 2024 to list on KRX, then merge with a not-yet-named unlisted company",
+  "ko": "2024년 설립된 기업인수목적회사로, 상장 후 아직 정해지지 않은 비상장 기업과 합병하는 것이 목적이다"
+ },
+ "overview": {
+  "en": [
+   "HMCIB No.7 Special Purpose Acquisition Company was established on 15 February 2024 under Article 373 of the Financial Investment Services and Capital Markets Act. Its only stated business purpose is to list on the KRX KOSPI or KOSDAQ market and then merge with another company. It does not sell products or services of its own.",
+   "The company's investor funds are held as deposits or in trust. Under its articles, the merger value or total assets of the target must be at least 80% of the deposited amount. If the company is not merged within the deadline, it must dissolve and return the deposited funds to investors, as described in the source. Whether HMCIB No.7 or the target survives a merger depends on the merger method used.",
+   "As of the report date, no merger target had been determined and no merger schedule had been fixed. The company does not limit target industries or regions, but its articles list priority industries, including renewable energy, bio pharmaceuticals and medical devices, IT convergence systems, LED applications, software, games and mobile, and semiconductors. The company says it intends to find targets among firms with strong growth potential."
+  ],
+  "ko": [
+   "에이치엠씨제7호스팩은 2024년 02월 15일 설립된 기업인수목적회사이다. 자본시장법 제373조에 따라 설립되었으며, 한국거래소 유가증권시장 또는 코스닥시장에 상장한 뒤 다른 회사와 합병하는 것을 유일한 사업목적으로 한다. 자체적인 제품이나 서비스는 없다.",
+   "투자자 자금은 예치 또는 신탁된 상태로 보관된다. 정관에 따라 합병대상법인의 합병가액 또는 자산총액은 예치자금의 100분의 80 이상이어야 한다. 기한 내 합병을 완료하지 못하면 해산하고 예치자금 등을 투자자에게 반환하게 된다. 합병 방식에 따라 존속회사가 에이치엠씨아이비제7호기업인수목적 주식회사가 될지 합병대상법인이 될지가 달라진다.",
+   "사업보고서 제출일 현재 합병대상법인이 정해지지 않았으며 합병 일정도 확정되지 않았다. 업종과 지역은 한정하지 않으나, 정관에는 신재생에너지, 바이오제약과 의료기기, IT융합시스템, LED 응용, 소프트웨어와 게임 및 모바일, IT 및 반도체 등을 포함한 중점 산업군이 열거되어 있다. 회사는 성장 잠재력이 높은 산업에서 합병대상을 찾을 계획이라고 밝혔다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "No operating product or service. The company's only stated business is to merge with a target company after its listing.",
+   "ko": "영업 중인 제품이나 서비스는 없다. 상장 후 합병대상법인과 합병하는 것이 유일한 사업목적이다."
+  }
+ ],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Established on 15 February 2024 as a special purpose acquisition company.",
+   "ko": "2024년 02월 15일 기업인수목적회사로 설립되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "As of the report date, no merger target had been determined and the merger schedule had not been fixed.",
+   "ko": "사업보고서 제출일 현재 합병대상법인이 정해지지 않았고 합병 일정도 확정되지 않았다."
+  },
+  {
+   "en": "The company must list within 90 days of the first share payment date and complete the merger within 36 months. Otherwise it dissolves and returns deposited funds to investors.",
+   "ko": "최초 주권 주금납입일로부터 90일 이내 상장, 36개월 이내 합병등기를 완료해야 하며, 그렇지 못하면 해산하고 예치자금 등을 투자자에게 반환한다."
+  },
+  {
+   "en": "Merger targets are restricted. The target's merger value or total assets must be at least 80% of the deposited amount, and affiliates of pre-IPO shareholders and certain other related parties cannot be merged with.",
+   "ko": "합병대상법인의 합병가액 또는 자산총액이 예치자금의 100분의 80 이상이어야 하며, 공모전 주주등 및 관련 특수관계자 등과는 합병할 수 없다."
+  }
+ ],
+ "governance": {
+  "en": "Under the articles and a shareholder agreement among founding shareholders, the pre-IPO shareholders waive their right to share in deposited funds on dissolution for shares issued before the IPO, including shares converted from convertible bonds issued before the IPO. Deposited funds are otherwise distributed in proportion to shareholding, and the waiver also applies to shares acquired after the company's formation.",
+  "ko": "정관과 발기주주 간 주주간계약서에 따라, 최초 주권 모집 이전에 발행된 주식과 그 전환 주식 등에 대해서는 해산 시 예치자금 등으로부터 잔여재산 분배를 받을 권리를 포기하기로 하였다. 그 외 예치자금 등은 보유 비율에 따라 배분되며, 이 제한은 설립 후 추가로 취득하는 주식에도 동일하게 적용된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260312000923",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,60 @@
+{
+ "tagline": {
+  "en": "SPAC whose only purpose is to list, then merge with a target company, with no operating business",
+  "ko": "상장 후 합병대상 기업과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사"
+ },
+ "overview": {
+  "en": [
+   "KB No.27 Special Purpose Acquisition Company was incorporated on 25 July 2023 under Article 373 of the Financial Investment Services and Capital Markets Act. Its sole business purpose is to list on the KRX KOSPI or KOSDAQ market and then merge with another company. It has no operating business, products or revenue.",
+   "The company raised funds through a public offering and deposited 100% of the offering amount with Korea Securities Finance. The source says part of investors' funds will be used for merger-related costs, and that these costs do not affect the deposited funds. Investors are expected to benefit from the growth of the merged listed company. Under the merger terms, target shareholders would exchange their shares for the company's common shares at a price set under the applicable rules.",
+   "As of the filing, the company is not in negotiations with any merger target and has not set a target. It does not restrict target industry or region, but it intends to focus on a list of 17 growth industries, including renewable energy, bio pharmaceuticals and medical devices, IT and semiconductors, and software, games and mobile. Target selection will follow its articles and KOSDAQ listing rules, including a requirement that the target's merger value or total assets be at least 80% of the deposited funds. The source does not provide a market share or rank for the company."
+  ],
+  "ko": [
+   "케이비제27호기업인수목적은 2023년 07월 25일에 「자본시장과 금융투자업에 관한 법률」 제373조에 따라 설립되었다. 회사의 유일한 사업목적은 한국거래소 유가증권시장 또는 코스닥시장에 상장한 후 다른 회사와 합병하는 것이다. 영업 사업, 제품 및 매출은 없다.",
+   "회사는 공모를 통해 자금을 조달하였고 공모금액의 100%를 한국증권금융에 예치하였다. 원문에 따르면 공모전 주주 등의 투자금 일부는 합병 관련 비용으로 사용될 예정이며, 이 비용 지출은 예치자금에 영향을 미치지 않는다. 투자자는 합병상장회사의 성장에 따른 이익을 누리는 것을 목적으로 한다. 합병 시 합병대상회사 주주는 법규에 따라 정해진 합병가액과 합병비율에 따라 회사의 보통주와 교환하게 된다.",
+   "본 자료 작성 시점에 합병대상회사와의 협의는 진행되지 않고 있으며 대상 회사는 확정되지 않았다. 업종과 지역은 제한하지 않으나, 재생에너지, 바이오제약과 의료기기, IT 및 반도체, 소프트웨어, 게임, 모바일 등 17개 중점 산업군을 중심으로 합병을 추진할 계획이다. 합병대상 선정은 정관과 코스닥시장 상장규정을 따르며, 합병대상법인의 합병가액 또는 자산총액이 예치자금 등의 80% 이상이어야 한다. 원문에는 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Incorporated on 25 July 2023, with the first share offering and deposit of offering proceeds with Korea Securities Finance",
+   "ko": "2023년 07월 25일 설립되었으며 최초 주권 모집 자금을 한국증권금융에 예치하였다"
+  },
+  {
+   "year": "2023",
+   "en": "Signed an advisory contract with KB Securities on 31 July 2023 for merger advisory services",
+   "ko": "2023년 07월 31일 합병 자문을 위해 KB증권과 자문계약을 체결하였다"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger is not registered within 36 months of the share payment date of the first offering, the company must dissolve and return deposited funds to investors under its articles",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사를 해산하고 예치자금 등을 투자자에게 반환해야 한다"
+  },
+  {
+   "en": "If no listing review application for the merger is filed at least 6 months before the expiry of the existence period, or no merger-related filing is made, the shares may be designated as administrative issues and, if not resolved within one month, delisted",
+   "ko": "존속기한 만료 6개월 이전까지 합병상장예비심사를 신청하지 않거나 합병 관련 신고가 없는 경우 관리종목으로 지정되며, 지정 후 1개월 이내에 사유가 해소되지 않으면 상장이 폐지된다"
+  },
+  {
+   "en": "The merger must be approved by a special resolution at a shareholders meeting, requiring at least two-thirds of votes cast and at least one-third of total issued shares",
+   "ko": "합병승인은 주주총회 특별결의가 필요하며, 출석 주주 의결권의 2/3 이상과 총 발행주식수의 1/3 이상의 승인이 있어야 한다"
+  }
+ ],
+ "governance": {
+  "en": "The source states that under the shareholder agreement among the founders, pre-offering shareholders must either refrain from voting on the merger or entrust their votes to Korea Securities Depository, voting in the same proportion as other shareholders. Pre-offering shareholders also may not exercise appraisal rights. The source states that pre-offering shares and shares acquired in the offering are excluded from appraisal rights under the shareholder agreement.",
+  "ko": "원문에 따르면 발기인 간 주주간 약정서에 따라 공모전 주주는 합병 주주총회에서 의결권을 행사하지 않거나 한국예탁결제원에 의결권을 위임하여 찬성과 반대의 비율에 따라 의결권을 행사해야 한다. 공모전 주주는 주식매수청구권도 행사할 수 없으며, 이는 공모전 발행주식과 공모 시 및 공모 후 취득 주식에도 동일하게 적용된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001684",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

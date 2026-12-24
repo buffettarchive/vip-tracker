@@ -1,0 +1,49 @@
+{
+ "tagline": {
+  "en": "Blank-check SPAC that plans to list on KOSDAQ and then merge with an unlisted private company",
+  "ko": "코스닥 상장 후 비상장 법인과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Shinhan 14th Special Purpose Acquisition Company is a SPAC. Its only business purpose is to list its shares on the KOSDAQ market and then merge with another company, and it runs no other business. The report therefore lists no products, services or sales for the company.",
+   "The IPO proceeds of KRW 10bn, equal to 100% of the offering funds, are held in trust at the Poil branch of KB Kookmin Bank. Issuance costs and operating funds are paid from KRW 2bn invested by the pre-offering shareholders. On a merger, the target company's shareholders would exchange their shares for the company's common stock at a merger price set under the regulations. If no merger is completed, the report states that the escrowed funds would be returned to shareholders through a dissolution procedure.",
+   "As of the report, the company stated it is not currently in negotiations to select a merger target. It says it aims to find unlisted companies with core technology and global competitiveness. Its articles list ten focus industries, including electronics and telecommunications, software and services, bio pharma and medical devices, and secondary batteries, but the company does not specify a single target industry."
+  ],
+  "ko": [
+   "신한제14호스팩은 기업인수목적회사로, 주권을 코스닥시장에 상장한 뒤 다른 회사와 합병하는 것을 유일한 사업목적으로 한다. 이 밖에 별도의 사업을 영위하지 않는다. 따라서 보고서상 판매 제품, 서비스와 매출 항목은 해당사항이 없다.",
+   "공모자금 100억원, 즉 공모자금의 100%는 KB국민은행 포일지점에 신탁되어 있다. 발행 제비용과 운영자금은 공모 전 주주들의 투자금 20억원으로 충당하고 있다. 합병 시에는 합병대상법인 주주의 주식이 당사 보통주와 교환될 예정이다. 합병이 완료되지 않으면 예치자금은 해산 절차를 거쳐 투자자에게 돌려주게 된다고 보고서는 밝혔다.",
+   "보고서 작성 시점 기준 당사는 합병 대상 회사를 선정하기 위한 협의를 진행하고 있지 않다고 밝혔다. 핵심 원천기술력과 글로벌 경쟁력을 갖춘 비상장 법인을 발굴하는 것이 목표라고 기술했다. 정관은 전자/통신, 소프트웨어/서비스, 바이오제약/의료기기, 2차전지 등 열 개의 중점 산업군을 예시했으나, 특정 업종을 정하지는 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report states that the company must complete a merger registration with a target within 36 months of the payment date for its first share offering. If it does not, or if it fails to list within 90 days of that date, it must dissolve and pay the escrowed funds to investors.",
+   "ko": "보고서에 따르면 당사는 최초 주권 모집의 주금납입일로부터 36개월 이내에 합병대상법인과의 합병등기를 완료해야 한다. 완료하지 못하거나 주금납입일로부터 90일 이내에 상장되지 않으면 해산하고 예치자금을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "The report states that if no merger listing review application is filed at least six months before the company's term expires, or no merger-related filing is made, the company is designated as a managed stock. If the reason is not resolved within one month of that designation, the listing is abolished.",
+   "ko": "보고서에 따르면 존속기한 만료 6개월 이전까지 합병상장 예비심사를 신청하지 않거나 합병결의에 따른 신고가 없으면 관리종목으로 지정된다. 지정 후 1개월 이내에 사유가 해소되지 않으면 상장이 폐지된다."
+  },
+  {
+   "en": "The report states that a merger requires a special resolution at the shareholder meeting, approved by at least two-thirds of the votes of attending shareholders and at least one-third of total issued shares. The pre-offering shareholders have agreed to restrict how they vote on the merger.",
+   "ko": "보고서에 따르면 합병에는 주주총회 특별결의가 필요하며, 출석주주 의결권의 3분의 2 이상과 발행주식총수의 3분의 1 이상의 찬성이 요구된다. 최초 주권 모집 전 발기주주들은 합병 안건의 의결권 행사에 제한을 두기로 약정했다."
+  }
+ ],
+ "governance": {
+  "en": "The report describes the sponsor shareholders, who held shares before the offering. Under a shareholders agreement, they will not exercise voting rights on the merger approval, or will entrust them to the Korea Securities Depository so that their votes do not affect the outcome, and they cannot exercise appraisal rights on the merger. If the company dissolves, escrowed funds are paid to shareholders in proportion to their holdings. Residual assets go first to the shares sold in the offering up to their issue price, then to pre-offering shares. The report does not name a largest shareholder in this section.",
+  "ko": "보고서는 최초 주권 모집 전에 주식을 보유한 발기주주들의 의결권과 권리를 설명했다. 주주등간계약서에 따라 발기주주들은 합병승인 안건에 대해 의결권을 행사하지 않거나 한국예탁결제원에 위임하여 다른 주주의 찬반 비율에 따라 행사하기로 되어 있다. 발기주주들은 합병과 관련해 주식매수청구권을 행사할 수 없다. 해산 시 예치자금은 주식 보유비율에 따라 주주에게 지급되며, 잔여재산은 공모주식에 대해 발행가액에 도달할 때까지 먼저 배분된 뒤 공모 전 발행주식에 배분된다. 이 항목에서 최대주주는 명시되지 않았다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311003859",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

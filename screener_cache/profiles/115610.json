@@ -1,0 +1,96 @@
+{
+ "tagline": {
+  "en": "Fabless designer of touch, haptic and sensor ICs for mobile devices and notebooks",
+  "ko": "모바일 기기와 노트북용 터치, 햅틱, 센서 IC를 설계하는 팹리스 반도체 기업"
+ },
+ "overview": {
+  "en": [
+   "IMAGIS is a fabless semiconductor company. It designs integrated circuits (ICs) for mobile devices and notebooks, including touch controllers, haptic drivers, a magnetic secure transmission (MST) IC and a SAR (GRIP) sensor IC. The company does not own a production line and outsources manufacturing to foundry companies.",
+   "Revenue comes from selling these chips. In the 22nd fiscal term, total revenue was KRW 13.2bn (13,222,397 thousand won), split into Touch products at 50.7%, GRIP products at 30.4% and other products and goods at 18.9%. Exports were 9,441,281 thousand won and domestic sales were 3,781,116 thousand won in the same term. Total revenue was 16,100,183 thousand won in the 20th term and 12,984,837 thousand won in the 21st term.",
+   "The business report states that competition is intensifying, with existing companies launching new products faster and new companies entering the market. It says the company holds core mobile technologies that can be applied to several markets and expects growth from expanding its target markets, although it gives no market share or ranking. Samsung Electronics is named as a key domestic customer."
+  ],
+  "ko": [
+   "이미지스는 반도체 생산라인을 보유하지 않은 팹리스 반도체 기업이다. 모바일 기기와 노트북에 적용되는 터치 컨트롤러, 햅틱 드라이버, MST 전용 IC, SAR(GRIP) 센서 IC 등을 자체 설계한다. 제품 생산은 파운드리 업체에 위탁한다.",
+   "매출은 해당 IC 제품 판매에서 발생한다. 제22기 매출액은 13,222,397천원이며, Touch 제품 50.7%, GRIP 제품 30.4%, 기타 제품 및 상품 18.9%로 구성되었다. 같은 기간 수출은 9,441,281천원, 내수는 3,781,116천원이었다. 전체 매출액은 제20기 16,100,183천원, 제21기 12,984,837천원이었다.",
+   "사업보고서는 시장과 경쟁이 심화되고 있으며 기존 업체의 신제품 개발과 신규 업체의 진입이 빨라지고 있다고 밝혔다. 회사는 보유한 모바일 기술을 여러 시장에 적용할 수 있다고 설명하며 목표 시장 확대에 따른 성장을 기대하고 있으나, 시장점유율이나 순위는 기재되지 않았다. 국내 주요 고객으로는 삼성전자가 언급되었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue by product, 22nd fiscal term (KRW mn, share of total)",
+   "ko": "제22기 제품별 매출 비율"
+  },
+  "items": [
+   {
+    "en": "Touch products (Touch Controller IC)",
+    "ko": "Touch 제품 (터치 컨트롤러 IC)",
+    "pct": 50.7
+   },
+   {
+    "en": "GRIP products (SAR GRIP sensor IC)",
+    "ko": "GRIP 제품 (SAR 그립 센서 IC)",
+    "pct": 30.4
+   },
+   {
+    "en": "Other products and goods (haptic, power and MST ICs)",
+    "ko": "기타 제품 및 상품 (햅틱, 파워, MST IC)",
+    "pct": 18.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Touch Controller IC (IST4050NPT): converts analog signals from touch panel input into digital signals and sends them to the operating system control driver",
+   "ko": "Touch Controller IC (IST4050NPT): 터치 패널 입력 시 발생하는 아날로그 신호를 디지털 신호로 변환해 운영체제 제어 드라이버로 전달하는 IC이다."
+  },
+  {
+   "en": "Haptic Driver IC: drives haptic vibrators to give tactile feedback when the screen is touched, replacing the feel of physical buttons",
+   "ko": "Haptic Driver IC: 터치 반응을 진동으로 전달해 실제 버튼을 누르는 듯한 촉각을 주는 햅틱 진동자 구동 IC이다."
+  },
+  {
+   "en": "Touch and Haptic Controller IC: touch controller and haptic driver combined on one chip",
+   "ko": "Touch & Haptic Controller IC: 터치 컨트롤러와 햅틱 드라이버를 단일 칩으로 구현한 제품이다."
+  },
+  {
+   "en": "MST IC: enables smartphone payments at conventional magnetic stripe card terminals without an NFC terminal",
+   "ko": "MST IC: NFC 단말기 없이 기존 마그네틱 스트라이프 결제 단말기에서 스마트폰 결제를 가능하게 하는 전용 IC이다."
+  },
+  {
+   "en": "GRIP (SAR) sensor IC (ISG6320): detects proximity to the human body and adjusts phone output energy to reduce electromagnetic emission",
+   "ko": "GRIP (SAR) 센서 IC (ISG6320): 인체 접근을 감지해 휴대폰의 출력 에너지를 조절하여 전자파를 줄이는 IC이다."
+  },
+  {
+   "en": "Notebook touch IC: supports cursor movement and item selection on notebook touchpads, with a 240Hz report rate and 10-finger support",
+   "ko": "노트북용 TOUCH IC: 노트북 터치패드로 커서 이동과 항목 선택을 지원하며 240Hz 보고율과 10개 손가락 인식을 지원하는 IC이다."
+  }
+ ],
+ "customers": {
+  "en": "Samsung Electronics is the main domestic customer, and the business report describes its share of sales as very high. The company says it is registered as a supplier with Samsung Electronics, LG Electronics, Pantech and SKtelesys. Overseas markets and domestic small companies are served through distributors. Set makers issue purchase orders, and the report says deliveries are usually completed within 1 to 2 weeks, with some shipped the same day.",
+  "ko": "삼성전자가 국내 주요 고객이며, 사업보고서는 삼성전자에 대한 매출 비중이 매우 높다고 기재했다. 회사는 삼성전자, LG전자, 팬택, SKtelesys에 업체 등록을 했다고 밝혔다. 해외 시장과 국내 중소업체에는 대리점을 통해 판매한다. 세트 메이커가 발주하면 대부분 1~2주 안에 전량 납품되며, 일부는 당일 출하된다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Revenue concentration: the business report states that the sales weight of Samsung Electronics is very high",
+   "ko": "매출 집중: 사업보고서는 삼성전자에 대한 매출 비중이 매우 높다고 기재했다."
+  },
+  {
+   "en": "Competition: the report states that competition is intensifying, with existing companies launching new products and new companies entering the market",
+   "ko": "경쟁 심화: 사업보고서는 기존 업체의 신제품 개발과 신규 업체 진입으로 경쟁이 심화되고 있다고 밝혔다."
+  },
+  {
+   "en": "Demand cycle: the report states that the mobile device industry can be affected by changes in consumer purchasing power linked to economic cycles",
+   "ko": "수요 경기 변동: 사업보고서는 모바일 기기 산업이 경기 순환에 따른 소비자 구매력 변화의 영향을 받을 수 있다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260707000432",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

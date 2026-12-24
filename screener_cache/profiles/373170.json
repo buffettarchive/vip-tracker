@@ -1,0 +1,166 @@
+{
+ "tagline": {
+  "en": "Smart factory software and AI platforms for manufacturing sites, from consulting to O&M",
+  "ko": "제조 현장에 스마트팩토리 솔루션과 AI 플랫폼을 컨설팅부터 구축, 운영까지 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "MI Cube Solution was founded in August 2005 and sells smart factory software to manufacturing sites. Its main products are MES (manufacturing execution system), TC/EES equipment control and efficiency systems, Cloud MES, logistics automation, O&M services, the SmartAI MLOps platform and digital twin solutions. The source lists target industries including electronics, semiconductors, displays, secondary batteries, automotive, steel, food and bio. Its service covers strategy consulting, system integration and build, and operation.",
+   "The company earns revenue from system build projects and from recurring O&M and regular operating contracts. The source says this recurring flow creates revenue that is independent of economic cycles. Customers named in the source include Samsung Electro-Mechanics and STARPLUS ENERGY, and Samsung SDI is named as a large customer in SI projects.",
+   "On a standalone basis, FY2025 revenue was KRW 25.6bn, down 13.6% YoY. Operating profit was KRW 0.9bn and net income was KRW 1.6bn, both turning positive from FY2024 losses. The source says the company has supplied AI solutions to more than 20 customers since 2017 and received the top grade in the KOSMO supplier capability assessment, which the source describes as domestic No.1."
+  ],
+  "ko": [
+   "엠아이큐브솔루션은 2005년 8월 설립된 제조 현장용 소프트웨어 기업으로, 스마트팩토리 솔루션을 제조 현장에 공급한다. 주요 제품은 MES(생산실행시스템), TC/EES(설비 제어 및 효율화 시스템), Cloud MES, 물류 자동화, O&M(운영 및 유지보수), AI MLOps 플랫폼 SmartAI, 디지털 트윈 솔루션이다. 보고서가 언급한 대상 업종은 전기, 전자, 반도체, 디스플레이, 2차전지, 자동차, 제철, 식음료, 바이오 등이다. 서비스 범위는 전략 컨설팅, 시스템 연계와 구축, 운영까지 포괄한다.",
+   "수익은 시스템 구축 프로젝트 매출과 O&M 및 정기 운영 계약에서 발생한다. 보고서는 이러한 리커링 매출이 경기 변동과 무관한 지속적 매출 흐름을 만든다고 평가했다. 보고서가 언급한 고객은 삼성전기와 STARPLUS ENERGY이며, 대형 SI 프로젝트 고객으로 삼성SDI가 언급되었다.",
+   "2025년 별도 기준 매출은 256억원으로 전년 대비 13.6% 감소했다. 영업이익은 9억원, 당기순이익은 16억원으로 전년 적자에서 흑자로 전환했다. 보고서는 2017년 이후 20여 개 이상 고객사에 AI 솔루션을 공급했으며, 중소벤처기업부 산하 KOSMO 공급기업 역량진단에서 최우수 등급을 받아 국내 1위로 평가된다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "MES (manufacturing execution system)",
+    "ko": "MES(생산실행시스템)",
+    "pct": 51.8
+   },
+   {
+    "en": "TC (equipment control)",
+    "ko": "TC(설비 제어)",
+    "pct": 15.9
+   },
+   {
+    "en": "EES (equipment efficiency system)",
+    "ko": "EES(설비 효율화 시스템)",
+    "pct": 15.4
+   },
+   {
+    "en": "AI/DT (AI and digital transformation)",
+    "ko": "AI/DT(AI 및 디지털 전환)",
+    "pct": 10.4
+   },
+   {
+    "en": "MCS (logistics automation)",
+    "ko": "MCS(물류 자동화)",
+    "pct": 6.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "MES and Cloud MES: production execution management for factories, with Cloud MES offered as SaaS to food and SME customers",
+   "ko": "MES 및 Cloud MES: 공장의 생산 실행 관리 솔루션이며, Cloud MES는 식품 업종과 중소기업 고객에게 SaaS 형태로 제공된다"
+  },
+  {
+   "en": "TC/EES: equipment control and efficiency system, used on factory equipment",
+   "ko": "TC/EES: 설비 제어 및 효율화 시스템으로, 공장 설비 운영에 쓰인다"
+  },
+  {
+   "en": "MCS logistics automation: warehouse and material logistics automation system, delivered to STARPLUS ENERGY",
+   "ko": "MCS 물류 자동화: 물류 자동화 시스템이며 STARPLUS ENERGY에 구축되었다"
+  },
+  {
+   "en": "O&M services: help desk and regular operating contracts after system build",
+   "ko": "O&M 서비스: 시스템 구축 이후의 헬프데스크 운영과 정기 운영 계약이다"
+  },
+  {
+   "en": "SmartAI MLOps platform: AI Dev/Ops platform with AutoML for automated machine learning",
+   "ko": "SmartAI MLOps 플랫폼: AutoML 기능을 갖춘 AI Dev/Ops 플랫폼이다"
+  },
+  {
+   "en": "Digital twin solutions: Smart Digital Twin APS solution for simulation-based planning",
+   "ko": "디지털 트윈 솔루션: 시뮬레이션 기반 계획을 지원하는 Smart Digital Twin APS 솔루션이다"
+  },
+  {
+   "en": "Manufacturing copilot: LLM-based function that lets operators query equipment status and receive action guidance",
+   "ko": "제조 코파일럿: LLM 기반 기능으로, 작업자가 설비 상태를 질의하고 조치 가이드를 받을 수 있다"
+  }
+ ],
+ "customers": {
+  "en": "Customers named in the source are Samsung Electro-Mechanics and STARPLUS ENERGY, LLC. Samsung Electro-Mechanics has a company-wide TC/EES operating contract for 2025 worth about KRW 3.4bn (1 Jan 2025 to 31 Dec 2025). STARPLUS ENERGY has a logistics automation (MCS) system contract worth about KRW 2.4bn. Samsung SDI is named as a large customer for SI projects of the S&S division. The SMB division focuses on food and small and mid-sized companies.",
+  "ko": "보고서에 언급된 고객은 삼성전기, STARPLUS ENERGY, 삼성SDI다. 삼성전기와는 2025년 전사 TC/EES 운영 계약을 약 34억원 규모로 체결했으며, 계약기간은 2025년 1월 1일부터 12월 31일까지다. STARPLUS ENERGY와는 물류 자동화 MCS 시스템 구축 계약을 약 24억원 규모로 완료했다. 삼성SDI는 S&S사업부의 대형 고객 SI 프로젝트에서 언급되었다. SMB사업부는 식품 업종과 중소기업 고객을 중점으로 한다."
+ },
+ "competition": {
+  "en": "The source cites the KOSMO supplier capability assessment, where the company received the top grade and is described as domestic No.1. The source judges that suppliers with competitiveness matching market demand are fewer than 10% of the market, and that supply is absolutely short of demand. No competitor is named. The source refers to global IT big tech companies and large domestic SI companies entering the manufacturing AI market as a source of rising competition.",
+  "ko": "보고서는 KOSMO 공급기업 역량진단에서 최우수 등급을 받아 국내 1위로 평가했다. 보고서는 시장 수요에 부합하는 경쟁력을 갖춘 공급기업이 시장 내 10% 미만이라고 판단했다. 경쟁사는 특정되지 않았으며, 글로벌 IT 대기업과 국내 대형 SI 업체의 제조 AI 시장 진입을 경쟁 심화 요인으로 꼽았다."
+ },
+ "milestones": [
+  {
+   "year": "2005",
+   "en": "Founded on 23 August 2005.",
+   "ko": "2005년 8월 23일 설립되었다."
+  },
+  {
+   "year": "2011",
+   "en": "Established a corporate research institute to develop manufacturing intelligence solutions.",
+   "ko": "제조 지능화 솔루션 연구개발을 위해 기업부설연구소를 설립했다."
+  },
+  {
+   "year": "2017",
+   "en": "Began applying AI to manufacturing sites and launched the SmartAI AI Dev/Ops platform.",
+   "ko": "제조 현장에 AI 적용을 시작하고 AI Dev/Ops 플랫폼 SmartAI를 출시했다."
+  },
+  {
+   "year": "2022",
+   "en": "Completed the upgrade of the MLOps platform with AutoML and finished development of the next version.",
+   "ko": "AutoML을 탑재한 MLOps 플랫폼 고도화를 완료하고 차기 버전 개발을 마쳤다."
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ on 4 August 2023.",
+   "ko": "2023년 8월 4일 코스닥에 상장했다."
+  },
+  {
+   "year": "2026",
+   "en": "Disclosed a change of CEO on 30 March 2026.",
+   "ko": "2026년 3월 30일 대표이사 변경을 공시했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source highlights an in-house portfolio running from MES, TC and EES to AutoML, digital twin and an LLM-based manufacturing copilot, supported by about 30 R&D staff in the research institute.",
+   "ko": "보고서는 MES, TC, EES부터 AutoML, 디지털 트윈, LLM 기반 제조 코파일럿까지 자체 개발한 솔루션 포트폴리오를 핵심 경쟁력으로 꼽았으며, 기업부설연구소의 연구개발 인력은 30여 명이라고 밝혔다."
+  },
+  {
+   "en": "The source states that FY2025 SG&A fell from KRW 5.7bn to KRW 2.6bn, a 55.3% decline, and the SG&A ratio fell from 19.3% to 10.0%. It also notes that the gross margin fell from 15.6% to 13.4%, while the operating margin rose from -3.6% to 3.5%.",
+   "ko": "보고서에 따르면 2025년 판매관리비는 57억원에서 26억원으로 55.3% 감소했고, 판관비율은 19.3%에서 10.0%로 하락했다. 반면 매출총이익률은 15.6%에서 13.4%로 낮아졌고, 영업이익률은 -3.6%에서 3.5%로 상승했다."
+  },
+  {
+   "en": "The source says the company's disclosure report expects orders for projects delayed in 2025 to materialize in 2026.",
+   "ko": "보고서는 공시보고서에 2025년 지연된 프로젝트의 수주가 2026년에 본격화될 것으로 기재되어 있다고 전했다."
+  },
+  {
+   "en": "The source expects government policy under the MIDAS 2027 strategy, which targets 25,000 digital manufacturing innovation firms by 2027, to directly raise demand for the company's advanced solutions.",
+   "ko": "보고서는 MIDAS 2027 전략에 따른 정부 정책 기조가 고도화 솔루션 수요 확대에 직접적인 영향을 미칠 것으로 전망했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Smart factory demand depends on customers' new plant and line investment, which moves with macroeconomic conditions, according to the source.",
+   "ko": "보고서에 따르면 스마트팩토리 사업은 거시 경기에 따른 고객사의 신규 투자 수요 증감에 영향을 받는다."
+  },
+  {
+   "en": "The source names rising competition from global IT big tech companies and large domestic SI companies entering the manufacturing AI market.",
+   "ko": "보고서는 글로벌 IT 대기업과 국내 대형 SI 업체의 제조 AI 시장 진입으로 경쟁이 심화되는 점을 꼽았다."
+  },
+  {
+   "en": "The source cites FX risk, credit risk and investment decision delays at large customers as factors that create earnings uncertainty and order volatility.",
+   "ko": "보고서는 환위험, 신용위험과 대형 고객사의 투자 결정 지연이 실적 불확실성과 수주 변동성 요인이 된다고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is ㈜에스피시스템스 with 2,298,000 shares (45.61%). Related parties, including company-affiliated executive 박문원 (934,000 shares, 18.54%), 김진일 (2.24%) and 조영택 (0.60%), hold a combined 3,375,000 shares (66.99%). The employee stock ownership association holds 0.74%, and 7,060 small shareholders hold 25.37%. Dividends: DPS of KRW 67 was paid for 2025, with a dividend yield of 2.9%, up from 0.0% in 2024. The source notes a cash and in-kind dividend decision disclosed on 13 March 2026, without stating the amount in the text.",
+  "ko": "최대주주는 ㈜에스피시스템스로 2,298,000주(45.61%)를 보유한다. 계열회사 임원인 박문원(934,000주, 18.54%), 김진일(2.24%), 조영택(0.60%) 등 특수관계인을 포함한 지분은 총 3,375,000주(66.99%)다. 우리사주조합은 0.74%, 소액주주 7,060명은 25.37%를 보유했다. 배당은 2025년 주당 67원이 지급되었고 배당수익률은 2024년 0.0%에서 2025년 2.9%로 상승했다. 보고서는 2026년 3월 13일 현금 및 현물배당 결정을 공시했다고 언급했으나 금액은 기재하지 않았다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91715",
+  "date": "2026-04-21",
+  "title": "[AI] 스마트팩토리 솔루션 전문기업",
+  "page": "https://m.stock.naver.com/research/company/91715"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

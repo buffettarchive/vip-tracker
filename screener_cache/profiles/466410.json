@@ -1,0 +1,137 @@
+{
+ "tagline": {
+  "en": "Document viewer, editor and AI document software for Korean enterprises and public sector",
+  "ko": "국내 기업과 공공기관을 대상으로 문서뷰어, 에디터, 문서 AI 소프트웨어를 공급"
+ },
+ "overview": {
+  "en": [
+   "Synapsoft supplies digital document software and Document AI products to enterprises (B2B) and to public and education customers (B2G). Its main products include Synap Document Viewer, which lets users open MS Office, Hangul (HWP) and PDF files in a web browser without installing applications, Synap Editor for document editing, Synap OCR for character recognition from document images, and Synap DocuAnalyzer, which converts documents into data for LLM training and RAG systems. Most of its software is sold as a component inside other solutions such as groupware, search, security, collaboration and public services.",
+   "Revenue comes from software licenses sold through three channels: solution, service and SI partners, which the report describes as the largest share of sales, procurement through the Public Procurement Service (Narajangteo), and reseller partners, with direct sales by its own sales team. Licenses are either bundled as a base function of a partner solution or bought optionally, and the company also offers site licenses and a SaaS version of its document viewer. FY2025 revenue was KRW 13.47bn, of which the product table shows digital document solutions at 82.68% and Document AI at 17.32%. The sales table in the same report shows FY2025 Document AI sales of KRW 2,003,513 thousand, which differs from the KRW 2,333,513 thousand in the product table. The top five customers accounted for 11.3% of FY2025 sales, and no single customer exceeded 10%. Exports of digital document solutions were KRW 270,257 thousand in FY2025.",
+   "The report states that the document viewer is adopted on 70% to 80% of central government, local government and school websites and that the company maintains the number one market share in this use. It also states that the document viewer is used by 47 of the 100 largest conglomerate groups. For OCR, the report cites a 99.3% Hangul recognition rate certified by TTA and the largest reference base in Korea, with use in more than 200 projects. The company states that it leads the Document AI market. Planned items include Synap AI Data Foundry, scheduled for the first half of 2026, and a paid B2C version of DartPoint.AI in 2026."
+  ],
+  "ko": [
+   "사이냅소프트는 기업시장(B2B)과 공공 및 교육시장(B2G)을 대상으로 디지털 문서 처리 소프트웨어와 문서 AI 제품을 공급한다. 주력 제품은 MS Office, 아래아한글, PDF 문서를 설치 없이 웹브라우저에서 열람하게 하는 사이냅 문서뷰어, 문서 편집 도구인 사이냅 에디터, 문서 이미지의 문자를 인식하는 사이냅 OCR, 문서를 LLM 학습과 RAG 시스템에 쓸 데이터로 변환하는 사이냅 도큐애널라이저 등이다. 대부분의 소프트웨어는 그룹웨어, 검색, 보안, 협업, 공공서비스 등 다른 솔루션의 구성 요소로 사용된다.",
+   "매출은 솔루션, 서비스 및 SI 파트너, 조달청 나라장터를 통한 판매, 유통 리셀러 파트너, 자사 영업팀의 직접 판매를 통해 발생한다. 보고서는 파트너를 통한 판매의 비중이 가장 크다고 설명한다. 라이선스는 파트너 솔루션의 기본 기능으로 공급되거나 필요할 때 선택적으로 구매하는 방식이며, 사이트 라이선스와 문서뷰어 SaaS 서비스도 제공한다. 2025년 매출액은 13.47bn원(13,472,225천원)이며, 제품별 매출 비율표 기준으로 디지털 문서 솔루션이 82.68%, 디지털 문서 AI가 17.32%이다. 같은 보고서의 매출실적표에는 2025년 디지털 문서 AI 매출이 2,003,513천원으로 표시되어 제품별 비율표의 2,333,513천원과 차이가 있다. 2025년 상위 5개 매출처는 전체 매출액의 11.3%이며, 10% 이상을 차지하는 거래처는 없다. 2025년 디지털 문서 솔루션의 수출액은 270,257천원이다.",
+   "보고서는 중앙행정부, 지방자치단체, 초등학교, 중학교, 고등학교 홈페이지의 70%~80%에 사이냅 문서뷰어가 도입되어 시장 점유율 1위를 유지하고 있다고 밝힌다. 또한 100대 대기업군 중 47개 그룹사가 문서뷰어를 사용한다고 설명한다. OCR에 대해서는 TTA 인증 99.3%의 한글 인식률과 국내 최다 레퍼런스, 200여 개 이상의 사업 적용을 내세웠다. 회사는 Document AI 시장을 선도하고 있다고 밝혔다. 예정 사항으로는 2026년 상반기 출시 예정인 사이냅 AI 데이터 파운드리와 2026년 유료화 계획인 DartPoint.AI의 B2C 서비스가 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue, product table",
+   "ko": "2025년 매출, 제품별 매출 비율표"
+  },
+  "items": [
+   {
+    "en": "Digital document solutions",
+    "ko": "디지털 문서 솔루션",
+    "pct": 82.68
+   },
+   {
+    "en": "Document AI",
+    "ko": "디지털 문서 AI",
+    "pct": 17.32
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Synap Document Viewer: opens MS Office, PDF and HWP files in a web browser without installed applications, used for public website attachments and internal systems",
+   "ko": "사이냅 문서뷰어: 애플리케이션 설치 없이 웹브라우저에서 MS Office, PDF, HWP 문서를 열람하며, 공공기관 홈페이지 첨부문서와 사내 업무시스템에 사용된다"
+  },
+  {
+   "en": "Synap Editor: MS Office and HWP compatible web editor used for email, e-approval and website content creation",
+   "ko": "사이냅 에디터: MS Office 및 한글과컴퓨터 HWP와 호환되는 웹 편집 도구로, 이메일, 전자결재, 홈페이지 게시물 작성에 사용된다"
+  },
+  {
+   "en": "Synap Office: cloud office service covering word processing, spreadsheet, presentation and survey tools, with real-time co-editing",
+   "ko": "사이냅 오피스: 워드, 엑셀, 파워포인트 기능과 설문 도구 폼으로 구성된 클라우드 오피스 서비스이며, 실시간 동시 편집을 지원한다"
+  },
+  {
+   "en": "Synap Document Filter: detects document types and extracts text and properties without the original application, used in search and security solutions",
+   "ko": "사이냅 문서필터: 문서 유형을 식별하고 원본 애플리케이션 없이 텍스트와 속성 정보를 추출하며, 검색 및 보안 솔루션에 사용된다"
+  },
+  {
+   "en": "Synap OCR: AI optical character recognition for IDs, cards, receipts and contracts, a core element of RPA and IDP workflows",
+   "ko": "사이냅 OCR: 신분증, 카드, 영수증, 계약서 이미지에서 문자를 인식하는 AI 솔루션으로, RPA 및 IDP 업무 자동화의 핵심 요소로 활용된다"
+  },
+  {
+   "en": "Synap DocuAnalyzer: analyzes document content and structure and converts it into data that LLMs and RAG systems can use",
+   "ko": "사이냅 도큐애널라이저: 문서의 내용과 구조를 분석해 LLM과 RAG 시스템이 활용할 수 있는 데이터로 변환한다"
+  },
+  {
+   "en": "Synap Assistant: on-premise LLM document assistant with Q&A, summarization and Agentic RAG, released July 2025",
+   "ko": "사이냅 어시스턴트: 온프레미스 환경에서 동작하는 문서 특화 LLM 비서로, 질의응답, 요약, Agentic RAG 기능을 제공하며 2025년 7월에 출시되었다"
+  },
+  {
+   "en": "Synap VoiceAnalyzer: speech analysis with speaker separation and identification, used in call center quality control, meeting minutes and evidence analysis",
+   "ko": "사이냅 보이스애널라이저: 화자 분리와 식별 기능을 갖춘 음성 분석 솔루션으로, 콜센터 품질 관리, 회의록 정리, 녹취 증거 분석에 사용된다"
+  },
+  {
+   "en": "Synap Kynapse: AI knowledge management and collaboration platform, launched 3 December 2025",
+   "ko": "사이냅 키냅스: 조직 지식을 체계적으로 관리하는 AI 지식 관리 협업 플랫폼으로, 2025년 12월 3일에 출시되었다"
+  },
+  {
+   "en": "DartPoint.AI: AI search service for corporate disclosures, in beta since December 2024, with paid B2C service planned for 2026",
+   "ko": "DartPoint.AI: 공시 정보를 학습한 AI 기업정보 검색 서비스로, 2024년 12월에 베타 서비스를 시작했으며 2026년 B2C 유료화를 계획하고 있다"
+  }
+ ],
+ "customers": {
+  "en": "Enterprise and public sector customers. The report states that its products are supplied to more than 7,000 enterprises and institutions through more than 300 solution and SI partners across about 70 solution and service areas, and that 47 of the 100 largest conglomerate groups use the document viewer. Enterprise customers in the United States, Japan, the Netherlands and China use the document viewer. Google Workspace Marketplace reaches more than 1 million individual users. The top five customers were 11.3% of FY2025 sales, and no customer exceeded 10%.",
+  "ko": "기업 및 공공기관 고객이다. 보고서는 70여 개 솔루션 및 서비스 영역에서 300여 개 이상의 솔루션 및 SI 파트너사를 통해 7,000개 이상의 기업과 기관에 제품을 공급한다고 밝혔다. 100대 대기업군 중 47개 그룹사가 문서뷰어를 사용하며, 미국, 일본, 네덜란드, 중국의 기업 고객에게도 문서뷰어를 공급한다. Google Workspace Marketplace를 통해서는 100만 명 이상의 개인 사용자를 확보했다고 밝혔다. 2025년 상위 5개 매출처는 전체 매출액의 11.3%이며, 10% 이상을 차지하는 거래처는 없다."
+ },
+ "competition": {
+  "en": "The report states that the document viewer holds the number one market share among central government, local government and school websites, citing adoption on 70% to 80% of those sites. For OCR, the report cites a TTA-certified 99.3% Hangul recognition rate and the largest number of references in Korea. The report does not name any competitors.",
+  "ko": "보고서는 중앙행정부, 지방자치단체, 학교 홈페이지의 70%~80%에 문서뷰어가 도입되어 해당 분야에서 시장 점유율 1위를 유지하고 있다고 밝혔다. OCR은 TTA 인증 99.3%의 한글 인식률과 국내 최다 레퍼런스를 근거로 제시했다. 보고서는 경쟁사를 명시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Launched Synap DocuAnalyzer, an AI training document analysis tool, in May",
+   "ko": "5월에 AI 학습용 문서분석도구인 사이냅 도큐애널라이저를 출시했다"
+  },
+  {
+   "year": "2024",
+   "en": "Started the beta of DartPoint.AI in December, after training on three years of DART disclosures; launched the document viewer SaaS for public agencies at the end of 2024",
+   "ko": "12월에 DART 공시 3년치를 학습한 DartPoint.AI 베타 서비스를 시작했고, 2024년 말 공공기관 대상 문서뷰어 SaaS 서비스를 시작했다"
+  },
+  {
+   "year": "2025",
+   "en": "Launched Synap Uploader, an HTML5-based large file upload solution, in February",
+   "ko": "2월에 HTML5 기반 대용량 파일 업로드 솔루션인 사이냅 업로더를 출시했다"
+  },
+  {
+   "year": "2025",
+   "en": "Launched Synap Assistant, an on-premise LLM document assistant, in July",
+   "ko": "7월에 온프레미스 LLM 기반 문서 특화 AI 비서인 사이냅 어시스턴트를 출시했다"
+  },
+  {
+   "year": "2025",
+   "en": "Launched Synap Kynapse, an AI knowledge management collaboration platform, on 3 December",
+   "ko": "12월 3일에 AI 지식 관리 협업 플랫폼인 사이냅 키냅스를 출시했다"
+  },
+  {
+   "year": "2026",
+   "en": "Launched Synap OCR IX, which adds VLM and AI Agent functions, on 26 January",
+   "ko": "1월 26일에 VLM과 AI Agent 기능을 추가한 사이냅 OCR IX를 출시했다"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Sales depend heavily on solution, SI and reseller partners, which the report describes as the largest share of revenue.",
+   "ko": "보고서에 따르면 매출 비중이 가장 큰 솔루션, SI 및 리셀러 파트너에 대한 의존도가 높다."
+  },
+  {
+   "en": "Prices may change with each customer's requirements, and the report notes that for some products price changes cannot be shown because contracts are negotiated case by case.",
+   "ko": "가격은 업체별 요구 조건에 따라 변동될 수 있으며, 계약이 개별 협상으로 진행되어 일부 제품은 가격 변동을 표시할 수 없다고 보고서는 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323000976",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

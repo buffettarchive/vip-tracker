@@ -1,0 +1,58 @@
+{
+ "tagline": {
+  "en": "Venture capital manager that forms and runs venture investment partnerships for early-stage companies",
+  "ko": "초기 창업기업에 투자하는 벤처투자조합을 결성하고 운용하는 벤처캐피탈"
+ },
+ "overview": {
+  "en": [
+   "Capstone Partners is a venture capital company registered with the Ministry of SMEs and Startups as a venture investment company under the Act on Promotion of Venture Investment. Its main business is forming venture investment partnerships and funds, investing their capital in early-stage companies, and managing those investments.",
+   "The company does not lend money. It takes equity stakes in technology companies that have high potential but weak capital and management resources, and it aims to recover its investment through M&A, IPOs or sales to other venture investors. Capital is raised from limited partners (LPs). These include policy institutions, national pension funds and other funds, mutual aid associations, financial institutions, and individual and institutional investors. The source describes performance fees paid to the managing partner, deducted from fund returns before distribution, but it does not state the company's fee revenue separately.",
+   "The source does not give the company's market share, rank or financial results, so its position in the Korean venture capital market cannot be assessed from this report."
+  ],
+  "ko": [
+   "캡스톤파트너스는 벤처투자촉진에 관한 법률에 따라 중소벤처기업부에 등록된 벤처투자회사이다. 주력 사업은 벤처투자조합 등 조합과 펀드를 결성하여 창업초기 기업에 투자하고 이를 운영하는 것이다.",
+   "이 회사는 대출이 아닌 지분투자 방식으로 운영된다. 잠재적으로 기술력이 높지만 자본과 경영여건이 취약한 기업에 지분을 투자하고, 인수합병, 기업공개 또는 다른 벤처투자자에 대한 지분 매각을 통해 투자자금을 회수하는 구조이다. 자금은 유한책임조합원으로 참여하는 정책기관, 국민연금 등 연기금, 공제회, 금융기관, 개인 및 기관투자자로부터 모집한다. 보고서에는 조합 수익 배분 시 업무집행조합원에 대한 성과보수를 조합재산에서 먼저 제외한다고 명시되어 있으나, 회사의 수수료 수익은 별도로 공시되어 있지 않다.",
+   "보고서에는 시장점유율, 순위 및 재무실적이 기재되어 있지 않아 국내 벤처캐피탈 시장에서의 위치는 이 자료만으로 평가할 수 없다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Venture investment partnerships and funds, formed with LP capital to take equity stakes in early-stage venture companies",
+   "ko": "LP 출자금으로 결성하여 창업초기 벤처기업에 지분을 투자하는 벤처투자조합과 펀드"
+  },
+  {
+   "en": "Post-investment management support for portfolio companies, including introductions to strategic partners (SI) and financial partners (FI) to help growth and overseas expansion",
+   "ko": "투자기업의 성장과 해외진출을 돕기 위해 전략적 파트너(SI)와 재무적 파트너(FI)를 주선하는 투자 후 사후관리 지원"
+  }
+ ],
+ "customers": {
+  "en": "On the capital side, LPs include policy institutions such as the Korea Fund of Funds and the Growth Ladder Fund, policy banks such as KDB and IBK, national pension funds, mutual aid associations, financial institutions, local governments, and individual and institutional investors. On the investment side, the portfolio companies are early-stage and small and mid-sized venture companies.",
+  "ko": "자금 측면에서 LP에는 한국모태펀드와 성장사다리펀드 등 정책기관, 산업은행과 기업은행 등 정책금융기관, 국민연금 등 연기금, 공제회, 금융기관, 지방자치단체, 개인 및 기관투자자가 포함된다. 투자 측면에서 투자대상은 창업초기 기업과 중소벤처기업이다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Venture investments carry high risk and generally require long holding periods, according to the source.",
+   "ko": "보고서에 따르면 벤처투자는 높은 리스크를 수반하며 상대적으로 긴 투자기간을 요한다."
+  },
+  {
+   "en": "IPO exits take a long time and involve many procedures, so timing of fund returns is uncertain.",
+   "ko": "기업공개를 통한 회수는 많은 시간과 다양한 절차가 필요하여 조합 수익의 실현 시점이 불확실하다."
+  },
+  {
+   "en": "Dissolution of a fund requires a special resolution of the partners' general meeting or unanimous consent, and a dissolution plan must be filed with the Ministry of SMEs and Startups.",
+   "ko": "조합 해산은 조합원 총회의 특별결의 또는 전체 동의가 필요하며, 해산계획을 중소벤처기업부에 제출해야 한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320000911",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

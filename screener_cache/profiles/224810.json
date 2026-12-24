@@ -1,0 +1,63 @@
+{
+ "tagline": {
+  "en": "Interior design and fit-out contractor for hotels, offices and commercial spaces",
+  "ko": "호텔, 오피스, 상업시설 등의 실내 설계 및 시공을 수행하는 실내건축 기업"
+ },
+ "overview": {
+  "en": [
+   "EOMJIHOUSE is an interior architecture and design company founded in 1985. It plans, designs and builds interior spaces for hotels, resorts, commercial facilities, offices and other buildings, and also runs a construction and development business for neighborhood living facilities and row houses aimed at high-end residential use.",
+   "The company earns revenue mainly from interior construction and design contracts awarded per project. The annual report describes its service as covering planning and design, construction, construction supervision and procurement of raw materials. As of the backlog table in the report, four projects were in progress, with progress rates from 13% to 95%.",
+   "The report states that interior construction and design demand is linked to national income and living standards rather than construction activity alone, and that remodeling market growth supports the industry. It also describes the company as one of the few firms in the industry able to offer the full project process."
+  ],
+  "ko": [
+   "엄지하우스는 1985년에 창립된 실내건축 및 디자인 회사이다. 호텔, 리조트, 상업시설, 오피스 등의 실내 공간을 기획, 설계, 시공하며, 고급 주거용 근린생활시설과 연립주택을 대상으로 한 건축 및 개발 사업도 영위하고 있다.",
+   "회사는 프로젝트 단위로 수주하는 실내건축 및 디자인 공사를 통해 주로 매출을 얻는다. 사업보고서는 회사의 서비스가 기획 및 설계, 시공, 시공감리, 원자재 수급을 포괄한다고 설명했다. 보고서의 수주잔고 표 기준으로 4개 현장이 진행 중이었으며, 진행률은 13%에서 95%이다.",
+   "보고서는 실내건축 및 디자인 수요가 건설경기뿐 아니라 국민소득 및 생활수준과 밀접하게 연관된다고 밝혔다. 리모델링 시장 확대도 산업 성장의 배경으로 제시했다. 또한 회사를 업계에서 기획부터 시공까지 전체 과정을 제공할 수 있는 몇 안 되는 기업으로 소개했다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Interior design and fit-out for hotels, resorts, commercial facilities and offices",
+   "ko": "호텔, 리조트, 상업시설, 오피스 등의 실내 설계 및 인테리어 시공"
+  },
+  {
+   "en": "Construction and development of neighborhood living facilities and row houses (high-end residential)",
+   "ko": "고급 주거용 근린생활시설 및 연립주택의 건축 및 개발"
+  }
+ ],
+ "customers": {
+  "en": "The report names Korean Air, Mona Yongpyong, Sono International, CJ Logistics, Samsung Electronics, YG Entertainment, Shinwon Development and Phoenix Central Pyeongchang, among others, as customers of its interior design and fit-out business. Client and project names for the backlog projects are withheld for confidentiality.",
+  "ko": "사업보고서는 설계 및 실내인테리어 사업의 주요 고객으로 대한항공, 모나용평, 소노인터내셔널, 씨제이대한통운, 삼성전자, YG엔터테인먼트, 신원종합개발, 휘닉스중앙평창 등을 제시했다. 수주잔고 현장의 발주처와 공사명은 영업 기밀로 공시하지 않았다."
+ },
+ "competition": {
+  "en": "The report describes the company as one of the few competitive firms in the industry able to deliver the full process from planning and design to construction supervision and material sourcing. The report does not give a market share or rank, and it names no competitors.",
+  "ko": "보고서는 회사를 기획 및 설계부터 시공감리, 원자재 수급까지 전체 과정을 제공할 수 있는 업계 내 몇 안 되는 경쟁력 있는 기업으로 소개했다. 보고서에는 시장점유율이나 순위가 제시되지 않았으며, 경쟁사도 명시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "1985",
+   "en": "Founded.",
+   "ko": "1985년 창립되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report describes domestic economic growth as relatively low and domestic demand as weak, following a structural slowdown.",
+   "ko": "보고서는 국내경제가 상대적으로 낮은 성장과 내수부진을 보이고 있다고 설명했다."
+  },
+  {
+   "en": "The report states that disclosing client and project details could affect future business, so the backlog table omits them.",
+   "ko": "보고서는 발주처 및 공사명을 공시할 경우 향후 영업에 영향을 미칠 수 있다고 판단하여 수주잔고 표에서 이를 생략했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001051",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

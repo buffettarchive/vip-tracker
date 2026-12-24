@@ -1,0 +1,109 @@
+{
+ "tagline": {
+  "en": "Korean IT security solutions and services firm with energy and power sector customers",
+  "ko": "에너지, 전력 분야 고객을 둔 정보보안 솔루션 및 서비스 기업"
+ },
+ "overview": {
+  "en": [
+   "Bellock supplies information security solutions, network solutions, operations management systems and information security services. The company covers the supply, construction and maintenance of security solutions, as well as the sale and distribution of security products, working with partner companies to run customer systems.",
+   "Revenue comes from two lines: security solutions and security services. In FY2025, security solutions accounted for 73.48% of revenue (KRW 26.00bn) and security services for 26.52% (KRW 9.38bn), out of total revenue of KRW 35.38bn. The source states that solution and service prices are set through bidding and negotiation with the customer, and vary with budget, specifications and quantity.",
+   "The company states that it has specialized expertise in the energy and power sector. In FY2025, power generation agencies accounted for 63.45% of sales by ordering party, followed by general companies at 12.10%, public institutions at 13.04% and financial institutions at 11.41%. The company is also pursuing B-Aegis, an anti-drone integrated control platform, as a new business for power plants, airports, ports and military facilities. The source expects cyber threats and related security investment demand to grow."
+  ],
+  "ko": [
+   "벨로크는 정보보안 솔루션, 네트워크 솔루션, 운영 관리 시스템, 정보보안 서비스를 제공하는 기업이다. 보안 솔루션의 공급, 구축, 유지보수와 보안 제품의 판매 및 유통을 함께 수행하며, 파트너사와 협력하여 고객 시스템을 운영하고 있다.",
+   "매출은 보안솔루션과 보안서비스 두 축에서 발생한다. 2025년 매출 총액 353.82억원 가운데 보안솔루션은 73.48%(259.97억원), 보안서비스는 26.52%(93.85억원)였다. 솔루션 및 서비스 가격은 입찰을 통해 제시되고 고객사와 협의를 거쳐 결정되며, 고객의 예산, 제품 사양, 수량 등에 따라 달라진다고 명시되어 있다.",
+   "당사는 에너지 및 전력 분야에서 전문성을 확보하고 있다고 밝혔다. 2025년 발주처별 매출 비중은 발전기관 63.45%, 일반기업 12.10%, 공공기관 13.04%, 금융기관 11.41%였다. 당사는 발전소, 공항, 항만, 군사시설 등을 대상으로 한 안티드론 통합관제 플랫폼 B-Aegis를 신사업으로 추진하고 있다. 보고서는 사이버 위협 증가에 따라 정보보안 투자 수요가 확대될 것으로 보고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Security solutions",
+    "ko": "보안솔루션",
+    "pct": 73.48
+   },
+   {
+    "en": "Security services",
+    "ko": "보안서비스",
+    "pct": 26.52
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Backbone switches (Cisco Nexus 9000 Series and others), resold to carry high-volume traffic between network segments",
+   "ko": "백본 스위치(Cisco Nexus 9000 Series 등), 망 간 대용량 트래픽 처리용으로 판매되는 제품"
+  },
+  {
+   "en": "Next-generation firewalls (Bluemax NGF, TrusGuard, FG) for detecting and blocking threats across wired and wireless IT environments",
+   "ko": "차세대 방화벽(Bluemax NGF, TrusGuard, FG 등), 유무선 IT 환경의 위협 탐지 및 차단용 제품"
+  },
+  {
+   "en": "Intrusion prevention (IPS), DDoS protection and wireless intrusion prevention (WIPS) for network attack detection and blocking",
+   "ko": "침입방지(IPS), DDoS 대응, 무선침입방지(WIPS) 솔루션, 네트워크 공격 탐지 및 차단용 제품"
+  },
+  {
+   "en": "Network access control, network forensics (NDR), privileged account and password management (APPM) and integrated account management (NGS) solutions",
+   "ko": "네트워크 접근제어(Genian NAC), 네트워크 포렌식(NDR), 통합 패스워드 관리(APPM), 통합 계정관리(NGS) 솔루션"
+  },
+  {
+   "en": "Infrastructure vulnerability assessment (SoildStep) and SaaS monitoring (WhaTap) for system and application security checks",
+   "ko": "인프라 취약점 점검(SoildStep) 및 SaaS 모니터링(WhaTap), 시스템 및 애플리케이션 보안 점검과 모니터링용 제품"
+  },
+  {
+   "en": "B-SOP, an in-house port vulnerability analysis system that monitors and blocks unauthorized ports in ICT facilities",
+   "ko": "자체 개발 포트 취약점 분석 시스템 B-SOP, ICT 설비의 비인가 포트를 모니터링하고 차단하는 솔루션"
+  },
+  {
+   "en": "B-CMS, an in-house information security regulation management system for managing laws, internal rules and assessment items",
+   "ko": "자체 개발 정보보안 규정관리 시스템 B-CMS, 법령, 내부 보안규정, 평가 항목을 관리하는 솔루션"
+  },
+  {
+   "en": "i-Object Track, a deep learning CCTV video analysis system developed by subsidiary VCI, used for event detection and monitoring",
+   "ko": "딥러닝 CCTV 영상분석 솔루션 i-Object Track, 자회사 브이씨아이가 개발했으며 이벤트 탐지와 관제에 사용되는 제품"
+  },
+  {
+   "en": "FOCS, a firewall policy management solution acquired from its prior manufacturer and produced directly by the company",
+   "ko": "방화벽 정책 통합관리 솔루션 FOCS, 기존 제조사로부터 솔루션을 인수하여 직접 생산 및 공급하는 제품"
+  },
+  {
+   "en": "L-SRM rack management software for rack work management, remote door control and real-time monitoring in server rooms and data centers",
+   "ko": "랙 통합 관리 시스템 L-SRM, 서버 룸과 데이터센터의 랙 작업관리, 원격 제어, 실시간 모니터링용 소프트웨어"
+  },
+  {
+   "en": "B-PLMS, a web-based paperless electronic meeting system covering room booking through minutes",
+   "ko": "전자회의 시스템 B-PLMS, 회의실 예약부터 회의록 작성까지 지원하는 웹 서비스"
+  },
+  {
+   "en": "B-Aegis, an anti-drone integrated control platform that fuses RF scanners, radar and EO/IR cameras, being pursued as a new business",
+   "ko": "안티드론 통합관제시스템 B-Aegis, RF 스캐너, 레이더, EO/IR 카메라를 융합하는 플랫폼으로 신사업으로 추진 중인 제품"
+  },
+  {
+   "en": "Data center products including virtualization platforms (Nutanix, Vxrail), servers and storage (Dell), UPS, racks and KVM devices",
+   "ko": "데이터센터 제품, 가상 컴퓨터 플랫폼(Nutanix, Vxrail), 서버 및 스토리지(Dell), UPS, 랙, KVM 장치"
+  }
+ ],
+ "customers": {
+  "en": "In FY2025, power generation agencies accounted for 63.45% of sales, public institutions 13.04%, financial institutions 11.41% and general companies 12.10%. Named customers include a power generation subsidiary of Korea Electric Power Corporation, Korea Hydro and Nuclear Power, the Korea Power Exchange and power maintenance agencies. The company also serves private power plants, public institutions, financial institutions and general companies.",
+  "ko": "2025년 발주처별 매출 비중은 발전기관 63.45%, 공공기관 13.04%, 금융기관 11.41%, 일반기업 12.10%였다. 명시된 주요 고객은 한국전력공사의 발전 자회사, 한국수력원자력, 전력거래소, 전력 유지보수 기관이며, 민간 발전소, 공공기관, 금융기관, 일반 기업에도 서비스를 제공하고 있다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": {
+  "en": "The source states that i-Object Track was developed by VCI, a 100% owned subsidiary of the company. The source does not discuss the largest shareholder, shareholder returns or treasury shares.",
+  "ko": "자회사 브이씨아이는 당사가 100% 보유한 자회사이며, 지능형 영상 감시 솔루션 i-object 솔루션을 개발했다. 최대주주, 주주환원, 자기주식에 대한 내용은 원문에 없다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318000778",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

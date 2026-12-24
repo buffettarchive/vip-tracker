@@ -1,0 +1,115 @@
+{
+ "tagline": {
+  "en": "Telecom network and IoT solutions for carriers, public agencies and enterprises",
+  "ko": "통신사업자, 공공기관, 기업을 대상으로 통신 네트워크 및 IoT 솔루션을 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Nable develops ICT telecom solutions and sells them to telecom carriers, public agencies and enterprises. Its product lines cover smart network solutions (including NAG, APCS and a smart push system), MCPTT disaster-safety network solutions, Enterprise VoIP solutions, and AIoT solutions. The AIoT line includes a smart manhole control solution, a smart concrete curing management solution and a generative AI patent solution launched in 2025.",
+   "Nable earns revenue mainly through licenses and services delivered under individual contracts with customers, according to the report. Its main customers are SK Telecom, SK Broadband, KT and LG Uplus in Korea, along with general companies and public agencies. Domestic sales account for 80% of revenue and overseas sales for 20%, with the overseas portion mainly tied to MCPTT solutions sold through Samsung Electronics. FY2025 revenue was KRW 19.189bn, and the 기타 (other) category, which the report does not break down further, made up 52.5% of it.",
+   "The report gives no market share or industry rank for Nable. It states that the company became the first small and mid-sized company registered as a 5G specialized network telecom business operator in 2022. As of the report date, contracts still open totaled 44 contracts worth KRW 13.791bn, of which KRW 7.236bn had been delivered and KRW 6.555bn remained as backlog."
+  ],
+  "ko": [
+   "네이블은 ICT 통신솔루션을 자체 개발해 통신사업자, 공공기관, 기업에 공급한다. 제품군은 스마트 네트워크 솔루션(NAG, APCS, 스마트 푸시 시스템 등), 재난안전망 MCPTT 솔루션, Enterprise VoIP 솔루션, AIoT 솔루션으로 나뉜다. AIoT 제품군에는 스마트 맨홀 관제 솔루션, 스마트 양생관리 솔루션, 2025년 선보인 생성형 AI 기반 스마트페이턴트 솔루션이 포함된다.",
+   "네이블은 주로 고객과의 개별 계약에 따라 라이선스 및 용역 형태로 매출을 올린다고 보고서는 밝히고 있다. 국내 주요 고객은 SKT, SKB, KT, LGU+와 일반기업, 공공기관이다. 국내 매출 비중은 80%이고 해외 매출 비중은 20%이며, 해외 매출은 주로 삼성전자를 통해 공급하는 MCPTT 솔루션과 관련된다. 2025년 매출액은 191.89억원이며, 보고서가 세부 내역을 밝히지 않은 기타 항목이 그중 52.5%를 차지했다.",
+   "보고서에는 네이블의 시장점유율이나 업계 순위가 나와 있지 않다. 2022년 중소기업 최초로 5G특화망 기간통신사업자로 등록했다는 내용은 확인된다. 공시서류 작성기준일 현재 거래가 끝나지 않은 계약은 총 44건, 137.91억원이며, 이 중 72.36억원이 납품되었고 수주 잔고는 65.55억원이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Wired-wireless convergence communications and IoT (Centrex, MCPTT solutions and others)",
+    "ko": "유무선 융합 통신 및 IoT (Centrex, MCPTT 솔루션 외)",
+    "pct": 35.1
+   },
+   {
+    "en": "All-IP communications security (SBC and others)",
+    "ko": "All-IP 통신 보안 (SBC 외)",
+    "pct": 12.4
+   },
+   {
+    "en": "Other (not broken down in the source)",
+    "ko": "기타 (보고서에 세부 내역 없음)",
+    "pct": 52.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "NAG (Network API Gateway): exposes carrier infrastructure services as APIs for outside use. Used as infrastructure for SKT services such as T phone, roaming and iPhone call recording.",
+   "ko": "NAG (Network API Gateway): 이동통신사 인프라 서비스를 외부에서 API로 활용하도록 제공한다. SKT의 T전화, 바로로밍, 아이폰통화녹음 서비스의 주요 인프라로 쓰인다."
+  },
+  {
+   "en": "APCS (Auto Provisioning and Configuration Server): delivers system and service configuration to various devices based on the OMA standard.",
+   "ko": "APCS (Auto Provisioning and Configuration Server): OMA 표준 기반으로 다양한 단말에 시스템 및 서비스 설정 정보를 전달한다."
+  },
+  {
+   "en": "Smart push system: a self-hosted push service for closed networks where public push services cannot be used.",
+   "ko": "스마트 푸시 시스템: 공개 푸시 서비스를 쓸 수 없는 폐쇄망 사업장에서 자체 푸시 서비스를 제공한다."
+  },
+  {
+   "en": "5G specialized network (Ieum 5G) deployments: built at Ewha Mokdong Hospital and supplied to railway infrastructure and smart factories.",
+   "ko": "5G특화망(이음 5G) 구축: 이대목동병원에 구축, 실증했고 철도인프라 및 스마트 팩토리 분야에 공급했다."
+  },
+  {
+   "en": "MCPTT disaster-safety network solutions (MPGW, Presence, Recording, Client-SDK, WebAPI, MDS, TEL-IWF, API-GW): security, recording and status management systems for MCPTT services sold to global carriers.",
+   "ko": "MCPTT 재난안전망 솔루션 (MPGW, Presence, Recording, Client-SDK, WebAPI, MDS, TEL-IWF, API-GW): 글로벌 통신사업자에 공급하는 MCPTT 서비스용 보안, 녹취, 상태 관리 시스템이다."
+  },
+  {
+   "en": "Enterprise VoIP solutions (IP-Centrex, SBC, IP-PBX FMC, SG VoIP security device): hosted and on-premise enterprise calling systems for carriers, public agencies and enterprises.",
+   "ko": "Enterprise VoIP 솔루션 (IP-Centrex, SBC, IP-PBX FMC, VoIP 보안장비 SG): 통신사업자, 공공기관, 기업에 공급하는 호스팅형 및 구축형 기업 통화 시스템이다."
+  },
+  {
+   "en": "AIoT solutions: smart manhole control, smart concrete curing management for construction sites, and railway disaster management devices and control platform for Korea Rail Network Authority.",
+   "ko": "AIoT 솔루션: 스마트 맨홀 관제, 건설현장 스마트 양생관리, 한국철도공사의 스마트 재해관리 시스템용 안전관리 디바이스 및 관제 플랫폼이다."
+  },
+  {
+   "en": "Smart patent solution (generative AI): conversational patent search, patent summary and analysis, and draft patent specifications for law firms and companies, covering Korea, US, Japan and Europe.",
+   "ko": "스마트페이턴트 솔루션 (생성형 AI): 특허법인과 기업을 대상으로 대화형 특허 검색, 특허 요약 및 분석, 특허명세서 초안 작성을 제공하며 한국, 미국, 일본, 유럽 특허를 지원한다."
+  }
+ ],
+ "customers": {
+  "en": "Domestic customers include SK Telecom, SK Broadband, KT, LG Uplus, general companies and public agencies, with domestic sales at 80% of revenue. Overseas sales at 20% relate mainly to MCPTT solutions supplied to overseas carriers through Samsung Electronics. Large construction companies and public agencies are targets for the IoT solutions.",
+  "ko": "국내 고객은 SKT, SKB, KT, LGU+, 일반기업, 공공기관이며 국내 매출 비중은 80%이다. 해외 매출 비중 20%는 주로 삼성전자를 통해 해외 통신사업자에 공급하는 MCPTT 솔루션과 관련된다. IoT 솔루션은 대형 건설사와 공공기관을 대상으로 영업한다."
+ },
+ "competition": {
+  "en": "The report gives no market share or rank for Nable and names no competitors. It says most customers pick vendors through competitive bidding, that vendors must understand the customer's network and keep ongoing relationships, and that public agency purchases require commercial products and security certificates, which makes market entry difficult for vendors without full technical capability and skilled support staff.",
+  "ko": "보고서는 네이블의 시장점유율이나 순위를 밝히지 않았으며 경쟁사도 언급하지 않았다. 대부분의 고객이 경쟁입찰로 업체를 선정하며, 고객 통신망에 대한 이해와 지속적인 관계가 필요하다고 설명했다. 공공기관은 상용화 제품과 보안 인증서를 요구해 기술력과 기술지원 인력이 부족한 업체의 진입이 어렵다고 보고서는 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2021",
+   "en": "Began a Samsung Electronics 5G core equipment and 5G terminal verification business.",
+   "ko": "삼성전자 5G 코어 장비 및 5G 단말 검증 사업을 시작했다."
+  },
+  {
+   "year": "2022",
+   "en": "Registered as a 5G specialized network telecom business operator, described in the report as the first small and mid-sized company to do so.",
+   "ko": "5G특화망 기간통신사업자로 등록했으며, 보고서는 중소기업 최초라고 밝혔다."
+  },
+  {
+   "year": "2022",
+   "en": "Selected as the lead operator for the private medical sector in the Ieum 5G B2B service activation project.",
+   "ko": "이음5G B2B서비스 활성화 사업의 민간의료 부문 주관사로 선정되었다."
+  },
+  {
+   "year": "2025",
+   "en": "Launched a generative AI (LLM) natural language processing model for a new AI business, the smart patent solution.",
+   "ko": "생성형 AI(LLM) 기반 자연어 처리 모델을 활용한 신규 AI 사업인 스마트페이턴트 솔루션을 선보였다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260310002871",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

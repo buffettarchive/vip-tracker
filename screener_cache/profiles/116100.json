@@ -1,0 +1,93 @@
+{
+ "tagline": {
+  "en": "Maker of commercial vehicle chassis parts, mainly for OEM and aftermarket customers",
+  "ko": "상용차 섀시 부품을 제조해 OEM과 보수용 시장에 공급하는 자동차부품 회사"
+ },
+ "overview": {
+  "en": [
+   "Sun Machinery makes commercial vehicle chassis parts, including hydraulic power brake assemblies, stabilizer cab mounting assemblies and arm idler assemblies. The report divides the business into two segments: automotive parts, which supplies OEM and domestic and overseas aftermarket (RE) customers, and medical devices, which includes air quality meters (SAC) and walking aids.",
+   "Most revenue comes from orders placed by vehicle makers and parts module suppliers, mainly on an OEM basis. Revenue was KRW 36.079bn in FY2025, of which automotive parts accounted for 99.38% and medical devices for 0.62%. Exports were 17.03% of FY2025 revenue. Prices vary by sales route, with direct supply to domestic vehicle makers and indirect supply to overseas vehicle makers, and the company handles about 1,800 model numbers.",
+   "The report does not state Sun Machinery's market share or industry rank. It says the company is developing new products, including eco-friendly high-performance parts, based on orders for hydrogen and electric vehicle components."
+  ],
+  "ko": [
+   "태양기계는 상용차 섀시 부문 부품을 생산한다. 주요 제품은 유압식 파워브레이크 제동장치 조립품, 스태빌라이저 캡 마운팅 조립품, 암 아이들러 조립품 등이다. 사업부문은 OE 시장과 국내외 보수용(RE) 시장에 납품하는 자동차부품 부문과 공기질측정기, 보행보조차 등을 다루는 의료기기 부문으로 나뉜다.",
+   "수익은 완성차 및 부품모듈업체의 주문에 따른 OEM 판매에서 대부분 발생한다. 2025년 매출은 36,079백만원이었으며, 이 중 자동차부품이 99.38%, 의료기기가 0.62%를 차지했다. 2025년 수출 비중은 17.03%였다. 단가는 국내 완성차 업체 직접 납품과 해외 완성차 업체 간접 납품 등 판매 형태에 따라 다르며, 제품 형번은 약 1,800개로 구성된다고 설명했다.",
+   "보고서에는 태양기계의 시장 점유율이나 업계 순위가 기재되어 있지 않다. 회사는 수소 및 전기자동차 부품 수주를 바탕으로 친환경 고성능 제품 등 신제품을 개발하고 있다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Brake units and forged bracket parts, etc.",
+    "ko": "제동장치 및 주단조브라켓류 등",
+    "pct": 84.79
+   },
+   {
+    "en": "EGR housing, etc. (exhaust gas recirculation device)",
+    "ko": "EGR하우징 등 (배기가스재순환장치)",
+    "pct": 10.17
+   },
+   {
+    "en": "Tilting module (stabilizer cab mounting)",
+    "ko": "틸팅 모듈 (스태빌라이저 캡 마운팅)",
+    "pct": 3.03
+   },
+   {
+    "en": "Arm idler (steering link)",
+    "ko": "암아이들러 (조향링크)",
+    "pct": 1.39
+   },
+   {
+    "en": "Medical devices, air quality meter (SAC), etc.",
+    "ko": "의료기기, 공기질측정기(SAC) 등",
+    "pct": 0.62
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Hydraulic power brake (HPB) assembly, a chassis brake unit for commercial vehicles such as buses, trucks and special-purpose vehicles",
+   "ko": "유압식 파워브레이크(HPB) 조립품, 버스, 트럭, 특장차 등 상용차 섀시용 제동장치"
+  },
+  {
+   "en": "Stabilizer cab mounting assembly, including the tilting module used for cab tilting",
+   "ko": "스태빌라이저 캡 마운팅 조립품, 캡 틸팅에 쓰이는 틸팅 모듈 포함"
+  },
+  {
+   "en": "Arm idler assembly, used in steering links",
+   "ko": "암 아이들러 조립품, 조향링크에 사용"
+  },
+  {
+   "en": "EGR housing, used in exhaust gas recirculation devices",
+   "ko": "EGR하우징, 배기가스재순환장치에 사용"
+  },
+  {
+   "en": "Brake units and forged bracket parts, sold as single components and modules",
+   "ko": "제동장치 및 주단조브라켓류, 단품 및 모듈 형태로 판매"
+  },
+  {
+   "en": "Air quality meter (SAC) and walking aids, medical devices",
+   "ko": "공기질측정기(SAC) 및 보행보조차 등 의료기기"
+  }
+ ],
+ "customers": {
+  "en": "Sales are made through the company's sales team, mostly on an OEM basis against orders from vehicle makers and parts module suppliers. FY2025 sales by channel were vehicle makers 56.6%, parts module suppliers 14.1%, exports 17.0%, after-sales service 4.0% and other 8.3%. Export sales are made directly or indirectly, with the report noting supply to overseas vehicle makers and Tier 1 parts suppliers.",
+  "ko": "판매는 영업팀을 통해 이루어지며, 대부분 완성차 및 부품모듈업체의 주문에 따른 OEM 판매이다. 판매처별 비중은 완성차 56.6%, 부품모듈업체 14.1%, 수출 17.0%, A/S 4.0%, 기타 8.3%이다. 수출은 해외 완성차 업체로의 직접 또는 간접 납품으로 이루어진다고 보고서는 설명했다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320001219",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,135 @@
+{
+ "tagline": {
+  "en": "Makes MEMS-based Probe Cards for semiconductor wafer testing, mainly supplied to Samsung Electronics",
+  "ko": "MEMS 기반 반도체 웨이퍼 테스트용 Probe Card를 제조하며 주요 고객은 삼성전자이다"
+ },
+ "overview": {
+  "en": [
+   "PMT designs and manufactures Probe Cards, which are inspection parts used in wafer testing. A Probe Card connects test equipment to the wafer, and its probe pins contact the wafer pads to check the electrical characteristics and defects of each chip. Because Probe Cards are built to match a chip's circuit and pad layout, new devices, process generation changes, and replacement of worn cards create demand for new products. PMT earns revenue by selling these cards, and 98.1% of 1H26 revenue came from Probe Cards, with the remaining 1.9% classed as other.",
+   "PMT was founded in 2004 as Microfriend in Gunpo, Gyeonggi-do, and listed on KOSDAQ in 2016. Protec became the largest shareholder in 2020, and the company changed its name to PMT in March 2023. The company produces NAND Probe Cards using 2D MEMS and DRAM Burn-in and NOR Flash Probe Cards using 3D MEMS. Its main customer is Samsung Electronics, and it also supplies Taiwan's MXIC.",
+   "After Samsung Electronics requalified its 2D MEMS Probe Card in July 2025 and supply resumed in August 2025, PMT's share of Samsung's NAND Probe Card market rose from 6.2% in 2025 to 37.7% in 1Q26, according to the source. The source forecasts a return to operating profit in 2026F and further profit growth in 2027F, based on NAND supply expansion and improved 2D MEMS yields."
+  ],
+  "ko": [
+   "피엠티는 웨이퍼 테스트에 쓰이는 검사 부품 Probe Card를 설계하고 제조한다. Probe Card는 테스트 장비와 웨이퍼를 전기적으로 연결하며, 카드에 형성된 Probe Pin이 웨이퍼 Pad에 접촉해 칩의 전기적 특성과 불량 여부를 검사한다. Probe Card는 칩의 회로와 Pad 배열에 맞춰 제작되므로 신규 Device 개발, 공정 세대 전환, 마모에 따른 교체 수요가 발생한다. 피엠티는 이 카드를 판매해 매출을 얻으며, 1H26 기준 매출의 98.1%가 Probe Card, 나머지 1.9%가 기타로 구성되었다.",
+   "피엠티는 2004년 경기도 군포에서 마이크로프랜드라는 사명으로 설립되었고, 2016년 코스닥 시장에 상장했다. 2020년 7월 프로텍이 최대주주가 되었으며, 2023년 3월 사명을 피엠티로 변경했다. 회사는 2D MEMS 방식으로 NAND용 Probe Card를, 3D MEMS 방식으로 DRAM Burn-in용 및 대만 고객사향 NOR Flash용 Probe Card를 생산한다. 주요 고객은 삼성전자이며, 대만 MXIC에도 공급한다.",
+   "삼성전자가 2025년 7월 2D MEMS Probe Card를 재인증한 뒤 8월부터 공급이 재개되었으며, 삼성전자 NAND용 Probe Card 시장 내 피엠티의 점유율은 2025년 6.2%에서 2026년 1분기 37.7%로 상승했다고 보고서는 밝혔다. 보고서는 NAND 공급 확대와 2D MEMS 수율 개선을 바탕으로 2026F 흑자전환, 2027F 이익 성장을 전망했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue mix",
+   "ko": "2026년 상반기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Probe Card",
+    "ko": "Probe Card",
+    "pct": 98.1
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 1.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "NAND Wafer Test Probe Card, produced with 2D MEMS and fully supplied to Samsung Electronics for NAND wafer testing. The source gives its revenue weight as about 80% of main products.",
+   "ko": "2D MEMS 방식으로 생산하는 NAND용 Wafer Test Probe Card이며 전량 삼성전자에 공급한다. 보고서는 주요 제품 중 매출 비중을 약 80% 수준으로 제시했다."
+  },
+  {
+   "en": "DRAM Wafer Burn-in Probe Card, produced with 3D MEMS for Samsung Electronics. The source gives its revenue weight as about 20% of main products.",
+   "ko": "3D MEMS 방식으로 생산하는 DRAM용 Wafer Burn-in Probe Card이며 삼성전자향이다. 보고서는 주요 제품 중 매출 비중을 약 20%로 제시했다."
+  },
+  {
+   "en": "NOR Flash Probe Card for a Taiwan customer, produced with 3D MEMS.",
+   "ko": "대만 고객사향 NOR Flash용 Probe Card이며 3D MEMS 방식으로 생산한다."
+  }
+ ],
+ "customers": {
+  "en": "Samsung Electronics is the main customer, and the company supplies Samsung with NAND and DRAM Probe Cards. In Taiwan, the source says PMT received product certification from ProMOS in 2008 and from MXIC in 2018, and sells through a local agent that assembles components produced in Korea.",
+  "ko": "주요 고객은 삼성전자이며 NAND와 DRAM용 Probe Card를 공급한다. 대만에서는 2008년 ProMOS, 2018년 MXIC로부터 제품 인증을 받았으며, 현지 Agent를 통해 국내에서 생산한 구성품을 현지에서 조립해 공급한다고 보고서는 밝혔다."
+ },
+ "competition": {
+  "en": "The source does not give PMT's global Probe Card market rank. It gives PMT's share of Samsung's NAND Probe Card market as 6.2% in 2025 and 37.7% in 1Q26. Named competitors are FormFactor (US), MJC and JEM (Japan), and Korea Instrument, TSE and Micro To Nano (Korea). The source notes that the global market is led by a few large suppliers and that new entrants need considerable time for qualification and supplier selection.",
+  "ko": "보고서는 피엠티의 글로벌 Probe Card 시장 순위는 제시하지 않았다. 삼성전자 NAND용 Probe Card 시장 내 점유율은 2025년 6.2%, 2026년 1분기 37.7%로 제시했다. 주요 경쟁사로는 미국 FormFactor, 일본 MJC와 JEM, 국내 Korea Instrument, 티에스이, 마이크로투나노가 언급되었다. 보고서는 글로벌 시장이 상위 업체 중심으로 형성되어 있고 신규 업체의 진입에는 상당한 시간이 걸린다고 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2004",
+   "en": "Company founded in Gunpo, Gyeonggi-do, as Microfriend, to make and sell semiconductor inspection equipment.",
+   "ko": "경기도 군포에서 마이크로프랜드라는 사명으로 반도체 검사장치 제조 및 판매를 목적으로 설립되었다."
+  },
+  {
+   "year": "2006",
+   "en": "Samsung Electronics approved mass production of its 3D MEMS Probe Card, and sales began in earnest.",
+   "ko": "삼성전자로부터 3D MEMS Probe Card 양산 승인을 받아 본격적으로 매출이 발생했다."
+  },
+  {
+   "year": "2016",
+   "en": "Listed on the KOSDAQ market.",
+   "ko": "코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2020",
+   "en": "Protec became the largest shareholder through a share transfer agreement.",
+   "ko": "주식양수도 계약을 통해 프로텍이 최대주주가 되었다."
+  },
+  {
+   "year": "2023",
+   "en": "Renamed to PMT and commercialized the 2D MEMS Probe Card in May.",
+   "ko": "사명을 피엠티로 변경했으며, 5월 2D MEMS Probe Card를 상용화했다."
+  },
+  {
+   "year": "2025",
+   "en": "Requalified its 2D MEMS Probe Card at Samsung Electronics in July, and supply resumed in August.",
+   "ko": "7월 2D MEMS Probe Card 재인증을 통과했고 8월부터 삼성전자 공급이 재개되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source highlights the recovery in PMT's share of Samsung's NAND Probe Card market, from 6.2% in 2025 to 37.7% in 1Q26.",
+   "ko": "보고서는 삼성전자 NAND용 Probe Card 시장 내 점유율이 2025년 6.2%에서 2026년 1분기 37.7%로 상승한 점을 강조했다."
+  },
+  {
+   "en": "The source forecasts 2026F revenue of KRW 61.2bn (+141.9% YoY) and operating profit of KRW 1.9bn, a swing to profit, driven by NAND Probe Card supply expansion. It notes that low 2D MEMS Probe Pin yields will limit the profit improvement.",
+   "ko": "보고서는 2026F 매출액 612억원(+141.9% YoY), 영업이익 19억원으로 흑자전환을 전망했다. 다만 2D MEMS Probe Pin의 낮은 생산 수율로 수익성 개선은 제한적일 것으로 예상했다."
+  },
+  {
+   "en": "The source forecasts 2027F revenue of KRW 90.1bn (+47.4% YoY) and operating profit of KRW 8.4bn (+353.6% YoY), with the operating margin reaching 9.4% as NAND supply expands and yields improve.",
+   "ko": "보고서는 2027F 매출액 901억원(+47.4% YoY), 영업이익 84억원(+353.6% YoY)을 전망했으며, NAND 공급 확대와 Probe Pin 수율 개선에 따라 영업이익률이 9.4%까지 상승할 것으로 기대했다."
+  },
+  {
+   "en": "The source notes that a new plant construction in 2027 and development of DRAM, HBM and CIS Probe Cards could open new markets, once customer qualification is completed.",
+   "ko": "보고서는 2027년 신공장 건설을 통한 생산능력 확대와 DRAM, HBM, CIS용 Probe Card 개발이 고객사 인증을 거치면 신규 시장 진출로 이어질 수 있다고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source says low production yields in 2D MEMS Probe Pins limit the profit recovery.",
+   "ko": "보고서는 2D MEMS Probe Pin의 낮은 생산 수율이 수익성 회복을 제한할 수 있다고 밝혔다."
+  },
+  {
+   "en": "The source says that if hyperscaler capex plans are cut and GPU or memory orders decline, short-term semiconductor demand would be negatively affected, and that US data center regulation could slow the pace of new capacity.",
+   "ko": "보고서는 하이퍼스케일러의 CAPEX 계획이 하향 조정되고 GPU, 메모리 발주가 감소하면 단기 반도체 수요에 부정적 영향이 불가피하다고 밝혔다. 미국 데이터센터 규제도 신규 CAPA 증가 속도를 늦출 수 있다고 보았다."
+  },
+  {
+   "en": "The source says entering NAND, DRAM and HBM markets requires technology development and customer qualification, since each product has different test conditions and suppliers.",
+   "ko": "보고서는 NAND, DRAM, HBM은 제품별 검사 조건과 공급업체가 달라 신규 시장 진입에 기술 개발과 고객사 인증이 필요하다고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "Protec is the largest shareholder with 48.54% (9,707,708 shares) at the end of 1H26. Including Oh Tae-yeop and three other executives, the largest shareholder and related parties hold 48.75%. In June 2026, PMT carried out a rights offering of 9,180,134 shares, which raised the total issued shares to 20,000,000, and Protec subscribed for 4,527,708 shares to keep its stake. Mirae Asset Global Investments reported a 7.79% stake (842,805 shares) as of June 30, 2026, based on the pre-offering share count, which the source states equals 4.21% after the offering. Employee stock ownership holds 1.20%, and minority shareholders hold 35.44%. The company holds no treasury shares.",
+  "ko": "최대주주 프로텍은 2026년 상반기말 기준 48.54%(9,707,708주)를 보유하고 있으며, 오태엽 대표이사 등 임원 4인을 포함한 최대주주 및 특수관계인 지분 합계는 48.75%이다. 2026년 6월 주주배정 유상증자(9,180,134주)로 발행주식 수가 20,000,000주로 증가했으며, 프로텍은 4,527,708주를 인수해 지분율을 유지했다. 미래에셋자산운용은 2026년 7월 대량보유상황보고서에서 6월 30일 기준 7.79%(842,805주)를 보고했으며, 이는 유상증자 이전 발행주식총수 기준이고 증자 후에는 4.21%이다. 우리사주조합은 1.20%, 소액주주는 35.44%를 보유하고 있으며, 자기주식은 없다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "98132",
+  "date": "2026-11-13",
+  "title": "점유율 상승과 수율 개선이 만드는 실적 회복",
+  "page": "https://m.stock.naver.com/research/company/98132"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

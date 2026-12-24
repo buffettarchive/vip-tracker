@@ -1,0 +1,68 @@
+{
+ "tagline": {
+  "en": "Manufactures certified smart cards for banks and card issuers, mainly on order",
+  "ko": "은행과 카드사에 납품하는 인증 스마트카드를 주문 생산하는 업체이다"
+ },
+ "overview": {
+  "en": [
+   "Cellfie Global manufactures smart cards certified by VISA, MasterCard, JCB, China UnionPay, AMEX and the Korea Financial Telecommunications and Clearings Institute. Products include credit, check, transit and ID cards. The company describes its business as split into COS (Chip Operating System) work and card manufacturing.",
+   "Its main customers are dual-licensed banks and card companies. The company produces to order, with orders won through public bids, projects and individual quotes. The business report says order details are customer confidential and that unit-price contracts are placed through individual purchase orders rather than forming long-term revenue, so it does not disclose order backlog.",
+   "Total sales were KRW 33.0bn in FY2025 (33,009,160 thousand KRW) and card products made up 95.2% of that. FY2024 sales were KRW 31.3bn. The company set up a US subsidiary in 2015 to pursue overseas growth after describing domestic market growth as slowing. Per the footnotes, exports labelled as excluding the United States were 21.8% of total sales in FY2025. The source does not give the company's market share or ranking."
+  ],
+  "ko": [
+   "셀피글로벌은 VISA, MasterCard, JCB, China Union Pay, AMEX, 금융결제원의 제조인증을 받아 신용카드, 체크카드, 교통카드, ID카드 등 스마트카드를 제조하는 업체이다. 사업은 스마트카드용 COS(Chip Operating System) 부문과 제조 부문으로 나눠 볼 수 있다고 보고서는 설명한다.",
+   "주요 고객은 겸영은행과 카드사이다. 공개입찰, 프로젝트, 개별견적에 따른 발주를 통해 주문을 받아 생산하는 방식이다. 보고서는 수주 세부 내용이 고객사 기밀정보이며, 카드사와의 단가계약은 개별 주문서로 수시 발주되어 장기 매출 형태가 아니라고 밝혔다. 이에 따라 수주잔고는 별도로 공개하지 않았다.",
+   "2025년 매출액은 33,009,160천원이었으며, 이 중 카드 제품이 95.2%를 차지했다. 2024년 매출액은 31,317,379천원이었다. 셀피글로벌은 2015년 미국 해외현지법인을 설립해 국내시장 정체를 넘어 글로벌시장 진출을 추진했다. 주석에 따르면 미국외 수출은 2025년 총매출액의 21.8%이다. 보고서는 시장점유율이나 순위를 제시하지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Smart cards, including credit cards, check cards, transit cards and ID cards, made to customer specifications for banks and card issuers",
+   "ko": "신용카드, 체크카드, 교통카드, ID카드 등 고객 사양에 맞춰 제조하는 스마트카드이다"
+  },
+  {
+   "en": "Metal cards, which the report describes as a high-quality product launched to expand sales",
+   "ko": "보고서가 전략적 영업력 확대를 위해 출시한 하이퀄리티 제품으로 소개한 메탈카드이다"
+  },
+  {
+   "en": "COS (Chip Operating System) work related to smart cards",
+   "ko": "스마트카드와 관련된 COS(Chip Operating System) 부문이다"
+  },
+  {
+   "en": "Materials resold as merchandise, 0.9% of FY2025 sales",
+   "ko": "상품으로 판매한 자재이며 2025년 매출의 0.9%이다"
+  },
+  {
+   "en": "Other items, mainly services, 3.9% of FY2025 sales",
+   "ko": "서비스 등 기타 항목이며 2025년 매출의 3.9%이다"
+  }
+ ],
+ "customers": {
+  "en": "Mainly dual-licensed banks and card companies. Public bids also cover financial institutions, retailers, telecom companies, transport companies, schools and military units. Customer order details are not disclosed.",
+  "ko": "주로 겸영은행과 카드사이다. 금융권, 신용카드사, 유통, 통신, 교통회사, 학교, 군부대 등도 공개입찰을 통해 주문한다. 고객사별 수주 세부 내용은 공개하지 않았다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2015",
+   "en": "Set up a US overseas subsidiary to pursue global smart card markets as domestic growth slowed.",
+   "ko": "국내시장 성장 정체를 극복하기 위해 미국 해외현지법인을 설립하고 글로벌시장 진출을 추진했다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The business report states that growth in the domestic smart card market is gradually slowing.",
+   "ko": "보고서는 국내 스마트카드 시장의 성장성이 점차 둔화되는 추세라고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001695",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

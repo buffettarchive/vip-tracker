@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "SPAC seeking a merger with a target in designated growth industries",
+  "ko": "지정된 성장 산업의 기업과 합병하는 것을 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "NH Special Purpose Acquisition Company 31 was established on 15 April 2024 as a special purpose acquisition company, or SPAC. Its only business purpose under its articles is to list on the KRX KOSPI or KOSDAQ market and then merge with another company, referred to as the merger target. The company has no operating business of its own, and the filing states that the products and sales sections do not apply.",
+   "The company's funding comes from public investors. It placed 100% of the offering amount in trust with KB Kookmin Bank, and part of the KRW 3.0bn invested by public shareholders will be used for merger costs. The filing describes the aim as bringing new funds into the merger target so it can expand, and letting public investors share in the growth of the listed merged company.",
+   "As of the filing, the company is not reviewing or negotiating any specific merger target, and no merger timetable has been fixed. It does not limit the target's industry or region, but its articles list 16 priority industries, including renewable energy, biopharmaceuticals and medical devices, and IT and semiconductors. The filing cites a third-party forecast from MarkNtel Advisors that the global renewable energy market will grow from USD 1,080bn in 2024 to USD 1,918bn in 2030, as part of the rationale for these sectors."
+  ],
+  "ko": [
+   "엔에이치스팩31호는 2024년 4월 15일에 설립된 기업인수목적회사이다. 정관상 유일한 사업목적은 한국거래소 유가증권시장 또는 코스닥시장에 상장한 후 합병대상법인과 합병하는 것이다. 자체 영업활동이 없어 사업보고서에서 주요 제품 및 서비스와 매출 및 수주상황은 해당사항이 없다고 밝혔다.",
+   "운영 자금은 공모 투자자로부터 조달되었다. 공모금액의 100%를 KB국민은행에 신탁했으며, 공모전 주주 투자금 30억원 중 일부를 합병 관련 비용으로 사용할 예정이다. 회사는 신규 자금을 합병대상법인에 유입시켜 사업을 확장하게 하고, 합병상장회사의 성장 이익을 투자자가 누리도록 하는 것이 취지라고 밝혔다.",
+   "현재 특정 합병대상회사를 검토하거나 협상하고 있지 않으며 합병 일정도 확정되지 않았다. 합병대상의 업종과 지역은 한정하지 않았으나 정관 제62조에 신재생에너지, 바이오제약, 의료기기, IT 및 반도체 등을 포함한 16개 중점 산업군을 두고 있다. 합병 배경으로 MarkNtel Advisors의 전망을 인용하였으며, 글로벌 신재생에너지 시장이 2024년 USD 1,080bn에서 2030년 USD 1,918bn으로 확대될 것으로 예측되었다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Established on 15 April 2024 as a SPAC whose sole purpose is a KRX listing followed by a merger.",
+   "ko": "2024년 4월 15일에 설립되었다. 상장 후 합병을 유일한 사업목적으로 하는 기업인수목적회사이다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger registration is not completed within 36 months of the first share payment date, the company must dissolve and return escrowed funds to investors.",
+   "ko": "최초 주권모집에 따른 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사를 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "Under KOSDAQ listing rules, failing to apply for pre-listing review or file merger documents before the deadline can lead to designation as a managed stock, and delisting if the issue is not resolved within one month.",
+   "ko": "코스닥시장 상장규정상 존속기한 만료 6개월 이전까지 합병 상장예비심사를 신청하지 않거나 합병 관련 신고가 없으면 관리종목으로 지정되며, 지정 후 1개월 이내 사유가 해소되지 않으면 상장이 폐지된다."
+  },
+  {
+   "en": "The merger requires a special shareholder resolution of at least 2/3 of attending votes and at least 1/3 of total issued shares.",
+   "ko": "합병에는 출석주주 의결권의 2/3 이상과 총 발행주식수의 1/3 이상의 찬성이 필요한 특별결의가 요구된다."
+  }
+ ],
+ "governance": {
+  "en": "Pre-IPO shareholders are bound by a shareholder agreement under which they will not exercise appraisal rights and will cast their votes at the merger meeting in the same proportion as other attending shareholders, excluding their own shares. On dissolution, escrowed funds are distributed in proportion to shareholdings, excluding pre-IPO shares, and residual assets are paid first to public shareholders up to the offering price. The filing does not name a largest shareholder.",
+  "ko": "공모전 주주는 주주간 약정서에 따라 합병 주주총회에서 의결권을 다른 출석주주의 찬반 비율에 맞추어 행사하며, 주식매수청구권을 행사하지 않기로 했다. 해산 시 예치자금 등은 공모전 발행주식을 제외한 보유비율에 따라 배분되며, 잔여재산은 공모주식 발행가액까지 공모주주에게 우선 분배된다. 사업보고서에는 최대주주가 명시되어 있지 않다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260317000487",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

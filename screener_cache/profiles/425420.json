@@ -1,0 +1,78 @@
+{
+ "tagline": {
+  "en": "Test boards, test sockets and COK kits for the semiconductor test process after assembly",
+  "ko": "반도체 조립 이후 테스트 공정에 쓰이는 테스트 보드, 테스트 소켓, COK 공급"
+ },
+ "overview": {
+  "en": [
+   "TFE supplies test solutions for the test stage of semiconductor manufacturing, which comes after device assembly. The stage covers individual performance tests and tests of how a device interacts with peripheral components. The source says it has four sub-processes, including SLT (System Level Test) and a SET simulation test, and that the test stage determines the quality of the final end product. The company designs, develops and sells test equipment parts and inspection parts, using outside parts suppliers and in-house finished-product manufacturing, quality control and after-sales service.",
+   "The company's core offering is three test resources: Test Board, Test Socket and COK (Change Over Kit). The source says these are custom-built to each device's shape and electrical characteristics. The company supplies all three to the four sub-processes, and the source describes it as the only domestic company doing so. Test sockets are described as the company's main product. Consumable items such as test sockets and handler change kits make up part of the revenue, and the source also covers burn-in boards and evaluation boards. Customers are semiconductor design firms, mass-production firms and assembly and test subcontractors, both in Korea and abroad.",
+   "FY2025 revenue was KRW 111.742bn, up from KRW 73.627bn in FY2024. Domestic sales accounted for 70.2% and exports for 29.8% of FY2025 revenue. Test Board was the largest product line at 52.5% of FY2025 revenue. The source states that order timing is hard to pin down because orders arrive frequently in many varieties, with standard mass-production products shipped within 10 days and special orders within 2 to 4 weeks."
+  ],
+  "ko": [
+   "TFE는 반도체 디바이스 조립 이후 단계인 테스트 공정에 필요한 솔루션을 공급한다. 이 공정은 디바이스 개별의 성능 시험과 주변 부품과의 상호 작용 시험으로 구성되며, 원문은 SLT와 SET 모사 테스트 등 총 4개의 부분 공정이 있다고 밝혔다. 원문은 테스트 공정이 최종 단말 제품의 품질을 결정한다고 설명했다. 회사는 검사 장비 부품과 검사 부품을 설계, 개발하여 판매하며, 부품 생산은 전략적 협력업체를 통해 이루어진다.",
+   "회사의 핵심 제품은 테스트 보드, 테스트 소켓, COK(Change Over Kit)로 이루어진 테스트 자원이다. 원문에 따르면 이 제품들은 디바이스의 외형과 전기적 성능에 맞춘 맞춤형으로 제작된다. 회사는 4개 부분 공정에 필요한 테스트 자원 3종을 모두 공급하며, 원문은 이를 국내 유일이라고 밝혔다. 원문은 테스트 소켓을 회사의 주력 제품으로 소개했다. 고객은 국내외 반도체 설계 전문 기업, 양산 전문 기업, 조립 및 테스트 수탁 기업이다.",
+   "2025년 매출은 1,117.42억원으로, 2024년 736.27억원에서 증가했다. 2025년 매출 가운데 내수는 70.2%, 수출은 29.8%였다. 테스트 보드가 2025년 매출의 52.5%로 가장 큰 비중을 차지했다. 원문은 다품종 주문이 수시로 이루어져 수주일자와 납기일자를 특정하기 어렵다고 밝혔으며, 기존 양산 제품은 10일 이내, 특별 주문은 2주에서 4주 이내에 출고된다고 설명했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Test Board",
+    "ko": "테스트 보드",
+    "pct": 52.5
+   },
+   {
+    "en": "Test Socket",
+    "ko": "테스트 소켓",
+    "pct": 24.3
+   },
+   {
+    "en": "COK",
+    "ko": "COK",
+    "pct": 23.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Test Socket: consumable part that connects the tester and the device for good or defective sorting in electrical characteristic tests. The source calls it the company's main product.",
+   "ko": "테스트 소켓: 완성된 반도체의 양품과 불량품을 구분하는 전기적 특성 검사에서 테스트 장비와 디바이스를 연결하는 소모성 부품이며, 원문은 회사의 주력 제품이라고 밝혔다."
+  },
+  {
+   "en": "Test Board: consumable interface boards between tester and socket (Handler Change Kit, ATE Interface Board), plus Burn-in Test Board, Evaluation Board and System Level Test Board for detecting early defects and use-environment defects.",
+   "ko": "테스트 보드: 검사 장비와 테스트 소켓을 전기적 또는 물리적으로 연결하는 소모성 부품과, 초기 불량 및 사용 환경에 따른 불량을 검사하는 번인 테스트 보드, 평가 보드, SLT 보드 등이다."
+  },
+  {
+   "en": "COK (Change Over Kit): one of the three core test resources, classified by the source as infrastructure needed for mass production in the test process. The source gives memory test COK and logic test COK as examples.",
+   "ko": "COK(Change Over Kit): 테스트 공정의 3대 핵심 요소 가운데 하나로, 원문은 대량 생산에 필요한 인프라로 분류했다. 원문은 메모리 테스트 COK와 로직 테스트 COK를 예로 들었다."
+  },
+  {
+   "en": "Custom equipment reflecting each user's needs, such as laboratory and quality lab equipment.",
+   "ko": "연구실, 품질실 등 사용자별 요구를 반영한 맞춤형 장비이다."
+  }
+ ],
+ "customers": {
+  "en": "Customer A (domestic IDM) accounted for 55.2% of FY2025 revenue (KRW 61.689bn), Customer B (Chinese IDM) for 17.4% (KRW 19.445bn), Customer C for 5.7% and Customer D for 2.3%. Other customers made up 19.4%. The source says the company serves domestic and overseas semiconductor design firms, mass-production firms and assembly and test subcontractors. It does not name other customers.",
+  "ko": "A사(국내 IDM)가 2025년 매출의 55.2%(616.89억원)를 차지했고, B사(중국 IDM)가 17.4%(194.45억원), C사가 5.7%, D사가 2.3%였다. 기타 고객의 비중은 19.4%였다. 원문은 고객군으로 국내외 반도체 설계 전문 기업, 양산 전문 기업, 조립 및 테스트 수탁 기업을 들었으며, 그 밖의 고객사는 밝히지 않았다."
+ },
+ "competition": {
+  "en": "The source says the company is the only domestic firm supplying all three test resources (Test Board, Test Socket, COK) across all four sub-processes. It also states that the company holds a share of over 90% in the memory and system semiconductor markets, without clearly defining the base of that figure. The source notes that the materials and parts industry has many competitors, but it names none and gives no market share ranking.",
+  "ko": "원문은 회사가 테스트 보드, 테스트 소켓, COK 3종을 4개 부분 공정 전체에 공급하는 국내 유일 기업이라고 밝혔다. 원문은 또한 메모리 반도체와 시스템 반도체 시장에서 90% 이상의 점유율을 확보하고 있다고 밝혔으나, 그 산정 기준은 명확하지 않다. 원문은 소재 부품 업종에 다수의 경쟁사가 존재한다고 언급했지만 경쟁사명이나 시장 점유율 순위는 제시하지 않았다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323000809",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

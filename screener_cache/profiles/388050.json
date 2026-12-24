@@ -1,0 +1,166 @@
+{
+ "tagline": {
+  "en": "Korean switchgear, solar and ESS maker selling mainly to public procurement buyers",
+  "ko": "관급 조달 시장 중심의 수배전반, 태양광, ESS 제조업체이다"
+ },
+ "overview": {
+  "en": [
+   "Jito Power designs and manufactures power distribution switchgear, solar power systems and energy storage systems (ESS) in Korea. Most of its revenue comes from public procurement by central government, local governments and public institutions. The report states that the company has no exports and operates mainly in the domestic market.",
+   "The company earns revenue from product sales and from solar plant design, construction and supply. Through its subsidiary Jitoenergy, it also owns and operates solar plants and sells the electricity into the power market as an independent power producer (IPP). Its partial discharge monitoring technology, CMD, is installed in its switchgear, solar systems and ESS and is also sold as a standalone product.",
+   "In the 2025 public switchgear market, the company held a 4.88 percent share, which the report ranks first. In the 2025 public ESS market, the report cites a 25.6 percent share, also first, based on IR data. The public switchgear market has about 500 participating SMEs, and the largest players hold shares of 3 to 7 percent."
+  ],
+  "ko": [
+   "지투파워는 국내에서 수배전반, 태양광발전시스템, 에너지저장장치(ESS)를 설계, 제조해 판매하는 업체이다. 매출 대부분이 중앙정부, 지자체, 공공기관의 관급 조달에서 발생하며, 보고서는 수출이 발생하지 않아 내수 위주의 사업을 영위한다고 밝혔다.",
+   "회사는 제품 판매와 태양광발전소의 설계, 제작, 시공을 통해 매출을 올린다. 종속회사 지투에너지를 통해 태양광발전소를 직접 소유, 운영하고 생산한 전기를 전력시장에 판매하는 IPP 사업도 영위하고 있다. 부분방전 감시진단시스템인 CMD는 수배전반, 태양광, ESS에 탑재되며 단독 제품으로도 판매된다.",
+   "2025년 관급 수배전반 시장에서 지투파워의 점유율은 4.88%로 보고서 기준 1위이다. 2025년 관급 ESS 시장 점유율은 IR자료 기준 25.6%로 역시 1위이다. 관급 수배전반 시장에는 약 500여 개 중소기업이 참여하고 있으며, 최상위 업체의 점유율은 3~7%이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q26 cumulative revenue mix",
+   "ko": "3Q26 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Switchgear (distribution panels)",
+    "ko": "수배전반",
+    "pct": 51.2
+   },
+   {
+    "en": "Solar power systems",
+    "ko": "태양광발전시스템",
+    "pct": 42.7
+   },
+   {
+    "en": "ESS",
+    "ko": "ESS",
+    "pct": 4.4
+   },
+   {
+    "en": "CMD and other",
+    "ko": "CMD 등 기타",
+    "pct": 1.5
+   },
+   {
+    "en": "Inverter",
+    "ko": "인버터",
+    "pct": 0.2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Switchgear: high voltage and low voltage distribution panels for factories, buildings, subways and water treatment plants, including 7.2kV high voltage, 480V low voltage and 480V motor control panels qualified for nuclear power plants",
+   "ko": "수배전반: 공장, 빌딩, 지하철, 상하수도 처리장 등에 쓰이는 고압, 저압 배전반으로, 원전용 7.2kV 고압배전반, 480V 저압배전반, 480V 전동기제어반을 포함한다"
+  },
+  {
+   "en": "Solar power systems: design, construction and supply of solar plants, with the company manufacturing junction boxes and inverters and sourcing modules, structures and site works externally",
+   "ko": "태양광발전시스템: 태양광발전소의 설계, 시공, 공급 사업이며, 접속반과 인버터는 직접 제조하고 모듈, 구조물, 현장 공사는 외부에서 조달한다"
+  },
+  {
+   "en": "ESS: all-in-one units combining battery, PCS, BMS, EMS and switchgear in one enclosure, mainly sold to public institutions with contracted power of 1,000kW or more that must install ESS equal to at least 5 percent of contracted power",
+   "ko": "ESS: 배터리, PCS, BMS, EMS, 배전반을 하나의 함체에 담은 일체형 제품으로, 계약전력 1,000kW 이상인 공공기관이 주요 수요처이다"
+  },
+  {
+   "en": "Immersion-cooled ESS (I-ESS): next-generation product that cools battery modules by immersing them in a non-conductive coolant, received KC safety certification in June 2026 and is expected to enter mass production and delivery from 2H26 according to the report",
+   "ko": "액침냉각 ESS(I-ESS): 배터리 모듈을 절연성 냉매에 담가 냉각하는 차세대 제품으로, 2026년 6월 KC안전인증을 받았으며 보고서는 2026년 하반기부터 양산과 납품 단계에 진입한다고 전망했다"
+  },
+  {
+   "en": "CMD: partial discharge monitoring device that detects discharge signals with sensors and diagnoses equipment status in real time using AI and LoRa wireless remote monitoring, installed in company products and sold standalone",
+   "ko": "CMD: 센서로 부분방전 신호를 검출해 설비 상태를 실시간으로 감시, 진단하는 장치로, AI 진단과 LoRa 무선 원격 감시 기능을 갖추고 있으며 자사 제품에 탑재되고 단독으로도 판매된다"
+  },
+  {
+   "en": "Inverter: converts DC from solar and ESS into AC, used in the company's solar systems and ESS",
+   "ko": "인버터: 태양광과 ESS에서 나오는 직류를 교류로 바꾸는 장치로, 자사 태양광과 ESS에 탑재된다"
+  },
+  {
+   "en": "Solar IPP: owns and operates solar plants and sells the generated electricity to the power market through subsidiary Jitoenergy, with a 1.6MW plant operating since February 2024",
+   "ko": "태양광 IPP: 종속회사 지투에너지를 통해 태양광발전소를 소유, 운영하고 생산 전기를 전력시장에 판매하며, 2024년 2월부터 1.6MW 발전소를 운영하고 있다"
+  }
+ ],
+ "customers": {
+  "en": "Mainly public sector buyers, including central government, local governments and public institutions, mostly through direct contracts for products designated as excellent products by the Public Procurement Service. The company is qualified to supply nuclear switchgear to Korea Hydro and Nuclear Power (한수원) and five power generation companies. In 2025, 93 percent of the KRW 25.0bn in Public Procurement Service solar orders were direct contracts. Private clients are served mainly through solar EPC projects. The report states that no exports occur.",
+  "ko": "중앙정부, 지자체, 공공기관 등 관급 수요처가 주요 고객이며, 조달청 우수제품으로 지정된 제품을 중심으로 수의계약으로 납품한다. 한국수력원자력(한수원)과 발전 5개사에 유자격 등록되어 원전 배전반을 공급할 수 있다. 2025년 조달청 태양광 수주 250억원 가운데 93%가 수의계약이었다. 민간 고객은 주로 태양광 EPC 사업을 통해 공급한다. 보고서는 수출이 발생하지 않는다고 밝혔다."
+ },
+ "competition": {
+  "en": "In the 2025 public switchgear market, estimated by the report at KRW 788.1bn, the company held a 4.88 percent share (KRW 3.84bn, all direct contracts), which the report ranks first. Its share was 4.65 percent in 2023 and 6.01 percent in 2024. Other named players in the 2025 ranking are Ilecom (4.41 percent), Seojeon Electric (3.30 percent), Smart Power (3.10 percent) and Hanguk Sanjeon (3.08 percent). In the public ESS market, the report cites a 2025 share of 25.6 percent, ranked first on IR data. The report notes that large groups such as Hyosung Heavy Industries, HD Hyundai Electric and LS Electric lead the high voltage and private segment, while the public SME competition rule limits their participation in public switchgear.",
+  "ko": "보고서가 추정한 2025년 관급 수배전반 시장 7,881억원에서 지투파워의 점유율은 4.88%(384억원, 전액 수의계약)로 보고서 기준 1위이다. 점유율은 2023년 4.65%, 2024년 6.01%였다. 2025년 순위에서 일렉콤 4.41%, 서전기전 3.30%, 스마트파워 3.10%, 한국산전 3.08%가 상위권을 이루고 있다. 관급 ESS 시장에서는 2025년 점유율 25.6%로 IR자료 기준 1위이다. 보고서는 효성중공업, HD현대일렉트릭, LS일렉트릭 등 대기업이 초고압과 민수 영역을 주도하며, 관급 수배전반은 중소기업자간 경쟁제품 제도로 대기업의 참여가 제한된다고 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2010",
+   "en": "Founded in December 2010 with capital of KRW 200 million",
+   "ko": "2010년 12월 자본금 2억원으로 설립되었다"
+  },
+  {
+   "year": "2022",
+   "en": "Listed on the KOSDAQ market in April 2022",
+   "ko": "2022년 4월 코스닥시장에 상장했다"
+  },
+  {
+   "year": "2024",
+   "en": "Subsidiary Jitoenergy's Dongwon 1 solar plant (1.6MW) began commercial operation in February 2024",
+   "ko": "2024년 2월 지투에너지의 동원 1호 태양광발전소(1.6MW)가 상업운전을 시작했다"
+  },
+  {
+   "year": "2025",
+   "en": "Signed a supply contract with Korea Hydro and Nuclear Power for switchgear for Shinhanul Units 3 and 4 in February 2025. The report gives the contract value as KRW 39.2bn in the body and KRW 43.0bn in the timeline.",
+   "ko": "2025년 2월 한국수력원자력과 신한울 3, 4호기 원전 배전반 공급계약을 체결했다. 보고서 본문은 계약금액을 392억원, 연혁표는 430억원으로 표기하고 있다."
+  },
+  {
+   "year": "2026",
+   "en": "Immersion-cooled ESS (I-ESS) received KC safety certification in June 2026",
+   "ko": "2026년 6월 액침냉각 ESS(I-ESS)가 KC안전인증을 받았다"
+  },
+  {
+   "year": "2026",
+   "en": "Announced a corporate value-up plan in September 2026",
+   "ko": "2026년 9월 기업가치 제고계획을 발표했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects switchgear revenue from the Shinhanul Units 3 and 4 reactors to begin in 2H27, with KRW 20.0bn to 30.0bn recognized in 2027. It also says a switchgear order for Hanbit Units 3 and 4, about KRW 70.0bn in scale, is near.",
+   "ko": "보고서는 신한울 3, 4호기 원전 배전반 매출이 2027년 하반기부터 반영되며 2027년 반영분은 200억원에서 300억원으로 예상했다. 약 700억원 규모의 한빛 3, 4호기 고압배전반 발주도 임박했다고 보았다."
+  },
+  {
+   "en": "The report forecasts 2027 revenue of KRW 116.2bn (up 53.7 percent YoY) and operating profit of KRW 14.3bn (up 60.3 percent YoY), and notes that revenue would exceed KRW 100bn and operating profit would reach the KRW 10bn range for the first time since the company was founded.",
+   "ko": "보고서는 2027년 매출액 1,162억원(YoY +53.7%), 영업이익 143억원(YoY +60.3%)을 전망하며, 창립 이후 처음으로 매출액 1,000억원, 영업이익 100억원대에 진입한다고 보았다."
+  },
+  {
+   "en": "The report describes the 2030 target of KRW 300bn in revenue as challenging for now, and says achieving it requires M&A of power equipment makers and a full push into the North American market. The 2030 targets also include an 11 percent operating margin and KRW 500bn market capitalization with a KOSPI transfer.",
+   "ko": "보고서는 2030년 매출액 3,000억원 목표를 현재로서는 도전적이라고 평가했으며, 달성하려면 전력기기업체 M&A와 북미 현지시장 진출을 통한 시장 확대가 본격화되어야 한다고 보았다. 2030년 목표에는 영업이익률 11%, 시가총액 5,000억원과 코스피 이전상장 추진도 포함된다."
+  },
+  {
+   "en": "The report highlights government policy support, including a target of 30 percent renewable power share by 2035 and 100GW of deployment by 2030 under the first renewable energy plan set in May 2026, and the company's plan to build solar on 13 Siheung public parking lots after being selected as preferred negotiator.",
+   "ko": "보고서는 2026년 5월 수립된 제1차 재생에너지 기본계획의 2035년 재생에너지 발전비중 30%, 2030년 100GW 보급 목표를 언급했다. 또한 시흥시 공영주차장 13개소 태양광사업의 우선협상대상자로 선정된 점을 주목했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says the 2030 revenue target is challenging and depends on M&A of power equipment makers and expansion into North America.",
+   "ko": "보고서는 2030년 매출 목표가 도전적이며 전력기기업체 M&A와 북미 시장 진출에 달려 있다고 보았다."
+  },
+  {
+   "en": "Most revenue comes from public procurement and is concentrated in the fourth quarter, and the company has no exports, so earnings depend on domestic public demand and show seasonality.",
+   "ko": "매출 대부분이 관급 판매에서 발생하고 4분기에 집중되는 계절성이 있으며, 수출이 없어 내수 공공 수요에 의존한다."
+  },
+  {
+   "en": "The report notes that the 40 percent or higher total shareholder return target excludes buybacks and cancellations, so a higher cash dividend is a precondition for achieving it.",
+   "ko": "보고서는 총주주환원율 40% 이상 목표에 자사주 매입과 소각 계획이 포함되지 않아, 현금배당 상향이 목표 달성의 선결조건이라고 보았다."
+  }
+ ],
+ "governance": {
+  "en": "Founder Kim Young-il, who was chairman and resigned as CEO in March 2026, holds 21.91 percent and is the largest shareholder. Children Kim Dong-hyeon (currently CEO) and Kim Ji-eun hold 8.56 percent and 4.94 percent. The largest shareholder and related parties together held 35.86 percent at end-3Q26. Kim Dong-hyeon and Jang Cheol-su now serve as co-CEOs. Treasury shares were 0.42 percent, acquired through a trust contract since June 2026. The shareholder return targets are a dividend payout ratio of 30 percent or more and a total shareholder return ratio of 40 percent or more, with buybacks and cancellations not included in the plan.",
+  "ko": "창업자 김영일 회장이 21.91%로 최대주주이며, 김영일 회장은 2026년 3월 대표이사직에서 사임했다. 자녀인 김동현 대표이사와 김지은이 각각 8.56%, 4.94%를 보유하고 있다. 최대주주 및 특수관계인 지분율은 3Q26 말 기준 35.86%이다. 현재 김동현, 장철수 각자대표 체제이다. 자기주식은 2026년 6월부터 신탁계약으로 취득해 0.42%이다. 주주환원 목표는 배당성향 30% 이상, 총주주환원율 40% 이상이며, 계획에는 자사주 매입과 소각이 포함되지 않았다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "98455",
+  "date": "2026-11-25",
+  "title": "2027년 실적 퀀텀점프, 본격적인 밸류업 원년",
+  "page": "https://m.stock.naver.com/research/company/98455"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

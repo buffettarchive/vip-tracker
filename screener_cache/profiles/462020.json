@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed blank-check SPAC that plans to merge with an unlisted company",
+  "ko": "코스닥 상장 후 비상장법인과 합병을 목적으로 하는 기업인수목적회사"
+ },
+ "overview": {
+  "en": [
+   "The company was established on 8 June 2023 as a special purpose acquisition company. Under the Capital Markets Act, its only business purpose is to list its shares on KOSDAQ and then merge with another company. It runs no other business, and the annual report states that it has no products, services or sales.",
+   "The company raised funds through a public offering, and the full proceeds of KRW 8.0bn were deposited in trust with KB Kookmin Bank. The sponsor shareholders invested KRW 1.4bn, made up of KRW 345m in shares and KRW 1,055m in convertible bonds, which the company plans to use as operating funds. The report estimates total operating costs over three years at under KRW 0.5735bn.",
+   "As of the report date, no specific merger target or merger schedule had been determined. The report expects target companies to have a pre-merger market capitalisation of KRW 60bn to 80bn and net income of KRW 6bn to 8bn. The articles list 17 priority industries, but the company has not limited itself to a specific industry."
+  ],
+  "ko": [
+   "이 회사는 2023년 06월 08일 설립된 기업인수목적회사이다. 자본시장법에 따라 주권을 코스닥시장에 상장한 후 다른 회사와 합병하는 것을 유일한 사업목적으로 하며, 그 외 별도의 사업은 영위하지 않는다. 사업보고서상 제품 및 서비스와 매출 항목은 해당사항 없음으로 기재되어 있다.",
+   "공모 자금 8.0십억원 규모인 80억원은 전액 KB국민은행에 신탁되었다. 발기주주들은 주식 3억4,500만원과 전환사채 10억5,500만원을 합쳐 총 14억원을 투자했으며, 이 자금을 운영자금으로 사용할 예정이다. 보고서는 3년간 운영비용을 약 5억7,350만원 미만으로 예상했다.",
+   "사업보고서 제출일 현재 구체적인 합병대상과 합병일정은 확정되지 않았다. 보고서는 합병 전 시가총액 600억원에서 800억원, 당기순이익 60억원에서 80억원 규모의 기업을 중점 대상으로 예상했다. 정관상 17개 중점 산업군이 규정되어 있으나, 특정 업종으로 대상을 제한하고 있지는 않다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Established on 8 June 2023 as a special purpose acquisition company.",
+   "ko": "2023년 06월 08일 기업인수목적회사로 설립되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "No merger target had been determined as of the report date. The company must complete a merger registration with a target within 36 months of the payment date of its first share offering, or it dissolves and returns deposited funds to investors.",
+   "ko": "사업보고서 제출일 현재 합병대상이 확정되지 않았다. 최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사가 해산하고 예치자금 등을 투자자에게 지급하게 된다."
+  },
+  {
+   "en": "Under the articles, the company dissolves if its shares are not listed on KOSDAQ or the main market within 90 days of the payment date of its first share offering.",
+   "ko": "정관에 따라 최초 주권 모집의 주금납입일로부터 90일 이내에 주권이 유가증권시장 또는 코스닥시장에 상장되지 않으면 회사가 해산하게 된다."
+  },
+  {
+   "en": "Shareholders who oppose the merger may demand a purchase of their shares, and the company must return their investment in line with the Capital Markets Act.",
+   "ko": "합병에 반대하는 주주는 주식매수청구권을 행사할 수 있으며, 회사는 자본시장법에 따라 이들의 투자금을 반환해야 한다."
+  }
+ ],
+ "governance": {
+  "en": "Under a shareholder agreement, the sponsor shareholders, meaning those who held shares before the first public offering, must not exercise voting rights on the merger approval resolution, and they cannot exercise share purchase rights on merger-related appraisal, including shares acquired after formation.",
+  "ko": "주주간약정서에 따라 발기주주, 즉 최초 주권 모집 이전에 주식을 보유한 주주들은 합병승인 안건에 대해 보유 주식의 의결권을 행사할 수 없고, 합병과 관련한 주식매수청구권도 행사할 수 없다고 명시되어 있다. 이는 설립 후 추가로 취득한 주식에도 동일하게 적용된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260312000840",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,153 @@
+{
+ "tagline": {
+  "en": "Telecom operations software (B/OSS) vendor, mainly for SK Telecom, KOSDAQ-listed",
+  "ko": "SK텔레콤 중심 통신사업자 운영지원 소프트웨어(B/OSS) 공급 업체"
+ },
+ "overview": {
+  "en": [
+   "Ene Tels (엔텔스) is a software developer that supplies integrated operation support solutions (B/OSS) to telecom carriers, broadcasters and internet infrastructure companies. The solutions cover service subscription and activation, customer management, usage billing and inquiry, and wireless internet network design. The company began as an SK Telecom in-house venture and started supplying a 2G call billing solution to SK Telecom in 2000. The report describes this business as a stable Cash Cow that continues through the 5G era.",
+   "Revenue comes from operation support systems (OSS), business support systems (BSS), service platforms and other items such as system integration. In 1H22, revenue was KRW 21.2bn (+1.0% YoY) and operating loss was KRW -2.3bn, with the loss narrowing. The report states that the share of revenue from customers other than SK Telecom expanded from 1% in the early 2000s to 58%. The company has also applied its communications data analysis technology to IoT and M2M fields such as smart factories, smart cities and smart homes.",
+   "The report states that the company supplies integrated operation support solutions to about 60% of MVNO operators and maintains the number one market share in the MVNO segment. The report estimates the 2022 global IoT market at USD 1.1tn and the Korean market at about KRW 22tn, and expects the application and services market, which includes the company's solutions, to grow fastest at a CAGR of 90%."
+  ],
+  "ko": [
+   "엔텔스는 통신 서비스 사업자, 방송사업자, 인터넷 서비스 기반 인프라업체에 통합 운영 지원솔루션(B/OSS)을 공급하는 소프트웨어 개발 업체이다. 서비스 가입 및 개통, 고객 관리, 사용 금액 과금 및 조회, 무선인터넷 네트워크 설계 등 서비스 운영과 관련된 통합 비즈니스 플랫폼을 제공한다. SK텔레콤의 사내벤처로 설립된 뒤 2000년 SK텔레콤에 2G 전화요금 과금 솔루션을 공급하며 성장하였고, 보고서는 이 사업을 5G까지 이어지는 안정적인 Cash Cow 사업으로 평가한다.",
+   "매출은 운영지원시스템(OSS), 비즈니스지원시스템(BSS), 서비스제공 플랫폼, 시스템 통합 등 기타로 구분된다. 2022년 상반기 매출액은 212억원(전년동기 대비 +1.0%), 영업손실은 23억원으로 적자가 축소되었다. 보고서에 따르면 SK텔레콤 외 고객 매출 비중은 2000년대 초반 1%에서 58%로 확대되었다. 통신데이터를 수집하고 분석하는 기술을 바탕으로 스마트팩토리, 스마트시티, 스마트홈 등 IoT 및 M2M 분야로도 사업을 넓히고 있다.",
+   "보고서는 MVNO 사업자 내 약 60%에 통합 운영 지원솔루션을 공급하며 MVNO 사업 분야 시장점유율 1위를 유지하고 있다고 밝혔다. 보고서는 2022년 글로벌 IoT 시장 규모를 1.1조달러, 국내 시장을 약 22조원으로 추정하고, 동사 솔루션이 포함된 어플리케이션 및 서비스 시장이 CAGR 90%로 가장 빠르게 성장할 것으로 보았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H22 revenue split by business unit",
+   "ko": "2022년 상반기 사업부별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Operation support systems (OSS)",
+    "ko": "운영지원 시스템(OSS)",
+    "pct": 30.6
+   },
+   {
+    "en": "Business support systems (BSS)",
+    "ko": "비즈니스지원 시스템(BSS)",
+    "pct": 32.0
+   },
+   {
+    "en": "Service provisioning platform",
+    "ko": "서비스제공 플랫폼",
+    "pct": 26.1
+   },
+   {
+    "en": "Other (including system integration)",
+    "ko": "기타(시스템 통합 등)",
+    "pct": 11.3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "OSS products N-Mediator, IMS CGF, N-Activator, N-PSG and N-PCRF, covering service activation, billing collection, gateways and analytics",
+   "ko": "N-Mediator, IMS CGF, N-Activator, N-PSG, N-PCRF 등 OSS 제품으로 서비스 개통, 과금 수집, 각종 게이트웨이, 분석 시스템을 포함한다"
+  },
+  {
+   "en": "BSS products N-Rater, N-CCBS, N-PPS, N-OCS and N-Settlement, for managing customer and product information and providing billing and settlement",
+   "ko": "N-Rater, N-CCBS, N-PPS, N-OCS, N-Settlement 등 BSS 제품으로 고객정보와 상품정보를 관리하고 과금 및 정산 서비스를 제공한다"
+  },
+  {
+   "en": "W2CSP, a solution for managing a carrier's services and products together with bundled products, supplied to SK Telecom",
+   "ko": "W2CSP는 통신사업자의 서비스 및 상품 관리와 복합상품 동시 관리를 지원하는 솔루션으로 SK텔레콤에 공급되었다"
+  },
+  {
+   "en": "N-Diameter, which performs combined authentication for bundled broadcasting and telecom services",
+   "ko": "N-Diameter는 방송과 통신 등 결합서비스에 대한 복합 인증 기능을 수행한다"
+  },
+  {
+   "en": "Network slice selection management system (NSSF) supplied to SK Telecom from 2019 as its 5G investment began",
+   "ko": "2019년 SK텔레콤의 본격적인 5G 투자와 함께 공급된 네트워크 슬라이스 관리시스템(NSSF)이다"
+  }
+ ],
+ "customers": {
+  "en": "SK Telecom is the largest customer and receives most of the company's integrated operation support solutions. The company also supplies various products to KT and LG U+, and supplies about 60% of MVNO operators. Convergence customers named in the report include Samsung Electronics, LG Electronics, Hyundai Motor Group, Hyundai Heavy Industries and Korea Electric Power. Public institutions named include the Ministry of Justice, the Korea Vocational Ability Development Institute, the Health Insurance Review and Assessment Service, the Road Traffic Authority and the National Information Society Agency. The report also cites a KRW 7.0bn network expansion system order from KB Kookmin Bank in 2021.",
+  "ko": "SK텔레콤이 가장 큰 고객사이며 통합 운영 지원솔루션 대부분을 공급하고 운영하고 있다. KT와 LG유플러스에도 다양한 제품을 공급하며 MVNO 사업자 내 약 60%에 솔루션을 공급한다. 보고서에 언급된 융합 서비스 고객은 삼성전자, LG전자, 현대자동차그룹, 현대중공업, 한국전력이다. 공공기관은 법무부, 직업능력개발원, 심사평가원, 도로교통공단, 정보화진흥원 등이다. 2021년에는 KB국민은행에 70억원 규모의 LiivM 망확대 구축시스템을 공급하였다."
+ },
+ "competition": {
+  "en": "The report states that the company holds the number one market share in the MVNO segment, based on supplying its integrated operation support solutions to about 60% of MVNO operators. The report does not name any competitors.",
+  "ko": "보고서는 MVNO 사업자 내 약 60%에 통합 운영 지원솔루션을 공급하는 점을 근거로 MVNO 사업 분야 시장점유율 1위를 유지하고 있다고 밝혔다. 보고서에는 경쟁사가 언급되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Incorporated after starting as an SK Telecom in-house venture, and began supplying a 2G call billing solution to SK Telecom",
+   "ko": "SK텔레콤 사내벤처로 시작한 뒤 법인으로 설립되었고 SK텔레콤에 2G 전화요금 과금 솔루션을 공급하였다"
+  },
+  {
+   "year": "2007",
+   "en": "Listed on KOSDAQ in June",
+   "ko": "6월 코스닥에 신규 상장하였다"
+  },
+  {
+   "year": "2012",
+   "en": "Established subsidiary ENCOMS (엔컴즈) in February",
+   "ko": "2월 ㈜엔컴즈 자회사를 설립하였다"
+  },
+  {
+   "year": "2019",
+   "en": "Supplied a network slice selection management system (NSSF) to SK Telecom as its full-scale 5G investment began",
+   "ko": "SK텔레콤의 본격적인 5G 투자와 함께 네트워크 슬라이스 관리시스템(NSSF)을 공급하였다"
+  },
+  {
+   "year": "2021",
+   "en": "Won an order worth KRW 7.0bn from KB Kookmin Bank for an LiivM network expansion system",
+   "ko": "KB국민은행에 70억원 규모의 LiivM 망확대 구축시스템을 수주하였다"
+  },
+  {
+   "year": "2021",
+   "en": "Signed a memorandum of understanding in August with 에치에프알 on SK Telecom's global MEC business",
+   "ko": "8월 에치에프알과 SK텔레콤의 글로벌 MEC 사업 진출에 대한 업무협약을 체결하였다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2022 revenue of KRW 58.0bn and operating profit of KRW 2.5bn, similar to the prior year. It also expects a profit in 2H22 because orders and settlements concentrate in the fourth quarter.",
+   "ko": "보고서는 2022년 매출액 580억원과 영업이익 25억원을 전년과 유사한 수준으로 예상하였다"
+  },
+  {
+   "en": "The report expects 2023 revenue of KRW 58.4bn (+0.7% YoY) and operating profit of KRW 2.6bn (+4.0% YoY), because it sees no certainty yet on customers' expansion of 5G investment.",
+   "ko": "보고서는 2023년 매출액 584억원(전년 대비 +0.7%)과 영업이익 26억원(전년 대비 +4.0%)을 전망하였으며, 고객사의 5G 투자 확대에 대한 확신이 아직 없다는 점을 근거로 들었다"
+  },
+  {
+   "en": "The report views 5G MEC, a key technology for reducing 5G latency, as a new growth driver. Under the 2021 agreement with 에치에프알, SK Telecom leads the business, 에치에프알 builds the global network link, and the company develops the MEC platform.",
+   "ko": "보고서는 5G 지연시간 단축의 핵심 기술인 MEC를 신규 모멘텀으로 기대하였다. 2021년 협약에 따라 SK텔레콤이 사업을 총괄하고, 에치에프알이 글로벌 네트워크 연동을 맡으며, 엔텔스는 MEC 플랫폼 개발과 서비스를 담당할 예정이다"
+  },
+  {
+   "en": "The report states that the share of revenue from customers other than SK Telecom has expanded from 1% in the early 2000s to 58%, reducing dependence on a single customer.",
+   "ko": "보고서는 SK텔레콤 외 고객 매출 비중이 2000년대 초반 1%에서 58%로 확대되었다고 밝혔다"
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report notes that SK Telecom's 5G infrastructure capital expenditure has been declining each year, which it considers a negative for the overall market.",
+   "ko": "보고서는 SK텔레콤의 5G 인프라 CAPEX가 매년 줄어들고 있어 전체 시장에 부정적인 요인이라고 밝혔다"
+  },
+  {
+   "en": "The report says there is no certainty yet on customers' expansion of 5G investment, which limits its 2023 outlook.",
+   "ko": "보고서는 고객사의 5G 투자 확대에 대한 확신이 아직 없다고 밝혔다"
+  },
+  {
+   "en": "The company recorded an operating loss of KRW -2.3bn in 1H22, although the loss narrowed.",
+   "ko": "2022년 상반기 영업손실은 23억원으로 적자가 축소되었으나 여전히 적자였다"
+  }
+ ],
+ "governance": {
+  "en": "According to the report, 에치에프알 (230240), a 5G equipment company that was also an SK Telecom in-house venture, is the largest shareholder with a 19.63% stake. SK Telecom is the second largest shareholder with 6.01%.",
+  "ko": "보고서에 따르면 SK텔레콤 사내벤처 출신인 5G 장비 전문기업 에치에프알(230240)이 19.63% 지분을 보유한 최대주주이며, SK텔레콤이 6.01%로 2대주주이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "60928",
+  "date": "2022-11-03",
+  "title": "안정적인 매출 확보, 5G는 신규 모멘텀",
+  "page": "https://m.stock.naver.com/research/company/60928"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

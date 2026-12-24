@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC whose sole purpose is to merge with an unlisted growth company",
+  "ko": "코스닥 상장 후 비상장 기업과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Kyobo 19 Special Purpose Acquisition Company is a SPAC. Under Article 373 of the Financial Investment Services and Capital Markets Act, it lists its shares on the KOSDAQ market and then merges with another company. The company states that this merger is its only business purpose and that it conducts no other business. It was established on August 14, 2025.",
+   "If a merger is completed, shareholders of the target company would receive the company's common shares in exchange for their shares, at a ratio set under the applicable rules. Investor funds are deposited or held in trust with a designated institution, and the merger value or total assets of the target must be at least 80% of that amount. Any fractional shares are first acquired by the company and paid out in cash, based on the closing price on the first day the new shares trade. As of the report, no merger target or merger timetable had been fixed.",
+   "The merger must be a pure merger, not a business transfer or share acquisition. Under the Commercial Act the company cannot use a simplified or small-scale merger, or a new-establishment merger. Its articles list 13 example industry groups for growing small and mid-sized companies that it would prioritize, but the company has not specified a target industry. The merger must be completed within 36 months of the payment date for its first public offering of shares."
+  ],
+  "ko": [
+   "교보19호스팩은 기업인수목적회사이다. 자본시장법 제373조에 따라 회사 주권을 코스닥시장에 상장한 뒤 다른 회사와 합병하는 것을 유일한 사업목적으로 하며, 별도의 사업은 영위하지 않는다고 밝혔다. 2025년 08월 14일에 설립되었다.",
+   "합병이 이루어지면 합병대상 회사의 주주는 적용 규정에 따라 산정된 합병비율에 따라 보유 주식을 교보19호스팩의 보통주와 교환하게 된다. 투자자 자금은 지정된 기관에 예치 또는 신탁되며, 합병대상 법인의 합병가액 또는 자산총액은 그 금액의 80% 이상이어야 한다. 합병 과정에서 발생하는 단주는 먼저 교보19호스팩이 취득한 뒤, 합병신주가 추가 상장되어 거래되는 초일의 종가를 기준으로 현금으로 지급할 예정이다. 보고서 작성 시점에는 합병대상과 합병 일정이 확정되지 않은 상태였다.",
+   "합병은 순수 합병 방식으로만 진행되며, 영업양수나 지분취득 방식은 해당하지 않는다. 상법상 간이합병과 소규모 합병은 할 수 없고, 신설합병도 할 수 없다. 정관은 성장성이 높은 중소, 중견기업이 영위하는 13개 항목의 산업군을 중점 합병 산업으로 예시하고 있으나, 회사는 향후 합병대상의 업종을 특정하지 않았다. 합병은 최초 주권 모집에 따른 주금납입일로부터 36개월 이내에 완료해야 한다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2025",
+   "en": "Established on August 14, 2025.",
+   "ko": "2025년 08월 14일 설립되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The company must complete a merger registration within 36 months of the first share payment date. If it does not, its articles require dissolution and return of deposited funds to investors.",
+   "ko": "최초 주권 모집에 따른 주금납입일로부터 36개월 이내에 합병등기를 완료해야 한다. 완료하지 못하면 정관에 따라 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "Under its articles, the company must list its shares on KOSDAQ within 90 days of the first share payment date. Failure to do so also triggers dissolution.",
+   "ko": "정관에 따라 최초 주권 모집에 따른 주금납입일로부터 90일 이내에 코스닥시장에 상장해야 하며, 상장하지 못하면 해산 사유에 해당한다."
+  },
+  {
+   "en": "As of the report, no specific merger target or merger timetable had been fixed.",
+   "ko": "보고서 작성 시점에는 구체적인 합병대상과 합병 일정이 확정되지 않은 상태였다."
+  }
+ ],
+ "governance": {
+  "en": "Under a shareholder agreement, the sponsor shareholders waived their right to residual property from deposited funds for shares issued before the first public offering, including shares from convertible bonds converted before the offering. On dissolution, deposited funds are to be paid to shareholders pro rata to their holdings, excluding those pre-offering shares.",
+  "ko": "발기주주들은 주주간계약서에 따라 최초 주권 모집 이전에 발행된 주식과 전환사채에 대해 예치자금 등으로부터 잔여재산을 분배받을 권리를 포기했다. 해산 시 예치자금 등은 이러한 제외분을 뺀 주식의 보유비율에 따라 지급되도록 했다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260305000633",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

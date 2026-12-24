@@ -1,0 +1,111 @@
+{
+ "tagline": {
+  "en": "Maker of chip humidity sensors, pressure sensors and dew point meters",
+  "ko": "칩형 습도센서, 압력센서, 노점계를 개발 생산하는 환경센서 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Samyoung S&C was founded in 2000 and develops and manufactures environmental sensors that measure temperature, humidity and pressure. Its sensors and application products are used in the environment, energy efficiency, industrial and health fields. The company states that it can run the full process from base material and element development, its own MEMS semiconductor process, mass production and bulk calibration of chip-type sensors, to the production of finished transmitter products.",
+   "Its flagship product is the HumiChip, a chip-type temperature and humidity sensor. The company states that it was the first chip-type sensor to apply a temperature compensation coefficient for a capacitive humidity sensor in the ROIC. The HumiChip is used as an in-car climate control sensor in Ford vehicles, with about 15 million units or more supplied to date. It has also been supplied under the ChipCap 2 brand since 2012 through an ODM agreement with Amphenol. Other lines include automotive fuel-system pressure sensors supplied to vehicle makers, and Chilled Mirror dew point meters (Dry-Trak) used to control dry room humidity in EV battery manufacturing. Most products are made to customer specifications and sold directly, with overseas sales handled partly through regional technical support agents and partly through ODM deals. In FY2025, domestic customers accounted for 63.0% of revenue, overseas ODM sales for 26.9% and direct overseas customers for 10.0%.",
+   "In FY2025 revenue was KRW 10.976bn, down 11.4% from the prior year, after KRW 12.394bn in FY2024. Operating loss was KRW 1.698bn, a 45.6% decrease from the prior year, which the source describes as an improvement. The company positions itself in the premium, high-precision sensor niche and names Sensirion, IST AG, STMicro, TI and SiLab among its competitors or market entrants in chip-type sensors."
+  ],
+  "ko": [
+   "㈜삼영S&C는 2000년에 설립된 환경센서 개발 및 제조 기업이다. 온도, 습도, 압력 센서와 그 응용 제품을 환경, 에너지 효율, 산업, 건강 분야에 공급한다. 소재 기반 소자 개발부터 자체 MEMS 반도체 공정, 칩형 센서의 양산과 대량 교정, 트랜스미터 완제품 생산까지 일괄 공정을 수행할 수 있는 것으로 기재되어 있다.",
+   "대표 제품은 칩형 온습도센서 HumiChip이다. 회사 측에 따르면 정전용량형 습도센서의 온도 보정 계수를 ROIC에 적용한 기술을 칩형 온습도센서에 세계 최초로 적용한 제품이다. HumiChip은 미국 Ford 차량의 공조 장치 제어용 센서로 채택되어 현재까지 약 1,500만 대 이상 공급되었다. 또한 2012년부터 Amphenol과의 ODM 계약을 통해 ChipCap 2 브랜드로 공급되고 있다. 그 밖에 완성차 제조사에 공급하는 자동차 연료계통용 압력센서와, 전기차 배터리 제조 공정의 드라이룸 환경 관리에 적용되는 Chilled Mirror 방식 노점계 Dry-Trak이 있다. 대부분의 제품은 고객 사양에 맞춘 제품이며, 국내는 직접 판매하고 해외는 지역별 기술지원 대리점과 ODM 방식으로 판매한다. 2025년 매출 중 국내 고객이 63.0%, 해외 ODM 판매가 26.9%, 해외 고객 직접 판매가 10.0%를 차지했다.",
+   "2025년 매출액은 10,976백만원으로 전년 동기 대비 11.4% 감소했다. 2024년 매출액은 12,393,769,268원이었다. 영업손익은 -1,698백만원으로 전년 동기 대비 45.6% 감소(개선)했다. 회사는 고정밀 프리미엄 센서 니치 시장에 집중하고 있으며, 칩형 센서 시장에서는 Sensirion, IST AG, STMicro, TI, SiLab 등을 언급하고 있다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "HumiChip and ChipCap 2 chip-type temperature and humidity sensors, including ODM products, used in in-car climate control and high-precision industrial applications",
+   "ko": "HumiChip, ChipCap2 등 칩형 온습도센서 단품 및 ODM 제품으로, 차량 공조 제어와 산업용 고정밀 응용에 쓰인다"
+  },
+  {
+   "en": "Relative humidity sensors (SYH-2R, C-330, DS-1x series), resistive and capacitive types used in air conditioners, refrigerators, premium home appliances and weather stations",
+   "ko": "SYH-2R, C-330, DS-1x 시리즈 등 상대습도센서로, 전기저항형과 정전용량형이며 에어컨, 냉장고, 프리미엄 가전과 웨더스테이션에 쓰인다"
+  },
+  {
+   "en": "Automotive pressure sensors (APS, K0) that measure pressure inside the fuel filter of internal combustion vehicles, supplied to vehicle makers as modules",
+   "ko": "APS, K0 등 자동차 압력센서로, 내연기관 차량의 연료 필터 내부 압력을 측정하며 완성차 제조사에 모듈로 공급한다"
+  },
+  {
+   "en": "Dry-Trak and other chilled-mirror dew point meters for ultra-low humidity measurement in EV battery dry rooms and battery, semiconductor, display and advanced materials manufacturing",
+   "ko": "Dry-Trak 등 Chilled Mirror 방식 노점계로, 전기차 배터리 드라이룸과 배터리, 반도체, 디스플레이, 첨단 소재 제조의 초저습 환경 측정에 쓰인다"
+  },
+  {
+   "en": "Air quality transmitters, industrial transmitters, composite sensor modules and other order-based products",
+   "ko": "공기질 트랜스미터, 산업용 트랜스미터, 복합 센서 모듈 및 주문품 등 기타 제품이다"
+  }
+ ],
+ "customers": {
+  "en": "The top four customers in FY2025 are listed as A, B, C and D, at 13.1%, 10.2%, 10.0% and 9.7% of revenue, together about 43%. Customers come from automotive parts, HVAC and air conditioning related products, and advanced sensors. The company states that its revenue is not affected by the economic conditions of any single customer or industry. Domestic customers are served directly from the development stage. Overseas customers are served through regional technical support agents. Medical devices and similar fields are sold on an ODM basis under brands such as Honeywell and Amphenol. The company also names Siemens among ODM partners it plans to expand.",
+  "ko": "2025년 상위 4개 고객은 A사, B사, C사, D사로 표기되었으며 매출 비중은 각각 13.1%, 10.2%, 10.0%, 9.7%이고 합계는 약 43%이다. 고객군은 자동차 부품, 냉난방 및 공조 관련 제품, 고도화 센서 등이다. 회사 측은 특정 기업이나 산업군의 경기 상황에 영향을 받지 않는다고 밝혔다. 국내 고객에게는 개발 단계부터 직접 영업과 기술지원을 하며, 해외 고객에게는 지역별 기술지원 대리점을 이용한다. 의료기기 등은 Honeywell, Amphenol 등의 브랜드로 ODM 판매한다. 확대하려는 ODM 협력사로 Siemens도 언급되었다."
+ },
+ "competition": {
+  "en": "The source gives no current market share or industry rank. The company states that HumiChip is one of very few chip-type humidity sensors that meets the automotive AEC-Q100 standard and keeps accuracy down to minus 40 degrees Celsius, and that its price is more than twice that of competitors, according to the company. Named competitors: Sensirion and IST AG, which the company says also offer high-performance chip sensors; STMicro, TI and SiLab, which have entered the chip-type sensor market; E+E Elektronik and Vaisala, whose analog special-purpose sensors differ in structure and price; Shinyei Technology, a main competitor in appliance sensors; and MAMAC Systems and Honeywell ODM products in capacitive sensors. The company aims for the number one share in the premium, high-precision humidity sensor niche, but this is a stated goal, not a reported result.",
+  "ko": "원문에는 현재 시장점유율이나 순위가 제시되어 있지 않다. 회사 측은 HumiChip이 자동차 규격 AEC-Q100을 만족하고 영하 40도까지 습도 정확도를 보장하는 극소수의 칩형 온습도센서이며, 경쟁사 대비 두 배가 넘는 가격을 유지한다고 밝혔다. 언급된 경쟁사는 칩형 센서에서 Sensirion, IST AG, 세계적 반도체 기업인 STMicro, TI, SiLab이며, 특수 목적 아날로그 센서는 E+E Elektronik, Vaisala이다. 가전용 센서는 Shinyei Technology가 주요 경쟁사이고, 용량형 센서는 MAMAC Systems와 Honeywell ODM 제품이 언급되었다. 회사는 프리미엄 고정밀 습도센서 시장에서 점유율 1위를 목표로 하고 있으나, 이는 목표이며 달성 실적이 아니다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded as a sensor developer and manufacturer.",
+   "ko": "센서 개발 및 제조 기업으로 설립되었다."
+  },
+  {
+   "year": "2012",
+   "en": "Began supplying the ChipCap 2 brand through the ODM agreement with Amphenol.",
+   "ko": "Amphenol과의 ODM 계약을 통해 ChipCap 2 브랜드 공급을 시작했다."
+  },
+  {
+   "year": "2024",
+   "en": "Pressure sensor revenue of KRW 0.983bn was recorded in FY2024, with nil in FY2023. Dew point meter share was reported to be expanding from the second half of 2024.",
+   "ko": "2024년 압력센서 매출이 0.983bn원으로 기록되었고, 2023년에는 해당 매출이 없었다. 노점계 매출 비중은 2024년 하반기부터 확대되고 있다고 기재되었다."
+  },
+  {
+   "year": "2025",
+   "en": "Revenue fell 11.4% to KRW 10.976bn and operating loss was KRW 1.698bn.",
+   "ko": "매출액은 11.4% 감소한 10,976백만원, 영업손실은 -1,698백만원을 기록했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The company says dew point meter sales are rising, driven by demand for ultra-low humidity control in EV battery dry rooms and in battery, semiconductor and display manufacturing.",
+   "ko": "회사 측에 따르면 노점계 매출이 늘고 있으며, 전기차 배터리 드라이룸과 배터리, 반도체, 디스플레이 제조의 초저습 환경 관리 수요가 배경이다."
+  },
+  {
+   "en": "The report expects internal combustion vehicle demand to recover to some extent, and expects steady growth in pressure sensor sales because automotive parts are often supplied over long periods.",
+   "ko": "원문은 전기차 성장 둔화와 정책 변화로 내연기관 차량 수요가 일정 수준 회복될 것으로 전망하며, 부품 공급이 장기간 이어지는 특성상 압력센서 매출도 안정적인 성장이 기대된다고 밝혔다."
+  },
+  {
+   "en": "The company plans to focus on air quality transmitters and dew point meters, which carry higher unit prices and profit share, and to add consulting and services to them.",
+   "ko": "회사는 개별 단가와 이익 비중이 높은 공기질 트랜스미터와 노점계에 집중하고, 관련 컨설팅과 서비스를 추가할 계획이라고 밝혔다."
+  },
+  {
+   "en": "The company says HumiChip orders for medical ventilators and UV sterilizers have grown more than 20% a year, offsetting the decline of first-generation products in automotive and consumer electronics.",
+   "ko": "회사 측은 인공호흡기와 UV 살균기 수주 증가로 HumiChip이 연간 20% 이상 성장하고 있으며, 1세대 제품의 자동차 및 소비자 가전 부문 감소를 상쇄하고 있다고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Low-cost sensors from China have entered the general appliance market, reducing sales volume of relative humidity sensors there, though premium weather station lines are holding up.",
+   "ko": "중국 저가 센서의 시장 진입으로 범용 가전 시장에서 상대습도센서 판매 물량이 감소하고 있다."
+  },
+  {
+   "en": "Sales are concentrated: the top four customers accounted for about 43% of FY2025 revenue, about KRW 4.721bn.",
+   "ko": "매출 집중도가 높아, 2025년 상위 4개 업체 매출이 약 43%, 약 4,721백만원을 차지했다."
+  },
+  {
+   "en": "First-generation chip sensors used in automotive and consumer electronics are declining, which the company says is being partly offset by other products.",
+   "ko": "자동차 및 소비자 가전에 적용된 1세대 칩형 센서 매출이 감소하고 있으며, 회사는 이를 다른 제품으로 일부 상쇄하고 있다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260313001366",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

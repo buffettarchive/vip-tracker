@@ -1,0 +1,94 @@
+{
+ "tagline": {
+  "en": "Fabless chip designer of touch, camera driver, haptic and display power ICs for phones",
+  "ko": "스마트폰과 웨어러블용 터치, 카메라 구동, 햅틱, 디스플레이 전원 반도체를 설계하는 팹리스 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Zinitix is a fabless company that designs system semiconductors and has them manufactured by foundries. Its chips are used in phones, tablets, laptops, wearables and home appliances such as refrigerators, rice cookers and microwaves. The company designs, develops and supplies these chips to its customers.",
+   "Its main product lines are touch controller ICs, AF driver ICs (including OIS), MST ICs for mobile payment, haptic driver ICs and DC-DC power ICs for OLED displays. The company sells to set makers, either as complete modules or to their first-tier suppliers, and uses sales agents for overseas customers who it has secured.",
+   "Total sales were KRW 36.38bn in the 8th fiscal year (제8기), compared with KRW 54.08bn in the 7th (제7기) and KRW 33.07bn in the 6th (제6기). Touch IC accounted for 81.4% of 제8기 product sales, and exports made up KRW 35.93bn of the KRW 36.38bn total. The report states that prices of main products are generally falling because of competition among suppliers and new product launches."
+  ],
+  "ko": [
+   "지니틱스는 시스템 반도체를 설계하고 생산은 파운드리에 맡기는 팹리스 기업이다. 주요 제품은 휴대폰, 태블릿, 노트북, 웨어러블 기기와 냉장고, 밥솥, 전자레인지 등 가전기기에 쓰인다. 회사는 회로 설계와 개발을 맡고 일괄 외주 생산을 거쳐 고객사에 판매한다.",
+   "주요 제품군은 터치 컨트롤러 IC, 카메라 초점 구동 IC(OIS 포함), 모바일 결제용 MST IC, 햅틱 구동 IC, OLED 디스플레이용 DC-DC 전원 IC다. 세트 제조사에 완성 모듈 형태로 납품하거나 1차 공급업체에 공급하며, 해외 고객사는 판매 대행사를 통해 확보하고 있다.",
+   "매출은 제8기 363.8억원으로 제7기 540.8억원, 제6기 330.7억원과 비교된다. 제8기 제품 매출에서 터치 IC 비중은 81.4%였으며, 전체 매출 363.8억원 중 수출은 359.3억원이었다. 보고서는 공급업체 간 경쟁과 신제품 출시로 주요 제품 가격이 전반적으로 인하되고 있다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "8th fiscal year (제8기) product sales share",
+   "ko": "제8기 제품별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Touch IC",
+    "ko": "터치 IC",
+    "pct": 81.4
+   },
+   {
+    "en": "Other system IC (TOUCH IC외)",
+    "ko": "터치 IC 외 시스템 IC",
+    "pct": 18.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Touch controller IC for smartphones, which detects finger contact through changes in capacitance and controls screen touch",
+   "ko": "스마트폰용 터치 컨트롤러 IC다. 손가락 접촉에 따른 정전용량 변화를 감지해 화면 터치 동작을 제어한다."
+  },
+  {
+   "en": "Touch controller IC for wearable devices, which controls touch operation on wearable screens",
+   "ko": "웨어러블 기기용 터치 컨트롤러 IC다. 웨어러블 화면의 터치 동작을 제어한다."
+  },
+  {
+   "en": "AF driver IC (with OIS) that measures subject distance and drives the lens to focus the camera image",
+   "ko": "카메라 AF 구동 IC(OIS 포함)다. 피사체 거리를 판별하고 렌즈를 구동해 초점을 맞춘다."
+  },
+  {
+   "en": "MST IC for mobile payment, which lets a phone with embedded magnetic data work with card terminals",
+   "ko": "모바일 결제용 MST IC다. 마그네틱 정보를 내장한 휴대폰을 카드 단말기에 대면 무선 결제가 이루어지도록 한다."
+  },
+  {
+   "en": "Haptic driver IC that generates vibration and force feedback to create touch and motion sensations",
+   "ko": "햅틱 구동 IC다. 진동이나 힘 자극으로 촉각과 운동감을 구현한다."
+  },
+  {
+   "en": "DC-DC power IC for OLED displays, which generates and supplies operating voltages for OLED displays and their driver ICs in tablets, smartphones and wearables",
+   "ko": "OLED 디스플레이용 DC-DC 전원 IC다. 태블릿, 스마트폰, 웨어러블 기기에서 OLED 디스플레이와 구동 IC에 맞는 동작 전압을 공급한다."
+  }
+ ],
+ "customers": {
+  "en": "The source names Samsung Electronics as one of the largest customers in the domestic CL-AF market, and notes that Samsung uses MST ICs in domestic models and some overseas models of its smartphones. For CL-AF in China, the source names Oppo, Vivo and Xiaomi premium smartphones as applications. The company also supplies DC-DC ICs to wearable makers and display makers, including Chinese set makers. Touch IC sales are made directly to set makers, which accounted for 99.9% of touch controller IC sales.",
+  "ko": "보고서는 국내 CL-AF 시장의 가장 큰 고객사 중 하나로 삼성전자를 들었으며, 삼성 스마트폰 일부 국내외 모델에 MST IC가 적용된다고 밝혔다. 중국 CL-AF 적용처로는 Oppo, Vivo, Xiaomi의 프리미엄 스마트폰이 언급되었다. DC-DC IC는 웨어러블 기기 제조사와 디스플레이 업체, 중국 제조사에 공급이 확대되고 있다. 터치 컨트롤러 IC는 직접판매 비중이 99.9%였다."
+ },
+ "competition": {
+  "en": "The source does not give a market share or market rank. It names competitors in specific areas: in OL-AF, the company competes with various Chinese local firms and faces intense price competition; in CL-AF, Samsung Electronics mainly uses Japanese products; and the company is developing OIS to match or exceed the performance of AKM, Renesas and Rohm.",
+  "ko": "보고서는 시장 점유율이나 순위를 제시하지 않았다. 분야별 경쟁사를 언급했는데, OL-AF는 다양한 중국 현지 업체와 경쟁하며 가격 경쟁이 치열하다고 밝혔다. CL-AF는 삼성전자가 주로 일본계 제품을 사용한다고 했다. OIS는 AKM, Renesas, Rohm과 동등 이상의 성능을 목표로 개발 중이다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Prices of main products are generally falling due to competition among suppliers and new product launches, according to the report.",
+   "ko": "보고서에 따르면 공급업체 간 경쟁과 신제품 출시로 주요 제품 가격이 전반적으로 인하되고 있다."
+  },
+  {
+   "en": "OL-AF driver ICs face intense price competition from various Chinese local firms, according to the report.",
+   "ko": "보고서에 따르면 OL-AF 구동 IC는 다양한 중국 현지 업체와 가격 경쟁이 치열하다."
+  },
+  {
+   "en": "Sales are concentrated in touch controller ICs, which made up 81.4% of 제8기 product sales.",
+   "ko": "제품 매출이 터치 컨트롤러 IC에 집중되어 있으며, 제8기 제품 매출의 81.4%를 차지했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260325000837",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

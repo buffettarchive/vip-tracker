@@ -1,0 +1,146 @@
+{
+ "tagline": {
+  "en": "Medical AI imaging solutions and AI development tools for clinicians, KOSDAQ-listed since 2021",
+  "ko": "의료진 대상 AI 영상판독 솔루션과 AI 개발툴을 공급하는 2021년 코스닥 상장사"
+ },
+ "overview": {
+  "en": [
+   "Founded in 2008, the company sells AI software for medical imaging and a tool that lets clinicians build their own AI models. Its main product, DEEP:AI, analyses medical data to classify diseases, detect lesions and predict outcomes, supporting doctors in their work. The company holds 17 product approvals from the Ministry of Food and Drug Safety (MFDS) for DEEP:AI. The report says these approvals are the most held by any Korean company for AI imaging solutions.",
+   "The company runs a two-track model. In the pipeline business, its own researchers develop and sell AI products, and the company keeps 100% of the revenue from these. In the platform business, clinicians develop AI products using DEEP:PHI, and the company shares the revenue with them. DEEP:PHI is billed on resource use such as GPU and storage, and clinician-led R&D generates consulting and joint R&D service fees. The DEEP:STORE marketplace for app subscriptions does not yet generate revenue. In 1Q23, consolidated revenue came 72.8% from services and 27.2% from licences.",
+   "The company is expanding its image-recognition technology beyond medicine. It supplies AI baggage screening systems to five Korean airports through Korea Airports Corporation and to the Ministry of the Interior and Safety data center. It also supplies DEEP:FACTORY, a deep learning vision inspection product for manufacturing, to chemical and display makers and to LG Chem. The report expects non-medical AI revenue to reach KRW 2.0bn (20억원) in 2023."
+  ],
+  "ko": [
+   "2008년 설립된 이 회사는 의료 영상용 AI 소프트웨어와 의료진이 직접 AI 모델을 만들 수 있는 개발툴을 판매한다. 주력 제품인 DEEP:AI는 의료 데이터를 분석해 질환 분류, 병변 검출, 예후 예측을 수행하며 의료인의 판독을 보조한다. 회사는 DEEP:AI 제품 17개에 대해 식약처 인허가를 보유하고 있으며, 보고서는 이를 영상 AI 솔루션 분야 국내 최다 인허가 건수로 평가했다.",
+   "회사는 두 가지 방식으로 사업을 운영한다. 파이프라인 사업은 자체 연구진이 AI 제품을 개발해 판매하는 방식으로, 이 경우 수익은 전액 회사에 귀속된다. 플랫폼 사업은 의료인이 DEEP:PHI를 이용해 제품을 개발하는 방식으로, 수익을 의료인과 나눈다. DEEP:PHI는 GPU, 스토리지 등 자원 사용량에 따라 과금되며, 의료인 주도 연구개발 과정에서 컨설팅과 공동연구개발 용역 수익이 발생한다. 앱 구독 마켓플레이스인 DEEP:STORE는 아직 수익이 발생하지 않았다. 2023년 1분기 연결 매출은 용역 제공 72.8%, 라이선스 제공 27.2%로 구성되었다.",
+   "회사는 영상 인식 기술을 의료 밖으로 확장하고 있다. 한국공항공사를 통해 국내 5개 공항에 보안검색대 AI 자동 판독시스템을 공급했으며, 행정안전부 데이터센터에도 공급했다. 제조업용 AI 비전 검사 솔루션 DEEP:FACTORY는 화학, 디스플레이 등 산업군과 LG화학에 공급되었다. 보고서는 2023년 비의료 AI 매출이 20억원에 이를 것으로 기대했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1Q23 consolidated revenue by business type",
+   "ko": "2023년 1분기 연결 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Service provision",
+    "ko": "용역 제공",
+    "pct": 72.8
+   },
+   {
+    "en": "Licence provision",
+    "ko": "라이선스 제공",
+    "pct": 27.2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "DEEP:AI, medical AI imaging solutions covering 17 approved disease areas such as brain vessel, lung, spine, chest, breast and fracture diagnosis",
+   "ko": "DEEP:AI, 뇌혈관, 폐, 척추, 흉부, 유방, 골절 등 17개 질환 영역의 의료 AI 영상 솔루션"
+  },
+  {
+   "en": "DEEP:PHI, a no-code AI development tool that lets clinicians build, validate and commercialise AI models",
+   "ko": "DEEP:PHI, 의료인이 코딩 없이 AI 모델을 개발, 검증, 제품화하는 개발툴"
+  },
+  {
+   "en": "DEEP:STORE, an app marketplace for registering and subscribing to medical AI apps, not yet generating revenue",
+   "ko": "DEEP:STORE, 의료 AI 앱을 등록하고 구독하는 마켓플레이스로 아직 수익이 발생하지 않았음"
+  },
+  {
+   "en": "DEEP:PACS, an AI PACS system for acquiring, storing, transmitting and retrieving images from CT, MRI and X-ray devices",
+   "ko": "DEEP:PACS, CT, MRI, X-ray 영상의 획득, 저장, 전송, 검색을 처리하는 AI PACS 시스템"
+  },
+  {
+   "en": "Security AI, automated X-ray baggage screening for airports and an counterfeit product reading system for public institutions",
+   "ko": "보안 AI, 공항 X-ray 자동 판독 시스템과 공공기관 대상 불법복제품 판독 시스템"
+  },
+  {
+   "en": "AI education, training programmes for hospitals, universities and workers in several industries",
+   "ko": "AI 교육, 병원, 대학, 여러 산업 재직자를 대상으로 한 교육 프로그램"
+  },
+  {
+   "en": "DEEP:FACTORY, deep learning vision inspection for factories, used for defect detection and sorting in manufacturing",
+   "ko": "DEEP:FACTORY, 제조 공정의 불량 검출과 분류에 쓰이는 딥러닝 AI 비전 검사 솔루션"
+  }
+ ],
+ "customers": {
+  "en": "Hospitals and medical institutions, including the Health Insurance Review and Assessment Service, Pusan National University Hospital and Kyung Hee University Medical Center, and 12 military hospitals where DEEP:AI supply was confirmed in 2021. Clinicians use DEEP:PHI. Non-medical customers include Korea Airports Corporation (5 airports), the Ministry of the Interior and Safety data center, LG Chem, a large corporate customer identified as S, and unnamed major display makers.",
+  "ko": "건강보험심사평가원, 부산대병원, 경희의료원 등 의료기관과 2021년 DEEP:AI 납품이 확정된 전국 12개 군병원이 고객이다. 의료인은 DEEP:PHI 사용자다. 비의료 고객으로는 한국공항공사(국내 5개 공항), 행정안전부 데이터센터, LG화학, S사 등 대기업, 국내 주요 디스플레이 제조사가 있다."
+ },
+ "competition": {
+  "en": "The report's chart of the top five domestic AI companies by approvals lists Lunit, Vuno, JLK, Deepnoid and Clarify. The report says Deepnoid holds the largest number of MFDS approvals for AI imaging solutions in Korea, and it names these five companies as its peer group.",
+  "ko": "보고서의 국내 상위 5개 AI 업체 인허가 차트는 루닛, 뷰노, 제이엘케이, 딥노이드, 클라리파이를 포함한다. 보고서는 딥노이드가 영상 AI 솔루션 식약처 인허가 건수에서 국내 최다라고 밝혔으며, 이 다섯 곳을 비교 대상으로 제시했다."
+ },
+ "milestones": [
+  {
+   "year": "2008",
+   "en": "Company founded by Choi Woo-sik, a former Samsung Electronics engineer",
+   "ko": "최우식 대표이사가 삼성전자 엔지니어 출신으로 회사를 설립했다"
+  },
+  {
+   "year": "2018",
+   "en": "Changed company name to Deepnoid and obtained AI corporate research institute certification",
+   "ko": "상호를 딥노이드로 변경하고 AI 기업부설연구소 인증을 받았다"
+  },
+  {
+   "year": "2020",
+   "en": "DEEP:PACS introduced to the Health Insurance Review and Assessment Service, and AI X-ray baggage screening supply to Korea Airports Corporation began",
+   "ko": "건강보험심사평가원에 DEEP:PACS가 도입되었고, 한국공항공사에 AI X-ray 자동 판독 시스템 공급이 시작되었다"
+  },
+  {
+   "year": "2021",
+   "en": "Listed on KOSDAQ in August through the technology special listing route, and supply of DEEP:AI to 12 military hospitals was confirmed",
+   "ko": "2021년 8월 기술특례상장 방식으로 코스닥에 상장했으며, 전국 12개 군병원 DEEP:AI 납품이 확정되었다"
+  },
+  {
+   "year": "2022",
+   "en": "DEEP:PHI platform opened, and supply to the Ministry of the Interior and Safety data center was achieved",
+   "ko": "DEEP:PHI 플랫폼을 공개했고, 행정안전부 데이터센터 공급에 성공했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says 2022 revenue was KRW 3.2bn (32억원), up 237.1% year on year, with operating loss narrowing to KRW -6.2bn (-62억원). It attributes the growth to new contracts with domestic medical institutions.",
+   "ko": "보고서에 따르면 2022년 매출액은 32억원으로 전년 대비 237.1% 증가했으며, 영업손실은 -62억원으로 적자가 축소되었다. 보고서는 국내 의료기관과의 신규 솔루션 계약이 반영된 결과라고 설명했다."
+  },
+  {
+   "en": "The report expects 2023 revenue of KRW 7.0bn (70억원), up 120.0% year on year, with operating loss of KRW -2.0bn (-20억원), driven by industrial AI solutions.",
+   "ko": "보고서는 2023년 매출액이 70억원으로 전년 대비 120.0% 증가하고 영업손실은 -20억원으로 적자가 축소될 것으로 전망했다. 산업용 AI 솔루션 매출 확대가 주요 요인이라고 보았다."
+  },
+  {
+   "en": "The report notes that 1Q23 revenue was KRW 0.16bn (1.6억원), but order backlog at end-March was KRW 3.67bn (36.7억원), which exceeds 2022 full-year revenue.",
+   "ko": "보고서는 2023년 1분기 매출액이 1.6억원이었으나, 3월 말 기준 수주잔고가 36.7억원으로 2022년 연간 매출을 넘어선다고 밝혔다."
+  },
+  {
+   "en": "The report notes that the share price is below the 2021 IPO price of KRW 42,000 (42,000원), and that it has fallen more than 50% even after adjusting for the 1:1 bonus issue rights adjustment in November 2021.",
+   "ko": "보고서는 주가가 2021년 공모가 42,000원을 하회하고 있으며, 2021년 11월 1:1 무상증자의 권리락을 감안하더라도 공모가 대비 50% 이상 하락한 수준이라고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Reimbursement is hard to obtain. The report says AI diagnostic tools are used as aids to clinicians, which makes it difficult to prove standalone clinical value and pass the New Health Technology Assessment needed for health insurance pricing.",
+   "ko": "건강보험 수가 적용이 쉽지 않다. 보고서는 AI 진단 솔루션이 의료진의 보조수단으로 쓰여 자체 임상적 가치를 입증하기 어렵고, 이에 따라 신의료기술평가 통과가 어렵다고 설명했다."
+  },
+  {
+   "en": "Quarterly revenue is volatile. The report notes that 1Q23 revenue was low compared with 2022 full-year results.",
+   "ko": "분기 실적 변동성이 크다. 보고서는 2023년 1분기 실적이 2022년 연간 실적에 비해 낮았다고 밝혔다."
+  },
+  {
+   "en": "Losses continue. The report shows an operating loss in 2022 and expects operating losses in 2023, with a return to profit only in 2024 in its forecast table.",
+   "ko": "적자가 이어지고 있다. 보고서는 2022년 영업손실을 기록했고 2023년에도 영업손실을 전망했으며, 자체 전망표에서는 흑자 전환 시기를 2024년으로 제시했다."
+  }
+ ],
+ "governance": {
+  "en": "As of 1Q23, the largest shareholder and related parties held 35.6% according to the report, including CEO Choi Woo-sik (largest shareholder) at 20.0% and officer Kim Tae-kyu at 15.6%. The cover page lists 35.79% for Choi Woo-sik and two other holders. The report does not discuss shareholder returns or dividends, and the dividend yield is shown as 0.0%.",
+  "ko": "보고서 기준 2023년 1분기 최대주주 및 특수관계인 지분율은 35.6%이며, 최우식 대표이사(최대주주)가 20.0%, 김태규 임원이 15.6%를 보유했다. 표지에는 최우식 외 2인의 지분율이 35.79%로 표시되어 있다. 보고서는 주주환원 정책을 다루지 않았으며, 배당수익률은 0.0%로 제시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "65252",
+  "date": "2023-05-25",
+  "title": "AI헬스케어에서 산업용 AI까지 사업확장 중",
+  "page": "https://m.stock.naver.com/research/company/65252"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

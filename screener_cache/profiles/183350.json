@@ -1,0 +1,80 @@
+{
+ "tagline": {
+  "en": "Custom industrial robots and automation for display, semiconductor and battery lines",
+  "ko": "디스플레이, 반도체, 이차전지 제조라인용 맞춤형 산업용로봇과 자동화 솔루션 공급"
+ },
+ "overview": {
+  "en": [
+   "LPK ROBOTICS makes industrial robots, including orthogonal and linear robots and precision stages, and supplies them to display, semiconductor and secondary battery manufacturing. The company is also expanding into customized robot solutions such as test and welding automation, and it carries collaborative and articulated robots from its product lineup.",
+   "Products are made to order against each customer's process specifications, and production and delivery are linked closely to order receipt. Prices are set order by order based on specification and scale. The source says this model keeps year-end order backlog small and supports asset turnover. Revenue in FY2025 was KRW 13.25bn, of which the robot division accounted for 90%, and domestic sales made up almost all of the total.",
+   "The source does not give LPK ROBOTICS a market share or industry rank. It states that the company intends to raise the share of higher value-added robot solutions and to expand exports, and it describes the company as aiming to become a comprehensive robot specialist. The source names no competitors."
+  ],
+  "ko": [
+   "엘피케이로보틱스는 직교로봇, 리니어로봇, 정밀스테이지 등 산업용로봇을 제조해 디스플레이, 반도체, 이차전지 제조공정에 공급하는 기업이다. 테스트 및 용접 자동화 등 맞춤형 로봇솔루션으로 사업 영역을 넓히고 있으며, 협동로봇과 다관절로봇도 제품군에 포함하고 있다.",
+   "제품은 고객사의 공정 특성과 사양에 맞춘 주문 생산 방식으로 공급된다. 가격은 수주 건별 사양과 규모에 따라 정해진다. 원문에 따르면 이 모델은 기말 수주잔고를 작게 유지하고 자산 회전율을 높이는 데 도움이 된다. 2025년 매출은 KRW 13.25bn이었으며, 이 중 로봇사업부가 90%를 차지했고 매출 대부분은 내수에서 발생했다.",
+   "원문은 엘피케이로보틱스의 시장 점유율이나 업계 순위를 제시하지 않는다. 회사는 고부가가치 로봇솔루션 비중을 높이고 해외 수출을 확대할 계획이며, 종합 로봇 전문 기업으로 도약하는 것을 목표로 한다고 원문은 밝히고 있다. 원문은 경쟁사를 언급하지 않는다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Robot division: orthogonal and linear robots, precision stages and other products",
+    "ko": "로봇사업부: 직교 및 리니어로봇, 정밀스테이지 외 제품",
+    "pct": 90
+   },
+   {
+    "en": "Solution division: robot solutions and other products",
+    "ko": "솔루션사업부: 로봇솔루션 외 제품",
+    "pct": 7
+   },
+   {
+    "en": "Robot and solution division: collaborative robots, articulated robots and other merchandise",
+    "ko": "로봇/솔루션사업부: 협동로봇, 다관절로봇 외 상품",
+    "pct": 4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Orthogonal and linear robots and precision stages, used as core equipment in display, semiconductor and secondary battery manufacturing processes",
+   "ko": "직교로봇, 리니어로봇, 정밀스테이지: 디스플레이, 반도체, 이차전지 제조공정의 핵심 설비로 사용"
+  },
+  {
+   "en": "Robot solutions such as welding automation, providing automation systems for various industrial sites",
+   "ko": "로봇솔루션: 용접 솔루션 등 산업현장의 다양한 로봇자동화 시스템 제공"
+  },
+  {
+   "en": "Collaborative and articulated robots with various payload capacities, supplied as merchandise",
+   "ko": "협동로봇 및 다관절로봇: 다양한 가반하중 제품을 상품 형태로 공급"
+  }
+ ],
+ "customers": {
+  "en": "The source names display, semiconductor and secondary battery manufacturing as target industries, and says the company plans to respond to rising equipment investment in semiconductors and automotive. Sales go through direct sales and distributors. In FY2025, domestic sales were KRW 13,013.4m and export sales were KRW 240.6m. The source does not name individual customers.",
+  "ko": "원문은 디스플레이, 반도체, 이차전지 제조를 주요 대상 산업으로 제시하며, 반도체와 자동차 전방 산업의 설비 투자 확대에 대응할 계획이라고 밝히고 있다. 판매는 직접판매와 대리점을 통해 이루어진다. 2025년 내수 매출은 13,013,376천원, 수출 매출은 240,560천원이다. 원문은 개별 고객사를 밝히지 않는다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source says raw material prices move over time and that the company responds to these changes systematically through key suppliers, so input cost changes remain a factor.",
+   "ko": "원문에 따르면 원재료 가격은 변동하며, 회사는 주요 협력사를 통해 이에 체계적으로 대응하고 있어 원가 변동은 여전히 영향을 줄 수 있는 요인이다."
+  },
+  {
+   "en": "The source says market changes affect the business and that the company manages this exposure by setting prices order by order according to specification and scale.",
+   "ko": "원문에 따르면 시장 변화가 사업에 영향을 미치며, 회사는 수주 건별 사양과 규모에 따른 가격 결정 체계로 이를 관리하고 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260330001814",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

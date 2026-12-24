@@ -1,0 +1,153 @@
+{
+ "tagline": {
+  "en": "Industrial XR software for remote work support, content and site monitoring",
+  "ko": "산업용 XR 원격 업무 지원, 콘텐츠, 현장 모니터링 솔루션 전문기업"
+ },
+ "overview": {
+  "en": [
+   "The company (버넥트, KOSDAQ 438700) was founded in 2016 and listed on KOSDAQ on 26 July 2023 through the technology growth special listing route. It sells industrial XR (extended reality) solutions that support remote work instructions and collaboration, learning tasks from digital XR content, and 3D monitoring of sites.",
+   "Revenue comes from four lines. XR solution licenses are sold either as a monthly or annual subscription (rental type) or as a one-time purchase with permanent use (perpetual type). Rental licenses run on a public cloud server built by the company or a private server built by the customer, while perpetual licenses are for private servers only and may carry maintenance fees for version updates or customer requests. Solution revenue comes from custom modules for tailored development and content modules. Other revenue comes from SI (system integration) projects, training and consulting. Product revenue comes from hardware such as smart glasses and servers delivered together with licenses and solutions. The 1H24 revenue split is shown below.",
+   "Main customers are large materials and industrial companies, public institutions, large IT companies, and large defense and shipbuilding companies. The report describes the number of trading customers as growing steadily year by year. It cites KRW 1.24tn in 2022 domestic VR and AR business revenue across 764 surveyed companies, and views the domestic industry as still in an early stage. The report does not state the company's own market share."
+  ],
+  "ko": [
+   "버넥트는 2016년 설립되어 2023년 7월 26일 기술성장기업 특례상장으로 코스닥에 상장한 산업용 XR(확장현실) 솔루션 전문기업이다. 주요 제품은 현장 작업자에게 원격 업무 지시와 협업, XR 콘텐츠를 통한 업무 습득, 3차원 현장 모니터링을 지원하는 솔루션이다.",
+   "수익은 네 가지 매출 항목에서 발생하는 구조이다. XR 솔루션 라이선스의 판매 유형은 월 또는 연간 과금하는 임대형과 최초 1회 구매 후 영구 사용하는 영구형이다. 임대형은 회사가 구축한 퍼블릭 클라우드 서버 또는 고객사가 구축한 프라이빗 서버에 적용되는 방식이다. 영구형은 프라이빗 서버 전용 과금 방식이며, 버전 업데이트나 고객 요청에 따른 유지보수 비용이 추가로 부과되기도 하는 방식이다. 솔루션 매출은 맞춤형 개발을 담당하는 커스텀 모듈과 콘텐츠 모듈에서 발생하는 항목이다. 기타 매출은 SI 등 프로젝트, 교육, 컨설팅에서 발생하는 항목이다. 상품 매출은 라이선스와 솔루션 판매 시 함께 납품되는 스마트글라스, 서버 등 하드웨어 항목이다. 2024년 상반기 사업보고서 기준 매출 비중은 아래 표로 정리했다.",
+   "주요 고객은 소재와 산업재 대기업, 공공기관, IT 대기업, 방산 및 조선 대기업 등이다. 보고서는 거래 고객 수가 연도별로 꾸준히 증가하고 있다고 평가했다. 보고서에 따르면 2022년 국내 VR 및 AR 사업 매출은 764개 기업 합산 1.24조원이며, 국내 산업은 아직 태동기에 머물러 있다고 판단했다. 보고서에 회사의 시장 점유율 수치는 포함되어 있지 않은 상태이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H24 revenue mix (business report basis)",
+   "ko": "2024년 상반기 매출 비중 (사업보고서 기준)"
+  },
+  "items": [
+   {
+    "en": "License",
+    "ko": "라이선스",
+    "pct": 27.74
+   },
+   {
+    "en": "Solution",
+    "ko": "솔루션",
+    "pct": 37.89
+   },
+   {
+    "en": "Other (SI, training, consulting)",
+    "ko": "기타 (SI, 교육, 컨설팅)",
+    "pct": 14.65
+   },
+   {
+    "en": "Products (hardware such as smart glasses and servers)",
+    "ko": "상품 (스마트글라스, 서버 등 하드웨어)",
+    "pct": 19.72
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "VIRNECT Remote: remote XR guidance for real-time work instructions and multi-party collaboration, used to reduce business travel and raise productivity",
+   "ko": "VIRNECT Remote: 원격 XR 가이드를 통한 실시간 업무 지시와 다자간 협업 솔루션으로, 출장 축소와 생산성 향상에 활용된다."
+  },
+  {
+   "en": "VIRNECT Make and VIRNECT View: Make is a tool for creating digital XR content from expert know-how, and View is a viewer that lets workers watch that content on site and learn tasks",
+   "ko": "VIRNECT Make 및 VIRNECT View: Make는 전문가 지식을 디지털 XR 콘텐츠로 만드는 제작 툴이며, View는 현장 작업자가 콘텐츠를 보고 업무를 익히는 뷰어이다."
+  },
+  {
+   "en": "VIRNECT Twin: 3D digital twin of factories and offices for real-time monitoring, used for worker location tracking, site safety and equipment status analysis",
+   "ko": "VIRNECT Twin: 공장과 사무실을 3차원으로 디지털화해 실시간 모니터링하는 솔루션으로, 작업장 안전관리와 설비 현황 분석에 활용된다."
+  },
+  {
+   "en": "VIRNECT Track: in-house XR software development toolkit with a vision engine that supports high-performance object learning and pose detection and tracking",
+   "ko": "VIRNECT Track: 자체 개발한 XR 소프트웨어 개발 툴킷으로, 고성능 객체 학습과 자세 검출 및 추적 기능을 제공한다."
+  },
+  {
+   "en": "VIRNECT SQUARS: web-based XR platform that shows AR content in a standard web browser without app installation, with collaborative creation features",
+   "ko": "VIRNECT SQUARS: 앱 설치 없이 범용 웹브라우저에서 AR 콘텐츠를 구현하는 플랫폼으로, 협업 제작 기능을 포함한다."
+  }
+ ],
+ "customers": {
+  "en": "Large materials and industrial companies, public institutions, large IT companies, and large defense and shipbuilding companies. The source gives Korea Airports Corporation (AR-based flight and security training content) and Korea Southern Power (3D monitoring of equipment data) as examples of use. The report describes the number of trading customers as growing steadily year by year.",
+  "ko": "소재와 산업재 대기업, 공공기관, IT 대기업, 방산 및 조선 대기업 등이다. 보고서는 사례로 한국공항공사(AR 기반 항공기 조정훈련 및 차량보안 검색훈련 콘텐츠)와 한국남부발전(설비 데이터 실시간 모니터링)을 제시했다. 보고서는 거래 고객 수가 연도별로 꾸준히 증가하고 있다고 평가했다."
+ },
+ "competition": {
+  "en": "The source does not state the company's share or rank in domestic or global XR software. It shows global AR/VR device market share by vendor (Counterpoint, 1Q24), naming Meta, Apple, Pico and Sony, with Meta described as the long-standing number one. These are device makers, and the source does not present them as direct competitors. The report's investment point cites differentiation among XR specialist companies, without a stated share or rank.",
+  "ko": "보고서는 회사의 국내외 점유율이나 순위를 제시하지 않았다. Counterpoint 기준 글로벌 AR/VR 디바이스 점유율 차트에서는 Meta, Apple, Pico, Sony가 제시되었으며, Meta는 전통적으로 1위를 유지하고 있다고 설명했다. 이들은 디바이스 제조사이며, 보고서가 직접 경쟁사로 제시한 것은 아니다. 투자포인트로는 XR 전문기업 내 차별화를 언급했으나 점유율이나 순위 근거는 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "Company founded in 2016",
+   "ko": "2016년 주식회사 버넥트 설립"
+  },
+  {
+   "year": "2017",
+   "en": "Launched VIRNECT Remote, a remote XR guidance and collaboration solution",
+   "ko": "VIRNECT Remote 출시, 원격 XR 가이드 기반 업무 지시와 협업 솔루션 출시"
+  },
+  {
+   "year": "2020",
+   "en": "Launched VIRNECT Twin for 3D site monitoring, registered five overseas patents and set up a research center in Vienna, Austria",
+   "ko": "VIRNECT Twin 출시, 해외 특허 5건 등록, 오스트리아 비엔나 리서치센터 설립"
+  },
+  {
+   "year": "2021",
+   "en": "Launched VIRNECT Track beta and signed business partnerships with seven companies",
+   "ko": "VIRNECT Track 베타 버전 출시, 7개사와 비즈니스 파트너십 체결"
+  },
+  {
+   "year": "2023",
+   "en": "Signed a business partnership with Digilens, a US smart glasses maker, and an MOU with Hanwha Systems on remote solution adoption and joint business",
+   "ko": "미국 Digilens와 사업 파트너십 체결, 한화시스템과 리모트 솔루션 도입 및 공동 사업 추진 MOU 체결"
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ on 26 July 2023 through the technology growth special listing route",
+   "ko": "2023년 7월 26일 기술성장기업 특례상장으로 코스닥 상장"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report's first investment point is expected growth from the strategic alliance with the Hanwha group, a large industrial group.",
+   "ko": "보고서의 첫 번째 투자포인트는 대기업인 한화그룹과의 전략적 제휴를 통한 성장 확대 기대이다."
+  },
+  {
+   "en": "The report's second investment point is differentiation among XR specialist companies by responding to B2B demand from industrial XR users.",
+   "ko": "보고서의 두 번째 투자포인트는 XR 산업용 B2B 수요에 대응하며 XR 전문기업 내에서 차별화되는 점이다."
+  },
+  {
+   "en": "The report states that 1H24 consolidated revenue was KRW 1.7bn (-10.9% YoY) and operating loss was KRW -7.0bn, with losses continuing YoY, mainly due to lower orders from some secondary battery customers despite more new customers.",
+   "ko": "보고서에 따르면 2024년 상반기 연결기준 매출액은 17억원(-10.9% YoY), 영업이익은 -70억원으로 적자가 지속되었으며, 신규 고객 수 증가에도 일부 이차전지 분야 고객 주문 감소가 주로 작용했다."
+  },
+  {
+   "en": "The report expects 2024 revenue of KRW 8.0bn (+22.6% YoY) and operating loss of KRW -13.0bn, and says these estimates are conservative given possible order delays from economic conditions.",
+   "ko": "보고서는 2024년 연간 매출액을 80억원(+22.6% YoY), 영업이익을 -130억원으로 전망했으며, 경기 영향에 따른 주문 지연 가능성을 고려해 보수적으로 추정했다고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report names uncertainty over the timing of an operating profit turnaround as a key risk.",
+   "ko": "보고서는 영업이익 턴어라운드 시점에 대한 불확실성을 주요 리스크로 제시했다."
+  },
+  {
+   "en": "The report notes that some customers may delay orders due to economic conditions.",
+   "ko": "보고서는 경기 영향으로 일부 고객의 주문이 지연될 가능성이 있다고 밝혔다."
+  },
+  {
+   "en": "The report says the domestic AR/VR industry is still in an early stage and has not grown as much as market expectations.",
+   "ko": "보고서는 국내 AR/VR 산업이 아직 태동기에 머물러 있으며 시장 기대만큼 성장하지 못하고 있다고 판단했다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is CEO Ha Tae-jin, who held 34.99 percent at the end of 1H24. Including three related parties, the total stake is 35.21 percent (1H24 business report). Hanwha (㈜한화) holds 8.05 percent and is the only other shareholder above 5 percent named in the source. Ha Tae-jin founded the company in October 2016 and has served as CEO since then.",
+  "ko": "2024년 상반기말 기준 최대주주는 하태진 대표이사로 34.99% 지분을 보유하고 있으며, 특수관계인 3인을 합한 지분은 35.21%이다. ㈜한화가 8.05% 지분으로 5% 이상 주요주주로 명시되어 있다. 하태진 대표이사는 2016년 10월 창업해 현재까지 대표이사직을 맡아 왔다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "77095",
+  "date": "2024-09-19",
+  "title": "스마트한 산업용 XR 솔루션 전문기업",
+  "page": "https://m.stock.naver.com/research/company/77095"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

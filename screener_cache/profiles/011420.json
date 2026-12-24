@@ -1,0 +1,75 @@
+{
+ "tagline": {
+  "en": "Domestic distributor of Technogym fitness equipment and an apartment sales advertising agency",
+  "ko": "테크노짐 운동기구 국내 총판과 아파트 분양 광고대행을 하는 회사이다."
+ },
+ "overview": {
+  "en": [
+   "Galaxia SM runs two businesses. Its distribution business holds the domestic general distribution rights for Technogym, an Italian fitness equipment brand, and supplies the equipment as a new business. Its marketing business is an advertising agency specialized in apartment sales, covering advertising planning and operation, offline and digital media placement, and on-site promotion.",
+   "The company earns revenue from equipment sales to domestic companies and individual consumers, and from marketing fees paid under the terms of each contract with domestic companies. For the 51st term (제51기), revenue was KRW 40.344bn, of which fitness equipment accounted for KRW 26.068bn (65%) and marketing services for KRW 14.276bn (35%).",
+   "The source does not state Galaxia SM's market share or rank in either business."
+  ],
+  "ko": [
+   "갤럭시아에스엠은 두 가지 사업을 영위한다. 유통 사업은 이탈리아 운동기구 브랜드 테크노짐의 국내 총판권을 보유하고 있으며, 이를 신규사업으로 공급하고 있다. 마케팅 사업은 아파트 분양시장에 특화된 광고대행으로, 광고 기획 및 운영, 오프라인 및 디지털 매체 집행, 현장 홍보활동을 제공한다.",
+   "수익은 국내 기업과 일반 개인고객에 대한 운동기구 판매와, 국내 기업과의 계약 조건에 따른 마케팅 서비스 대금에서 발생한다. 제51기 매출은 40.344bn원이며, 이 중 프리미엄 피트니스가 26.068bn원(65%), 마케팅 서비스가 14.276bn원(35%)이었다.",
+   "자료에는 두 사업 모두에서 갤럭시아에스엠의 시장점유율이나 순위가 명시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "51st term (제51기) revenue",
+   "ko": "제51기 매출"
+  },
+  "items": [
+   {
+    "en": "Premium fitness (Technogym distribution and sales)",
+    "ko": "프리미엄 피트니스(테크노짐 유통 및 판매)",
+    "pct": 65
+   },
+   {
+    "en": "Marketing services (apartment sales advertising agency)",
+    "ko": "마케팅 서비스(아파트 분양 광고대행)",
+    "pct": 35
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Fitness equipment (헬스기구 등) of the Technogym brand, sold through domestic distribution rights",
+   "ko": "테크노짐 브랜드의 헬스기구 등 운동기구, 국내 총판권을 통해 판매"
+  },
+  {
+   "en": "Marketing services for apartment sales, including advertising planning and operation, offline and digital media placement, and on-site promotion",
+   "ko": "아파트 분양 마케팅 서비스, 광고 기획 및 운영, 오프라인 및 디지털 매체 집행, 현장 홍보활동 포함"
+  }
+ ],
+ "customers": {
+  "en": "Fitness equipment is sold directly to domestic companies and general individual customers. Marketing services are sold directly to, or won from, domestic companies under contract terms.",
+  "ko": "운동기구는 국내 기업과 일반 개인고객에게 직접 판매한다. 마케팅 서비스는 국내 기업을 대상으로 직접 판매하거나 수주하며, 계약 조건에 따라 대금을 받는다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [
+  {
+   "en": "The source says the fitness business uses only top-grade parts to maintain quality and aims for smooth supply and quick response to varied customer needs.",
+   "ko": "자료에 따르면 프리미엄 피트니스 사업은 최고급 부품만을 사용해 품질을 유지하고, 다양한 고객 요구에 빠르게 대응하며 상품 공급을 원활하게 하는 것을 목표로 한다."
+  },
+  {
+   "en": "The source says the marketing service model combines region-specific targeting with administrative and practical support for recruitment notices, which it says contributes to better sales results for clients.",
+   "ko": "자료에 따르면 마케팅 서비스 모델은 지역 특성에 맞춘 타깃 고객 광고전략과 모집공고에 필요한 행정 및 실무 지원을 결합하며, 이것이 분양 성과 향상에 기여한다고 한다."
+  },
+  {
+   "en": "The source gives the average unit price of Technogym and other brands, calculated as product sales divided by units sold, as KRW 2,492,376 per unit in the 51st term versus KRW 1,853,884 per unit in the 50th term.",
+   "ko": "자료는 테크노짐 등 주요 브랜드의 개당 평균 가격(상품매출을 판매수량으로 나눈 값)을 제51기 2,492,376원, 제50기 1,853,884원으로 제시하고 있다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320001005",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,97 @@
+{
+ "tagline": {
+  "en": "Contact center, unified communications and managed services for Korean enterprises",
+  "ko": "국내 기업 대상 컨택센터, 통합 커뮤니케이션 및 구축, 운영 서비스 제공"
+ },
+ "overview": {
+  "en": [
+   "ECS Telecom, founded in 1999, provides enterprise communication solutions and services. It runs three divisions: Customer Success (CC), covering IP and AI contact centers and cloud contact centers; Digital Workplace (UC), covering cloud telephony, unified communications and video conferencing; and ETaaS (ECS Technology as a Service), which builds, operates and maintains contact center solutions and infrastructure for customers under a service model. The source describes ETaaS as the company's own service offering.",
+   "The company earns revenue mainly from selling products and systems under individual customer contracts and partner contracts, and from maintenance and managed services. For the fiscal year ended 31 March 2026 (28th term), revenue was KRW 91.21bn, against KRW 73.35bn in the 27th term and KRW 91.81bn in the 26th term. Of the 28th-term revenue, KRW 91.02bn was domestic and KRW 0.19bn was export. Sales are made through direct sales by a dedicated sales team, through SI partners in consortium contracts, through telecom operators that buy systems for large customers and provide them free of charge under multi-year service contracts, and through channel partners. The source states that the company's sales are mostly domestic and mainly made by direct negotiation or bidding.",
+   "The source describes the company as an industry leader in Korea but gives no share, rank or other basis for this claim, and names no competitors. As of 31 March 2026, the order backlog for uncompleted projects was KRW 35.97bn, of which ETaaS accounted for KRW 31.38bn, CC for KRW 3.84bn and UC for KRW 0.75bn. The source notes that ETaaS maintenance contract amounts are recognized as revenue as the contract period elapses."
+  ],
+  "ko": [
+   "이씨에스텔레콤은 1999년에 설립되었으며 기업용 커뮤니케이션 솔루션과 서비스를 제공한다. 사업부문은 IP 및 AI 컨택센터와 클라우드 컨택센터를 다루는 고객성공(CC) 사업부문, 클라우드 전화, 통합 커뮤니케이션, 영상회의를 다루는 디지털워크플레이스(UC) 사업부문, 고객사의 컨택센터 솔루션과 인프라를 서비스 형태로 구축, 운영, 유지관리하는 ETaaS 사업부문으로 구성된다. 원문은 ETaaS를 회사 고유의 서비스라고 설명한다.",
+   "수익은 주로 개별 고객사 계약과 파트너사 계약을 통한 상품 및 시스템 판매와 유지보수, 관리 서비스에서 발생한다. 2026년 3월 31일 종료 사업연도(제28기) 매출은 912.1억원이며, 제27기는 733.5억원, 제26기는 918.1억원이었다. 제28기 매출 중 내수는 910.2억원, 수출은 1.9억원이었다. 판매는 전담 영업 조직의 직접 판매, 통신 SI 업체와의 컨소시엄 판매, 대형 고객을 위해 통신사업자가 시스템을 구매해 무상 공급하고 수년간 통신 서비스 계약을 맺는 방식, 파트너 채널 판매로 이루어진다. 원문은 국내 수의계약과 입찰이 판매의 중심이라고 설명한다.",
+   "원문은 회사가 국내 업계 1위 기업이라고 설명하지만, 이를 뒷받침하는 점유율이나 순위 근거와 경쟁사명은 제시하지 않는다. 2026년 3월 31일 기준 미완료 프로젝트의 수주잔고는 359.7억원이며, ETaaS 313.8억원, CC 38.4억원, UC 7.5억원으로 구성된다. 원문은 ETaaS 유지보수 계약금액이 경과 기간에 따라 매출로 인식될 예정이라고 밝힌다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue for the fiscal year ended 31 March 2026 (28th term)",
+   "ko": "2026년 3월 31일 종료 사업연도(제28기) 매출"
+  },
+  "items": [
+   {
+    "en": "Customer Success (CC) division",
+    "ko": "고객성공(CC) 사업부문",
+    "pct": 43.99
+   },
+   {
+    "en": "Digital Workplace (UC) division",
+    "ko": "디지털워크플레이스(UC) 사업부문",
+    "pct": 14.47
+   },
+   {
+    "en": "ETaaS (ECS Technology as a Service) division",
+    "ko": "ETaaS 사업부문",
+    "pct": 41.54
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "IP contact center (IPCC) and AI contact center (AICC) solutions that connect phone, web, app, SNS, email and chat channels, with AI voice bots (call bots) and generative AI tools for agents. Product names in the source include Optio (self-service), EPA (ECS Packaged AI), ECP (ECS Cloud Portal), ESP-r (statistics) and ESP-m (multichannel).",
+   "ko": "전화, 홈페이지, 앱, SNS, 이메일, 채팅 등 다중 채널을 연결하는 IP 컨택센터(IPCC) 및 AI 컨택센터(AICC) 솔루션이다. AI 음성봇과 상담원용 생성형 AI 기능을 포함한다. 원문상 제품명은 Optio(셀프서비스), EPA(ECS Packaged AI), ECP(ECS Cloud Portal), ESP-r(통계), ESP-m(멀티채널)이다."
+  },
+  {
+   "en": "Cloud-based contact center (CCaaS) that delivers the call system, infrastructure and applications from a cloud platform without on-site hardware, for customers that want to scale up or down with business needs.",
+   "ko": "클라우드 플랫폼에서 콜시스템, 인프라, 애플리케이션을 제공하는 클라우드 기반 컨택센터(CCaaS)이다. 현장 하드웨어 구축이 필요 없어 도입 기간이 짧다고 원문은 설명한다."
+  },
+  {
+   "en": "Cloud telephony and business calling, including Cisco Webex Calling, which the source says is used by more than 45 million users, and Zoom Phone with Zoom AI Companion features such as live transcription and call summaries.",
+   "ko": "클라우드 기반 비즈니스 콜링 솔루션이다. 원문은 시스코 웹엑스 콜링을 4,500만명 이상이 이용 중인 솔루션으로 소개하며, 줌 폰은 실시간 통화 자막과 통화 녹취 요약 등 AI 기능을 제공한다고 설명한다."
+  },
+  {
+   "en": "Unified communications, IP telephony and video conferencing solutions, available as on-premise or cloud, integrated with customer HR, email, SMS and messaging systems.",
+   "ko": "IP 텔레포니, 통합 커뮤니케이션, 영상회의 솔루션이다. 구축형과 클라우드형을 모두 선택할 수 있으며 고객사의 인사정보, 이메일, SMS, 카카오톡 등과 연동된다고 원문은 설명한다."
+  },
+  {
+   "en": "ETaaS service that builds, operates and maintains contact center solutions and infrastructure, with managerial services, SaaS and maintenance contracts, and a dedicated sales, project management and technical support team for each customer.",
+   "ko": "컨택센터 솔루션과 인프라의 구축, 운영, 유지관리를 제공하는 서비스이다. 관리 서비스, SaaS, 유지보수 계약으로 이루어지며 고객별 전담 영업, PM, 기술지원팀이 맡는다고 원문은 설명한다."
+  }
+ ],
+ "customers": {
+  "en": "Enterprise customers that run contact centers and unified communications, reached directly, through SI partners, through telecom operators (mainly large customers) and through channel partners. The source names no individual customers and gives no customer concentration figures. Sales are described as mainly domestic.",
+  "ko": "컨택센터와 통합 커뮤니케이션을 운영하는 기업 고객이다. 직접 영업, 통신 SI 업체, 통신사업자(주로 대형 고객), 파트너 채널을 통해 접근한다. 원문은 개별 고객명이나 고객 집중도 수치를 제시하지 않으며, 판매는 주로 국내에서 이루어진다고 설명한다."
+ },
+ "competition": {
+  "en": "The source describes the company as an industry leader in enterprise communication solutions in Korea. It gives no market share, rank or other basis for this description and names no competitors.",
+  "ko": "원문은 회사가 국내 기업용 커뮤니케이션 솔루션 업계 1위라고 설명한다. 이에 대한 점유율, 순위 또는 다른 근거는 제시하지 않으며 경쟁사명도 언급하지 않는다."
+ },
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Founded. The source says the company has since provided enterprise communication solutions and services.",
+   "ko": "설립되었다. 원문은 이후 기업용 커뮤니케이션 솔루션과 서비스를 제공해 왔다고 설명한다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source says price trends are hard to estimate because system performance, functions and specifications differ by customer environment and contract.",
+   "ko": "원문은 시스템의 성능, 기능, 제원이 고객 환경과 계약에 따라 달라 가격 변동 추이를 추정하기 어렵다고 설명한다."
+  },
+  {
+   "en": "The source notes that ETaaS maintenance contract amounts are recognized as revenue as the contract period elapses, so the backlog does not convert to revenue at once.",
+   "ko": "원문은 ETaaS 유지보수 계약금액이 경과 기간에 따라 매출로 인식된다고 밝히며, 수주잔고가 한꺼번에 매출로 전환되지 않는다는 점을 보여준다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260611000424",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

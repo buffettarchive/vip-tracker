@@ -1,0 +1,114 @@
+{
+ "tagline": {
+  "en": "Makes display driver and camera boards for smartphones, mainly for the Samsung group",
+  "ko": "스마트폰 디스플레이 및 카메라 구동보드를 제조하며 주요 고객은 삼성그룹이다"
+ },
+ "overview": {
+  "en": [
+   "CU TECH and its consolidated subsidiaries, DCU in China and VCU in Vietnam, make FPCA boards. An FPCA is a flexible printed circuit board (FPCB) with surface-mount components such as MLCCs and ICs attached through SMT (Surface Mounting Technology). The boards drive displays, touchscreens and camera modules in smartphones, and the company also supplies boards for IT devices, automotive, medical equipment and rental home appliances.",
+   "The Korean headquarters handles product research, development and new domestic projects, while the overseas plants carry out production. The company sells mainly to Samsung group companies. Its boards go to Samsung Display, which combines them with OLED panels, and the finished phones are then supplied to Samsung Electronics and to Chinese smartphone makers such as Xiaomi and Oppo. Under this model, the company earns revenue from manufacturing and sales of finished FPCA products, plus processing fees (임가공) for some products. Revenue was KRW 216.5bn in 2025, KRW 284.2bn in 2024 and KRW 172.9bn in 2023. Exports accounted for 96% of 2025 revenue.",
+   "The report describes the business as not high-margin but steadily growing. It notes that large companies typically focus on R&D and marketing and outsource SMT work to specialized firms such as the company. The report also states that the company does not hold a stated market share or rank in the source, and no competitors are named for this business."
+  ],
+  "ko": [
+   "씨유테크와 연결 자회사인 중국 동관법인(DCU)과 베트남법인(VCU)은 FPCA를 제조한다. FPCA는 FPCB 표면에 MLCC, IC 등 부품을 SMT 기술로 실장한 제품이다. 이 보드는 스마트폰의 디스플레이, 터치스크린, 카메라모듈을 구동하는 데 쓰이며, IT기기, 자동차, 의료기기, 렌탈 가전 등에도 공급된다.",
+   "한국 본사는 제품 연구개발과 국내 신규 과제를 담당하고, 해외 생산법인이 실제 생산을 수행한다. 주요 고객은 삼성그룹 계열사다. 보드는 삼성디스플레이에 납품되어 OLED 패널과 결합된 뒤 삼성전자 및 샤오미, 오포 등 중국 업체에 공급된다. 회사는 FPCA 완제품의 제조와 판매로 매출을 얻고, 일부 제품은 임가공 방식으로 매출을 얻는다. 매출액은 2025년 216,513백만원, 2024년 284,171백만원, 2023년 172,929백만원이다. 2025년 매출 중 수출 비중은 96%이다.",
+   "사업보고서는 이 사업이 고이익 사업은 아니지만 지속적으로 성장하는 사업이라고 설명한다. 대기업은 연구개발과 마케팅에 집중하고 SMT는 씨유테크와 같은 전문기업과 분업하는 형태가 주류라고 보고 있다. 원문에는 시장점유율이나 순위가 제시되어 있지 않으며, 경쟁사도 이 사업 항목에서 명시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (total 216,513 million KRW)",
+   "ko": "2025년 매출(총계 216,513백만원)"
+  },
+  "items": [
+   {
+    "en": "Smartphone display driver boards",
+    "ko": "스마트폰 디스플레이",
+    "pct": 52
+   },
+   {
+    "en": "Notebook and tablet display boards",
+    "ko": "노트PC, 테블릿 디스플레이",
+    "pct": 28.7
+   },
+   {
+    "en": "Automotive display boards",
+    "ko": "자동차용 디스플레이",
+    "pct": 13.2
+   },
+   {
+    "en": "Electrical and electronic products (rental home appliances)",
+    "ko": "전기 전자제품",
+    "pct": 4.1
+   },
+   {
+    "en": "Processing services (임가공)",
+    "ko": "임가공",
+    "pct": 2.3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Smartphone display driver boards, which link display drive signals to the panel so users can view photos and video",
+   "ko": "스마트폰 디스플레이 구동보드, 디스플레이 패널에 구동 신호를 연결하는 제품이다"
+  },
+  {
+   "en": "Smartphone camera modules, which convert optical signals from the subject into electrical signals for the main board",
+   "ko": "스마트폰 카메라모듈 보드, 피사체의 광학 신호를 전기 신호로 바꾸어 메인보드로 연결한다"
+  },
+  {
+   "en": "Smartphone battery protection modules, which prevent overcharging and over-discharging (processing service)",
+   "ko": "스마트폰 배터리 보호회로 모듈, 과충전과 과방전을 방지한다 (임가공)"
+  },
+  {
+   "en": "IT display driver boards for tablets and notebook PCs",
+   "ko": "IT용 디스플레이 구동보드, 태블릿과 노트PC에 사용된다"
+  },
+  {
+   "en": "Automotive camera modules, which convert surrounding images for driving and parking into electrical signals (processing service)",
+   "ko": "자동차용 카메라모듈, 주행과 주차를 위한 주변 영상을 전기 신호로 바꾼다 (임가공)"
+  },
+  {
+   "en": "Automotive display boards and automotive LAMP and sensor products (processing services)",
+   "ko": "자동차용 디스플레이 보드와 자동차용 LAMP, 센서류 제품 (임가공 포함)"
+  },
+  {
+   "en": "Drive modules for rental home appliances such as water purifiers, air purifiers and bidets",
+   "ko": "정수기, 공기청정기, 비데 등 렌탈 생활가전 구동 모듈"
+  },
+  {
+   "en": "FPCA boards for EV chargers, listed among the main product lines in the source",
+   "ko": "전기차 충전기용 FPCA 보드, 주요 제품군으로 언급되었다"
+  }
+ ],
+ "customers": {
+  "en": "The main customer group is the Samsung group. Named customers include Samsung Display and its overseas subsidiaries, Samsung Electro-Mechanics, Samsung SDI and SMAC-HT for processing products, and Iljin Display and others for notebook and tablet displays. Domestic appliance sales go to Cuckoo and SK Magic among others. Finished phones made from the boards are sold to Samsung Electronics and Chinese phone makers. Smartphone display boards made up most of 2025 revenue, and the report says non-smartphone areas remain a small share but are planned to grow.",
+  "ko": "주요 고객은 삼성그룹이다. 원문에 명시된 고객은 삼성디스플레이 및 해외법인, 삼성전기, 삼성SDI, SMAC-HT, 일진디스플레이 등이다. 국내 가전 판매처로는 쿠쿠, SK매직 등이 있다. 보드로 만든 완제품은 삼성전자와 중국 휴대폰 제조사에 판매된다. 2025년 매출은 스마트폰 디스플레이 비중이 가장 크며, 원문은 스마트폰 외 영역의 비중이 아직 작지만 확대할 계획이라고 밝혔다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report says IT demand is highly volatile and lead times are short, so order backlog is hard to assess for this business.",
+   "ko": "사업보고서는 IT 산업의 수요 변동성이 크고 납기가 짧아 이 사업의 수주잔고를 판단하기 어렵다고 밝혔다."
+  },
+  {
+   "en": "The report describes revenue as concentrated in smartphone display boards, which made up 52% of FY2025 revenue, and identifies the Samsung group as the main customer group.",
+   "ko": "사업보고서에 따르면 매출은 스마트폰 디스플레이 보드에 집중되어 있으며, 2025년 매출의 52%를 차지했다. 주요 고객은 삼성그룹으로 명시되었다."
+  },
+  {
+   "en": "The company must make large investments in high-cost equipment such as SPI, mounters, AOI and X-ray inspection systems ahead of demand, according to the report.",
+   "ko": "사업보고서에 따르면 회사는 SPI, 마운터, AOI, X-ray 검사장비 등 고가 장비에 수요에 앞서 투자해야 한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001411",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

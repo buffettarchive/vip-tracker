@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "SPAC seeking to merge with an unlisted company after its KOSDAQ listing",
+  "ko": "코스닥 상장 후 비상장법인과 합병하는 것을 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "The company is a special purpose acquisition company under Article 373 of the Financial Investment Services and Capital Markets Act. Its only business purpose is to list its shares on the KOSDAQ market and then merge with another company, and it does not carry on any other business. It was established on July 17, 2024.",
+   "On completion of a merger, the shareholders of the merger target will exchange each share they hold for common shares of the company, at the merger value and exchange ratio set under the applicable rules. Fractional shares will be acquired by the company first and paid in cash, based on the closing price on the first day the new shares trade. The source does not describe revenue or earnings sources, as the company has no operating business before a merger.",
+   "No merger target or merger schedule has been confirmed. The articles of incorporation name 13 priority industries, including renewable energy, bio pharma and medical devices, IT convergence systems, games and mobile, and advanced materials and nano convergence, and limit targets to growing small and mid-sized unlisted companies in those fields. The merger must be registered within 36 months of the payment date for the first public offering shares, failing which the company must dissolve."
+  ],
+  "ko": [
+   "당사는 자본시장법 제373조에 따라 주권을 코스닥시장에 상장한 후 다른 회사와 합병하는 것을 유일한 사업목적으로 하는 기업인수목적회사이며, 그 외 별도의 사업을 영위하지 않는다. 2024년 07월 17일 설립되었다.",
+   "합병이 이루어지면 합병대상법인 주주는 보유 주식 1주당 합병가액과 합병비율에 따라 당사의 보통주를 받게 된다. 단주는 당사가 우선 취득한 뒤 합병신주가 추가 상장되어 거래되는 첫날의 종가를 기준으로 현금으로 지급할 예정이다. 합병 이전에는 영업 활동이 없어 원문에는 매출 또는 수익 발생 구조에 대한 설명이 없다.",
+   "합병 대상은 아직 확정되지 않았다. 정관은 성장성이 높은 중소 및 중견 비상장기업 중에서 신재생에너지, 바이오제약 및 의료기기, IT 융합 시스템, 게임 및 모바일, 신소재 및 나노융합 등 13개 산업군을 중점 대상으로 규정하고 있다. 합병등기는 최초 주권 모집에 따른 주금납입일로부터 36개월 이내에 완료해야 하며, 완료하지 못하면 해산하게 된다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Established on July 17, 2024 as a special purpose acquisition company whose only business purpose is a KOSDAQ listing followed by a merger.",
+   "ko": "2024년 07월 17일 설립되었으며, 코스닥 상장 후 합병을 유일한 사업목적으로 한다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger is not registered within 36 months of the payment date for the first public offering shares, the company must dissolve and return deposited funds to investors.",
+   "ko": "최초 주권 모집에 따른 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 당사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "As of the report date, no merger target or merger schedule has been confirmed.",
+   "ko": "보고서 작성 시점에 구체적인 합병대상법인과 합병 일정은 확정되지 않은 상태이다."
+  },
+  {
+   "en": "If the shares are not listed on KOSDAQ within 90 days of the payment date, or are delisted before the merger is completed, the company must dissolve.",
+   "ko": "주금납입일로부터 90일 이내에 코스닥시장에 상장되지 않거나, 합병등기 완료 전에 상장폐지되면 당사는 해산해야 한다."
+  }
+ ],
+ "governance": {
+  "en": "Under the articles of incorporation and the shareholder agreement, founding shareholders waive their right to residual distributions from the deposited funds on shares and convertible bonds issued before the first public offering. Residual assets are paid first to public offering shares up to their issue price, and shareholders who acquired shares before the offering are excluded from deposit repayment. Convertible bond subscribers must convert before any distribution on dissolution.",
+  "ko": "정관 및 주주간계약서에 따라 발기주주는 최초 주권 모집 이전에 발행된 주식과 전환사채에 대해 예치자금 등으로부터 잔여재산 분배를 받을 권리를 포기한다. 잔여재산은 공모주식의 발행가액에 달할 때까지 공모주식에 우선 분배되며, 공모 이전 주주는 예치자금 지급 대상에서 제외된다. 전환사채 인수인은 해산에 따른 잔여재산 분배 이전에 전환 청구를 해야 한다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260304001729",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

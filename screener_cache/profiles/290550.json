@@ -1,0 +1,143 @@
+{
+ "tagline": {
+  "en": "Makes flexible circuit assemblies (FPCA) for smartphone OLED and battery use",
+  "ko": "스마트폰 OLED와 배터리용 연성회로 어셈블리(FPCA)를 생산하는 업체이다"
+ },
+ "overview": {
+  "en": [
+   "DKT makes FPCA (flexible printed circuit assemblies) modules for smartphones and smartwatches. It receives flexible printed circuit boards (FPCB) from its parent BH and mounts components on them using SMT (surface mount technology). Its main products are OLED FPCA for smartphone displays and battery FPCA for smartphones, which senses battery voltage and current and monitors temperature.",
+   "Revenue comes from selling these modules to Korean set makers. OLED FPCA is supplied through Korean display panel makers and battery FPCA through Korean battery makers. In 2023 exports made up 98% of total sales, and smartphone applications made up 90.6% of sales. The company reported 2023 sales of KRW 280.2bn (-22.9% YoY), operating profit of KRW 14.7bn and net profit attributable to controlling shareholders of KRW 4.4bn. The report forecasts 2024 sales of KRW 387.5bn (+38.3% YoY) and operating profit of KRW 24.9bn (+69% YoY).",
+   "The company is also expanding into smartphone wireless chargers for vehicles. These are supplied to global automakers through its affiliate BH EVS, in which DKT held 41% at end-2023 with BH holding 59%. Chargers generated KRW 6.1bn of sales in 2023, and the report forecasts KRW 48.0bn for 2024. The Vietnam subsidiary, 100% owned, is used for mass production, while the Korean head office handles R&D and sales management. The report states that DKT has the largest Vietnam production capacity among domestic peers."
+  ],
+  "ko": [
+   "디케이티는 스마트폰과 스마트워치에 쓰이는 FPCA(연성인쇄회로 어셈블리) 모듈을 제조하는 업체이다. 모기업 비에이치로부터 FPCB(연성인쇄회로기판)를 공급받아 원천 기술인 SMT(표면실장기술) 방식으로 부품을 실장한다. 주력 제품은 스마트폰 디스플레이용 OLED FPCA와 배터리의 전압과 전류를 감지하고 온도를 모니터링하는 스마트폰 배터리용 FPCA이다.",
+   "매출은 국내 세트 고객사향 모듈 판매에서 발생한다. OLED FPCA는 국내 디스플레이 패널사를, 배터리 FPCA는 국내 배터리사를 통해 공급된다. 2023년 전체 실적 대비 수출 비중은 98%였으며, 응용처별로는 스마트폰이 90.6%를 차지했다. 2023년 매출액은 2,802억원(-22.9% YoY), 영업이익은 147억원, 지배주주순이익은 44억원이었다. 보고서는 2024년 매출액 3,875억원(+38.3% YoY)과 영업이익 249억원(+69% YoY)을 전망했다.",
+   "자동차용 스마트폰 무선 충전기는 자회사 BH EVS를 통해 글로벌 자동차 제조업체에 공급된다. 2023년 말 BH EVS 지분은 비에이치 59%, 디케이티 41%이다. 충전기 매출은 2023년 61억원이었으며, 보고서는 2024년 480억원을 전망했다. 베트남 법인은 지분 100%를 보유한 양산 거점이며, 국내 본사는 연구개발과 영업관리를 담당한다. 보고서는 국내 업체 중 최대 베트남 생산 Capa를 보유하고 있다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2023 revenue by product",
+   "ko": "2023년 제품별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "OLED FPCA",
+    "ko": "OLED FPCA",
+    "pct": 80.6
+   },
+   {
+    "en": "Battery FPCA",
+    "ko": "배터리 FPCA",
+    "pct": 17.2
+   },
+   {
+    "en": "Automotive smartphone wireless charger",
+    "ko": "전장용 스마트폰 무선 충전기",
+    "pct": 2.2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "OLED FPCA for smartphone displays, carrying display drive data to the panel and touch data to the main module. The source says DKT has preempted the Y-OCTA integrated panel technology.",
+   "ko": "스마트폰 디스플레이용 OLED FPCA이다. 패널에 화면 구동 정보를 전달하고 터치 정보를 메인 모듈로 전달하며, 출처는 디케이티가 Y-OCTA 기술을 선점하고 있다고 밝혔다."
+  },
+  {
+   "en": "Battery FPCA for smartphones, which senses battery voltage and current, sends the data to the central processor and monitors temperature to prevent overheating.",
+   "ko": "스마트폰 배터리용 FPCA이다. 배터리 전압과 전류를 감지해 중앙 처리 장치로 전송하고, 온도를 모니터링해 과열을 방지한다."
+  },
+  {
+   "en": "Smartphone wireless charger for vehicles, supplied to global automakers through BH EVS.",
+   "ko": "차량용 스마트폰 무선 충전기이며, BH EVS를 통해 글로벌 자동차 제조업체에 공급된다."
+  },
+  {
+   "en": "Wearable FPCA for smartwatches and health bands, passing sensor signals such as heart rate and oxygen level to the main device.",
+   "ko": "스마트워치와 건강 밴드용 웨어러블 FPCA이다. 심박수와 산소량 등 센서 신호를 기기 메인부에 전달한다."
+  },
+  {
+   "en": "OLED FPCA for one model of a North American OLED tablet, which the report expects to supply from 2024 through domestic panel makers. Also a BMS module, with the source noting expansion into ESS and EV battery sensing modules.",
+   "ko": "북미 OLED 태블릿 1개 모델에 적용되는 OLED FPCA이며, 보고서는 2024년부터 국내 디스플레이 패널사를 통해 공급할 것으로 예상했다. BMS 모듈도 생산하며, 출처는 ESS와 전기차 배터리 센싱모듈 등으로 사업 영역을 확대 중이라고 밝혔다."
+  }
+ ],
+ "customers": {
+  "en": "Korean smartphone set makers, reached through Korean OLED display panel makers and Korean battery makers. The source says over 90% of FPCA sales for smartphones come from flagship models, including foldables. The company is preparing to supply a North American set maker's OLED tablet through domestic panel makers. Automotive wireless chargers are supplied to global automakers through BH EVS, and DKT has also received part of the production volume from the former supplier, LG Electronics.",
+  "ko": "국내 스마트폰 세트 고객사이며, 국내 OLED 디스플레이 패널사와 국내 배터리사를 통해 공급된다. 출처는 스마트폰향 FPCA 매출의 90% 이상이 폴더블폰을 포함한 플래그십 중심이라고 밝혔다. 북미 고객사의 OLED 태블릿 납품도 국내 패널사를 통해 준비 중이다. 자동차용 무선 충전기는 BH EVS를 통해 글로벌 자동차 제조업체에 공급되며, 기존에 LG전자에 공급하던 업체의 생산 물량 일부를 확보하고 있다."
+ },
+ "competition": {
+  "en": "The source gives no market share figure. It states that DKT holds the largest Vietnam production capacity among domestic peers. Named domestic competitors are Korea Computer (한국컴퓨터), JMT (제이엠티), Dreamtech (드림텍), CU Tech (씨유테크), NPD (엔피디), Union (유니온) and Ubicell (유비셀, unlisted). The source also says Japan's Murata has taken the lead in 5G communication FPCA, where DKT took part in domestic R&D and holds antenna module manufacturing capability.",
+  "ko": "출처는 시장점유율 수치를 제시하지 않았다. 국내 업체 중 최대 베트남 생산 Capa를 보유하고 있다고 밝혔다. 국내 경쟁업체는 한국컴퓨터, 제이엠티, 드림텍, 씨유테크, 엔피디, 유니온 및 유비셀(비상장)이다. 5G 통신용 FPCA는 일본의 무라타가 선점하고 있으며, 디케이티는 5G 통신용 FPCA 국산화 연구개발에 참여했고 안테나 모듈 제조 기술력을 보유하고 있다고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2012",
+   "en": "Founded in June 2012 as a manufacturer of FPCA modules for smartphones and smartwatches.",
+   "ko": "2012년 6월 스마트폰과 스마트워치용 FPCA 모듈 제조업체로 설립되었다."
+  },
+  {
+   "year": "2018",
+   "en": "Listed on KOSDAQ in December 2018.",
+   "ko": "2018년 12월 코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2022",
+   "en": "Parent BH acquired the vehicle phone wireless charging business from the LG Electronics VS division through its subsidiary BH EVS in October 2022.",
+   "ko": "2022년 10월 모기업 비에이치가 자회사 BH EVS를 통해 LG전자 VS사업본부의 차량용 휴대폰 무선충전 사업을 양수했다."
+  },
+  {
+   "year": "2023",
+   "en": "Chargers generated KRW 6.1bn of sales. At year-end BH EVS was held 59% by BH and 41% by DKT.",
+   "ko": "무선 충전기 매출액은 61억원을 기록했다. 연말 BH EVS 지분은 비에이치 59%, 디케이티 41%였다."
+  },
+  {
+   "year": "2024",
+   "en": "The company plans to secure orders for 20% of the volume previously produced by the former supplier and targets over 70% over the medium to long term. The report also expects North American OLED tablet FPCA supply to start this year.",
+   "ko": "기존 거래처가 생산하던 물량의 20%를 수주할 계획이며, 중장기적으로 70% 이상 확보를 목표로 한다. 보고서는 북미 OLED 태블릿 FPCA 공급이 올해부터 시작될 것으로 예상했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects OLED and battery FPCA sales of KRW 334.5bn in 2024 (+22.0% YoY) and says FPCA sales are likely to exceed the 2022 record even without North American tablet orders.",
+   "ko": "보고서는 2024년 OLED 및 배터리 FPCA 매출액이 전년 대비 +22.0% 증가한 3,345억원일 것으로 전망했으며, 북미 태블릿 수주를 제외하더라도 2022년 FPCA 매출을 상회할 가능성이 높다고 보았다."
+  },
+  {
+   "en": "Citing Counterpoint, the report expects global smartphone shipments to rebound to 1.2 billion units in 2024 from 1.15 billion in 2023, with growth led by low-priced and premium models.",
+   "ko": "보고서는 카운터포인트를 인용해 2024년 글로벌 스마트폰 출하량이 2023년 11.5억대에서 12억대로 반등할 것으로 전망했다."
+  },
+  {
+   "en": "The report expects automotive smartphone wireless charger sales of KRW 48.0bn in 2024 (+687% YoY), about 12% of total sales.",
+   "ko": "보고서는 2024년 전장용 스마트폰 무선 충전기 매출액이 480억원(+687% YoY)이며 전체 매출액의 12%를 차지할 것으로 전망했다."
+  },
+  {
+   "en": "Citing IDC, the report expects AI smartphone shipments to reach 170 million units in 2024, up +230% from 51 million in 2023, or 15% of total shipments.",
+   "ko": "보고서는 IDC를 인용해 2024년 글로벌 AI 스마트폰 출하량이 1억 7,000만대로 2023년 5,100만대에서 +230% 증가해 전체의 15%를 차지할 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Over 90% of 2023 sales came from smartphone applications, so the company is strongly affected by the global smartphone market, as the source notes.",
+   "ko": "2023년 매출의 90% 이상이 스마트폰 응용처에서 발생해 글로벌 스마트폰 업황의 영향을 크게 받는다고 출처는 밝혔다."
+  },
+  {
+   "en": "The automotive wireless charger growth depends on winning volume from the former supplier. The 2024 order target is 20% of that volume, and the 70% or higher goal is a medium to long-term target.",
+   "ko": "자동차용 무선 충전기의 성장은 기존 거래처 물량을 확보하는지에 달려 있다. 2024년 수주 확보 계획은 20%이며, 70% 이상은 중장기 목표이다."
+  },
+  {
+   "en": "The company depends on its parent BH for FPCB supply, which is the base material for its SMT-based FPCA production.",
+   "ko": "SMT 방식 FPCA 생산의 원재료인 FPCB를 모기업 비에이치로부터 공급받는다."
+  }
+ ],
+ "governance": {
+  "en": "At end-2023 the largest shareholder was parent BH with 26.67%, followed by Ahyun Tech (아현텍) at 26.17% and related party Lee Kyung-hwan at 1.28%. The report's cover gives 53.47% for BH and two other shareholders, while its chart gives 54.12% for the largest shareholder and related parties. BH also holds 59% of BH EVS, with DKT holding 41%. The dividend yield is shown as 0.0% for each year from 2020 to 2024F.",
+  "ko": "2023년 12월말 기준 최대주주는 모기업 비에이치로 26.67%이며, 아현텍 26.17%, 특수관계인 이경환 1.28%가 뒤를 잇는다. 보고서 표지는 비에이치 외 2인의 지분율을 53.47%로, 차트는 최대주주 및 특수관계인 지분율을 54.12%로 제시했다. 2020년부터 2024F까지 배당수익률은 0.0%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "73183",
+  "date": "2024-04-29",
+  "title": "2024년 실적 턴어라운드와 사업영역 다변화",
+  "page": "https://m.stock.naver.com/research/company/73183"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,49 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed blank-check company (SPAC) that will merge with a target company and has no operations of its own",
+  "ko": "코스닥 상장 후 합병 대상과 합병하는 것만을 목적으로 하는 기업인수목적회사(SPAC)이다"
+ },
+ "overview": {
+  "en": [
+   "The company is a special purpose acquisition company listed on the KOSDAQ market under the Financial Investment Services and Capital Markets Act. Its only stated business purpose is to merge with another company, and it conducts no other business. It has no products or sales section to report.",
+   "The company may only merge through a pure merger. A simple or small merger is not allowed, and a new-establishment merger under Commercial Act Article 524 is not allowed. The target's merger value or total assets must be at least 80% of the escrowed funds, and the company's articles bar merging with companies connected to the founding and pre-offering shareholders. As of the report, the company stated that it is not negotiating with any target and has not fixed a target industry. The articles list ten priority industries, including electronics and communications, software and services, biopharma and medical devices, and secondary batteries, but the company may also merge with sound companies outside that list.",
+   "Funds from the public offering are deposited 100% with KB Kookmin Bank, and interest or dividends on the deposit are included in amounts returned to shareholders if the company dissolves. Costs for due diligence, valuation, legal advice and M&A advisory are expected to be paid from the offering funds, with a board-approved cap of 500백만원 (KRW 0.5bn) on merger-related expenses. Shinhan Investment Corp. is named as a possible M&A adviser, but no specific advisers had been selected at the time of the report."
+  ],
+  "ko": [
+   "당사는 「자본시장과 금융투자업에 관한 법률」에 따라 코스닥시장에 상장한 기업인수목적회사이다. 유일한 사업목적은 다른 회사와 합병하는 것이며, 그 외 별도의 사업은 영위하지 않는다. 주요 제품 및 서비스와 매출 및 수주 항목은 해당사항이 없다.",
+   "합병은 순수 합병 방식으로만 가능하며, 간이합병과 소규모 합병은 할 수 없다. 상법 제524조에 따른 신설합병도 허용되지 않는다. 합병대상법인의 합병가액 또는 자산총액은 예치자금의 100분의 80 이상이어야 한다. 정관상 합병대상법인은 공모 전 주주 등과 특수관계에 있는 회사를 제외하며, 보고서 기준으로 합병대상회사와 협의 중인 곳은 없고 특정 업종도 정해지지 않았다. 정관은 전자/통신, 소프트웨어/서비스, 바이오제약, 의료기기, 2차전지 등 10개 중점 산업군을 규정하고 있으나, 그 밖의 우량회사와의 합병도 추진할 수 있다고 정하고 있다.",
+   "공모 자금은 100% KB국민은행에 예치될 예정이며, 해산 시 예치 이자 또는 배당금은 주주에게 지급되는 금액에 포함된다. 실사, 가치평가, 법률 및 M&A 자문 등 합병 추진 비용은 공모 자금 중에서 사용될 예정이며, 합병 관련 비용 및 수수료의 사용한도는 500백만원으로 정해져 있고 초과 사용 시 이사회 승인이 필요하다. 신한투자증권㈜와의 금융자문계약이 언급되어 있으나, 보고서 시점에 구체적인 용역 기관은 정해지지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the company's shares are not listed within 90 days of the first share payment date, the company must dissolve and return the escrowed funds to investors.",
+   "ko": "최초 주권 모집의 주금납입일로부터 90일 이내에 주권이 상장되지 않으면 회사는 해산하고 예치자금을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "The merger must be registered within 36 months of the first share payment date. If it is not, or if the shares are delisted before the merger, the company dissolves. Failure to apply for a preliminary listing review at least 6 months before the term expires may lead to designation as a managed stock, and delisting if the cause is not resolved within one month.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하거나, 합병 전에 상장폐지되면 회사는 해산한다. 존속기한 만료 6개월 전까지 합병 상장예비심사를 신청하지 않으면 관리종목으로 지정될 수 있고, 1개월 내 사유가 해소되지 않으면 상장이 폐지된다."
+  },
+  {
+   "en": "No merger target had been selected at the time of the report, and the company has not fixed a target industry. Shareholders therefore cannot yet assess the business to be acquired.",
+   "ko": "보고서 시점에 합병대상회사가 선정되지 않았고 특정 업종도 정해지지 않았다. 따라서 주주는 아직 인수될 사업의 내용을 평가할 수 없다."
+  }
+ ],
+ "governance": {
+  "en": "Under the articles, if the company dissolves, escrowed funds including interest or dividends are paid to shareholders in proportion to their holdings, and any remaining assets go first to public shareholders up to their issue price. Founding shareholders have agreed to vote on any merger approval in a way that does not affect the outcome of the vote among other shareholders, and they cannot exercise appraisal rights on their shares.",
+  "ko": "정관에 따르면 해산 시 이자 또는 배당금을 포함한 예치자금은 주식 보유비율에 따라 주주에게 지급된다. 잔여재산은 공모주식의 발행가액까지 공모주식에 우선 분배된다. 발기주주들은 합병 승인 주주총회에서 나머지 주주의 의결 결과에 영향을 미치지 않도록 의결권을 행사하기로 약정했으며, 보유 주식에 대해 주식매수청구권을 행사하지 않기로 했다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311004268",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

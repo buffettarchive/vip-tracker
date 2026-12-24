@@ -1,0 +1,125 @@
+{
+ "tagline": {
+  "en": "VPN, UTM and firewall security, managed monitoring and broadcast playout in Korea",
+  "ko": "국내 VPN, UTM, 차세대 방화벽 보안과 보안관제, 방송 송출 서비스 제공"
+ },
+ "overview": {
+  "en": [
+   "KX NexG sells network security products and services to enterprises, financial institutions and public bodies in Korea. Its main lines are VPN appliances, the VForce UTM integrated security appliance and the NexG FW next-generation firewall, plus outsourced 24-hour security monitoring that the source says is provided to about 1,500 customers. Revenue is reported as product sales, commission-based product sales, maintenance, rental and other income, and monitoring services.",
+   "The broadcast transmission business came from the merger of the broadcast transmission division of Raon Enterprise in May 2020. It is a B2B service for channel operators. The company converts and processes broadcast content, makes the adjustments required by the customer's schedule, and sends the final broadcast signal to platform operators such as SO, IPTV, satellite and OTT providers. In FY2025 this segment accounted for 21.2% of revenue.",
+   "Total FY2025 revenue was KRW 24.0bn (KRW 24,005,508,291), of which security solutions were KRW 18.9bn (KRW 18,925,294,066, 78.8%) and broadcast transmission was KRW 5.1bn (KRW 5,080,214,225, 21.2%). The company describes itself as a leader in the domestic VPN market. The source does not name competitors. New orders for VForce series products at year end 2025 were KRW 6,531,244,510 on a supply value basis."
+  ],
+  "ko": [
+   "케이엑스넥스지는 국내 기업, 금융기관, 공공기관을 대상으로 네트워크 보안 제품과 서비스를 판매한다. 주력 제품은 VPN 장비, 통합위협관리 장비인 VForce UTM, 차세대 방화벽인 NexG FW이며, 원문 기준 1,500여 개 고객을 대상으로 24시간 통합보안관제 서비스를 아웃소싱 방식으로 제공한다. 수익은 제품 매출, 상품(수수료) 매출, 유지보수 매출, 임대 외 매출과 보안관제 서비스 매출 등으로 구분되어 집계된다.",
+   "방송 송출 사업은 2020년 5월 라온엔터프라이즈의 방송송출 부문을 합병하면서 시작되었다. 채널 사업자를 주 고객으로 하는 B2B 사업으로, 콘텐츠를 방송에 맞는 형태로 변환 및 가공한 뒤 고객사의 편성에 따라 조정하고, 최종 방송 신호를 생성하여 SO, IPTV, 위성, OTT 등 플랫폼 사업자에게 전송한다. 2025년 이 부문은 매출의 21.2%를 차지했다.",
+   "2025년 총매출은 24,005,508,291원(KRW 24.0bn)이었으며, 이 중 보안솔루션이 18,925,294,066원(78.8%), 방송 송출이 5,080,214,225원(21.2%)이었다. 당사는 국내 VPN 시장을 선도하는 기업으로 설명하고 있다. 원문에는 경쟁사가 언급되어 있지 않다. 2025년 기말 VForce 시리즈 제품의 신규 수주금액은 6,531,244,510원(공급가액 기준)이었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue, total KRW 24.0bn",
+   "ko": "2025년 매출, 총 24.0bn원 기준"
+  },
+  "items": [
+   {
+    "en": "Security solutions (VPN, UTM, next-generation firewall, monitoring services, maintenance and other)",
+    "ko": "보안솔루션 (VPN, UTM, 차세대 방화벽, 보안관제, 유지보수 등)",
+    "pct": 78.8
+   },
+   {
+    "en": "Broadcast transmission service",
+    "ko": "방송 송출 서비스",
+    "pct": 21.2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "VPN appliances and software for secure remote access and private networking, used to replace dedicated leased lines and lower network costs",
+   "ko": "원격접속과 사설망 구성을 위한 VPN 장비 및 소프트웨어로, 전용선을 대체하고 네트워크 비용을 낮추는 데 쓰인다"
+  },
+  {
+   "en": "VForce UTM, an integrated appliance combining firewall, IPS, VPN and antivirus functions",
+   "ko": "방화벽, IPS, VPN, 안티바이러스 기능을 하나의 장비로 통합한 VForce UTM 통합보안 제품"
+  },
+  {
+   "en": "NexG FW next-generation firewall with application detection and control and user-based policy settings",
+   "ko": "애플리케이션 탐지 및 제어, 사용자별 정책 제어가 가능한 NexG FW 차세대 방화벽"
+  },
+  {
+   "en": "Outsourced 24-hour integrated security monitoring service (VAAN Nex25 brand) for customer information systems",
+   "ko": "고객 정보시스템을 24시간 보호 및 관리하는 VAAN Nex25 브랜드의 통합보안관제 아웃소싱 서비스"
+  },
+  {
+   "en": "PQC VPN, a VPN product using post-quantum cryptography and access controls such as two-factor authentication",
+   "ko": "양자내성암호와 2단계 인증 등 접근 제어 기능을 적용한 PQC VPN 제품"
+  },
+  {
+   "en": "M2M/IoT security solution with 3G/4G, LTE and Wi-Fi modem functions plus firewall and VPN features, targeting B2B uses such as rail, power and factory automation",
+   "ko": "3G/4G, LTE, Wi-Fi 모뎀 기능과 방화벽, VPN을 탑재한 M2M/IoT 보안솔루션으로, 철도, 전력, 공장 자동화 등 B2B 분야를 겨냥한다"
+  },
+  {
+   "en": "Broadcast transmission service for channel operators, covering encoding, archiving and playout of broadcast signals for platform operators",
+   "ko": "채널 사업자를 위한 방송 송출 서비스로, 방송 신호의 인코딩, 보관, 플레이아웃을 플랫폼 사업자에게 제공한다"
+  }
+ ],
+ "customers": {
+  "en": "Enterprises, financial institutions and public bodies. The source names UTM customers including CJ Olive Young, Hyundai Kia, Samsung C&T, Samsung Life, KEB Hana Bank, SC First Bank and Kyongnam Bank. The monitoring service is provided to about 1,500 customers, described as large and mid-sized companies. Named sales partners for monitoring include SK Shielders, and for broadcast transmission SK Broadband, 케이비씨지자체티브이 and 대원방송.",
+  "ko": "기업, 금융기관, 공공기관이 주 고객이다. 원문에 명시된 UTM 고객사는 CJ올리브영, 현대기아차, 삼성물산, 삼성생명, KEB하나은행, SC제일은행, 경남은행이다. 보안관제 서비스는 대기업과 중견기업 고객 약 1,500여 개를 대상으로 제공된다. 보안관제 주요 거래처로는 에스케이쉴더스가, 방송 송출 주요 거래처로는 에스케이브로드밴드, 케이비씨지자체티브이, 대원방송이 기재되어 있다."
+ },
+ "competition": {
+  "en": "The company describes itself as a leader in the domestic VPN market and says it focuses on network security, monitoring services and integrated security. The source gives no market share figure and names no competitors. It cites the IoT Innovation Award 2018 network category grand prize from KIPFA as recognition of its wireless security technology.",
+  "ko": "당사는 국내 VPN 시장을 선도하는 기업이라고 설명하고 있다. 원문에는 시장점유율 수치와 경쟁사명이 제시되어 있지 않다. 원문은 한국인터넷전문가협회 주관 IoT이노베이션 어워드 2018 네트워크 분야 대상 수상을 무선 보안 기술력의 근거로 언급하고 있다."
+ },
+ "milestones": [
+  {
+   "year": "2001",
+   "en": "Early period (2001 to 2003): built a 24-hour security monitoring setup and started monitoring services for small and mid-sized companies using the VForce series.",
+   "ko": "설립 초기(2001~2003년)에 24시간 보안관제 체제를 구축하고, VForce 시리즈로 중소기업 대상 보안관제 서비스를 시작했다."
+  },
+  {
+   "year": "2007",
+   "en": "2007 to 2008: launched the VForce UTM integrated security solution and obtained CC certification to expand sales to public and financial institutions.",
+   "ko": "2007~2008년에 통합보안솔루션 VForce UTM을 출시하고 CC인증을 취득해 공공기관과 금융기관으로 영업을 확대했다."
+  },
+  {
+   "year": "2013",
+   "en": "2013 to 2017: developed a next-generation firewall and obtained ISO 20000 and ISO 27001 certifications.",
+   "ko": "2013~2017년에 차세대 방화벽을 개발하고 ISO 20000 및 ISO 27001 인증을 취득했다."
+  },
+  {
+   "year": "2018",
+   "en": "2018 to 2019: received the grand prize in the network category of the IoT Innovation Award 2018, organized by KIPFA.",
+   "ko": "2018~2019년에 한국인터넷전문가협회 주관 IoT이노베이션 어워드 2018 네트워크 분야 대상을 수상했다."
+  },
+  {
+   "year": "2020",
+   "en": "May 2020: merged the broadcast transmission division of Raon Enterprise, starting broadcast media services.",
+   "ko": "2020년 5월 라온엔터프라이즈의 방송송출 사업 부문을 합병하고 방송미디어 서비스를 개시했다."
+  },
+  {
+   "year": "2023",
+   "en": "2023 to present: applied PQC (post-quantum cryptography) to a commercial VPN product for the first time and began developing H-VPN products for home network security.",
+   "ko": "2023년 이후 상용 VPN 제품에 PQC(양자내성암호)를 처음 적용했고, 홈네트워크 보안을 위한 H-VPN 제품을 개발하고 있다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report expects VPN and UTM demand to be absorbed by the next-generation firewall market, which it says will bring intense competition.",
+   "ko": "보고서는 VPN 및 UTM 시장이 차세대 방화벽 시장으로 흡수되면서 치열한 경쟁이 예상된다고 보고 있다."
+  },
+  {
+   "en": "The report notes that Internet security appliances are typically replaced every 5 to 6 years, so demand depends on the timing of replacement cycles.",
+   "ko": "보고서는 인터넷 정보보안 어플라이언스가 통상 5~6년 주기로 교체된다고 밝혀, 수요가 교체 주기에 좌우된다는 점을 짚고 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260331004022",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,108 @@
+{
+ "tagline": {
+  "en": "Builds display panel laminators and degassing equipment, selling mostly to overseas panel makers",
+  "ko": "디스플레이 패널 합착기와 탈포기를 개발하여 주로 해외 패널 제조사에 판매하는 장비 업체이다"
+ },
+ "overview": {
+  "en": [
+   "Shindo Eng. Lab develops and sells display manufacturing equipment to domestic and overseas companies. Its core technology is laminating under heat and vacuum pressure. The company says it developed the STA degassing unit, which removes micro bubbles, in 2004, the first of its kind in the world, and a curved (3D) laminator in 2015. It aims to use the same core technology to diversify into hydrogen fuel cell manufacturing equipment and other equipment.",
+   "Equipment is built to order, so specifications and uses vary by product, and there is no market price series to track. FY2025 consolidated revenue was KRW 31.923bn. By product, laminators accounted for 13.46%, other equipment 81.50%, degassing 0.20%, and modification services and parts sales 4.84%. Exports were 80.9% (KRW 25.832bn) and domestic sales 19.1% (KRW 6.091bn). Domestic sales are all made directly, while overseas sales use direct sales and local agents, with China cited as the main agent channel.",
+   "Revenue was KRW 10.598bn in FY2024 and KRW 20.755bn in FY2023. The business report does not give a market share or industry ranking for the company."
+  ],
+  "ko": [
+   "신도기연은 디스플레이제조장비를 개발하여 국내외 기업에 제작 판매하는 사업을 영위하고 있다. 열과 진공 압력을 이용하는 합착기술이 핵심 기술이다. 2004년 세계최초로 미세기포를 제거하는 매엽식 탈포기(STA)를 개발했으며, 2015년에는 곡면(3D) 패널을 합착하는 곡면 진공합착기(3D Laminator)를 개발했다. 회사는 같은 합착기술을 바탕으로 수소연료전지 제조장비 등으로 제품군을 넓혀 새로운 성장동력을 확보하는 것을 목표로 하고 있다.",
+   "제품은 주문생산 방식으로 제작되어 사양과 용도가 제품마다 다르며, 시장에서 형성되는 공정가격이 없어 제품별 가격변동추이는 산정하지 않았다. 2025년 연결재무제표 매출액은 KRW 31.923bn이며, 합착기 13.46%, 기타 장비 81.50%, 탈포기 0.20%, 장비 개조 용역 및 부품 판매 4.84%로 구성되었다. 수출 비중은 80.9%(KRW 25.832bn), 내수 비중은 19.1%(KRW 6.091bn)이다. 국내 판매는 전부 직접판매 방식이며, 해외는 직접판매와 현지 에이전트를 함께 활용하고 있고 중국이 주된 에이전트 거래 지역으로 언급되었다.",
+   "2024년 매출은 KRW 10.598bn, 2023년 매출은 KRW 20.755bn이었다. 사업보고서에는 시장점유율이나 업계 순위에 대한 언급이 없다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 consolidated revenue",
+   "ko": "2025년 연결재무제표 매출액"
+  },
+  "items": [
+   {
+    "en": "Laminators (inline/automatic and single-unit/manual)",
+    "ko": "합착기(인라인 자동화 및 단동 수동)",
+    "pct": 13.46
+   },
+   {
+    "en": "Degassing equipment (STA)",
+    "ko": "탈포기",
+    "pct": 0.2
+   },
+   {
+    "en": "Other equipment",
+    "ko": "기타 장비",
+    "pct": 81.5
+   },
+   {
+    "en": "Equipment modification services and parts sales",
+    "ko": "장비 개조 용역 및 부품 판매",
+    "pct": 4.84
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Laminators (2D and 3D): attach cover glass, film, polarizers and touch sensors to finished display modules in the back-end process of panel making",
+   "ko": "합착기(2D, 3D): 패널 제조 후공정의 모듈 단계에서 완성된 디스플레이 패널에 커버글라스, 필름, 편광판, 터치센서를 부착하는 장비"
+  },
+  {
+   "en": "Degassing equipment (Autoclave, STA): removes micro bubbles",
+   "ko": "탈포기(Autoclave, STA): 미세기포를 제거하는 장비"
+  },
+  {
+   "en": "Hinge laminator: joins the hinge with the panel set for foldable displays",
+   "ko": "힌지 라미네이트(Laminator): 폴더블 패널과 세트를 합착하는 장비"
+  },
+  {
+   "en": "Vacuum Press bonder: attaches LEDs to substrates in the micro LED manufacturing process",
+   "ko": "본더장비(Vacuum Press): 마이크로LED 제조공정에서 LED와 기판을 부착하는 장비"
+  },
+  {
+   "en": "UV molding equipment: fills resin between LEDs to keep the flatness of the viewing surface",
+   "ko": "UV몰딩 장비: LED와 LED 사이에 레진을 넣어 시야 굴곡의 평탄도를 유지하는 장비"
+  }
+ ],
+ "customers": {
+  "en": "The business report names domestic customers S and L and overseas customer CSOT, and describes them as display panel manufacturers in Korea and abroad.",
+  "ko": "사업보고서는 국내 S사, L사와 해외 CSOT를 주요 고객사로 제시하며, 이들을 국내외 디스플레이패널 제조회사로 설명하고 있다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2004",
+   "en": "Developed the STA degassing unit that removes micro bubbles, described in the report as a world first.",
+   "ko": "미세기포를 제거하는 매엽식 탈포기(STA)를 개발했으며, 보고서는 이를 세계최초라고 밝히고 있다."
+  },
+  {
+   "year": "2015",
+   "en": "Developed the curved (3D) vacuum laminator for bonding curved display panels.",
+   "ko": "곡면(3D) 디스플레이 패널을 합착하는 곡면 진공합착기(3D Laminator)를 개발했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report states total orders of KRW 42.502bn, of which KRW 31.498bn had been delivered and KRW 11.004bn remained as backlog at the report date.",
+   "ko": "사업보고서는 수주총액을 KRW 42.502bn으로 밝히고 있으며, 이 중 KRW 31.498bn이 기납품되고 보고서 작성 기준일 기준 수주잔고는 KRW 11.004bn이다."
+  },
+  {
+   "en": "The report says the company works with its local agents in China to win repeat equipment orders from existing customers and to expand to new local customers.",
+   "ko": "사업보고서는 중국 현지 에이전트와 우호적인 관계를 유지하여 기존 거래처의 신규 장비 발주와 신규 현지 거래처 확대를 추진하고 있다고 밝히고 있다."
+  },
+  {
+   "en": "The report notes that individual order counts and details are not disclosed because of confidentiality agreements with customers.",
+   "ko": "사업보고서는 고객사와의 비밀유지계약에 따라 건별 수량과 세부내역을 기재하지 않았다고 밝히고 있다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323000716",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

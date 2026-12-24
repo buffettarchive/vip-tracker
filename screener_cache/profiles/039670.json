@@ -1,0 +1,80 @@
+{
+ "tagline": {
+  "en": "Publisher of the Sports Seoul newspaper, earning from advertising and newspaper sales",
+  "ko": "스포츠연예 전문지 스포츠서울을 발행하며 광고와 신문 판매로 수익을 얻는 미디어사업 회사"
+ },
+ "overview": {
+  "en": [
+   "The company, through its subsidiaries, publishes Sports Seoul, a sports and entertainment newspaper, and focuses its business on media operations built around the title. The media division mainly reports two revenue lines, advertising and newspaper sales.",
+   "Advertising is sold in two ways. The head office ad department visits ad agencies and advertisers directly, and ad branches and sales offices also win orders. Newspaper revenue comes from home delivery through the branch network of Seoul Shinmun (서울신문사), which delivers daily to readers nationwide, and from newsstands at subway stations and similar locations, supplied through regional distributors. The final consumer price was 1,000 won per copy as of March 31, 2026, unchanged across the 26th to 28th terms.",
+   "The company says it is focusing on content quality, including in-depth feature articles to offset weaker competitiveness in breaking news, a redesigned page layout, and an integrated newsroom linking online and offline output. It is also widening sales to convenience stores near residential areas to reach readers who are not served by station and bus stop newsstands."
+  ],
+  "ko": [
+   "회사는 종속회사와 함께 스포츠연예 전문지 스포츠서울을 발행하며, 이를 중심으로 한 미디어사업에 주력하고 있다. 미디어사업부는 주로 광고매출과 신문매출로 구성된다.",
+   "광고는 두 가지 방식으로 판매된다. 본사 광고국이 광고대행사와 광고주를 직접 방문하여 영업하고, 광고지사 및 영업소를 통해서도 광고를 수주한다. 신문매출은 서울신문사의 유통망인 지국을 통한 매일 배달 판매와, 각 지역 총판을 통해 지하철역 등에 설치된 가판에서 판매하는 방식으로 이루어진다. 최종소비자 단가는 2026년 3월 31일 현재 1,000원이며, 제26기부터 제28기까지 동일했다.",
+   "회사는 속보성 기사의 경쟁력 약화를 보완하기 위해 전문 심층기사를 강화하고, 지면 디자인을 개선하며, 온오프라인을 결합한 통합뉴스룸을 활성화하고 있다고 밝혔다. 또한 지하철역과 버스정류장 가판의 한계를 보완하기 위해 주택지역 인근 편의점으로 판매망을 넓히고 있다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue by type, 28th term (KRW 9,093mn total)",
+   "ko": "제28기 매출유형별 매출 (합계 9,093백만원)"
+  },
+  "items": [
+   {
+    "en": "Newspaper sales (Sports Seoul), KRW 5.826bn",
+    "ko": "신문판매 (스포츠서울), 5,826백만원",
+    "pct": 64.07
+   },
+   {
+    "en": "Business revenue (brands include Seoul Gayo Daesang), KRW 3.191bn",
+    "ko": "사업매출 (주요 상표 서울가요대상 등), 3,191백만원",
+    "pct": 35.09
+   },
+   {
+    "en": "Rental income, KRW 76mn",
+    "ko": "임대매출, 76백만원",
+    "pct": 0.84
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Sports Seoul newspaper, a sports and entertainment daily sold by home delivery through branches and at newsstands for 1,000 won per copy",
+   "ko": "스포츠연예 신문 스포츠서울로, 지국을 통한 배달과 가판에서 부당 1,000원에 판매된다"
+  },
+  {
+   "en": "Business revenue under brands including Seoul Gayo Daesang, as listed in the source, with the underlying activity not described in detail",
+   "ko": "서울가요대상 등 상표에 따른 사업매출이며, 원자료에는 세부 사업 내용이 설명되어 있지 않다"
+  },
+  {
+   "en": "Rental income, reported as a separate minor line",
+   "ko": "임대 수입이며 별도의 소액 항목으로 보고되었다"
+  }
+ ],
+ "customers": {
+  "en": "Readers across Korea who receive the paper by delivery or buy it at newsstands, and advertising agencies and advertisers. In the 28th term, domestic sales were KRW 9.052bn and export sales were KRW 41mn.",
+  "ko": "지국 배달과 가판으로 전국의 독자에게 판매하며, 광고대행사와 광고주에게 광고를 판매한다. 제28기 내수 매출은 9,052백만원, 수출 매출은 41백만원이었다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source identifies newsprint prices and logistics costs driven by fuel prices as the main causes of price changes for the product.",
+   "ko": "원문은 신문용지 가격 변동과 유류비 변동에 따른 물류비 상승을 제품 가격 변동의 주요 원인으로 제시하고 있다."
+  },
+  {
+   "en": "The company states that the diversification of information media has weakened the competitiveness of breaking news articles, which it is addressing through in-depth reporting.",
+   "ko": "회사는 정보매체의 다양화로 속보성 기사의 경쟁력이 약화되었다고 밝히고 있으며, 이를 심층기사 강화로 보완하고 있다고 설명했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260629000379",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

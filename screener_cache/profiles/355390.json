@@ -1,0 +1,89 @@
+{
+ "tagline": {
+  "en": "Supplies AI training data, Alpy agentic AI software and AI courses to enterprises",
+  "ko": "기업에 AI 학습데이터, Alpy 에이전틱 AI 솔루션, AI 교육 과정을 공급한다"
+ },
+ "overview": {
+  "en": [
+   "CrowdWorks sells AI training data and AI solutions to enterprises. Its data business has two lines. LLM Data builds custom datasets for LLM development, model evaluation and RAG evaluation, along with a data quality verification and management system. AI Data builds high-quality image and video datasets for model training, such as road environment recognition data for autonomous driving and medical imaging data. The company describes itself as a data foundry that handles both data production and distribution.",
+   "The AI business centers on Alpy, an agentic AI solution launched in February 2025. Alpy's components include Knowledge Compiler for data preprocessing, Agent Studio for building agents, and Evaluation for testing reliability and safety. The company also sells enterprise AI solutions, consumer AI solutions for B2C platforms and, from the second half of 2024, industrial AI for manufacturing. Crowd Academy is an online AI training platform that added B2B programs in the second half of 2024. Prices are set according to each customer's requirements, such as data type, workload and difficulty, so most revenue comes from project contracts rather than standard-price sales. Subsidiaries include DW Company, which runs medical AI data projects and is developing an LLM service for medical staff, and CWJ, which pursues AI data and LLM business in Japan.",
+   "Revenue was KRW 10,484mn in FY2025, compared with KRW 12,014mn in FY2024 and KRW 23,978mn in FY2023. The company points to physical AI as a growth area. Citing Eximius Ventures, the report puts the global physical AI market at USD 72.6bn in 2024, expected to grow at a 16.4% annual rate to about USD 166.0bn by 2030, with Asia Pacific holding a 30.5% share in 2024."
+  ],
+  "ko": [
+   "크라우드웍스는 기업을 대상으로 AI 학습데이터와 AI 솔루션을 공급하는 회사이다. 데이터 사업은 두 갈래로 이루어진다. LLM Data는 LLM 개발, 모델 평가, RAG 평가에 쓰이는 맞춤형 데이터셋과 데이터 품질 검증 및 관리 시스템을 구축한다. AI Data는 자율주행용 도로 환경 인식 데이터, 의료 영상 학습 데이터 등 모델 학습용 고품질 이미지 및 비디오 데이터셋을 구축한다. 회사는 데이터의 생산과 유통을 모두 수행하는 데이터 파운드리 역할을 한다고 설명했다.",
+   "AI 사업은 2025년 2월 출시한 에이전틱 AI 종합 솔루션 Alpy를 중심으로 한다. Alpy는 데이터 전처리 자동화 도구인 Knowledge Compiler, 에이전트 개발 도구인 Agent Studio, 신뢰성과 안전성을 평가하는 Evaluation 등으로 구성된다. 이 밖에 기업용 AI 솔루션, B2C 플랫폼용 소비자 AI 솔루션을 판매하며, 2024년 하반기부터 제조 AI에도 진출했다. Crowd Academy는 온라인 AI 교육 플랫폼으로, 2024년 하반기부터 B2B 교육 프로그램을 제공하고 있다. 가격은 데이터 종류, 작업량, 난이도 등 고객의 요구사항에 따라 정해지므로 매출은 표준 가격 판매보다 프로젝트 계약에서 주로 발생하는 구조이다. 종속기업으로는 의료 AI 데이터 프로젝트를 운영하고 의료진용 LLM 서비스를 추진하는 디더블유컴퍼니와, 일본 시장에서 AI 데이터 및 LLM 사업을 추진하는 CWJ가 있다.",
+   "2025년 매출액은 10,484백만원으로, 2024년 12,014백만원, 2023년 23,978백만원과 비교된다. 회사는 피지컬 AI를 성장 분야로 제시하였다. 보고서는 시장조사업체 Eximius Ventures를 인용해 2024년 글로벌 피지컬 AI 시장 규모를 726억 달러(약 98조 원)로 추정하고, 연평균 16.4% 성장해 2030년까지 약 1,660억 달러(약 224조 원)에 이를 것으로 전망했다. 같은 자료에서 아시아 태평양 지역은 2024년 시장점유율 30.5%를 기록했다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Enterprise AI Solution (Alpy): end-to-end package for enterprise AI and LLM adoption, including Knowledge Compiler, Agent Studio, AI reliability and safety evaluation, and the SLM WorksOne model for business settings",
+   "ko": "Enterprise AI Solution(Alpy): 기업의 AI 및 LLM 도입을 위한 end-to-end 솔루션으로, Knowledge Compiler, Agent Studio, AI 신뢰성 및 안전성 평가 솔루션과 비즈니스 환경에 특화된 SLM WorksOne을 포함한다"
+  },
+  {
+   "en": "Industrial AI Solution: custom AI for manufacturing sites, including automated defect detection and consulting; the table shows no FY2025 revenue for this line",
+   "ko": "Industrial AI Solution: 제조 현장용 맞춤형 AI 솔루션으로, 자동화된 불량품 탐지와 컨설팅을 포함한다. 표에는 2025년 매출이 없다고 기재되어 있다"
+  },
+  {
+   "en": "Consumer AI Solution: AI and LLM solutions for B2C platforms, such as short-form video production and an AI physiognomy solution",
+   "ko": "Consumer AI Solution: B2C 플랫폼과 서비스용 AI 및 LLM 솔루션으로, 숏폼 콘텐츠 제작과 AI 관상 솔루션 등을 제공한다"
+  },
+  {
+   "en": "LLM Data: high-quality datasets for building enterprise LLMs, covering industry-specific data, model evaluation sets, RAG evaluation data and data quality management",
+   "ko": "LLM Data: 기업용 맞춤형 AI 개발을 위한 고품질 LLM 데이터 구축 서비스로, 산업별 맞춤 데이터, 모델 성능 평가 데이터셋, RAG 평가 데이터, 데이터 품질 관리 시스템을 포함한다"
+  },
+  {
+   "en": "AI Data: image and video datasets for training custom AI models, such as road environment data for autonomous driving and medical training data for imaging analysis, with collection, processing and evaluation tools",
+   "ko": "AI Data: 맞춤형 AI 모델 학습용 고품질 이미지 및 비디오 데이터셋 구축 서비스로, 자율주행용 도로 환경 인식 데이터와 의료 영상 분석용 학습 데이터 등을 포함하며 수집, 가공, 평가 도구를 함께 제공한다"
+  },
+  {
+   "en": "Crowd Academy: online AI training for enterprises and AI professionals, including generative AI courses based on real LLM adoption cases",
+   "ko": "Crowd Academy: 기업과 AI 전문가를 위한 온라인 AI 교육 서비스로, 실제 LLM 도입 사례를 바탕으로 한 생성형 AI 교육 과정을 포함한다"
+  }
+ ],
+ "customers": {
+  "en": "Customer names are confidential and not disclosed in the report. The report says the company has built AI Agent reference projects with financial institutions and major companies across various industries, and it plans to extend into public and quasi-government institutions and then manufacturing and distribution. It also names partners rather than customers: Naver, as the first official partner for HyperCLOVA X; Oracle, through an OPN partner network agreement; and the robotics firms Maum AI, Clobot and 엔닷라이트 for physical AI.",
+  "ko": "고객사 정보는 대외비에 해당하여 보고서에 별도로 기재되지 않았다. 보고서는 금융권과 여러 산업의 주요 대기업을 대상으로 AI Agent 도입 프로젝트 레퍼런스를 쌓았다고 밝혔으며, 공공기관 및 준정부기관, 이후 제조와 유통으로 확대할 계획이라고 설명했다. 고객이 아닌 파트너로는 네이버 하이퍼클로바 X의 첫 공식 파트너, 오라클 OPN 파트너십, 피지컬 AI 분야의 마음AI, 클로봇, 엔닷라이트가 언급되었다."
+ },
+ "competition": {
+  "en": "The report does not state a market share for the company. It compares its business model with Scale AI, a US data labeling and AI solutions firm, and says it runs the same model in Korea. The report says it is the only domestic private company distributing physical AI data through a data marketplace. Gartner named it in its generative AI reports for four consecutive years from 2022 to 2025, and in an earlier Gartner report it was listed as the only Korean company in the LLMOps service category alongside AWS and Microsoft (year not stated). CB Insights listed it under data processing in its LLMOps Market Map alongside Google, OpenAI, Meta and Scale AI. Gartner also named it as a sample vendor for data labeling and processing in two consecutive years in its Hype Cycle reports.",
+  "ko": "보고서는 회사의 시장점유율을 별도로 제시하지 않았다. 미국의 데이터 라벨링 및 AI 솔루션 기업 Scale AI와 같은 비즈니스 모델을 기반으로 국내에서 사업을 수행한다고 비교하였다. 국내 민간 기업 중 유일하게 피지컬 AI 데이터를 데이터 마켓플레이스를 통해 유통한다고 밝혔다. 가트너 보고서에는 2022년부터 2025년까지 4년 연속 이름을 올렸으며, 이전 가트너 보고서에서는 LLMOps 서비스 부문의 유일한 한국 기업으로 AWS, 마이크로소프트와 함께 등재되었다(연도 미기재). CB Insights의 LLMOps Market Map에서는 데이터 가공 부문에 구글, 오픈AI, 메타, Scale AI와 함께 등재되었고, 가트너 하이프 사이클 보고서에서는 2년 연속 데이터 라벨링 및 가공 샘플 벤더로 선정되었다."
+ },
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "Began being named in Gartner generative AI reports, a recognition that continued through 2025 for four consecutive years",
+   "ko": "2022년부터 가트너 생성형 AI 보고서에 이름을 올리기 시작했으며, 2025년까지 4년 연속 이어졌다"
+  },
+  {
+   "year": "2024",
+   "en": "In the second half, entered industrial AI for manufacturing and began offering B2B education programs through Crowd Academy",
+   "ko": "하반기에 제조 AI 분야에 진출했고, Crowd Academy를 통해 B2B 교육 프로그램을 제공하기 시작했다"
+  },
+  {
+   "year": "2025",
+   "en": "Launched Alpy, an agentic AI comprehensive solution, in February",
+   "ko": "2월에 에이전틱 AI 종합 솔루션 Alpy를 출시했다"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report says large-scale acquisition of high-quality physical AI data faces high costs, low scalability and data quality limits.",
+   "ko": "보고서는 고품질 피지컬 AI 데이터를 대규모로 확보하는 데 높은 비용, 낮은 확장성, 데이터 품질 한계가 있다고 설명했다."
+  },
+  {
+   "en": "Prices depend on each customer's requirements and there is no standard price list, so the report says price trends are difficult to judge accurately.",
+   "ko": "가격이 고객사 요구에 따라 정해지고 표준 가격이 없으므로, 보고서는 가격 변동 추이를 정확히 판단하기 어렵다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001402",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

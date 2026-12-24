@@ -1,0 +1,111 @@
+{
+ "tagline": {
+  "en": "Fabless maker of magnetic and temperature sensor ICs for mobile and industrial devices",
+  "ko": "모바일과 산업용 기기에 쓰이는 자기센서와 온도센서 IC를 설계하고 외주 생산하는 팹리스 기업이다"
+ },
+ "overview": {
+  "en": [
+   "HAECHITECH is a fabless company specialized in semiconductor sensor ICs. It handles planning, design, development, quality control, sales and marketing in-house, while wafer fabrication is outsourced to external foundries and back-end packaging to partner companies. The company does not have its own fab.",
+   "The company was founded on 8 February 2017 as a venture spun off from the sensor business team of Magnachip Semiconductor, formerly the system IC division of Hynix, and builds on magnetic and environmental sensor IC technology that Magnachip accumulated from 2012. Its product line covers geomagnetic sensor ICs for smartphone compass functions, digital magnetic sensor ICs, analog magnetic sensor ICs (Hall switches and linear Hall sensors), temperature sensor ICs and temperature and humidity sensor ICs. It also sells lab and factory jigs for customers' set development and calibration, and offers consulting and firmware or software development services.",
+   "Revenue comes mainly from IC sales, and exports account for a large share of total revenue. Revenue was KRW 14.078bn in FY2025, KRW 16.203bn in FY2024 and KRW 11.476bn in FY2023. The company attributes the movements mainly to export volumes of its core products and to customers' mass-production schedules and demand adjustments. Geomagnetic sensor ICs made up 63.70 percent of FY2025 revenue. Sales are made against customer purchase orders, and the company reported no order contracts."
+  ],
+  "ko": [
+   "해치텍은 반도체 센서 IC 분야에 특화된 팹리스 기업이다. 센서 IC의 기획, 설계, 개발과 품질 관리, 영업 및 마케팅은 자체적으로 수행하고, 웨이퍼 가공은 외부 파운드리에, 후공정은 협력사에 맡긴다. 자체 생산 설비(fab)는 갖추지 않았다.",
+   "2017년 2월 8일 매그나칩반도체 센서사업팀이 분리되어 설립된 벤처기업이다. 매그나칩반도체(구 하이닉스시스템반도체 사업부문)가 2012년부터 축적한 반도체 자기센서 IC와 환경센서 IC 기술을 기반으로 한다. 제품군은 스마트폰 등 모바일 기기의 전자나침반에 쓰이는 지자기센서 IC, 디지털 자기센서 IC, 아날로그 자기센서 IC(Hall 스위치, 리니어 Hall 센서), 온도센서 IC, 온습도센서 IC로 구성된다. 고객사 세트 개발용 Lab Jig와 양산 보정용 Factory Jig를 판매하며, 기술 컨설팅과 소프트웨어 및 펌웨어 개발 서비스도 제공한다.",
+   "매출은 주로 IC 판매에서 발생하며, 전체 매출에서 수출이 차지하는 비중이 높은 편이다. 매출은 2025년 14,078백만원, 2024년 16,203백만원, 2023년 11,476백만원이었다. 회사는 이 기간의 매출 변동이 주력 제품의 수출 물량과 주요 고객사의 양산 일정 및 수요 조정에 따른 영향이 주된 요인이었다고 설명했다. 2025년 매출 중 지자기센서 IC 비중은 63.70%였다. 제품은 고객 발주에 따라 납품되며, 수주계약 내역은 없었다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Geomagnetic sensor IC, which measures the Earth's magnetic field of about 50 μT to give compass and orientation data in smartphones, tablets, smartwatches, navigation, AR/VR devices, drones and robots, and supports navigation when GPS is unavailable",
+   "ko": "약 50μT 수준의 지구 자기장을 측정해 스마트폰, 태블릿, 스마트워치, 내비게이션, AR/VR 기기, 드론, 자율주행 로봇 등에 전자나침반 기능을 제공하는 센서 IC이다"
+  },
+  {
+   "en": "Digital magnetic sensor IC, which outputs 1-axis or 3-axis magnetic field data as digital signals for rotation, position and angle sensing, such as wireless charger magnet detection, robot encoders and smart appliances",
+   "ko": "1축 또는 3축 자기장 세기를 디지털 데이터로 출력해 회전, 위치, 각도를 인식하는 센서 IC이다. 무선충전 자석 인식, 로봇 엔코더, 스마트가전, 산업용 장비 등에 쓰인다"
+  },
+  {
+   "en": "Analog magnetic sensor IC, including Hall switches with an operating voltage of 1.8V to 60V and linear Hall sensors for non-contact position, current and speed sensing in industrial motors, smart meters and energy storage systems",
+   "ko": "1.8V에서 60V까지 대응하는 Hall 스위치와 리니어 Hall 센서를 포함한다. 산업용 모터, 스마트 미터기, 에너지 저장장치(ESS)에서 비접촉 위치 검출, 전류 센싱, 속도 감지에 쓰인다"
+  },
+  {
+   "en": "Temperature sensor IC, which measures ambient temperature and outputs digital or analog signals for temperature monitoring in security cameras, server modules, SSDs and other electronic systems",
+   "ko": "주변 온도를 측정해 디지털 또는 아날로그 신호로 출력하는 센서 IC이다. 보안 카메라, 서버 모듈, SSD 등의 온도 모니터링에 쓰인다"
+  },
+  {
+   "en": "Temperature and humidity sensor IC, which measures temperature and humidity and outputs digital or analog signals, with capacitive humidity sensing combined with analog output; used in industrial, IT and server equipment, SSDs and medical thermometers",
+   "ko": "온도와 습도를 측정해 디지털 또는 아날로그 신호로 출력하는 센서 IC이다. 정전용량식 습도 센서에 아날로그 출력 기능을 결합했으며, 산업용, IT/서버, SSD, 의료용 체온계에 쓰인다"
+  },
+  {
+   "en": "Lab jig and factory jig for customers' set development and production calibration, plus consulting, magnetic field simulation and software or firmware development services, provided free of charge or paid",
+   "ko": "고객사 세트 개발용 Lab Jig와 생산 보정용 Factory Jig를 판매하며, 기술 컨설팅, 자기장 시뮬레이션, 소프트웨어 및 펌웨어 개발 서비스를 유상 또는 무상으로 제공한다"
+  }
+ ],
+ "customers": {
+  "en": "The company supplies sensor ICs to global customers, and the source names them only as customers 1, 2 and 3. Their revenue shares were 28 percent, 19 percent and 18 percent in FY2025, 7 percent, 11 percent and 45 percent in FY2024, and 9 percent, 7 percent and 51 percent in FY2023. The source says smartphone, industrial and appliance customers are concentrated in China, where sales go through distributors, and that premium customers with long-term evaluation are located in Europe. China and Europe are set as its strategic regions.",
+  "ko": "회사는 글로벌 고객사에 센서 IC를 공급하며, 주요 고객사는 고객1, 고객2, 고객3으로만 기재되어 있다. 매출비중은 2025년 고객1 28%, 고객2 19%, 고객3 18%였고, 2024년은 고객1 7%, 고객2 11%, 고객3 45%였으며, 2023년은 고객1 9%, 고객2 7%, 고객3 51%였다. 스마트폰 및 산업, 가전 고객이 집중된 중국 시장과 장기 평가 기반의 프리미엄 고객이 분포한 유럽 시장을 전략 권역으로 설정했다. 중국 내 판매는 대리점을 통해 이루어진다."
+ },
+ "competition": {
+  "en": "The source gives no market share or industry ranking for the company. For temperature sensor ICs, it states that the company competes in the same application markets as the European company NXP and the US company Texas Instruments. For humidity sensors, the source says the company faces some price competitiveness limits against rivals because of humidity element cost and external dependence, and it is pursuing cost reduction through in-house humidity element development and process optimization. The company also states that it has built brand power in domestic and overseas sensor IC markets, without a supporting metric.",
+  "ko": "출처에는 회사의 시장점유율이나 순위가 기재되어 있지 않다. 온도센서 IC는 유럽 NXP, 미국 Texas Instruments 등 글로벌 경쟁사와 동일 응용시장에서 경쟁한다고 기재되어 있다. 온습도센서 IC는 습도 소자의 원가 구조와 외부 의존도 때문에 경쟁사 대비 가격 경쟁력에 일부 제약이 있으며, 습도 소자 내재화와 공정 최적화로 원가 절감을 추진하고 있다. 회사는 국내외 반도체 센서 IC 시장에서 브랜드 파워를 확보했다고 밝혔으나, 이를 뒷받침하는 수치는 제시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2012",
+   "en": "Magnachip began accumulating semiconductor magnetic sensor IC and environmental sensor IC technology, which later became the technology base for the company.",
+   "ko": "매그나칩반도체가 반도체 자기센서 IC 및 환경센서 IC 기술 축적을 시작했으며, 이후 회사 기술의 기반이 되었다."
+  },
+  {
+   "year": "2017",
+   "en": "HAECHITECH was founded on 8 February 2017 as a venture spun off from the sensor business team of Magnachip Semiconductor.",
+   "ko": "2017년 2월 8일 매그나칩반도체 센서사업팀이 분리되어 설립된 벤처기업이다."
+  },
+  {
+   "year": "2023",
+   "en": "Revenue for FY2023, the seventh fiscal year, was KRW 11.476bn.",
+   "ko": "제7기인 2023년 매출은 11,476백만원이었다."
+  },
+  {
+   "year": "2025",
+   "en": "Revenue for FY2025, the ninth fiscal year, was KRW 14.078bn, compared with KRW 16.203bn in FY2024.",
+   "ko": "제9기인 2025년 매출은 14,078백만원으로, 2024년 16,203백만원과 비교된다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The company says its value proposition is to help customers succeed in set-product innovation, fast market entry, stable production supply, and competition for market share and price.",
+   "ko": "회사는 고객사의 세트 제품 혁신, 빠른 시장 진입, 안정적인 생산 공급, 시장점유율 및 가격 경쟁에서의 성공을 지원하는 것이 핵심 가치 제안이라고 밝혔다."
+  },
+  {
+   "en": "The company says its sensor IC technology, flexible IC supply and quality control have been recognized by global customers, and that it is strengthening its marketing capability and brand competitiveness.",
+   "ko": "회사는 검증된 센서 IC 기술력, 유연한 IC 공급 능력, 안정적인 품질관리 역량이 글로벌 고객사에게 인정받았다고 밝혔다."
+  },
+  {
+   "en": "The company says some of its temperature sensor ICs are going through mass-production verification for new applications.",
+   "ko": "회사는 일부 온도센서 IC 제품이 신규 응용처에 대한 양산검증 절차를 진행 중이라고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue depends heavily on exports, so changes in overseas customers' order volumes feed directly into reported revenue, according to the source.",
+   "ko": "출처에 따르면 전체 매출에서 수출 비중이 높아 해외 고객사의 주문 물량 변화가 매출 실적에 직접 반영된다."
+  },
+  {
+   "en": "The share of individual customers changed sharply between years, with customer 1 at 7 percent in FY2024 and 28 percent in FY2025.",
+   "ko": "개별 고객의 매출비중이 연도별로 크게 달라졌으며, 고객1은 2024년 7%에서 2025년 28%로 변동했다."
+  },
+  {
+   "en": "Humidity sensor products face some price competitiveness limits versus rivals due to the cost structure of the humidity element and external dependence, according to the source.",
+   "ko": "습도 소자의 원가 구조와 외부 의존도 때문에 온습도센서 IC는 경쟁사 대비 가격 경쟁력에 일부 제약이 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260828000259",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

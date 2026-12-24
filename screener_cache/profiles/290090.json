@@ -1,0 +1,140 @@
+{
+ "tagline": {
+  "en": "AI deep learning vision inspection and automation systems for manufacturers",
+  "ko": "제조업체 공정 자동화를 위한 AI 딥러닝 비전 검사 솔루션"
+ },
+ "overview": {
+  "en": [
+   "Twim provides process automation solutions for manufacturers, built on AI deep learning vision technology and rule-based vision inspection systems. Its core products are the MOAI deep learning algorithm library and the T-MEGA AI inspection machine that carries it. The company customizes software and hardware for each client. Its customers are in semiconductors, displays, secondary batteries, automotive, food and beverage, and bio.",
+   "The report lists four business areas: rule-based vision inspection, AI-based inspection, an energy business, and a seedling business. The energy business is described as aiming to reduce electricity costs and link to smart factory systems. The seedling business is described as targeting full automation using vision and AI plant growth monitoring. For 3Q25, the report gives revenue shares of 32% for rule-based, 14% for AI-based and 54% for energy.",
+   "Revenue fell in 2024 to KRW 29.3bn, down 15.1% from KRW 34.5bn in 2023. Operating profit dropped to KRW 0.6bn, down 70.1%. Cumulative revenue for 3Q25 was KRW 14.8bn, down 14.3% year on year, with an operating loss of KRW 2.7bn.",
+   "The report describes the AI vision inspection market as led by the global company COGNEX. For the rule-based business, the report states that Twim holds about 70% of the end-user market. The report attributes Twim's competitiveness to its optical technology, neural network optimization and turnkey supply of complete systems."
+  ],
+  "ko": [
+   "트윔은 AI 딥러닝 비전 기술과 Rule-base 비전검사시스템을 기반으로 제조업체에 공정 자동화 솔루션을 제공한다. 핵심 제품은 딥러닝 알고리즘 라이브러리 MOAI와 이를 탑재한 AI 검사기 T-MEGA이다. 고객사별로 소프트웨어와 하드웨어를 맞춤 제작하여 공급한다. 주요 고객은 반도체, 디스플레이, 2차전지, 자동차, 식음료 및 바이오 분야이다.",
+   "보고서는 사업영역을 Rule-base 비전검사, AI-base 검사, 에너지사업, 육묘업의 네 가지로 제시하고 있다. 에너지사업은 전기 비용 절감과 스마트팩토리 연계를 목표로 하는 사업으로 설명되어 있다. 육묘업은 비전과 AI 기반 생장 모니터링을 활용한 완전 자동화를 목표로 하는 사업으로 설명되어 있다. 보고서에 따르면 2025년 3분기 기준 매출 비중은 Rule-base 32%, AI-base 14%, 에너지사업 54%이다.",
+   "2024년 매출은 293억원으로 전년 345억원 대비 15.1% 감소했다. 영업이익은 6억원으로 전년 대비 70.1% 감소했다. 2025년 3분기 누적 매출은 148억원으로 전년 동기 대비 14.3% 감소했고, 영업손실은 27억원이다.",
+   "보고서는 AI 비전검사 시장을 글로벌 대형사 COGNEX가 선점하고 있는 시장으로 설명한다. Rule-base 사업부문에서는 트윔이 End User 기준 약 70% 점유율을 보유한다고 밝혔다. 보고서는 트윔의 경쟁력으로 광학기술, 신경망 최적화 기술과 턴키 방식의 통합 솔루션 제공 능력을 꼽았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q25 revenue mix per the report",
+   "ko": "2025년 3분기 기준 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Rule-based vision inspection",
+    "ko": "Rule-base 비전검사",
+    "pct": 32
+   },
+   {
+    "en": "AI-based inspection",
+    "ko": "AI-base 검사",
+    "pct": 14
+   },
+   {
+    "en": "Energy business",
+    "ko": "에너지사업",
+    "pct": 54
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "MOAI, a proprietary AI deep learning algorithm library for machine vision inspection of complex and irregular defects at the pixel level",
+   "ko": "복잡하고 비정형적인 불량을 픽셀 단위로 검사하는 자체 개발 AI 딥러닝 알고리즘 라이브러리 MOAI"
+  },
+  {
+   "en": "T-MEGA, an AI inspection machine that carries the MOAI library",
+   "ko": "MOAI를 탑재한 AI 검사기 T-MEGA"
+  },
+  {
+   "en": "Rule-base vision inspection systems, including OLED module process alignment measurement and correction",
+   "ko": "OLED 모듈 공정의 얼라인 계측과 보정 등에 쓰이는 Rule-base 비전검사시스템"
+  },
+  {
+   "en": "T-MASS, a smart factory solution",
+   "ko": "스마트팩토리 솔루션 T-MASS"
+  },
+  {
+   "en": "Energy business for electricity cost reduction linked to smart factory systems, and a seedling business using AI plant growth monitoring",
+   "ko": "전기 비용 절감과 스마트팩토리 연계를 목표로 하는 에너지사업, AI 기반 생장 모니터링을 활용하는 육묘업"
+  }
+ ],
+ "customers": {
+  "en": "The report names semiconductors, displays, secondary batteries and automotive as main customer sectors, and also cites food and beverage and bio as application fields. The report describes the customer base as global and says the company is supplying manufacturing-wide smart factory projects. No individual customer names are given in the source.",
+  "ko": "보고서는 주요 고객 분야로 반도체, 디스플레이, 2차전지, 자동차를 제시하고, 식음료와 바이오도 적용 분야로 언급했다. 고객군은 글로벌로 설명되어 있으며 제조업 전반의 스마트팩토리 구축을 지원하는 것으로 나타나 있다. 보고서에 개별 고객사 이름은 나오지 않는다."
+ },
+ "competition": {
+  "en": "The report says the global company COGNEX has taken an early lead in the AI vision inspection market, while Twim is expanding its sales. For the rule-based business, the report states Twim holds about 70% of the end-user market. The report credits the company's reference installations, industrial data, neural network optimization, optical technology and turnkey integration as its main advantages over competitors, which it says usually outsource vision software, optical modules and equipment design separately. The report names Gorilla-type peers only as valuation peers: Koh Young, Yujin Robot and Robotis.",
+  "ko": "보고서는 AI 비전검사 시장에서 글로벌 대형사 COGNEX가 선점하고 있으며, 트윔이 매출을 확대하고 있다고 설명한다. Rule-base 사업부문에서는 End User 기준 약 70% 점유율을 보유한다고 밝혔다. 보고서는 레퍼런스 확보, 산업용 데이터, 신경망 최적화, 광학기술과 턴키 통합 솔루션을 핵심 경쟁력으로 꼽았다. 보고서는 고영, 유진로봇, 로보티즈를 밸류에이션 비교용 피어그룹으로 제시했다."
+ },
+ "milestones": [
+  {
+   "year": "2010",
+   "en": "Established in 2010. The founder has served as CEO since January 2010.",
+   "ko": "2010년 설립되었으며, 창업자가 2010년 1월부터 대표이사를 맡고 있다."
+  },
+  {
+   "year": "2021",
+   "en": "Listed on KOSDAQ on 17 November 2021.",
+   "ko": "2021년 11월 17일 코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2024",
+   "en": "Revenue fell 15.1% to KRW 29.3bn and operating profit fell 70.1% to KRW 0.6bn.",
+   "ko": "매출이 15.1% 감소한 293억원, 영업이익이 70.1% 감소한 6억원을 기록했다."
+  },
+  {
+   "year": "2025",
+   "en": "Cumulative 3Q25 revenue was KRW 14.8bn, down 14.3%, with an operating loss of KRW 2.7bn.",
+   "ko": "2025년 3분기 누적 매출은 148억원으로 14.3% 감소했고, 영업손실은 27억원이다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report highlights the optical technology developed in the rule-based business as the company's most notable strength, and says it contributes to accuracy in the AI business.",
+   "ko": "보고서는 Rule-base 사업에서 축적한 광학 기술을 가장 주목할 만한 강점으로 꼽고, 이것이 AI 사업의 신경망 정확도 향상에 기여한다고 설명했다."
+  },
+  {
+   "en": "The report says the decline in 2024 profitability calls for near-term improvement, and notes that the selling and administrative expense ratio rose from 20.1% to 25.5%.",
+   "ko": "보고서는 2024년 수익성 하락이 단기적인 개선 필요성을 시사한다고 밝혔고, 판관비율이 20.1%에서 25.5%로 상승했다고 설명했다."
+  },
+  {
+   "en": "The report notes that 3Q25 standalone revenue rose 58.9% to KRW 5.0bn, but the standalone operating loss of KRW 1.1bn improved only slightly.",
+   "ko": "보고서는 2025년 3분기 단독 매출이 58.9% 증가한 50억원이었으나, 영업손실 11억원은 소폭 개선에 그쳤다고 설명했다."
+  },
+  {
+   "en": "The report expects the domestic machine learning and computer vision market to grow from KRW 0.93tn in 2019 to KRW 6.88tn in 2025, at a 39.5% annual rate. This is the report's forecast, not a reported figure.",
+   "ko": "보고서는 국내 머신러닝 및 컴퓨터 비전 시장이 2019년 0.93조원에서 2025년 6.88조원으로 연평균 39.5% 성장할 것으로 전망했다. 이는 보고서의 전망치이다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Operating losses widened in 2025. The report shows a cumulative operating loss of KRW 2.7bn for 3Q25 and a standalone 3Q operating loss of KRW 1.1bn.",
+   "ko": "2025년 영업적자가 확대되었다. 보고서에 따르면 2025년 3분기 누적 영업손실은 27억원, 3분기 단독 영업손실은 11억원이다."
+  },
+  {
+   "en": "The report says that changing display form factors require continued technology development.",
+   "ko": "보고서는 디스플레이 폼팩터 변화에 따라 지속적인 기술개발이 필요하다고 밝혔다."
+  },
+  {
+   "en": "The report says customers' initial uncertainty about AI inspection machines is a challenge the company must overcome.",
+   "ko": "보고서는 AI 검사기에 대한 고객의 초기 불확신을 극복해야 할 과제로 꼽았다."
+  }
+ ],
+ "governance": {
+  "en": "Founder Jung Han-seop is the largest shareholder with 4,819,346 shares, or 64.77%, and has been CEO since January 2010. The second-largest shareholder, registered director Kim Bo-cheol, holds 123,528 shares, or 1.66%. Including related parties, the total stake is 66.65%. Per the FnGuide data in the report, dividends per share were zero from 2020 to 2023 and KRW 600 for 2024, with a dividend yield of 8.6% for 2024.",
+  "ko": "최대주주 정한섭은 4,819,346주, 64.77%를 보유하고 있으며 2010년 1월부터 대표이사를 맡고 있다. 2대 주주는 등기임원 김보철로 123,528주, 1.66%를 보유하고 있다. 특수관계인 전체 지분율은 66.65%이다. FnGuide 자료에 따르면 주당배당금은 2020년부터 2023년까지 0원이었고 2024년에는 600원이었으며, 2024년 배당수익률은 8.6%로 나타났다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "88617",
+  "date": "2025-12-05",
+  "title": "[AI] 비전 검사 기술 기반 제조업 자동화 솔루션 전문기업",
+  "page": "https://m.stock.naver.com/research/company/88617"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,98 @@
+{
+ "tagline": {
+  "en": "Maker of UPS, rectifiers, mold transformers and defense power supplies, based in Seoul with a Gyeonggi plant",
+  "ko": "UPS, 정류기, 몰드변압기, 방산 전원공급기를 생산하는 서울 본사 전원장치 제조사"
+ },
+ "overview": {
+  "en": [
+   "EHWA Technologies runs its headquarters in Seoul and a production plant in Gwangju, Gyeonggi. It makes power supply and power conversion equipment, including UPS units, mold transformers, rectifiers and frequency converters. It also manufactures power supplies for weapon systems in the defense sector. A subsidiary, E-Space Invtec, invests in securities.",
+   "The company earns revenue by manufacturing and selling these products. Separate-basis revenue for the 61st term (FY2025) was KRW 60.096bn. Rectifiers were the largest product line at 40.7% of that revenue, according to the business overview summary. Domestic sales were KRW 39.446bn and export sales were KRW 20.65bn. In the sales table, all export sales in the 61st term were recorded under rectifiers.",
+   "Products are sold directly from the manufacturer to end users, or through installation contractors. The company runs sales teams for private and public customers, defense, and maintenance. Its stated sales focus covers public institutions, IT and telecom, semiconductors, overseas markets and defense."
+  ],
+  "ko": [
+   "이화전기공업은 서울사무소를 본사로 두고 경기도 광주에 생산공장을 운영한다. UPS, 몰드변압기, 정류기, 주파수변환기 등 전원공급 및 전력변환장치를 생산해 판매하며, 방위산업용 무기체계 전원공급기도 제조한다. 종속회사 이스페이스인베스텍을 통해 유가증권 투자 사업도 영위한다.",
+   "회사는 해당 제품을 제조해 판매하여 매출을 올린다. 제61기 별도 기준 매출액은 60.096bn원, 즉 601억원이다. 사업의 개요 요약에 따르면 정류기가 매출의 40.7%로 가장 큰 비중을 차지한다. 내수 매출은 394.46억원, 수출 매출은 206.5억원이며, 매출표상 제61기 수출은 모두 정류기 품목에서 발생했다.",
+   "제품은 생산자가 최종 소비자에게 직접 공급하거나 납품 공사업체를 거쳐 공급한다. 민간 및 공공, 방산, 유지보수를 담당하는 영업조직을 두고 있다. 중점 영업 대상으로는 정부투자기관, 정보통신업, 반도체 관련업, 해외 및 방산 시장을 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 separate revenue (percentages as given in the business overview summary)",
+   "ko": "2025년 당기말 별도 매출 (사업의 개요 요약 기준 비중)"
+  },
+  "items": [
+   {
+    "en": "Rectifiers",
+    "ko": "정류기",
+    "pct": 40.7
+   },
+   {
+    "en": "UPS",
+    "ko": "무정전 전원장치(UPS)",
+    "pct": 7.5
+   },
+   {
+    "en": "Mold transformers",
+    "ko": "몰드변압기",
+    "pct": 10.5
+   },
+   {
+    "en": "Frequency converters",
+    "ko": "주파수변환기",
+    "pct": 16.0
+   },
+   {
+    "en": "Power supplies",
+    "ko": "전원공급기",
+    "pct": 1.9
+   },
+   {
+    "en": "Other (batteries, converters, auxiliary parts and other electronics)",
+    "ko": "기타 (배터리, 컨버터, 보조부품 외 전자기기 등)",
+    "pct": 23.4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "UPS (uninterruptible power supply): keeps output power stable during mains outages or fluctuations, used for major industrial power, generator backup, online computer power, telecom control, medical and test equipment",
+   "ko": "UPS(무정전 전원장치): 정전이나 전압 변동 중에도 출력 전원을 안정적으로 공급하며, 주요 산업 전원, 발전기 대체, 온라인 컴퓨터 전원, 통신제어설비, 의료기기, 검사시험설비에 쓰인다"
+  },
+  {
+   "en": "Industrial and communication rectifiers: supply DC power to large-capacity and telecom facilities, used in subway, industrial plants, dust collection, electroplating and water treatment",
+   "ko": "산업용 및 통신용 정류기: 대용량 설비와 통신시설에 직류 전원을 공급하며, 지하철, 산업설비, 집진장치, 전기분해 도금, 수처리에 쓰인다"
+  },
+  {
+   "en": "Mold transformers: convert AC voltage up or down using electromagnetic induction, used for subway power, industrial transmission and distribution, and high-rise building power",
+   "ko": "몰드변압기: 전자기 유도를 이용해 교류 전압을 높이거나 낮추며, 지하철 전력, 산업 송배전, 고층빌딩 전력에 쓰인다"
+  },
+  {
+   "en": "Frequency converters: convert commercial-frequency AC power into AC power at a chosen frequency, used in the defense sector",
+   "ko": "주파수변환기: 상용 주파수의 교류 전력을 원하는 주파수의 교류 전력으로 바꾸며, 방산 분야에 쓰인다"
+  },
+  {
+   "en": "Power supplies: convert electrical energy into the DC voltage needed by electronic components, used in the defense sector",
+   "ko": "전원공급기: 공급된 전기에너지를 전자소자에 필요한 전압의 직류 에너지로 바꾸며, 방산 분야에 쓰인다"
+  },
+  {
+   "en": "Other products: batteries, converters, auxiliary parts and other electronic equipment",
+   "ko": "기타 제품: 배터리, 컨버터, 보조부품 등 전자기기"
+  }
+ ],
+ "customers": {
+  "en": "The source names these end uses: subway and rail power, industrial plants, dust collection, electroplating and water treatment (rectifiers); major industrial power, generator backup, online computers, telecom control, medical and test equipment (UPS); subway power, industrial transmission and distribution, high-rise buildings (mold transformers); and the defense sector (frequency converters and power supplies). Stated sales targets are public institutions, IT and telecom, semiconductor-related industries, overseas markets and defense.",
+  "ko": "자료에 기재된 용도는 다음과 같다. 정류기는 지하철, 산업설비, 집진장치, 전기분해 도금, 수처리에 쓰이고, UPS는 주요 산업 전원, 발전기 대체, 온라인 컴퓨터, 통신제어설비, 의료기기, 검사시험설비에 쓰인다. 몰드변압기는 지하철 전력, 산업 송배전, 고층빌딩 전력에 쓰이고, 주파수변환기와 전원공급기는 방산 분야에 쓰인다. 중점 영업 대상은 정부투자기관, 정보통신업, 반도체 관련업, 해외 및 방산 시장이다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260331004427",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

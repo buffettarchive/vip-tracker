@@ -1,0 +1,126 @@
+{
+ "tagline": {
+  "en": "AI video analytics for traffic and public safety systems sold to public agencies",
+  "ko": "공공기관에 공급하는 AI 영상분석 교통 및 공공안전 솔루션 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Songwoo Infotech (0203K0) analyzes camera video with AI for traffic signal control and monitoring, and sells ITS and public safety solutions, mainly to public agencies. Its own video analysis software is installed on hardware such as NPU boards and cameras and supplied as a package. The company was founded in August 2010, and according to the report it listed on KONEX in July 2026.",
+   "Revenue comes from products and maintenance services. In FY2025, products made up KRW 8.3bn (84.6%) of KRW 9.8bn revenue, and maintenance services made up KRW 1.5bn (15.4%). Video surveillance devices for safety (S-safety) contributed KRW 4.7bn, traffic control systems and license plate readers (S-traffic) KRW 2.9bn, and other hardware such as total poles and control cabinets KRW 0.7bn. FY2025 operating profit was KRW 1.2bn, an operating margin of 12.1%. Revenue fell from KRW 15.5bn in FY2023 to KRW 9.8bn in FY2025, and the report attributes the FY2024 drop to fewer SI projects based on third-party products. Over the same period the gross margin rose from 28.5% in FY2021 to 42.8% in FY2025 as the company shifted toward its own solutions.",
+   "Its position in public procurement rests on certifications. Three products (traffic control system, video surveillance device and license plate reader) are designated Public Procurement Service excellent products, which allow public buyers to contract without competitive bidding. Backlog was about KRW 15.0bn at end-October 2026, compared with KRW 4.0bn at end-2025, roughly 3.7 times higher. At end-2025 the company also acquired 100% of 명송테크 and 성진이엔씨 and consolidated them as subsidiaries."
+  ],
+  "ko": [
+   "송우인포텍은 카메라 영상을 AI로 분석해 교통신호 제어와 관제에 활용하는 지능형 교통체계(ITS)와 공공안전 솔루션 기업이다. 자체 영상분석 소프트웨어를 NPU 보드와 카메라 등 하드웨어에 탑재해 일괄 공급하며, 주로 공공기관에 판매한다. 2010년 8월에 설립됐고, 보고서에 따르면 2026년 7월 코넥스시장에 상장했다.",
+   "매출은 제품과 유지보수 용역으로 나뉜다. 2025년 매출 98억원 중 제품이 83억원(84.6%), 유지보수 용역이 15억원(15.4%)이다. 영상감시장치(S-안전)가 47억원, 교통관제시스템과 차량번호판독기(S-교통)가 29억원, 종합폴과 제어함체 등 기타 하드웨어가 7억원이다. 2025년 영업이익은 12억원, 영업이익률은 12.1%였다. 매출은 2023년 155억원에서 2025년 98억원으로 줄었으며, 보고서는 2024년 감소의 원인으로 타사 제품 기반 SI성 프로젝트 감소를 꼽았다. 같은 기간 매출총이익률은 자사 솔루션 중심 전환에 따라 2021년 28.5%에서 2025년 42.8%로 높아졌다.",
+   "공공 시장에서의 입지는 조달 자격에 기반한다. 교통관제시스템, 영상감시장치, 차량번호 판독기 3개 품목이 조달청 우수제품으로 지정돼 있어 공공기관이 경쟁입찰 없이 수의계약으로 구매할 수 있다. 2026년 10월 말 수주잔고는 약 150억원으로 2025년 말 40억원의 약 3.7배다. 2025년 말에는 명송테크와 성진이엔씨의 지분 100%를 인수해 연결 종속회사로 편입했다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Video surveillance devices (S-safety): AI video devices that detect abnormal behavior such as falls, loitering and intrusion, plus fire, smoke and crowd gathering, used in control centers, disaster monitoring and construction site safety.",
+   "ko": "영상감시장치(S-안전): 쓰러짐, 배회, 침입 등 이상행동과 화재, 연기, 인파 밀집을 감지해 관제요원에게 알리는 AI 영상감시 장치로, 지자체 통합관제센터, 재난 감시, 건설현장 안전관리에 쓰인다."
+  },
+  {
+   "en": "Traffic control systems (S-traffic): AI video-based adaptive signal control for intersections, including smart crosswalks and warnings to pedestrians from right-turning vehicles.",
+   "ko": "교통관제시스템(S-교통): 교차로의 차량과 보행자를 영상으로 검지해 신호를 조절하는 AI 감응신호 시스템으로, 스마트 횡단보도와 우회전 보행자 경고 기능을 포함한다."
+  },
+  {
+   "en": "License plate readers (S-traffic): plate recognition used for in-area and out-of-area vehicle classification, traffic volume and movement analysis, parking, security and section speed management.",
+   "ko": "차량번호판독기(S-교통): 번호판을 인식해 관내외 차량 구분, 교통량과 이동 패턴 분석, 주차, 방범, 구간속도 관리에 쓰인다."
+  },
+  {
+   "en": "Other hardware: total poles, control cabinets and security cameras installed on site.",
+   "ko": "기타 하드웨어: 현장에 설치하는 종합폴, 제어함체, 보안카메라 등이다."
+  },
+  {
+   "en": "Maintenance services: annual maintenance contracts for control centers and systems the company has built, which the report describes as recurring revenue.",
+   "ko": "유지보수 용역: 송우인포텍이 구축한 시스템과 지자체 관제센터를 대상으로 연 단위 유지보수 계약을 맺어 제공하는 용역이다."
+  }
+ ],
+ "customers": {
+  "en": "Public sector buyers. Named clients in the report include the Daejeon Regional Land Management Office (Seosan national road signal project), Korea Land and Housing Corporation (LH, 한국토지주택공사) for the Neulbom A-Eye phase 2 project, National Information Society Agency (한국지능정보사회진흥원) for the Miryang missing-person prediction system, National IT Industry Promotion Agency (정보통신산업진흥원) for an edge AI wildfire monitoring pilot in Sancheong and Hadong, and Busan Saha-gu for a smart crosswalk. The report also refers to maintenance of local government control centers.",
+  "ko": "공공 발주처가 주요 고객이다. 보고서에 언급된 수행처는 대전지방국토관리청(서산 국도 감응신호), 한국토지주택공사(LH, 늘봄 A-Eye 2단계), 한국지능정보사회진흥원(밀양 AI 실종자 예측 시스템), 정보통신산업진흥원(산청과 하동 온디바이스 AI 실증), 부산광역시 사하구(스마트 횡단보도)이다. 지자체 관제센터 유지보수도 주요 매출원이다."
+ },
+ "competition": {
+  "en": "The report gives no market share or rank for the company and names no competitors. It presents public procurement qualifications as the main entry barrier for public projects. The company holds the Public Procurement Service excellent product designation for three items, GS certification grade 1 for its video management solution (TTA), a performance certification for its plate recognition system, direct production confirmation for several products, and K Mark certification for its active control system (KTL).",
+  "ko": "보고서는 송우인포텍의 시장 점유율이나 순위를 제시하지 않으며 경쟁사도 언급하지 않는다. 공공 납품의 진입장벽으로는 조달 인증과 자격이 강조된다. 송우인포텍은 3개 품목의 조달청 우수제품 지정, 영상관리솔루션 GS 인증 1등급(TTA), 차량번호 자동인식 성능인증, 직접생산확인, K마크 인증(KTL)을 보유하고 있다."
+ },
+ "milestones": [
+  {
+   "year": "2010",
+   "en": "Founded in August 2010 and registered as an IT construction and software business in October 2010.",
+   "ko": "2010년 8월 설립되고 10월에 정보통신공사업과 SW사업자로 등록했다."
+  },
+  {
+   "year": "2016",
+   "en": "Began developing its own video analysis algorithm products, including a deep learning based automatic plate recognition system.",
+   "ko": "자체 영상분석 알고리즘 기반 제품 개발을 시작하고, 딥러닝 기반 차량번호 자동인식 시스템을 개발했다."
+  },
+  {
+   "year": "2018",
+   "en": "The license plate recognition product was designated a Public Procurement Service excellent product in April 2018.",
+   "ko": "2018년 4월 차량번호 자동인식 제품이 조달청 우수제품으로 지정됐다."
+  },
+  {
+   "year": "2023",
+   "en": "Traffic control system, video surveillance device and license plate reader were designated excellent products together in July 2023.",
+   "ko": "2023년 7월 교통관제시스템, 영상감시장치, 차량번호 판독기 3개 품목이 조달청 우수제품으로 지정됐다."
+  },
+  {
+   "year": "2025",
+   "en": "Completed the Seosan national road signal project in October 2025, and acquired 100% of 명송테크 and 성진이엔씨 in December 2025.",
+   "ko": "2025년 10월 서산 국도 감응신호 구축을 완료하고, 12월 명송테크와 성진이엔씨 지분 100%를 인수했다."
+  },
+  {
+   "year": "2026",
+   "en": "Stock split in May (10,000 won to 100 won par), KONEX listing in July, and the LH Neulbom A-Eye phase 2 contract in August 2026.",
+   "ko": "2026년 5월 액면분할(1만원에서 100원), 7월 코넥스 상장, 8월 LH 늘봄 A-Eye 2단계 수주가 있었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 14.9bn (+52.2% YoY) and operating profit of KRW 2.5bn (+108.1% YoY).",
+   "ko": "보고서는 2026년 매출액 14.9bn원(전년 대비 52.2% 증가), 영업이익 2.5bn원(전년 대비 108.1% 증가)을 전망한다."
+  },
+  {
+   "en": "The report expects the video surveillance safety line to rise to KRW 7.8bn in 2026 from KRW 4.7bn in 2025, and cites 477 CCTV per control officer as a reason for demand for AI-based selective monitoring.",
+   "ko": "보고서는 영상감시장치(S-안전) 매출이 2025년 4.7bn원에서 2026년 7.8bn원으로 늘어날 것으로 전망하며, 관제요원 1인당 관제 CCTV가 477대에 달해 AI 선별관제 수요가 커진다고 본다."
+  },
+  {
+   "en": "The report names commercialization of a VLM-based next-generation control solution and a planned KOSDAQ transfer listing in 2H 2027 as the main points to watch.",
+   "ko": "보고서는 VLM 기반 차세대 관제 솔루션 상용화와 2027년 하반기 코스닥 이전상장 추진을 주요 관전 포인트로 꼽는다."
+  },
+  {
+   "en": "The report expects earnings stability to improve as the installed base grows, since annual maintenance contracts recur.",
+   "ko": "보고서는 연 단위로 반복되는 유지보수 매출 특성상 설치 기반이 늘수록 실적 안정성도 높아질 것으로 기대한다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Trading on KONEX is practically absent, because the report says there is almost no free float available for trading.",
+   "ko": "보고서에 따르면 유통 물량이 거의 없어 코넥스시장에서 거래가 사실상 이뤄지지 않고 있다."
+  },
+  {
+   "en": "Demand depends on public budgets. The report says project volume varies with the budget size of the buyer, and that sales of related companies tend to concentrate in the second half of the year.",
+   "ko": "수요는 공공 예산에 좌우된다. 보고서는 발주처의 예산 규모에 따라 사업 물량이 달라지며, 관련 기업의 매출이 하반기에 몰리는 경향이 있다고 설명한다."
+  },
+  {
+   "en": "The VLM-based solution is still at the PoC (proof of concept) stage, while the products currently on sale are based on CNN analysis.",
+   "ko": "VLM 기반 솔루션은 아직 PoC(개념 검증) 단계이며, 현재 판매 중인 제품은 CNN 기반이다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is CEO Seo Young-jin, who held 20,764 common shares (69.21%) at end-2025, before the May 2026 stock split. The report lists his spouse Ha Jung-mi (26.61%) and two children (2.09% each) as related parties, and shows the largest shareholder and related parties totaling 100%. After the July 2026 KONEX listing, the report says the 69.2% largest shareholder and 30.8% related party holdings were maintained. The report shows no treasury shares.",
+  "ko": "최대주주는 서영진 대표이사로, 2025년 말 보통주 20,764주(69.21%)를 보유했다. 보고서는 배우자 하정미(26.61%)와 자녀 2인(각 2.09%)을 특수관계인으로 제시하며, 최대주주 및 특수관계인 지분율 합계를 100%로 표시했다. 2026년 7월 코넥스 상장 이후에도 최대주주 69.2%, 특수관계인 30.8%의 지분 구성이 유지된다고 밝혔다. 보고서상 자기주식은 없다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "98682",
+  "date": "2026-12-09",
+  "title": "지방재정 회복과 AI 관제 전환의 수혜",
+  "page": "https://m.stock.naver.com/research/company/98682"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

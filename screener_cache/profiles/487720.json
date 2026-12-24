@@ -1,0 +1,46 @@
+{
+ "tagline": {
+  "en": "Korean SPAC whose only purpose is to list on KOSDAQ and then merge with a private company",
+  "ko": "코스닥 상장 후 비상장 기업과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Kiwoom No.10 Special Purpose Acquisition Company (키움제10호스팩) is a special purpose acquisition company, or SPAC. Under the Capital Markets Act, its sole business purpose is to list its shares on the KOSDAQ market and then merge with another company. The filing states that it conducts no other business.",
+   "The source does not describe any revenue-generating operations. The company's economic path runs through the merger. Shareholders of the target company receive the company's common shares in exchange for their shares, at a merger value calculated under the applicable rules, and fractional shares are paid in cash. The merger must be completed within 36 months after the payment date of the first public offering shares. If the target is an unlisted company and the merger is absorption-type, the surviving company is the unlisted 키움제10호기업인수목적㈜ and the target is dissolved. In a listing-type merger with an unlisted target, the target survives and the SPAC is dissolved.",
+   "As of the report date, the company was not conducting negotiations to select a merger target, and no target had been named. The source says the company plans to look broadly at sound small and mid-sized unlisted companies. The articles name priority industries for the search: electronics and telecom, software and services, automotive, materials, bio and healthcare, energy, and other sectors judged to have future growth drivers."
+  ],
+  "ko": [
+   "키움제10호스팩은 자본시장법에 따라 주권을 코스닥시장에 상장한 뒤 다른 회사와 합병하는 것을 유일한 사업목적으로 하는 기업인수목적회사(SPAC)이다. 사업보고서에는 이 밖에 별도의 사업을 영위하지 않는다고 기재되어 있다.",
+   "사업보고서에는 매출이 발생하는 영업활동에 대한 설명이 없다. 수익 구조는 합병 과정과 연결되어 있다. 합병대상 법인의 주주는 법규에서 정한 합병가액과 합병비율에 따라 보유 주식을 회사의 보통주와 교환하게 되며, 단주는 현금으로 지급될 예정이다. 합병은 최초 모집 주권의 주금납입일부터 36개월 이내에 완료해야 한다. 비상장 법인과 흡수합병하는 경우 존속회사는 사업보고서 제출일 현재 비상장법인인 키움제10호기업인수목적㈜이며 합병대상 법인은 해산한다. 합병상장 방식으로 합병하는 경우에는 합병대상 법인이 존속하고 회사는 해산한다.",
+   "사업보고서 제출일 현재 합병대상 회사를 선정하기 위한 협의는 진행되지 않고 있으며, 특정 합병대상도 정해지지 않았다. 회사는 공모 이후 우량 중소 비상장기업을 폭넓게 탐색할 계획이다. 정관은 중점 탐색 산업군으로 전자/통신, 소프트웨어/서비스, 자동차, 소재, 바이오/의료, 에너지 및 미래 성장 동력을 갖추었다고 판단되는 기타 산업을 규정하고 있다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The company must complete a merger within 36 months after the payment date of the first public offering shares. If it does not file for preliminary listing review at least 6 months before the deadline, or make the required merger filing, it is designated as a managed stock. If the designation is not cleared within 1 month, the listing is delisted.",
+   "ko": "회사는 최초 모집 주권의 주금납입일부터 36개월 이내에 합병을 완료해야 한다. 존속기한 만료 6개월 이전까지 합병을 위한 상장예비심사를 신청하지 않거나 합병결의에 따른 신고를 하지 않으면 관리종목으로 지정된다. 관리종목 지정 후 1개월 이내에 사유가 해소되지 않으면 상장이 폐지된다."
+  },
+  {
+   "en": "As of the report date, no merger target had been selected and no negotiations were under way, so the company has not yet identified a counterparty for the merger it must complete within the deadline.",
+   "ko": "사업보고서 제출일 현재 합병대상 회사가 선정되지 않았고 협의도 진행되지 않고 있어, 기한 내에 완료해야 하는 합병의 상대방이 아직 정해지지 않았다."
+  },
+  {
+   "en": "The source notes that the SPAC may be allowed to set the merger value through negotiation with an unlisted target, rather than the standard valuation formula. The source also states that the SPAC is subject to restrictions on merging with certain persons linked to the pre-IPO shareholders, directors and officers, and their relatives.",
+   "ko": "사업보고서에 따르면 비상장 합병대상 법인과의 합병에서는 표준 가치산정 방식 대신 당사자 간 협의로 합병가액을 정할 가능성이 있다. 또한 공모 전 주주 등, 임직원 및 그 배우자와 직계존비속 등 일정한 자와는 합병할 수 없도록 제한되어 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311003154",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

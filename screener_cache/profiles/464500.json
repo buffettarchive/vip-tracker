@@ -1,0 +1,139 @@
+{
+ "tagline": {
+  "en": "Fabless chip designer selling smart power amplifier ICs, adding GaN and SiC driver ICs",
+  "ko": "스마트파워앰프 IC를 판매하는 팹리스 기업으로 GaN과 SiC 구동 IC 사업을 추가하고 있다"
+ },
+ "overview": {
+  "en": [
+   "Iron Device is a fabless company that designs mixed-signal SoC chips, which combine analog, digital and power circuits on one chip. Wafer production is outsourced to foundries, and assembly, test and packaging are outsourced to subcontractors.",
+   "Most revenue comes from smart power amplifier (Smart PA) chips that drive speakers in smartphones and tablets. Samsung Electronics is the main customer, with supply covering the Galaxy A series and tablets. Revenue rose from KRW 5.4bn in 2022 to KRW 10.1bn in 2025, a compound annual growth rate of 23.0%, and the operating loss was KRW 5.6bn in 2025.",
+   "The new business is power ICs for compound power semiconductors (SiC and GaN). The company completed first mass production shipments of the SMA6533 GaN gate driver in 2026, and according to the source, current revenue comes effectively entirely from Smart PA. Power IC shipments are at an early stage, and the data center business is still in customer promotion."
+  ],
+  "ko": [
+   "아이언디바이스는 아날로그, 디지털, 전력 회로를 한 칩에 담은 혼성신호 SoC를 설계하는 팹리스 기업이다. 웨이퍼 생산은 파운드리에 맡기고, 조립과 테스트와 패키징은 외주 업체가 담당한다.",
+   "매출의 대부분은 스마트폰과 태블릿의 스피커를 구동하는 스마트파워앰프 칩에서 나온다. 주요 고객사는 삼성전자이며 갤럭시 A 시리즈와 태블릿PC에 공급하고 있다. 매출은 2022년 54억원에서 2025년 101억원으로 늘어 연평균 23.0% 증가했으며, 2025년 영업손실은 56억원이었다.",
+   "신규 사업은 SiC와 GaN 화합물 전력반도체를 구동하는 파워IC이다. 2026년 GaN 게이트드라이버 SMA6533의 초도 양산 출하를 완료했으며, 원문에 따르면 현재 매출은 사실상 스마트파워앰프에서 발생하고 있다. 파워IC 출하는 초기 단계이며 데이터센터 분야는 고객사 대상 프로모션 단계에 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q26 cumulative consolidated revenue",
+   "ko": "2026년 3분기 누적 연결 매출액"
+  },
+  "items": [
+   {
+    "en": "Smart power amplifier (Smart PA)",
+    "ko": "스마트파워앰프",
+    "pct": 91.0
+   },
+   {
+    "en": "Government project related revenue",
+    "ko": "정부과제 관련 매출",
+    "pct": 9.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Smart PA SoC: drives smartphone and tablet speakers, integrating DSP, voltage and current sensing, a boost DC-DC converter and a Class-D amplifier on one chip. Envelope tracking adjusts supply voltage to cut unnecessary power use. Used in smartphones, tablets and automobiles.",
+   "ko": "스마트파워앰프 SoC: 스마트폰과 태블릿의 스피커를 구동하며, 디지털 신호처리, 전압과 전류 감지, 승압형 DC-DC 컨버터, Class-D 앰프를 한 칩에 집적한다. 엔벨로프 트래킹 기술로 공급 전압을 조절해 불필요한 전력 소비를 줄인다. 스마트폰, 태블릿, 자동차에 쓰인다."
+  },
+  {
+   "en": "SMA6533 GaN gate driver: controls the switching of GaN power devices, with fast switching and miniaturization needs. The source cites data center power supplies and robot motor drives as target uses. First mass production shipments were completed in 2026.",
+   "ko": "SMA6533 GaN 게이트드라이버: GaN 전력소자의 스위칭 동작을 제어한다. 원문은 데이터센터 전원장치와 로봇 모터 구동을 주요 적용처로 제시한다. 2026년 초도 양산 출하를 완료했다."
+  },
+  {
+   "en": "SMA6544 1200V SiC gate driver: development is complete, and the source places it in the 800V to 48V conversion stage of AI data centers.",
+   "ko": "SMA6544 1200V급 SiC 게이트드라이버: 개발을 완료했으며, 원문은 AI 데이터센터의 800V에서 48V로 낮추는 구간에 대응하는 제품으로 설명한다."
+  },
+  {
+   "en": "Power stage: a product that integrates a GaN power device with the company's gate driver, developed by the company.",
+   "ko": "파워 스테이지: GaN 전력소자와 자체 게이트드라이버를 하나의 패키지로 통합한 제품으로, 개발이 완료되었다."
+  }
+ ],
+ "customers": {
+  "en": "Samsung Electronics is the main customer for Smart PA, supplying its mid to low end Galaxy A series smartphones and tablets, with two Smart PA chips per smartphone and four per tablet. For power ICs, the first shipments in 2026 went to a beauty device maker. Data center customers are in promotion, and the source notes that certification may take considerable time. For overseas customers, the company is co-marketing with US GaN power device maker EPC.",
+  "ko": "스마트파워앰프의 주요 고객사는 삼성전자이며, 중저가 스마트폰인 갤럭시 A 시리즈와 태블릿PC에 공급한다. 스마트폰에는 2개, 태블릿PC에는 4개가 탑재된다. 파워IC의 2026년 첫 출하처는 미용기기 업체이며, 데이터센터 고객사는 프로모션 단계에 있다. 해외 고객사 확보를 위해 미국 GaN 전력반도체 업체 EPC와 공동 마케팅을 추진하고 있다."
+ },
+ "competition": {
+  "en": "The source describes the company as the only domestic supplier of smart PA ICs, but it does not give the company's market share. The global smart PA IC market is an oligopoly of Cirrus Logic, Texas Instruments, Goodix and Awinic, according to CIC. In gate driver ICs, Infineon, onsemi, STMicroelectronics and TI are the main players, and Global Market Insights puts the top four share above 41% in 2024.",
+  "ko": "원문은 국내 유일의 스마트파워앰프 IC 공급업체라고 설명하지만 시장점유율 수치는 제시하지 않는다. 글로벌 스마트파워앰프 IC 시장은 시러스로직, 텍사스인스트루먼트, 구딕스, 아위닉이 경쟁하는 과점 구조라고 CIC는 밝혔다. 게이트드라이버 IC는 인피니언, 온세미, ST마이크로일렉트로닉스, TI 중심이며, Global Market Insights에 따르면 2024년 상위 4개사 점유율은 41% 이상이다."
+ },
+ "milestones": [
+  {
+   "year": "2008",
+   "en": "Company founded in May 2008 by CEO Park Ki-tae.",
+   "ko": "2008년 5월 박기태 대표가 회사를 설립했다."
+  },
+  {
+   "year": "2017",
+   "en": "Became a subsidiary of PMIC maker Silicon Mitus, which handled mass production and delivery while the company handled IP development and design.",
+   "ko": "PMIC 업체 실리콘마이터스의 계열사로 편입되었으며, 동사는 IP 개발과 설계를, 실리콘마이터스는 양산과 납품을 맡았다."
+  },
+  {
+   "year": "2021",
+   "en": "Supplied its own product to a smartphone maker (S company) in November 2021.",
+   "ko": "2021년 11월 자체 제품을 S사 스마트폰에 공급했다."
+  },
+  {
+   "year": "2024",
+   "en": "Listed on KOSDAQ through a technology special listing in September 2024.",
+   "ko": "2024년 9월 기술특례상장을 통해 코스닥시장에 상장했다."
+  },
+  {
+   "year": "2025",
+   "en": "Developed a GaN gate driver IC in May 2025.",
+   "ko": "2025년 5월 GaN 게이트드라이버 IC를 개발했다."
+  },
+  {
+   "year": "2026",
+   "en": "Completed first mass production shipments of the SMA6533 GaN gate driver, and cumulative automotive SPA shipments reached 2 million units.",
+   "ko": "SMA6533 GaN 게이트드라이버의 초도 양산 출하를 완료했고, 차량용 스마트파워앰프 누적 출하는 200만개에 도달했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report estimates 2026 revenue of KRW 19.5bn (+92.3% YoY) and an operating loss of KRW 6.0bn, with R&D cost growth widening the loss despite a full-year effect from tablet supply.",
+   "ko": "보고서는 2026년 매출액을 19.5억원이 아닌 195억원으로 약 19.5bn 수준으로 추정하며, 전년 대비 92.3% 증가와 영업손실 60억원을 전망한다. 태블릿PC 공급의 연간 반영에도 연구개발비 증가로 적자가 확대될 것으로 보았다."
+  },
+  {
+   "en": "The report estimates 2027 revenue of KRW 21.3bn (+9.4%) and an operating loss of KRW 5.4bn, an operating margin of -25.6%, and expects fixed cost pressure to ease as revenue grows.",
+   "ko": "보고서는 2027년 매출액을 213억원(+9.4%), 영업손실을 54억원, 영업이익률을 -25.6%로 전망했다. 외형 성장에 따른 고정비 부담 완화가 수익성 개선을 이끌 것으로 보았다."
+  },
+  {
+   "en": "According to the report, quarterly revenue rose from about KRW 3.0bn to about KRW 5.0bn after tablet supply began in 4Q25.",
+   "ko": "보고서에 따르면 2025년 4분기 태블릿PC향 공급 개시 이후 분기 매출은 30억원 내외에서 50억원 내외로 증가했다."
+  },
+  {
+   "en": "The report excludes data center revenue from its 2027 estimates, because customer qualification for data center power ICs is expected to take considerable time.",
+   "ko": "보고서는 데이터센터 전력제어 IC의 고객사 인증에 상당한 시간이 소요될 수 있다는 이유로 데이터센터향 매출을 2027년 추정치에 반영하지 않았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Data center power IC customer evaluation and certification may take considerable time, and the report does not include data center revenue in its 2027 estimates.",
+   "ko": "데이터센터용 전력제어 IC는 고객사 평가와 인증에 상당한 시간이 소요될 수 있으며, 보고서는 데이터센터향 매출을 2027년 추정치에 반영하지 않았다."
+  },
+  {
+   "en": "Growth depends on expanding supply to premium smartphones and new devices, while the global smartphone market is in decline, according to the source.",
+   "ko": "원문에 따르면 글로벌 스마트폰 시장은 역성장 중이며, 성장은 프리미엄 스마트폰과 신규 디바이스로의 공급 확대 여부에 달려 있다."
+  },
+  {
+   "en": "The report expects R&D costs to rise, which would widen operating losses even as revenue grows.",
+   "ko": "보고서는 연구개발비 증가로 매출이 늘어도 영업적자가 확대될 것으로 전망했다."
+  }
+ ],
+ "governance": {
+  "en": "As of end-3Q26, founder and CEO Park Ki-tae is the largest shareholder with 19.1%, and related parties hold 40.0% in total. Silicon Mitus, a PMIC fabless company, is the second largest shareholder with 17.9%. The two have a joint-holding agreement covering 37.0% combined, signed in June 2024 and running to September 2027. Silicon Mitus lock-up expired in September 2026, but the agreement remains in effect. The company has one consolidated subsidiary, Iron Device Europe ApS in Denmark, 100% owned, an R&D entity whose effect on consolidated results the source calls minor.",
+  "ko": "2026년 3분기 말 기준 최대주주는 창업자인 박기태 대표이사로 지분 19.1%를 보유하고 있으며, 특수관계인을 포함한 지분율은 40.0%이다. 2대 주주는 PMIC 팹리스 기업인 실리콘마이터스로 지분 17.9%이다. 두 주주는 합산 37.0% 지분에 대해 2024년 6월 체결, 2027년 9월까지의 공동목적보유확약을 맺고 있으며, 실리콘마이터스의 보호예수는 2026년 9월에 만료되었으나 확약은 유효하다. 연결대상 종속회사는 덴마크의 Iron Device Europe ApS 1개사로 지분 100%를 보유하고 있으며, 원문은 연구개발 중심 법인으로 연결 실적에 미치는 영향이 미미하다고 설명한다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "98902",
+  "date": "2026-12-24",
+  "title": "오디오를 넘어 전력제어 IC로",
+  "page": "https://m.stock.naver.com/research/company/98902"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

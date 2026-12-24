@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "SPAC planning a KOSDAQ listing, then a merger with an unlisted company",
+  "ko": "코스닥 상장 후 비상장법인과 합병을 추진하는 기업인수목적회사"
+ },
+ "overview": {
+  "en": [
+   "Kyobo 18 Special Purpose Acquisition Company was established on 25 March 2025. Its annual business report states that its only business purpose is to list its shares on the KOSDAQ market and then merge with another company. It does not conduct any other business.",
+   "The company's value to investors depends on completing a merger. The report says the merger method is limited to a pure merger, so simplified and small-scale mergers and new-company mergers are not permitted. A merger with an unlisted company may be structured with either company surviving, subject to listing rules. The target's merger value or total assets must be at least 80% of the deposited funds. Target shareholders would receive the company's common shares at a merger ratio. The report does not disclose any revenue, profit or other operating results.",
+   "The articles of incorporation list 13 industry groups for the merger search, including renewable energy, biopharma and medical devices, games and mobile, advanced materials and nano convergence, and software and services. The report states that no specific target industry has been set and no merger target or schedule has been confirmed. The report gives no market share or ranking for the company."
+  ],
+  "ko": [
+   "교보18호스팩은 2025년 3월 25일 설립되었다. 연간 사업보고서에 따르면 유일한 사업목적은 코스닥시장에 주권을 상장한 후 다른 회사와 합병하는 것이며, 그 외 별도의 사업은 하지 않았다.",
+   "당사의 가치는 합병 완료 여부에 따라 결정되는 구조가 아닌 합병 추진 단계에 있다. 보고서는 합병 방식을 순수 합병으로 한정하고 있으며, 간이합병과 소규모 합병은 할 수 없고 신설합병도 제외된다고 밝혔다. 비상장법인과의 합병은 상장 규정에 따라 당사 또는 합병대상법인 중 하나가 존속하는 방식으로 할 수 있다. 합병대상법인의 합병가액 또는 최근 사업연도말 자산총액은 예치자금의 80% 이상이어야 한다. 합병대상회사 주주는 합병비율에 따라 당사의 보통주를 받게 된다. 보고서에는 매출, 이익 등 영업 실적이 기재되어 있지 않다.",
+   "정관은 합병을 위한 중점 산업군으로 신재생에너지, 바이오제약 및 의료기기, 게임 및 모바일, 신소재 및 나노융합, 소프트웨어 및 서비스 등 13개 산업군을 제시하고 있다. 보고서는 향후 추진할 합병대상회사의 업종을 특정하지 않았으며, 구체적인 합병대상과 일정도 확정되지 않았다고 밝혔다. 보고서에는 당사의 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2025",
+   "en": "Established on 25 March 2025 as a special purpose acquisition company.",
+   "ko": "2025년 3월 25일 기업인수목적회사로 설립되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If no merger is completed within 36 months of the payment date for shares in the first public offering, the company will dissolve and return deposited funds to investors.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 해산하여 예치자금 등을 투자자에게 지급할 예정이다."
+  },
+  {
+   "en": "Dissolution also applies if the shares are not listed within 90 days of the payment date, or if they are delisted before a merger is completed.",
+   "ko": "주금납입일로부터 90일 이내 상장되지 않거나 합병등기 완료 전에 상장폐지되는 경우에도 해산 사유이다."
+  },
+  {
+   "en": "As of the report, no specific merger target or schedule has been confirmed, and the target industry has not been specified.",
+   "ko": "현재 구체적인 합병대상과 일정은 확정되지 않았으며, 향후 추진할 합병대상의 업종도 특정되지 않은 상태이다."
+  }
+ ],
+ "governance": {
+  "en": "Founding shareholders waived the right to receive residual assets from deposited funds for shares issued before the first public offering, including shares converted from convertible bonds issued before that offering. Convertible bond subscribers must request conversion before any residual asset distribution upon dissolution. Pre-IPO shareholders and their affiliates are excluded from being merger targets.",
+  "ko": "발기주주들은 최초 주권 모집 이전에 발행된 주식 및 해당 전환사채에서 전환된 주식에 대해 예치자금 등으로부터 잔여재산 분배를 받을 권리를 포기했다. 전환사채 인수인들은 해산 시 잔여재산 분배 전에 반드시 전환 청구를 해야 한다. 공모 전 주주등은 합병대상에서 제외된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260304000232",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,148 @@
+{
+ "tagline": {
+  "en": "E-commerce platforms, DevOps services and AI marketing software for Korean brands and retailers",
+  "ko": "국내 기업을 위한 이커머스 플랫폼 구축, 데브옵스 서비스, AI 마케팅 솔루션 공급"
+ },
+ "overview": {
+  "en": [
+   "Platier was founded in February 2005 and listed on KOSDAQ in August 2021. It builds e-commerce platforms for large corporates, mid-sized and small brands and manufacturers, and D2C operators, offered on-premise or as SaaS. It also provides DevOps platform services on cloud environments and sells the AI marketing solution groobee and the D2C e-commerce solution X2BEE. Maintenance licenses support operations after a platform is built.",
+   "Most revenue comes from IT services. In 1Q24, total revenue was KRW 7.8bn: system construction and consulting accounted for 51.9%, system operation and support for 23.4%, solution licenses for groobee and X2BEE for 12.8%, and toolchain licenses for 11.9%. The company is working to grow solution license sales, but the report notes that IT services are still the only field with a meaningful revenue share.",
+   "The source says Platier has held a leading position in Korean e-commerce for about 19 years, citing platform builds for Hyundai Motor, Korea Tire and about 170 online and offline retailers. The report forecasts 2024 revenue of KRW 27.0bn, down 19.0% YoY, and an operating loss of KRW 2.7bn."
+  ],
+  "ko": [
+   "플래티어는 2005년 2월에 설립되어 2021년 8월 코스닥에 상장했다. 대기업, 중소형 브랜드와 제조사, D2C 운영사를 대상으로 이커머스 플랫폼을 구축하며, 온프레미스와 SaaS 방식으로 제공한다. 클라우드 환경의 데브옵스 플랫폼 서비스도 제공하고, AI 마케팅 솔루션 그루비와 D2C 이커머스 솔루션 엑스투비를 공급한다. 플랫폼 구축 이후에는 MA 라이선스 솔루션으로 운영과 관리를 지원한다.",
+   "매출은 주로 IT서비스에서 발생한다. 2024년 1분기 총 매출 78억원 가운데 시스템 구축 및 컨설팅이 51.9%, 시스템 운영 및 지원이 23.4%, 그루비와 엑스투비의 솔루션 라이선스가 12.8%, 툴체인 라이선스가 11.9%를 차지했다. 회사는 솔루션 라이선스 매출을 늘리기 위해 노력 중이나, 보고서는 아직까지 매출 비중에서 의미 있는 분야가 IT서비스라고 분석했다.",
+   "보고서는 플래티어가 약 19년간 국내 이커머스 산업에서 선도적 위치를 점하고 있다고 설명했다. 그 근거로 현대자동차, 한국타이어 등 대기업 제조사의 전자상거래 플랫폼과 170여 개 온오프라인 유통업체의 전자상거래 사이트 구축 경험을 들었다. 보고서는 2024년 매출을 270억원, 영업손실을 27억원으로 전망했으며, 매출은 전년 대비 19.0% 감소할 것으로 예상했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1Q24 revenue (KRW 7.8bn total)",
+   "ko": "2024년 1분기 매출 (총 78억원)"
+  },
+  "items": [
+   {
+    "en": "System construction and consulting (IT services)",
+    "ko": "시스템 구축 및 컨설팅 (IT서비스)",
+    "pct": 51.9
+   },
+   {
+    "en": "System operation and support (IT services)",
+    "ko": "시스템 운영 및 지원 (IT서비스)",
+    "pct": 23.4
+   },
+   {
+    "en": "Solution licenses (groobee, X2BEE)",
+    "ko": "솔루션 라이선스 (그루비, 엑스투비)",
+    "pct": 12.8
+   },
+   {
+    "en": "Toolchain licenses",
+    "ko": "툴체인 라이선스",
+    "pct": 11.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "X2BEE: D2C e-commerce solution for mid-sized and large brands and manufacturers to build their own online malls, with customer data tools, AI marketing, API and MSA-based integration with external systems, and headless commerce architecture",
+   "ko": "엑스투비: 중대형 브랜드와 제조사가 자사몰을 구축하도록 돕는 D2C 이커머스 솔루션으로, 고객 데이터 활용, AI 마케팅, API 및 MSA 기반 외부 시스템 연동, 헤드리스 커머스 구조를 갖춘다"
+  },
+  {
+   "en": "groobee: SaaS-based AI personalization marketing solution offering real-time visitor segmentation, AI product recommendations, RFM purchase-probability segment targeting, and app push and in-app messaging, billed by number of users and period",
+   "ko": "그루비: 실시간 고객 분류, AI 상품 추천, RFM 구매확률 기반 세그먼트 타겟팅, 앱푸시 및 인앱메시지 기능을 제공하는 SaaS 기반 AI 개인화 마케팅 솔루션이며, 사용 고객 수와 기간에 따라 과금한다"
+  },
+  {
+   "en": "DevOps platform: integrated DevOps services covering plan, code, build, test, release, deploy, operate and monitor stages, deployed on Microsoft Azure, AWS or Google Cloud, with tools from partners such as Atlassian",
+   "ko": "데브옵스 플랫폼: 계획, 코드, 빌드, 테스트, 배포, 운영, 모니터링 전 과정을 아우르는 통합 서비스로, Microsoft Azure, AWS, Google Cloud 기반 환경에 구축하며 Atlassian 등의 도구를 지원한다"
+  },
+  {
+   "en": "E-commerce platform build and consulting: on-premise or SaaS e-commerce platforms, with MA maintenance licenses for ongoing operations and management",
+   "ko": "이커머스 플랫폼 구축 및 컨설팅: 온프레미스 또는 SaaS 방식의 이커머스 플랫폼이며, MA 라이선스로 구축 후 운영과 관리를 지원한다"
+  },
+  {
+   "en": "Toolchain licenses: product sales categorized as a product segment in the report",
+   "ko": "툴체인 라이선스: 보고서에서 상품 부문으로 분류된 판매 사업이다"
+  }
+ ],
+ "customers": {
+  "en": "Large corporates including Lotte, Shinsegae and Hyundai Motor, and manufacturers such as Korea Tire, for which the company built e-commerce platforms. Mid-sized and small brands, manufacturers and D2C operators are also targeted. groobee is used by various e-commerce firms from shopping malls to brand-owned malls. The company also signed a contract with the Korea Tourism Organization for a data-based digital marketing project using groobee.",
+  "ko": "롯데, 신세계, 현대자동차 등 대기업과 한국타이어 등 제조사에 이커머스 플랫폼을 공급했다. 중소형 브랜드, 제조사, D2C 운영사도 주요 대상이다. 그루비는 쇼핑몰부터 브랜드 자사몰까지 다양한 이커머스 기업에서 활용된다. 회사는 그루비 기반으로 한국관광공사와 데이터 기반 디지털 마케팅 사업 계약을 맺었다."
+ },
+ "competition": {
+  "en": "The source does not give a market share or rank for Platier and does not name its direct competitors. It describes the company as holding a leading position in Korean e-commerce, based on about 19 years of experience and e-commerce site builds for about 170 online and offline retailers. Separately, the report names Chinese platforms AliExpress and Temu as competitors of domestic e-commerce companies, not as named competitors of Platier.",
+  "ko": "보고서는 플래티어의 시장 점유율이나 순위를 제시하지 않았고, 직접 경쟁사도 이름을 들지 않았다. 대신 약 19년의 경험과 170여 개 온오프라인 유통업체의 사이트 구축 실적을 근거로 국내 이커머스 산업에서 선도적 위치를 점하고 있다고 설명했다. 별도로 알리익스프레스와 테무 등 중국 이커머스 기업이 국내 이커머스 업체와 직접 경쟁 구도를 형성하고 있다고 언급했으며, 이는 플래티어의 경쟁사로 제시된 것이 아니다."
+ },
+ "milestones": [
+  {
+   "year": "2005",
+   "en": "Founded in February 2005.",
+   "ko": "2005년 2월에 설립되었다."
+  },
+  {
+   "year": "2019",
+   "en": "Decided to merge with Moosoft, a DevOps and collaboration platform company, to strengthen its DevOps capabilities.",
+   "ko": "DevOps 및 협업 플랫폼 기업 모우소프트와 합병하기로 결정하여 DevOps 역량을 강화했다."
+  },
+  {
+   "year": "2020",
+   "en": "Selected KB Securities as lead underwriter for its IPO.",
+   "ko": "상장 주관사로 KB증권을 선정했다."
+  },
+  {
+   "year": "2021",
+   "en": "Listed on KOSDAQ in August. The IPO price of KRW 11,000 was set above the top of the indicative range, with an institutional demand forecast of 1,631 to 1.",
+   "ko": "8월 코스닥에 상장했다. 공모가 11,000원은 희망 범위 상단을 넘었으며, 기관 수요예측 경쟁률은 1,631대 1을 기록했다."
+  },
+  {
+   "year": "2024",
+   "en": "Selected as a 2024 cloud service voucher supplier based on groobee.",
+   "ko": "그루비 기반으로 2024년 클라우드 서비스 바우처 공급기업으로 선정되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report describes the 2024 earnings outlook as disappointing, forecasting revenue of KRW 27.0bn and an operating loss of KRW 2.7bn.",
+   "ko": "보고서는 2024년 실적 전망이 아쉬운 수준이라고 평가하며, 매출 270억원과 영업손실 27억원을 전망했다."
+  },
+  {
+   "en": "groobee revenue reached KRW 0.6bn in 1Q24, up 37.6% YoY, which the report highlights as a notable growth trend.",
+   "ko": "보고서는 AI 마테크 솔루션 그루비의 성장세가 두드러진다고 짚었으며, 2024년 1분기 그루비 매출은 전년 동기 대비 37.6% 증가한 6억원이었다."
+  },
+  {
+   "en": "The report says 2025 results could improve compared with 2024 if solution orders increase, and that a 2025 turnaround is possible if the contribution from solutions and technology upgrades such as LLM application to X2BEE continue.",
+   "ko": "보고서는 솔루션 수주가 늘어난다면 2025년 실적이 2024년 대비 개선될 것으로 기대했으며, 솔루션 매출 기여도 증가와 X2BEE에 LLM을 적용하는 등의 기술 혁신이 이어지면 2025년 실적 턴어라운드 가능성이 있다고 보았다."
+  },
+  {
+   "en": "As of the report date, the share price returned -18.9% over 1 month, -44.5% over 6 months and -52.9% over 12 months on an absolute basis.",
+   "ko": "보고서 작성 시점 기준 절대주가 수익률은 1개월 -18.9%, 6개월 -44.5%, 12개월 -52.9%였다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report forecasts continued operating losses and lower revenue for 2024, and says a 2025 turnaround depends on solution orders and technology progress.",
+   "ko": "보고서는 2024년 영업손실 지속과 매출 감소를 전망했으며, 2025년 턴어라운드는 솔루션 수주와 기술 진전에 달려 있다고 보았다."
+  },
+  {
+   "en": "Revenue depends mainly on IT services, while solution licenses, which the company is trying to grow, are still a smaller share of revenue.",
+   "ko": "매출은 주로 IT서비스에 의존하며, 회사가 늘리려는 솔루션 라이선스는 아직 매출 비중이 작다."
+  },
+  {
+   "en": "The report says Chinese platforms such as AliExpress and Temu are competing directly with domestic e-commerce companies, which could reduce their sales or competitiveness. It also lists national regulation, the global economy and the speed of new technology adoption as variables for market growth.",
+   "ko": "보고서는 알리익스프레스, 테무 등 중국 이커머스 기업의 경쟁으로 국내 이커머스 업체의 매출이 감소하거나 경쟁력이 약화될 수 있다고 언급했다. 또한 각국의 규제 정책, 글로벌 경제 상황, 신기술 도입 속도를 시장 성장의 변수로 제시했다."
+  }
+ ],
+ "governance": {
+  "en": "As of March 31, 2024, CEO Lee Sang-hoon was the largest shareholder with 2,823,800 shares, or 33.66%. Including related parties, director Jin Byeong-kwon (2.11%) and director Kim Myeong-gu (0.12%), the report puts the combined stake of the largest shareholder and related parties at 35.99%. Apollon Private Equity Investment LP is the only other holder above 5%, with 1,000,000 shares or 11.92%. The employee stock ownership association holds 1.78%. The report shows a dividend yield of 0.0 for 2021 through 2023 and for 2024F.",
+  "ko": "2024년 3월 31일 기준 최대주주인 이상훈 대표이사는 2,823,800주, 33.66%를 보유했다. 특수관계인인 진병권 사내이사(2.11%)와 김명구 사내이사(0.12%)를 포함하면 최대주주 및 특수관계인의 총 지분율은 35.99%이다. 5% 이상 주주는 아폴론사모투자합자회사로 1,000,000주, 11.92%를 보유하고 있다. 우리사주조합의 지분율은 1.78%이다. 배당수익률은 2021년부터 2023년까지와 2024년 전망치 모두 0.0%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "76456",
+  "date": "2024-08-12",
+  "title": "이커머스, 데브옵스, 마테크 솔루션 공급사",
+  "page": "https://m.stock.naver.com/research/company/76456"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "Blank-check SPAC on KOSDAQ, formed in 2024 to merge with a yet-to-be-identified target company",
+  "ko": "2024년 설립된 KOSDAQ 기업인수목적회사로 합병대상 기업과의 합병을 유일한 목적으로 한다"
+ },
+ "overview": {
+  "en": [
+   "EUGENE SPECIAL PURPOSE ACQUISITION 10 COMPANY (유진스팩10호) was established on June 21, 2024. Under the Capital Markets Act, its sole business purpose is to list its shares on the KOSDAQ and then merge with a target company. The report states it runs no other business and describes the company as a listed company as of the filing date.",
+   "The company has no revenue or orders, so it does not earn money from operations. The source states that 100% of the public offering proceeds will be deposited at KB Kookmin Bank. Part of the KRW 2.4bn invested by pre-offering shareholders is planned to cover merger preparation costs, and the source says these costs do not affect the deposited funds. The estimated total cost table sums to KRW 1.0463bn, and the source notes that several advisory contracts have not yet been signed. If the company dissolves, the deposited funds are to be paid to investors in proportion to their shareholdings, according to the articles of incorporation.",
+   "No merger target has been set. The source says the articles do not limit the target by industry or region, but the company is screening targets in sectors it considers to have future growth potential, including electronics and communications, software and services, automotive, materials, bio and medical, energy, apparel and leisure goods, content, and other future growth industries. The source also states that the merger timetable and target will be announced once a target is confirmed."
+  ],
+  "ko": [
+   "유진스팩10호는 2024년 06월 21일에 설립되었다. 자본시장법에 따라 주권을 코스닥시장에 상장한 후 합병대상법인과 합병하는 것을 유일한 사업목적으로 하며, 그 외 별도의 사업은 영위하지 않는다. 사업보고서 제출일 현재 주권상장법인으로 기재되어 있다.",
+   "회사는 매출과 수주가 없어 영업활동으로 수익을 얻지 않는다. 공모금액의 100%를 국민은행에 예치할 예정이며, 최초 공모 전 주주의 투자금 24억원 중 일부를 합병추진 운영비용으로 사용할 계획이다. 운영비용 추정 합계는 10억4,630만원이며, 다수의 외부 용역 계약이 아직 체결되지 않은 상태이다. 해산 시에는 정관에 따라 예치자금 등을 보유 비율에 비례하여 투자자에게 지급할 계획이다.",
+   "합병대상 법인은 아직 정해지지 않았다. 정관상 업종과 지역을 한정하지 않으나, 잠재적 성장성이 있다고 판단되는 전자/통신, 소프트웨어/서비스, 자동차, 소재, 바이오/의료, 에너지, 의류/레저용품, 컨텐츠 등 업종에서 대상을 발굴 중이다. 합병 대상이 확정되면 합병 일정을 공고할 예정이다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Established on June 21, 2024. The company must complete a merger registration within 36 months of the payment date for its first offered shares.",
+   "ko": "2024년 06월 21일에 설립되었다. 최초 모집 주권의 주금납입일로부터 36개월 이내에 합병등기를 완료해야 한다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "No merger target has been determined, and the timing of any merger is not yet set.",
+   "ko": "합병대상 법인과 합병 일정이 아직 확정되지 않았다."
+  },
+  {
+   "en": "If the merger registration is not completed within 36 months, or the shares are delisted before the merger is completed, the company must dissolve and return the deposited funds.",
+   "ko": "36개월 이내에 합병등기를 완료하지 못하거나 합병등기 전에 상장폐지되는 경우 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "If the shares are not listed within 90 days of the payment date for the first offering, the company must also dissolve under its articles.",
+   "ko": "최초 모집 주권의 주금납입일로부터 90일 이내에 상장되지 않는 경우에도 정관에 따라 회사는 해산해야 한다."
+  }
+ ],
+ "governance": {
+  "en": "Under the shareholder agreement, the founder shareholders agreed not to exercise voting rights on the merger approval for their shares, including shares acquired later. They also cannot exercise appraisal rights for those shares. For shares issued before the IPO, the founder shareholders waived residual distribution rights and repayment rights on convertible bonds from the deposited funds. The report does not identify the largest shareholder.",
+  "ko": "주주등간 계약에 따라 발기주주들은 합병승인 안건에 대하여 본인들이 보유한 주식의 의결권을 행사하지 않거나 제한된 방식으로 행사해야 하며, 이후 취득하는 주식에도 같은 제한이 적용된다. 또한 발기주주들은 해당 주식에 대한 주식매수청구권을 행사할 수 없다. 최초 모집 이전에 발행된 주식과 전환사채에 대해서는 예치자금에서 잔여재산 분배권과 상환권을 포기하였다. 사업보고서에는 최대주주가 기재되어 있지 않다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260316000180",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

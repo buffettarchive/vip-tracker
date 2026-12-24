@@ -1,0 +1,153 @@
+{
+ "tagline": {
+  "en": "Mobile ad platforms linking advertisers and media publishers in Korea and overseas",
+  "ko": "광고주와 매체를 연결하는 국내외 모바일 광고 플랫폼 운영사"
+ },
+ "overview": {
+  "en": [
+   "ADforus operates mobile ad platforms that connect advertisers with media owners, meaning the apps and websites that sell ad space. Its platforms are Linkmine and Barista (SSPs for performance ads, with Linkmine targeting Korea and Barista targeting overseas media), Greenpi (a rewarded ad network), Cubemine (a DSP for CPC and CPM ads) and Mplate (a mediation platform for Google network ads under its Google MCM status).",
+   "Revenue comes mainly from ad platform fees, which made up 87.56% of FY2025 revenue of 30,599mn KRW (KRW 30.6bn). The company receives the ad fee from advertisers and pays media owners their share, and for CPS campaigns it applies a commission of 1.00% to 45.00% of purchase value. E-commerce through RS31 contributed 7.33%, ad agency commissions 4.53% and office rental 0.59%.",
+   "The source does not state ADforus market share or rank. It describes Google as the global leader in advertising and says the company's Google MCM qualification, obtained in November 2023 and followed by GCPP selection in March 2025, allows it to supply Google ads to publishers on their behalf. Total revenue was 34,796mn KRW in FY2023, 31,742mn KRW in FY2024 and 30,599mn KRW in FY2025."
+  ],
+  "ko": [
+   "애드포러스는 광고주와 광고 지면을 보유한 매체를 연결하는 모바일 광고 플랫폼을 운영한다. 주요 플랫폼은 SSP인 링크마인과 바리스타, 보상형 AD Network인 그린피, 광고주 측 DSP인 큐브마인, 구글 MCM 자격을 활용한 미디에이션 플랫폼인 엠플레이트이다. 링크마인은 국내 시장을, 바리스타는 해외 시장을 대상으로 한다.",
+   "매출은 주로 광고 플랫폼 수익에서 발생하며, 2025년 매출 30,599백만원 중 광고플랫폼 비중은 87.56%이다. 광고주에게 받은 광고비에서 매체에 지급할 금액을 정산하는 구조이며, CPS 광고상품은 구매금액의 1.00%에서 45.00% 범위의 수수료율이 적용된다고 밝혔다. 이커머스 RS31 매출 비중은 7.33%, 광고대행 수수료 비중은 4.53%, 임대 비중은 0.59%이다.",
+   "원문은 애드포러스의 시장점유율이나 순위를 제시하지 않는다. 구글을 글로벌 광고 1위 사업자로 소개하고, 2023년 11월 취득한 구글 MCM 자격과 2025년 3월 선정된 GCPP를 바탕으로 매체사를 대신해 구글 광고를 공급할 수 있다고 설명한다. 전체 매출은 2023년 34,796백만원, 2024년 31,742백만원, 2025년 30,599백만원이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Ad platforms",
+    "ko": "광고플랫폼",
+    "pct": 87.56
+   },
+   {
+    "en": "E-commerce (RS31)",
+    "ko": "이커머스",
+    "pct": 7.33
+   },
+   {
+    "en": "Ad agency",
+    "ko": "광고대행",
+    "pct": 4.53
+   },
+   {
+    "en": "Rental",
+    "ko": "임대",
+    "pct": 0.59
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Linkmine: SSP for non-incentive performance ads (NCPI, NCPS, NCPA), launched in 2016, used for pay-per-install, sales and action campaigns on domestic media",
+   "ko": "링크마인: 비보상형 퍼포먼스 광고용 SSP, 2016년 출시, 설치, 매출, 행동 기준 광고(NCPI, NCPS, NCPA)를 국내 매체에 제공"
+  },
+  {
+   "en": "Barista: SSP launched in 2021 for overseas media, with Korean, English, Japanese and Chinese support and API integration with external platforms",
+   "ko": "바리스타: 2021년 출시된 해외 매체용 SSP, 한국어, 영어, 일본어, 중국어를 지원하고 외부 플랫폼과 API로 연동"
+  },
+  {
+   "en": "Cubemine: DSP for advertisers offering CPC and CPM ads, with Prebid RTB applied in 2024 and OpenRTB planned for 2026",
+   "ko": "큐브마인: 광고주용 DSP로 CPC와 CPM 광고를 제공하며, 2024년 Prebid RTB를 적용하고 2026년 OpenRTB 도입을 예정"
+  },
+  {
+   "en": "Mplate: mediation platform for Google network ads, used by publishers to maximize ad revenue under the Google MCM qualification",
+   "ko": "엠플레이트: 구글 MCM 자격 기반의 구글 네트워크 광고 미디에이션 플랫폼으로, 매체사의 광고 수익 극대화에 사용"
+  },
+  {
+   "en": "Greenpi: rewarded ad network offering CPI, CPA, CPE and CPS campaigns, where users receive reward points from the media for completing actions",
+   "ko": "그린피: CPI, CPA, CPE, CPS 상품을 제공하는 보상형 AD Network로, 사용자가 광고주가 요구한 행위를 완료하면 매체가 리워드를 지급"
+  },
+  {
+   "en": "RS31: rewarded shopping e-commerce platform launched in September 2023, linking manufacturers and distributors to reward-based platforms",
+   "ko": "RS31: 2023년 9월 출시된 보상형 쇼핑 이커머스 플랫폼으로, 제조사와 유통사 상품을 리워드 플랫폼에 연동"
+  },
+  {
+   "en": "Ad agency and office rental: agency fees on commissioned ads and rental income from owned investment property",
+   "ko": "광고대행 및 임대: 의뢰받은 광고 대행에 따른 수수료 수익과 보유 투자부동산의 임대 수익"
+  }
+ ],
+ "customers": {
+  "en": "Customers are advertisers and advertising agencies, as well as partner ad platforms and media owners that supply ad space. Domestic direct advertiser contracts accounted for 58.83% of FY2025 revenue and domestic partner contracts for 24.60%. The source names Coupang and SSG as large advertisers served by Linkmine, but pseudonymizes its top customer names. Export revenue was 1,265mn KRW in FY2025 (4.13% of revenue), of which 1,087mn KRW came from Asia.",
+  "ko": "고객은 광고주와 광고대행사이며, 광고 지면을 공급하는 제휴 플랫폼과 매체사도 거래 상대방이다. 2025년 매출 중 광고플랫폼의 국내 광고주 직접계약은 58.83%, 국내 제휴계약은 24.60%를 차지했다. 원문은 링크마인 서비스 대상 대형 광고주로 쿠팡과 SSG를 언급하며, 주요 매출처 명은 가명으로 처리했다고 밝혔다. 2025년 수출액은 1,265백만원(매출의 4.13%)이며, 그중 아시아 수출은 1,087백만원이다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "Linkmine launched as the company's performance ad platform",
+   "ko": "링크마인 출시, 퍼포먼스 광고 플랫폼 운영 시작"
+  },
+  {
+   "year": "2021",
+   "en": "Barista for overseas media and Cubemine DSP were launched",
+   "ko": "해외 매체용 바리스타와 DSP 큐브마인 출시"
+  },
+  {
+   "year": "2023",
+   "en": "Obtained Google MCM qualification in November and launched RS31 in September",
+   "ko": "11월 구글 MCM 자격 취득, 9월 이커머스 RS31 서비스 시작"
+  },
+  {
+   "year": "2024",
+   "en": "Applied Prebid, a type of RTB, to Cubemine ad inventory",
+   "ko": "큐브마인 광고지면에 RTB 방식의 Prebid 적용"
+  },
+  {
+   "year": "2025",
+   "en": "Selected as a Google Certified Publisher Partner (GCPP) in March",
+   "ko": "3월 구글 GCPP로 선정"
+  },
+  {
+   "year": "2026",
+   "en": "Planned full-scale adoption of OpenRTB on Cubemine",
+   "ko": "큐브마인에 OpenRTB 본격 도입 예정"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source states Greenpi revenue grew about threefold over 2021 to 2023, driven by growth in the rewarded ad market.",
+   "ko": "원문은 보상형 광고시장 성장에 힘입어 그린피 매출이 2021년부터 2023년까지 약 3배 성장했다고 밝혔다."
+  },
+  {
+   "en": "The source reports rewarded campaign executions rose from 15 million in 2022 to 65 million in 2023 and 161 million in 2024, while ad unit prices declined.",
+   "ko": "원문에 따르면 보상형 광고 집행 건수는 2022년 1,500만 건에서 2023년 6,500만 건, 2024년 1억 6,100만 건으로 증가했고, 광고 단가는 감소했다."
+  },
+  {
+   "en": "The source expects OpenRTB adoption on Cubemine in 2026 to strengthen links with standards-based ad networks and support its goal of becoming a full-stack mobile ad platform.",
+   "ko": "원문은 2026년 큐브마인의 OpenRTB 도입이 국제 규격 광고 네트워크와의 연동을 강화하고, 풀스택 모바일 광고 플랫폼으로 성장하려는 목표를 뒷받침할 것으로 전망했다."
+  },
+  {
+   "en": "The source states there have been no lawsuits over defects since the company was founded and few consumer complaints, since settlement is tied to measured ad results.",
+   "ko": "원문은 설립 이후 하자 등으로 인한 소송이 없고 소비자 불만도 많지 않다고 밝혔으며, 광고 성과 측정 기준 정산 구조를 이유로 제시했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Ad unit prices vary by campaign category, ad period and advertiser budget, and can change through negotiation with advertisers or agencies, according to the source.",
+   "ko": "원문에 따르면 광고 단가는 캠페인 카테고리, 집행 기간, 광고주 예산 규모에 따라 달라지며, 광고주 또는 광고대행사와의 협의로 변동될 수 있다."
+  },
+  {
+   "en": "The source states Cubemine prices change continuously with bids on the same ad slot and bids from competing DSPs in real-time auctions.",
+   "ko": "원문은 큐브마인이 실시간 경매 방식으로 광고를 노출하므로, 동일 지면에 대한 입찰 내용과 경쟁 DSP의 입찰가에 따라 가격이 지속적으로 변동될 수 있다고 밝혔다."
+  },
+  {
+   "en": "The source states CPS commission rates range from 1.00% to 45.00% and can rise during promotions, depending on negotiation with advertisers.",
+   "ko": "원문에 따르면 CPS 수수료율은 1.00%에서 45.00% 범위이며, 프로모션 형태에 따라 상향되는 경우가 있고 광고주와의 협의로 변동될 수 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323000938",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

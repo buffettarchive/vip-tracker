@@ -1,0 +1,141 @@
+{
+ "tagline": {
+  "en": "Security monitoring, consulting, solutions and cloud services firm in Korea",
+  "ko": "보안관제, 보안컨설팅, 솔루션, 클라우드 서비스를 제공하는 국내 정보보안 기업"
+ },
+ "overview": {
+  "en": [
+   "Cyberone was founded in 2005 and listed on KOSDAQ in 2021. It provides integrated information security services, centered on security monitoring and security consulting. It also runs smart systems for physical security, its own security solution software and cloud services. In the second half of 2023 it acquired XcureNet, a consolidated subsidiary, and the company reports six business units including that subsidiary.",
+   "Service revenue made up 90.1% of sales in the 1H24 business report, with goods at 2.7% and products at 7.2%. The source puts security monitoring at about 60% to 65% of total sales and security consulting at about 25% to 30%. Customers are mainly internet and service companies, financial firms and public institutions, and the source says the company has served about 1,600 customers since 2005.",
+   "The source reports 1H24 consolidated revenue of KRW 15.3bn (+39.2% YoY) and operating profit of KRW 0.5bn (+65.6% YoY). It expects FY2024 revenue of KRW 31.0bn (+25.8% YoY) and operating profit of KRW 3.0bn (+138.4% YoY), attributing the revenue growth to continued demand from major customers, a higher share of product sales and the XcureNet contribution.",
+   "The source describes demand for security monitoring and consulting as rising with cyber attacks. It cites a forecast that the global managed security service market will grow from USD 30.6bn in 2023 to USD 52.9bn in 2028, an 11.5% annual rate, and states that the domestic information security market was about KRW 6tn in 2023."
+  ],
+  "ko": [
+   "싸이버원은 2005년 설립되어 2021년 코스닥에 상장했다. 보안관제와 보안컨설팅을 중심으로 통합보안 서비스를 제공하며, 물리보안 스마트시스템, 자체 보안솔루션 소프트웨어, 클라우드서비스도 함께 영위한다. 2023년 하반기에 연결 자회사 엑스큐어넷을 인수했으며, 원문은 자회사를 포함해 6개 사업 부문을 영위한다고 밝혔다.",
+   "1H24 사업보고서 기준 매출은 용역이 90.1%, 상품이 2.7%, 제품이 7.2%를 차지했다. 원문에 따르면 보안관제는 전사 매출액의 약 60~65%, 보안컨설팅은 약 25~30%를 차지한다. 주고객은 인터넷/서비스 기업, 금융사, 공공기관이며, 2005년 창업 이래 누적 약 1,600여개 고객사에 서비스를 제공했다.",
+   "원문은 1H24 연결 매출액 153억원(+39.2% YoY), 영업이익 5억원(+65.6% YoY)을 기록했다고 밝혔다. 2024년 매출액은 310억원(+25.8% YoY), 영업이익은 30억원(+138.4% YoY)을 전망했으며, 매출 성장은 주요 고객의 견조한 수요와 솔루션 제품 매출비중 상승, 엑스큐어넷 효과에 기인할 것으로 보았다.",
+   "원문은 사이버 공격 증가로 보안관제와 보안컨설팅 수요가 늘고 있다고 설명한다. 글로벌 보안관제 시장은 2023년 306억달러에서 2028년 529억달러로 연평균 11.5% 성장할 전망이며, 국내 정보보안 시장은 2023년 약 6조원에 이르렀다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H24 revenue mix by type (business report)",
+   "ko": "1H24 매출 구성 유형별 (사업보고서 기준)"
+  },
+  "items": [
+   {
+    "en": "Service revenue",
+    "ko": "용역",
+    "pct": 90.1
+   },
+   {
+    "en": "Product revenue",
+    "ko": "제품",
+    "pct": 7.2
+   },
+   {
+    "en": "Goods revenue",
+    "ko": "상품",
+    "pct": 2.7
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Security monitoring: builds and runs security infrastructure for clients and monitors threats with security staff, provided on-site, remotely or in hybrid form",
+   "ko": "보안관제: 고객의 보안 인프라를 구축, 운영하고 보안 전문인력이 위협을 모니터링하며 파견, 원격, 하이브리드 방식으로 제공"
+  },
+  {
+   "en": "Security consulting: information security strategy, certification support such as ISO 27001 and KISA-ISMS, compliance consulting and simulated hacking, using the company's own CCMS methodology",
+   "ko": "보안컨설팅: 정보보호 전략 수립, ISO27001과 KISA-ISMS 등 인증 지원, 컴플라이언스 컨설팅, 모의해킹이며 자체 정보보호 컨설팅 방법론 CCMS를 활용"
+  },
+  {
+   "en": "Smart systems: physical security systems combining card, RFID and mobile ID recognition with video, sensors and access control, covering access control, electronic attendance, drinking water management and time attendance",
+   "ko": "스마트시스템: 스마트카드, RFID, 모바일ID 기반 사물인식을 영상, 센서, 출입통제와 결합한 물리보안 시스템으로 출입통제, 전자출결, 식수관리, 근태관리 등에 쓰인다"
+  },
+  {
+   "en": "Security solutions: in-house system software used in monitoring services, including PROM SIEM, EL-PROM SIEM and PROM ATS",
+   "ko": "보안솔루션: 관제서비스에 쓰이는 자체 개발 시스템 소프트웨어로 PROM SIEM, EL-PROM SIEM, PROM ATS 등이 있다"
+  },
+  {
+   "en": "Cloud services: one-stop cloud consulting, migration, system build and operation for companies and public institutions, with cloud partnerships including Naver Cloud and AWS",
+   "ko": "클라우드서비스: 기업과 공공기관을 대상으로 클라우드 컨설팅, 전환, 시스템 구축과 운영을 원스톱으로 제공하며 네이버클라우드, AWS 등과 파트너십을 맺었다"
+  },
+  {
+   "en": "XcureNet (consolidated subsidiary): data leakage prevention and internal information leak audit solutions, including Venus/EMASS LT and Venus/CS 3.0",
+   "ko": "엑스큐어넷(연결 자회사): 개인정보 유출 방지와 내부정보 유출감사 및 분석 솔루션으로 Venus/EMASS LT, Venus/CS 3.0 등이 있다"
+  }
+ ],
+ "customers": {
+  "en": "The source says the company has served about 1,600 customers since 2005, mainly internet and service companies, financial firms and public institutions. After the XcureNet acquisition, the company is seeking to widen its customer base to manufacturing companies.",
+  "ko": "원문에 따르면 2005년 창업 이래 누적 약 1,600여개 고객사에 서비스를 제공했으며, 주고객은 인터넷/서비스 기업, 금융사, 공공기관이다. 엑스큐어넷 인수 이후 제조업 기업으로 고객군을 넓히려 하고 있다."
+ },
+ "competition": {
+  "en": "The source does not state Cyberone's market share or rank in Korea. It names global cyber security companies Cisco, Palo Alto Networks, CrowdStrike, IBM, AT&T and Japan's NTT as global cyber security players, without describing them as direct competitors in Korea.",
+  "ko": "원문은 싸이버원의 국내 시장점유율이나 순위를 제시하지 않았다. 글로벌 사이버 보안 업체로 Cisco, Palo Alto Networks, CrowdStrike, IBM, AT&T, 일본 NTT를 언급했으나 국내 직접 경쟁사로 다루지는 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2005",
+   "en": "Founded as a security monitoring and security consulting firm",
+   "ko": "보안관제 및 보안컨설팅 전문기업으로 설립되었다"
+  },
+  {
+   "year": "2011",
+   "en": "Obtained ISO 27001 certification and INNOBIZ certification",
+   "ko": "ISO27001 인증과 INNOBIZ 인증을 획득했다"
+  },
+  {
+   "year": "2016",
+   "en": "Built its head office building and security monitoring center",
+   "ko": "본사 사옥과 보안관제센터를 구축했다"
+  },
+  {
+   "year": "2021",
+   "en": "Listed on KOSDAQ",
+   "ko": "코스닥시장에 신규 상장했다"
+  },
+  {
+   "year": "2023",
+   "en": "Acquired a 75% stake in XcureNet in August for KRW 17.0bn and began consolidating it from September",
+   "ko": "8월 엑스큐어넷 지분 75%를 170억원에 인수했고 9월부터 연결 결산에 반영했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report's first investment point is expected earnings growth and operating synergy from the consolidated subsidiary XcureNet.",
+   "ko": "원문의 첫 번째 투자포인트는 연결 자회사 엑스큐어넷을 통한 실적 성장과 영업 시너지 기대이다."
+  },
+  {
+   "en": "The report's second investment point is expected growth in the solution business.",
+   "ko": "원문의 두 번째 투자포인트는 솔루션 사업 성장 기대이다."
+  },
+  {
+   "en": "The report expects 2024 growth to be centered on operating profit, citing a larger business, a better product mix in existing services and the positive effect of XcureNet.",
+   "ko": "원문은 2024년 성장이 영업이익 중심으로 나타날 것으로 기대했으며, 외형 성장에 따른 이익 증가, 기존 서비스 내 제품믹스 개선, 엑스큐어넷의 긍정적 영향을 근거로 들었다."
+  },
+  {
+   "en": "The report expects demand for security monitoring and consulting to increase as legal regulation and security rules tighten, including the revision of the data three laws.",
+   "ko": "원문은 데이터 3법 개정 등 보안규제 강화로 보안관제 및 보안컨설팅 수요가 더 늘어날 것으로 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report identifies the business structure's concentration in security monitoring and security consulting as a risk factor.",
+   "ko": "원문은 보안관제와 보안컨설팅 부문에 집중된 사업구조를 리스크 요인으로 꼽았다."
+  }
+ ],
+ "governance": {
+  "en": "Kim Yong-ok is the largest shareholder with 40.1% and does not take part in management. Together with seven related persons, the group held 56.3% as of end-June 2024. Founder and CEO Yuk Dong-hyun holds 8.4%. Before the 2021 listing, the two agreed to act as related parties and vote the same way at shareholder meetings for five years after listing, and Yuk holds a right of first refusal if the largest shareholder sells shares.",
+  "ko": "김용옥은 40.1%의 지분을 보유한 최대주주이며 경영에는 참여하지 않는다. 특수관계인 7인을 합산하면 2024년 6월말 기준 56.3%이다. 창업자인 육동현 대표이사는 8.4%를 보유한다. 2021년 상장 준비 과정에서 두 사람은 상장 후 5년간 특수관계인으로서 주주총회에서 동일한 의결권을 행사하기로 했고, 최대주주가 지분을 매각할 때 육 대표이사가 우선매수권을 갖는다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "78657",
+  "date": "2024-11-12",
+  "title": "연결 자회사 인수로 성장",
+  "page": "https://m.stock.naver.com/research/company/78657"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,54 @@
+{
+ "tagline": {
+  "en": "Zinc dust, zinc phosphate, LiBr and zeolite maker for paint, chiller and oxygen equipment",
+  "ko": "아연말, 인산아연, LiBr, 제올라이트를 도료, 냉동기, 산소 제조장치용으로 생산 판매하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Han Chang Industry produces and sells zinc dust, zinc phosphate, lithium bromide (LiBr) and zeolite. Zinc dust and zinc phosphate are raw materials for anti-corrosion paints used on ships, containers and steel structures. LiBr is an absorbent used in central heating and cooling systems of large buildings such as hospitals, shopping centers and office buildings, and the source notes that it does not use Freon. Zeolite is used in oxygen generating equipment, where its molecular sieve function adsorbs nitrogen from the air.",
+   "Revenue comes from product sales, which the company reports as export sales, domestic sales and other. In the 40th term, total revenue was KRW 98.56bn, of which zinc dust and zinc phosphate accounted for 67.81%, zeolite for 21.82%, LiBr for 6.93% and other items for 3.44%. Sales are made through negotiation with counterparties, and the company states that it has no separate order backlog. Domestic sales are made by cash, credit or purchasing card, while exports use local letters of credit, purchase approval documents or direct export.",
+   "The source does not state a market share or market ranking for the company. It describes its sales strategy as responding to movements in the London Metal Exchange (LME) non-ferrous metal price through inventory management, while maintaining quality to supply customers."
+  ],
+  "ko": [
+   "한창산업은 아연말, 인산아연, 리튬브로마이드(LiBr), 제올라이트를 생산하여 판매한다. 아연말과 인산아연은 선박, 컨테이너, 철 구조물에 쓰이는 부식방지용 도료의 원료이다. LiBr는 병원, 쇼핑센터, 사무용 건물 등 대형 건물의 중앙집중 냉난방장치에 쓰이는 흡수제이며, 프레온을 사용하지 않는 방식이라고 원문은 설명한다. 제올라이트는 공기 중 질소를 흡착하는 분자체 기능을 이용해 산소 제조장치에 쓰인다.",
+   "매출은 수출, 내수, 기타로 구분되는 제품 판매에서 발생한다. 제40기 총 매출은 985억 6,269만원이며, 이 중 아연말과 인산아연이 67.81%, 제올라이트가 21.82%, LiBr가 6.93%, 기타가 3.44%를 차지했다. 거래처와의 협상을 통해 판매가 이루어지며 별도의 수주는 없다고 밝혔다. 내수는 현금, 외상, 구매카드로 판매하고, 수출은 로칼신용장, 구매승인서, 직수출 방식으로 이루어진다. 수출은 598억 8,894만원, 내수는 383억 8,353만원, 기타는 2억 9,022만원이다.",
+   "원문은 회사의 시장점유율이나 순위를 제시하지 않는다. 판매전략으로 국제비철금속 시세(LME)의 등락에 대응하고 재고관리를 효율화하며 품질 우위를 유지하는 것을 제시했다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Zinc dust and zinc phosphate: anti-rust use on iron and steel, and raw material for anti-corrosion paints used on ships, containers and steel structures",
+   "ko": "아연말과 인산아연: 철의 녹 방지용이며, 선박, 컨테이너, 철 구조물의 부식방지 도료 원료로 쓰인다"
+  },
+  {
+   "en": "LiBr (lithium bromide): absorbent for absorption chillers and cold and hot water units, used in central heating and cooling of large buildings",
+   "ko": "LiBr(리튬브로마이드): 흡수식 냉동기 및 냉온수기용 흡수제이며, 대형 건물의 중앙집중 냉난방에 쓰인다"
+  },
+  {
+   "en": "Zeolite: molecular sieve used in oxygen generating equipment to adsorb nitrogen from air",
+   "ko": "제올라이트: 공기 중 질소를 흡착하는 분자체로, 산소 제조장치에 쓰인다"
+  }
+ ],
+ "customers": {
+  "en": "The source does not name individual customers. It states that sales are made through negotiation with counterparties. Domestic sales go through the sales department, and exports go through the trade department. The source describes the expected demand drivers as the shipbuilding and steel structure industries for zinc products, new large office buildings for LiBr, and oxygen generating equipment for zeolite.",
+  "ko": "원문은 개별 고객을 밝히지 않는다. 거래처와의 협상으로 판매가 이루어지며, 내수는 영업부, 수출은 무역부를 통해 판매한다고 설명했다. 원문은 아연 제품의 수요처로 조선업과 철 구조물 산업, LiBr의 수요처로 대형 사무용 빌딩 신축, 제올라이트의 수요처로 산소 제조장치를 제시했다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Prices are exposed to movements in the London Metal Exchange (LME) non-ferrous metal price, which the company's sales strategy describes as needing a response",
+   "ko": "국제비철금속 시세(LME)의 등락에 따라 가격 변동 노출이 있으며, 판매전략에서 이에 대한 대응이 필요하다고 밝혔다"
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000505",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

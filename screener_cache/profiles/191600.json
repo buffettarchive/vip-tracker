@@ -1,0 +1,188 @@
+{
+ "tagline": {
+  "en": "PCB maker for automotive electronics and telecom, with a growing defense board line",
+  "ko": "자동차 전장과 통신용 인쇄회로기판을 만드는 PCB 전문 회사이다"
+ },
+ "overview": {
+  "en": [
+   "BLUETOP makes printed circuit boards (PCBs), the boards that hold electronic components and connect them electrically. Its main lines are automotive electronics PCBs and high-layer PCBs for telecom equipment. Automotive boards are supplied to Hyundai Motor, Kia, Chrysler and Subaru for uses such as audio, junction boxes, multi terminals, seat warmers, climate control and brake systems. Telecom boards are supplied to KT, LG Uplus and SK Telecom. The source also reports defense-related PCBs and PCBs for digital devices under development.",
+   "The company earns revenue by selling finished PCBs to these customers. In FY2025 (24th term), revenue was KRW 43.8bn, of which automotive electronics accounted for KRW 38.4bn and telecom for KRW 2.9bn. Exports were KRW 0.76bn. The source's order table for 2025 shows total orders of KRW 44.9bn, delivered amounts of KRW 39.6bn and an order backlog of KRW 5.3bn, with automotive orders scheduled for delivery by March 2026.",
+   "The source describes the domestic automotive PCB market as dominated by Japanese, Taiwanese and Chinese specialists, with domestic makers mostly mid-sized or smaller. It notes that about 10 domestic automotive PCB makers have sales above KRW 10bn. The source does not state the company's own market share."
+  ],
+  "ko": [
+   "블루탑은 전자부품을 올려 서로 전기적으로 연결하는 인쇄회로기판(PCB)을 만들어 판매하는 회사이다. 주력 제품은 자동차 전장용 PCB와 통신장비용 고다층 PCB이다. 자동차 부문은 현대자동차, 기아, 크라이슬러, 스바루 등에 오디오, 정션박스, 멀티 잭, 시트 워머, 공조기, 브레이크계열 등의 용도로 공급한다고 제시했다. 통신 부문은 KT, LGU+, SKT 등에 고다층 PCB를 공급한다고 밝혔다. 원문은 방산용 PCB와 디지털기기용 PCB도 개발 중이라고 밝혔다.",
+   "회사는 이러한 고객사에 완성된 PCB를 판매해 매출을 올리고 있다. 2025년(제24기) 매출은 438억원으로 집계되었으며, 이 중 전장 부문이 384억원, 통신 부문이 29억원이었다. 수출액은 7.6억원이었다. 원문의 2025년 수주 표에 따르면 수주총액은 448억원, 기납품액은 396억원, 수주잔고는 53억원이었으며, 전장 수주분은 2026년 3월 납기로 기재되었다.",
+   "원문은 국내 자동차 PCB 시장을 일본, 대만, 중국의 전문 업체가 주도하고 있으며 국내 업체는 대부분 중견 이하라고 설명했다. 매출 100억원 이상인 국내 전장 PCB 생산기업은 10개 내외라고 제시했다. 원문에는 회사 자체의 시장점유율이 기재되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue by sales channel (share of total sales)",
+   "ko": "2025년 판매경로별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Automotive electronics, existing customers, domestic",
+    "ko": "전장, 국내 기존 고객사 납품",
+    "pct": 87.63
+   },
+   {
+    "en": "Telecom, existing telecom customers, domestic",
+    "ko": "통신, 국내 기존 통신 고객사",
+    "pct": 6.52
+   },
+   {
+    "en": "Other category, domestic, existing customers",
+    "ko": "기타, 국내 기존 고객사 납품",
+    "pct": 3.78
+   },
+   {
+    "en": "Mobile, export (local delivery in China and Vietnam)",
+    "ko": "모바일, 수출 (중국, 베트남 현지 납품)",
+    "pct": 1.5
+   },
+   {
+    "en": "Defense, domestic, other customers",
+    "ko": "방산, 국내 기타 거래처 납품",
+    "pct": 0.25
+   },
+   {
+    "en": "Other category, export (local delivery in Vietnam)",
+    "ko": "기타, 수출 (베트남 현지 납품)",
+    "pct": 0.23
+   },
+   {
+    "en": "Automotive electronics, other customers, domestic",
+    "ko": "전장, 국내 기타 거래처 납품",
+    "pct": 0.06
+   },
+   {
+    "en": "Merchandise sales",
+    "ko": "상품매출",
+    "pct": 0.03
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Engine room junction box PCBs for automotive electronics",
+   "ko": "자동차 전장용 엔진룸 정션박스 PCB"
+  },
+  {
+   "en": "Indoor junction box PCBs for automotive electronics",
+   "ko": "자동차 전장용 실내 정션박스 PCB"
+  },
+  {
+   "en": "FATC (full automatic temperature control) PCBs for climate control",
+   "ko": "자동차 공조 제어용 FATC PCB"
+  },
+  {
+   "en": "Multi terminal PCBs for automotive electronics",
+   "ko": "자동차 전장용 멀티 터미널 PCB"
+  },
+  {
+   "en": "AVNT (audio, video, navigation, telematics) PCBs for in-car systems",
+   "ko": "차량 내 오디오, 영상, 내비게이션, 텔레매틱스용 AVNT PCB"
+  },
+  {
+   "en": "Multilayer (MLB) and double-sided PCBs for automotive and telecom",
+   "ko": "자동차 및 통신용 다층(MLB) 및 양면 PCB"
+  },
+  {
+   "en": "Defense PCBs for Cheongung II radar and Cheongung III M-Block, 6-layer multilayer boards",
+   "ko": "천궁 Ⅱ 레이더 및 천궁 Ⅲ M-Block용 6층 다층 방산 PCB"
+  },
+  {
+   "en": "Defense PCBs for air-cooled unmanned aircraft and KF21-related missile, 8 and 12 layer boards",
+   "ko": "공랭식 무인기 및 KF21 관련 유도탄용 8층, 12층 방산 PCB"
+  },
+  {
+   "en": "Defense PCB for surface-to-air missile, 16-layer multilayer board",
+   "ko": "지대공미사일용 16층 다층 방산 PCB"
+  },
+  {
+   "en": "Coil PCB (25W) for mobile chargers, digital appliances",
+   "ko": "모바일 충전기용 25W 코일 PCB, 디지털 가전용 PCB"
+  }
+ ],
+ "customers": {
+  "en": "Automotive: Hyundai Motor, Kia, Chrysler and Subaru, with Hyundai Mobis and Yura Corporation named as key customers in sales strategy. Telecom: KT, LG Uplus and SK Telecom. Defense: a customer referred to as H社, with approval obtained in 2025. The source also mentions a new automotive customer referred to as L社 and new telecom and mobile customers.",
+  "ko": "자동차: 현대자동차, 기아, 크라이슬러, 스바루이며, 판매전략에서는 현대모비스와 유라코퍼레이션을 주요 고객사로 제시했다. 통신: KT, LGU+, SKT이다. 방산: H社로 표기된 고객사이며 2025년 승인을 취득했다고 밝혔다. 원문은 신규 자동차 고객사 L社와 신규 통신 및 모바일 고객사도 언급했다."
+ },
+ "competition": {
+  "en": "The source does not state the company's own market share. It says the domestic share of the domestic automotive PCB market is about 4%, which it calls low versus PCB competitor countries. It names Japanese, Taiwanese and Chinese automotive PCB specialists as rivals. For automotive PCB imports, the source names Meiko (Japan), Unitech (Taiwan), Viasystems (China) and KCE (Thailand). It notes that domestic mid-sized makers hold Hyundai and Kia SQ certification or ISO/TS16949 certification, and that the company plans to raise its SQ grade to S, the highest grade.",
+  "ko": "원문에는 회사 자체의 시장점유율이 기재되어 있지 않다. 원문은 국내 전장용 PCB 시장 점유율이 약 4%대이며 PCB 경쟁국 대비 낮다고 밝혔다. 경쟁 상대로는 일본, 대만, 중국의 기존 전장 PCB 전문 업체를 제시했다. 자동차 PCB 수입처로는 일본 Meiko, 대만 Unitech, 중국 Viasystems, 태국 KCE를 명시했다. 국내 중견 업체는 현대와 기아의 SQ 인증 또는 ISO/TS16949 인증을 보유하고 있다고 설명했으며, 회사는 SQ 등급을 최고 등급인 S등급으로 상향할 계획이라고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "Ansan plant in the Banwol National Industrial Complex began production after setup was completed in March 2016. The company had decided in November 2015 to build it in order to bring multilayer lamination in-house.",
+   "ko": "2015년 11월 안산 반월국가산업단지에 안산공장 설립을 결정했고, 2016년 3월 설비 셋업을 마치고 생산을 시작했다. 다층 PCB의 핵심 공정인 적층 공정을 내재화하기 위한 투자였다."
+  },
+  {
+   "year": "2017",
+   "en": "Won 9 new development and mass production projects from existing customers including Yura Corporation, Kwangjin Wintec (Ceetec Systems), Vehicle System and Samick Electronics. Added five new customers in 1H18.",
+   "ko": "기존 고객사인 유라코퍼레이션, 광진윈텍(씨텍시스템), 비클시스템, 삼익전자 등으로부터 9건의 신규 개발 및 양산 이원화 프로젝트를 수주했다. 2018년 상반기에는 신규 고객 5개사 확보를 완료했다."
+  },
+  {
+   "year": "2018",
+   "en": "Heavy copper products developed from 2H17 entered full mass production from 3Q18 for EV junction boxes and digital appliances, which the source says had a large effect on revenue.",
+   "ko": "2017년 하반기부터 연구한 Heavy copper용 제품이 2018년 3분기부터 전기차 정션박스와 디지털 가전용으로 본격 양산되었다. 원문은 이 제품이 매출 증대에 큰 영향을 주었다고 밝혔다."
+  },
+  {
+   "year": "2022",
+   "en": "Revenue grew about 33% from 2021 to KRW 41.2bn, helped by new car models including IONIQ 6, the new Grandeur and the new Kona.",
+   "ko": "매출이 2021년 대비 약 33% 성장한 412억원을 기록했다. 아이오닉6, 신형 그랜져, 신형 코나 등 신차 효과가 반영되었다."
+  },
+  {
+   "year": "2024",
+   "en": "Revenue decreased by KRW 2.6bn to KRW 45.0bn. The source links the result to a temporary slowdown in EV demand and to telecom carriers reducing investment.",
+   "ko": "매출은 26억원 감소한 450억원(표 기준 45.0bn)이었다. 원문은 전기차 수요 감소와 통신 3사의 투자 감소를 원인으로 제시했다."
+  },
+  {
+   "year": "2025",
+   "en": "Revenue was KRW 43.8bn, slightly down from 2024. The source says approval from new automotive customer L社 is expected to support revenue in 2026.",
+   "ko": "매출은 438억원으로 2024년 대비 소폭 감소했다. 원문은 신규 자동차 고객사 L社 승인이 2026년 매출에 긍정적 영향을 줄 것으로 예상했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source expects 2026 to create meaningful revenue momentum in the company's history, citing new automotive customer approvals including L社 and new car effects from existing customers.",
+   "ko": "원문은 L社를 포함한 신규 자동차 고객사 승인과 기존 고객사의 신차 효과로 2026년 매출이 창사 이래 의미 있는 모멘텀을 이룰 것으로 예상했다."
+  },
+  {
+   "en": "The source expects communications revenue to rise from 2025, as 5G modules for US customers enter full mass production from 4Q26.",
+   "ko": "원문은 미국향 5G용 모듈이 2026년 4분기부터 본격 양산되어 통신 매출이 2025년 대비 증가할 것으로 판단했다."
+  },
+  {
+   "en": "The source expects defense revenue to grow after mass production for customer H社 begins in 2Q26, following 2025 approval.",
+   "ko": "원문은 2025년 승인을 받은 H社 방산 제품이 2026년 2분기부터 양산되어 매출이 늘어날 것으로 예상했다."
+  },
+  {
+   "en": "The source says the company was selected for a national R&D project on an 800V EV power module, which it describes as in progress.",
+   "ko": "원문은 800V 전기차용 파워모듈 개발 국책과제에 선정되어 진행 중이라고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Automotive sales depend on EV demand. The source says EV demand weakened in 2Q24 during a temporary chasm period, leaving automotive sales near 2023 levels instead of the growth it had expected.",
+   "ko": "자동차 매출은 전기차 수요에 영향을 받는다. 원문은 2024년 2분기 전기차 수요가 일시적 캐즘 현상으로 감소해 자동차 매출이 2023년과 비슷한 수준에 머물렀다고 밝혔다."
+  },
+  {
+   "en": "Telecom revenue depends on carrier investment. The source says the decline in investment by the three major telecom carriers could not be avoided and reduced 2024 telecom sales.",
+   "ko": "통신 매출은 통신사의 투자에 좌우된다. 원문은 통신 3사의 투자 감소를 피할 수 없었다고 밝혔다."
+  },
+  {
+   "en": "Customer concentration. The source reports that 87.63% of FY2025 sales came from existing customers in the domestic automotive channel, and says diversification is needed to ease concentration.",
+   "ko": "고객 집중도가 높다. 원문에 따르면 2025년 매출의 87.63%가 국내 자동차 기존 고객사 납품이었으며, 원문은 매출처 편중을 완화하기 위한 사업 다각화를 강조했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001028",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,122 @@
+{
+ "tagline": {
+  "en": "Industrial AIoT platform maker for factory and public sector data collection and analysis",
+  "ko": "산업 현장 데이터의 수집, 분석, 예측을 제공하는 산업용 AIoT 플랫폼 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Simplatform was founded in 2011 and listed on KOSDAQ in March 2025 under the technology growth company special listing system. It specializes in industrial AIoT platforms that collect data from factory equipment and sensors and then run analysis and prediction. Its flagship platform, NUBISON AIoT, was launched in 2017.",
+   "Revenue comes mainly from NUBISON AIoT, sold as build-type projects and as cloud-based SaaS subscriptions. Manufacturing is the main application field, where the platform detects equipment anomalies and classifies defective products. Revenue was KRW 7.2bn in 2024, up 64.6% YoY, and the operating loss narrowed to KRW 0.1bn from KRW 1.5bn in 2023. The report forecasts 2025 revenue of KRW 11.5bn and operating profit of KRW 2.2bn, with a 19.1% operating margin.",
+   "The company is extending its platform into healthcare, livestock grading and public projects. The source names Palantir and Snowflake as global peers and Samsung SDS, Douzone Bizon, MIQ Solution, Mocoms and Exem as domestic peers, and it says Simplatform differs in on-site applicability and cost savings. The source gives no market share or rank for the company. Grand View Research, cited in the source, estimates the global industrial IoT market at USD 483.16bn in 2024 and expects USD 1,693.44bn by 2030, with a CAGR above 23%."
+  ],
+  "ko": [
+   "심플랫폼은 2011년에 설립되었으며, 2025년 3월 기술성장기업 특례 제도를 통해 코스닥에 상장되었다. 산업 현장의 설비와 센서에서 데이터를 수집하고 이를 분석과 예측에 활용하는 산업용 AIoT 플랫폼을 전문으로 한다. 주력 플랫폼인 NUBISON AIoT는 2017년에 출시되었다.",
+   "매출은 주로 NUBISON AIoT를 기반으로 발생하며, 구축형 프로젝트와 클라우드 기반 SaaS 구독형 모델로 제공된다. 주요 적용 분야는 제조업으로, 설비 이상 탐지와 불량 제품 분류에 활용된다. 2024년 매출액은 72억원으로 전년 대비 64.6% 증가했으며, 영업적자는 2023년 15억원에서 1억원으로 축소되었다. 보고서는 2025년 매출액을 115억원, 영업이익을 22억원, 영업이익률을 19.1%로 전망했다.",
+   "동사는 헬스케어, 축산 등급 판정, 공공기관 프로젝트로 적용 분야를 넓히고 있다. 보고서는 해외 동종업계 선도 기업으로 팔란티어와 스노우플레이크를, 국내 기업으로 삼성SDS, 더존비즈온, 엠아이큐브솔루션, 모코엠시스, 엑셈을 제시했으며, 심플랫폼은 현장 적용성과 비용 절감 측면에서 차별화된다고 평가했다. 보고서에는 동사의 시장점유율이나 순위가 제시되어 있지 않다. 보고서가 인용한 Grand View Research는 2024년 글로벌 산업용 IoT 시장 규모를 483.16십억 달러인 약 4,831.6억 달러로 추정하고, 2030년에는 1조 6,934.4억 달러로 성장할 것으로 전망했다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "NUBISON AIoT platform, the core product that anomaly detection and defect classification run on, sold as build-type projects or cloud SaaS subscriptions",
+   "ko": "NUBISON AIoT 플랫폼으로, 설비 이상 탐지와 불량 분류 등에 활용되며 구축형 프로젝트 또는 클라우드 SaaS 구독형으로 제공된다"
+  },
+  {
+   "en": "Thing Driver middleware, which collects data directly from existing equipment and sensors without installing additional devices",
+   "ko": "Thing Driver 미들웨어로, 추가 디바이스 설치 없이 기존 장비와 센서에서 데이터를 직접 수집한다"
+  },
+  {
+   "en": "Time-series data anomaly detection technology, which detects drift and rare event data and separates normal from abnormal states",
+   "ko": "시계열 데이터 이상 감지 기술로, 공정에서 발생하는 드리프트와 희귀 이벤트 데이터를 탐지하고 정상과 비정상 상태의 경계를 구분한다"
+  },
+  {
+   "en": "Healthcare monitoring service for real-time collection and analysis of patient biometric data at large hospitals, including Gangnam Severance Hospital",
+   "ko": "대형 병원에서 환자 생체 데이터를 실시간으로 수집하고 분석하는 헬스케어 서비스로, 강남세브란스병원을 포함한다"
+  },
+  {
+   "en": "Hanwoo loin grade judgment and back fat thickness measurement solution supplied to the Livestock Products Quality Evaluation Institute (축산물품질평가원)",
+   "ko": "축산물품질평가원에 공급된 한우 등심 등급 판별 및 등지방 두께 측정 솔루션이다"
+  }
+ ],
+ "customers": {
+  "en": "The source names DB HiTek, Park Systems and Pungwon Precision as manufacturing customers, where the platform is mainly applied. In healthcare it names Gangnam Severance Hospital among large hospitals. In livestock it names the Livestock Products Quality Evaluation Institute (축산물품질평가원). It also cites public projects such as Smart Village. Cumulative customer count was 11 in 2021, 40 in 2023 and 89 at the end of 3Q25.",
+  "ko": "제조업 고객으로 DB하이텍, 파크시스템스, 풍원정밀이 언급되었으며, 제조업이 플랫폼의 주력 적용 분야이다. 헬스케어에서는 강남세브란스병원을 비롯한 국내 대형 병원이 언급되었다. 농업 및 축산 부문에서는 축산물품질평가원(Livestock Products Quality Evaluation Institute)이 고객으로 언급되었다. 스마트빌리지 등 공공기관 프로젝트도 언급되었다. 누적 고객사 수는 2021년 11곳, 2023년 40곳, 2025년 3분기말 기준 89곳이다."
+ },
+ "competition": {
+  "en": "The source gives no market share or rank for Simplatform. It names Palantir (US) and Snowflake (US) as global leaders, and Samsung SDS, Douzone Bizon, MIQ Solution, Mocoms and Exem as domestic companies. The source says those domestic companies are stronger in data analysis or system integration, while Simplatform differs by combining direct equipment data collection with time-series anomaly detection, which it says gives an edge in on-site applicability and cost savings.",
+  "ko": "보고서에는 심플랫폼의 시장점유율이나 순위가 제시되어 있지 않다. 해외 선도 기업으로 팔란티어(미국)와 스노우플레이크(미국)가, 국내 기업으로 삼성SDS, 더존비즈온, 엠아이큐브솔루션, 모코엠시스, 엑셈이 언급되었다. 보고서는 국내 기업들이 데이터 분석이나 시스템 통합에 강점을 보인다고 설명하며, 심플랫폼은 장비 데이터의 직접 수집과 시계열 이상 탐지를 결합해 현장 적용성과 비용 절감 효과에서 차별화된다고 평가했다."
+ },
+ "milestones": [
+  {
+   "year": "2011",
+   "en": "Simplatform was incorporated.",
+   "ko": "주식회사 심플랫폼이 설립되었다."
+  },
+  {
+   "year": "2017",
+   "en": "Launched the NUBISON AIoT platform, which the source describes as the start of its full growth phase.",
+   "ko": "NUBISON AIoT 플랫폼을 출시하며 본격적인 성장 궤도에 올랐다."
+  },
+  {
+   "year": "2017",
+   "en": "Thing Driver, a cloud-based IoT middleware system, won the Korea Excellent Patent Grand Prize.",
+   "ko": "클라우드 기반 사물인터넷 미들웨어 시스템인 Thing Driver로 대한민국 우수특허대상을 수상했다."
+  },
+  {
+   "year": "2019",
+   "en": "Entered a partnership with Tizen OS (Samsung Electronics and Intel).",
+   "ko": "타이젠OS(삼성전자, 인텔)와 파트너십을 체결했다."
+  },
+  {
+   "year": "2021",
+   "en": "Received investment from Naver Cloud and KB Securities (KRW 3.0bn).",
+   "ko": "네이버클라우드와 KB증권으로부터 30억원을 투자 유치했다."
+  },
+  {
+   "year": "2025",
+   "en": "Listed on KOSDAQ through the technology growth company special listing system.",
+   "ko": "기술성장기업 특례 제도를 통해 코스닥 시장에 상장했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says 2025 growth will come from expanding process-level use among existing manufacturing customers, rising demand from new public agencies, growth in cloud subscription revenue, and overseas project results.",
+   "ko": "보고서는 2025년 외형 성장이 기존 제조업체 고객의 공정 단위 확산, 신규 공공기관 수요 증가, 클라우드 기반 구독형 매출 확대, 해외 프로젝트 성과에서 비롯될 것으로 전망했다."
+  },
+  {
+   "en": "The report expects operating profit to turn positive in 2025 through operating leverage from revenue growth, even though hiring developers will make higher SG&A unavoidable.",
+   "ko": "보고서는 개발 인력 충원으로 판매관리비 증가가 불가피하지만, 외형 성장에 따른 영업 레버리지 효과로 2025년 영업이익이 흑자전환할 것으로 기대했다."
+  },
+  {
+   "en": "The report notes that cumulative customer count rose from 11 in 2021 to 40 in 2023 and 89 at the end of 3Q25.",
+   "ko": "보고서는 누적 고객사 수가 2021년 11곳에서 2023년 40곳, 2025년 3분기말 기준 89곳으로 늘었다고 짚었다."
+  },
+  {
+   "en": "The report says Thing Driver collects data from existing equipment and sensors without extra devices, which it views as a cost and scalability advantage.",
+   "ko": "보고서는 Thing Driver가 추가 디바이스 없이 기존 장비와 센서에서 데이터를 수집해 비용 절감과 확장성에서 강점을 가진다고 평가했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says hiring developers makes higher SG&A unavoidable this year, which could offset revenue growth and delay the profit turnaround.",
+   "ko": "보고서는 올해 개발 인력 충원으로 판매관리비 증가가 불가피하다고 밝혔으며, 이는 외형 성장 효과를 상쇄해 흑자전환을 지연시킬 수 있다."
+  },
+  {
+   "en": "The report's profit turnaround forecast depends on 2025 revenue exceeding KRW 10bn, so a shortfall in revenue growth would weaken that outlook.",
+   "ko": "보고서의 흑자전환 전망은 2025년 매출액이 100억원을 넘어서는 것을 전제로 하므로, 매출 성장이 미치지 못하면 전망이 약해질 수 있다."
+  }
+ ],
+ "governance": {
+  "en": "Lim Dae-geun, CEO, is the largest shareholder. As of the end of 2Q25, the largest shareholder and related parties held 36.21% in total, including Lim Dae-geun at 32.45% and Kang Tae-sin at 3.76%. The company operates under a dual CEO system, with Lim Dae-geun overseeing the technology division and research institute and Kang Tae-sin overseeing management support and business divisions. It has no subsidiaries and operates as a standalone company.",
+  "ko": "임대근 대표이사가 최대주주이다. 2025년 2분기말 기준 최대주주 및 특수관계인 합산 지분율은 36.21%이며, 임대근 32.45%, 강태신 3.76%로 구성된다. 각자 대표이사 체제로 운영되며, 임대근 대표이사는 기술 본부와 기술 연구소를, 강태신 대표이사는 경영지원 본부와 사업 본부를 맡는다. 현재 보유한 자회사는 없으며 별도법인으로 운영된다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "86736",
+  "date": "2025-10-14",
+  "title": "흑자전환을 목전에 둔 산업용 AIoT 플랫폼 기업",
+  "page": "https://m.stock.naver.com/research/company/86736"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

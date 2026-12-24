@@ -1,0 +1,46 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed blank-check SPAC whose only purpose is to merge with an unlisted company",
+  "ko": "코스닥 상장 후 비상장 법인과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사"
+ },
+ "overview": {
+  "en": [
+   "Mirae Asset Vision Special Purpose Acquisition 6 Company is a special purpose acquisition company, or SPAC, under the Financial Investment Services and Capital Markets Act. According to the report, its sole business purpose is to list its shares on the KOSDAQ and then merge with an unlisted company. It runs no other business, so it has no products, revenue or customers of its own.",
+   "The company does not earn operating income. It deposited 100% of the offering amount with Korea Securities Finance. The report states that part of the KRW 3.1bn invested by pre-offering shareholders is expected to be used for merger costs. Estimated external advisory costs for the merger total KRW 600mn, made up of KRW 350mn for M&A advisory, KRW 50mn for legal advice, KRW 100mn for accounting advice and KRW 10mn for other costs. The company has capped its operating fund spending at KRW 1,299.5mn across the company formation and listing, operations and merger categories. Under the merger structure described, target shareholders would receive the company's common shares.",
+   "As of the report date, the company is not negotiating with any merger target. Its articles name 15 priority industries, including renewable energy, bio pharmaceuticals and medical devices, and IT convergence systems, but the report says the company is not restricted to any specific industry or size. Under the default structure, the surviving entity would be Mirae Asset Vision Growth Special Purpose Acquisition 1, an unlisted company. If the merger is done through a KOSDAQ listing, the target would survive and the company would be dissolved. The company must complete the merger registration within 36 months of the paid-in date for its initial offering."
+  ],
+  "ko": [
+   "미래에셋비전스팩6호는 자본시장법에 따른 기업인수목적회사이다. 보고서에 따르면 코스닥시장 상장 후 비상장 법인과 합병하는 것이 유일한 사업목적이며, 그 외 사업을 영위하지 않는다. 따라서 자체 제품, 매출, 고객은 없다.",
+   "회사는 영업을 통해 수익을 얻지 않는다. 공모금액 100%를 한국증권금융에 예치했으며, 보고서는 공모전 주주 등이 투자한 31억원 중 일부를 합병 관련 비용으로 사용할 예정이라고 밝혔다. 합병 외부 자문용역 비용은 총 600백만원으로 예상되며, 이는 합병 자문 수수료 350백만원, 법률 자문 수수료 50백만원, 회계 자문 수수료 100백만원, 기타 10백만원으로 구성된다. 회사 운영자금 사용한도는 설립 및 상장 관련 258.5백만원, 운영 관련 247.5백만원, 합병 관련 793.5백만원으로 합계 1,299.5백만원으로 정해져 있다. 보고서에 설명된 합병 구조에서는 합병대상법인 주주가 회사의 보통주를 교부받게 된다.",
+   "보고서 작성 기준일 현재 합병대상회사를 선정하기 위한 협의는 진행하고 있지 않다. 정관은 신재생에너지, 바이오제약 및 의료기기, IT융합시스템 등 15개 중점 산업군을 규정하고 있으나, 보고서는 특정 업종이나 규모에 제약을 두지 않는다고 밝혔다. 기본 합병 구조에서 존속회사는 비상장법인인 미래에셋비전기업인수목적1호 주식회사이다. 코스닥시장 상장을 통한 합병의 경우에는 합병대상법인이 존속하고 회사는 해산한다. 최초 주권 모집의 주금납입일부터 36개월 이내에 합병등기를 완료해야 한다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger registration is not completed within 36 months of the paid-in date for the initial offering, the company must dissolve and return deposited funds to investors.",
+   "ko": "최초 주권 모집의 주금납입일부터 36개월 이내에 합병등기를 완료하지 못하면 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "If the company does not file for merger listing pre-review at least 6 months before the term expires, or no merger filing is made, it is designated as a managed stock. If the cause is not resolved within 1 month, the listing is delisted.",
+   "ko": "존속기한 만료 6개월 전까지 합병 상장예비심사를 청구하지 않거나 합병 관련 신고가 없으면 관리종목으로 지정되며, 지정 후 1개월 내 사유가 해소되지 않으면 상장이 폐지된다."
+  },
+  {
+   "en": "The merger requires a special resolution at the shareholder meeting, approved by at least 2/3 of voting shares present and at least 1/3 of total issued shares.",
+   "ko": "합병에는 주주총회 특별결의가 필요하며, 출석주주 의결권의 2/3 이상과 발행주식총수의 1/3 이상의 승인이 요구된다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260312000319",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

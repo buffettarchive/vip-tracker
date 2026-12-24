@@ -1,0 +1,136 @@
+{
+ "tagline": {
+  "en": "AI video analytics for traffic and security, sold mainly to Korean public agencies",
+  "ko": "교통과 보안용 AI 영상분석 솔루션을 주로 국내 공공기관에 공급"
+ },
+ "overview": {
+  "en": [
+   "Pintel was founded in 2015 and is an AI video analytics company. It holds technology to analyze video in real time without losing original resolution, and it supplies solutions mainly for security and crime prevention and for traffic.",
+   "Pintel's main business is software development and services. For government and local government buyers, it usually combines its video analytics software with hardware such as cameras and servers into a system. It buys some equipment and parts, and it assembles components and servers at its own factory in Yongin Knowledge Industry Center. Based on cumulative 3Q23 revenue, the traffic solution accounted for 62.2%, the security solution for 37.6%, and other services and goods for 0.2%. The source says most current sales are of the PREVAX product. The company listed on KOSDAQ in October 2022 under the technology growth company special listing.",
+   "The report estimates the domestic video analytics market at KRW 161bn in 2018 and expects it to grow at 21.3% a year to KRW 607.8bn in 2025. The report does not give Pintel's market share or ranking. It notes that vendors are competing intensely to gain market position early."
+  ],
+  "ko": [
+   "핀텔은 2015년에 설립된 AI 영상분석 솔루션 기업이다. 영상을 원본 해상도 손실 없이 실시간으로 분석하는 기술을 보유하고 있으며, 주로 보안/방범과 교통 분야에 솔루션을 납품하는 기업이다.",
+   "핀텔은 소프트웨어 개발과 서비스 제공을 주요 사업으로 한다. 정부와 지자체 관급 납품은 영상분석 소프트웨어에 카메라와 서버 등 하드웨어를 결합한 시스템 형태가 대부분이다. 일부 장비와 기자재는 매입해 제조하며, 부품 연결과 서버 조립은 용인 지식산업센터 내 자체 생산공장에서 이뤄지는 것이다. 2023년 3분기 사업보고서 누적 매출 기준 교통 솔루션 비중은 62.2%, 보안 솔루션 비중은 37.6%, 기타(용역, 상품) 비중은 0.2%이다. 보고서는 현재 판매의 대부분이 PREVAX 제품인 것으로 파악된다고 밝혔다. 핀텔은 2022년 10월 기술성장기업 특례로 코스닥에 상장했다.",
+   "보고서는 국내 영상분석 시장이 2018년 1,610억원 규모에서 연평균 21.3%로 성장해 2025년 6,078억원에 이를 것으로 추정했다. 보고서에는 핀텔의 시장점유율이나 순위가 제시되지 않았다. 보고서는 시장 선점을 위한 업체 간 경쟁 강도가 높다고 봤다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q23 cumulative revenue (business report basis)",
+   "ko": "2023년 3분기 누적 매출 (사업보고서 기준)"
+  },
+  "items": [
+   {
+    "en": "Traffic solution",
+    "ko": "교통 솔루션",
+    "pct": 62.2
+   },
+   {
+    "en": "Security solution",
+    "ko": "보안 솔루션",
+    "pct": 37.6
+   },
+   {
+    "en": "Other (services, goods)",
+    "ko": "기타(용역, 상품)",
+    "pct": 0.2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "AVAX: background-modeling video analytics for small sites, detecting intrusion, people counting, loitering and crosswalk pedestrians from CCTV, used in security surveillance, crosswalk monitoring and parking monitoring. Stand-alone design.",
+   "ko": "AVAX: 배경모델링 기반 영상분석 솔루션으로, CCTV에서 침입 감시, 통행자 계수, 배회 감시, 횡단보도 보행자 인식 등을 수행하는 독립형 제품이다."
+  },
+  {
+   "en": "PREVAX: deep-learning video analytics with a client-server architecture for large volumes of video, productized as a next-generation detector for traffic control and used mainly in traffic.",
+   "ko": "PREVAX: 딥러닝 기반 영상분석 솔루션으로, 대용량 영상을 처리하는 클라이언트 서버 방식이며 교통 분야의 차세대 검지기로 제품화된 것이다."
+  },
+  {
+   "en": "Pintel Net: next-generation AI video analytics solution in development that adds cloud and SoC functions.",
+   "ko": "Pintel Net: 클라우드와 SoC 기능을 추가한 차세대 AI 영상분석 솔루션으로, 현재 개발 중이다."
+  }
+ ],
+ "customers": {
+  "en": "Mainly Korean public agencies. The source names Seoul Metropolitan Government, Suwon Special City, Goyang, Wonju, Anyang, the Ministry of Land, Infrastructure and Transport, and Korea Expressway Corporation. The company is preparing to expand sales to domestic construction companies and overseas government agencies.",
+  "ko": "주요 고객은 국내 공공기관이다. 보고서가 명시한 고객은 서울특별시, 수원특례시, 고양시, 원주시, 안양시, 국토교통부, 한국도로공사이다. 핀텔은 국내 건설사와 해외 정부기관으로도 매출을 확대하기 위해 준비 중이다."
+ },
+ "competition": {
+  "en": "The source does not give Pintel's market share or ranking. It says competition among vendors to gain market position early is intense. No competitors are named in the source. The report says Pintel is recognized in the traffic signal linkage system segment of ITS, according to industry opinion.",
+  "ko": "보고서에는 핀텔의 시장점유율이나 순위가 제시되지 않았다. 보고서는 시장 선점을 위한 업체 간 경쟁 강도가 높다고 봤으며, 경쟁사는 명시되지 않았다. 업계 평으로는 핀텔이 ITS 시장 내 교통신호 연계 시스템에 특화되어 있다는 평가이다."
+ },
+ "milestones": [
+  {
+   "year": "2015",
+   "en": "The company was incorporated.",
+   "ko": "법인을 설립했다."
+  },
+  {
+   "year": "2016",
+   "en": "Launched the AVAX product.",
+   "ko": "AVAX 제품을 출시했다."
+  },
+  {
+   "year": "2019",
+   "en": "Launched the PREVAX product.",
+   "ko": "PREVAX 제품을 출시했다."
+  },
+  {
+   "year": "2021",
+   "en": "Built a VDS system for Wonju city's ITS project.",
+   "ko": "원주시 ITS 구축사업에 VDS 시스템을 구축했다."
+  },
+  {
+   "year": "2022",
+   "en": "Listed on KOSDAQ under the technology growth company special listing.",
+   "ko": "기술성장기업 특례로 코스닥에 상장했다."
+  },
+  {
+   "year": "2023",
+   "en": "Built a national road ITS signal response system for the Seoul regional agency.",
+   "ko": "서울청 국도 ITS 감응신호 시스템을 구축했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2024 revenue of KRW 16.2bn (+33.9% YoY) and an operating loss of KRW 1.4bn. It expects the loss to narrow on scale economies and cost cuts, but says a return to operating profit in 2024 will be difficult because of fixed cost burden.",
+   "ko": "보고서가 제시한 2024년 매출액 전망치는 162억원(+33.9% YoY)이고 영업손실 전망치는 14억원이다. 규모의 경제와 비용 절감으로 적자 폭은 줄어들 것으로 보았으나, 고정비 부담으로 2024년 흑자전환은 어려울 것으로 봤다."
+  },
+  {
+   "en": "The report says 2023 revenue was KRW 12.1bn (+38.0% YoY) with an operating loss of KRW 2.8bn, and attributes revenue growth mainly to strong ITS construction demand from city and provincial governments in the traffic segment.",
+   "ko": "보고서에 따르면 2023년 매출액은 121억원(+38.0% YoY), 영업손실은 28억원이다. 매출 성장은 시, 지자체의 ITS 구축 수요가 고성장한 교통 부문에서 주로 나왔다."
+  },
+  {
+   "en": "The report names two key share price drivers: whether ITS pilot projects run with government and local bodies lead to actual orders, and whether revenue from the B2C smart apartment system starts from 2025 as expected.",
+   "ko": "보고서는 주가의 핵심 변수로 정부와 지자체와 함께하는 ITS 실증사업의 실제 수주 여부와, 2025년부터 본격화가 기대되는 B2C 아파트 스마트 시스템의 매출 발생 여부를 꼽았다."
+  },
+  {
+   "en": "The report views the growth of the ITS market and the company's customer diversification efforts positively. It cites Transparency Market Research estimates that the domestic ITS market will grow from KRW 689bn in 2022 to KRW 1.652tn in 2030, an 11.3% CAGR.",
+   "ko": "보고서는 ITS 시장 성장성과 고객 다변화 노력을 긍정적으로 평가했다. 보고서는 Transparency Market Research를 인용해 국내 ITS 시장이 2022년 6,890억원에서 2030년 1조 6,520억원으로 연평균 11.3% 성장할 것으로 봤다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Uncertainty over the timing of customer diversification, as noted in the report.",
+   "ko": "보고서가 언급한 고객 다변화 시점에 대한 불확실성이다."
+  },
+  {
+   "en": "Intense competition among vendors to gain market position early, according to the report.",
+   "ko": "보고서에 따르면 시장 선점을 위한 업체 간 경쟁 강도가 높다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder group is Kim Dong-gi and six related parties, holding 50.96% as of the 3Q23 business report (the report text rounds this to 50.9%). Kim Dong-gi, the CEO, spent more than 30 years in the IT industry, including at Hyundai E&C and LG CNS, before founding the company in 2015. The source does not discuss shareholder returns or treasury shares.",
+  "ko": "최대주주는 김동기 외 특수관계인 6인으로, 2023년 3분기 사업보고서 기준 지분 50.96%를 보유하고 있다(보고서 본문은 50.9%로 표기). 김동기 대표이사는 IT 업계에서 30여년간 경력을 쌓은 뒤 2015년 핀텔을 창업했다. 보고서에는 주주환원이나 자기주식에 대한 내용이 없다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "71069",
+  "date": "2024-01-31",
+  "title": "똑똑한 AI 영상분석 솔루션 기업",
+  "page": "https://m.stock.naver.com/research/company/71069"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

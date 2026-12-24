@@ -1,0 +1,78 @@
+{
+ "tagline": {
+  "en": "Korean logistics company offering container transport, warehousing and port handling services",
+  "ko": "컨테이너 운송, 보관, 항만하역 등 종합물류 서비스를 제공하는 국내 물류기업이다"
+ },
+ "overview": {
+  "en": [
+   "KUKBO was founded on December 28, 1953, and describes itself as a comprehensive logistics company. Its services cover general cargo, container, bulk and heavy cargo transport, plus CY and CFS operations at major ports and inland sites. Customers can consolidate, store, inspect and clear export and import cargo through one provider. The company also runs warehouses with rack systems for precise location control and high stacking, and uses heavy port handling equipment. Beyond basic third-party logistics (storage, handling, transport, packing and distribution processing), it offers fourth-party logistics, including logistics diagnosis and improvement consulting for partners.",
+   "KUKBO earns its revenue from logistics services. In FY2025, the logistics segment generated KRW 4.06bn, or 99.49% of consolidated revenue of KRW 4.08bn. Real estate leasing contributed KRW 21m, or 0.51%.",
+   "The company reports a fleet of more than 120 tractors and more than 500 chassis of various container types. The report states that it handles 740,000 TEU of export and import container cargo annually at major ports nationwide, although the source does not specify the period for this figure. The report does not state KUKBO's market share or rank."
+  ],
+  "ko": [
+   "국보는 1953년 12월 28일 창립되었으며, 스스로를 종합물류기업이라고 소개하고 있다. 일반 화물, 컨테이너, 벌크 및 중량 화물 운송과 주요 항만 및 내륙의 CY, CFS 운영을 제공한다. 고객은 수출입 화물의 혼재, 보관, 검수, 통관을 하나의 업체에서 처리할 수 있다. 회사는 랙 장비를 갖춘 물류센터를 운영해 화물의 정확한 위치 관리와 고단 적재를 지원하며, 최신 하역설비 등 중장비를 보유하고 있다. 보관, 하역, 운송, 포장, 유통가공으로 이루어진 3자물류 기능에 더해 파트너의 물류진단과 물류개선 컨설팅을 포함하는 4자물류 서비스도 제공한다.",
+   "국보의 매출은 물류서비스에서 발생한다. 2025년 기준 물류사업부문 매출은 40.6억원으로 연결재무제표 기준 전체 매출 40.8억원의 99.49%를 차지했다. 부동산 임대 매출은 2,100만원으로 0.51%였다.",
+   "회사는 120여 대의 트랙터와 컨테이너 종류별 500여 대의 샤시를 보유하고 있다고 밝혔다. 보고서는 전국 주요 항만에서 연간 740,000TEU의 수출입 컨테이너 화물을 처리한다고 밝혔으나, 해당 수치의 기준 기간은 원문에 명시되어 있지 않다. 보고서에는 국보의 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (consolidated)",
+   "ko": "2025년 매출 (연결재무제표 기준)"
+  },
+  "items": [
+   {
+    "en": "Logistics: container transport, storage, freight forwarding, bonded cargo storage, container handling and other services",
+    "ko": "물류: 컨테이너 운송, 보관, 운송주선, 보세화물 보관, 컨테이너하역 외",
+    "pct": 99.49
+   },
+   {
+    "en": "Other: real estate leasing",
+    "ko": "기타: 부동산 임대",
+    "pct": 0.51
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Container transport, storage, freight forwarding, bonded cargo storage and container handling, used for moving and storing export and import cargo",
+   "ko": "컨테이너 운송, 보관, 운송주선, 보세화물 보관, 컨테이너하역으로 수출입 화물의 운송과 보관에 쓰인다"
+  },
+  {
+   "en": "Real estate leasing, listed in the source under the brand column as 투에이치타운",
+   "ko": "부동산 임대이며, 원문 주요상표 칸에 투에이치타운으로 표기되어 있다"
+  }
+ ],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1953",
+   "en": "Company founded on December 28, 1953.",
+   "ko": "1953년 12월 28일 창립되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says KUKBO is developing IT systems and platforms to move toward smart logistics using fourth industrial technologies.",
+   "ko": "보고서에 따르면 국보는 4차산업 기술을 접목한 스마트 물류 전환을 위해 IT 시스템과 플랫폼을 개발하고 있다."
+  },
+  {
+   "en": "The sales table shows consolidated revenue of KRW 4.08bn for FY2025, KRW 40.64bn for FY2024 and KRW 54.47bn for FY2023.",
+   "ko": "매출 표에 따르면 연결 기준이 아닌 연결재무제표 기준 매출은 2025년 40.8억원, 2024년 406.4억원, 2023년 544.7억원이다."
+  },
+  {
+   "en": "The FY2023 sales table includes an apparel segment (golf apparel wholesale and retail, per the source) with KRW 18.54bn of sales. The table shows no apparel sales for FY2024 or FY2025.",
+   "ko": "2023년 매출 표에는 골프의류 도소매업 등의 의류사업부문 매출 185.4억원이 포함되어 있으며, 2024년과 2025년에는 의류 매출이 표시되지 않았다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260330001343",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,109 @@
+{
+ "tagline": {
+  "en": "Conversational AI software that upgrades client call centers into AI contact centers",
+  "ko": "기존 콜센터에 AI 상담과 음성인증을 구현하는 대화형 AI 소프트웨어 기업"
+ },
+ "overview": {
+  "en": [
+   "RAPEECH is a software company that uses Conversational AI to add AI consultation, AI assistant and voice authentication services to the call center infrastructure its existing customers already operate, turning those centers into AI contact centers (AICC). The company focuses on the Service segment of the Conversational AI market, which covers integration, design, analysis, operation and performance improvement needed to put speech technology into live services. The Platform segment, built on speech recognition engines, is described as a separate market.",
+   "Revenue comes mainly from supplying its ConvAIv1.0 products (EMBUS, ORCHE, PS and ASENTI) to individual customers, with prices set by each customer's requirements rather than a standard price list. Maintenance and other services under M&S contracts, along with the CETERA line, make up the rest. FY2025 revenue was KRW 16.064bn, and maintenance and other services accounted for 30.2% of it. All sales recorded in 2023, 2024 and 2025 were domestic.",
+   "The source says the company sells mainly through partnerships, because one vendor cannot build a full AICC service alone. It enters new bids early in finance and telecom projects to win similar work, and in the public sector it has a ConvAI product designated as an excellent R&D innovation product by the Public Procurement Service. The source says the company completed a welfare platform for the visually impaired in 2H24 and plans to extend similar services to city, provincial and county governments."
+  ],
+  "ko": [
+   "라피치는 대화형 AI 기술로 기존 고객사가 보유한 콜센터 인프라에 AI 상담, AI 비서, 음성인증 서비스를 구현하여 AI 컨택센터(AICC)로 전환하는 소프트웨어 기업이다. 음성인식 엔진 중심의 Platform 시장보다 원천기술을 실제 서비스에 적용하는 Service 시장에 주력하고 있다고 사업보고서는 밝히고 있다. Service 시장은 인프라 연동, 설계, 분석, 운영, 성능 개선 등을 포괄한다.",
+   "매출은 주로 ConvAIv1.0 제품군인 EMBUS, ORCHE, PS, ASENTI를 고객사별로 공급하여 발생한다. 제품 가격은 표준 판매가격이 아니라 고객사 요구사항에 따라 정해진다. 여기에 M&S 유지보수 및 기타 매출과 CETERA 매출이 더해진다. 2025년 매출액은 16,064백만원이며, 유지보수 및 기타 매출은 그중 30.2%를 차지했다. 2023년부터 2025년까지 매출은 모두 내수였다.",
+   "사업보고서에 따르면 AICC 서비스는 단일 업체가 구축하기 어려워 관련 업체와의 협력을 토대로 판매를 확대하는 전략을 취하고 있다. 금융, 통신 분야에서는 신규 사업 입찰에 선제적으로 참여하여 유사 사업의 수주율을 높이는 방식을 택했다. 공공 분야에서는 조달청 우수연구개발 혁신제품으로 지정된 ConvAI를 활용하여 2024년 하반기에 시각장애인 교육 및 복지재단 플랫폼 개발을 완료했으며, 이후 시, 도, 군으로 확대할 계획이라고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "EMBUS (AI bot gateway)",
+    "ko": "EMBUS (AI Bot 게이트웨이)",
+    "pct": 42.1
+   },
+   {
+    "en": "ORCHE (orchestration engine)",
+    "ko": "ORCHE (오케스트레이션 엔진)",
+    "pct": 14.9
+   },
+   {
+    "en": "PS (AI service operations)",
+    "ko": "PS (AI 서비스 운영관리)",
+    "pct": 3.7
+   },
+   {
+    "en": "ASENTI (voice authentication)",
+    "ko": "ASENTI (음성인증)",
+    "pct": 0.4
+   },
+   {
+    "en": "CETERA (other)",
+    "ko": "CETERA (기타)",
+    "pct": 8.7
+   },
+   {
+    "en": "Maintenance and other services",
+    "ko": "유지보수 및 기타",
+    "pct": 30.2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "EMBUS: AI bot gateway product that delivers AI bot services across customer contact channels",
+   "ko": "EMBUS: 다양한 상담채널을 통해 AI 봇 서비스를 제공하는 AI Bot 게이트웨이 제품"
+  },
+  {
+   "en": "ORCHE: orchestration engine that analyzes customer questions and selects the best answer from internal or external AI solutions",
+   "ko": "ORCHE: 고객 질문을 분석하여 내부 또는 외부 AI 솔루션 중 최적의 답변을 제공하는 멀티 AI 솔루션 판단엔진"
+  },
+  {
+   "en": "PS: operations product covering AI service design, development, testing, deployment, monitoring and performance verification",
+   "ko": "PS: AI 서비스의 설계, 개발, 테스트, 구축, 모니터링, 성능검증을 담당하는 운영관리 제품"
+  },
+  {
+   "en": "ASENTI: voice authentication product that extracts voice features as biometric data and compares them in later calls",
+   "ko": "ASENTI: 대화 중 목소리 특징을 생체정보로 추출하고 이후 대화에서 비교하여 인증하는 제품"
+  },
+  {
+   "en": "Maintenance (M&S) and other services: fault response and operational development under post-delivery contracts, on-site or off-site",
+   "ko": "유지보수(M&S) 및 기타 서비스: 납품 후 계약에 따라 장애대처와 운영에 필요한 개발을 상주 또는 비상주 형태로 수행"
+  },
+  {
+   "en": "CETERA: appears as a separate sales line, but the source gives no product description",
+   "ko": "CETERA: 별도 매출 항목으로 기재되어 있으나 사업보고서에 제품 설명은 없음"
+  }
+ ],
+ "customers": {
+  "en": "The source lists four customers with at least 10% of revenue, shown as A, B, C and D. Together they accounted for 67.7% of revenue. A (18.6%) and C (16.5%) bought mainly EMBUS, B (18.5%) bought ORCHE, and D (14.1%) bought M&S and EMBUS. The source states that none of these customers is a related party. It also says the company's bids in finance and telecom are the main channel for similar projects.",
+  "ko": "사업보고서는 매출 비중이 10% 이상인 고객사 4곳을 A, B, C, D로 표기했으며, 이들의 합계 비중은 67.7%이다. A사(18.6%)와 C사(16.5%)는 주로 EMBUS를, B사(18.5%)는 ORCHE를, D사(14.1%)는 M&S 및 EMBUS를 구매했다. 보고서 제출일 현재 특수관계에 해당하는 매출처는 없다고 명시하고 있다. 금융, 통신 분야 입찰이 유사 사업의 주요 수주 경로라고 설명한다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Completed development in 2H24 of a platform for the visually impaired education and a welfare foundation, built on ConvAI",
+   "ko": "2024년 하반기 ConvAI 기반 시각장애인 교육 및 복지재단 서비스 플랫폼 개발 완료"
+  },
+  {
+   "year": "2025",
+   "en": "As of the reference date, 20 ongoing projects carried KRW 5.300bn in total order value, with KRW 2.684bn of order backlog remaining",
+   "ko": "기준일 현재 진행 중인 프로젝트 20건의 수주총액은 5,299,983천원, 수주잔고는 2,684,112천원이다"
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311003697",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

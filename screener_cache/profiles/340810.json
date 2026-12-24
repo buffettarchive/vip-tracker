@@ -1,0 +1,146 @@
+{
+ "tagline": {
+  "en": "AI face recognition software for airports, government buildings and financial firms",
+  "ko": "공항, 공공기관, 금융사에 얼굴인식 소프트웨어를 공급하는 AI 영상인식 기업이다"
+ },
+ "overview": {
+  "en": [
+   "The company, founded in May 2010, develops AI algorithms, builds and processes AI training data, and designs and develops face recognition hardware and software. It has focused on face recognition and is now extending into object recognition. It listed on KOSDAQ in May 2023 through the technology growth company special listing route.",
+   "On the 3Q23 business report basis, product sales (airport, building and kiosk systems) were 69% of revenue and service sales (identity verification, data management, products and other) were 31%. Its main customers have been public institutions, chiefly Incheon International Airport Corporation and the Ministry of the Interior and Safety (MOIS).",
+   "The company holds Liveness technology for detecting spoofing attempts, which the report says can detect 3D masks using an RGB camera and which it describes as unique in Korea. In NIST FRVT tests, the company ranked first in Korea across all 1:N categories and four 1:1 categories as of December 2020, and first globally in the VISA-Kiosk and Paperless Travel categories as of September and October 2021."
+  ],
+  "ko": [
+   "씨유박스는 2010년 5월 설립된 AI 전문기업이다. 주요 사업은 AI 알고리즘 개발, AI 학습데이터 구축과 가공, 얼굴인식 관련 하드웨어와 소프트웨어의 설계 및 개발이다. 얼굴인식에 집중해 왔으며 현재 객체인식 분야로 기술 범위를 넓히고 있다. 2023년 5월 기술성장기업 특례상장으로 코스닥에 상장했다.",
+   "2023년 3분기 사업 보고서 기준 매출 비중은 제품 매출이 69%, 용역 매출이 31%였다. 제품 매출은 공항, 빌딩, 키오스크 등에 설치되는 얼굴인식 시스템이다. 용역 매출은 본인인증, 데이터 관리, 상품 등이다. 주요 고객은 인천국제공항공사, 행정안전부 등 공공기관이었다.",
+   "얼굴 위변조 검출 기술인 Liveness 기술을 보유하고 있으며, RGB 카메라로 3D 마스크까지 검출할 수 있는 기술이다. 보고서는 이 검출 방식을 국내 유일로 소개했다. NIST FRVT 평가에서는 2020년 12월 기준 1:N 전 부문 및 1:1 4개 부문 국내 1위였고, 2021년 9월과 10월 기준으로는 VISA-Kiosk, Paperless Travel 영역에서 글로벌 1위였다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue split, 3Q23 business report basis",
+   "ko": "2023년 3분기 사업 보고서 기준 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Product sales (airport, building and kiosk systems)",
+    "ko": "제품 매출(공항, 빌딩, 키오스크 등)",
+    "pct": 69
+   },
+   {
+    "en": "Service sales (identity verification, data management, products and other)",
+    "ko": "용역 매출(본인인증, 데이터 관리, 상품, 기타 등)",
+    "pct": 31
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Face recognition system for airports and buildings, which identifies enrolled individuals from camera feeds. The report says identification takes 0.3 seconds.",
+   "ko": "얼굴인식 시스템: 공항과 빌딩에서 카메라로 인식한 개인을 식별하는 S/W 및 솔루션이다. 보고서에 따르면 0.3초 만에 식별이 가능하다."
+  },
+  {
+   "en": "Liveness detection, which screens for spoofing with phone or tablet screens, printed photos and 3D masks. It supports active and passive modes.",
+   "ko": "Liveness 위변조 검출: 휴대폰 화면, 인쇄물, 3D 마스크를 이용한 얼굴인식 우회 시도를 검출하는 기술이다. 능동형과 수동형을 모두 지원한다."
+  },
+  {
+   "en": "e-KYC identity verification solution for financial firms, covering ID authenticity checks and face-based identity confirmation.",
+   "ko": "e-KYC 본인인증 솔루션: 금융기관의 비대면 신분증 진위확인과 얼굴인증 본인확인에 쓰인다. 신한투자증권, 신한카드, SK증권, IBK기업은행에 납품한 이력이 있다."
+  },
+  {
+   "en": "Face-On, a remote work monitoring solution covering identity checks, two-person detection and abnormal behavior detection, sold on an annual subscription basis.",
+   "ko": "페이스-온: 재택근무자의 신원인증, 2인 감지, 이상행동 감지 등을 제공하는 온라인 모니터링 솔루션이다. 연간 구독료 방식이다."
+  },
+  {
+   "en": "Face-Pay, a face recognition payment technology. The report targets a service launch in the second half of 2024.",
+   "ko": "페이스-페이: 얼굴인식 기반 결제 기술이다. 보고서는 2024년 하반기 서비스 런칭을 목표로 한다고 밝혔다."
+  },
+  {
+   "en": "3D X-Ray baggage screening, which adds AI image reading to carry-on baggage scanners. The report expects meaningful revenue from 2025.",
+   "ko": "3D X-Ray: 휴대 수하물 검색장비에 AI 판독 기술을 적용한 객체인식 솔루션이다. 보고서는 2025년부터 본격적인 매출 발생을 기대했다."
+  },
+  {
+   "en": "Order-Picking robots for logistics centers, which select ordered goods and place them in containers.",
+   "ko": "Order-Picking 로봇: 물류센터에서 주문 상품을 선택해 용기에 담는 로봇이다."
+  }
+ ],
+ "customers": {
+  "en": "Mainly public institutions, notably Incheon International Airport Corporation and MOIS, for airport and building face recognition systems. The company announced a contract with Samsung SDS for 12,000 users on a 5-year subscription for Face-On. The report expects private-sector revenue from e-KYC identity verification and, over the medium term, logistics firms for object recognition. It also expects gradual exports to overseas airports and government agencies.",
+  "ko": "주요 고객은 인천국제공항공사, 행정안전부 등 공공기관이다. 얼굴인식 시스템의 제품 및 용역 매출이 공공기관향으로 발생해 왔다. 씨유박스는 삼성SDS와 12,000명 규모 5년 구독 계약을 체결했다고 밝혔다. 보고서는 본인인증 솔루션을 중심으로 사기업 매출이 발생할 수 있으며, 중장기적으로는 물류서비스 기업향 매출도 기대된다고 전망했다. 해외 공항 및 정부기관향 수출도 점진적으로 기대된다고 보았다."
+ },
+ "competition": {
+  "en": "No market share is given in the source. Rankings cited are NIST FRVT results: first in Korea across 1:N and four 1:1 categories as of December 2020, and first globally in the VISA-Kiosk category as of September 2021 and Paperless Travel as of October 2021. Named competitors are Alchera (listed in Korea), Mesakur Company (unlisted in Korea) and FacePhi (Spain). The report also says that if Order-Picking robots are commercialized, the company may compete with domestic and overseas robot startups.",
+  "ko": "보고서에 시장점유율은 제시되지 않았다. 제시된 순위는 NIST FRVT 평가 결과이며, 2020년 12월 기준 1:N 전 부문 및 1:1 4개 부문 국내 1위, 2021년 9월과 10월 기준 VISA-Kiosk 및 Paperless Travel 영역 글로벌 1위이다. 경쟁사는 국내 상장사 알체라, 국내 비상장사 메사쿠어컴퍼니, 스페인 기업 FacePhi 등이다. 보고서는 Order-Picking 로봇을 상용화할 경우 국내외 로봇 스타트업과도 경쟁할 가능성이 있다고 판단했다."
+ },
+ "milestones": [
+  {
+   "year": "2010",
+   "en": "Founded in May 2010.",
+   "ko": "2010년 5월 설립되었다."
+  },
+  {
+   "year": "2019",
+   "en": "Built the face recognition system for four government comprehensive buildings and the automated immigration gates at Incheon International Airport for the Ministry of Justice.",
+   "ko": "정부 4대 종합청사 얼굴인식 시스템과 인천국제공항 법무부 자동출입국심사대 구축 사업을 수행했다."
+  },
+  {
+   "year": "2020",
+   "en": "Ranked first in Korea across all 1:N categories and four 1:1 categories in NIST FRVT, as of December 2020.",
+   "ko": "NIST FRVT에서 1:N 전 부문 및 1:1 4개 부문 국내 1위를 기록했다(2020년 12월 기준)."
+  },
+  {
+   "year": "2021",
+   "en": "Ranked first globally in the VISA-Kiosk category (September 2021) and the Paperless Travel category (October 2021) in NIST FRVT.",
+   "ko": "NIST FRVT에서 VISA-Kiosk 영역(2021년 9월 기준)과 Paperless Travel 영역(2021년 10월 기준) 글로벌 1위를 기록했다."
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ in May 2023 through the technology growth company special listing route.",
+   "ko": "2023년 5월 기술성장기업 특례상장으로 코스닥에 상장했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2023 revenue of KRW 17.2bn (+2.3% YoY) and an operating loss of KRW 9.0bn, with losses continuing.",
+   "ko": "보고서는 2023년 연간 매출액을 172억원(+2.3% YoY), 영업이익을 -90억원으로 전망했으며 적자가 지속될 것으로 보았다."
+  },
+  {
+   "en": "The report expects 2023 results to fall short of expectations, as revenue from new businesses and the second phase of Smart Pass is expected to be reduced or partly delayed.",
+   "ko": "보고서는 신규 사업과 스마트패스 2차 사업의 매출 반영이 축소되고 일부 지연될 것으로 전망했다."
+  },
+  {
+   "en": "The report cites a global video-data-based AI services market that it expects to grow from USD 5.7bn in 2020 to USD 30.5bn in 2025, at a CAGR of 39.9%.",
+   "ko": "보고서는 글로벌 영상 데이터 기반 AI 서비스 시장 규모가 2020년 57억달러에서 연평균 39.9% 성장해 2025년 305억달러에 이를 것으로 전망했다."
+  },
+  {
+   "en": "The report expects overseas export revenue, the second phase of Smart Pass and new business revenue from Face-On and a smart senior center (경로당) business to begin from 2024.",
+   "ko": "보고서는 2024년부터 해외 수출 발생, 스마트패스 2차 사업 진행, 페이스-온과 스마트 경로당 사업 관련 매출 발생을 기대했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says revenue from new businesses and the second phase of Smart Pass may be reduced or delayed.",
+   "ko": "보고서는 신규 사업과 스마트패스 2차 사업의 매출 반영이 축소되거나 일부 지연될 수 있다고 판단했다."
+  },
+  {
+   "en": "The report expects rising costs to weigh on 2023 profitability, with a year-on-year decline that it considers unavoidable.",
+   "ko": "보고서는 각종 비용 증가로 2023년 손익이 전년 대비 부진할 것이 불가피하다고 전망했다."
+  },
+  {
+   "en": "The report expects meaningful 3D X-Ray revenue only from 2025, after demonstration projects from 2023 to 2025.",
+   "ko": "보고서는 3D X-Ray의 본격적인 매출이 2023년부터 2025년까지 실증사업을 거친 후 2025년부터 발생할 것으로 기대했다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder and related parties are Nam Woon-sung and 4 others, holding 25.1% (3Q business report basis). The cover page lists Nam Woon-sung and 2 others. ㈜시스원, an unlisted system integrator and business partner, holds 7.4%, which the report views as a simple investment. Treasury shares are 0.5% and other shareholders hold 67.0% (end of September 2023). Nam Woon-sung, the CEO, founded the company in May 2010.",
+  "ko": "최대주주 및 특수관계인은 남운성 외 4인으로 지분 25.1%를 보유하고 있다(3분기 사업보고서 기준). 표지에는 남운성 외 2인으로 표기되어 있다. 사업 파트너인 비상장 시스템통합 서비스사 ㈜시스원은 7.4%를 보유하며, 보고서는 단순투자 목적으로 파악했다. 자사주는 0.5%이고 기타 주주는 67.0%이다(2023년 9월말 기준). 남운성 대표이사는 2010년 5월 씨유박스를 창업했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "69778",
+  "date": "2023-11-21",
+  "title": "AI 영상인식 테크 리더 기업",
+  "page": "https://m.stock.naver.com/research/company/69778"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

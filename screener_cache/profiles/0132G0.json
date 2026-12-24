@@ -1,0 +1,52 @@
+{
+ "tagline": {
+  "en": "Blank-check SPAC that plans to list on KOSDAQ and then merge with an unlisted company",
+  "ko": "코스닥 상장 후 비상장 기업과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Kyobo 20 Special Purpose Acquisition Company is a SPAC. Under the Capital Markets Act, its only stated business purpose is to list its shares on the KOSDAQ market and then merge with another company. It has no other business. The company was incorporated on 31 October 2025.",
+   "The company has no products, sales or revenue. Under its articles, it must merge in a pure merger form, and the source says it cannot use a simplified or small-scale merger or a new-incorporation merger. It plans to deposit 100% of the public offering amount with Kookmin Bank, and the source mentions an investment amount of KRW 3.2bn from pre-offering shareholders, part of which may be used for merger costs. Estimated external advisory costs for a merger total KRW 0.55bn. Investors would receive the company's common shares in exchange for shares of the merged target. As of the filing, no target had been selected and no selection talks had taken place.",
+   "The company must complete merger registration within 36 months of the first share payment date, otherwise it dissolves and returns deposited funds. The source lists 13 industries from its articles as priority areas for future mergers, such as renewable energy, bio pharmaceuticals and medical devices, and software and services. The source does not name any specific company or give any market share or ranking for the company."
+  ],
+  "ko": [
+   "교보20호스팩은 기업인수목적회사이다. 자본시장법에 따라 회사의 주권을 코스닥시장에 상장한 후 다른 회사와 합병하는 것을 유일한 사업목적으로 하며, 그 외 별도의 사업은 영위하지 않는다. 회사는 2025년 10월 31일에 설립되었다.",
+   "회사에는 제품, 매출, 수익이 없다. 정관에 따라 순수 합병 방식으로만 합병할 수 있으며, 간이합병과 소규모 합병은 할 수 없다고 명시되어 있다. 공모금액의 100%를 국민은행에 예치할 예정이며, 공모전 주주의 투자금액 32억원 중 일부를 합병 관련 비용으로 사용할 예정이라고 명시되어 있다. 합병 외부 자문 비용은 예상액 기준 총 5.5억원이다. 투자자는 합병 대상 법인의 주주로서 회사의 보통주를 받게 된다. 제출 시점에 합병 대상 법인은 정해지지 않았으며 합병대상 선정을 위한 협의도 진행되지 않았다.",
+   "회사는 최초 주금납입일로부터 36개월 이내에 합병등기를 완료해야 하며, 완료하지 못하면 해산하고 예치자금을 반환한다. 보고서는 정관에 규정된 13개 중점 산업군을 제시하고 있으며, 신재생에너지, 바이오제약과 의료기기, 소프트웨어와 서비스 등이 포함된다. 특정 기업은 명시되어 있지 않으며, 회사의 시장 점유율이나 순위에 대한 정보도 제시되어 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2025",
+   "en": "Incorporated on 31 October 2025 as a SPAC whose only purpose is to merge after KOSDAQ listing.",
+   "ko": "2025년 10월 31일 설립되었으며, 코스닥 상장 후 합병하는 것을 유일한 목적으로 한다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If merger registration is not completed within 36 months of the first share payment date, the company dissolves and deposited funds are returned to investors under its articles.",
+   "ko": "최초 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 정관에 따라 회사가 해산하고 예치자금을 투자자에게 지급한다."
+  },
+  {
+   "en": "If the shares are not listed within 90 days of the first share payment date, the company dissolves under its articles.",
+   "ko": "최초 주금납입일로부터 90일 이내에 주권이 상장되지 않으면 정관에 따라 회사가 해산한다."
+  },
+  {
+   "en": "A merger requires a special resolution at the shareholders meeting, meaning two-thirds or more of the votes cast and one-third or more of total issued shares. Dissenting shareholders may request share purchase under the Capital Markets Act.",
+   "ko": "합병에는 주주총회 특별결의가 필요하며, 출석 의결권의 3분의 2 이상과 발행주식총수의 3분의 1 이상이 요구된다. 반대 주주는 자본시장법에 따라 주식매수청구권을 행사할 수 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260330001178",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,129 @@
+{
+ "tagline": {
+  "en": "Fabless maker of display driver ICs, with MCU and heat dissipation substrate lines",
+  "ko": "디스플레이 구동칩(DDI) 팹리스 기업, MCU와 방열기판 사업 병행"
+ },
+ "overview": {
+  "en": [
+   "LX세미콘 is a fabless system semiconductor company that designs, manufactures and sells display panel components and parts for automobiles and home appliances. Its core product is the display driver IC (DDI), which drives display panels, supported by T-Con, power management ICs (PMIC) and touch products. Wafer fabrication, testing and packaging are carried out by outside specialists.",
+   "DDI accounted for 85.08% of cumulative revenue as of the end of 3Q26, and exports accounted for 99.42% of cumulative revenue in the same period. Two customers each accounted for 10% or more of cumulative revenue, at KRW 686.0bn and KRW 239.3bn. Major panel makers set purchasing policies under which required volumes are typically ordered on a cycle of about 10 weeks.",
+   "The company is diversifying into MCUs and ceramic heat dissipation substrates. The source says the company mass produced the first automotive MCU in Korea, and that its heat dissipation substrates have been mass produced at the Siheung campus since April 2025, with annual capacity of about 250,000 sheets. The substrates are produced in-house, unlike the fabless chip business.",
+   "Omdia ranks LX세미콘 in the Top 3 of DDI vendors for 2025. Results have weakened: FY2025 consolidated revenue was KRW 1,639.1bn, down 12.1% year on year, and operating profit was KRW 108.9bn, down 34.8%. Cumulative 3Q26 revenue was KRW 1,125.9bn, down 9.9% year on year, and the three-month operating result in 3Q26 turned into a loss of KRW 15.6bn."
+  ],
+  "ko": [
+   "LX세미콘은 디스플레이 패널과 자동차, 가전용 부품을 설계, 제조, 판매하는 팹리스 시스템 반도체 기업이다. 주력 제품은 디스플레이 패널을 구동하는 디스플레이 구동칩(DDI)이며, T-Con, 전력관리반도체(PMIC), 터치 제품을 함께 보유하고 있다. 웨이퍼 제조, 테스트와 패키징은 외부 전문 업체가 수행한다.",
+   "2026년 3분기말 누적 매출액에서 DDI가 85.08%를 차지했으며, 같은 기간 누적 매출액 중 수출 비중은 99.42%였다. 누적 매출액의 10% 이상을 차지한 고객은 2개사이며, 누적 매출액은 각각 6,860억원과 2,393억원이다. 주요 패널업체의 구매 정책상 필요 물량은 통상 약 10주 주기로 발주된다.",
+   "MCU와 방열기판으로도 사업을 다각화하고 있다. 자료에 따르면 MCU는 국내 가전용 시장을 중심으로 수요 기반을 확보했으며 국내 최초로 자동차용 MCU를 양산했다. 방열기판은 시흥캠퍼스에서 2025년 4월부터 양산 중이며, 연간 생산능력은 약 25만장이다. 방열기판은 팹리스 방식과 달리 자체 생산 체제로 운영된다.",
+   "Omdia 자료 기준 2025년 DDI 업체 중 Top 3에 해당한다. 실적은 약화되었다. 2025년 연결 매출액은 16,391억원으로 전년 대비 12.1% 감소했고, 영업이익은 1,089억원으로 34.8% 감소했다. 2026년 3분기 누적 매출액은 11,259억원으로 9.9% 감소했으며, 3분기 3개월 영업이익은 156억원 손실로 적자 전환했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Share of cumulative revenue as of 3Q26 end",
+   "ko": "2026년 3분기말 누적 매출액 비중"
+  },
+  "items": [
+   {
+    "en": "Display Driver IC (DDI)",
+    "ko": "디스플레이 구동칩(DDI)",
+    "pct": 85.08
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Display driver IC (DDI): chips that drive display panels, covering LCD and OLED types including P-OLED DDI. It is the main product.",
+   "ko": "디스플레이 패널을 구동하는 칩으로 LCD와 OLED용 제품, P-OLED DDI를 포함한다. 주력 제품이다."
+  },
+  {
+   "en": "Timing Controller (T-Con): controls panel timing and handles OLED image quality, compensation and power tasks through algorithms and system solutions.",
+   "ko": "패널의 구동 타이밍을 제어하는 칩으로, OLED 화질 보정과 전력 최적화 기능을 알고리즘과 시스템 솔루션으로 구현한다."
+  },
+  {
+   "en": "Power Management IC (PMIC): power management chips for display panel drive.",
+   "ko": "디스플레이 패널 구동에 필요한 전력을 관리하는 칩이다."
+  },
+  {
+   "en": "Touch products within the SoC and other segment.",
+   "ko": "SoC 외 부문에 포함된 터치 제품이다."
+  },
+  {
+   "en": "Micro Controller Unit (MCU): used in home appliances and automobiles. The company mass produced the first automotive MCU in Korea.",
+   "ko": "가전과 자동차에 쓰이는 마이크로 컨트롤러 유닛(MCU)이다. 국내 최초로 자동차용 MCU를 양산했다."
+  },
+  {
+   "en": "Ceramic heat dissipation substrate: produced in-house at the Siheung campus since April 2025, with annual capacity of about 250,000 sheets.",
+   "ko": "시흥캠퍼스에서 2025년 4월부터 자체 생산하는 세라믹 방열기판이다. 연간 생산능력은 약 25만장이다."
+  }
+ ],
+ "customers": {
+  "en": "The source does not name customers. Its main buyers are panel makers, whose purchasing policies typically result in orders for required volumes about every 10 weeks. As of the 3Q26 end, two customers each accounted for 10% or more of cumulative revenue, at KRW 686.0bn and KRW 239.3bn.",
+  "ko": "자료는 고객사를 밝히지 않았다. 주요 고객은 패널업체이며, 패널업체의 구매 정책상 필요 물량은 통상 약 10주 주기로 발주된다. 2026년 3분기말 기준 매출액의 10% 이상을 차지한 고객은 2개사이며, 누적 매출액은 각각 6,860억원과 2,393억원이다."
+ },
+ "competition": {
+  "en": "Omdia (Display Driver IC Market, 2026.04) ranks LX세미콘 in the Top 3 of DDI vendors for 2025. The source attributes intensifying competition to Chinese panel makers strengthening their LCD market dominance and expanding use of Chinese-made ICs. No competitor names are given in the source.",
+  "ko": "Omdia 자료(Display Driver IC Market, 2026.04) 기준 2025년 DDI 업체 중 Top 3에 해당한다. 자료는 중국 패널업체의 LCD 시장 지배력 강화와 중국산 IC 적용 확대로 경쟁이 심화되고 있다고 설명한다. 경쟁사는 자료에 명시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Founded on November 11, 1999.",
+   "ko": "1999년 11월 11일 설립되었다."
+  },
+  {
+   "year": "2022",
+   "en": "Listed on KOSPI on November 3, 2022.",
+   "ko": "2022년 11월 3일 코스피에 상장했다."
+  },
+  {
+   "year": "2025",
+   "en": "Began mass production of ceramic heat dissipation substrates in April 2025 at the Siheung campus, where it built a factory of about 3,000 pyeong.",
+   "ko": "2025년 4월부터 시흥캠퍼스에서 방열기판 양산을 시작했다. 이곳에 3천 평 규모의 공장을 구축했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source expects the DDI market, based on company estimates, to shrink from USD 8.9bn in 2025 to USD 8.4bn in 2026 before expanding to USD 9.3bn in 2029.",
+   "ko": "자료는 자사 추정치를 기준으로 DDI 시장 규모가 2025년 8.9십억 달러에서 2026년 8.4십억 달러로 줄었다가 2029년 9.3십억 달러로 확대될 것으로 전망했다."
+  },
+  {
+   "en": "The source expects smartphone shipments to fall from about 1.3bn units in 2025 to about 1.0bn in 2027 on longer replacement cycles and memory cost pressure, before a gradual recovery.",
+   "ko": "자료는 교체 주기 증가와 메모리 가격 상승에 따른 원가 부담으로 스마트폰 출하량이 2025년 약 13억 대에서 2027년 약 10억 대로 줄었다가 점진적으로 회복될 것으로 예상했다."
+  },
+  {
+   "en": "The source says the company is responding to intensifying competition by expanding higher value-added products, diversifying customers and regions, and strengthening quality and supply chain response.",
+   "ko": "자료는 경쟁 심화에 대응해 고부가가치 제품 확대, 고객과 지역 다변화, 품질과 공급망 대응력 강화에 주력하고 있다고 밝혔다."
+  },
+  {
+   "en": "The source notes that the company operates without borrowings and has entered forward contracts on part of its foreign currency receivables to hedge exchange rate risk.",
+   "ko": "자료에 따르면 차입금 없이 경영하고 있으며, 일부 외화 매출채권에 대해 통화선도 계약을 맺어 환위험을 회피하고 있다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Competition is intensifying as Chinese panel makers strengthen their LCD market dominance and adopt more Chinese-made ICs.",
+   "ko": "중국 패널업체의 LCD 시장 지배력 강화와 중국산 IC 적용 확대로 경쟁이 심화되고 있다."
+  },
+  {
+   "en": "Revenue is concentrated: DDI accounted for 85.08% of cumulative 3Q26 revenue, and two customers each accounted for 10% or more of revenue.",
+   "ko": "2026년 3분기말 누적 매출액에서 DDI가 85.08%를 차지하고, 누적 매출액의 10% 이상을 차지한 고객이 2개사이다."
+  },
+  {
+   "en": "Earnings are weakening: FY2025 operating profit fell 34.8%, and the three-month operating result in 3Q26 turned into a loss of KRW 15.6bn.",
+   "ko": "2025년 영업이익이 34.8% 감소했고, 2026년 3분기 3개월 영업이익은 156억원 손실로 적자 전환했다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder, ㈜LX홀딩스, holds 5,380,524 shares, or 33.08%. Executives of affiliated companies 이윤태 (5,000 shares) and 최성관 (1,600 shares) are related persons. The total stake of the largest shareholder and related persons is 33.12%. As of the 3Q26 report, the company held no treasury shares.",
+  "ko": "최대주주 ㈜LX홀딩스가 5,380,524주, 33.08%를 보유하고 있다. 계열회사 임원인 이윤태가 5,000주, 최성관이 1,600주를 보유하고 있으며, 최대주주 및 특수관계인 합계 지분율은 33.12%이다. 2026년 3분기 보고서 기준 자기주식은 보유하고 있지 않다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "98794",
+  "date": "2026-12-16",
+  "title": "[AI] 디스플레이 구동칩 설계 팹리스 반도체 기업",
+  "page": "https://m.stock.naver.com/research/company/98794"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

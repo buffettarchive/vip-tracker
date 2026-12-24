@@ -1,0 +1,117 @@
+{
+ "tagline": {
+  "en": "AI drug discovery services for pharma and biotech, built on DeepMatcher and NEO-ARS",
+  "ko": "DeepMatcher와 NEO-ARS 기반 AI 신약개발 서비스를 제공하는 제약사와 바이오텍 대상 기업"
+ },
+ "overview": {
+  "en": [
+   "Shinteka Bio was founded in September 2009 as a research institute spin-off and was contributed supercomputing technology for genetic testing by ETRI in 2014. It listed on KOSDAQ in December 2019. As of the report date it had 55 employees (December 2022) and share capital of KRW 6.8bn (December 2022). From 2016 it shifted to AI drug discovery, developing AI solutions to address inefficiencies in traditional drug R&D and running this business through joint research and in-house development. It also provides precision medicine services at university hospitals with which it has collaboration agreements.",
+   "The company's main offering is AI drug discovery platform services sold directly to clients. These comprise (1) DeepMatcher hit compound screening, (2) DeepMatcher lead compound optimization, and (3) NEO-ARS, which predicts personalized neoantigens. Clients pay for these services, and the report says the scope of each engagement determines whether the output is a hit or a lead compound. The report notes that a candidate compound takes about one month to reach the candidate stage, and that the company also runs a self-developed drug pipeline. DeepMatcher screening is offered as a cloud service under the name STB CLOUD, launched in Korea and abroad, with the US launch in December 2022.",
+   "The report describes the company as the most advanced AI drug development company in Korea, but gives no market share or ranking to support this. It compares the company's market capitalization of KRW 112.4bn (as of 26 May 2023) with global peers Schrodinger (US) and Exscientia (UK), and says the company's value is low relative to those peers and to AI medical companies whose share prices have risen sharply. The report puts the global medical AI market at a 50.2% CAGR and expects the US to be the largest single market."
+  ],
+  "ko": [
+   "신테카바이오는 2009년 9월 설립된 연구소 기업으로, 2014년 한국전자통신연구원으로부터 유전자 검사 전용 슈퍼컴퓨팅 기술을 출자받았다. 2019년 12월 코스닥에 상장했다. 보고서 기준 임직원은 2022년 12월 기준 55명, 자본금은 2022년 12월 기준 68억원이다. 2016년부터 전통적인 신약연구개발의 비효율성을 극복하기 위해 AI 신약개발 솔루션을 개발하고, 공동연구와 자체개발을 통해 AI 신약개발 사업을 진행하고 있다. 협업 계약을 맺은 대학병원에 정밀의료 서비스도 제공하고 있다.",
+   "주요 사업은 고객을 대상으로 직접 제공하는 AI 신약 플랫폼 서비스다. 이는 DeepMatcher 유효물질 스크리닝, DeepMatcher 선도물질 최적화, 개인 맞춤 신생항원 발굴 서비스(NEO-ARS)로 구성된다. 보고서는 고객 요청 범위에 따라 Hit 물질 또는 Lead 물질이 도출된다고 설명한다. 후보물질 도출까지 약 한 달이 걸리며, 자체 개발 신약 파이프라인도 진행 중이다. DeepMatcher 유효물질 스크리닝은 STB CLOUD라는 클라우드 서비스로 국내외에 런칭되었으며, 미국 런칭은 2022년 12월이다. 수익은 고객사로부터 발생하는 서비스 용역 매출이 중심이다.",
+   "보고서는 동사를 국내에서 가장 앞선 AI 신약개발 기업으로 소개하나, 이를 뒷받침하는 시장점유율이나 순위는 제시하지 않았다. 2023년 5월 26일 기준 시가총액 1,124억원을 미국 Schrodinger, 영국 Exscientia와 비교하며, AI 의료업체들의 주가가 크게 오른 것에 비해 동사의 가치는 낮은 상태라고 평가했다. 글로벌 의료 인공지능 시장은 연평균 50.2%의 고성장이 예상되며, 미국이 단일 국가 기준 가장 큰 시장이라고 보고서는 설명했다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "DeepMatcher hit compound screening service: AI and supercomputing screen up to 1 billion compounds against a target protein to find candidate hit compounds for drug developers",
+   "ko": "DeepMatcher 유효물질 스크리닝 서비스: AI와 슈퍼컴퓨팅으로 10억종 화합물을 타겟 단백질에 가상으로 결합시켜 신약 후보물질을 찾는 서비스"
+  },
+  {
+   "en": "DeepMatcher lead compound optimization service: further optimizes hit compounds to raise binding affinity, producing lead compounds, scope set by each client",
+   "ko": "DeepMatcher 선도물질 최적화 서비스: 결합력을 높이도록 hit 물질을 최적화해 lead 물질을 도출하는 서비스로, 고객 요청에 따라 범위가 달라진다"
+  },
+  {
+   "en": "NEO-ARS personalized neoantigen prediction service: AI prediction of neoantigens with 3D structure-based binding, used mainly for antibody drugs and cancer vaccine development",
+   "ko": "NEO-ARS 개인 맞춤 신생항원 발굴 서비스: 3차원 구조 기반으로 신생항원의 결합 형태를 예측하는 AI 솔루션으로, 주로 항체 의약품과 암백신 개발에 쓰인다"
+  },
+  {
+   "en": "STB CLOUD: cloud access to the DeepMatcher screening service, launched in Korea and abroad, with the US launch in December 2022. The report says NEO-ARS is expected to be added in the second half of 2023",
+   "ko": "STB CLOUD: DeepMatcher 유효물질 스크리닝을 클라우드로 이용하도록 한 서비스로, 국내외에 런칭되었으며 미국 런칭은 2022년 12월이다. 보고서는 NEO-ARS가 2023년 하반기에 탑재될 예정이라고 밝혔다"
+  },
+  {
+   "en": "Genome big data platform and precision medicine services at collaborating university hospitals, plus a self-developed drug candidate pipeline",
+   "ko": "유전체 빅데이터 플랫폼과 협업 대학병원의 정밀의료 서비스, 그리고 자체 개발 신약 후보물질 파이프라인"
+  }
+ ],
+ "customers": {
+  "en": "The main clients are pharmaceutical companies that outsource candidate discovery to the company. For NEO-ARS, the main clients are biotech companies, with joint development common. The report says the company's services are more active in the United States than in Korea. Named contract partners in the milestone history include CJ Healthcare, Yuhan, LegoChem Biosciences, JW Pharmaceutical, Hanmi Science and MDBioLab. The report also names Inha University Hospital, Severance Hospital and Yeouido St. Mary's Hospital as precision medicine or research partners.",
+  "ko": "주요 고객은 후보물질 발굴을 맡기는 제약사다. NEO-ARS의 주요 고객은 바이오텍으로, 공동개발 형태가 많다. 보고서는 동사 서비스가 국내보다 미국에서 더 활발하다고 설명한다. 연혁에 나온 계약 상대방으로는 CJ헬스케어, 유한양행, 레고켐바이오사이언스, JW중외제약, 한미사이언스, 엠디바이오랩 등이 있다. 정밀의료 또는 연구협력 상대로 인하대병원, 세브란스병원, 여의도성모병원도 언급되었다."
+ },
+ "competition": {
+  "en": "The source gives no market share or ranking for the company. It compares market capitalization only: the company at KRW 112.4bn (26 May 2023), Schrodinger (US) at KRW 3.4tn on the cover and KRW 3.3tn in the body text, and Exscientia (UK) at KRW 1.3tn. The source does not explain how these peers compete with the company.",
+  "ko": "보고서는 동사의 시장점유율이나 순위를 제시하지 않았다. 시가총액만 비교하며, 동사 1,124억원(2023년 5월 26일 기준), 미국 Schrodinger 표지 기준 3.4조원 및 본문 기준 3.3조원, 영국 Exscientia 1.3조원으로 소개했다. 보고서는 이들 경쟁사가 동사와 어떻게 경쟁하는지는 설명하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2009",
+   "en": "Founded in September 2009 as a research institute spin-off company",
+   "ko": "2009년 9월 설립된 연구소 기업으로 출범"
+  },
+  {
+   "year": "2014",
+   "en": "ETRI contributed supercomputing technology for genetic testing and the company was selected as a research institute company",
+   "ko": "한국전자통신연구원이 유전자 검사 전용 슈퍼컴퓨팅 기술을 출자하고 연구소기업으로 선정"
+  },
+  {
+   "year": "2019",
+   "en": "Listed on KOSDAQ in December, and received a strategic investment and MOU from Yuhan",
+   "ko": "12월 코스닥 상장, 유한양행과 전략적 투자 및 MOU 체결"
+  },
+  {
+   "year": "2020",
+   "en": "Co-author on an ICGC paper published in Nature",
+   "ko": "ICGC 논문이 Nature지에 게재되며 공동저자로 참여"
+  },
+  {
+   "year": "2022",
+   "en": "Launched the STB CLOUD AI drug discovery service in the United States in December",
+   "ko": "12월 미국에 AI 신약개발 서비스 STB CLOUD 런칭"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2023 revenue of KRW 1.1bn (+350.8% YoY) and an operating loss of KRW 8.3bn. It attributes the improvement to government support, service revenue from the DeepMatcher platform, and revenue from the STB CLOUD launch.",
+   "ko": "보고서는 2023년 매출액을 11억원(전년比 350.8% 증가), 영업손실을 83억원으로 예상했다. 실적 개선의 원인으로 정부지원금, DeepMatcher 플랫폼의 용역 매출, STB CLOUD 런칭에 따른 매출을 꼽았다."
+  },
+  {
+   "en": "The report says the company's valuation is low relative to global peers and to AI medical companies whose share prices have risen sharply, and that its market capitalization is lower than both domestic and global competitors.",
+   "ko": "보고서는 글로벌 및 국내 경쟁업체 대비 시가총액이 낮고, 최근 AI 의료업체들의 주가가 크게 오른 것에 비해 동사의 가치가 아직 낮다고 평가했다."
+  },
+  {
+   "en": "The report views NEO-ARS as having greater long-term growth potential than DeepMatcher, because it serves antibody and cancer vaccine development where client demand is rising.",
+   "ko": "보고서는 NEO-ARS가 항체 의약품과 암백신 개발에서 서비스 요청이 들어오고 있어 DeepMatcher보다 향후 폭발적 성장 잠재력이 더 크다고 판단했다."
+  },
+  {
+   "en": "The report judges that the share price could rise if DeepMatcher and NEO-ARS continue to generate revenue and if technology exports of candidates under development materialize.",
+   "ko": "보고서는 DeepMatcher와 NEO-ARS를 통한 지속적인 매출 창출과 개발 중인 후보물질의 기술수출이 가시화되면 주가가 오를 수 있다고 판단했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says drug development is high risk and highly uncertain, with an average of more than 10 years and over KRW 2tn in development cost to bring one drug to market.",
+   "ko": "보고서는 신약개발이 고위험, 고수익 분야로 불확실성이 매우 높으며, 하나의 신약을 시판하기까지 평균 10년 이상의 기간과 2조원 이상의 개발비용이 든다고 설명했다."
+  },
+  {
+   "en": "The report's forecast of 2023 improvement depends on government support, DeepMatcher service revenue and the STB CLOUD launch. The source does not quantify how much of the forecast revenue each factor represents.",
+   "ko": "보고서의 2023년 실적 개선 전망은 정부지원금, DeepMatcher 용역 매출, STB CLOUD 런칭에 의존한다. 보고서는 각 요인이 예상 매출에서 차지하는 비중을 제시하지 않았다."
+  }
+ ],
+ "governance": {
+  "en": "The report's cover lists Jung Jong-seon and 7 others as major shareholders with a combined 20.37%. Yuhan holds a 2.5% stake according to the company information section. The report does not discuss treasury shares or shareholder returns, and the report's shareholder composition chart is not fully labelled.",
+  "ko": "보고서 표지는 정종선 외 7인을 주요주주로 기재하며 합산 지분율을 20.37%로 제시했다. 기업개요에서는 유한양행의 지분율이 2.5%로 나온다. 보고서는 자기주식이나 주주환원은 다루지 않았으며, 주주구성 차트는 항목 구분이 명확하지 않다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "65355",
+  "date": "2023-05-31",
+  "title": "국내에서 가장 앞선 AI신약개발 기업",
+  "page": "https://m.stock.naver.com/research/company/65355"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

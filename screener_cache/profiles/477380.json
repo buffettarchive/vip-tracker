@@ -1,0 +1,46 @@
+{
+ "tagline": {
+  "en": "Blank-check acquisition vehicle formed solely to merge with a target company not yet identified",
+  "ko": "합병 대상을 아직 정하지 않은 상태에서 특정 법인과의 합병만을 목적으로 설립된 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Mirae Asset Vision Special Purpose Acquisition 4 Company is a special purpose acquisition company (SPAC) formed for the sole purpose of merging with another company. The source describes no operating business, products or sales. Its assets are the funds raised from its initial public offering of shares, which are held as deposits or in trust and are meant to be used in a merger.",
+   "Investors receive shares only through a merger. In a merger, the shareholders of the target company receive common shares of the SPAC. If the target is a listed company, the merger price is based on the arithmetic average of the volume-weighted average closing prices over the past 1 month and 1 week and the latest closing price, adjusted by a discount or premium of up to 30 percent. If the target is an unlisted company, the price may be set by weighting asset value and earnings value at 1 and 1.5. The source also states that a non-listed target may be priced by agreement with the SPAC.",
+   "The articles of incorporation limit eligible targets. The target's merger price or total assets must be at least 80 percent of the deposited funds, and the SPAC may not merge with certain related parties, including pre-IPO shareholders and their affiliates. The articles list 15 priority industry groups, including renewable energy, biopharma and medical devices, IT and semiconductors, and robot applications, but the source states there is no specific industry or size restriction. The report states that as of its submission, the company was not negotiating with any merger target."
+  ],
+  "ko": [
+   "미래에셋비전스팩4호는 합병을 유일한 목적으로 설립된 기업인수목적회사이다. 원문에는 영업활동, 제품 또는 매출에 대한 내용이 없다. 회사의 자산은 주권 최초 모집으로 조달한 자금이며, 이 자금은 예치 또는 신탁된 상태로 합병에 사용될 예정이다.",
+   "투자자는 합병을 통해서만 사업 가치를 얻게 된다. 합병 시 합병 대상 법인의 주주에게 당사 보통주가 교부된다. 대상 법인이 상장법인인 경우 합병가액은 최근 1개월, 최근 1주일 거래량 가중 평균종가와 최근일 종가를 산술평균한 가액을 기준으로 하며, 100분의 30 범위 내에서 할인 또는 할증할 수 있다. 대상 법인이 비상장법인인 경우 자산가치와 수익가치를 1과 1.5로 가중평균하여 산정할 수 있으며, 당사와의 협의로 가액을 정할 수도 있다고 원문은 밝히고 있다.",
+   "정관은 합병 대상을 제한하고 있다. 합병 대상 법인의 합병가액 또는 자산총액은 예치자금 등의 100분의 80 이상이어야 하며, 최초 모집 전 주주 및 그 관계사 등과는 합병할 수 없다. 정관은 신재생에너지, 바이오제약과 의료기기, IT와 반도체 등 15개 중점 산업군을 정하고 있으나, 원문은 업종이나 규모에 특별한 제약이 없다고 밝혔다. 보고서 제출일 현재 합병 대상 회사를 선정하기 위한 협의는 진행하고 있지 않다고 원문은 밝혔다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger registration is not completed within 36 months from the payment date of the first share offering, the company will be dissolved and deposited funds will be returned to investors.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사가 해산되고 예치자금 등이 투자자에게 지급된다."
+  },
+  {
+   "en": "If a listing preliminary review application for the merger is not filed at least 6 months before the expiry of the term, or no merger resolution filing is made, the company may be designated as a managed issue and delisted if the reason is not resolved within 1 month, according to the source.",
+   "ko": "존속기한 만료 6개월 이전까지 합병 상장예비심사를 청구하지 않거나 합병 결의에 따른 신고가 없으면 관리종목으로 지정될 수 있으며, 지정 후 1개월 이내 사유가 해소되지 않으면 상장이 폐지된다고 원문은 밝혔다."
+  },
+  {
+   "en": "Shareholders who object to the merger may exercise appraisal rights, and the company must then return investment funds under the appraisal procedure. The source also notes that the merger requires a special shareholder resolution of at least two thirds of attending votes and at least one third of total issued shares.",
+   "ko": "합병에 반대하는 주주는 주식매수청구권을 행사할 수 있으며, 회사는 이 절차에 따라 투자금을 반환해야 한다. 원문은 합병에 출석 주주 의결권의 3분의 2 이상과 발행주식총수의 3분의 1 이상의 특별결의가 필요하다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260306000789",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

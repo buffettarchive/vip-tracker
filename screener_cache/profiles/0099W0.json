@@ -1,0 +1,49 @@
+{
+ "tagline": {
+  "en": "SPAC formed solely to merge with a target company, with no target selected yet",
+  "ko": "합병 대상 기업을 아직 정하지 않은 기업인수목적회사(SPAC)이다"
+ },
+ "overview": {
+  "en": [
+   "Mirae Asset Vision Special Purpose Acquisition 11 Company is a special purpose acquisition company (SPAC). According to the annual report, it was formed for the sole purpose of merging with a target company. Its investment case therefore depends on a future merger rather than on an existing operating business.",
+   "The report states that the company is not currently holding merger discussions to select a target. Once a merger agreement is signed, the company plans to disclose it and file for merger listing review under the applicable rules. Under its articles of incorporation, the target must meet a size test of at least 80% of the escrowed funds, measured by merger value or total assets, and must satisfy KOSDAQ listing rules for merger candidates. The articles name 15 priority industries, including renewable energy, bio pharmaceuticals and medical devices, IT and semiconductors, and robot applications. Apart from these priorities, the report states there is no specific restriction on industry or size.",
+   "If no merger is completed within 36 months of the payment date for the initial share offering, the company dissolves and returns the escrowed funds to investors, based on their shareholding ratio. The report estimates total external merger costs at KRW 0.75bn, of which the M&A advisory fee is KRW 0.5bn. It also notes that a financial advisory contract with Mirae Asset Securities may be used during the process, and that no specific service providers have been selected yet."
+  ],
+  "ko": [
+   "미래에셋비전스팩11호는 기업인수목적회사(SPAC)이다. 사업보고서에 따르면 합병을 유일한 목적으로 설립되었다. 따라서 투자 판단은 기존 영업사업이 아닌 향후 이루어질 합병에 의존한다.",
+   "사업보고서는 현재 합병 대상회사를 선정하기 위한 협의를 진행하고 있지 않다고 밝히고 있다. 합병계약을 체결하는 이사회 결의를 하면 관련 공시를 하고 관계 법규에 따라 합병상장 예비심사를 청구할 계획이다. 정관상 합병대상 법인은 합병가액 또는 자산총액이 예치자금 등의 100분의 80 이상이어야 하며, 코스닥시장 상장규정상 합병대상회사 기준을 충족해야 한다. 정관은 신재생에너지, 바이오제약 및 의료기기, IT 및 반도체, 로봇 응용 등 15개 중점 산업군을 정하고 있다. 사업보고서는 이 중점 산업군 외에 업종이나 규모에 특별한 제약은 없다고 밝히고 있다.",
+   "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사는 해산하고 예치자금 등을 투자자에게 지분 보유비율에 따라 지급한다. 사업보고서는 합병과 관련한 외부 용역비용을 총 7.5억원, 즉 KRW 0.75bn으로 예상하고 있으며, 이 중 합병자문수수료는 5억원, 즉 KRW 0.5bn으로 제시하고 있다. 미래에셋증권과 금융자문계약을 통해 비용이 발생할 수 있다고 밝혔으나, 구체적인 용역 제공기관은 아직 정해지지 않았다고 기재되어 있다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "If no merger is completed within 36 months of the initial share payment date, the company dissolves and returns the escrowed funds to investors.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사가 해산하고 예치자금 등을 투자자에게 지급한다."
+  },
+  {
+   "en": "If the company is not listed within 90 days of the initial share payment date, it dissolves under its articles of incorporation.",
+   "ko": "최초 주권 모집의 주금납입일로부터 90일 이내에 주권이 상장되지 않으면 정관에 따라 회사가 해산한다."
+  },
+  {
+   "en": "The report states that no merger target is currently under discussion, and a merger listing review filing is required within the period set by listing rules, failing which the company may be designated as a managed issue and then delisted if the cause is not resolved within one month.",
+   "ko": "사업보고서는 현재 진행 중인 합병 대상 협의가 없다고 밝히고 있으며, 상장규정상 기한 내 합병상장 예비심사를 청구하지 않으면 관리종목으로 지정되고 1개월 내 사유가 해소되지 않으면 상장이 폐지된다고 기재하고 있다."
+  }
+ ],
+ "governance": {
+  "en": "Under a shareholder agreement disclosed in the report, the founding shareholders agreed to refrain from exercising voting rights in a way that affects the merger vote outcome, and they cannot exercise appraisal rights in connection with the merger. This applies to shares acquired before and after the offering, including shares from conversion of convertible bonds. Merger approval requires a special resolution at the shareholders meeting, which needs at least two thirds of votes present and a quorum of at least one third of total issued shares.",
+  "ko": "사업보고서에 공시된 주주간 계약에 따라 발기주주들은 합병 승인 안건에서 합병 결의 결과에 영향을 미치지 않도록 의결권을 행사하고, 합병과 관련한 주식매수청구권을 행사할 수 없다. 이 제한은 공모 전후에 취득한 주식과 전환사채 전환으로 취득한 주식에 동일하게 적용된다. 합병 승인은 주주총회 특별결의가 필요하며, 출석 주주 의결권의 3분의 2 이상과 발행주식총수의 3분의 1 이상의 승인이 요구된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260309001206",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

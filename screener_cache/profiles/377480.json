@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Sells AI systems, AI APIs and consulting to companies and government agencies",
+  "ko": "기업과 정부에 AI 시스템 구축, AI API, 컨설팅을 제공하는 AI 전문 기업이다"
+ },
+ "overview": {
+  "en": [
+   "MAUM AI is a comprehensive AI service company. It combines its own AI technologies into application services and AI human services for companies (B2B) and government bodies (B2G). It commercialized the cloud-based AI platform maum.ai in 2022. Its core tool, maum Orchestra, links its own APIs with third-party APIs from Google, Amazon, Microsoft, Naver and Kakao, as well as external data services such as weather, exchange rates and stock prices, through drag-and-drop.",
+   "Revenue comes from three business lines. AI System builds, which deliver modular maum.ai systems to firms adding AI to their workflows on a cloud or on-premise basis, accounted for 73.3% of 1H23 cumulative revenue. Consulting, delivered through strategic partnerships on digital transformation, AI service implementation and AI data services, accounted for 18.2%. AI API, a cloud-based subscription service, accounted for 3.9%, and other businesses including data accounted for 4.6%. The report notes that on-premise deployments currently make up the larger share of AI System revenue, while cloud-based deployments earn higher profitability.",
+   "The company is loss-making. The report estimates 2023 revenue at KRW 10.3bn (+24.9% YoY) and an operating loss of KRW 4.2bn, an operating margin of -40.8%. For comparison, the report shows 2022 revenue of KRW 8.2bn and an operating loss of KRW 5.5bn. On 11/9 the share price was KRW 29,050 and the market capitalization was KRW 178.7bn."
+  ],
+  "ko": [
+   "마음AI는 자체 보유한 AI 기술을 맞춤 조합하여 AI 애플리케이션 서비스와 인공인간 서비스를 기업(B2B)과 정부(B2G)에 제공하는 종합 인공지능 서비스 기업이다. 2022년 클라우드 기반 인공지능 플랫폼 서비스 maum ai를 개발해 상용화했다. 핵심 도구인 마음오케스트라는 자체 API와 구글, 아마존, MS, 네이버, 카카오 등 타사 API, 날씨, 환율, 주가 등 외부 서비스 API를 드래그 앤 드롭 방식으로 연결하는 기능을 제공한다.",
+   "매출은 세 가지 사업에서 발생한다. AI 시스템 구축사업은 워크플로우에 AI 서비스를 도입하려는 기업에 모듈형 maum.ai 시스템을 클라우드 또는 구축형으로 제공하는 사업으로, 2023년 상반기 누적 매출액의 73.3%를 차지했다. 컨설팅은 디지털 트랜스포메이션, AI 서비스 구현, AI 데이터 서비스를 전략적 파트너십을 통해 제공하는 사업으로 18.2%였다. AI API는 클라우드 기반 구독형 서비스로 3.9%, 데이터 등 기타사업은 4.6%였다. 보고서는 현재 AI 시스템 구축에서는 구축형 비중이 높으나 수익성은 클라우드 기반이 더 높다고 설명한다.",
+   "마음AI는 적자 기조이다. 보고서는 2023년 매출액을 103억원(+24.9%YoY), 영업적자를 42억원, 영업이익률을 -40.8%로 추정했다. 비교를 위해 보고서는 2022년 매출액 82억원, 영업적자 55억원을 제시했다. 11월 9일 기준 주가는 29,050원, 시가총액은 1,787억원이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H23 cumulative revenue",
+   "ko": "2023년 상반기 누적 매출액"
+  },
+  "items": [
+   {
+    "en": "AI System build (cloud and on-premise)",
+    "ko": "AI 시스템 구축",
+    "pct": 73.3
+   },
+   {
+    "en": "Consulting",
+    "ko": "컨설팅",
+    "pct": 18.2
+   },
+   {
+    "en": "AI API (subscription)",
+    "ko": "AI API",
+    "pct": 3.9
+   },
+   {
+    "en": "Other (including data business)",
+    "ko": "기타(데이터 등)",
+    "pct": 4.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "maum Orchestra: AI builder tool that links the company's own APIs with third-party and external APIs to create customized AI services",
+   "ko": "마음오케스트라: 자체 API와 타사, 외부 API를 연결해 맞춤형 AI 서비스를 만드는 도구"
+  },
+  {
+   "en": "AI System modules (meeting minutes, chatbot, voice bot, TMQA quality review, STT/TA for voice-of-customer analysis, vision engine, AI human, M-studio), delivered on cloud or on-premise",
+   "ko": "AI 시스템 모듈(회의록, 챗봇, 음성봇, TMQA, STT/TA(VOC), 시각엔진, AI휴먼, M-studio), 클라우드 또는 구축형으로 제공"
+  },
+  {
+   "en": "AI API subscription service with five core engines (Eyes, Ears, Face, Voice, Language), plus large language model (LLM) and AI human services",
+   "ko": "Eyes, Ears, Face, Voice, Language 5가지 핵심엔진 기반 AI API 구독 서비스와 초거대 AI(LLM), AI휴먼 서비스"
+  },
+  {
+   "en": "Consulting on digital transformation, AI service implementation and AI data services",
+   "ko": "디지털 트랜스포메이션, AI 서비스 구현, AI 데이터 서비스 컨설팅"
+  },
+  {
+   "en": "AI human services, including bank tellers, salespeople, corporate announcers and weather presenters built from the APIs",
+   "ko": "API를 조합한 은행원, 판매원, 사내아나운서, 기상캐스터 등 AI휴먼 서비스"
+  }
+ ],
+ "customers": {
+  "en": "Companies (B2B) and government bodies (B2G). The report cites Shinhan Bank as a customer, which won the AI human setup for its digital innovation branch in June 2021.",
+  "ko": "기업(B2B)과 정부(B2G)이다. 보고서는 2021년 6월 신한은행 디지털혁신점포의 AI휴먼 구축을 수주한 사례를 제시했다."
+ },
+ "competition": {
+  "en": "The report gives no market share or rank for the company and names no direct competitors. It identifies the entry of large companies into the market as a risk that could intensify competition. The report also notes that big tech firms such as NVIDIA and Google dominate the hardware layer of the generative AI value chain, which is outside the company's direct business.",
+  "ko": "보고서는 회사의 시장점유율이나 순위를 제시하지 않았으며 직접 경쟁사도 명시하지 않았다. 대기업의 시장 진출에 따른 경쟁 강도 강화를 리스크로 꼽았다. 또한 생성형 AI 밸류체인의 하드웨어 영역은 엔비디아, 구글 등 빅테크 기업이 장악하고 있다고 설명했으나, 이는 회사의 직접 사업 영역 밖이다."
+ },
+ "milestones": [
+  {
+   "year": "2014",
+   "en": "Founded as Minds Lab, an affiliate of Bogwang Group. In 2015 management acquired the company, separated it from the group and changed the CEO to 유태준.",
+   "ko": "보광그룹 계열사 마인즈랩으로 설립되었다. 2015년 경영진이 인수해 계열에서 분리되었고 대표이사가 유태준으로 변경되었다."
+  },
+  {
+   "year": "2019",
+   "en": "Launched maum.ai AIaaS, a subscription AI service, and implemented the Voice Filter technology, which the report describes as a world first.",
+   "ko": "maum.ai AIaaS 구독형 인공지능 서비스를 정식 출시하고 음성분리필터 기술을 구현했다."
+  },
+  {
+   "year": "2021",
+   "en": "Listed on KOSDAQ through the technology special listing route on 11/23. Launched the AI human M1 in May and won the Shinhan Bank AI human project in June.",
+   "ko": "11월 23일 코스닥 기술특례 상장했다. 5월 AI휴먼 M1을 런칭했고 6월 신한은행 AI휴먼 구축을 수주했다."
+  },
+  {
+   "year": "2022",
+   "en": "Launched the AI builder maum Orchestra in December and commercialized the cloud-based AI platform maum ai. Opened the intelligent AI human M2 in June.",
+   "ko": "12월 AI 빌더 마음오케스트라를 런칭했다. 클라우드 기반 인공지능 플랫폼 maum ai를 상용화했고, 6월 지능형 AI휴먼 M2를 오픈했다."
+  },
+  {
+   "year": "2023",
+   "en": "Changed the company name to MAUM AI and launched the AI platform maum.ai 2.0 along with the intelligent AI human M3. The company also unveiled WoRV, an end-to-end multimodal foundation model for autonomous driving and general robot control.",
+   "ko": "사명을 마음AI로 변경했다. AI 플랫폼 maum.ai 2.0을 런칭하고 지능형 AI휴먼 M3를 오픈했다. 자율주행과 범용 로봇 제어를 위한 워브(WoRV)도 공개했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says the platform approach lets the company deliver customized AI services efficiently, which it sees as a source of differentiation and a positive for profitability.",
+   "ko": "보고서는 플랫폼화를 통해 고객이 원하는 AI 기술 서비스를 효율적으로 제공해 차별화와 수익성 개선에 기여한다고 평가했다."
+  },
+  {
+   "en": "The report highlights R&D as a source of new business. It cites 25 core research personnel developing the base AI engine, with 70% of staff in research and development or service development roles, and infrastructure including an NVIDIA DGX H100 and AWS Direct Connect.",
+   "ko": "보고서는 적극적인 R&D를 신규 사업 창출 요인으로 꼽았다. 기초 AI 엔진 개발 중인 핵심 연구인력 25명, 전체 직원의 70%가 연구개발 또는 서비스 개발 조직에 속한 점, NVIDIA DGX H100과 AWS 다이렉트 커넥트 인프라를 근거로 제시했다."
+  },
+  {
+   "en": "The report notes the company is developing WoRV to enter the robotics and autonomous driving markets.",
+   "ko": "보고서는 로봇 및 자율주행 시장 진출을 위해 워브를 개발 중이라고 언급했다."
+  },
+  {
+   "en": "The report estimates the 2023 PSR at 17.3x, placing it in the upper-middle part of the company's historical PSR band.",
+   "ko": "보고서는 2023년 예상 PSR을 17.3배로 추정하고 역사적 PSR 밴드의 중상단에 위치한다고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Increased market competition as large companies enter the AI market.",
+   "ko": "대기업 진출에 따른 시장 경쟁 강도 강화 우려이다."
+  },
+  {
+   "en": "Ongoing discussions on AI regulation.",
+   "ko": "AI 규제 논의이다."
+  }
+ ],
+ "governance": {
+  "en": "As of 7 Nov 2023, the largest shareholder is representative director 유태준 with 15.9%. Related parties hold a further 4.8%: his children (유서연, 유희연, 유정연) 1.5%, co-holder 황이규 1.1%, and executives 2.2%. The combined stake of the largest shareholder and related parties is 20.7%. The report shows a dividend yield of 0.0% for 2021, 2022 and 2023F.",
+  "ko": "2023년 11월 7일 기준 최대주주는 대표이사 유태준으로 지분율 15.9%이다. 특수관계자 지분은 4.8%이며, 자녀(유서연, 유희연, 유정연) 1.5%, 공동보유자 황이규 1.1%, 임원 2.2%로 구성된다. 최대주주와 특수관계인의 합산 지분율은 20.7%이다. 보고서상 2021년, 2022년, 2023F 배당수익률은 각각 0.0%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "69433",
+  "date": "2023-11-13",
+  "title": "플랫폼화를 통해 효율성을 추구하는 AI전문 기업",
+  "page": "https://m.stock.naver.com/research/company/69433"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

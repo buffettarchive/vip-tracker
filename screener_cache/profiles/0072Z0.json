@@ -1,0 +1,57 @@
+{
+ "tagline": {
+  "en": "SPAC formed to list and then merge with a target company, with no operating business yet",
+  "ko": "상장 후 합병대상법인과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "KB No.33 Special Purpose Acquisition Company was established on June 2, 2025 under the Financial Investment Services and Capital Markets Act. Its only business purpose is to list on the Korea Exchange (KOSPI or KOSDAQ) and then merge with another company. The filing states that it has no operating business, no products or services, and no sales or orders.",
+   "The company plans to deposit 100% of the public offering amount with Korea Securities Finance. Some offering funds may be used for merger-related costs, and the company says these costs will not affect the deposited funds. Expected external service costs are KRW 200mn for due diligence, KRW 200mn for merger advisory, KRW 50mn for legal and KRW 50mn for accounting, totaling KRW 500mn. The company signed an advisory contract with KB Securities on June 11, 2025, and says the counterparties and costs may change later.",
+   "The merger consideration must be at least 80% of the deposited funds, measured by merger value or total assets of the target. The company says it places no industry or regional limit on targets but has listed 17 priority industry groups, including renewable energy, bio pharmaceuticals and medical devices, and software, games and mobile. A merger requires a special resolution at a shareholder meeting, and the company says it is not currently in discussions to select a target. If the merger registration is not completed within 36 months of the first share payment date, the company must dissolve and return deposited funds to investors."
+  ],
+  "ko": [
+   "KB제33호스팩은 자본시장과 금융투자업에 관한 법률에 따라 2025년 06월 02일 설립된 기업인수목적회사이다. 한국거래소 유가증권시장 또는 코스닥시장에 상장한 뒤 다른 회사와 합병하는 것을 유일한 사업목적으로 하며, 영업활동, 판매하는 제품과 서비스, 매출 및 수주는 없다고 공시했다.",
+   "공모금액의 100%를 한국증권금융에 예치할 예정이다. 공모 자금 중 일부는 합병 관련 비용으로 사용될 예정이며, 회사는 이것이 예치자금에 영향을 미치지 않는다고 밝혔다. 예상 외부 용역비용은 기업실사수수료 2억원, 합병자문수수료 2억원, 법률 자문 수수료 5천만원, 회계 자문 수수료 5천만원으로 합계 5억원이다. KB증권과 2025년 06월 11일 자문계약을 체결했으며, 계약 상대방과 비용은 추후 변경될 수 있다고 밝혔다.",
+   "합병대상법인의 합병가액 또는 자산총액은 예치자금 등의 100분의 80 이상이어야 한다. 업종과 지역은 제한하지 않으나 17개 중점 산업군을 정해 두었으며, 여기에는 신재생에너지, 바이오제약, 의료기기, 소프트웨어, 게임, 모바일 산업 등이 포함된다. 합병에는 주주총회 특별결의가 필요하며, 회사는 현재 합병대상회사를 선정하기 위한 협의를 진행하고 있지 않다고 밝혔다. 최초 주권 모집에 따른 주금납입일로부터 36개월 이내 합병등기를 완료하지 못하면 회사를 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2025",
+   "en": "Established on June 2, 2025 under the Financial Investment Services and Capital Markets Act",
+   "ko": "2025년 06월 02일 자본시장과 금융투자업에 관한 법률에 따라 설립되었다"
+  },
+  {
+   "year": "2025",
+   "en": "Signed an advisory contract with KB Securities on June 11, 2025",
+   "ko": "2025년 06월 11일 KB증권과 자문계약을 체결했다"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger registration is not completed within 36 months of the first share payment date, the company must dissolve and return deposited funds to investors",
+   "ko": "최초 주권 모집에 따른 주금납입일로부터 36개월 이내 합병등기를 완료하지 못하면 회사를 해산하고 예치자금 등을 투자자에게 지급해야 한다"
+  },
+  {
+   "en": "If the company is not listed within 90 days of the first share payment date, the articles require dissolution",
+   "ko": "최초 주권 모집에 따른 주금납입일로부터 90일 이내에 상장되지 않으면 정관에 따라 회사를 해산해야 한다"
+  },
+  {
+   "en": "If no preliminary listing review application is filed 6 months before the end of the term, or no merger filing is made, the shares are designated as administrative issues (관리종목) and delisted if the reason is not resolved within 1 month",
+   "ko": "존속기한 만료 6개월 이전까지 합병을 위한 상장예비심사를 신청하지 않거나 합병 관련 법규상 신고가 없으면 관리종목으로 지정되며, 지정 후 1개월 이내 사유가 해소되지 않으면 상장이 폐지된다"
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260310003021",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

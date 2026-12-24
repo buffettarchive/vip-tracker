@@ -1,0 +1,79 @@
+{
+ "tagline": {
+  "en": "Processes cold-rolled steel for large Korean automakers and electronics makers",
+  "ko": "대형 자동차 및 가전 업체에 냉연강판을 가공해 공급하는 철강 가공사"
+ },
+ "overview": {
+  "en": [
+   "Haewon Steeltech was founded in June 1996 and operates as a steel processor. It acts as a coil center for Hyundai Steel, ordering steel products made by Hyundai Steel, shearing and cutting them, and supplying them to end customers. The company holds no brand of its own for these products.",
+   "The company earns revenue from selling processed cold-rolled steel. In 제28기, the only term for which the source reports revenue, total sales were KRW 106.0bn (106,005 million won), of which cold-rolled steel accounted for 104,225 million won, rock board 225 million won and other, mainly by-product sales, 1,555 million won. All sales were domestic. The source reports no revenue figures for 제29기 or 제30기. Named customers include Hyundai Motor, Kia and Samsung Gwangju Electronics. The source does not state the company's market share or rank.",
+   "On June 30, 2023, the company sold its Gwangju plant assets and halted its cold-rolled production line. Its coil center operations for Hyundai Steel ended on July 31, 2023."
+  ],
+  "ko": [
+   "해원에스티는 1996년 06월 설립된 철강 가공사이다. 현대제철의 코일센터 역할을 맡아 현대제철이 만든 철강제품을 주문해 전단 및 절단 처리한 뒤 수요처에 공급했다. 이들 제품에는 자체 상표가 없다고 보고서에 명시되어 있다.",
+   "매출은 냉연강판 가공 제품 판매에서 발생했다. 보고서에서 매출이 확인되는 제28기 매출액은 106,005백만원이었으며, 이 중 냉연강판이 104,225백만원, 락보드가 225백만원, 부산물 매출 등 기타가 1,555백만원이었다. 전량 내수였다. 제29기와 제30기의 매출 수치는 보고서에 제시되지 않았다. 주요 매출처로 현대자동차, 기아자동차, 삼성광주전자가 명시되어 있다. 시장 점유율이나 순위는 보고서에 명시되지 않았다.",
+   "2023년 06월 30일 광주공장 자산을 매각하고 냉연제품 생산라인을 중단했다. 현대제철 코일센터로서의 영업은 2023년 07월 31일자로 종료되었다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Cold-rolled steel sheet, used mainly for automotive inner and outer panels, automotive reinforcement parts and home appliances",
+   "ko": "냉연강판: 자동차 내외판, 자동차 보강재 및 가전용품에 주로 사용됨"
+  },
+  {
+   "en": "Construction materials such as rebar",
+   "ko": "건자재: 철근 등 건설자재"
+  },
+  {
+   "en": "Rock board, described in the source as a new construction material",
+   "ko": "락보드: 신건설자재"
+  },
+  {
+   "en": "Other, mainly by-product sales",
+   "ko": "기타: 부산물 매출 등"
+  }
+ ],
+ "customers": {
+  "en": "Large corporations centered on Hyundai Motor, Kia and Samsung Gwangju Electronics, according to the report.",
+  "ko": "현대자동차, 기아자동차, 삼성광주전자 등 대기업이 주요 매출처이다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1996",
+   "en": "Company founded in June 1996.",
+   "ko": "1996년 06월 설립되었다."
+  },
+  {
+   "year": "2001",
+   "en": "Hot-rolled steel production line added at the Suncheon plant.",
+   "ko": "순천공장에 열연제품 생산라인을 증설했다."
+  },
+  {
+   "year": "2003",
+   "en": "Received a USD 10mn export tower award in 2003, followed by USD 20mn in 2004 and USD 30mn in 2005.",
+   "ko": "2003년 1,000만불 수출탑을 수상했으며, 2004년 2,000만불, 2005년 3,000만불 수출탑을 수상했다."
+  },
+  {
+   "year": "2016",
+   "en": "Production line added at the Gimje plant. The report states that supply contracts with Hyundai HYSCO and Hyundai Steel secured stable sourcing and price stability.",
+   "ko": "김제공장에 생산라인을 증설했다. 보고서에 따르면 현대하이스코, 현대제철 등과 체결한 물품공급계약으로 안정적인 매입처 확보와 가격 안정화가 이루어졌다."
+  },
+  {
+   "year": "2023",
+   "en": "On June 30, the Gwangju plant assets were sold and the cold-rolled production line was halted. Coil center operations for Hyundai Steel ended on July 31.",
+   "ko": "06월 30일 광주공장 자산을 매각하고 냉연제품 생산라인을 중단했다. 현대제철 코일센터 영업은 07월 31일자로 종료되었다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260331002419",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

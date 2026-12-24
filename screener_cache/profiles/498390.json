@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "SPAC seeking a merger with an unnamed private company in designated growth industries",
+  "ko": "특정 합병대상이 정해지지 않은 기업인수목적회사로, 중점 산업군의 비상장 기업과 합병을 추진한다"
+ },
+ "overview": {
+  "en": [
+   "Hanwha Plus No 5 Special Purpose Acquisition Company is a SPAC. Its stated sole business purpose is to merge with another company after its shares are listed on the KOSDAQ market, and the annual report states it conducts no other business.",
+   "The annual report marks the products and sales sections as not applicable, so the company has no revenue. Its funds come from a public offering. The company states that 100% of the offering amount was deposited in a trust with KB Kookmin Bank, and that part of the investors' funds will be used for merger-related costs.",
+   "As of the report, no specific merger target or schedule had been set. The company was established on 30 October 2024 and must complete merger registration within 36 months of the payment date for its IPO shares. The articles name these focus industries: renewable energy, biopharmaceuticals and medical devices, global healthcare, IT convergence systems, software and services, display and mobile, games and materials, cosmetics, and other industries with future growth potential. The company may also merge with sound companies outside these industries."
+  ],
+  "ko": [
+   "한화플러스제5호스팩은 기업인수목적회사이다. 코스닥시장에 주권을 상장한 후 다른 법인과 합병하는 것을 유일한 사업목적으로 하며, 연차보고서상 그 외 별도의 사업은 영위하지 않는다고 기재되어 있다.",
+   "제품 및 서비스와 매출 및 수주상황 항목은 기업인수목적회사로 해당사항이 없다고 기재되어 있어 매출이 없다. 자금은 공모를 통해 조달되었으며, 공모금액의 100%를 국민은행에 신탁했다고 밝혔다. 공모전 주주의 투자금 일부는 합병 관련 비용으로 사용할 예정이다.",
+   "보고서 제출 시점까지 구체적인 합병대상과 합병일정은 확정되지 않았다. 회사는 2024년 10월 30일에 설립되었으며, 기업공개 주식의 주금납입일로부터 36개월 이내에 합병등기를 완료해야 한다. 정관상 중점 산업군은 신재생에너지, 바이오제약 및 의료기기, 글로벌 헬스케어, IT융합시스템, 소프트웨어 및 서비스, 디스플레이 및 모바일, 게임산업 및 소재, 화장품, 그리고 미래 성장 동력을 갖추었다고 판단되는 기타 산업이다. 중점 산업군에 속하지 않는 우량회사와도 합병을 추진할 수 있다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Established on 30 October 2024. Merger registration with another company must be completed within 36 months of the payment date for its IPO shares.",
+   "ko": "2024년 10월 30일에 설립되었다. 기업공개 주식의 주금납입일로부터 36개월 이내에 다른 법인과의 합병등기를 완료해야 한다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If merger registration is not completed within 36 months of the payment date, the articles require the company to dissolve and return deposited funds to investors.",
+   "ko": "주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면, 정관에 따라 회사를 해산하고 예치자금을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "As of the report, no specific merger target or merger schedule had been fixed, so the timing and terms of any merger remain undetermined.",
+   "ko": "보고서 제출 시점까지 구체적인 합병대상과 합병일정이 확정되지 않아, 합병의 시기와 조건은 아직 정해지지 않았다."
+  },
+  {
+   "en": "Shareholders who oppose the merger may demand share purchases under Article 165-5 of the Capital Markets Act. The articles state that the company must then return their investment, which reduces the funds available for the merger.",
+   "ko": "합병에 반대하는 주주는 자본시장법 제165조의5에 따라 주식매수청구권을 행사할 수 있으며, 정관상 회사는 이들의 투자금을 반환해야 한다. 이에 따라 합병에 사용할 수 있는 자금이 줄어들 수 있다."
+  }
+ ],
+ "governance": {
+  "en": "Promoter shareholders and other pre-offering shareholders entered into a shareholder agreement. Under this agreement, they will either not exercise voting rights on the merger approval at the shareholder meeting, or delegate their votes to the Korea Securities Depository so that votes are cast in the same proportion as the other shareholders. If the company dissolves, remaining funds go first to public offering shares until they reach their issue price, then to pre-offering shares up to the same excess ratio, and any residual is distributed by issue price ratio across all shares.",
+  "ko": "발기주주 등 공모전 주주는 주주간계약에 따라 합병승인 안건에서 의결권을 행사하지 않거나, 한국예탁결제원에 의결권을 위임하여 다른 주주의 의결내용과 같은 비율로 행사하기로 했다. 회사가 해산하는 경우 잔여재산은 먼저 공모주식에 대해 발행가액에 도달할 때까지 배분되고, 이후 공모전 발행주식에 배분되며, 남는 재산은 발행가격의 비율에 따라 모든 발행주식에 배분된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260928000058",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

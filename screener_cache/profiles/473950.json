@@ -1,0 +1,49 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC whose only business is merging with a target company",
+  "ko": "코스닥 상장 기업인수목적회사로 합병 대상 법인과의 합병이 유일한 사업 목적이다"
+ },
+ "overview": {
+  "en": [
+   "SK Securities No.13 Special Purpose Acquisition Company is a blank-check company that plans to list its shares on the KOSDAQ market and then merge with another company. According to the filing, the merger is its only business purpose, and it runs no other operations. Shareholders of the target company would exchange their shares for common shares of this SPAC at the merger ratio.",
+   "The filing does not describe any operating revenue or earnings. Its stated purpose is for new capital to flow into the target company through the merger, which the target would use to fund business expansion and growth. The filing says the aim is for SPAC investors to share in the growth of the merged listed company.",
+   "No industry or region is currently restricted for targets. However, the articles of association name eight priority industries: consumer goods, bio, pharma and medical, software and services, mobile and games, electronics and telecom, new materials and nano convergence, and energy, along with other industries judged to have future growth drivers. The sponsor, SK Securities, specializes in finding and supporting small and mid-sized companies. As of the filing, no target was under consideration or negotiation, and the merger timetable had not been set. Merger rules include a bar on new-establishment mergers and on simplified or small mergers, and the target's merger value or total assets must be at least 80% of the deposited funds."
+  ],
+  "ko": [
+   "SK증권제13호스팩은 코스닥시장에 주권을 상장한 뒤 다른 회사와 합병하는 것을 목적으로 하는 기업인수목적회사이다. 보고서에 따르면 합병이 유일한 사업 목적이며 다른 영업은 수행하지 않는다. 합병 대상 법인의 주주는 보유 주식을 합병비율에 따라 이 회사의 보통주와 교환하게 된다.",
+   "보고서는 영업 매출이나 이익에 대한 내용을 제시하지 않는다. 보고서에 따르면 합병을 통해 신규 자금이 합병 대상 회사로 유입되고, 이를 바탕으로 사업 확장 등 성장동력을 이어가는 것이 이 회사의 설립 취지이다. 보고서는 합병상장 회사의 성장에 따른 이익을 스팩 투자자와 공유하는 것을 목표로 한다고 밝혔다.",
+   "합병 대상의 업종과 지역은 현재 제한하지 않는다. 다만 정관 제63조는 소비재, 바이오와 제약과 의료, 소프트웨어와 서비스, 모바일과 게임, 전자와 통신, 신소재와 나노 융합, 에너지 산업과 그 밖에 미래 성장동력을 갖춘 것으로 판단되는 산업을 중점 대상으로 명시하고 있다. 스폰서인 SK증권은 중소 중견기업 발굴과 지원에 특화된 조직과 인력을 보유하고 있다. 보고서 작성 시점에 합병 대상 회사를 검토하거나 협의 중인 곳은 없으며, 구체적인 합병 일정은 확정되지 않았다. 합병 규정상 신설합병과 간이합병, 소규모합병은 허용되지 않으며, 합병 대상의 합병가액 또는 자산총액은 예치자금의 100분의 80 이상이어야 한다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "At the time of the filing, no merger target was under consideration or negotiation, and the merger timetable was undetermined.",
+   "ko": "보고서 작성 시점에 합병 대상 회사를 검토하거나 협의 중인 곳이 없었고, 합병 일정도 확정되지 않았다."
+  },
+  {
+   "en": "If the merger registration is not completed within 36 months after payment for the initial offering, the company must dissolve and return deposited funds to investors. Dissolution also applies if the shares are not listed within 90 days of payment or if they are delisted before the merger.",
+   "ko": "최초 주권모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사를 해산하고 예치자금 등을 투자자에게 지급해야 한다. 주금납입일로부터 90일 이내에 상장되지 않거나 합병등기 전에 상장폐지되는 경우에도 해산 대상이다."
+  },
+  {
+   "en": "If no merger listing review request or filing is made at least 6 months before the term expires, the company is designated as an administratively managed stock. If the reason is not resolved within one month of that designation, the shares are delisted.",
+   "ko": "존속기한 만료 전 6개월 이전까지 합병을 위한 상장예비심사 청구나 합병 결의에 따른 신고가 없으면 관리종목으로 지정된다. 관리종목 지정 후 1개월 이내에 지정 사유가 해소되지 않으면 상장폐지된다."
+  }
+ ],
+ "governance": {
+  "en": "The filing says that if the valuation freedom option is used for a merger, the sponsor's holdings must be locked up for one year after the merger date, up from 6 months. It also says that on dissolution, pre-offering shareholders are excluded from the deposit refund, except for shares acquired after the initial offering.",
+  "ko": "보고서에 따르면 합병가액 산정 자율화 방안을 적용하는 경우 스폰서 보유주식의 보호예수기간을 합병기일 후 1년으로 확대해야 한다. 기존 6개월에서 늘어나는 조건이다. 또한 해산 시 예치자금 지급 대상에서 공모전 주주는 제외되며, 최초 주권공모 이후에 취득한 주식은 예외로 한다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260316000720",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

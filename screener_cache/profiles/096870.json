@@ -1,0 +1,126 @@
+{
+ "tagline": {
+  "en": "Display driver ICs for OLED and LED panels, plus IoT fire detection systems",
+  "ko": "OLED 및 LED 디스플레이 구동 IC와 IoT 화재 감지 시스템을 공급하는 기업이다."
+ },
+ "overview": {
+  "en": [
+   "LDT has two divisions. The display division is a fabless chip company that designs, produces and sells driver ICs for OLED and LED displays. It sells OLED driver ICs mainly to display panel makers and LED driver ICs for electric signboards, set-top boxes, DVD players, car audio and home appliances. The SSN (Smart Sensor Network) division runs IoT projects that sense, store, process and integrate environmental data, mainly in disaster, safety and security. Its flagship product is a smart fire prevention system.",
+   "Total FY2025 revenue was KRW 11.0bn (11,045,811 thousand won), up from KRW 10.0bn in FY2024 (10,028,868 thousand won). Display driver IC revenue was KRW 6.0bn (5,997,195,698 won), SSN revenue was KRW 4.79bn (4,790,214,727 won) and property rental revenue was KRW 258.4mn. SSN sales are mainly B2G, through direct contracts with local governments, agencies and companies, and the source states that the B2B share rose from about 10% in 2021 to 40% of total sales. For SSN projects, the source says revenue comes from construction at contract award and then from maintenance after the free warranty period ends, with prices based on service value rather than cost plus margin.",
+   "The source says the company is one of three firms worldwide that supply PMOLED driver ICs, and the only domestic supplier in Korea. For LED, the source says the company is rated as a domestic market leader in driver ICs for landscape lighting and road signboards. In SSN, the company's share of the traditional market fire alarm facility project fell from 28.6% in 2019 to 2020 to 16% in 2023, after the project changed form and its budget was cut. The source says the company expects B2B to rise to 50% of total sales in 2026."
+  ],
+  "ko": [
+   "엘디티는 반도체 사업부와 SSN 사업부 2개 사업부로 구성되어 있다. 반도체 사업부는 SoC용 반도체를 전문적으로 개발하는 팹리스 업체로서 OLED 및 LED 디스플레이를 구동하는 IC를 개발, 생산, 판매한다. 주로 디스플레이 패널 업체에 OLED 구동 IC를, 전광판, 셋톱박스, DVD, 카오디오, 가전제품 등에 LED 구동 IC를 공급한다. SSN 사업부는 사물과 환경 정보를 감지, 저장, 가공, 통합하는 IoT 사업을 하며, 재난, 안전, 보안 분야를 주요 대상으로 한다. 대표 제품은 스마트 화재 예방 시스템이다.",
+   "2025년 총매출은 11,045,811천원으로, 2024년 총매출 10,028,868천원에서 증가했다. 디스플레이 구동 IC 매출은 5,997,195,698원, SSN 매출은 4,790,214,727원, 부동산 임대 매출은 258,400천원이었다. SSN 매출은 지방자치단체, 기관, 기업과 직접 계약하는 B2G 중심이며, 회사는 B2B 매출 비중이 2021년 10% 수준에서 전체 매출의 40%까지 증가했다고 밝혔다. SSN 사업은 수주 시 구축 매출이 발생하고, 무상 유지보수 기간이 끝난 후 유지보수 매출이 이어지며, 원가에 이윤을 더하는 방식이 아니라 서비스 가치를 기준으로 가격이 정해진다고 설명했다.",
+   "PMOLED 구동 IC 시장에는 전 세계적으로 3개 업체가 경쟁하며, 엘디티는 국내 유일의 공급업체이다. LED 분야에서는 경관조명용 및 도로용 전광판 구동 IC가 국내 시장점유율 선두로 평가되고 있다고 회사는 밝혔다. SSN 분야에서는 전통시장 화재알림시설 구축 사업의 시장점유율이 2019년부터 2020년까지 28.6%였으나, 사업 형태 변경과 예산 축소 이후 2023년에는 16% 수준에 머물렀다. 회사는 2026년 B2B 비중이 전체 매출의 50%까지 증가할 것으로 예상했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 share of display driver IC revenue",
+   "ko": "2025년 디스플레이 구동 IC 매출 내 비중"
+  },
+  "items": [
+   {
+    "en": "OLED driver IC",
+    "ko": "OLED 구동 IC",
+    "pct": 80.13
+   },
+   {
+    "en": "LED driver IC",
+    "ko": "LED 구동 IC",
+    "pct": 18.32
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 1.55
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "OLED driver ICs (brand LDT) for PMOLED displays used in wearables, mobile devices and home appliances, with specifications set with each panel maker",
+   "ko": "웨어러블, 모바일 기기, 가전제품 등에 쓰이는 PMOLED 디스플레이용 OLED 구동 IC이며, 패널 업체와 협의하여 사양을 정한다."
+  },
+  {
+   "en": "LED driver ICs for electric signboards, including road text signboards (VMS), landscape lighting and home appliance displays",
+   "ko": "도로문자 전광판(VMS), 경관조명, 생활가전용 디스플레이 등에 쓰이는 LED 구동 IC이다."
+  },
+  {
+   "en": "Smart fire prevention system, the SSN flagship, which detects fire sources early and reduces false alarms, used in traditional markets, research institutes and logistics centers",
+   "ko": "화원을 조기에 감지하고 비화재보를 줄이는 스마트 화재 예방 시스템으로, 전통시장, 연구원, 물류센터 등에 쓰인다."
+  },
+  {
+   "en": "Wired and wireless fire detectors (3 types) for replacing aging detectors in existing buildings, launched after type approval",
+   "ko": "기축 건물의 노후 감지기 대체를 목적으로 개발한 유무선 감지기 3종이며, 형식승인 후 출시되었다."
+  },
+  {
+   "en": "Fire judgment AI solution, developed from accumulated fire and non-fire pattern data, aimed at reducing false fire alarms",
+   "ko": "축적된 화재 및 비화재 패턴 정보를 활용해 개발을 완료한 화재판단 AI 솔루션이며, 비화재보 문제 해결을 목표로 한다."
+  }
+ ],
+ "customers": {
+  "en": "OLED driver IC customers are display panel makers, a limited number of large companies, and the source says the company sells these directly. The company also cites customers in Taiwan, China and Japan, and Chinese customers have sent RFQs for new products used in medical and beauty devices. LED products are sold through agents and resellers to a large number of buyers, including domestic LED module makers. SSN customers are mainly government and public bodies (B2G) and, increasingly, businesses (B2B). The source cites Samsung Electronics, LG Chem, Hyundai Heavy Industries and BASF as companies that adopted smart fire solutions and access control solutions, without stating the company's own contract values with them.",
+  "ko": "OLED 구동 IC는 주요 거래처가 한정된 대형 패널 업체이며, 회사가 직접 판매한다. 회사는 대만, 중국, 일본 고객사를 언급했으며, 중국 고객사로부터 의료기기 및 미용기기용 신규 제품에 대한 RFQ가 지속적으로 발생한다고 밝혔다. LED 제품은 대리점과 리셀러를 통해 다수의 수요처에 판매하며, 국내 LED 모듈 업체도 포함된다. SSN 고객은 주로 정부 기관 및 공공기관(B2G)이며, 기업 고객(B2B)으로도 확대되고 있다. 회사는 삼성전자, LG화학, 현대중공업, BASF를 스마트 화재 솔루션 등을 도입한 기업으로 언급했으나, 개별 계약 규모는 밝히지 않았다."
+ },
+ "competition": {
+  "en": "PMOLED driver IC market: three companies worldwide compete, including the company. The company is the only domestic supplier in Korea, and the other two are based in Taiwan and China. The source notes that Chinese low-price policies and the geographic and price competition in China limit expansion there. Global OLED panel share in 2023 was Korea 74.2% and China 25.1%, a country-level figure, not the company's share. LED: the source rates the company as domestic share leader in landscape and road signboard driver ICs, and says Chinese competitors' low-price policy has widened competition in general signboard ICs. Some domestic fabless firms also compete in home appliance LED ICs. SSN: about 7 domestic competitors entered in 2017, and about 3 remain with the same items as the company. The company's share in the traditional market fire alarm facility project was 28.6% in 2019 to 2020, 23.8% after 2021, around 20% in 2022 and 16% in 2023. No SSN competitor is named in the source.",
+  "ko": "PMOLED 구동 IC 시장에는 엘디티를 포함해 전 세계 3개 업체가 경쟁하며, 나머지 두 업체는 대만과 중국에 기반을 두고 있다. 엘디티는 국내 유일의 공급업체이다. 중화권 고객 확대에서는 지리적 및 가격 경쟁 측면의 어려움이 있다고 밝혔다. 2023년 글로벌 OLED 시장 점유율은 한국 74.2%, 중국 25.1%로 국가별 수치이며 회사 점유율이 아니다. LED 분야는 경관조명 및 도로용 전광판 구동 IC의 국내 시장점유율 선두로 평가되고 있으며, 일반 전광판 IC는 중국 업체의 저가 정책으로 경쟁이 심화되었다고 밝혔다. SSN 분야는 2017년 약 7개 국내 경쟁사가 진입했으며, 현재 동일 아이템을 다루는 경쟁사는 약 3개사이다. 전통시장 화재알림시설 사업의 시장점유율은 2019년부터 2020년까지 28.6%, 2021년 이후 23.8%, 2022년 20% 내외, 2023년 16%였다. 원문은 SSN 경쟁사를 이름으로 밝히지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2007",
+   "en": "The company began building experience in fire and wireless communication, which the source says exceeds 18 years of accumulated know-how.",
+   "ko": "2007년부터 소방 및 정보통신 무선 통신 분야의 경험을 쌓기 시작했으며, 원문은 이를 18년 이상 축적으로 설명했다."
+  },
+  {
+   "year": "2015",
+   "en": "A standardized IC for road signboards was developed, and its application in domestic road signboards expanded from 2015.",
+   "ko": "도로용 전광판 표준화 IC가 개발되었고, 2015년 이후 국내 도로용 전광판 적용이 확대되었다."
+  },
+  {
+   "year": "2017",
+   "en": "A government IoT fire system competition project launched and about 7 domestic competitors entered the market.",
+   "ko": "IoT 기반 소방 시스템을 주제로 한 정부 국책 공모 사업이 시행되었으며, 약 7개 국내 경쟁사가 진입했다."
+  },
+  {
+   "year": "2019",
+   "en": "Intelligent fire safety solutions were legislated as fire alarm facilities under the first regulatory relief item.",
+   "ko": "정부 규제 완화 1호 안건으로 지능형 화재 안전 솔루션이 화재알림시설로 입법화되었다."
+  },
+  {
+   "year": "2021",
+   "en": "The traditional market fire alarm project changed to a fire or information and communication construction form with a sharply reduced budget, and the company's market share declined to 23.8%.",
+   "ko": "전통시장 화재알림시설 사업이 소방공사 또는 정보통신공사 형태로 바뀌고 예산이 대폭 축소되면서, 회사의 해당 사업 시장점유율이 23.8%로 낮아졌다."
+  },
+  {
+   "year": "2025",
+   "en": "FY2025 revenue was 11,045,811 thousand won, and the company said OLED sales grew more than 7% from 2024.",
+   "ko": "2025년 매출은 11,045,811천원이었으며, 회사는 OLED 매출이 2024년 대비 7% 이상 성장했다고 밝혔다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Chinese competitors' low-price policies are widening competition in PMOLED and LED products, and the source says Chinese low-cost AMOLED and TFT-LCD panels are entering the PMOLED market.",
+   "ko": "중국 업체의 저가 정책으로 PMOLED 및 LED 제품의 경쟁이 심화되고 있으며, 중국 저가형 AMOLED와 TFT-LCD 패널이 PMOLED 시장에 진입하고 있다."
+  },
+  {
+   "en": "The company's market share in the traditional market fire alarm project declined after the 2021 change in project form and budget cuts, reaching 16% in 2023 according to the source.",
+   "ko": "2021년 사업 형태 변경과 예산 축소 이후 전통시장 화재알림시설 사업의 시장점유율이 낮아져 2023년 16%에 머물렀다."
+  },
+  {
+   "en": "Demand for PMOLED declined after smartphones became widespread from 2011, and the source says competition in small and mid-sized displays has become more intense.",
+   "ko": "2011년 이후 스마트폰 보급 확대로 PMOLED 수요가 줄었으며, 중소형 디스플레이 시장의 경쟁이 더 치열해졌다고 원문은 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001358",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,57 @@
+{
+ "tagline": {
+  "en": "AI platform for pharma partners to find new drug indications and matches from gene data",
+  "ko": "제약사 파트너를 위해 유전자 데이터 기반 AI로 신약의 새로운 적응증과 약물 매칭을 찾는 분석 서비스 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Oncocross develops AI platforms aimed at making drug development more efficient. Its core product, RAPTOR AI, analyzes changes in gene expression (transcriptome) caused by a drug or disease to match the most suitable disease and treatment. The company says it developed and operates this platform as the first of its kind in Korea. Pharma partners can use it to find new indications for drugs in clinical trials or to extend patent life by identifying optimal combination drugs for off-patent drugs. The company also states that, because most non-clinical work on these drugs is already complete, time to market may be shorter than for AI companies that design drug structures.",
+   "The company's revenue comes from AI platform-based analysis services. Partner pharma companies pay for work such as indication selection or indication expansion for drug candidates they own or are developing. Oncocross also runs joint research and development with domestic and overseas pharma companies and shares platform analysis results with them. Its Neo Omics service, a proteomics analysis offering for B2B clients, adds protein-level data to the platform. The company is also developing RAPTOR AI v2.0, which adds a proteome layer, and expanding its scope to new modalities such as ADCs and TPDs.",
+   "Revenue is small and fluctuates. According to the annual business report, all revenue is domestic analysis service revenue, with KRW 91.5mn in FY2023, KRW 1,072.2mn in FY2024 and KRW 370.5mn in FY2025. The company does not state its market share or rank, and the source does not name competitors. Its stated strategy centers on platform upgrades, strategic partnerships and building its own pipeline from AI-discovered candidates."
+  ],
+  "ko": [
+   "온코크로스는 신약개발의 효율을 높이기 위한 AI 플랫폼을 개발하는 기업이다. 핵심 제품인 RAPTOR AI는 약물이나 질병에 따른 유전자 발현(전사체) 변화를 분석하여 질병과 치료제를 매칭한다. 회사는 국내 최초로 이러한 플랫폼을 개발해 운용하고 있다고 밝혔다. 제약사는 이를 활용해 임상 중인 약물의 새로운 적응증을 찾거나, 특허가 만료된 약물에 최적의 병용 약물을 발굴해 후속 특허를 등록할 수 있다. 회사는 대부분의 비임상 단계를 마친 약물을 대상으로 하므로 시판까지 기간이 약물 구조를 설계하는 AI 신약개발사보다 짧다고 설명했다.",
+   "매출은 AI 플랫폼 기반 분석 서비스에서 발생한다. 파트너 제약사가 보유하거나 개발 중인 신약 후보물질에 대해 최적 적응증 선정이나 적응증 확장 역할을 수행하고 대가를 받는 구조이다. 국내외 제약사와 공동연구개발을 진행하며 플랫폼 분석 결과를 공유하기도 한다. 단백체 분석 서비스인 Neo Omics는 B2B 고객을 대상으로 단백질 데이터를 제공한다. 회사는 단백체 레이어를 추가한 RAPTOR AI v2.0을 고도화하고 있으며, ADC와 TPD 등 새로운 모달리티로 분석 대상을 넓히고 있다.",
+   "매출 규모는 작고 변동이 크다. 사업보고서에 따르면 매출은 모두 내수 분석 서비스이며, 2023년 9,152만원, 2024년 10억 7,220만원, 2025년 3억 7,046만원이다. 회사는 시장점유율이나 순위를 밝히지 않았고 원문에서 경쟁사도 언급되지 않았다. 사업전략은 플랫폼 고도화, 전략적 제휴 확대, AI로 발굴한 후보물질의 자체 파이프라인 내재화의 세 축으로 구성되어 있다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "RAPTOR AI: transcriptome-based platform that identifies the best indication for a drug or the best drug for a disease; v2.0 adds a proteome layer and multi-omics analysis",
+   "ko": "RAPTOR AI: 전사체 기반으로 약물의 최적 적응증이나 질병의 최적 약물을 찾는 플랫폼이며, v2.0에서는 단백체 레이어와 다중오믹스 분석을 추가했다"
+  },
+  {
+   "en": "ONCO-RAPTOR AI: cancer-focused platform that predicts cancer-type specificity and companion diagnostic markers for anticancer drugs to support clinical trial design",
+   "ko": "ONCO-RAPTOR AI: 항암제의 암종 특이성과 동반진단마커를 예측하는 암 특화 플랫폼으로, 임상시험 성공률 제고를 목적으로 한다"
+  },
+  {
+   "en": "ONCOfind AI: AI tool under development to support early cancer diagnosis and identification of the site of cancer",
+   "ko": "ONCOfind AI: 암의 조기 진단과 발생 부위 판단을 보조하는 AI 플랫폼으로 개발 중이다"
+  },
+  {
+   "en": "Neo Omics: proteomics analysis service for pharma R&D, supporting mechanism of action studies, biomarker discovery and candidate target identification",
+   "ko": "Neo Omics: 제약사 연구개발 단계에서 약물 기전 이해, 바이오마커 탐색, 후보 타겟 발굴을 지원하는 단백체 분석 서비스이다"
+  },
+  {
+   "en": "Digital Biobanking platform: under development to convert biological and clinical data into digital form for AI and big data research",
+   "ko": "디지털바이오뱅킹 플랫폼: 생물학적 정보와 임상 데이터를 디지털 형태로 변환해 AI와 빅데이터 연구에 활용하도록 개발 중이다"
+  }
+ ],
+ "customers": {
+  "en": "Domestic and overseas pharmaceutical companies and biotech firms, which are partners for indication selection, indication expansion and joint R&D. The company also plans cooperation agreements with major domestic hospitals and university hospitals.",
+  "ko": "적응증 선정, 적응증 확장, 공동연구개발을 함께하는 국내외 제약사와 바이오텍이다. 회사는 국내 주요 병원 및 대학병원과의 협력 협약도 추진하고 있다고 밝혔다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260716000447",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

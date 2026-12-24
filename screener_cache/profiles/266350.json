@@ -1,0 +1,58 @@
+{
+ "tagline": {
+  "en": "Publishes online and mobile games and runs game portal panggame.com in Korea",
+  "ko": "온라인 및 모바일 게임을 퍼블리싱하고 게임 포털 팡게임을 운영하는 회사"
+ },
+ "overview": {
+  "en": [
+   "PangSky runs the game portal panggame.com, which it describes as a site for popular domestic games and browser games that members can play without installing. It publishes mobile and online games in Korea and overseas. For overseas expansion, it sources games likely to succeed locally and works with local partners on localization.",
+   "PangSky earns most of its revenue from publishing its own game titles. In FY2025, the online MMORPG Mukhon Online accounted for 62.9% of revenue, the mobile strategy game Samgukji RED for 16.0%, and advertising and other items for 21.0%. Online games reach players mainly through channel partners such as the Naver and Daum portals and the Hangame and Pmang game sites. Mobile games are sold through platform app stores, which take a share of revenue.",
+   "Total revenue was KRW 20.7bn in FY2023, KRW 8.7bn in FY2024 and KRW 1.95bn in FY2025. The source does not state a market share or industry rank for the company."
+  ],
+  "ko": [
+   "팡스카이는 인기 국내 게임과 설치 없이 접속해 즐길 수 있는 웹게임을 제공하는 게임 포털 팡게임(panggame.com)을 운영한다. 국내외에 모바일 게임과 온라인 게임을 퍼블리싱한다. 해외 사업으로는 현지에서 흥행할 수 있는 게임을 소싱하고, 현지 파트너와 협업해 현지화 전략을 수립하고 있다.",
+   "팡스카이의 매출은 자체 게임 퍼블리싱에서 대부분 발생한다. 2025년 매출 기준으로 온라인 MMORPG 묵혼온라인이 62.9%, 모바일 전략 게임 삼국지RED가 16.0%, 광고 등 기타가 21.0%를 차지했다. 온라인 게임은 네이버, 다음 등 인터넷 포털과 한게임, 피망 등 게임 서비스 사이트와의 채널링 제휴를 통해 이용자를 확보한다. 모바일 게임은 플랫폼 사업자의 스토어를 통해 판매되며, 다운로드와 부분유료화 상품 매출을 플랫폼 사업자와 나눈다.",
+   "총매출은 2023년 207.1억원, 2024년 87.3억원, 2025년 19.5억원이었다. 사업보고서에는 시장점유율이나 업계 순위가 나와 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Mukhon Online, an online MMORPG with no class restrictions, where characters are built by combining 6 weapons and over 300 martial arts and PvP combat is a feature",
+   "ko": "묵혼온라인, 직업이나 클래스 제한이 없는 온라인 MMORPG로 6개 무기와 300여 가지 무공을 조합해 캐릭터를 만들며 PVP 전투를 특징으로 한다"
+  },
+  {
+   "en": "Samgukji RED, a mobile strategy SLG set in the Three Kingdoms period, where players recruit and train heroes, compete with other users, and join guild alliances and wars to unify the realm",
+   "ko": "삼국지RED, 삼국지를 배경으로 한 모바일 전략 시뮬레이션 SLG로 영웅을 육성하고 다른 유저와 경쟁하며 길드 간 연합과 전쟁을 치러 천하통일을 목표로 한다"
+  },
+  {
+   "en": "Game portal panggame.com, which provides popular domestic games and browser games that can be played online without a separate install",
+   "ko": "게임 포털 팡게임(panggame.com), 인기 국내 게임과 별도 설치 없이 온라인에서 즐길 수 있는 웹게임을 제공한다"
+  }
+ ],
+ "customers": {
+  "en": "Game players. Online titles reach players through channel partners including the Naver and Daum portals and the Hangame and Pmang game sites, where existing accounts can be used. Mobile titles are sold through app stores run by platform operators such as Apple, Google and messenger platforms.",
+  "ko": "게임 이용자이다. 온라인 게임은 네이버, 다음 등 인터넷 포털과 한게임, 피망 등 게임 서비스 사이트를 통해 기존 계정으로 이용할 수 있게 유입되며, 모바일 게임은 애플, 구글, 메신저 등 플랫폼 사업자가 운영하는 스토어에서 판매된다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source states that online game sales depend heavily on channel partners. Without them, member acquisition is limited, and marketing costs can rise sharply.",
+   "ko": "온라인 게임 판매는 채널사에 대한 의존도가 높다고 사업보고서에 나와 있다. 독자적인 마케팅만으로는 회원 유입에 한계가 있고 마케팅 비용이 급격히 오를 수 있다."
+  },
+  {
+   "en": "In mobile app stores, large titles hold most top chart positions, so less competitive games have fewer chances to be chosen by users. Platform operators also take a share of download and in-app purchase revenue.",
+   "ko": "모바일 앱 스토어에서는 대작 게임들이 상위 인기 순위를 차지해 경쟁력이 상대적으로 부족한 게임은 이용자 선택을 받을 기회가 적다. 플랫폼 사업자는 다운로드와 부분유료화 매출의 일정 부분을 가져간다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260327000506",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

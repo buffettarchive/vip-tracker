@@ -1,0 +1,85 @@
+{
+ "tagline": {
+  "en": "Smart factory automation and digital factory solutions for Korean chip and steel makers",
+  "ko": "반도체, 철강 등 제조기업에 산업자동화와 스마트팩토리 솔루션을 공급하는 회사이다"
+ },
+ "overview": {
+  "en": [
+   "ISAAC Engineering supplies automation solutions to manufacturers in semiconductors, electronics, steel, heavy industry, power generation, pharmaceuticals and bio, and secondary batteries. Its main business is smart factory solutions that combine conventional factory automation with digital transformation technology. Most FY2025 revenue came from industrial automation solutions and related electronics sales. The source expects the share of digital factory solutions to rise, because customers increasingly order automation systems combined with digital factory technology.",
+   "The company builds solutions to each customer's requirements, so its selling prices are not standardized and the source does not report a price trend. It sells directly to end customers, and its sales organization had 25 staff (23 in strategic sales and 2 in marketing). Electrical and electronic parts wholesale was 34.22% of FY2025 revenue, but this line moved sharply across years: KRW 75.87bn in 2023, KRW 18.21bn in 2024 and KRW 27.03bn in 2025. Consolidated revenue was KRW 100.52bn in 2023, KRW 68.45bn in 2024 and KRW 78.99bn in 2025.",
+   "The source does not state the company's market share or industry rank. As of the report submission date, the backlog was approximately KRW 45.1bn. The source says the company receives orders across all business divisions, but it withholds order details as confidential. The company has partnerships with Siemens, Software AG, Rittal, SMS group, OSI, the Korea Electric Power Research Institute and Hyundai Electric."
+  ],
+  "ko": [
+   "이삭엔지니어링은 반도체, 전자, 철강, 중공업, 발전, 제약/바이오, 2차전지 등 제조 산업에 자동화 솔루션을 공급하는 기업이다. 기존 공장자동화 기술에 디지털 트랜스포메이션 기술을 접목한 스마트팩토리 솔루션이 주력 사업이다. 2025년 매출은 대부분 산업자동화 솔루션 및 관련 전자제품 판매에서 발생했다. 원문은 고객 요청에 따라 산업자동화에 디지털 팩토리 기술이 결합된 수주가 늘고 있어 디지털 팩토리 솔루션의 매출 비중이 커질 것으로 전망했다.",
+   "고객 요구에 맞춰 솔루션을 구축하는 방식이어서 판매가격이 표준화되어 있지 않으며, 원문은 이에 따라 가격 변동 추이를 기재하지 않았다. 최종 고객에게 직접 판매하며, 영업조직은 25명(산업별 전략영업 23명, 마케팅 2명)이다. 전기,전자부품 도매는 2025년 매출의 34.22%를 차지했으나 금액 변동이 컸다. 해당 제품군은 2023년 758.71억원, 2024년 182.14억원, 2025년 270.32억원이었다. 연결 매출은 2023년 1,005.15억원, 2024년 684.50억원, 2025년 789.86억원이다.",
+   "원문은 회사의 시장 점유율이나 업계 순위를 제시하지 않았다. 보고서 제출일 현재 수주잔고는 약 451억원이며, 전 사업부문에서 지속적으로 수주하고 있으나 세부 내용은 기밀이라 공개하지 않았다. 지멘스, Software AG, 리탈, SMS 그룹, OSI, 한국전력연구원, 현대일렉트릭과 제휴 관계를 맺고 있다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "PLC (programmable logic controller): a general-purpose control unit that replaces separate relays, timers and counters on the factory floor with one programmable controller.",
+   "ko": "PLC는 현장의 릴레이, 타이머, 카운터 등 개별 요소를 하나로 통합한 프로그램 방식의 범용 제어 컨트롤러이다."
+  },
+  {
+   "en": "HMI (human-machine interface): equipment that connects to PLCs to monitor operating status, set control parameters and send operating commands.",
+   "ko": "HMI는 PLC와 연결해 현장 동작 상태를 감시하고 제어 파라미터를 지정하며 동작 지령을 보내는 장비이다."
+  },
+  {
+   "en": "SCADA: a central system for monitoring and controlling large remote facilities and collecting large volumes of field data, which the source says is used in semiconductors, power generation, steel and petrochemicals.",
+   "ko": "SCADA는 대규모 원격지 설비를 중앙에서 감시 및 제어하고 대용량 현장 데이터를 수집하는 시스템이며, 원문은 반도체, 발전, 제철, 석유화학 산업에서 쓰인다고 설명했다."
+  },
+  {
+   "en": "MES (manufacturing execution system): captures and stores production data in real time and supports scheduling, work orders, quality control and output reporting.",
+   "ko": "MES는 제조 현장의 주요 정보를 실시간으로 수집, 저장하고 작업 일정, 지시, 품질 관리, 실적 집계를 지원하는 관리 시스템이다."
+  },
+  {
+   "en": "ERP and PLM systems: the source lists these among smart factory components, with ERP covering company-wide resource management and PLM covering product data from design to disposal.",
+   "ko": "ERP와 PLM은 원문이 스마트팩토리 구성 요소로 제시한 시스템이며, ERP는 전사 자원 관리를, PLM은 설계부터 폐기까지 제품 정보 관리를 맡는다."
+  },
+  {
+   "en": "Cloud-based IT infrastructure service, classified by the company under its industrial IoT platform solutions.",
+   "ko": "클라우드 기반 IT 인프라 서비스이며, 회사는 이를 산업용 IoT 플랫폼 솔루션으로 분류했다."
+  },
+  {
+   "en": "High-voltage power equipment preventive diagnosis solution: gas data monitoring, diagnosis and analysis for transformers, co-developed with the Korea Electric Power Research Institute and installed in Hyundai Electric products.",
+   "ko": "초고압 전력설비 예방진단 솔루션은 변압기 유중가스 데이터를 모니터링, 진단, 분석하는 제품으로, 한국전력연구원과 공동 개발했으며 현대일렉트릭 제품에 설치된다."
+  },
+  {
+   "en": "Electrical and electronic parts wholesale, reported as a separate product group, with no item-level breakdown in the source.",
+   "ko": "전기,전자부품 도매는 별도 제품군으로 보고된 사업이며, 원문은 품목별 세부 내용을 제시하지 않았다."
+  }
+ ],
+ "customers": {
+  "en": "Final customers are mainly large semiconductor and steel companies, which the source names as SK Hynix, Hyundai Steel, Dongbu Steel, POSCO and Dongkuk Steel. The company sells its automation solutions directly to these end customers and stations sales staff at major sites in Icheon, Gyeonggi (semiconductors) and Dangjin and Gwangyang (steel). Exports were 4.65% of FY2025 revenue.",
+  "ko": "최종 고객은 주로 SK Hynix, 현대제철, 동부제철, 포스코, 동국제강 등 반도체 및 철강 산업 대기업이다. 자사 솔루션을 최종 고객에게 직접 판매하며, 반도체 사업장(경기도 이천)과 철강 사업장(당진, 광양)에 영업사원을 전진 배치했다. 2025년 수출 비중은 4.65%였다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Consolidated revenue of KRW 100.52bn in FY2023 (17th term). Electrical and electronic parts wholesale was KRW 75.87bn, or 75.48% of revenue.",
+   "ko": "2023년(제17기) 연결 매출은 1,005.15억원이었다. 전기,전자부품 도매는 758.71억원으로 매출의 75.48%를 차지했다."
+  },
+  {
+   "year": "2024",
+   "en": "Consolidated revenue of KRW 68.45bn in FY2024 (18th term). Industrial automation solutions were 55.55% of revenue.",
+   "ko": "2024년(제18기) 연결 매출은 684.50억원이었다. 산업자동화 솔루션은 매출의 55.55%를 차지했다."
+  },
+  {
+   "year": "2025",
+   "en": "Consolidated revenue of KRW 78.99bn in FY2025 (19th term). Industrial automation solutions were 49.22% and digital factory solutions were 15.10% of revenue.",
+   "ko": "2025년(제19기) 연결 매출은 789.86억원이었다. 산업자동화 솔루션은 49.22%, 디지털팩토리 솔루션은 15.10%를 차지했다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001123",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,167 @@
+{
+ "tagline": {
+  "en": "Software firm selling UI/UX platforms and bank terminal solutions, mainly to financial institutions",
+  "ko": "금융권 고객의 디지털 전환을 돕는 소프트웨어 기업, UI/UX 플랫폼과 금융 단말 솔루션 공급"
+ },
+ "overview": {
+  "en": [
+   "Inswave was founded in 2002 by CEO Eo Se-ryong (어세룡), who previously worked as an IT developer at LG CNS and Kyobo Auto Insurance. The company develops software that lets one application screen run consistently across devices, operating systems and browsers, and it also sells packaged terminal systems for financial institutions. Its main customers are banks, securities firms, insurers, public agencies and large corporates. The company listed on KOSDAQ in September 2023.",
+   "Revenue comes from three types of work within each business segment. Licenses, which are the right to use a product, are recognized shortly after a contract is signed. Consulting covering planning, development, construction and operation is recognized over the contract period. Maintenance covers technical support and paid after-sales service for customers who bought a license. The source states that the company had cumulatively served more than 900 customers across more than 4,000 projects.",
+   "In the domestic UI/UX solution market, the report says Inswave led with its WebSquare product from 2011 to 2019, and it was then the only domestic UI/UX company that was a member of the W3C. Its financial terminal segment, which covers the WebTop product, was the largest revenue source at 59.39% of cumulative revenue for the first nine months of 2025. In June 2021 the company acquired the UI/UX business of Intjent to strengthen its web standard UI platform against Tobesoft, which the report describes as the market leader in the related market at that time.",
+   "Inswave holds two consolidated subsidiaries, both 100% owned. Inswave Japan was set up in Tokyo in January 2025 to deliver WebSquare solutions to Japanese customers, and it recorded a small amount of license revenue of KRW 0.14bn (1.4억원) in 3Q25. The other subsidiary, The Wave Capital, is a new technology business finance company established in 2024, with total assets of about KRW 10.1bn (약 101억원) at the end of 1H25."
+  ],
+  "ko": [
+   "인스웨이브는 2002년 설립된 소프트웨어 기업으로, LG씨엔에스와 교보자동차보험 등에서 전산/IT 개발자로 근무한 어세룡 대표이사가 창업했다. 한 화면의 UI/UX가 서로 다른 디바이스, 운영체제, 브라우저에서 동일하게 구현되도록 하는 소프트웨어와 금융기관용 단말 패키지 솔루션을 공급한다. 주요 고객은 은행, 증권, 보험 등 금융회사와 공공기관, 대기업이다. 2023년 9월 코스닥 시장에 상장했다.",
+   "매출은 세 가지 형태로 발생한다. 제품 사용 권한을 판매하는 라이선스 매출은 계약 직후 발생하고, 기획부터 개발, 구축, 운영까지 제공하는 컨설팅 매출은 계약기간 동안 인식된다. 유지보수 매출은 라이선스를 구매한 고객에게 제공하는 기술지원과 유상 A/S 등이다. 누적 고객사는 900여개, 프로젝트는 4,000여개에 이른다고 보고서는 설명한다.",
+   "국내 UI/UX 솔루션 시장에서는 WebSquare 제품을 중심으로 2011년부터 2019년까지 시장을 주도했다고 보고서는 설명한다. 당시 국내 UI/UX 솔루션 기업 중 W3C 회원사로 활동한 유일한 기업이었다. 2025년 3분기 누적 기준으로 금융 단말 솔루션이 매출의 59.39%를 차지해 가장 큰 부문이다. 2021년 6월에는 인젠트의 UI/UX 사업 부문을 인수해 당시 관련 시장 1위였던 투비소프트와의 경쟁을 강화하고자 했다.",
+   "연결대상 종속회사는 2개사이며 모두 100% 지분을 보유하고 있다. Inswave Japan은 2025년 1월 일본 도쿄에 설립되어 WebSquare 솔루션을 일본 고객에게 납품하며, 2025년 3분기에 라이선스 매출 1.4억원이 소량 발생했다. 신기술사업금융회사인 더웨이브캐피탈은 2024년에 설립되었고, 2025년 상반기말 자산총계는 약 101억원이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue share, first nine months of 2025 (3Q25 cumulative)",
+   "ko": "2025년 3분기 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Financial terminal solutions",
+    "ko": "금융 단말 솔루션",
+    "pct": 59.39
+   },
+   {
+    "en": "UI/UX development platform",
+    "ko": "UI/UX 개발 플랫폼",
+    "pct": 35.19
+   },
+   {
+    "en": "Server development platform",
+    "ko": "서버 개발 플랫폼",
+    "pct": 3.7
+   },
+   {
+    "en": "Others",
+    "ko": "기타",
+    "pct": 1.72
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "WebSquare AI: AI agent based UI development tool for building web applications, used by customers' UI/UX developers",
+   "ko": "웹스퀘어 AI: AI 에이전트 기반 UI 개발 솔루션으로, 고객사 UI/UX 개발자가 웹 애플리케이션을 만드는 데 사용"
+  },
+  {
+   "en": "W-Craft: converts X-Internet screen sources into HTML5 web standard screens",
+   "ko": "W-크래프트: X-Internet 기반 화면 소스를 HTML5 웹 표준 화면 소스로 변환하는 솔루션"
+  },
+  {
+   "en": "W-Sharing: co-browsing based web UI sharing, including video consultation and e-signature",
+   "ko": "W-셰어링: 코브라우징 기반 웹 UI 공유 솔루션으로, 화상상담과 전자서명 기능 제공"
+  },
+  {
+   "en": "EdgeSquare: integrated monitoring and management of edge devices",
+   "ko": "엣지스퀘어: 엣지 디바이스 통합 모니터링 및 관리 솔루션"
+  },
+  {
+   "en": "WebTop: web standard financial terminal package for bank, card and insurance systems, supporting PC, tablet, smartphone and ATM",
+   "ko": "웹탑(WebTop): PC, 태블릿, 스마트폰, ATM을 지원하는 웹 표준 기반 금융 단말 패키지 솔루션"
+  },
+  {
+   "en": "W-XTouch: workflow solution for financial business processes, covering task and process management",
+   "ko": "W-엑스터치(W-XTouch): 금융 업무 흐름 기반 비즈니스 워크플로우 솔루션"
+  },
+  {
+   "en": "ProWorks5: Java Spring based server framework for MSA environments, used by server developers",
+   "ko": "프로웍스 5(ProWorks5): MSA 환경을 위한 자바 프레임워크 솔루션으로, 서버 개발자가 사용"
+  },
+  {
+   "en": "DeepSquare: in-house private LLM, which the report says will be offered to key customers from 2026",
+   "ko": "DeepSquare: 자체 프라이빗 LLM으로, 보고서는 2026년부터 주요 고객에게 본격 제공될 예정이라고 설명"
+  }
+ ],
+ "customers": {
+  "en": "Main customers are banks, securities firms and insurers, public agencies such as the National Tax Service, the Ministry of the Interior and Safety and the National Pension Service, and large corporates in manufacturing, services, telecom and retail such as Samsung Electronics, POSCO, SKT and Shinsegae. Named examples include the KB Kookmin Card next generation terminal project using WebTop and the Hana Bank next generation system project ONE won in 2023. The report expects overseas customers, mainly in Japan, to grow gradually.",
+  "ko": "주요 고객은 은행, 증권, 보험 등 금융회사, 국세청, 행정안전부, 국민연금 등 공공기관, 삼성전자, POSCO, SKT, 신세계 등 제조, 서비스, 통신, 유통 분야 대기업이다. 사례로 KB국민카드 차세대 단말 프로젝트에 WebTop을 공급했고, 2023년에는 하나은행의 차세대 시스템 프로젝트 ONE을 수주했다. 보고서는 일본을 중심으로 해외 고객이 점진적으로 늘어날 것으로 기대한다고 설명한다."
+ },
+ "competition": {
+  "en": "The source does not give a current market share or rank for Inswave. It states that WebSquare led the domestic UI/UX solution market from 2011 to 2019, and that Tobesoft was the market leader in the related market in 2021. In global package software, the report names Microsoft, Oracle, SAP and IBM as the dominant companies, plus many smaller specialists and startups. In financial terminal solutions, the report cites Oracle's Banking Branch Cloud Service as a web-based branch terminal offering. The report says competition in package software is not low and that firms need stronger AI features, maintenance services and lower prices.",
+  "ko": "원문에는 인스웨이브의 현재 시장점유율이나 순위가 나오지 않는다. 보고서는 2011년부터 2019년까지 WebSquare 중심으로 국내 UI/UX 솔루션 시장을 주도했다고 설명하고, 2021년 당시 관련 시장 1위는 투비소프트였다고 밝혔다. 글로벌 패키지 소프트웨어 시장에서는 Microsoft, Oracle, SAP, IBM이 대표적 기업으로 언급되었다. 금융 단말 솔루션에서는 Oracle의 Banking Branch Cloud Service가 언급되었다. 보고서는 패키지 소프트웨어 경쟁강도가 낮지 않다고 보고 있다."
+ },
+ "milestones": [
+  {
+   "year": "2002",
+   "en": "Founded by Eo Se-ryong (어세룡) with UI/UX development solutions as the main business",
+   "ko": "어세룡 대표이사가 창업하고 UI/UX 개발 솔루션을 주력 사업으로 정함"
+  },
+  {
+   "year": "2007",
+   "en": "Released WebSquare, which the report describes as the first web standard UI/UX development platform in Korea",
+   "ko": "국내 최초의 웹 표준 UI/UX 개발 플랫폼으로 소개된 WebSquare 출시"
+  },
+  {
+   "year": "2021",
+   "en": "Acquired the UI/UX business division of Intjent in June",
+   "ko": "6월 인젠트의 UI/UX 사업 부문 인수"
+  },
+  {
+   "year": "2023",
+   "en": "Won the Hana Bank next generation system project ONE and listed on KOSDAQ in September",
+   "ko": "하나은행 차세대 시스템 프로젝트 ONE 수주, 9월 코스닥 상장"
+  },
+  {
+   "year": "2024",
+   "en": "Released DeepSquare, an in-house private LLM, and WebSquare AI",
+   "ko": "자체 프라이빗 LLM인 DeepSquare 출시, WebSquare AI 출시"
+  },
+  {
+   "year": "2025",
+   "en": "Established Inswave Japan in Tokyo in January to supply WebSquare to Japanese customers",
+   "ko": "1월 일본 도쿄에 Inswave Japan 설립, 일본 고객 대상 WebSquare 공급"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report forecasts 2025 revenue of KRW 40.1bn (401억원, +31.7% YoY) and an operating loss of KRW -3.8bn (-38억원), with consulting demand cited as the driver of revenue growth.",
+   "ko": "보고서는 2025년 매출액 401억원(전년 대비 +31.7%)과 영업손실 -38억원을 전망하며, 컨설팅 수요를 매출 성장의 배경으로 꼽았다."
+  },
+  {
+   "en": "The report sees the company's own AI model DeepSquare as a way to raise customer satisfaction, and expects it to ease the burden of outsourcing development costs.",
+   "ko": "보고서는 자체 AI 모델인 DeepSquare가 고객 만족도를 높일 것으로 기대하고, 외주용역비 부담을 줄일 것으로 전망한다."
+  },
+  {
+   "en": "The report says demand for financial terminal solutions is rising, with replacement demand expected to support growth as global financial firms digitize.",
+   "ko": "보고서는 금융 단말 솔루션 수요가 증가하고 있으며, 전세계 금융권의 디지털 전환 흐름 속에서 교체 수요가 성장을 뒷받침할 것으로 본다."
+  },
+  {
+   "en": "The report expects revenue growth and profit improvement from 2026 as overseas customers increase and new products contribute, and sees limited further downside to corporate value.",
+   "ko": "보고서는 해외 신규 고객 증가와 신제품 매출 확대를 바탕으로 2026년 이후 매출 성장과 수익성 개선을 전망하며, 추가적인 기업가치 하락 가능성은 제한적일 것으로 기대한다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The customer base is limited, and the report says the company needs to expand overseas customers to secure new growth drivers.",
+   "ko": "고객군이 제한적이어서 신성장 동력 확보를 위해 해외 고객 확대가 필요하다고 보고서는 밝힌다."
+  },
+  {
+   "en": "Profitability has been weak, with operating losses shown for 2024 (KRW -3.6bn, -36억원) and the 2025 forecast, and the report expects no return to annual profit in 2025.",
+   "ko": "수익성이 부진하며, 2024년 영업손실 -36억원과 2025년 전망 영업손실 -38억원이 제시되었고, 보고서는 2025년 연간 흑자전환이 어려울 것으로 예상한다."
+  },
+  {
+   "en": "Competition in package software is not low, and the report says firms must offer more advanced AI features, maintenance services and lower prices to grow.",
+   "ko": "패키지 소프트웨어 시장의 경쟁강도가 낮지 않으며, 보고서는 진전된 AI 기능, 유지보수 서비스, 낮은 서비스 가격을 갖춰야 한다고 설명한다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder Eo Se-ryong (어세룡) held 40.13% as of the end of 1H25, according to the source. The largest shareholder group, including related parties, held 60.50% as of the end of 3Q25. The shareholder chart shows Song Bong-cheol at 13.04%, Kim Uk-rae at 6.97%, and Kim Uk-rae and 4 others at 0.36%, with others at 39.50%. The source does not describe treasury shares. Dividend yield is shown as 0.0% for 2023, 2024 and 2025F.",
+  "ko": "최대주주 어세룡 대표이사는 2025년 상반기말 기준 지분 40.13%를 보유했다. 최대주주 등 지분율은 2025년 3분기말 기준 60.50%이며, 송봉철 13.04%, 김욱래 6.97%, 김욱래 외 4인 0.36%가 차트에 표시되었다. 기타 주주 지분은 39.50%이다. 배당수익률은 2023년, 2024년, 2025년 전망치 모두 0.0%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "88488",
+  "date": "2025-11-28",
+  "title": "금융권 고객의 디지털 전환을 돕는 소프트웨어 강소기업",
+  "page": "https://m.stock.naver.com/research/company/88488"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

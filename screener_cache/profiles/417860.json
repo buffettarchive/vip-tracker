@@ -1,0 +1,137 @@
+{
+ "tagline": {
+  "en": "Customer data platform and AI software vendor serving Korean banks, cards and retailers",
+  "ko": "국내 금융과 리테일 기업을 대상으로 고객 데이터 플랫폼과 AI 솔루션을 공급하는 기업"
+ },
+ "overview": {
+  "en": [
+   "Obzen was founded in April 2000 and describes itself as an AI data platform company. Its main business is the customer data platform (CDP), Obzen CDXP+, which analyses customer and behaviour data to deliver individual marketing. CDXP+ can be supplied on-premise or as SaaS, as an integrated suite or as separate modules covering data collection, analytics, marketing automation and surveys.",
+   "The company earns revenue from product licence fees, professional services for customisation, system building and development, maintenance fees, and operation fees. Maintenance is typically priced at 15% of the introduction price and starts after the free first year. Operation fees apply only when a customer asks Obzen to supply operating staff. Professional services were the largest item at 55.94% of FY2025 revenue of KRW 23.412bn. Some projects generate service revenue only, with no product sale.",
+   "In December 2025 Obzen acquired 100% of Zalesia, a data engineering firm that the report says has about 1,000 customers. The merger was completed in February 2026 with Obzen Inc. as the surviving company. Because the deemed acquisition date was the period end, Zalesia's operating results did not affect the FY2025 consolidated income statement. Obzen also launched the Obzen Quasar agentic AI platform in the second half of 2025.",
+   "At 31 December 2025, total orders stood at KRW 32.068bn, of which KRW 23.412bn had been recognised as revenue, leaving a backlog of KRW 8.656bn. The report says Obzen engages customers early in their planning stage, often aiming for sole or single-bid contracts before formal tenders."
+  ],
+  "ko": [
+   "오브젠은 2000년 4월 창립된 AI 데이터 플랫폼 기업이다. 주력 사업은 고객 데이터 플랫폼(CDP) 오브젠 CDXP+이며, 고객 정보와 행동 데이터를 분석해 개별 고객에게 맞춤형 마케팅을 제공한다. CDXP+는 구축형 또는 구독형(SaaS)으로 공급되며, 데이터 수집, 분석, 마케팅 자동화, 설문 등 영역별 솔루션을 조합하거나 통합 솔루션 형태로도 제공된다.",
+   "매출은 제품 라이선스비, 커스터마이징과 시스템 구축 및 개발에 따른 프로페셔널 서비스, 유지관리에 따른 제품 기술비, 운영 인력 제공에 따른 제품 운영비에서 발생한다. 유지관리비는 통상 도입가의 15%로 책정되며 무상 유지보수 1년이 끝난 뒤부터 발생한다. 운영비는 고객이 운영 인력 제공을 요청한 경우에만 별도 계약으로 발생한다. 2025년 매출 23.412bn원 중 프로페셔널 서비스가 55.94%로 가장 컸다. 일부 프로젝트는 제품 공급 없이 서비스 매출만 발생한다.",
+   "2025년 12월 오브젠은 국내 1000여개 고객사를 보유한 데이터 엔지니어링 전문기업 잘레시아의 지분 100%를 취득했다. 2026년 2월 합병이 완료되었으며 합병 후 존속회사는 오브젠 주식회사다. 간주취득일이 보고기간말과 같아 잘레시아의 영업실적은 2025년 연결 손익계산서에 영향을 주지 않았다. 또한 2025년 하반기에는 Agentic AI 개발과 운영 플랫폼인 오브젠 퀘이사를 출시했다.",
+   "2025년 12월 31일 기준 수주총액은 32.068bn원, 이 중 매출로 인식된 금액은 23.412bn원이며, 수주잔고는 8.656bn원이다. 보고서에 따르면 오브젠은 고객사의 사업 계획 단계부터 관여해 정식 입찰 전 수의계약 또는 단독입찰로 수주하는 것을 우선 추진하고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Product licence fees",
+    "ko": "제품 라이선스비",
+    "pct": 27.2
+   },
+   {
+    "en": "Professional services (customisation, system building and development)",
+    "ko": "프로페셔널 서비스(커스터마이징, 시스템 구축 및 개발)",
+    "pct": 55.94
+   },
+   {
+    "en": "Product maintenance fees",
+    "ko": "제품 기술비(유지관리)",
+    "pct": 8.73
+   },
+   {
+    "en": "Product operation fees",
+    "ko": "제품 운영비",
+    "pct": 8.13
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Obzen CDXP+, a customer data platform for collecting digital behaviour data, integrating customer records, analysing journeys, and running automated and real-time marketing campaigns, available on-premise or as SaaS",
+   "ko": "오브젠 CDXP+는 디지털 행동 데이터 수집, 고객 정보 통합, 고객 여정 분석, 자동화 및 실시간 마케팅 캠페인 실행을 위한 고객 데이터 플랫폼이며, 구축형 또는 구독형(SaaS)으로 제공된다."
+  },
+  {
+   "en": "Obzen Quasar, an agentic AI development and operation platform that lets customers build and manage AI agents inside their own systems, linked with CDXP+ for AI marketing",
+   "ko": "오브젠 퀘이사는 고객이 자사 시스템 안에서 AI 에이전트를 개발하고 관리하는 Agentic AI 개발과 운영 플랫폼이며, CDXP+와 결합해 AI 마케팅에 쓰인다."
+  },
+  {
+   "en": "Obzen SmartAI, a platform for developing and operating AI models, along with AI prediction models for customer analysis and forecasting",
+   "ko": "오브젠 스마트AI는 AI 모델의 개발과 운영을 위한 플랫폼이며, 고객 분석과 예측을 위한 AI 예측 모델을 포함한다."
+  },
+  {
+   "en": "Obzen Sales Cloud, a sales management tool covering leads, quotes, opportunities, reporting, and AI-based sales insights, with CDXP+ marketing functions available",
+   "ko": "오브젠 세일즈 클라우드는 리드, 견적, 영업 기회 관리와 보고서 및 대시보드를 제공하는 영업관리 솔루션이며, CDXP+의 통합 마케팅 기능과 함께 제공될 수 있다."
+  },
+  {
+   "en": "Zalesia data engineering solutions and consulting for preprocessing, analysing and visualising enterprise and public sector data, sold as perpetual licences or subscriptions with maintenance and development services",
+   "ko": "잘레시아의 데이터 엔지니어링 솔루션과 컨설팅은 민간과 공공 분야 전사 데이터의 전처리, 분석, 시각화를 위한 것이며, 영구 라이선스 또는 구독 방식으로 공급되고 유지보수와 개발 용역이 함께 제공된다."
+  }
+ ],
+ "customers": {
+  "en": "The report says Obzen's customers include leading companies in banking, cards, insurance, securities, capital, savings banks, financial holding companies, department stores, marts, home shopping, memberships and telecom. Named projects include the Samsung Monimo one app build (2H24), the KB Securities platform data project (2H24), the IBK Industrial Bank new customer data platform (1H25) and the KB Card AI marketing system. The report also lists manufacturing and public sector customers under Zalesia and a public sector category (G2B) for AI solutions.",
+  "ko": "보고서에 따르면 고객은 은행, 카드, 보험, 증권, 캐피탈, 저축은행, 금융지주, 백화점, 마트, 홈쇼핑, 멤버십, 통신 분야의 선도기업이다. 명시된 프로젝트는 2024년 하반기 삼성 모니모 원앱 구축, 2024년 하반기 KB증권 더플랫폼 정보계 차세대 구축, 2025년 상반기 IBK기업은행 신고객정보 활용 플랫폼 구축, KB카드 AI마케팅시스템 구축이다. 잘레시아 부문에서는 제조와 공공 고객이 언급되며, AI 솔루션은 민간(B2B)과 공공(G2B) 부문에 공급된다."
+ },
+ "competition": {
+  "en": "The company states that it has held the top position in solution supply share among domestic finance and retail customers for years while competing with global firms such as Salesforce and Adobe. The report does not give a market share figure or the basis for the ranking. Obzen also works with global consulting firms and large SI firms as joint sales partners, and the report says large SI firms often select Obzen products for AI marketing in their bids.",
+  "ko": "회사는 국내 금융과 리테일 분야에서 세일즈포스, 어도비 등 글로벌 기업과 경쟁하며 솔루션 공급률 1위 기업의 자리를 지켜오고 있다고 밝혔다. 보고서에는 점유율 수치나 순위의 산정 근거가 제시되지 않았다. 또한 글로벌 컨설팅사와 대형 SI사를 공동 영업 파트너로 두고 있으며, 대형 SI사는 AI마케팅 영역에서 오브젠 제품을 선정해 입찰하는 경우가 많다고 보고서는 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded in April 2000.",
+   "ko": "2000년 4월 창립되었다."
+  },
+  {
+   "year": "2024",
+   "en": "Won the Samsung Monimo one app build and KB Securities platform data projects in the second half of 2024.",
+   "ko": "2024년 하반기 삼성 모니모 원앱 구축과 KB증권 더플랫폼 정보계 차세대 구축 프로젝트를 수주했다."
+  },
+  {
+   "year": "2025",
+   "en": "Won the IBK Industrial Bank new customer data platform project in the first half of 2025.",
+   "ko": "2025년 상반기 IBK기업은행 신고객정보 활용 플랫폼 구축 프로젝트를 수주했다."
+  },
+  {
+   "year": "2025",
+   "en": "Launched Obzen Quasar, its agentic AI development and operation platform, in the second half of 2025.",
+   "ko": "2025년 하반기 Agentic AI 개발과 운영 플랫폼인 오브젠 퀘이사를 출시했다."
+  },
+  {
+   "year": "2025",
+   "en": "Acquired 100% of Zalesia in December 2025, with 31 December 2025 as the deemed acquisition date.",
+   "ko": "2025년 12월 잘레시아 지분 100%를 취득했으며, 간주취득일은 2025년 12월 31일이다."
+  },
+  {
+   "year": "2026",
+   "en": "Completed the merger with Zalesia in February 2026, with Obzen Inc. as the surviving company.",
+   "ko": "2026년 2월 잘레시아와의 합병을 완료했으며 합병 후 존속회사는 오브젠 주식회사다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says the Zalesia acquisition adds data engineering technology to Obzen's AI capabilities, which it describes as building a full-stack AI data platform company.",
+   "ko": "보고서는 잘레시아 인수로 오브젠의 AI 기술에 데이터 엔지니어링 기술이 더해져 풀스택 AI 데이터 플랫폼 기업으로 성장하고 있다고 설명했다."
+  },
+  {
+   "en": "The report says the company plans to expand its portfolio through cross-selling across customer groups (finance and retail, manufacturing and public) and business areas (CDP and enterprise data platforms).",
+   "ko": "보고서는 금융과 리테일, 제조와 공공 등 고객군과 CDP, 전사 데이터 플랫폼 등 사업 영역을 연계한 교차 판매로 사업 포트폴리오를 넓힐 계획이라고 밝혔다."
+  },
+  {
+   "en": "The report says the company engages customers at the business planning stage and supports RFI and RFP preparation, which it expects to raise its win probability when its features are weighted in evaluations.",
+   "ko": "보고서는 고객사의 사업 계획 단계부터 관여하고 RFI와 RFP 작성을 지원하는 영업 방식을 설명하며, 자사 기능이 평가에 크게 반영될수록 수주 확률이 높아진다고 보았다."
+  },
+  {
+   "en": "The report says the 2025 Zalesia merger had no effect on FY2025 consolidated profit or loss because the deemed acquisition date was the period end.",
+   "ko": "보고서에 따르면 간주취득일이 보고기간말과 같아 잘레시아 인수는 2025년 연결 손익에 영향을 주지 않았다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260928000253",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

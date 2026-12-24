@@ -1,0 +1,140 @@
+{
+ "tagline": {
+  "en": "Smart meters and AMI systems for utilities, plus IP phone subsidiary Nuri Voice",
+  "ko": "전력사 대상 스마트 미터와 AMI 시스템 공급, 자회사 VoIP 사업 병행"
+ },
+ "overview": {
+  "en": [
+   "Nuriflex (KOSDAQ 040160) makes advanced metering infrastructure (AMI), the systems that remotely measure and collect electricity, water and gas usage data. Its core products are smart meters, modems that send meter data over mobile networks, data collection units and platform software for data management, billing and outage management.",
+   "Most revenue comes from the energy IoT business, centered on AMI, which the report puts at 64% of 2022 expected consolidated revenue. The VoIP solutions business, run through subsidiary Nuri Voice, contributes 31%, selling IP phones mainly to telecom operators and large companies. AMI contracts are won through competitive bidding, followed by technical evaluation, testing and demonstration. Overseas utility tenders are mostly turnkey projects.",
+   "The report says the company holds about 90% of the domestic high-voltage AMI market (building segment) and about 30% of the low-voltage market (home segment). It has supplied AMI systems to 44 overseas utilities, according to the report. The report expects microgrid orders in Korea and overseas to support future growth."
+  ],
+  "ko": [
+   "누리플렉스(코스닥 040160)는 전기, 수도, 가스 등 생활 에너지 사용량을 원격으로 계측하고 수집하는 지능형검침인프라(AMI) 시스템을 만든다. 주요 제품은 스마트 미터, 이동통신망으로 검침 데이터를 전송하는 모뎀, 데이터를 취합하는 DCU와 리피터, 데이터 관리와 요금 부과, 정전 관리 등을 담당하는 플랫폼 소프트웨어이다.",
+   "매출의 대부분은 AMI 중심의 에너지 IoT 사업에서 나오며, 보고서는 이를 2022년 연간 예상 연결 매출의 64%로 제시했다. 자회사 누리보이스가 영위하는 VoIP 솔루션 사업은 31%이며, 주로 통신사업자와 대기업에 기업용 IP전화기를 판매한다. AMI 사업은 경쟁 입찰과 기술 평가를 거친 뒤 테스트와 시연을 거쳐 수주하는 구조이다. 해외 전력사 발주는 대부분 턴키 방식이다.",
+   "보고서에 따르면 국내 고압용 AMI 시장(빌딩향)에서 약 90%, 국내 저압용 AMI 시장(가정향)에서 약 30%의 점유율을 차지하고 있다. 해외에는 44개 전력사에 AMI 시스템을 공급한 것으로 나타났다. 보고서는 국내 및 해외의 마이크로그리드 관련 수주가 향후 성장을 뒷받침할 것으로 기대했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2022 expected consolidated revenue",
+   "ko": "2022년 연간 예상 연결 매출"
+  },
+  "items": [
+   {
+    "en": "Energy IoT (AMI-focused)",
+    "ko": "에너지 IoT(AMI 위주)",
+    "pct": 64
+   },
+   {
+    "en": "VoIP solutions (subsidiary Nuri Voice)",
+    "ko": "VoIP 솔루션(자회사 누리보이스)",
+    "pct": 31
+   },
+   {
+    "en": "Internet e-billing service (subsidiary Nuri Bill)",
+    "ko": "인터넷전자고지서비스(자회사 누리빌)",
+    "pct": 3
+   },
+   {
+    "en": "Other (nano materials, etc.)",
+    "ko": "기타(나노소재 등)",
+    "pct": 2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Smart meter: digital electricity meter for homes, shops and industry that works with a modem for remote reading",
+   "ko": "스마트 미터: 가정, 상가, 산업용 디지털 전력량계로 모뎀과 연동해 원격검침이 가능한 제품이다"
+  },
+  {
+   "en": "Modem: sends stored smart meter data to the upper collection server over mobile networks such as LTE",
+   "ko": "모뎀: 이동통신망(LTE 등)을 이용해 스마트 미터 데이터를 상위 수집 서버로 전송하는 장치이다"
+  },
+  {
+   "en": "DCU and repeater: gathers data from modems and forwards it to the AMI server over mobile networks",
+   "ko": "DCU 및 리피터: 모뎀의 데이터를 취합, 저장한 뒤 이동통신망으로 AMI 서버에 전송하는 장치이다"
+  },
+  {
+   "en": "Platform software: classifies and manages collected data and covers billing, outage management, firmware management and demand response, customized to client needs",
+   "ko": "플랫폼 소프트웨어: 수집 데이터를 분류, 저장, 관리하며 요금 부과, 정전 관리, 펌웨어 관리, 수요 반응 등을 고객 요구에 맞춰 패키지로 제공한다"
+  },
+  {
+   "en": "VoIP IP phones (via Nuri Voice): enterprise IP telephones manufactured and sold to telecom operators and large companies",
+   "ko": "VoIP IP전화기(누리보이스 경유): 통신사업자와 대기업을 대상으로 제조, 판매하는 기업용 IP전화기이다"
+  }
+ ],
+ "customers": {
+  "en": "AMI customers are Korea Electric Power Corporation, overseas electric utilities and local governments. VoIP customers, through Nuri Voice, are mainly telecom operators and large companies.",
+  "ko": "AMI 사업의 주요 고객은 한국전력공사, 해외 전력사, 지방자치단체이다. 누리보이스를 통한 VoIP 사업의 주요 고객은 통신사업자와 대기업이다."
+ },
+ "competition": {
+  "en": "The report puts the company at about 90% of the domestic high-voltage AMI market (building segment) and about 30% of the low-voltage AMI market (home segment). Named AMI competitors are Piestek (피에스텍) and Omnisystem (옴니시스템), along with domestic home meter and modem makers. The report says the company's full range of meters, modems and software sets it apart from smaller rivals. For Nuri Voice, the report text cites a share of more than 90% of the domestic IP phone market, while a subsidiary table cites 95%.",
+  "ko": "보고서는 국내 고압용 AMI 시장(빌딩향)에서 약 90%, 국내 저압용 AMI 시장(가정향)에서 약 30%의 점유율을 제시했다. 경쟁사로는 피에스텍, 옴니시스템 등이 언급되었으며, 국내 가정용 계량기 및 모뎀 제조사도 경쟁 상대로 제시되었다. 보고서는 계량기, 모뎀, 소프트웨어를 모두 보유한 점이 중소 경쟁사와의 차별점이라고 설명했다. 누리보이스의 국내 IP폰 시장 점유율은 본문에서 90% 이상, 자회사 표에서 95%로 각각 제시되었다."
+ },
+ "milestones": [
+  {
+   "year": "1992",
+   "en": "Founded as A.T.I System to develop energy IoT technology and sell electricity meters",
+   "ko": "A.T.I 시스템으로 설립되어 에너지 IoT 기술 개발과 전력량계 판매 사업을 시작했다"
+  },
+  {
+   "year": "2000",
+   "en": "Listed on KOSDAQ in August 2000, after renaming to Nuritelecom earlier that year",
+   "ko": "같은 해 상호를 누리텔레콤으로 변경한 뒤 8월 코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2005",
+   "en": "Entered the Thai AMI market, its first overseas market entry",
+   "ko": "태국 AMI 시장에 진출해 첫 해외 진출을 이뤘다"
+  },
+  {
+   "year": "2017",
+   "en": "Passed 1 million units of production at the Naju manufacturing center",
+   "ko": "나주제조센터에서 누적 생산 100만대를 돌파했다"
+  },
+  {
+   "year": "2018",
+   "en": "Passed 2 million units of production at the Naju manufacturing center",
+   "ko": "나주제조센터에서 누적 생산 200만대를 돌파했다"
+  },
+  {
+   "year": "2021",
+   "en": "Renamed from Nuritelecom to Nuriflex in March 2021, to expand from solution sales into platform services",
+   "ko": "2021년 3월 사명을 누리텔레콤에서 누리플렉스로 변경해 솔루션 판매에서 플랫폼 서비스로 사업을 넓히고 있다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report estimates FY2023 consolidated revenue at KRW 140.3bn (+12.5% YoY) and operating profit at KRW 13.5bn (+20.5% YoY), citing AMI export growth in Asia and the Middle East and expected microgrid orders in Korea and overseas.",
+   "ko": "보고서는 2023년 연간 연결 매출액을 1,403억원(+12.5% YoY), 영업이익을 135억원(+20.5% YoY)으로 추정했다. 아시아 및 중동 지역 중심의 AMI 솔루션 수출 성장과 국내외 마이크로그리드 관련 수주가 근거로 제시되었다."
+  },
+  {
+   "en": "The report cites a global AMI market growing from USD 2.9bn in 2012 to USD 9.2bn in 2020, a compound annual growth rate of 15.5%.",
+   "ko": "보고서는 전세계 AMI 시장이 2012년 29억달러에서 2020년 92억달러로 성장했고, 연평균 성장률은 15.5%라고 제시했다."
+  },
+  {
+   "en": "The report cites Navigant Research forecasts that the global microgrid market will grow from USD 5bn in 2019 to USD 30bn in 2027.",
+   "ko": "보고서는 Navigant Research를 인용해 전세계 마이크로그리드 시장이 2019년 50억달러에서 2027년 300억달러로 성장할 것으로 전망했다."
+  },
+  {
+   "en": "The report views the company's return to the Enlit Europe exhibition in 2022, after three years away, as positive, and expects overseas AMI tenders to recover to normal levels from 2022 after deferrals in 2020 and 2021.",
+   "ko": "보고서는 3년 만에 참가한 2022년 엔릿 유럽 전시회를 긍정적으로 평가했다. 또한 2020년과 2021년에 연기되었던 해외 AMI 발주가 2022년부터 예년 수준으로 회복되고 있다고 보았다."
+  }
+ ],
+ "risks": [],
+ "governance": {
+  "en": "The largest shareholder is NuriFlex Holdings and others, with the largest shareholder and related parties holding 37.8% as stated in the report text. The report says NuriFlex Holdings is controlled by founder and chairman Jo Song-man. Dividend yield is shown as 0.9% for 2019 and 0.0% from 2020 through 2023F. The report does not discuss treasury shares.",
+  "ko": "최대주주는 누리플렉스홀딩스 등이며, 최대주주 및 특수관계인 지분율은 본문 기준 37.8%이다. 누리플렉스홀딩스는 창업자 조송만 회장이 지배하고 있다. 배당수익률은 2019년 0.9%, 2020년부터 2023년 예상까지 0.0%로 제시되었다. 자기주식에 관한 내용은 언급되지 않았다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "63220",
+  "date": "2023-02-28",
+  "title": "스마트그리드/마이크로그리드 분야 우등생",
+  "page": "https://m.stock.naver.com/research/company/63220"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

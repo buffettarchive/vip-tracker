@@ -1,0 +1,130 @@
+{
+ "tagline": {
+  "en": "Korean wholesale leased lines, VoIP, international calls and shared base stations",
+  "ko": "국내 전용회선, 인터넷전화, 국제전화, 공용화기지국을 제공하는 통신 사업자"
+ },
+ "overview": {
+  "en": [
+   "Dreamline is a Korean telecom operator whose main business is leased lines. It builds and rents network capacity mainly to large telecom operators, including mobile carriers, system integrators, value-added telecom providers and telephone operators. It also provides more specialized services to enterprises, new internet companies and financial institutions. The source says the company started as one of Korea's five major optical backbone network operators.",
+   "The company reports four segments: leased lines, VoIP and international calls, shared base stations, and other (distribution, real estate leasing, NI/SI and other income). In FY2025, standalone revenue was KRW 143.6bn. Leased lines contributed KRW 85.7bn (59.69%), VoIP and international calls KRW 9.1bn (6.36%), and other activities KRW 48.8bn (33.95%). The shared base station segment shows no revenue in the FY2025 and FY2024 tables. Consolidated revenue was KRW 168.2bn in FY2025. Subsidiaries include Dreamark One (드림마크원), which builds data centers, and Dream DNM (드림디엔엠).",
+   "Leased lines are the largest revenue source. The source estimates the Korean leased line market at about KRW 2.3tn based on the KAIT ICT product trend survey (December 2024 issue). The source says the power automation line business for KEPCO reached about KRW 22.2bn in revenue in 2024 and expects gradual growth. The automatic electricity meter reading business for household use reached about KRW 2.0bn in 2024."
+  ],
+  "ko": [
+   "드림라인은 전용회선 임대를 주된 사업으로 하는 통신 사업자이다. 이동통신사업자, 시스템 통합업체, 부가통신사업자, 전화사업자 등 대형 통신사업자를 주로 상대로 통신망 설비와 회선을 임대하는 도매 사업을 하고 있으며, 일반기업, 신규 인터넷 기업, 금융기관에는 보다 세분화된 고부가가치 통신 서비스를 제공하고 있다. 원문은 회사가 국내 5대 광통신 백본망 사업자로 출발했다고 밝히고 있다.",
+   "사업부문은 전용회선, 인터넷전화와 국제전화, 공용화기지국, 기타의 네 가지로 분류된다. 2025년(제29기) 별도 매출액은 143,623백만원이었으며, 전용회선이 85,729백만원(59.69%), 인터넷전화와 국제전화가 9,133백만원(6.36%), 기타가 48,761백만원(33.95%)이었다. 공용화기지국 부문은 2025년과 2024년 모두 매출이 표기되지 않았다. 2025년 연결 매출액은 168,182백만원이었으며, 자회사로 데이터센터를 구축하는 드림마크원과 드림디엔엠 등이 있다.",
+   "전용회선이 가장 큰 매출원이다. 원문은 국내 전용회선 시장규모를 한국정보통신진흥협회 ICT 주요품목동향조사 2024년 12월호 기준 2.3조원으로 추산하고 있다. 원문은 한전 전력자동화 회선 사업이 2024년 기준 약 222억원의 매출을 달성했다고 밝혔으며, 점진적인 매출 상승을 기대한다고 전망했다. 가정용 전력사용량 자동 검침 사업은 2024년 기준 약 20억원의 매출을 달성했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 standalone revenue (total KRW 143.6bn)",
+   "ko": "2025년(제29기) 별도 매출액 (총 143,623백만원)"
+  },
+  "items": [
+   {
+    "en": "Leased lines",
+    "ko": "전용회선",
+    "pct": 59.69
+   },
+   {
+    "en": "VoIP and international calls",
+    "ko": "인터넷전화와 국제전화",
+    "pct": 6.36
+   },
+   {
+    "en": "Other (distribution, real estate leasing, NI/SI and other income)",
+    "ko": "기타 (유통, 임대 및 기타)",
+    "pct": 33.95
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Dedicated leased lines for mobile carriers, ISPs, enterprises, financial institutions and cloud operators, billed on a monthly basis by line speed",
+   "ko": "이동통신사업자, ISP, 기업, 금융기관, 클라우드 사업자 등에 제공하는 전용 광통신 회선으로, 회선 속도별로 월 단위 요금을 부과한다"
+  },
+  {
+   "en": "Power automation lines for KEPCO, linking KEPCO branch equipment to pole-mounted switch control devices, and automatic meter reading lines for household electricity use",
+   "ko": "한국전력공사 지사 장비와 전신주 개폐 제어장치를 잇는 전력자동화 회선과, 가정용 전력사용량을 자동 검침하는 통신회선이다"
+  },
+  {
+   "en": "VoIP (070) telephone service and phone value-added services such as nationwide representative numbers, lifetime or safe numbers, and 060 information services",
+   "ko": "인터넷전화(070) 서비스와 전국대표번호, 평생 또는 안심번호, 060 정보서비스 등 전화 부가서비스이다"
+  },
+  {
+   "en": "International calling using identification codes (00789 and related codes), connected directly with overseas operators",
+   "ko": "식별번호(00789 등)를 이용한 국제전화 서비스로, 해외 사업자와 직접 연동한다"
+  },
+  {
+   "en": "Shared base station infrastructure (buildings, land, towers, power and related lines) used jointly by mobile carriers",
+   "ko": "이동통신사업자들이 공동으로 사용하는 기지국 건물, 토지, 철탑, 전원 등 부대설비와 회선이다"
+  },
+  {
+   "en": "Data center (IDC) capacity through subsidiary Dreamark One, with tenants connected by leased lines",
+   "ko": "자회사 드림마크원을 통한 데이터센터 공간으로, 입주기업에는 전용회선을 연결해 제공하는 계획이다"
+  }
+ ],
+ "customers": {
+  "en": "For leased lines, mainly large telecom operators (mobile carriers, system integrators, value-added telecom providers, telephone operators), along with enterprises, new internet companies, financial institutions, CPs, CSPs and data center tenants. Power automation lines serve KEPCO. Shared base stations serve the mobile carriers. International calls are marketed with a focus on foreign residents in Korea, according to the source.",
+  "ko": "전용회선은 이동통신사업자, 시스템 통합업체, 부가통신사업자, 전화사업자 등 대형 통신사업자가 주된 고객이며, 일반기업, 신규 인터넷 기업, 금융기관, CP, CSP, 데이터센터 입주기업도 포함된다. 전력자동화 회선은 한국전력공사가 고객이다. 공용화기지국은 이동통신사업자를 대상으로 한다. 원문에 따르면 국제전화는 외국인을 주요 고객으로 집중해 마케팅하고 있다."
+ },
+ "competition": {
+  "en": "The source does not give a market share for Dreamline. For the wired phone market, the source says the leading operator holds more than 50% and calls the market one with insufficient competition, without naming competitors. For shared base stations, the source says two operators are in the market, including Dreamline, and that the three mobile carriers (SKT, KT, LGU+) have signed an agreement, which makes new entry unlikely according to the source. For international calls, the source says free services make it hard for any single paid provider to gain control. For the power automation business, the source says another carrier previously provided the network exclusively, without naming it.",
+  "ko": "원문은 드림라인의 시장점유율을 제시하지 않았다. 유선전화 시장에 대해 원문은 1위 사업자의 점유율이 여전히 50%를 초과하며 경쟁이 미흡한 시장이라고 설명했으며, 경쟁사는 명시하지 않았다. 공용화기지국은 드림라인을 포함해 2개 사업자가 시장에 진출해 있고, 이동통신 3사(SKT, KT, LGU+) 간 협정이 체결되어 추가 진입 가능성은 낮을 것으로 원문은 전망했다. 국제전화는 강력한 무료서비스가 존재해 특정 유료 사업자가 지배력을 행사하기 어렵다고 원문은 설명했다. 전력자동화 사업은 과거 타사가 단일 사업자로 독점 제공했으나 명칭은 밝히지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2005",
+   "en": "Started the VoIP (070) telephone service with voice and value-added services",
+   "ko": "음성 전화 및 부가서비스를 제공하는 인터넷전화(070) 서비스를 개시했다"
+  },
+  {
+   "year": "2008",
+   "en": "Started the shared base station business",
+   "ko": "공용화기지국 사업을 시작했다"
+  },
+  {
+   "year": "2016",
+   "en": "Began providing power automation lines to KEPCO after being selected as a new operator in 2015",
+   "ko": "2015년 신규 사업자로 선정된 후 2016년부터 한국전력공사에 전력자동화 회선을 제공하기 시작했다"
+  },
+  {
+   "year": "2018",
+   "en": "Opened the Guro data center of subsidiary Dreamark One in August",
+   "ko": "자회사 드림마크원의 구로 데이터센터를 2018년 8월에 시작했다"
+  },
+  {
+   "year": "2023",
+   "en": "Shared base station division was spun off through a physical split in February",
+   "ko": "2023년 2월 공용화기지국 부문이 물적분할되었다"
+  },
+  {
+   "year": "2025",
+   "en": "Completed the Jukjeon IDC, according to the source",
+   "ko": "죽전IDC를 완공했다"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source expects the wired phone market to keep shrinking as services move to mobile and free calling apps grow.",
+   "ko": "원문은 모바일 중심 서비스와 무료통화 앱 이용 증가로 유선전화 시장규모가 지속적으로 감소할 것으로 전망했다."
+  },
+  {
+   "en": "The source says the international calling market has repeatedly shrunk as apps and other communication services spread, and that free services limit any provider's pricing power.",
+   "ko": "원문은 다양한 앱과 부가통신 이용이 늘면서 국제전화 시장 규모가 반복적으로 축소되었으며, 강력한 무료서비스로 특정 사업자의 지배력 행사가 어렵다고 설명했다."
+  },
+  {
+   "en": "The source notes that as customers move to cloud providers, leased line demand may shift to data centers operated by those providers.",
+   "ko": "원문은 일부 고객 수요가 클라우드 사업자로 통합되어 해당 사업자가 입주한 데이터센터에서 수요를 흡수하고 있다고 설명했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260331002391",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,136 @@
+{
+ "tagline": {
+  "en": "Terahertz inspection tools that locate interconnect defects in semiconductor packages",
+  "ko": "반도체 패키지 연결부 결함 위치를 찾는 테라헤르츠 검사장비 기업"
+ },
+ "overview": {
+  "en": [
+   "TeraView was founded in the UK in 2001 as a spin-off from terahertz technology developed at the Toshiba Cambridge research lab. It listed on KOSDAQ in December 2025 as KDR (Korean Depositary Receipts), and the listed entity is the holding company TeraView Holdings Plc. Its main product, EOTPR, finds the location of defects in semiconductor package interconnects without destroying the sample. EOTPR accounted for 73.0% of FY2026 revenue.",
+   "The company sells inspection equipment to chipmakers and other manufacturers. Revenue from equipment is recognized after installation and site acceptance testing (SAT), so a single unit can account for more than 10% of annual revenue and timing varies. After installation, service revenue follows from annual maintenance contracts, software licenses and consumables, which made up 18.0% of total FY2026 revenue. FY2026 revenue was KRW 7.8bn (YoY +3.3%) and operating loss was KRW -9.3bn (loss continued YoY). The source states that an EOTPR 4500 system costs about USD 1 million per unit.",
+   "The source states that Nvidia adopted EOTPR as the first non-destructive step in chip-level failure analysis and narrowed defect locations to the micrometer level. From 1 January 2026 through 13 October 2026, TeraView disclosed 7 single-sale or supply contracts worth about KRW 10.1bn. The source says the key next step is expansion from failure analysis (FA) into quality assurance (QA) and large-area panel inspection."
+  ],
+  "ko": [
+   "테라뷰는 2001년 영국에서 도시바 케임브리지 연구소의 테라헤르츠 기술을 바탕으로 분사되어 설립된 검사장비 기업이다. 2025년 12월 코스닥에 KDR 형태로 상장했으며, 상장 주체는 영국 순수지주회사인 TeraView Holdings Plc이다. 주력 제품 EOTPR은 반도체 패키지 연결부의 결함 위치를 시료를 파괴하지 않고 찾는 장비로, FY2026 매출의 73.0%를 차지했다.",
+   "장비 매출은 설치와 검수(SAT) 완료 시점에 인식되므로 장비 1대가 연간 매출의 10% 이상을 차지할 수 있고 인식 시점에 따라 변동이 크다. 장비 설치 후에는 연간 유지보수 계약, 소프트웨어 라이선스, 소모품 등 서비스 매출이 뒤따르며, FY2026 전사 매출의 18.0%를 차지했다. FY2026 매출은 78억원(YoY +3.3%), 영업이익은 -93억원(YoY 적자지속)이었다. 자료에 따르면 EOTPR 4500 시스템 가격은 대당 약 100만 달러 수준이다.",
+   "자료에 따르면 엔비디아는 EOTPR을 칩 단위 불량 분석에서 가장 먼저 사용하는 비파괴 기법으로 편입했으며, 결함 위치를 마이크로미터 수준으로 좁힐 수 있게 되었다고 밝혔다. 테라뷰는 2026년 들어 10월 13일까지 단일판매, 공급계약 7건(약 101억원)을 공시했다. 보고서는 불량 분석에서 품질 보증과 대면적 패널 검사로 확장하는 것이 핵심이라고 보고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2026 revenue mix by product",
+   "ko": "FY2026 제품군별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "EOTPR (semiconductor package defect localization)",
+    "ko": "EOTPR (반도체 패키지 결함 위치 특정)",
+    "pct": 73.0
+   },
+   {
+    "en": "TeraCota (automotive coating, battery electrode inspection)",
+    "ko": "TeraCota (자동차 도막, 이차전지 전극 검사)",
+    "pct": 12.1
+   },
+   {
+    "en": "TeraPulse and others (research, pharma, 6G measurement)",
+    "ko": "TeraPulse 등 (연구, 제약, 6G 측정)",
+    "pct": 14.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "EOTPR series (EOTPR 3000, 4000, 4500): terahertz reflectometry that finds open, short and interconnect defect locations in chip packages for failure analysis and, over time, quality assurance",
+   "ko": "EOTPR 시리즈 (EOTPR 3000, 4000, 4500): 테라헤르츠 반사측정으로 칩 패키지의 단선, 단락, 연결부 결함 위치를 찾아 불량 분석에 쓰이며, 향후 품질 보증 용도로 확대되는 중이다"
+  },
+  {
+   "en": "TeraCota (3000, 2000, 3500): non-contact measurement of layer thickness and density of automotive paint, defense and aerospace coatings, and battery electrodes",
+   "ko": "TeraCota (3000, 2000, 3500): 자동차 도막, 방산과 항공 코팅, 이차전지 전극의 층별 두께와 밀도를 비접촉으로 측정하는 장비"
+  },
+  {
+   "en": "TeraPulse: modular terahertz spectroscopy and imaging system for research, used for non-destructive pharmaceutical coating measurement; a 6G material and component measurement system (6GSolve) is under development on this platform",
+   "ko": "TeraPulse: 연구용 모듈식 테라헤르츠 분광과 이미징 장비로, 알약 코팅의 두께와 균일도 측정 등 제약 분야에 쓰이며, 이를 기반으로 6G 소재와 부품 측정 장비가 개발되는 중이다"
+  }
+ ],
+ "customers": {
+  "en": "FY2026 revenue by region was US 41.8%, Asia 30.5% and Europe 27.4%, against Asia at 54.0% in FY2025. Four customers each above 10% of revenue accounted for 57.2% combined in FY2026. Customers and partners named in the source include Intel (first EOTPR supply, 2010), a domestic top-ranked semiconductor maker S, a global foundry company T, Ford and Volkswagen (TeraCota plants), Nvidia, and a US electric vehicle maker. The source says 2026 contracts were with GPU companies, chip designers, external analysis firms and cloud companies.",
+  "ko": "FY2026 지역별 매출은 미국 41.8%, 아시아 30.5%, 유럽 27.4%이며, FY2025에는 아시아 비중이 54.0%였다. FY2026에는 매출 비중 10% 이상 고객이 4곳으로 합계 57.2%였다. 자료에 언급된 고객과 협력사는 인텔(2010년 EOTPR 최초 공급), 국내 1위 종합 반도체 제조사 S사, 글로벌 파운드리 기업 T사, 포드와 폭스바겐(TeraCota 공장), 엔비디아, 미국 전기차 업체 등이다. 2026년 계약은 GPU 업체, 칩 설계사, 외부 분석 업체, 클라우드 기업 등과 체결되었다고 자료는 밝히고 있다."
+ },
+ "competition": {
+  "en": "The source does not state a market share or rank for EOTPR. It positions EOTPR as a complement to existing inspection methods: electrical test (ATE), X-ray, ultrasonic and cross-section analysis (PFA). It says ATE is faster for pass or fail judgments, X-ray leads in defect imaging, and ATE and X-ray remain the main tools for high-volume production inspection. Park Systems and Koh Young Technology are named only as valuation comparables. Nordson, which owns Dage, makes X-ray inspection equipment and is the largest shareholder.",
+  "ko": "자료는 EOTPR의 시장 점유율이나 순위를 제시하지 않는다. EOTPR은 전기 검사(ATE), X-ray, 초음파, 단면 분석(PFA) 등 기존 검사 방식을 대체하기보다 보완하는 장비로 설명된다. 자료에 따르면 양품과 불량품 판정 속도는 ATE가, 결함 이미지 기록은 X-ray가 앞서며, 대량 양산 검사에서는 아직 보완적으로 쓰인다. 파크시스템스와 고영테크놀러지는 밸류에이션 비교 대상으로만 언급되었다. 최대주주 Dage의 모회사 Nordson은 반도체용 X-ray 검사장비 업체이다."
+ },
+ "milestones": [
+  {
+   "year": "2001",
+   "en": "TeraView Ltd founded in the UK, spun off from terahertz IP developed with Toshiba Cambridge",
+   "ko": "영국에서 TeraView Ltd 설립, 도시바 케임브리지 테라헤르츠 IP 기반으로 분사"
+  },
+  {
+   "year": "2003",
+   "en": "Commercialized what the company describes as the world's first terahertz equipment",
+   "ko": "회사가 세계 최초라고 밝힌 테라헤르츠 장비 상용화"
+  },
+  {
+   "year": "2010",
+   "en": "First EOTPR supply to Intel, developed jointly with Intel",
+   "ko": "인텔과 공동 개발한 EOTPR을 인텔에 최초 공급"
+  },
+  {
+   "year": "2016",
+   "en": "EOTPR supplied to a global foundry company T and to domestic semiconductor maker No. 2 (as stated in source)",
+   "ko": "글로벌 파운드리 T사와 국내 2위 반도체 제조사에 EOTPR 공급"
+  },
+  {
+   "year": "2023",
+   "en": "Published with Nvidia a paper on applying EOTPR to the AI chip failure analysis workflow",
+   "ko": "엔비디아와 공동으로 AI 칩 불량 분석 워크플로에 EOTPR을 적용하는 논문 발표"
+  },
+  {
+   "year": "2025",
+   "en": "Listed on KOSDAQ as KDR on 9 December 2025 under the technology growth company special listing route, at an offer price of KRW 8,000",
+   "ko": "2025년 12월 9일 기술성장기업 특례로 코스닥에 KDR 형태로 상장, 공모가 8,000원"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects FY2027 revenue of KRW 11.6bn (YoY +47.9%) and an operating loss of KRW -7.1bn (loss continues YoY). These are the report's forecasts, not reported results.",
+   "ko": "보고서는 FY2027 매출액 11.6억원이 아닌 116억원(YoY +47.9%)과 영업이익 -71억원(YoY 적자지속)을 전망했다. 이는 보고서의 전망치이며 확정 실적이 아니다."
+  },
+  {
+   "en": "The report says 1Q revenue was KRW 1.6bn due to a gap in equipment acceptance, and expects about 70% of annual revenue to be concentrated in the second half as contracts disclosed after quarter-end are recognized.",
+   "ko": "보고서에 따르면 1분기 매출은 장비 검수 공백으로 16억원에 그쳤으며, 분기 말 이후 공시된 계약이 반영되어 연간 매출의 약 70%가 하반기에 집중될 것으로 예상된다."
+  },
+  {
+   "en": "The report notes that the FY2027F PSR of 6.2x is above the 1-year forward PSR of 0.8x to 5.2x that Park Systems and Koh Young Technology received at a similar growth stage, so it views growth expectations as already largely reflected in the share price.",
+   "ko": "보고서는 FY2027F PSR 6.2배가 비슷한 성장 단계에서 파크시스템스와 고영테크놀러지가 받았던 1년 선행 PSR 0.8~5.2배보다 높아 성장 기대가 상당 부분 반영된 구간으로 보고 있다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue timing depends on customer installation and acceptance. One unit can exceed 10% of annual revenue, and four customers accounted for 57.2% of FY2026 revenue.",
+   "ko": "매출 시점은 고객의 설치와 검수에 좌우된다. 장비 1대가 연간 매출의 10% 이상을 차지할 수 있으며, FY2026에는 4개 고객이 매출의 57.2%를 차지했다."
+  },
+  {
+   "en": "The report says the speed at which orders convert to revenue needs checking, and the release of shares from the December lock-up needs monitoring.",
+   "ko": "보고서는 수주의 매출 전환 속도와 12월 보호예수 해제 물량을 점검할 필요가 있다고 밝혔다."
+  },
+  {
+   "en": "Financial statements are kept in GBP, so KRW revenue depends on the exchange rate. GBP revenue has stayed in the GBP 3.7 to 4.2 million range since FY2023 and fell 3.4% in FY2026.",
+   "ko": "재무제표는 파운드화를 기능통화로 작성되어 원화 매출은 환율의 영향을 받는다. 파운드 기준 매출은 FY2023 이후 GBP 3.7~4.2백만 범위에 머물렀고 FY2026에는 3.4% 감소했다."
+  }
+ ],
+ "governance": {
+  "en": "Dage Precision Industries Ltd, a wholly owned subsidiary of Nordson Corp (Nasdaq listed), is the largest shareholder with 13.28% as of 31 July 2026 (end of 1Q FY2027). Including related parties, including CEO Donald Arnone (1.15%), CSO Sir Michael Pepper (2.35%) and board chairman Robert Mehalso (1.05%), the total is 17.84%. TeraView Holdings Plc was formed in July 2024. On 18 December 2024 it acquired 100% of TeraView Ltd through a share swap. KDR holders hold one KDR per ordinary share held in custody at the Korea Securities Depository.",
+  "ko": "Nordson Corp (나스닥 상장)의 100% 자회사인 Dage Precision Industries Ltd가 2026년 7월 31일(1Q FY2027 말) 기준 13.28%로 최대주주이다. 대표이사 Donald Arnone(1.15%), CSO Sir Michael Pepper(2.35%), 이사회 의장 Robert Mehalso(1.05%) 등 특수관계인을 포함한 합산 지분율은 17.84%이다. 상장 주체인 TeraView Holdings Plc는 2024년 7월 설립되었으며, 2024년 12월 18일 주식교환을 통해 TeraView Ltd 지분 100%를 확보했다. 국내에서는 원주 1주당 1KDR이 거래되고 원주는 한국예탁결제원이 보관한다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "97511",
+  "date": "2026-11-03",
+  "title": "AI 패키징의 미충족 수요를 만족시킬 검사장비 기업",
+  "page": "https://m.stock.naver.com/research/company/97511"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

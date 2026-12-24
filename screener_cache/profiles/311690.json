@@ -1,0 +1,147 @@
+{
+ "tagline": {
+  "en": "Microbiome drug developer that also sells microbial genomics analysis platforms and solutions",
+  "ko": "마이크로바이옴 신약을 개발하며 미생물 유전체 분석 플랫폼과 솔루션을 판매하는 기업"
+ },
+ "overview": {
+  "en": [
+   "CJ Bioscience is a microbiome drug developer founded in 2009. It develops live biotherapeutic candidates for cancer, digestive, central nervous system and respiratory diseases. Its lead asset, CJRB-101, is an oral immuno-oncology candidate that is in clinical trials in combination with Keytruda in Korea and the US.",
+   "The company earns most of its revenue from services built on its own microbial genomics analysis platforms and solutions, sold to academic, research, government and corporate clients in Korea. In FY2023 revenue was KRW 5.58bn, of which the service business accounted for KRW 4.68bn (84.0 percent) and other revenue, which includes real estate rental income, for KRW 0.89bn (16.0 percent). Within services, the platform and solution segment generated KRW 4.47bn and the personalized healthcare segment KRW 0.22bn.",
+   "The source describes the microbiome therapeutics market as being at an early stage. It does not state the company's market share or rank. Operating results were loss-making in every year from 2020 to 2023, and the source's 2024 forecast also shows an operating loss."
+  ],
+  "ko": [
+   "CJ 바이오사이언스는 2009년 설립된 마이크로바이옴 신약개발 전문 기업이다. 암, 소화기, 중추신경계, 호흡기 질환을 대상으로 생균치료제 후보물질을 개발한다. 주력 파이프라인인 CJRB-101은 키트루다와 병용하는 경구용 면역항암제로, 국내와 미국에서 임상 1/2상이 진행 중이다.",
+   "매출은 자체 구축한 미생물 유전체 생명정보 분석 플랫폼과 솔루션을 기반으로 한 용역 서비스에서 주로 발생하며, 대상은 국내 학계, 연구계, 정부 기관, 기업이다. 2023년 매출액은 55.8억원이었으며, 이 중 용역 사업이 46.8억원(비중 84.0%), 기타 매출이 8.9억원(비중 16.0%)이었다. 용역 사업 내에서 미생물 유전체 생명정보 분석 플랫폼 및 솔루션 부문은 44.7억원, 맞춤형 헬스케어 부문은 2.2억원의 매출을 기록했다.",
+   "보고서는 마이크로바이옴 치료제 시장이 개화 초기 단계에 있다고 설명했다. 보고서에는 회사의 시장 점유율이나 순위가 제시되어 있지 않다. 2020년부터 2023년까지 매년 영업손실을 기록했으며, 보고서의 2024년 전망치도 영업손실을 나타냈다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2023 revenue",
+   "ko": "2023년 매출"
+  },
+  "items": [
+   {
+    "en": "Services (microbial genomics platforms and solutions, personalized healthcare)",
+    "ko": "용역 사업 (미생물 유전체 분석 플랫폼 및 솔루션, 맞춤형 헬스케어)",
+    "pct": 84.0
+   },
+   {
+    "en": "Other (including real estate rental income)",
+    "ko": "기타 (부동산 임대 수익 등)",
+    "pct": 16.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "CJRB-101, an oral immuno-oncology candidate developed with Keytruda in combination therapy, in clinical trials for recurrent or refractory non-small cell lung cancer, head and neck squamous cell carcinoma and melanoma",
+   "ko": "키트루다와 병용하는 경구용 면역항암제 후보물질로, 재발성 또는 불응성 비소세포폐암, 두경부 편평세포암, 흑색종을 대상으로 임상이 진행 중이다"
+  },
+  {
+   "en": "EzBioCloud, an open-source microbial and microbiome analysis platform for general researchers, and EzBioCloud Pro, a premium statistical analysis service for companies",
+   "ko": "일반 연구자 대상 오픈 소스 미생물 및 마이크로바이옴 분석 플랫폼 EzBioCloud와 기업 대상 프리미엄 통계 분석 서비스 EzBioCloud Pro"
+  },
+  {
+   "en": "NGS/BI integrated solution that covers sample DNA extraction, next-generation sequencing data production and bioinformatics analysis in one service",
+   "ko": "시료의 DNA 추출부터 차세대 염기서열 분석 데이터 생산, 생명정보 분석까지 제공하는 NGS/BI 통합 솔루션"
+  },
+  {
+   "en": "TrueBac ID, a strain identification solution based on a genomic library of more than 14,000 species",
+   "ko": "14,000종 이상의 유전체 라이브러리를 활용한 균주 동정 솔루션 TrueBac ID"
+  },
+  {
+   "en": "Gut Inside, a personalized healthcare monitoring service that analyzes stool microbes to assess gut type and disease risk for 25 conditions, provided to about 50 medical institutions in Korea",
+   "ko": "대변 속 미생물을 분석해 장유형을 진단하고 25가지 질병 위험도를 측정하는 맞춤형 헬스케어 모니터링 서비스 Gut Inside로, 국내 50여개 의료기관에 제공 중이다"
+  },
+  {
+   "en": "Ez-Mx, an AI platform that combines microbiome database and human-microbe interaction data to find drug candidates and biomarkers",
+   "ko": "장내 미생물 데이터와 인간과 미생물 간 상호작용 정보를 결합해 신약 후보물질과 바이오마커를 발굴하는 AI 플랫폼 Ez-Mx"
+  }
+ ],
+ "customers": {
+  "en": "Research services are sold to academic institutions, research institutes, government agencies and companies in Korea. Gut Inside is provided to about 50 medical institutions in Korea. The company is preparing overseas expansion of its platforms through partners in the US, East Asia and Southeast Asia, and is preparing a global SaaS launch of EzBioCloud Pro.",
+  "ko": "연구 용역 서비스는 국내 학계, 연구계, 정부 기관, 기업을 대상으로 제공된다. Gut Inside는 국내 50여개 의료기관에 제공되고 있다. 플랫폼은 미국, 동아시아, 동남아시아 등 해외 파트너를 통해 글로벌 시장 진출이 추진되고 있으며, EzBioCloud Pro의 글로벌 SaaS 출시가 준비 중이다."
+ },
+ "competition": {
+  "en": "The source does not state a market share or rank for the company. It notes that clinical competition is intense in trials that combine microbiome candidates with checkpoint inhibitors to improve response rates, since only 20 to 30 percent of patients respond to checkpoint inhibitors. No competitor is named in the source for the company's own products.",
+  "ko": "보고서에는 회사의 시장 점유율이나 순위가 제시되어 있지 않다. 면역관문억제제 반응률을 높이기 위한 병용요법 임상 경쟁이 치열하다고 설명했으며, 주요 면역관문 억제제에 반응하는 환자는 20~30%에 불과하다고 밝혔다. 회사 자체 제품과 관련해 보고서에 언급된 경쟁사는 없다."
+ },
+ "milestones": [
+  {
+   "year": "2009",
+   "en": "Founded in November 2009 as Chunyeonguso, a company set up by CEO Cheon Jong-sik while he was a professor at Seoul National University.",
+   "ko": "2009년 11월 서울대학교 교수로 재직하던 천종식 대표이사가 천연구소를 설립했다."
+  },
+  {
+   "year": "2019",
+   "en": "Listed on KOSDAQ in December 2019 through the technology special listing system.",
+   "ko": "2019년 12월 기술특례상장 제도를 통해 코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2021",
+   "en": "CJ CheilJedang acquired a 43.99 percent stake in October 2021, which changed the largest shareholder.",
+   "ko": "2021년 10월 CJ제일제당이 지분 43.99%를 인수하며 최대주주가 변경되었다."
+  },
+  {
+   "year": "2022",
+   "en": "Integrated with CJ CheilJedang's Red Bio business in January 2022 and launched as an independent company.",
+   "ko": "2022년 1월 CJ제일제당의 레드바이오 사업을 양수하며 통합법인으로 공식 출범했다."
+  },
+  {
+   "year": "2023",
+   "en": "In January 2023, the US FDA approved the IND for CJRB-101 for a Phase 1/2 trial.",
+   "ko": "2023년 1월 미국 FDA가 면역항암치료제 CJRB-101의 임상 1/2상 IND를 승인했다."
+  },
+  {
+   "year": "2023",
+   "en": "In March 2023, signed technology licensing agreements with UK microbiome company 4D Pharma covering nine drug candidates and two platform technologies.",
+   "ko": "2023년 3월 영국 4D파마와 신약 후보물질 9건과 플랫폼 기술 2건에 대한 기술도입 계약을 체결했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report highlights CJRB-101 as the lead pipeline asset. It expects the Korean trial to be completed within 2024, with results announced in 1H25.",
+   "ko": "보고서는 CJRB-101을 주력 파이프라인으로 꼽았다. 국내 임상은 2024년 내 마무리되고 2025년 상반기에 결과가 발표될 것으로 예상했다."
+  },
+  {
+   "en": "The report expects that positive clinical results for CJRB-101 would widen the range of diseases for microbiome treatments and raise the value of the pipeline.",
+   "ko": "보고서는 CJRB-101의 긍정적인 임상 결과가 발표되면 마이크로바이옴 치료 질환 분야가 확대되고 파이프라인 가치가 상승할 것으로 기대했다."
+  },
+  {
+   "en": "The report expects that if a microbiome drug reaches blockbuster status, the market for microbiome medicines would expand and the valuation of the drug and the company would rise.",
+   "ko": "보고서는 글로벌 블록버스터급 신약이 등장하면 마이크로바이옴 의약품 시장성이 확대되고 신약가치와 기업 밸류에이션이 상승할 것으로 기대했다."
+  },
+  {
+   "en": "The report forecasts 2024 revenue of KRW 5.3bn and an operating loss of KRW 33.0bn.",
+   "ko": "보고서는 2024년 매출액을 53억원, 영업손실을 330억원으로 전망했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Clinical competition is intense in combination therapy trials aimed at raising response rates to checkpoint inhibitors, where only 20 to 30 percent of patients respond.",
+   "ko": "면역관문억제제 반응률 개선을 위한 병용요법 임상 경쟁이 치열하다. 해당 약물에 반응하는 환자 비중은 20~30%에 불과하다."
+  },
+  {
+   "en": "The company recorded operating losses in each year from 2020 to 2023, and the report's forecast shows an operating loss of KRW 33.0bn for 2024.",
+   "ko": "2020년부터 2023년까지 매년 영업손실을 기록했으며, 보고서는 2024년 영업손실을 330억원으로 전망했다."
+  },
+  {
+   "en": "Microbiome products contain live bacteria, so quality control across manufacturing, storage, transport and stability is critical, and the source notes this as a challenge for multi-strain and genetically modified products.",
+   "ko": "마이크로바이옴 의약품은 균주가 살아있는 상태로 투약되어 제조, 보관, 이동, 안정성 등 전 과정의 품질관리가 중요하며, 혼합균주와 유전자 조작 균주는 품질관리가 어렵다고 보고서는 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "As of end June 2024, CJ CheilJedang was the largest shareholder with 45.44 percent. CEO Cheon Jong-sik held 5.08 percent, bringing the largest shareholder and related parties to 50.52 percent. CJ CheilJedang gained control in October 2021 through a third-party rights offering. The source shows a 0.0 percent dividend yield for 2020 through 2024F. It does not mention treasury shares.",
+  "ko": "2024년 6월말 기준 최대주주 CJ제일제당의 지분율은 45.44%이며, 특수관계인 천종식 대표이사의 지분 5.08%를 포함해 최대주주 및 특수관계인 지분율은 50.52%이다. CJ제일제당은 2021년 10월 제3자배정 유상증자에 참여하며 최대주주에 올랐다. 2020년부터 2024년 전망치까지 배당수익률은 0.0%였다. 자기주식에 대해서는 보고서에 언급이 없다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "77007",
+  "date": "2024-09-06",
+  "title": "AI 기반 마이크로바이옴 신약개발 기업",
+  "page": "https://m.stock.naver.com/research/company/77007"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

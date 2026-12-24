@@ -1,0 +1,92 @@
+{
+ "tagline": {
+  "en": "Fabless system chip design and design services for Samsung Foundry customers",
+  "ko": "삼성 파운드리 고객사를 위한 시스템반도체 설계 및 디자인 서비스 기업"
+ },
+ "overview": {
+  "en": [
+   "Alphachips was founded in November 2002 as a fabless system semiconductor design and design services company. It was designated as Samsung Foundry's first design house in 2003, listed on KOSDAQ in September 2010, and was later promoted to a SAFE-DSP (Design Solution Partner) of Samsung Foundry in 2019. The company designs ASIC and SoC chips for customers, and offers a turnkey service that covers specification and design through to packaging and testing (OSAT) support. Customers are mainly companies that order custom chips, and the company does not use separate sales agents.",
+   "The company earns revenue in two ways. The first is design services, where it charges for development work (SoC design development services) and receives product revenue when a design it developed moves into mass production. The second is its mixed signal business, which develops and supplies its own products, including IR receiver chips and key scan driver products, to global customers. Revenue for the 24th fiscal term (제24기) was KRW 82.28bn, compared with KRW 85.27bn in the 23rd fiscal term and KRW 79.87bn in the 22nd. Mass production product revenue within design services was KRW 65.746bn in the 24th fiscal term, or 79.91% of total revenue.",
+   "The company describes itself as a Samsung Foundry partner that offers one-stop service to customers who want to develop chips on Samsung's foundry process. Prototype and mass production orders are placed and shipped through a Samsung-designated agency, while development service projects are won directly by Alphachips. The company also reports that it has built a design and verification environment called ADEON for customers."
+  ],
+  "ko": [
+   "알파칩스는 2002년 11월 설립된 시스템반도체 팹리스 설계 및 디자인 서비스 기업이다. 2003년 삼성전자 반도체 파운드리의 최초 디자인 하우스로 지정되었고, 2010년 9월 코스닥 시장에 상장했으며, 2019년 삼성 파운드리의 SAFE-DSP(Design Solution Partner)로 승격되었다. 고객사를 위해 ASIC과 SoC를 설계하며, 설계 사양 정의부터 패키징 및 테스트(OSAT) 지원까지 아우르는 턴키 서비스를 제공한다. 주요 고객은 주문형 반도체를 의뢰하는 기업이며, 별도의 판매대리점 없이 직접 영업을 한다.",
+   "수익은 두 가지 경로에서 발생한다. 첫째는 설계 및 디자인 서비스로, SoC 설계 개발 용역에 대한 대가를 받고 설계한 제품이 양산 단계로 넘어가면 제품 매출이 발생한다. 둘째는 혼합신호 사업으로, IR 리시버 반도체와 키 스캔 드라이버 제품 등 자체 개발 제품을 글로벌 고객에게 공급한다. 제24기 매출액은 822.8억원이며, 제23기 852.7억원, 제22기 798.7억원과 비교된다. 제24기 설계 서비스 중 양산 제품 매출은 657.46억원으로 전체 매출의 79.91%를 차지했다.",
+   "회사는 삼성 파운드리 공정으로 반도체를 개발하려는 고객에게 원스톱 서비스를 제공하는 국내 삼성 파운드리 DSP라고 설명한다. 시제품과 양산 제품의 주문 및 출하는 삼성 파운드리가 지정한 대리점을 거치며, 용역 과제는 알파칩스가 고객사로부터 직접 수주한다. 회사는 고객을 위한 설계 및 검증 환경인 ADEON도 구축했다고 밝혔다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Mobile Multimedia IC, a multimedia IC combined with a camera signal processor IC, reported under products developed to customer commission",
+   "ko": "멀티미디어 IC와 카메라 신호처리 IC를 결합한 모바일 멀티미디어 IC로, 고객 의뢰로 개발한 시스템반도체 제품군에 포함된다"
+  },
+  {
+   "en": "Security IC, covering security camera and encryption ICs",
+   "ko": "보안 카메라 및 암호화용 보안 IC"
+  },
+  {
+   "en": "Mixed Signal IC for home appliances and IoT",
+   "ko": "가전 및 IoT용 혼합신호 IC"
+  },
+  {
+   "en": "IR receiver chips and key scan driver products, supplied to global customers under the mixed signal business",
+   "ko": "혼합신호 사업에서 글로벌 고객에 공급하는 IR 리시버 반도체 및 키 스캔 드라이버 제품"
+  },
+  {
+   "en": "SoC design development service, which covers chip design from specification to layout",
+   "ko": "사양 정의부터 레이아웃까지 다루는 SoC 설계 개발 용역"
+  },
+  {
+   "en": "Turnkey service that extends design support to packaging and testing (OSAT) support",
+   "ko": "설계 지원에 패키징 및 테스트(OSAT) 지원까지 더한 턴키 서비스"
+  },
+  {
+   "en": "ADEON design and verification environment provided to customers for faster and more accurate chip design and verification",
+   "ko": "보다 빠르고 정확한 설계 및 검증을 위해 고객에게 제공하는 ADEON 설계 및 검증 환경"
+  }
+ ],
+ "customers": {
+  "en": "The source does not name individual customers. It states that the company operates a business-to-business model based on customer orders for non-memory chips. Prototype and mass production orders are placed through a Samsung Foundry-designated agency, and development service projects are won directly from customers by the company's domestic and overseas sales teams and FA team. Mixed signal products are supplied to global customers.",
+  "ko": "원문은 개별 고객사를 밝히지 않았다. 고객 주문에 따라 비메모리 반도체를 설계하고 납품하는 기업 간 거래 중심 구조라고 설명한다. 시제품과 양산 제품은 삼성 파운드리가 지정한 대리점을 통해 주문 및 출하되며, 용역 과제는 국내외 영업팀과 FA팀을 통해 고객사로부터 직접 수주한다. 혼합신호 제품은 글로벌 고객에 공급한다."
+ },
+ "competition": {
+  "en": "The source gives no market share for the company and names no competitors. It states that the company's IR receiver chip is No.1 worldwide, but gives no market share figure or source for this claim. The source names Samsung and TSMC only as examples of foundries in its glossary, not as competitors.",
+  "ko": "원문은 회사의 시장 점유율을 제시하지 않았고 경쟁사도 밝히지 않았다. IR 리시버 반도체가 전 세계에서 No.1이라고 밝혔으나, 점유율 수치나 근거는 제시하지 않았다. 원문 용어 설명에서 삼성전자와 TSMC는 파운드리의 예시로만 언급되며 경쟁사로 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2002",
+   "en": "Founded in November 2002 as a system semiconductor design and design services company",
+   "ko": "2002년 11월 시스템반도체 설계 및 디자인 서비스 기업으로 설립"
+  },
+  {
+   "year": "2003",
+   "en": "Designated as the first design house of Samsung Electronics semiconductor (foundry)",
+   "ko": "삼성전자 반도체(파운드리) 최초의 디자인 하우스로 지정"
+  },
+  {
+   "year": "2010",
+   "en": "Listed on the KOSDAQ market in September 2010",
+   "ko": "2010년 9월 코스닥 시장에 상장"
+  },
+  {
+   "year": "2019",
+   "en": "Promoted to an official Samsung Foundry SAFE-DSP (Design Solution Partner)",
+   "ko": "삼성 파운드리의 공식 디자인 솔루션 파트너(SAFE-DSP)로 승격"
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": {
+  "en": "The source states that during the 24th fiscal term (제24기) the company lost control of a subsidiary, and it no longer owns any subsidiary. The source does not discuss the largest shareholder, family control, treasury shares or shareholder returns.",
+  "ko": "원문에 따르면 제24기 중 종속기업에 대한 지배력을 상실하여 현재 종속기업을 소유하고 있지 않다. 최대주주, 가족 지배, 자기주식 및 주주환원에 대해서는 원문에서 다루지 않았다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260316001038",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

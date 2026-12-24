@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Korean e-tax invoice, accounting, HR, e-signature and data SaaS provider",
+  "ko": "전자세금계산서, 재무, 인사, 전자계약, 데이터 SaaS를 제공하는 기업"
+ },
+ "overview": {
+  "en": [
+   "Bizonline provides finance, HR, e-signature and data solutions to corporate customers. Its core business is the e-tax invoice service sold under the Smartbill brand, which it has offered since its founding in 2007. After Praxis Capital acquired the company in 2019, it made several acquisitions and expanded from the single e-tax invoice business into four segments: finance, HR, e-contract and data.",
+   "Revenue comes mainly from subscription SaaS services, which the source says account for more than 70 percent of sales. Customers pay a setup fee of several million won to roughly KRW 10m when first installed, then a per-transaction fee, which the source puts at about KRW 200 per e-tax invoice issued, plus maintenance fees after a period. The source says recurring revenue makes up more than 90 percent of the e-tax invoice business.",
+   "The source describes the company as the No. 1 domestic provider of e-tax invoice services, although it gives no market share figure. Industry estimates cited in the source put the domestic e-accounting and e-tax market at slightly above KRW 1tn. Markets and Markets forecasts, as cited in the source, that the global e-signature market will grow from USD 3.7bn in 2021 to USD 14.1bn in 2026, and that the global HR tech market will grow from USD 22.8bn in 2020 to USD 35.6bn in 2028."
+  ],
+  "ko": [
+   "비즈니스온은 기업 고객에게 재무, 인사, 전자서명, 데이터 솔루션을 제공한다. 핵심 사업은 스마트빌 브랜드로 제공하는 전자세금계산서 서비스이며, 2007년 설립 이후 이를 제공해 왔다. 2019년 프랙시스 캐피탈에 인수된 이후 여러 차례 인수합병을 거쳐 전자세금계산서 단일 사업에서 재무, 인사, 전자계약, 데이터의 4개 부문으로 사업을 확장했다.",
+   "수익은 주로 구독형 SaaS 서비스에서 발생하며, 보고서는 전체 매출에서 구독형 매출이 70% 이상이라고 밝혔다. 고객은 초기 도입 시 수백만원에서 천만원 정도의 구축비를 내고, 이후 전자세금계산서 발행 건당 수수료를 지불하며, 일정 기간이 지나면 유지보수비도 낸다. 보고서는 전자세금계산서 사업 전체 매출 중 반복 매출이 90% 이상이라고 밝혔다. 발행 수수료는 1회당 200원 정도라고 설명했다.",
+   "보고서는 비즈니스온을 국내 전자세금계산서 서비스 분야 1위 기업으로 소개했으나 시장점유율 수치는 제시하지 않았다. 업계 추산에 따르면 국내 e어카운팅 및 e택스 시장 규모는 1조원 초반이다. 보고서가 인용한 Markets and Markets 전망에 따르면 글로벌 전자서명 시장은 2021년 37억달러에서 2026년 141억달러로, 글로벌 HR테크 시장은 2020년 228억달러에서 2028년 356억달러로 성장할 것으로 예상된다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue mix, per the 1Q23 consolidated business report",
+   "ko": "2023년 1분기 연결 사업보고서 기준 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Finance (e-tax invoice, e-accounting, e-tax)",
+    "ko": "재무 부문(전자세금계산서, e어카운팅, e택스)",
+    "pct": 30.8
+   },
+   {
+    "en": "HR",
+    "ko": "HR(인사) 부문",
+    "pct": 20.4
+   },
+   {
+    "en": "e-signature (e-contract)",
+    "ko": "e싸인(전자계약) 부문",
+    "pct": 6.0
+   },
+   {
+    "en": "Data",
+    "ko": "데이터 부문",
+    "pct": 42.8
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Smartbill: e-tax invoice issuance and National Tax Service filing, processed in real time in ERP systems or on the Smartbill web service",
+   "ko": "스마트빌: ERP 또는 스마트빌 웹에서 실시간으로 처리하는 전자세금계산서 발행 및 국세청 신고 서비스"
+  },
+  {
+   "en": "Simply Accounting and Simply Tax: e-accounting, e-tax and consolidated accounting solutions for finance and tax work",
+   "ko": "Simply Accounting, Simply Tax: 재무와 세무 업무를 위한 e어카운팅, e택스, 연결회계 솔루션"
+  },
+  {
+   "en": "Shiftee: workforce management covering shift and leave scheduling, attendance and payroll, sold on tiered pricing",
+   "ko": "시프티: 근무일정과 휴가 관리, 출퇴근 기록, 급여 정산을 다루는 인력관리 서비스이며 서비스 사양과 인원수에 따른 맞춤형 과금제로 제공"
+  },
+  {
+   "en": "YETA: HR solution offered as SaaS, supporting flexible work arrangements",
+   "ko": "YETA: 시차출퇴근제, 선택근로제, 재량근무제, 원격근무제 등을 지원하는 SaaS 형태의 인사 솔루션"
+  },
+  {
+   "en": "Glosign (글로싸인): e-contract service covering contract creation, signing and management, deployable on-premise, through system integration or in the cloud",
+   "ko": "글로싸인: 계약서 작성, 서명, 관리를 지원하는 전자계약 서비스로 온프레미스, 시스템 연동, 클라우드 환경에서 제공"
+  },
+  {
+   "en": "Tableau and Sales Management: data collection, cleansing, analysis and visualization for sales and marketing decisions",
+   "ko": "태블로 및 Sales Management: 영업과 마케팅 의사결정을 위한 데이터 수집, 정제, 분석, 시각화 서비스"
+  }
+ ],
+ "customers": {
+  "en": "About 1,500 large and mid-sized Korean companies. Named customers include Samsung, Hyundai Motor, SK, POSCO and Hanwha groups. Most sales are subscription SaaS, and the source gives customer retention of 99.7 percent for 2022.",
+  "ko": "국내 대기업 및 중견기업 약 1,500개사가 고객이다. 보고서에 언급된 고객사는 삼성그룹, 현대모터그룹, SK그룹, 포스코, 한화그룹 등이다. 매출 대부분은 구독형 SaaS이며, 보고서는 2022년 고객 유지율을 99.7%로 제시했다."
+ },
+ "competition": {
+  "en": "The source describes the company as the No. 1 domestic e-tax invoice service provider but gives no market share figure or ranking basis. No competitors are named in the source.",
+  "ko": "보고서는 비즈니스온을 국내 전자세금계산서 서비스 1위 기업으로 소개했으나 시장점유율이나 순위의 근거 수치는 제시하지 않았다. 보고서에 경쟁사는 언급되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2007",
+   "en": "Founded as a spin-off from Frontier Solution to run the e-tax invoice business",
+   "ko": "프론티어솔루션에서 분사해 전자세금계산서 사업을 시작하며 설립"
+  },
+  {
+   "year": "2013",
+   "en": "Smartbill passed 3 million users",
+   "ko": "스마트빌 사용고객 300만 돌파"
+  },
+  {
+   "year": "2017",
+   "en": "Listed on KOSDAQ",
+   "ko": "코스닥 시장 상장"
+  },
+  {
+   "year": "2019",
+   "en": "Acquired by Praxis Capital, followed by a series of acquisitions",
+   "ko": "프랙시스 캐피탈에 인수된 이후 인수합병을 진행하며 사업 영역 확대 시작"
+  },
+  {
+   "year": "2020",
+   "en": "Acquired Glosign (e-contract) and PlanIt Partners (data analytics)",
+   "ko": "글로싸인(전자계약)과 플랜잇파트너스(데이터 분석)를 인수"
+  },
+  {
+   "year": "2022",
+   "en": "Acquired Shifty (HR), completing the four-segment structure",
+   "ko": "시프티(인사) 인수로 재무, 인사, 전자계약, 데이터 4개 부문 체계 완성"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source expects 2023 consolidated revenue of KRW 54.1bn (+23.2% YoY) and operating profit of KRW 15.7bn (+30.2% YoY), following a record 2022 with revenue of KRW 43.9bn and operating profit of KRW 12.1bn.",
+   "ko": "보고서는 2023년 연결 매출액을 541억원(+23.2% YoY), 영업이익을 157억원(+30.2% YoY)으로 전망했으며, 2022년은 매출액 439억원, 영업이익 121억원으로 사상 최대 실적을 기록했다고 밝혔다."
+  },
+  {
+   "en": "The source attributes the 2023 forecast to steady recurring revenue in finance and HR, the start of public-sector e-signature sales, and stable growth of Tableau sales in the data segment.",
+   "ko": "보고서는 2023년 전망의 근거로 재무와 인사 부문의 반복 매출 유지, 전자계약 분야의 공공기관향 매출 개시, 데이터 부문 태블로 매출의 안정적 성장을 들었다."
+  },
+  {
+   "en": "The source highlights the SaaS subscription model as a basis for sustained earnings growth, and sees possible future growth from acquisitions and, over the medium to long term, from exports.",
+   "ko": "보고서는 구독형 SaaS 매출 구조가 실적의 지속 성장을 뒷받침한다고 보았으며, 향후 인수합병을 통한 성장 가능성과 중장기적인 수출 증가 가능성을 함께 제시했다."
+  },
+  {
+   "en": "The source expects the e-signature business to enter the public sector this year after completing the CSAP cloud security certification for public procurement.",
+   "ko": "보고서는 전자계약 사업이 클라우드 서비스 보안인증(CSAP)을 통해 공공 조달 시장 진출을 준비하고 있으며 연내 공공 시장 진입이 가능할 것으로 기대된다고 밝혔다."
+  }
+ ],
+ "risks": [],
+ "governance": {
+  "en": "The largest shareholder is Bis Holdings Limited (비아이에스홀딩스 유한회사) with 46.9 percent. The largest shareholder and related parties together hold 71.2 percent, per the source's ownership data as of March 31, 2023. The chain runs through Bis Holdings No. 2 (비아이에스홀딩스제2호) and Praxis Value Creation Private Equity LP (프랙시스밸류크리에이션 사모투자합자회사), which the source says holds 100 percent of each entity above it.",
+  "ko": "최대주주는 비아이에스홀딩스 유한회사로 지분 46.9%를 보유하고 있다. 2023년 3월 31일 기준 보고서의 주주 구성 자료에 따르면 최대주주 및 특수관계인 지분은 합계 71.2%이다. 지배구조는 비아이에스홀딩스제2호 주식회사와 프랙시스밸류크리에이션 사모투자합자회사를 거치며, 보고서는 프랙시스밸류크리에이션 사모투자합자회사가 상위 각 법인의 지분 100%를 보유하고 있다고 밝혔다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "65666",
+  "date": "2023-06-26",
+  "title": "클라우드 컴퓨팅에서 승기를 잡다",
+  "page": "https://m.stock.naver.com/research/company/65666"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

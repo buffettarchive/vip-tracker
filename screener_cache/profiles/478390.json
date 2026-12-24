@@ -1,0 +1,57 @@
+{
+ "tagline": {
+  "en": "Special purpose acquisition company that must merge with a target company after its IPO",
+  "ko": "상장 후 합병대상법인과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "KB No.29 Special Purpose Acquisition Company (KB제29호스팩) was incorporated on March 5, 2024. Its only business purpose, as stated in the source, is to list on the KRX KOSPI or KOSDAQ market and then merge with another company (the merger target). The company has no operating business of its own, and the source states that it has no products, sales or order backlog.",
+   "Investors fund the company in the initial share offering, and the company deposited 100% of the offering amount with Korea Securities Finance Corporation (한국증권금융). Part of investors' funds may be used for merger-related costs. If a merger is completed, shareholders of the target company receive common shares of the company in exchange for their shares, so investors' return depends on the merged business. If no merger is completed within 36 months of the first share payment date, the company must dissolve and return deposited funds to investors.",
+   "The source does not limit the industry or region of a target. Its articles, however, name 17 priority industries, including renewable energy, bio pharmaceuticals and medical devices, IT and semiconductors, software, games and mobile, and entertainment. A target must have a merger value or balance sheet total of at least 80% of the deposited funds. The source gives no market share or ranking for the company, and it reports external advisory costs of KRW 500mn, of which KRW 200mn is for due diligence and KRW 200mn for merger advisory, both to KB Securities (KB증권)."
+  ],
+  "ko": [
+   "KB제29호스팩은 2024년 03월 05일에 설립되었다. 원문에 따르면 이 회사의 유일한 사업목적은 한국거래소 유가증권시장 또는 코스닥시장에 상장한 뒤 다른 회사(합병대상법인)와 합병하는 것이다. 자체 영업활동이 없으며, 원문은 제품, 매출 및 수주가 없다고 밝히고 있다.",
+   "투자자는 최초 주권 모집에서 자금을 납입하며, 회사는 공모금액의 100%를 한국증권금융에 예치했다. 공모 자금 일부는 합병 관련 비용으로 사용될 예정이다. 합병이 완료되면 합병대상법인 주주는 보유 주식을 이 회사 보통주와 교환하게 되므로 투자자의 수익은 합병 이후 사업 성과에 따라 달라진다. 최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다.",
+   "원문은 합병대상의 업종과 지역을 한정하지 않는다고 밝힌다. 다만 정관은 중점 산업군 17개를 명시하고 있으며, 여기에는 신재생에너지, 바이오제약과 의료기기, IT 및 반도체, 소프트웨어, 게임, 모바일 산업 등이 포함된다. 합병대상법인은 합병가액 또는 자산총액이 예치자금 등의 80% 이상이어야 한다. 원문은 회사의 시장 점유율이나 순위를 제시하지 않는다. 외부 용역비용은 500백만원으로 예상되며, 이 중 기업실사수수료 200백만원과 합병자문수수료 200백만원은 모두 KB증권에 지급될 예정이다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Incorporated on March 5, 2024 under the Financial Investment Services and Capital Markets Act.",
+   "ko": "2024년 03월 05일에 「자본시장과 금융투자업에 관한 법률」에 따라 설립되었다."
+  },
+  {
+   "year": "2024",
+   "en": "Signed an advisory contract with KB Securities on March 12, 2024.",
+   "ko": "2024년 03월 12일에 KB증권과 자문계약을 체결하였다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If no merger is completed within 36 months of the first share payment date, the company must dissolve and return deposited funds to investors.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "If the company's shares are not listed within 90 days of the first share payment date, the company must dissolve and return deposited funds under its articles.",
+   "ko": "최초 주권 모집의 주금납입일로부터 90일 이내에 주권이 상장되지 않으면 정관에 따라 회사는 해산하고 예치자금 등을 반환해야 한다."
+  },
+  {
+   "en": "If a listing review application for the merger is not filed at least 6 months before the expiry of the duration period, or merger resolution filings are not made, the company is designated as an administrative issue stock, and delisting follows if the reason is not resolved within 1 month.",
+   "ko": "존속기한 만료 6개월 이전까지 합병을 위한 상장예비심사를 신청하지 않거나 합병결의에 따른 신고가 없으면 관리종목으로 지정되며, 지정 후 1개월 이내에 사유가 해소되지 않으면 상장이 폐지된다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311003463",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

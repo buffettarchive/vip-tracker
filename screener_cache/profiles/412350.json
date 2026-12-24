@@ -1,0 +1,134 @@
+{
+ "tagline": {
+  "en": "Area laser reflow and bonding equipment maker for chips, displays and EV batteries",
+  "ko": "칩, 디스플레이, 전기차 배터리용 면레이저 리플로우 및 본딩 장비 업체"
+ },
+ "overview": {
+  "en": [
+   "Laserssel was founded in April 2015 as Crucial Machines Co., Ltd., renamed itself Laserssel in 2019, and listed on KOSDAQ in June 2022. Its core product is LSR (Laser Selective Reflow) equipment, which bonds semiconductors, display parts and EV battery parts by irradiating a large area laser beam of at least 100mm x 100mm on only the local areas that need bonding. Its LCB (Laser Compression Bonder) adds a pressure system for semiconductor bonding. Its device segment supplies parts for the LSR equipment, namely the BSOM optic module that converts a point laser into an area beam and the NBOL high-power laser system with integrated cooling.",
+   "The company earns revenue mainly from selling equipment and devices. Revenue was KRW 9.7bn in 2021 and KRW 6.0bn in 2022, and the report forecasts KRW 10.0bn for 2023. Operating profit was negative KRW 0.8bn in 2021 and negative KRW 5.0bn in 2022, and the report forecasts operating breakeven for 2023. The report notes that more than 40 projects are in progress and that demo equipment is being supplied.",
+   "The report states that Laserssel is the only company in its industry offering area laser based reflow and bonder equipment, but it does not give a basis for this claim. The existing bonding methods it targets are Mass Reflow and thermocompression (TC) bonding. Laserssel USA, a 100% owned subsidiary set up in 2022, handles overseas sales and marketing. Two affiliates, Exlaserssel and Pilaserssel, each have a 33.33% stake and supply handlers and optics respectively."
+  ],
+  "ko": [
+   "레이저쎌은 2015년 4월 크루셜머신즈 주식회사로 설립되었고, 2019년 상호를 레이저쎌로 변경했으며, 2022년 6월 코스닥 시장에 상장했다. 주력 제품은 반도체, 디스플레이, 전기차 배터리 부품에 100mm x 100mm 이상의 대면적 레이저빔을 본딩이 필요한 국소 부위에만 조사하는 LSR 장비이다. LCB 장비는 가압 시스템을 더한 반도체 전용 본딩 장비이다. 디바이스 사업부문은 점광원 레이저를 면광원으로 바꾸는 BSOM 광학 모듈과 냉각시스템을 일체화한 NBOL 고출력 레이저 시스템 등 LSR 장비의 부품을 공급한다.",
+   "수익은 장비와 디바이스 판매에서 발생한다. 매출액은 2021년 97억원, 2022년 60억원을 기록했다. 보고서는 2023년 매출액을 100억원으로 전망했다. 영업이익은 2021년 -8억원, 2022년 -50억원이었고, 보고서는 2023년 영업이익 BEP를 예상했다. 현재 40개 이상의 프로젝트가 진행 중이며 데모 장비가 공급되고 있다고 보고서는 설명했다.",
+   "보고서는 면레이저 기반 리플로우 및 본더 장비를 공급하는 업계 유일의 업체라고 설명했으나 근거는 제시하지 않았다. 대체 대상 공정으로는 Mass Reflow 공정과 열 압착 방식인 TC 본딩을 꼽았다. 해외 영업과 마케팅은 2022년 설립된 100% 종속기업 Laserssel USA가 맡는다. 관계기업으로 익스레쎌㈜와 ㈜파이레쎌이 각각 33.33% 지분으로 있다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "LSR (Laser Selective Reflow) equipment: area laser reflow for semiconductors, display parts and EV battery parts, heating only the bonding areas to limit warpage and thermal damage",
+   "ko": "LSR 장비: 반도체, 디스플레이, 전기차 배터리 부품용 면레이저 리플로우 장비로, 본딩 부위만 가열해 휨과 열 손상을 줄인다"
+  },
+  {
+   "en": "LCB (Laser Compression Bonder): semiconductor bonding equipment that applies uniform pressure before area laser irradiation, addressing warpage in thin materials",
+   "ko": "LCB 장비: 균일한 압력을 가한 뒤 면레이저를 조사하는 반도체 전용 본딩 장비로, 얇은 소재의 휨 문제 해결을 목적으로 한다"
+  },
+  {
+   "en": "pLSR: laser bonding of probe pins on probe cards used in semiconductor testing",
+   "ko": "pLSR: 반도체 검사용 프로브카드의 프로브핀을 레이저로 접합하는 장비이다"
+  },
+  {
+   "en": "rLSR: rework equipment for Mini LED and Micro LED, removing defective parts and reattaching good chips",
+   "ko": "rLSR: 미니 LED와 마이크로 LED용 리웍 장비로, 불량 부품을 떼어 내고 양품 칩을 다시 부착한다"
+  },
+  {
+   "en": "fLSR: line beam reflow equipment that scans the bonding surface along the long axis",
+   "ko": "fLSR: 단축 방향 면레이저 라인빔으로 접합면을 장축 방향으로 스캔해 접합하는 장비이다"
+  },
+  {
+   "en": "BSOM (Beam Shaping Optic Module): precision optic module sold as a device, converting a point laser into an area beam",
+   "ko": "BSOM: 점광원 레이저를 면광원으로 변환하는 정밀 광학 모듈로, 디바이스로 공급된다"
+  },
+  {
+   "en": "NBOL (iNovation Bonding Optical Laser): integrated high-power laser system with internal cooling, sold as a device",
+   "ko": "NBOL: 냉각시스템을 내장한 일체형 고출력 레이저 시스템으로, 디바이스로 공급된다"
+  }
+ ],
+ "customers": {
+  "en": "The report names global top-tier semiconductor customers, including a top-tier foundry that first adopted its LSR in 2019, a global top-tier IT company that first adopted its LSR in 2020, and a US global IT company for rLSR sales. The device segment entered a Japanese automotive electronics company in 2021. The report does not give customer revenue shares.",
+  "ko": "보고서는 2019년 글로벌 탑티어 반도체 파운더리 기업에 LSR을 최초로 공급했고, 2020년 글로벌 탑티어 IT 기업에 LSR을 최초로 공급했으며, 미국 글로벌 IT 기업에 rLSR을 판매했다고 설명했다. 디바이스 사업부문은 2021년 세계 최대 전장 일본 기업에 최초로 진입했다. 고객별 매출 비중은 제시되지 않았다."
+ },
+ "competition": {
+  "en": "The report says the company is the only firm in its industry offering area laser reflow and bonder equipment, without giving a basis. It names Mass Reflow and thermocompression (TC) bonding as the incumbent methods its equipment is meant to improve on. No competitor companies or market shares are named.",
+  "ko": "보고서는 면레이저 기반 리플로우 및 본더 장비를 공급하는 업계 유일의 업체라고 설명했으나 근거는 제시하지 않았다. 기존 방식으로 Mass Reflow 공정과 TC 본딩을 언급했다. 경쟁사명과 시장점유율은 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2015",
+   "en": "Founded in April 2015 as Crucial Machines Co., Ltd., with a laser research institute established the same year",
+   "ko": "2015년 4월 크루셜머신즈 주식회사로 설립되었고 레이저 전문연구소를 세웠다"
+  },
+  {
+   "year": "2016",
+   "en": "Completed commercial development of LSR based on a 50mm x 50mm area laser",
+   "ko": "50mm x 50mm 면레이저 기반 LSR 상용화 개발을 완료했다"
+  },
+  {
+   "year": "2019",
+   "en": "Renamed Laserssel and recorded its first LSR sales to a global top-tier semiconductor foundry",
+   "ko": "레이저쎌로 상호를 변경했고 글로벌 탑티어 반도체 파운더리 기업향 LSR 매출을 기록했다"
+  },
+  {
+   "year": "2020",
+   "en": "Completed Series C investment and entered LSR sales to a global top-tier IT company",
+   "ko": "시리즈C 투자를 유치했고 글로벌 탑티어 IT 기업향 LSR 공급을 시작했다"
+  },
+  {
+   "year": "2021",
+   "en": "Entered the device business, developed LCB and succeeded in commercial development of a 200mm x 200mm area laser LSR",
+   "ko": "디바이스 사업부문에 진출했고 LCB를 개발했으며 200mm x 200mm 면레이저 LSR 상용화 개발에 성공했다"
+  },
+  {
+   "year": "2022",
+   "en": "Listed on KOSDAQ in June 2022 and set up Laserssel USA for overseas sales and marketing",
+   "ko": "2022년 6월 코스닥 시장에 상장했고 미국 해외영업 법인 Laserssel USA를 설립했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2023 revenue of KRW 10.0bn, up 65.8% YoY, and operating breakeven.",
+   "ko": "보고서는 2023년 매출액을 100억원, 전년 대비 65.8% 증가로 전망하고 영업이익 BEP를 예상했다."
+  },
+  {
+   "en": "The report says more than 40 projects are in progress and demo equipment is being supplied, and it expects mass production revenue to be recognized in 2H after qualification of the demo equipment.",
+   "ko": "보고서는 40개 이상의 프로젝트가 진행 중이고 데모 장비가 공급되고 있으며, 데모 장비의 퀄 이후 하반기에 양산 매출이 인식될 것으로 전망했다."
+  },
+  {
+   "en": "The report expects semiconductor demand to improve in 2H and new investment to resume after the industry recovers, which it sees as supporting interest in new technology equipment such as Laserssel's.",
+   "ko": "보고서는 하반기 반도체 업황 개선과 그 이후 신규 투자 재개가 동사와 같은 신기술 장비 도입에 대한 기대감을 높일 것으로 판단했다."
+  },
+  {
+   "en": "The report expects demand for the company's LSR and LCB equipment in stacked bonding processes such as 2.5D or 3D heterogeneous packaging to rise gradually, and notes it may also apply to Mini and Micro LED bonding.",
+   "ko": "보고서는 2.5D 또는 3D 이종접합 패키징 등 적층 본딩 공정에서 LSR과 LCB 장비 수요가 점진적으로 증가할 것으로 기대했고, Mini 및 Micro LED 본딩에도 적용 가능하다고 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report attributes the chip downturn to weak demand and high industry inventories, expects the global semiconductor market to decline again in 2023, and expects conservative data center investment to continue through 2Q.",
+   "ko": "보고서는 반도체 업황 둔화의 원인으로 수요 부진과 높은 재고를 꼽았으며, 2023년에도 글로벌 반도체 시장이 역성장할 것으로 예상했고 데이터센터의 보수적 투자가 2분기까지 이어질 것으로 보았다."
+  },
+  {
+   "en": "The report's expectation of mass production revenue in 2H depends on the qualification of demo equipment.",
+   "ko": "보고서가 전망한 하반기 양산 매출 인식은 데모 장비의 퀄 통과 여부에 달려 있다."
+  },
+  {
+   "en": "The company posted operating losses in 2021 and 2022, and the 2023 operating breakeven is the report's forecast, not a reported result.",
+   "ko": "영업이익은 2021년과 2022년에 적자였으며, 2023년 BEP는 보고서의 예상치이다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is CEO Geon-jun Ahn, holding 18.68% as of 31 March 2023. Including related party Jae-jun Choi, an inside director, the total is 18.8%. Choi exercised stock options on 12 April 2023, and his holdings rose from 11,580 shares on 31 March 2023 to 32,567 shares as of 15 May. The cover page lists Ahn and one other person at 19.02% and Timepolio Asset Management at 6.00%, without a date.",
+  "ko": "최대주주인 안건준 대표이사가 2023년 3월 31일 기준 18.68%를 보유하고 있다. 특수관계인인 최재준 사내이사를 포함하면 18.8%이다. 최재준 사내이사는 4월 12일 스톡옵션을 행사해 보유 주식수가 2023년 3월 31일 11,580주에서 5월 15일 기준 32,567주로 늘었다. 표지에는 안건준 외 1인이 19.02%, 타임폴리오자산운용이 6.00%로 표시되어 있으나 기준일은 제시되지 않았다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "65400",
+  "date": "2023-06-01",
+  "title": "레이저로 개척",
+  "page": "https://m.stock.naver.com/research/company/65400"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

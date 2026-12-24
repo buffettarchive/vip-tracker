@@ -1,0 +1,109 @@
+{
+ "tagline": {
+  "en": "Supplies LTCC ceramic RF components, ceramic PCB foundry services and LTCC powder",
+  "ko": "LTCC 세라믹 무선통신 부품, 세라믹 PCB 위탁 제작, LTCC 파우더를 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Square Tech (스퀘어텍) makes ceramic components using LTCC (low temperature co-fired ceramic) technology. It reports three business segments. MLC covers passive components for wireless communication equipment, such as couplers, quadrifilar parts, Doherty combiners and delay lines, which split and combine RF signals. MCP covers terminations and attenuators, which terminate RF signals or extract test signals, and a foundry service that produces multi-layer ceramic PCBs to customer designs for defense, automotive and wireless applications. Material sells high-dielectric-constant LTCC powder, which the company says is used in RF filters and other parts.",
+   "The company earns revenue by supplying these products to wireless equipment makers, through direct sales and agencies. In FY2025, product-table sales were KRW 6,907,764 thousand domestically and KRW 11,258,177 thousand for export. The business overview gives FY2025 separate-basis revenue of KRW 18.214bn, up 27.8% year on year, but an operating loss of KRW -1.604bn and a net loss of KRW -6.616bn. FY2025 EBITDA was KRW 1.425bn, a 7.82% EBITDA margin on sales. The headline revenue and the product-table total of KRW 18,165,941 thousand differ, and the report does not explain the gap.",
+   "On market position, the report states that the company supplies related products to Samsung Electronics, Ericsson, Huawei, Nokia and ZTE, which it describes as the five major makers of the global wireless equipment market. It does not give a market share or rank for the company. The report says its sales depend more on total investment in the global wireless equipment market than on any single customer. The report expects 6G parts to need between 4 and 15 times as many essential components as 3.5GHz 5G coverage, and expects automotive couplers to grow gradually over several years. It also describes ongoing co-development projects in ceramic heat sink substrates and ceramic UWB antennas."
+  ],
+  "ko": [
+   "스퀘어텍은 LTCC(저온동시소성세라믹) 기술로 세라믹 부품을 제작하는 기업이다. 사업부문은 MLC, MCP, Material 세 가지로 보고된다. MLC는 무선통신 장비에서 RF 신호를 분기하고 혼합하는 커플러, 쿼드라필러, 도허티 컴바이너, 딜레이 라인 등 수동 부품이다. MCP는 RF 신호를 종결하거나 검사용 신호를 추출하는 터미네이션과 어테뉴에이터, 그리고 방산, 자동차, 무선통신용 다층 세라믹 PCB를 고객 설계에 맞춰 제작하는 Foundry Service를 포함한다. Material은 RF 필터 등에 쓰이는 고유전율 LTCC 파우더이다.",
+   "수익은 무선통신 장비 제조사에 제품을 공급하여 얻는다. 직접 영업과 대리점을 함께 활용한다. 2025년 제품표 기준 매출은 내수 6,907,764천원, 수출 11,258,177천원이다. 사업개요 기준 2025년 별도 매출은 18,214백만원으로 전년 동기 대비 27.8% 증가했으나, 영업손실 -1,604백만원과 당기순손실 -6,616백만원을 기록했다. 2025년 EBITDA는 1,425백만원이며 매출액 대비 EBITDA Margin은 7.82%이다. 사업개요의 매출 수치와 제품표 합계 18,165,941천원은 차이가 있으며 원문은 이를 설명하지 않았다.",
+   "시장 지위와 관련해 원문은 세계 무선통신 장비 시장의 5대 Major 업체인 삼성전자, Ericsson, Huawei, Nokia, ZTE에 관련 제품을 공급한다고 밝혔다. 회사의 점유율이나 순위는 제시되지 않았다. 원문은 매출이 특정 고객사보다 세계 무선통신 장비 시장 전체 투자 규모의 영향을 받는다고 설명했다. 원문은 6G 장비에 필요한 필수 부품 개수가 기존 3.5GHz 대역 5G 대비 최소 4배에서 15배까지 늘어날 것으로 예상했다. 또한 자동차용 커플러 매출은 향후 수년간 점진적으로 증가할 것으로 예상했다. 방열 기판과 세라믹 UWB 안테나 분야에서는 고객사와의 공동 개발이 진행 중이라고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue by product (product table basis)",
+   "ko": "2025년 제품별 매출 (제품표 기준)"
+  },
+  "items": [
+   {
+    "en": "MLC (passive components for wireless equipment)",
+    "ko": "MLC (무선통신 장비용 수동 부품)",
+    "pct": 43.33
+   },
+   {
+    "en": "MCP (terminations, attenuators and ceramic PCB foundry service)",
+    "ko": "MCP (터미네이션, 어테뉴에이터, 세라믹 PCB Foundry Service)",
+    "pct": 45.23
+   },
+   {
+    "en": "Material (LTCC powder)",
+    "ko": "Material (LTCC 파우더)",
+    "pct": 11.45
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "MLC: couplers, quadrifilar parts, Doherty combiners and delay lines that split and combine RF signals in wireless communication equipment",
+   "ko": "MLC: 무선통신 장비에서 RF 신호를 분기하고 혼합하는 커플러, 쿼드라필러, 도허티 컴바이너, 딜레이 라인"
+  },
+  {
+   "en": "MCP: terminations and attenuators that terminate RF signals to suppress noise or extract test signals, used in wireless communication equipment",
+   "ko": "MCP: RF 신호를 종결하여 노이즈를 억제하거나 검사용 신호를 추출하는 터미네이션과 어테뉴에이터, 무선통신 장비에 사용"
+  },
+  {
+   "en": "Foundry Service: multi-layer ceramic PCBs made to customer designs for defense, automotive (including electric vehicles) and wireless applications",
+   "ko": "Foundry Service: 고객 설계에 맞춰 제작하는 방산, 자동차(전기차 포함), 무선통신용 다층 세라믹 PCB"
+  },
+  {
+   "en": "Material: LTCC powder, a high-dielectric-constant ceramic material for RF filters and module or packaging use",
+   "ko": "Material: RF 필터와 모듈, 패키징용으로 쓰이는 고유전율 LTCC 파우더"
+  }
+ ],
+ "customers": {
+  "en": "The report names Samsung Electronics, Ericsson, Huawei, Nokia and ZTE as the wireless equipment makers it supplies. For LTCC powder, it cites a major Taiwanese maker of ceramic communication parts that obtained IATF 16949 certification for ceramic powder in 2H24 at that customer's request. For ceramic heat sink substrates, it cites seven major customers in joint development, including a global power semiconductor maker and a US semiconductor equipment maker. For the gyroscope application, it names a Chinese global electric vehicle maker that is expected to use its couplers. Domestic sales in FY2025 were KRW 6,907,764 thousand and export sales were KRW 11,258,177 thousand, both in the product table.",
+  "ko": "원문은 무선통신 장비 고객으로 삼성전자, Ericsson, Huawei, Nokia, ZTE를 제시했다. LTCC 파우더와 관련해서는 2024년 하반기에 고객 요청으로 IATF 16949 인증을 취득한 대만의 세라믹 통신 부품 제조 기업을 언급했다. 세라믹 방열 기판은 글로벌 전력반도체 기업과 미국 반도체 장비 제조 업체 등 7개 주요 고객사와 공동 개발 중이라고 밝혔다. 관성항법장치용 커플러는 중국의 글로벌 전기차 업체에서 사용될 예정이라고 밝혔다. 2025년 제품표 기준 내수 매출은 6,907,764천원, 수출 매출은 11,258,177천원이다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2008",
+   "en": "Began supplying probe cards for semiconductor testing",
+   "ko": "반도체 검사용 Probe Card 공급을 시작했다"
+  },
+  {
+   "year": "2014",
+   "en": "Began supplying module substrates for defense, and started joint development of automotive ABS module substrates and collision-avoidance radar substrates with Mando and the Korea Automotive Technology Institute",
+   "ko": "방산용 Module 기판 공급을 시작했고, ㈜만도와 자동차부품연구원 등과 자동차 ABS 모듈용 기판 및 차량 충돌 방지 레이더를 공동 개발했다"
+  },
+  {
+   "year": "2015",
+   "en": "Began supplying X-ray detector substrates for medical imaging equipment",
+   "ko": "영상의료기기용 X-ray Detector 기판 공급을 시작했다"
+  },
+  {
+   "year": "2024",
+   "en": "Obtained IATF 16949 certification for its ceramic powder in 2H24 at the request of a major customer",
+   "ko": "주요 고객사의 요청으로 2024년 하반기에 세라믹 파우더 IATF 16949 인증을 취득했다"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report states that trade disputes between major countries are affecting sales to customers in certain regions.",
+   "ko": "원문은 주요국 간 무역 분쟁이 특정 지역 고객으로의 매출에 영향을 주고 있다고 밝혔다."
+  },
+  {
+   "en": "The report states that the ceramic UWB antenna market is expanding more slowly than expected, which is delaying the company's entry into that market.",
+   "ko": "원문은 세라믹 UWB 안테나 시장의 확대가 기대보다 지연되고 있어 관련 시장 진입도 늦춰지고 있다고 밝혔다."
+  },
+  {
+   "en": "The report states that defense MCP ceramic substrates take 3 to 5 years from initial design review and testing to final application, before stable sales over the following 5 to 10 years.",
+   "ko": "원문은 방산용 MCP 세라믹 기판이 초기 설계 검토와 테스트를 거쳐 최종 적용까지 3~5년이 소요되며, 이후 5~10년에 걸쳐 안정적인 매출이 발생한다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001654",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

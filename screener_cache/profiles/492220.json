@@ -1,0 +1,57 @@
+{
+ "tagline": {
+  "en": "Special purpose acquisition company that plans to merge with a target after its IPO, no operations yet",
+  "ko": "상장 후 합병대상법인과 합병을 추진하는 기업인수목적회사로 아직 영업활동은 없다"
+ },
+ "overview": {
+  "en": [
+   "KB No.31 Special Purpose Acquisition Company was established on 5 March 2024. Under its articles, its sole business purpose is to list on the KRX and then merge with another company. It has no products or sales of its own, and the annual report states it has no revenue or orders.",
+   "Investor funds are held as deposits. The company plans to deposit 100% of the offering amount with Korea Securities Finance, and part of investor funds will be used for merger-related costs. The report says the deposit usage does not affect the deposited funds. As of the report, no merger target has been selected and no negotiations are under way. An advisory contract with KB Securities was signed on 9 September 2024. Estimated external service costs total KRW 0.5bn (500 million won), made up of KRW 200m for due diligence, KRW 200m for M&A advisory, KRW 50m for legal and KRW 50m for accounting.",
+   "The articles allow no restriction on target industry or region, but the company intends to focus on growth industries listed in its articles, including renewable energy, bio pharma and medical devices, IT and semiconductors, and software, games and mobile. Targets must have a merger value or total assets of at least 80% of the deposited funds. The merger must be completed within 36 months of the first share payment date."
+  ],
+  "ko": [
+   "KB제31호스팩은 2024년 03월 05일에 설립되었다. 정관에 따르면 유일한 사업목적은 거래소 시장에 상장한 뒤 다른 회사와 합병하는 것이다. 자체 제품이나 매출은 없으며, 사업보고서상 매출 및 수주가 발생하지 않았다고 기재되어 있다.",
+   "투자자 자금은 예치 형태로 보관된다. 회사는 공모금액의 100%를 한국증권금융에 예치할 예정이며, 공모전 주주 등의 투자금 일부를 합병 관련 비용으로 사용할 계획이다. 보고서는 이러한 비용 지출이 예치자금에 영향을 미치지 않는다고 설명한다. 보고서 작성 시점에 합병대상회사는 확정되지 않았고 협의도 진행되지 않고 있다. 2024년 09월 09일 KB증권과 자문계약을 체결했다. 예상 외부 용역비용은 실사 수수료 2억원, 합병자문 수수료 2억원, 법률 자문 5천만원, 회계 자문 5천만원으로 합계 5억원이다.",
+   "정관상 합병대상 업종과 지역에는 제한이 없으나, 회사는 정관에 열거된 신재생에너지, 바이오제약 및 의료기기, IT 및 반도체, 소프트웨어, 게임, 모바일 산업 등 성장 산업을 중점으로 합병을 추진할 계획이다. 합병대상법인의 합병가액 또는 자산총액은 예치자금 등의 80% 이상이어야 한다. 합병등기는 최초 주금납입일로부터 36개월 이내에 완료해야 한다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Established on 5 March 2024 as a special purpose acquisition company.",
+   "ko": "2024년 03월 05일 기업인수목적회사로 설립되었다."
+  },
+  {
+   "year": "2024",
+   "en": "Signed an advisory contract with KB Securities on 9 September 2024 for the merger process.",
+   "ko": "2024년 09월 09일 합병 추진을 위해 KB증권과 자문계약을 체결했다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If no merger is completed within 36 months of the first share payment date, the company will dissolve and pay the deposited funds back to investors.",
+   "ko": "최초 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사를 해산하고 예치자금 등을 투자자에게 지급하는 것이다."
+  },
+  {
+   "en": "If the shares are not listed within 90 days of the first share payment date, the company will also be dissolved under its articles.",
+   "ko": "최초 주금납입일로부터 90일 이내에 주권이 거래소 시장에 상장되지 않으면 정관에 따라 회사를 해산하는 것이다."
+  },
+  {
+   "en": "If a merger listing preliminary review application is not filed at least 6 months before the deadline, or the required merger filings are not made, the shares may be designated as managed issues and then delisted if the reason is not resolved within 1 month.",
+   "ko": "존속기한 만료 6개월 전까지 합병상장예비심사를 신청하지 않거나 합병 관련 법규상 신고가 없으면 관리종목으로 지정되고, 지정 후 1개월 이내 사유가 해소되지 않으면 상장이 폐지되는 것이다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311003839",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

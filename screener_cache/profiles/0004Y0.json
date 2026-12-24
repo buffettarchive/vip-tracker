@@ -1,0 +1,57 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC that plans to merge with an unlisted company, with no target named yet",
+  "ko": "코스닥 상장 후 비상장법인과 합병하는 것을 목적으로 하며 아직 합병대상이 정해지지 않은 SPAC"
+ },
+ "overview": {
+  "en": [
+   "DB Finance No.14 Special Purpose Acquisition Co., Ltd. is a special purpose acquisition company, a shell set up to list its shares on the KOSDAQ market and then merge with an unlisted company. Its annual business report states that merging is its only business purpose and that it runs no other operations.",
+   "The company has no revenue or sales of its own. Its public offering funds were 100% deposited with KB Kookmin Bank on 2025-07-16. The report says part of the KRW 2.1bn invested by pre-offering shareholders may be used for merger costs. Its fund use caps are KRW 0.5bn for setup and listing costs, KRW 0.1bn for operating costs and KRW 0.55bn for merger costs, totaling KRW 1.15bn.",
+   "The company was incorporated on 2024-12-09 and must complete a merger registration within 36 months of the payment date for its first public offering. As of the report, no specific merger target or schedule had been set. The articles list 17 industry groups as priority areas, including renewable energy, biopharma and medical devices, IT convergence systems and entertainment, and the report says it will look for unlisted firms with high growth potential and global competitiveness. No single target sector is fixed."
+  ],
+  "ko": [
+   "디비금융제14호스팩은 코스닥시장 상장 후 비상장법인과 합병하는 것을 목적으로 설립된 기업인수목적회사이다. 사업보고서에 따르면 합병이 유일한 사업목적이며 그 외 별도의 사업은 영위하지 않는다.",
+   "회사 자체의 매출이나 판매 실적은 없다. 공모금액은 2025년 7월 16일 KB국민은행에 100% 예치되었다. 보고서는 최초 공모 전 주주들의 투자금액 21억원 중 일부를 합병 관련 비용으로 사용할 예정이라고 밝혔다. 운영자금 사용한도는 설립 및 상장 관련 5억원, 운영 관련 1억원, 합병 관련 5억 5천만원으로 합계 11억 5천만원이다.",
+   "회사는 2024년 12월 9일 설립되었으며, 최초 주권모집에 따른 주금납입일로부터 36개월 이내에 합병등기를 완료해야 한다. 보고서 작성 시점에 구체적인 합병대상과 일정은 확정되지 않았다. 정관은 신재생에너지, 바이오제약과 의료기기, IT융합시스템, 엔터테인먼트 등 17개 산업군을 중점 분야로 정하고 있으며, 보고서는 성장성과 글로벌 경쟁력이 높은 비상장기업을 발굴할 계획이라고 밝혔다. 특정 단일 업종은 정해지지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Incorporated on 2024-12-09.",
+   "ko": "2024년 12월 9일 설립되었다."
+  },
+  {
+   "year": "2025",
+   "en": "Public offering funds were 100% deposited with KB Kookmin Bank on 2025-07-16.",
+   "ko": "2025년 7월 16일 공모금액 100%를 KB국민은행에 예치하였다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Under the articles, the company must dissolve and return deposited funds to investors if it does not complete a merger registration within 36 months of the payment date for its first public offering, or if its shares are not listed within 90 days of that date.",
+   "ko": "정관에 따르면 최초 주권모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하거나 90일 이내에 상장되지 않을 경우 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "As of the report, no merger target or schedule had been confirmed, and the detailed timetable will be announced only after a merger board resolution and securities filing.",
+   "ko": "보고서 작성 시점에 합병대상과 합병일정이 확정되지 않았으며, 상세 일정은 합병 이사회 결의 및 증권신고서 제출 이후에 공고될 예정이다."
+  },
+  {
+   "en": "Shareholders who oppose a merger may exercise appraisal rights, and under the articles the company must then return their investment.",
+   "ko": "합병에 반대하는 주주는 주식매수청구권을 행사할 수 있으며, 정관에 따라 회사는 이들에게 투자금을 반환해야 한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318000398",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

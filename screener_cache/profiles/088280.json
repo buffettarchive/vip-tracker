@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "RF filter foundry making SAW filters for smartphone and telecom chip customers",
+  "ko": "스마트폰과 통신 칩 고객사를 위해 SAW 필터를 위탁 생산하는 RF 필터 파운드리 업체"
+ },
+ "overview": {
+  "en": [
+   "Sonix, founded in 2000 and listed on KOSDAQ in November 2023, is an RF filter foundry. It manufactures SAW filters on contract, and its customers are RF filter fabless companies and global RF component makers. These customers combine the filters with PA, switch and other parts into RF modules, which are then supplied to smartphone makers and other end customers. The business has three segments: foundry, filter products and foundry services. In 2023 these made up 54.9%, 38.7% and 6.4% of revenue, respectively.",
+   "Sonix earns foundry revenue on orders from its first-tier customers. Its foundry capacity at the Pyeongtaek plant is 90,000 wafers per year, with about 80% of the running lines on 4-inch wafers and about 20% on 6-inch wafers. Most of the 6-inch lines serve global telecom chip company B. The filter products are made in small lots with many varieties and go mainly to network equipment makers in the US, Europe and Israel, for uses such as IoT, base stations, repeaters, WiFi routers, automotive and defense RF modules. Exports accounted for 94.2% of 2023 revenue.",
+   "The report describes Sonix as a leader among RF foundry companies and as a leading player in next-generation RF filter foundry, but it does not give a market share figure. The report positions the 6-inch TF-SAW foundry as the mid to long-term growth driver and expects 6-inch capacity in 2026 to be more than four times the current level."
+  ],
+  "ko": [
+   "쏘닉스는 2000년 설립되어 2023년 11월 코스닥에 상장한 RF 필터 파운드리 업체이다. SAW 필터를 위탁 생산하며, 고객은 RF 필터 팹리스 업체와 글로벌 RF 부품 제조사이다. 이들 고객은 쏘닉스가 만든 필터를 PA, 스위치 등과 결합해 RF 모듈로 만든 뒤 스마트폰 제조사 등 최종 고객사에 공급한다. 사업은 파운드리, 필터 제품, 파운드리 용역 서비스로 나뉘며, 2023년 매출 비중은 각각 54.9%, 38.7%, 6.4%이다.",
+   "쏘닉스의 파운드리 매출은 1차 고객사의 주문에 따라 발생한다. 평택 공장의 파운드리 생산 가능 규모는 연간 9만장이며, 가동 중인 생산라인의 약 80%가 4인치 웨이퍼, 약 20%가 6인치 웨이퍼이다. 6인치 생산라인의 대부분은 통신반도체 기업 B사 전용이다. 필터 제품은 소량 다품종으로 생산되며, 주로 미주, 유럽, 이스라엘의 네트워크 장비업체에 IoT, 기지국, 중계기, WiFi 라우터, 차량용 및 방산용 RF 모듈 등의 용도로 공급된다. 2023년 매출의 94.2%는 수출이었다.",
+   "보고서는 쏘닉스를 RF 파운드리 업체 중 선두 업체이며 차세대 RF 필터 파운드리의 선두 업체로 평가했으나, 시장점유율 수치는 제시하지 않았다. 보고서는 6인치 TF-SAW 파운드리를 중장기 성장 동력으로 보고 있으며, 2026년 연간 생산 캐파가 현재 수준의 4배 이상으로 확대될 것으로 전망했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2023 revenue split",
+   "ko": "2023년 연간 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Foundry (4-inch and 6-inch wafer RF filter manufacturing for module makers)",
+    "ko": "파운드리 (모듈 업체 공급용 4인치 및 6인치 웨이퍼 RF 필터 위탁 생산)",
+    "pct": 54.9
+   },
+   {
+    "en": "Filter products (discrete SAW filters in small lots)",
+    "ko": "필터 제품 (소량 다품종 단품 SAW 필터)",
+    "pct": 38.7
+   },
+   {
+    "en": "Foundry services",
+    "ko": "파운드리 용역 서비스",
+    "pct": 6.4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "4-inch SAW foundry (Legacy): RF filters, duplexers and DiFEM modules on lithium tantalate wafers for low and mid band use in mid to low-priced smartphones",
+   "ko": "4인치 SAW 파운드리 (Legacy): 리튬탄탈레이트 웨이퍼 기반으로 중저가 스마트폰의 저주파 및 중간주파수 대역 RF 필터, 듀플렉서, DiFEM 모듈에 쓰이는 칩"
+  },
+  {
+   "en": "6-inch TF-SAW foundry (High End): HSAW, the first TF-SAW product commercialized in June 2021, and POI-SAW under development for high band use",
+   "ko": "6인치 TF-SAW 파운드리 (High End): 2021년 6월 첫 상용화된 TF-SAW 제품인 HSAW와 고대역용으로 개발 중인 POI-SAW"
+  },
+  {
+   "en": "TF-SAW chips for 5G smartphone high-end duplexers, LiFEM, FEMiD, Tx modules and PAMiD, per the report",
+   "ko": "보고서에 따르면 5G 스마트폰용 하이엔드 듀플렉서, LiFEM, FEMiD, Tx 모듈, PAMiD에 쓰이는 TF-SAW 칩"
+  },
+  {
+   "en": "Discrete SAW filters for IoT, base stations, repeaters, WiFi routers, automotive RF modules and defense RF modules",
+   "ko": "IoT, 기지국, 중계기, WiFi 라우터, 차량용 RF 모듈, 방산용 RF 모듈에 쓰이는 단품 SAW 필터"
+  }
+ ],
+ "customers": {
+  "en": "First-tier customers are RF filter fabless companies or global RF component makers. The report names the largest shareholder Tai-SAW Technology (TST), global telecom chip company B and several Chinese-speaking fabless companies. End customers named for the 4-inch line are smartphone makers in the US, China and Korea, mainly for mid to low-priced phones. Filter product customers are mainly network equipment makers in the US, Europe and Israel.",
+  "ko": "1차 고객사는 RF 필터 팹리스 업체 또는 글로벌 RF 부품 제조사이다. 보고서는 최대주주인 대만 TST, 글로벌 통신반도체 기업 B사, 중화권 다수의 팹리스 업체를 1차 고객사로 명시했다. 4인치 파운드리의 최종 고객사로는 미국, 중국, 한국의 스마트폰 제조사가 대표적으로 언급되었으며, 주로 중저가 스마트폰에 공급된다. 필터 제품의 주요 고객사는 미주, 유럽, 이스라엘의 네트워크 장비업체이다."
+ },
+ "competition": {
+  "en": "The report describes the company as a leader among RF foundry companies and as a leader in next-generation RF filter foundry, but gives no market share or rank figure. The report names Qualcomm UltraSAW and Murata IHP as commercial TF-SAW products and notes that the TF-SAW market is at an early stage. No direct foundry competitors are named in the report.",
+  "ko": "보고서는 쏘닉스를 RF 파운드리 업체 중 선두 업체이자 차세대 RF 필터 파운드리의 선두 업체로 평가했으나, 시장점유율이나 순위 수치는 제시하지 않았다. 보고서는 상용화된 TF-SAW 제품으로 미국 퀄컴 UltraSAW와 일본 무라타 IHP를 언급했으며, TF-SAW 시장은 아직 초기 단계라고 밝혔다. 보고서는 직접적인 파운드리 경쟁사를 명시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded as an RF filter foundry company.",
+   "ko": "2000년 설립된 RF 필터 파운드리 전문 기업이다."
+  },
+  {
+   "year": "2005",
+   "en": "Acquired the SAW business of LG Innotek and began SAW filter mass production at the Cheonan plant.",
+   "ko": "LG이노텍의 SAW 사업부를 인수하고 천안 공장에서 SAW 필터 양산을 시작했다."
+  },
+  {
+   "year": "2015",
+   "en": "Received a strategic investment from Taiwan SAW device company Tai-saw (TST).",
+   "ko": "대만 SAW 디바이스 기업 Tai-saw(TST)로부터 전략적 투자를 유치했다."
+  },
+  {
+   "year": "2017",
+   "en": "Started joint development with global telecom chip company B, after receiving B investment in 6-inch TF-SAW foundry equipment.",
+   "ko": "글로벌 통신반도체 기업 B사로부터 6인치 TF-SAW 전용 설비투자를 받은 뒤 2017년부터 B사와 공동개발을 추진했다."
+  },
+  {
+   "year": "2021",
+   "en": "Commercialized HSAW, a type of TF-SAW, for the first time in June 2021.",
+   "ko": "2021년 6월 TF-SAW의 일종인 HSAW를 처음 상용화했다."
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ in November 2023 as a technology growth company.",
+   "ko": "2023년 11월 기술성장기업으로 코스닥 시장에 상장했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report estimates FY2024 revenue at KRW 22.5bn (+62.7% YoY) and an operating loss of KRW 2.5bn, with losses continuing YoY.",
+   "ko": "보고서는 2024년 연간 매출액을 225억원(+62.7% YoY), 영업적자를 25억원으로 추정했으며, 적자가 지속될 것으로 보았다."
+  },
+  {
+   "en": "The report estimates FY2024 segment revenue at KRW 14.1bn for foundry (+86.2% YoY), KRW 7.4bn for filters (39.0% YoY) and KRW 1.0bn for other (+12.8% YoY).",
+   "ko": "보고서는 2024년 사업별 매출을 파운드리 141억원(+86.2% YoY), 필터 74억원(39.0% YoY), 기타 10억원(+12.8% YoY)으로 전망했다."
+  },
+  {
+   "en": "The report expects 2Q24 results to be similar to 1Q24, QoQ growth to become visible in 2H24, and 4Q24 results to improve to around breakeven.",
+   "ko": "보고서는 2분기 실적이 1분기와 비슷할 것으로 보았고, 하반기에는 분기 대비 성장세가 가시화되며, 4분기에는 손익분기점 내외로 개선될 것으로 판단했다."
+  },
+  {
+   "en": "The report expects utilization to rise in 2H24 as existing customers resume orders and new Chinese-speaking fabless customers are added.",
+   "ko": "보고서는 기존 고객사의 수주가 회복되고 신규 중화권 팹리스 고객사가 확보되면서 2024년 하반기 가동률 상승세가 본격화될 것으로 전망했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report notes that 4-inch foundry products are supplied mainly for mid to low-priced smartphones, so results are unavoidably affected by smartphone industry conditions.",
+   "ko": "보고서는 4인치 파운드리 제품이 주로 중저가 스마트폰에 공급되어 실적이 스마트폰 업황의 영향을 피할 수 없다고 밝혔다."
+  },
+  {
+   "en": "The move to the Pyeongtaek plant caused delays in mass production due to new line construction and equipment restart, and the company must regain customer production approvals at the new facility. Results for 2022 and 2023 were below 2021.",
+   "ko": "평택 공장 이전 과정에서 신규 라인 구축과 설비 재가동으로 양산 차질이 발생했고, 신규 시설에서 고객사의 생산 승인을 다시 확보해야 한다. 2022년과 2023년 실적은 2021년을 밑돌았다."
+  },
+  {
+   "en": "The report estimates an FY2024 operating loss and expects the 6-inch TF-SAW foundry to become the mid to long-term growth driver from 2025, which depends on continued R&D investment and capacity expansion.",
+   "ko": "보고서는 2024년 영업적자를 추정했으며, 2025년 이후 6인치 TF-SAW 파운드리가 중장기 성장 동력이 될 것으로 예상했다. 이는 지속적인 연구개발 투자와 CAPA 확대에 달려 있다."
+  }
+ ],
+ "governance": {
+  "en": "As of end-March 2024, the largest shareholder Tai-SAW Technology held 18.5%, the CEO and related parties held 4.8%, the LNS Global Semiconductor Growth Investment Partnership held 8.1%, the KTBN 16th Venture Investment Partnership held 6.7%, and the employee stock ownership association held 0.6%. The report also notes that the largest shareholder is a first-tier foundry customer.",
+  "ko": "2024년 3월 말 기준 최대주주인 대만 TAI-SAW TECHNOLOGY의 지분율은 18.5%, 대표이사 및 특수관계인 지분율은 4.8%, 엘앤에스 글로벌 반도체성장 투자조합 지분율은 8.1%, 케이티비엔(KTBN) 16호 벤처투자조합 지분율은 6.7%, 우리사주조합 지분율은 0.6%이다. 보고서는 최대주주인 TST가 1차 파운드리 고객사이기도 하다고 밝혔다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "74600",
+  "date": "2024-06-11",
+  "title": "POI-SAW, BAW 필터 시장의 차세대 Player",
+  "page": "https://m.stock.naver.com/research/company/74600"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

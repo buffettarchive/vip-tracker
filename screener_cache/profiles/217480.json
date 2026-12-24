@@ -1,0 +1,76 @@
+{
+ "tagline": {
+  "en": "Maker of SNP mask packs and eye patches, also running the 오감식탁 food brand",
+  "ko": "SNP 마스크팩과 아이패치를 판매하고 오감식탁 식품 브랜드를 운영하는 화장품 기업"
+ },
+ "overview": {
+  "en": [
+   "SD Biotechnologies has two business segments, cosmetics and food. The cosmetics segment sells mainly SNP brand mask packs and eye patches to domestic and overseas markets, and also runs a basic skincare business. The food segment sells under the 오감식탁 brand, launched in 2022 with a focus on the domestic online market. Its main product is a token broth that is meant to make cooking quicker and easier.",
+   "Revenue consists of product sales, merchandise sales and other sales. In the 18th fiscal period (제18기), product sales were KRW 24.723bn, merchandise sales KRW 5.341bn and other sales KRW 0.005bn, for total revenue of KRW 30.069bn. Total revenue was KRW 34.471bn in the 17th period (제17기) and KRW 46.943bn in the 16th period (제16기). In the 18th period, domestic sales were KRW 17.176bn and overseas sales were KRW 12.893bn.",
+   "The source does not state the company's market share or its rank in the market."
+  ],
+  "ko": [
+   "에스디생명공학은 화장품과 식품 두 개의 사업부문으로 구성되어 있다. 화장품 부문은 SNP 브랜드의 마스크팩과 아이패치를 주요 품목으로 국내와 해외 시장에 판매하며, 기초 화장품 사업도 함께 영위한다. 식품 부문은 2022년 국내 온라인 시장을 주요 대상으로 출시한 오감식탁 브랜드로 고체육수 등을 판매하고 있으며, 대표 품목은 간편한 요리 속도와 맛 증진을 내세운 토큰육수이다.",
+   "매출은 제품매출, 상품매출, 기타매출로 구성된다. 제18기 매출은 제품매출 24,723백만원, 상품매출 5,341백만원, 기타매출 5백만원으로 합계 30,069백만원이며, 제17기 합계는 34,471백만원, 제16기 합계는 46,943백만원이다. 제18기 기준 국내매출은 17,176백만원, 해외매출은 12,893백만원이다.",
+   "원문에는 회사의 시장 점유율이나 시장 내 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Share of revenue by product, as of 31 Dec 2025",
+   "ko": "2025년 12월 31일 기준 주요 제품별 매출 비율"
+  },
+  "items": [
+   {
+    "en": "Mask sheets and packs",
+    "ko": "마스크시트/팩",
+    "pct": 62.87
+   },
+   {
+    "en": "Patches",
+    "ko": "패치",
+    "pct": 23.43
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "SNP mask packs, including Gold Collagen Ampoule Mask and Sea Bird's Nest Aqua Ampoule Mask, used for skin moisturizing",
+   "ko": "골드 콜라겐 엠플 마스크, 바다제비집 아쿠아 엠플 마스크 등 SNP 마스크팩, 피부 보습용"
+  },
+  {
+   "en": "SNP eye patches, including Gold Collagen Perfection Eye Patch, used for skin moisturizing",
+   "ko": "골드콜라겐 퍼펙션 아이패치 등 SNP 아이패치, 피부 보습용"
+  },
+  {
+   "en": "Other basic skincare products",
+   "ko": "기타 기초 화장품"
+  },
+  {
+   "en": "Food products under the 오감식탁 brand, including the token broth (고체육수 등) for quick and easy cooking",
+   "ko": "오감식탁 브랜드의 토큰육수 등 고체육수 제품, 간편한 요리용"
+  }
+ ],
+ "customers": {
+  "en": "Domestic sales go through marts, department stores, H&B stores and convenience stores, duty-free vendors, the company's own mall, open markets, general online malls, home shopping, and OEM/ODM manufacturing supplying B2B buyers. Overseas sales go through overseas buyers and online malls, overseas H&B stores and duty-free shops, and overseas sales subsidiaries that work with local vendors and wholesalers. Sales by channel, as stated in the source: domestic offline 26.4%, domestic online 23.4%, China 28.7%, overseas excluding China 21.5%. The source does not specify the period for these channel shares.",
+  "ko": "국내 매출은 마트, 백화점, H&B스토어, 편의점, 면세점 벤더, 자사몰, 오픈마켓, 종합몰, 홈쇼핑 및 B2B 고객 대상 OEM, ODM 제조 경로로 판매된다. 해외 매출은 해외 바이어, 해외 온라인 쇼핑몰, 해외 H&B스토어, 해외 면세점, 해외판매법인을 통해 현지 벤더와 도소매로 이어진다. 원문에 기재된 판매경로별 매출 비중은 국내 오프라인 26.4%, 국내 온라인 23.4%, 중국 28.7%, 해외(비중국) 21.5%이다. 원문에는 해당 비중의 기준 기간이 명시되어 있지 않다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "Launched the 오감식탁 food brand, aimed mainly at the domestic online market.",
+   "ko": "2022년 국내 온라인 시장을 주요 대상으로 오감식탁 브랜드를 출시했다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260316001636",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

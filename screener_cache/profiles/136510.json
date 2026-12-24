@@ -1,0 +1,73 @@
+{
+ "tagline": {
+  "en": "Inspection equipment for display and chip fabs, mainly plasma and glass substrate tools",
+  "ko": "디스플레이 및 반도체 제조공정용 검사장비, 주로 플라즈마 검사장비와 유리기판 검사장비를 공급"
+ },
+ "overview": {
+  "en": [
+   "Smart Solutions and its consolidated subsidiaries operate a business in semiconductor and display inspection equipment. The equipment monitors manufacturing conditions for signs of defects, warns users in advance when a defect is likely, and inspects products in real time for defects, with the aim of reducing losses from defects. Its main products are Smart-HMS/EPD plasma process tools used in etching and deposition, and the EGIS series, which inspects LCD and OLED glass substrates.",
+   "Products are made to order against individual customer orders. Sales go either directly to end users, meaning semiconductor and display makers, or through main equipment makers that resell the tools to end users together with their own equipment. The source states that the industry is capital intensive, so revenue varies widely with customers' annual investment plans. The product sales table shows a FY2025 total of KRW 2,323 million, with Smart-HMS/EPD at KRW 386 million and EGIS-CRACK at KRW 1,629 million. The sales composition table, prepared on a consolidated basis, shows KRW 2,783,742 thousand at the current period-end (당기말) and KRW 4,138,378 thousand at the prior period-end (전기말). These two tables do not use the same total, so readers should check the basis of each. The company does not prepare a backlog schedule because orders change with customer investment plans.",
+   "On market position, the source describes the main equipment market as oligopolistic, with at most 2 to 3 makers per process offering equipment with the same function. The company states that it is the only company that researches, develops and produces its process inspection and monitoring equipment. No market share or ranking is given."
+  ],
+  "ko": [
+   "스마트솔루션즈와 연결 종속회사는 반도체 및 디스플레이 검사장비 사업을 영위한다. 장비는 제조공정의 환경을 지속적으로 모니터링하여 불량 발생 징후를 사용자에게 사전에 알리고, 제품의 불량 상태를 실시간으로 검사하여 불량으로 인한 손실을 줄이는 데 쓰인다. 주요 제품은 식각과 증착 공정에 쓰이는 플라즈마 공정 검사장비 Smart-HMS/EPD와 LCD 및 OLED 유리기판을 검사하는 EGIS 계열 장비이다.",
+   "매출은 개별 수주에 따른 주문생산 방식으로 발생한다. 최종 소비자인 반도체 및 디스플레이 제조사에 직접 판매하는 경로와 메인 장비회사에 판매한 뒤 메인 장비회사가 자사 장비와 함께 최종 소비자에 재판매하는 경로가 있다. 원문은 반도체 및 디스플레이 산업이 대규모 설비투자가 필요한 자본집약적 산업이어서 매출이 고객사의 연간 투자 여부에 따라 크게 달라진다고 설명한다. 제품 매출표의 2025년도 합계는 2,323백만원이며, Smart-HMS/EPD가 386백만원, EGIS-CRACK이 1,629백만원이다. 연결재무제표 기준 매출 구성표의 합계는 당기말 2,783,742천원, 전기말 4,138,378천원이다. 두 표의 합계가 일치하지 않으므로 각 표의 작성 기준을 확인할 필요가 있다. 고객사의 투자계획 변동에 따라 수주가 수시로 바뀌어 당사는 수주현황을 별도로 작성하지 않는다.",
+   "시장 위치와 관련해 원문은 장비 시장이 독과점 형태이며, 공정별로 같은 기능의 장비를 만드는 업체가 많아야 2~3곳이라고 설명한다. 당사는 Smart-HMS, Smart-EPD, EGIS 계열 공정 검사 및 모니터링 장비를 유일하게 연구, 개발, 생산한다고 밝혔다. 시장점유율이나 순위는 원문에 제시되지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Smart-HMS/EPD, plasma process inspection tool. Detects the end point of etching by measuring light emitted during the process, and monitors air leakage into PECVD deposition chambers in situ, in real time, on each glass substrate. Used in etching and deposition for semiconductors, LCDs and OLEDs.",
+   "ko": "Smart-HMS/EPD, 플라즈마 공정 검사장비. 식각공정에서 발생하는 빛을 측정해 End Point를 짧은 시간에 찾고, 증착용 PECVD 챔버에서 유리기판이 증착되는 과정의 외부 공기 유입 여부를 실시간으로 감시한다. 반도체, LCD, OLED의 식각 및 증착공정에 쓰인다."
+  },
+  {
+   "en": "EGIS-CRACK, glass substrate inspection tool. Uses camera imaging to inspect all four edges and the surface of glass substrates for cracks, with full and real-time inspection during the process. Used for LCD and OLED glass substrate and PI inspection.",
+   "ko": "EGIS-CRACK, 유리기판 검사장비. 카메라 촬영으로 유리기판 4면과 표면을 검사해 깨짐을 찾고, 공정 중 전수 및 실시간 검사로 생산 효율을 높인다. LCD 및 OLED 유리기판과 PI 검사에 쓰인다."
+  },
+  {
+   "en": "EGIS-wavi, glass substrate surface inspection tool. Uses camera imaging to check flatness and waviness of glass substrates during the process. Used for TAC film and LCD and OLED glass substrate inspection.",
+   "ko": "EGIS-wavi, 유리기판 표면 검사장비. 카메라 촬영으로 유리기판의 평탄도와 너울 발생 여부를 공정 중 전수 및 실시간으로 검사한다. TAC 필름 검사와 LCD 및 OLED 유리기판 검사에 쓰인다."
+  },
+  {
+   "en": "Services and parts. Customer-requested service revenue, used for RFID and FPCB, and parts sold to replace damaged parts of previously sold products. Recorded as other sales of KRW 308 million in FY2025.",
+   "ko": "용역 및 부품. 고객 요청에 따른 용역 매출은 RFID 및 FPCB에 쓰이며, 기판매 제품의 파손 부품 매출도 포함된다. 2025년도 기타매출은 308백만원이다."
+  },
+  {
+   "en": "Wi-Fi, Bluetooth and GPS test equipment for smartphone manufacturing lines, listed as a merchandise product. Recorded at zero revenue in FY2025.",
+   "ko": "핸드폰 제조공정에서 와이파이, 블루투스, GPS를 검사하는 장비로 상품매출에 분류된다. 2025년도 매출은 0이다."
+  }
+ ],
+ "customers": {
+  "en": "The source does not name individual customers. It states that large domestic companies use only the company's products and that the company exports to overseas display panel and substrate makers. Sales go directly to end users (semiconductor and display makers) or through main equipment makers. At the current period-end, product sales were KRW 0.84bn domestic and KRW 1.63bn overseas, per the sales composition table.",
+  "ko": "원문은 개별 고객사를 밝히지 않았다. 당사는 국내 대기업에서 당사 제품만 사용한다고 밝혔으며, 해외 디스플레이 패널 업체와 기판 제조사에 수출한다고 설명했다. 판매는 최종 소비자인 반도체 및 디스플레이 제조사에 직접 하거나 메인 장비회사를 통해 이루어진다. 당기말 제품매출은 국내 842,233천원, 해외 1,628,899천원이다."
+ },
+ "competition": {
+  "en": "The source describes the main equipment market as oligopolistic, with at most 2 to 3 makers per process offering equipment with the same function. The company states that it is the only company that researches, develops and produces Smart-HMS, Smart-EPD and EGIS process inspection and monitoring equipment. It also says its technology and after-sales service are superior to foreign products. No market share or ranking is given, and no competitors are named.",
+  "ko": "원문은 장비 시장이 독과점 형태이며, 공정별로 같은 기능의 장비를 만드는 업체가 많아야 2~3곳이라고 설명한다. 당사는 Smart-HMS, Smart-EPD, EGIS 계열 공정 검사 및 모니터링 장비를 유일하게 연구, 개발, 생산한다고 밝혔다. 또한 기술과 서비스 대응 면에서 외산 제품보다 우수하다고 주장했다. 시장점유율이나 순위와 경쟁사 이름은 원문에 없다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Revenue depends on customers' annual investment in capital-intensive semiconductor and display industries, and the source says revenue varies widely from year to year. The source also says the industry grew rapidly in past years and is now stagnating globally.",
+   "ko": "매출은 자본집약적인 반도체 및 디스플레이 산업의 고객사 연간 투자에 따라 결정되며, 원문은 연도별 매출 차이가 크다고 설명한다. 원문은 또한 해당 산업이 과거 급성장했으나 최근에는 세계적으로 정체 상태라고 밝혔다."
+  },
+  {
+   "en": "The electric vehicle business entered to reduce this dependence is at an early stage, and the source says a reasonable revenue ratio for it is hard to estimate.",
+   "ko": "이러한 의존도를 보완하기 위해 진출한 전기차 사업은 초기 단계에 있으며, 원문은 합리적인 매출 비율을 산정하기 어렵다고 설명한다."
+  },
+  {
+   "en": "The split between direct sales and sales through main equipment makers varies widely, according to the source.",
+   "ko": "원문에 따르면 고객에게 직접 판매되는 비율과 메인 장비회사를 거쳐 판매되는 비율은 큰 변동성이 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260331003117",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

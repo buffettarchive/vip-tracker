@@ -1,0 +1,112 @@
+{
+ "tagline": {
+  "en": "Sells 3D vision sensors and robot picking software for factory and logistics automation",
+  "ko": "공장과 물류 자동화용 3D 비전 센서와 로봇 피킹 소프트웨어를 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "씨메스 (KOSDAQ 475400) was founded in 2014 and listed on KOSDAQ in October 2024 under the technology growth company special listing route. It develops 3D vision sensors and robot vision software that let robots recognise, grasp and assemble objects in manufacturing. The main applications named in the source are bin picking, where robots pick randomly stacked parts, logistics automation and quality inspection. The report says 3D sensing overcomes the shape recognition limits of 2D camera-based systems.",
+   "The company combines hardware, vision software, robot control algorithms and system integration into one offering. According to the report, its business model pairs repeated hardware deliveries with software licence and maintenance income. Customers named in the source are manufacturers in automotive, secondary batteries and semiconductors, along with logistics sites, and the report highlights e-commerce distribution centres as a key application. For FY2025, revenue was KRW 13.1bn, up 89.5% year on year, while operating loss widened to KRW 18.4bn from KRW 14.3bn in FY2024.",
+   "The report describes the market as growing with manufacturing digitalisation and smart factory investment. It names KUKA in Germany and FANUC and Yaskawa in Japan as established leaders and says Chinese makers are gaining share quickly on price. The source does not state 씨메스's market share or rank. It names the domestic peers 클로봇 and 뉴로메카 for comparison."
+  ],
+  "ko": [
+   "씨메스는 2014년 설립되어 2024년 10월 코스닥 시장에 기술성장기업 특례로 상장한 기업(종목코드 475400)이다. 로봇이 물체를 인식하고 집어서 조립할 수 있도록 하는 3D 비전 센서와 로봇 비전 소프트웨어를 개발한다. 보고서가 적용 분야로 든 것은 무작위로 쌓인 부품을 집어내는 빈 피킹, 물류 자동화, 품질 검사이다. 보고서는 3D 비전이 2D 카메라 기반 시스템의 형상 인식 한계를 극복한다고 설명한다.",
+   "씨메스는 하드웨어, 비전 소프트웨어, 로봇 제어 알고리즘, 시스템 통합을 묶어 공급한다. 보고서에 따르면 반복적인 하드웨어 납품과 함께 소프트웨어 라이선스 및 유지보수 수익을 병행하는 사업 모델이다. 보고서가 든 고객은 자동차, 이차전지, 반도체 등 제조 기업과 물류 현장이며, 이커머스 물류센터가 주요 적용 분야이다. 2025년 매출액은 131억원으로 전년 대비 89.5% 증가했으나, 영업손실은 전년 143억원에서 184억원으로 확대되었다.",
+   "보고서는 제조업 디지털 전환과 스마트 팩토리 투자 확대를 배경으로 시장이 성장하고 있다고 설명한다. 독일 KUKA, 일본 화낙(FANUC)과 야스카와(Yaskawa)를 전통 강자로 꼽고, 중국 기업이 가격 경쟁력을 앞세워 점유율을 빠르게 넓히고 있다고 언급했다. 보고서는 씨메스의 시장 점유율이나 순위를 제시하지 않았다. 국내 비교 대상으로는 클로봇과 뉴로메카를 들었다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "3D vision sensors that measure the three-dimensional coordinates of objects in real time, using structured light or time-of-flight (ToF) methods. This is the hardware core of the offering.",
+   "ko": "구조광 또는 ToF 방식으로 물체의 3차원 좌표를 실시간으로 측정하는 3D 비전 센서이다. 하드웨어 핵심 제품이다."
+  },
+  {
+   "en": "Robot vision software that analyses 3D sensor data and automatically calculates the grasp position and pose for the robot.",
+   "ko": "3D 센서 데이터를 분석해 로봇의 파지 위치와 자세를 자동으로 산출하는 로봇 비전 소프트웨어이다."
+  },
+  {
+   "en": "Bin picking systems that let robots automatically pick randomly stacked parts, used in manufacturing lines.",
+   "ko": "무작위로 쌓인 부품을 로봇이 자동으로 집어내는 빈 피킹 시스템이다. 제조 현장에서 쓰인다."
+  },
+  {
+   "en": "Logistics automation solutions for automatic picking in e-commerce distribution centres, handling multi-variety, small-lot items.",
+   "ko": "이커머스 물류센터에서 다품종 소량 물품을 자동으로 피킹하는 물류 자동화 솔루션이다."
+  }
+ ],
+ "customers": {
+  "en": "The source names manufacturers in automotive, secondary batteries and semiconductors, and logistics sites as customers. Named application areas are e-commerce distribution centres (automatic picking) and parts recognition and assembly lines in manufacturing. The report says the company has domestic and overseas manufacturing and logistics customers, but it does not name individual customers or give customer concentration data.",
+  "ko": "보고서가 든 고객은 자동차, 이차전지, 반도체 등 제조 기업과 물류 현장이다. 적용 분야는 이커머스 물류센터의 자동 피킹과 제조 라인의 부품 인식 및 조립 자동화이다. 보고서는 개별 고객사와 고객 집중도 자료를 제시하지 않았다."
+ },
+ "competition": {
+  "en": "The report does not state 씨메스's market share or rank. It names global incumbents KUKA, FANUC and Yaskawa, and says Chinese makers are gaining share quickly on price. Domestic peers named are 클로봇, which provides AMR-based logistics automation with FY2025 revenue of KRW 41.4bn, and 뉴로메카, which provides collaborative robots with FY2024 revenue of KRW 25.3bn and FY2025 revenue of KRW 19.0bn.",
+  "ko": "보고서는 씨메스의 시장 점유율이나 순위를 제시하지 않았다. 글로벌 기업으로 KUKA, 화낙(FANUC), 야스카와(Yaskawa)를 들었고, 중국 기업이 가격 경쟁력으로 점유율을 빠르게 넓히고 있다고 언급했다. 국내 경쟁사로는 자율주행 로봇 기반 물류 자동화를 하는 클로봇(2025년 매출액 414억원)과 협동로봇을 하는 뉴로메카(2024년 매출액 253억원, 2025년 190억원)를 들었다."
+ },
+ "milestones": [
+  {
+   "year": "2014",
+   "en": "Founded on 28 August 2014. Developed 3D vision sensor hardware and robot control software in-house to build its technology base.",
+   "ko": "2014년 8월 28일 설립되었다. 3D 비전 센서 하드웨어와 로봇 제어 소프트웨어를 자체 개발하며 기술 기반을 구축했다."
+  },
+  {
+   "year": "2024",
+   "en": "Listed on KOSDAQ on 24 October 2024 under the technology growth company special listing route.",
+   "ko": "2024년 10월 24일 기술성장기업 특례로 코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2025",
+   "en": "Disclosed three single-sale and supply contracts on 1, 17 and 31 July 2025. The source does not give the contract amounts.",
+   "ko": "2025년 7월 1일, 17일, 31일에 단일판매, 공급계약 체결을 공시했다. 보고서는 계약 금액을 제시하지 않았다."
+  },
+  {
+   "year": "2026",
+   "en": "Disclosed a change of 30% or more in revenue or profit structure on 9 March 2026. The source gives no further detail.",
+   "ko": "2026년 3월 9일 매출액 또는 손익구조 30% 이상 변동을 공시했다. 보고서는 세부 내용을 제시하지 않았다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says the FY2025 operating loss widened even though revenue grew, because SG&A rose from KRW 14.8bn to KRW 20.2bn, which outpaced the growth in gross profit.",
+   "ko": "보고서는 2025년 매출이 늘었음에도 영업손실이 확대된 이유로 판매관리비가 148억원에서 202억원으로 늘어 매출총이익 증가분을 웃돈 점을 들었다."
+  },
+  {
+   "en": "The report says gross margin rose from 7.2% in FY2024 to 13.4% in FY2025, as the cost of sales ratio fell from 92.8% to 86.6%.",
+   "ko": "보고서에 따르면 매출원가율이 92.8%에서 86.6%로 하락하면서 매출총이익률은 2024년 7.2%에서 2025년 13.4%로 올랐다."
+  },
+  {
+   "en": "The report says receivables turnover improved from 3.4 times in 2022 to 5.3 times in 2025, which it reads as a shorter collection cycle.",
+   "ko": "보고서는 매출채권회전율이 2022년 3.4회에서 2025년 5.3회로 올라 거래 회수 주기가 짧아졌다고 해석했다."
+  },
+  {
+   "en": "The report says the share price was 30,050 won on 9 April 2026, 30.0% below the six-month high of 42,950 won on 20 January 2026. Over 10 October 2025 to 9 April 2026, KOSDAQ rose 25.2% while the stock fell 1.5%.",
+   "ko": "보고서에 따르면 2026년 4월 9일 주가는 30,050원으로, 2026년 1월 20일 기록한 6개월 최고가 42,950원보다 30.0% 낮았다. 2025년 10월 10일부터 2026년 4월 9일까지 코스닥은 25.2% 올랐으나 씨메스 주가는 1.5% 하락했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says the timing of a profit turnaround is uncertain, because the company has continued to post operating losses.",
+   "ko": "보고서는 영업적자가 이어지고 있어 수익성 전환 시점이 불확실하다고 지적했다."
+  },
+  {
+   "en": "The report says many domestic and overseas competitors are entering the robot automation market, which could intensify bidding competition and put pressure on unit prices.",
+   "ko": "보고서는 국내외 다수의 경쟁사가 진입하고 있어 수주 경쟁이 심화되고 단가 압박이 생길 수 있다고 밝혔다."
+  },
+  {
+   "en": "The report says earnings may be volatile because they depend on customers' automation investment cycles.",
+   "ko": "보고서는 고객사의 자동화 투자 사이클에 따라 실적이 변동될 수 있다고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "According to the report, the largest shareholder is 이성호, CEO and founder, who holds 3,140,000 shares (26.83%). Related parties 서명진 (740,000 shares, 6.32%, also a registered director) and 이수룡 (500,000 shares, 4.27%) bring the combined holding of the largest shareholder and related parties to 4,380,000 shares (37.43%). SK Telecom holds 763,968 shares (6.53%). Minority shareholders number 47,219 and hold about 5,840,722 shares (49.91%). The source gives no dividend or treasury share information beyond a dividend per share of zero for 2021 to 2025.",
+  "ko": "보고서에 따르면 최대주주는 대표이사이자 창업자인 이성호로 3,140,000주(26.83%)를 보유한다. 등기임원 서명진이 740,000주(6.32%), 이수룡이 500,000주(4.27%)를 보유해 최대주주와 특수관계인의 합산 지분은 4,380,000주(37.43%)이다. SK텔레콤은 763,968주(6.53%)를 보유한다. 소액주주는 47,219명이며 약 5,840,722주(49.91%)를 보유한다. 보고서는 2021년부터 2025년까지 주당배당금을 0원으로 기재했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91654",
+  "date": "2026-04-17",
+  "title": "[AI] 3D 비전 기반 로봇 지능화 솔루션 전문기업",
+  "page": "https://m.stock.naver.com/research/company/91654"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

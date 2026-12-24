@@ -1,0 +1,132 @@
+{
+ "tagline": {
+  "en": "Smartphone FPCA maker for Samsung Display and auto wiper blade maker for the aftermarket",
+  "ko": "삼성디스플레이 납품용 스마트폰 FPCA와 애프터마켓용 자동차 와이퍼 블레이드를 생산하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "The company has two segments. The SMT segment uses surface mount technology to attach chips and other components to flexible printed circuit boards, producing FPCA modules for smartphone OLED panels. Its main products are the Main FPCA, which carries display drive signals to the panel, and the TSP FPCA, which passes touch position data to the phone's main board. These modules are mainly delivered to Samsung Display, bonded to OLED panels there, and then supplied to Samsung Electronics and Chinese smartphone makers including Huawei, Oppo, Vivo and Xiaomi.",
+   "The wiper segment makes automotive wiper blades: conventional, flat and hybrid types, plus rear wipers. Most sales are to the aftermarket, where the source says the company has shifted its focus away from original equipment supply to Hyundai and others after losing its original OEM business. Sales are concentrated in North America, with wiper exports accounting for 44.91% of total revenue in the 16th term. The company's Rain-X brand is produced by the company and sold to ITW.",
+   "In the 16th term (제16기), the SMT segment recorded revenue of KRW 151.6bn, down from KRW 204.3bn in the 15th term, with operating profit of KRW 3.3bn. The wiper segment recorded revenue of KRW 143.6bn and operating profit of KRW 20.9bn, which the source shows as 86% of segment operating profit. The source estimates that the company holds a majority share of FPCA deliveries to Samsung Display's Tianjin plant, but it says a total market share figure cannot be calculated because customers do not disclose their volumes."
+  ],
+  "ko": [
+   "회사는 두 개의 사업부문으로 구성되어 있다. SMT 부문은 표면실장기술로 FPCB에 반도체와 칩 등 부품을 실장하여 스마트폰 OLED 패널용 FPCA를 생산한다. 주력 제품은 디스플레이 구동 정보를 패널로 전달하는 Main FPCA와 화면 입력 좌표를 메인보드로 전달하는 TSP FPCA이다. 이 제품들은 주로 삼성디스플레이에 납품되어 패널과 결합된 뒤 삼성전자와 화웨이, Oppo, Vivo, Xiaomi 등 중화권 스마트폰 업체에 공급된다.",
+   "와이퍼 부문은 일반, 플랫, 하이브리드 와이퍼 블레이드와 후방 와이퍼를 생산한다. 매출은 대부분 애프터마켓에서 발생하며, 보고서에 따르면 회사는 완성차 중심 영업에서 벗어나 교체용 제품 중심으로 사업을 전환했다. 판매는 북미 지역에 집중되어 있으며 제16기 전체 매출에서 와이퍼 수출 비중은 44.91%이다. 회사가 생산하는 Rain-X 브랜드 제품은 ITW에 판매된다.",
+   "제16기 SMT 부문 매출은 151,601백만원으로 제15기 204,326백만원에서 감소했고, 영업이익은 3,335백만원이다. 와이퍼 부문 매출은 143,600백만원, 영업이익은 20,938백만원이며 보고서는 이를 부문 영업이익의 86%로 표시했다. 보고서는 삼성디스플레이 천진공장 납품 수량을 기준으로 회사가 과반 이상의 점유율을 보유한 것으로 추정하지만, 고객사 보안 문제로 전체 시장점유율 통계는 산정하기 어렵다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "16th term (제16기) revenue",
+   "ko": "제16기 매출액"
+  },
+  "items": [
+   {
+    "en": "SMT segment (smartphone FPCA)",
+    "ko": "SMT 부문 (스마트폰 FPCA)",
+    "pct": 51
+   },
+   {
+    "en": "Wiper segment (automotive wiper blades)",
+    "ko": "와이퍼 부문 (자동차 와이퍼 블레이드)",
+    "pct": 49
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Main FPCA: carries display drive signals from the device to the OLED panel, sold to Samsung Display for smartphones (16th term KRW 27.1bn)",
+   "ko": "Main FPCA: 디지털 기기의 디스플레이 구동 정보를 OLED 패널로 전달하는 스마트폰용 FPCA이며 삼성디스플레이에 납품된다 (제16기 27,139백만원)"
+  },
+  {
+   "en": "TSP FPCA: passes touch position data from the screen to the smartphone main board, used in smartphones (16th term KRW 40.2bn)",
+   "ko": "TSP FPCA: 화면 입력의 위치 정보를 스마트폰 메인보드로 전달하는 스마트폰용 FPCA이다 (제16기 40,201백만원)"
+  },
+  {
+   "en": "Other FPCA for non-IT uses (16th term KRW 84.3bn)",
+   "ko": "IT용 외 FPCA이다 (제16기 84,260백만원)"
+  },
+  {
+   "en": "Flat wiper blades: curved design with a spoiler for high-speed wiping, most common in North America and Europe (16th term KRW 81.3bn)",
+   "ko": "플랫 와이퍼 블레이드: 곡률과 스포일러를 적용한 제품으로 북미와 유럽에서 가장 보편적으로 사용된다 (제16기 81,251백만원)"
+  },
+  {
+   "en": "General wiper blades: metal tournament-type frame with 6 to 8 support points, the most common basic type (16th term KRW 46.3bn)",
+   "ko": "일반 와이퍼 블레이드: 금속 토너먼트 구조의 기본형 제품이다 (제16기 46,342백만원)"
+  },
+  {
+   "en": "Hybrid wiper blades: combine the joint supports of conventional blades with the aerodynamic design of flat blades, mainly fitted in Korea, Japan and China (16th term KRW 16.0bn)",
+   "ko": "하이브리드 와이퍼 블레이드: 일반형의 관절 지지 구조와 플랫형의 공력 설계를 결합한 제품이다 (제16기 16,008백만원)"
+  }
+ ],
+ "customers": {
+  "en": "SMT customers are Samsung Display, which buys the FPCA modules, and then Samsung Electronics and Chinese smartphone makers that receive the finished panels. Wiper customers are mainly wiper distributors and retailers. ITW is the main customer, selling through large warehouse distributors. The company also targets Pylon, Mighty, Trico, Valeo, Codinter, AutoZone Mexico and Dyna. In 2025 the top customers, named as SDT and ITW, accounted for about 81.64% of consolidated revenue. SMT orders follow the customers' production plans, and most wiper orders are made to order.",
+  "ko": "SMT 부문의 고객은 FPCA 모듈을 구매하는 삼성디스플레이이며, 이후 완성된 패널을 받는 삼성전자와 중화권 스마트폰 업체가 최종 수요처이다. 와이퍼 부문의 주요 고객은 ITW이며 대형 창고형 유통 기업을 통해 판매된다. 회사는 Pylon, Mighty, Trico, Valeo, Codinter, AutoZone Mexico, Dyna 등도 목표 고객으로 삼고 있다. 2025년 당기 주요 매출처는 SDT와 ITW이며 연결재무제표 기준 전체 매출액의 약 81.64%를 차지했다. SMT 부문은 고객사 생산계획에 따라 발주를 받고, 와이퍼 부문은 대부분 주문생산 방식이다."
+ },
+ "competition": {
+  "en": "SMT: the source says a small group of suppliers registered as Samsung Display partners maintain an oligopoly in smartphone OLED FPCA manufacturing. Samsung Display holds a dominant share of small and mid-sized OLED panels, with LG Display, BOE, Visionox and Everdisplay named as followers. The company's estimate of a majority share of FPCA deliveries to Samsung Display's Tianjin plant is based on its own delivery volumes. Wiper: in North America, Bosch, ITW and TRICO hold more than 70% combined share according to the source. The source says Rain-X, produced by the company and sold to ITW, is on par with Bosch. Other named competitors include Valeo and Michelin.",
+  "ko": "SMT 부문: 보고서는 삼성디스플레이 협력사로 등록된 소수 업체가 과점체제를 유지하고 있다고 밝혔다. 삼성디스플레이는 중소형 OLED 패널 시장에서 독보적인 점유율을 보유하고 있으며 LG디스플레이, 중국 BOE, 비전옥스, 에버디스플레이가 후발주자로 거론된다. 회사의 과반 점유율 추정은 삼성디스플레이 천진공장 납품 수량을 기준으로 한 것이다. 와이퍼 부문: 북미 시장에서는 Bosch, ITW, TRICO 상위 3개 업체가 합계 70% 이상을 차지한다고 보고서는 밝혔다. 보고서는 회사가 생산해 ITW에 판매하는 Rain-X 브랜드가 Bosch와 어깨를 나란히 한다고 설명했다. 그 밖에 Valeo와 Michelin이 언급되었다."
+ },
+ "milestones": [
+  {
+   "year": "1995",
+   "en": "Founded in December 1995. Initially supplied wiper blades for new models of Renault Samsung Motors (former Samsung Motors), including the SM5.",
+   "ko": "1995년 12월 설립되었다. 르노삼성자동차(구 삼성자동차)의 SM5 등 신규 차종에 와이퍼 블레이드를 납품하며 사업을 시작했다."
+  },
+  {
+   "year": "2017",
+   "en": "Received the SDT Best Supplier Award from a customer, citing manufacturing technology, process automation and quality control.",
+   "ko": "고객사로부터 제조기술, 공정자동화, 품질관리 능력을 인정받아 SDT 최우수협력사상을 받았다."
+  },
+  {
+   "year": "2018",
+   "en": "Received the SDT Supplier Excellence Quality Award.",
+   "ko": "SDT 협력사 우수품질상을 받았다."
+  },
+  {
+   "year": "2019",
+   "en": "Received the Commendation Award for Innovative Excellent Supplier at the Win-Win Cooperation Day.",
+   "ko": "상생협력Day 혁신우수협력사 장려상을 받았다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source expects FPCA sales growth to continue as smartphone OLED adoption expands.",
+   "ko": "보고서는 스마트폰의 OLED 패널 적용 확대에 따라 FPCA 매출 성장이 지속될 것으로 전망하고 있다."
+  },
+  {
+   "en": "The company expects Samsung Display to keep its leading position, since followers face mass production yield problems for the time being.",
+   "ko": "회사는 후발주자들이 양산 수율 문제를 겪고 있어 당분간 삼성디스플레이의 독주가 이어질 것으로 전망하고 있다."
+  },
+  {
+   "en": "The company plans to increase sales to Auto Retailers such as AutoZone and Advance Auto Parts, which are currently a smaller share than Warehouse Distributors.",
+   "ko": "회사는 현재 비중이 낮은 AutoZone, Advance Auto Parts 등 Auto Retailer 판매를 늘리기 위해 공격적인 마케팅을 계획하고 있다."
+  },
+  {
+   "en": "The source expects the aftermarket to keep a larger share than OEM, citing a forecast that aftermarket units will reach 909 million by 2022 versus 220 million for OEM.",
+   "ko": "보고서는 2022년 애프터마켓 수량이 9억 900만개, OEM은 2억 2,000만개로 늘어날 것이라는 전망을 근거로 애프터마켓 비중이 계속 높을 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source states that SMT revenue depends directly on the smartphone market, since its FPCA modules are smartphone components.",
+   "ko": "보고서는 FPCA가 스마트폰 부품이어서 SMT 부문 매출이 스마트폰 시장의 영향을 직접적으로 받는다고 밝혔다."
+  },
+  {
+   "en": "Revenue is concentrated in a few customers. The top customers, SDT and ITW, accounted for about 81.64% of consolidated revenue in 2025.",
+   "ko": "매출이 소수 고객에 집중되어 있다. 2025년 당기 주요 매출처인 SDT와 ITW가 연결재무제표 기준 전체 매출액의 약 81.64%를 차지했다."
+  },
+  {
+   "en": "The source states that wiper aftermarket demand is strongly affected by seasons, rising around heavy rain or snowfall and varying by region.",
+   "ko": "보고서는 와이퍼 애프터마켓 수요가 계절의 영향을 많이 받아 폭우나 폭설이 예상되는 시기와 지역에서 늘어난다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311004383",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

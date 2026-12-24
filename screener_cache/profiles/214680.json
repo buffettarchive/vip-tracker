@@ -1,0 +1,130 @@
+{
+ "tagline": {
+  "en": "Digital X-ray systems, software and detectors for medical and industrial imaging",
+  "ko": "의료 및 산업용 디지털 엑스레이 시스템, 소프트웨어, 디텍터 공급"
+ },
+ "overview": {
+  "en": [
+   "DRTECH describes itself as a digital diagnostic imaging solutions company built on more than 20 years of imaging technology. According to the filing, it offers a total X-ray solution that links systems, software, and detectors and components on one platform, and it states that this covers every application from the X-ray system down to the detector. The filing states that overseas sales account for about 80% of revenue.",
+   "Revenue comes from three product groups: detectors (indirect and direct type, including mammography detectors), X-ray systems (portable, mobile, general radiography, surgical C-arm, and dental), and imaging software and processing technology. Most products are sold under order-based contracts, where the company produces to customer orders and delivers. Products are supplied under the company's own brand or as ODM products. Some products are sold directly to end users, and contract terms are set individually for each customer.",
+   "Industrial detectors are sold into pipelines, gas pipes, water pipes, buildings, PCBs, semiconductors, secondary batteries, shipbuilding, aviation, and space. The filing states that the company holds a share of 30% or more in the US veterinary market and ranks first there. The business report for the 11th fiscal term lists detectors at 55% of revenue, mammography at 18%, X-ray systems at 18%, and other items at 9%."
+  ],
+  "ko": [
+   "디알텍은 20여년 이상의 영상 진단 기술을 토대로 한 디지털 진단영상 솔루션 기업으로 자사를 소개하고 있다. 사업보고서에 따르면 시스템, 소프트웨어, 디텍터 및 부품을 하나의 플랫폼으로 연결한 토탈 엑스레이 솔루션을 제공하며, 엑스레이 시스템부터 디텍터까지 모든 응용 분야를 포괄한다고 밝히고 있다. 해외 매출 비중은 약 80%라고 기재되어 있다.",
+   "매출은 디텍터(유방촬영용 디텍터를 포함한 간접방식 및 직접방식), 엑스레이 시스템(포터블, 모바일, 일반촬영, 수술용 C-arm, 치과용), 영상 소프트웨어 및 영상처리 기술의 세 가지 제품군에서 발생한다. 대부분의 제품은 고객사 주문서를 접수한 뒤 생산하여 납품하는 방식으로 판매되며, 자사 브랜드 또는 ODM 형태로 공급된다. 일부 제품은 최종 사용자에게 직접 판매되며, 거래 조건은 거래처별로 개별 계약에 따라 정해진다.",
+   "산업용 디텍터는 송유관, 가스관, 수도관, 건축물, PCB, 반도체, 2차전지, 조선, 항공, 우주 등의 분야에 판매된다. 사업보고서는 미국 동물용 시장에서 점유율 30% 이상으로 1위를 유지하고 있다고 기재하고 있다. 제11기 기준 매출 비중은 디텍터 55%, 맘모그래피 18%, 시스템 18%, 기타 9%이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue for the 11th fiscal term (제11기), consolidated",
+   "ko": "제11기 매출 (연결 기준)"
+  },
+  "items": [
+   {
+    "en": "Detectors (EXPEED, EXTREAM, EXPRIMER, FLAATZ)",
+    "ko": "디텍터 (EXPEED, EXTREAM, EXPRIMER, FLAATZ)",
+    "pct": 55
+   },
+   {
+    "en": "Mammography (AIDIA, RoseM)",
+    "ko": "맘모그래피 (AIDIA, RoseM)",
+    "pct": 18
+   },
+   {
+    "en": "X-ray systems (EXSYS, EXSYS DEXi, EXTRON, EXYMO, MobiRAD, Xero)",
+    "ko": "엑스레이 시스템 (EXSYS, EXSYS DEXi, EXTRON, EXYMO, MobiRAD, Xero)",
+    "pct": 18
+   },
+   {
+    "en": "Other (imaging software, processing technology, DXG generator, accessories)",
+    "ko": "기타 (영상 소프트웨어, 영상처리 기술, DXG 제너레이터, 액세서리 등)",
+    "pct": 9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "EXPEED, EXTREAM, EXPRIMER, FLAATZ detectors for general and special radiography, indirect (CsI or GoS on TFT) and direct (amorphous selenium on TFT) types",
+   "ko": "일반촬영 및 특수촬영용 디텍터 EXPEED, EXTREAM, EXPRIMER, FLAATZ, 간접방식(TFT에 CsI 또는 GoS 증착)과 직접방식(TFT에 비정질 셀레늄 증착)"
+  },
+  {
+   "en": "AIDIA and RoseM mammography detectors and systems for breast cancer screening",
+   "ko": "유방암 검진용 엑스레이 디텍터 및 시스템 AIDIA, RoseM"
+  },
+  {
+   "en": "EXSYS, EXSYS DEXi, MobiRAD human-body X-ray systems for general and special radiography",
+   "ko": "인체용 엑스레이 시스템 EXSYS, EXSYS DEXi, MobiRAD"
+  },
+  {
+   "en": "EXTRON surgical X-ray C-arm for real-time fluoroscopy in hospitals",
+   "ko": "실시간 투시 조영용 수술용 엑스레이 C-arm EXTRON"
+  },
+  {
+   "en": "Xero intraoral dental X-ray system and EXYMO system",
+   "ko": "치과용 Intraoral 엑스레이 시스템 Xero 및 EXYMO"
+  },
+  {
+   "en": "Econsole and NDPro imaging software, DEPAI noise-reduction imaging processing, and DXG X-ray generator",
+   "ko": "영상 소프트웨어 Econsole, NDPro, 노이즈 저감 영상처리 기술 DEPAI, 엑스레이 제너레이터 DXG"
+  }
+ ],
+ "customers": {
+  "en": "The filing names no individual customers. It states that the company supplies global top X-ray system makers, which it says rate its DEPAI imaging processing highly, and that some products go directly to end users. Sales are based on customer orders, with own-brand or ODM supply. The company states that it does not grant exclusive rights to any region and limits the number of distributors for some items.",
+  "ko": "사업보고서에는 개별 고객사명이 기재되어 있지 않다. 글로벌 Top 시스템 업체에 공급하며 해당 업체들이 DEPAI 영상처리 기술을 높이 평가한다고 밝히고 있다. 일부 제품은 최종 사용자에게 직접 판매된다. 주문 기반으로 자사 브랜드 또는 ODM 형태로 공급하며, 특정 지역에 대한 독점권은 부여하지 않고 일부 품목은 지역별 거래처 수를 제한한다고 기재되어 있다."
+ },
+ "competition": {
+  "en": "The filing states that the company holds a share of 30% or more in the US veterinary imaging market and ranks first there. It also says its products have a competitive edge over advanced-country peers in design and performance, and that it delivers clearer images at lower dose than competitor products. The filing names no specific competitors.",
+  "ko": "사업보고서는 미국 동물용 시장에서 점유율 30% 이상으로 1위를 유지하고 있다고 기재하고 있다. 또한 디자인과 성능 측면에서 선진사 대비 경쟁우위가 있으며, 저선량으로도 경쟁사 제품보다 선명한 영상을 얻을 수 있다고 밝히고 있다. 구체적인 경쟁사명은 기재되어 있지 않다."
+ },
+ "milestones": [
+  {
+   "year": "2013",
+   "en": "Launched indirect-method detectors, which the filing says have grown in sales each year.",
+   "ko": "간접방식 디텍터를 출시하였으며, 사업보고서는 매년 매출이 증가하는 추세라고 기재하고 있다."
+  },
+  {
+   "year": "2019",
+   "en": "Began monthly sales of the system business in Korea and overseas, covering portable, mobile, and general radiography X-ray systems.",
+   "ko": "포터블, 모바일, 일반촬영용 엑스레이 시스템을 포함한 시스템 사업을 국내외에서 매월 판매하기 시작하였다."
+  },
+  {
+   "year": "2021",
+   "en": "Launched EXTREAM FleX, an industrial bendable and curved detector that the filing says was developed for the first time in the world.",
+   "ko": "산업용 벤더블 및 커브드 디텍터 EXTREAM FleX를 출시하였으며, 사업보고서는 세계 최초로 개발한 제품이라고 기재하고 있다."
+  },
+  {
+   "year": "2024",
+   "en": "Developed and launched EXSYS DEXi, a human-body X-ray system designed to customer needs.",
+   "ko": "고객 니즈에 맞춘 인체용 엑스레이 시스템 EXSYS DEXi를 개발하여 출시하였다."
+  },
+  {
+   "year": "2024",
+   "en": "Launched the Xero intraoral dental X-ray system and the DXG human-body X-ray generator at year end.",
+   "ko": "연말에 치과용 Intraoral 엑스레이 시스템 Xero와 인체용 엑스레이 제너레이터 DXG를 출시하였다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The filing states that overseas sales account for about 80% of revenue, and it describes the business as global-market focused.",
+   "ko": "사업보고서는 해외 매출 비중이 약 80%이며 글로벌 마켓 중심으로 경영하고 있다고 기재하고 있다."
+  },
+  {
+   "en": "The filing says the company plans to expand sales of its dental and surgical video detectors alongside its existing still-image products.",
+   "ko": "사업보고서는 기존 정지영상 제품과 더불어 치과용 및 수술용 동영상 디텍터 판매를 본격 확대하고 있다고 밝히고 있다."
+  },
+  {
+   "en": "The filing states that the company has no order backlog as of the report date, and that the order disclosure item is not applicable.",
+   "ko": "사업보고서는 보고서 작성 기준일 현재 수주 상황은 해당사항이 없다고 기재하고 있다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320001313",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}
