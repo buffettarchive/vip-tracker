@@ -1,0 +1,105 @@
+{
+ "tagline": {
+  "en": "AI spatial data platform turning satellite, aerial and drone imagery into decision data",
+  "ko": "위성, 항공, 드론 영상을 AI로 분석해 의사결정 정보를 제공하는 공간데이터 기업"
+ },
+ "overview": {
+  "en": [
+   "Dabeeo is an AI-based geospatial data intelligence company. It collects and refines image data from satellites, aircraft and drones, then analyzes it with deep learning and delivers the results as information for operations and decision-making. Its in-house Eartheye platform applies the same core technology to national and public land, defense surveillance and reconnaissance (ISR), forestry and agriculture, and spatial infrastructure and mobility.",
+   "Revenue comes from two platform lines. The data build platform is a web-based system for building and running indoor and outdoor spatial data, including 2D and 3D generation, map visualization and API links. The monitoring platform covers automatic change detection from time-series imagery, ISR detection of ships, vehicles and facilities, and AI analysis of palm plantations. According to the source, customers move from project-based builds after PoC and pilot stages to data analysis, operating services, data API, AI model license and SaaS arrangements, which the company describes as recurring revenue. Customers are government and public agencies (B2G) and companies (B2B). Overseas sales run through subsidiaries in the United States, Vietnam and Indonesia, with indirect sales in Southeast Asia through local partners.",
+   "On market size, MarketsandMarkets forecasts that the global Geospatial Intelligence market will grow from USD 37.13bn in 2025 to USD 62.88bn in 2030, a compound annual growth rate of 11.1%. The company sets the Software and Services segment, excluding satellite and sensor hardware, as its total addressable market, and five application markets as its serviceable market. The source does not state the company's market share or ranking."
+  ],
+  "ko": [
+   "다비오는 위성, 항공, 드론 등 여러 출처에서 얻은 영상 데이터를 수집하고 정제한 뒤, 딥러닝으로 분석해 운영과 의사결정에 활용할 수 있는 정보로 제공하는 AI 기반 공간데이터 인텔리전스 기업이다. 자체 개발한 Eartheye 플랫폼을 중심으로 국토와 공공, 국방 감시정찰(ISR), 임업과 농업, 공간 인프라와 모빌리티 분야에 동일한 핵심기술을 적용하고 있다.",
+   "매출은 두 가지 플랫폼 라인에서 발생한다. 데이터구축 플랫폼은 실내외 공간정보를 구축하고 운영하는 웹 기반 시스템으로, 2D와 3D 공간정보 생성, 지도 시각화, API 연계 기능을 제공한다. 모니터링 플랫폼은 시계열 영상의 변화를 자동으로 탐지하는 솔루션, 선박과 차량, 시설물을 탐지하는 ISR 솔루션, 팜나무를 분석하는 스마트 플랜테이션 솔루션을 포함한다. 자료에 따르면 PoC와 파일럿 단계를 거친 뒤 고객은 데이터 분석, 운영 서비스, 데이터 API, AI 모델 라이선스, SaaS 형태로 전환되며, 회사는 이를 반복 매출로 설명하고 있다. 고객은 정부와 공공기관(B2G) 및 기업(B2B)이며, 해외는 미국, 베트남, 인도네시아 법인을 통해 진행하고 있고 동남아시아 플랜테이션 일부는 현지 파트너를 통한 간접판매로 이루어진다.",
+   "시장과 관련해 MarketsandMarkets는 글로벌 Geospatial Intelligence 시장이 2025년 371.3억 달러에서 2030년 628.8억 달러로 연평균 11.1% 성장할 것으로 전망했다. 회사는 위성과 센서 등 하드웨어를 제외한 Software와 Services 시장을 전체 목표시장으로, 5개 애플리케이션 시장을 유효시장으로 설정했다. 자료에는 회사의 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Monitoring platform",
+    "ko": "모니터링 플랫폼",
+    "pct": 59.1
+   },
+   {
+    "en": "Data build platform",
+    "ko": "데이터구축 플랫폼",
+    "pct": 40.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Eartheye platform: in-house AI spatial data analysis platform that integrates data collection, analysis and visualization, on which the company's products run",
+   "ko": "Eartheye 플랫폼: 데이터 수집, 분석, 시각화 기능을 통합한 자체 개발 AI 공간데이터 분석 플랫폼으로, 회사 제품의 기반이 된다"
+  },
+  {
+   "en": "Data build platform (spatial infrastructure and mobility): web-based system for building and updating indoor and outdoor spatial data, generating LoD-based 2D and 3D data, and linking to maps and APIs, used in mobility and digital twin services",
+   "ko": "데이터구축 플랫폼(공간 인프라, 모빌리티): 실내외 공간정보의 구축과 현행화를 지원하는 웹 기반 시스템으로, LoD 기반 2D와 3D 공간정보 생성, 지도 시각화, API 연계를 제공하며 모빌리티와 디지털트윈 서비스에 활용된다"
+  },
+  {
+   "en": "Monitoring platform (national and public sector): AI change detection solution that compares time-series satellite and aerial images to detect changes in buildings, roads and forests, used for land monitoring, disaster analysis and facility change management",
+   "ko": "모니터링 플랫폼(국토와 공공): 시계열 위성과 항공영상을 비교해 건물, 도로, 산림의 변화를 자동 탐지하는 AI 변화탐지 솔루션으로, 국토 모니터링, 재난 분석, 시설물 변화 관리에 활용된다"
+  },
+  {
+   "en": "Monitoring platform (defense ISR): AI surveillance solution that detects and analyzes ships, vehicles and facilities from SAR and optical satellite images, used for wide-area monitoring in defense, security and maritime surveillance",
+   "ko": "모니터링 플랫폼(국방 ISR): SAR와 광학 위성영상으로 선박, 차량, 시설물을 탐지하고 분석하는 AI 감시정찰 솔루션으로, 국방, 안보, 해양 감시의 광역 모니터링에 활용된다"
+  },
+  {
+   "en": "Monitoring platform (forestry and agriculture): AI smart plantation solution that analyzes palm tree location, count and health from satellite and drone images, used for productivity management of large plantations",
+   "ko": "모니터링 플랫폼(임업과 농업): 위성과 드론 영상으로 팜나무의 위치, 개수, 건강도를 분석하는 AI 스마트 플랜테이션 솔루션으로, 대규모 농장의 생산성 관리에 활용된다"
+  },
+  {
+   "en": "AI training data labeling and review platform: generates object detection and segmentation training data from satellite and aerial images, with quality control, used to speed up AI model training data work",
+   "ko": "AI 학습데이터 라벨링 및 검수 플랫폼: 위성과 항공영상으로 객체 탐지와 분할 학습용 데이터를 생성하고 품질을 관리하며, AI 모델 학습데이터 구축 업무의 효율화에 활용된다"
+  }
+ ],
+ "customers": {
+  "en": "The source says direct sales target government and public agencies (B2B and B2G) and companies, and that public-sector reference projects were used to enter the market. It names the Korea Aerospace Research Institute (KARI) and the National Geographic Information Institute among reference institutions, and mentions defense customers without naming them. Major customers are anonymized as A to F. In 3Q26, customer A accounted for 21.8% of revenue, customer B for 15.8% and customer C for 16.4%. In FY2025, customer A accounted for 15.3%, customer B for 13.6% and customer D for 15.7%.",
+  "ko": "자료에 따르면 직접판매는 정부와 공공기관(B2G), 기업(B2B)을 대상으로 하며, 공공 부문 사업으로 초기 레퍼런스를 확보했다. 레퍼런스 기관으로 한국항공우주연구원(KARI)과 국토지리정보원이 언급되며, 국방 분야 고객도 있으나 이름은 밝히지 않았다. 주요 매출처는 A사부터 F사로 익명 처리되어 있다. 2026년 3분기에는 A사가 21.8%, B사가 15.8%, C사가 16.4%를 차지했다. 2025년에는 A사가 15.3%, B사가 13.6%, D사가 15.7%를 차지했다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [
+  {
+   "en": "The source says the company is moving from one-off build contracts toward recurring operating and subscription contracts as its platform becomes integrated into customer workflows.",
+   "ko": "자료는 고객 업무에 플랫폼이 통합되면서 일회성 구축 계약에서 정기 운영과 구독 기반의 반복형 계약으로 전환하고 있다고 설명한다."
+  },
+  {
+   "en": "As of 30 September 2026, the source reports a total order value of KRW 18.77bn across 81 contracts (23 monitoring platform and 58 data build platform), of which KRW 11.78bn had been delivered and KRW 6.99bn remained as backlog.",
+   "ko": "자료에 따르면 2026년 9월 30일 기준 수주총액은 188억원 규모가 아니라 18,770백만원, 81건(모니터링 플랫폼 23건, 데이터구축 플랫폼 58건)이며, 기납품액은 11,776백만원, 수주잔고는 6,994백만원이다."
+  },
+  {
+   "en": "The source expects the relevant markets to keep growing as demand for spatial data-based decisions expands across land, infrastructure, defense, environment and agriculture.",
+   "ko": "자료는 국토, 인프라, 국방, 환경, 농업 전반에서 공간데이터 기반 의사결정 수요가 확대됨에 따라 관련 시장이 앞으로도 성장할 것으로 판단하고 있다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue is concentrated in a few customers. In 3Q26, customers A, B and C accounted for 21.8%, 15.8% and 16.4% of revenue respectively.",
+   "ko": "매출이 소수 고객에 집중되어 있다. 2026년 3분기에는 A사, B사, C사가 각각 21.8%, 15.8%, 16.4%를 차지했다."
+  },
+  {
+   "en": "The revenue mix has shifted sharply between years. The monitoring platform was 22.8% of revenue in FY2023, 59.1% in FY2025 and 43.60% in 3Q26.",
+   "ko": "연도별 매출 구성의 변화가 크다. 모니터링 플랫폼 비중은 2023년 22.8%, 2025년 59.1%, 2026년 3분기 43.60%였다."
+  },
+  {
+   "en": "Part of the order value has not yet been recognized as revenue. As of 30 September 2026, the backlog was KRW 6.99bn, and the source notes that the gap between total orders and backlog reflects amounts already recognized as revenue under accounting rules.",
+   "ko": "수주금액 중 아직 매출로 인식되지 않은 부분이 남아 있다. 2026년 9월 30일 기준 수주잔고는 6,994백만원이며, 자료는 수주총액과 수주잔고의 차이가 회계기준에 따라 이미 매출로 인식된 금액이라고 설명한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20261125000586",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

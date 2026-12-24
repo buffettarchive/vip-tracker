@@ -1,0 +1,71 @@
+{
+ "tagline": {
+  "en": "Domestic OEM maker of wet wipes for cosmetic, quasi-drug and household chemical uses",
+  "ko": "화장품, 의약외품, 생활화학제품용 물티슈를 생산하는 국내 OEM 제조 업체"
+ },
+ "overview": {
+  "en": [
+   "Ark Solutions operates mainly as an OEM manufacturer of wet wipes. The report divides its products into cosmetics, quasi-drugs and household chemicals, and states that it supplies products to domestic wipe brand companies.",
+   "Product sales account for 93.92% of revenue, other sales for 5.45% and merchandise sales for 0.63%. The merchandise sales are described as fuel station distribution. The report states that more than 95% of revenue comes from the Living & Health business division. Production is described as an automated SMART FACTORY process from fabric input to finished product packaging, and purified water is handled by an 11-step purified water system.",
+   "According to the report, the wipes industry has continued to grow with wider awareness of personal hygiene and demand for convenience products, and functional products and eco-friendly materials are emerging as market changes. The company states that it is reviewing eco-friendly fabrics and recyclable packaging and is pursuing overseas sales channels."
+  ],
+  "ko": [
+   "아크솔루션스는 물티슈 OEM 제조를 중심으로 사업을 영위하는 것으로 기재되어 있다. 보고서는 생산 제품을 화장품, 의약외품, 생활화학제품으로 구분하며, 국내 물티슈 브랜드사에 제품을 공급하는 것으로 밝혔다.",
+   "매출은 제품매출 93.92%, 기타매출 5.45%, 상품매출 0.63%로 구성되며, 상품매출은 주유소 유통에서 발생하는 것으로 나타나 있다. 보고서는 매출의 95% 이상이 생활건강사업부에서 발생한다고 밝혔다. 생산은 원단 투입부터 완제품 포장까지 전 공정을 자동화한 SMART FACTORY 기반이며, 정제수는 11단계 정제수 시스템으로 관리된다고 기재되어 있다.",
+   "보고서는 개인 위생에 대한 인식 확대와 생활 편의 제품 수요 증가에 따라 물티슈 산업이 성장세를 보인다고 설명했다. 기능성 제품 확대와 친환경 소재 적용이 시장 변화로 제시되었으며, 회사는 친환경 원단과 재활용 가능한 포장재 도입을 검토하고 해외 판로 개척에 나서고 있다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Current period-end sales by item, consolidated basis (year not stated in source)",
+   "ko": "당기말 품목별 매출 비율, 연결재무제표 기준 (연도 미기재)"
+  },
+  "items": [
+   {
+    "en": "Product sales (manufactured wipes)",
+    "ko": "제품매출 (물티슈 제조)",
+    "pct": 93.92
+   },
+   {
+    "en": "Other sales",
+    "ko": "기타매출",
+    "pct": 5.45
+   },
+   {
+    "en": "Merchandise sales (fuel station distribution)",
+    "ko": "상품매출 (주유소 유통)",
+    "pct": 0.63
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Cosmetic-category wipes: baby wipes, general wipes, bidet wipes and cleansing wipes",
+   "ko": "화장품류 물티슈: 유아용, 일반, 비데용, 클렌징 물티슈"
+  },
+  {
+   "en": "Quasi-drug wipes: hand sanitizing, oral care, pet and deodorant tissue wipes",
+   "ko": "의약외품 물티슈: 손소독, 구강용, 애완용, 데오도란트 티슈"
+  },
+  {
+   "en": "Household chemical wipes: disinfection and sanitation, multipurpose, car, glass cleaning and dish towel wipes",
+   "ko": "생활화학제품 물티슈: 소독 및 방역용, 다목적, 차량용, 유리세정, 행주용"
+  }
+ ],
+ "customers": {
+  "en": "Domestic wipe brand companies, supplied under OEM arrangements. The report states that sales are concentrated among major customers, which have continued to grow.",
+  "ko": "국내 물티슈 브랜드사가 주요 고객이다. 보고서는 주요 고객사의 지속적인 성장으로 해당 고객사에 대한 매출 비중이 높다고 밝혔다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318000800",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

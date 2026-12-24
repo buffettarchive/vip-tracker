@@ -1,0 +1,130 @@
+{
+ "tagline": {
+  "en": "Custom chip design engineering and turnkey chip supply for AI fabless firms and set makers",
+  "ko": "AI 팹리스와 세트 업체를 위한 전용 반도체 설계 엔지니어링 및 칩 위탁생산 공급"
+ },
+ "overview": {
+  "en": [
+   "SemiFive was founded in 2019 and provides engineering services for developing custom system semiconductors. Its scope runs from spec definition, architecture and logic design, and layout design to foundry production management and packaging and test. It delivers finished chips to customers, which include AI chip fabless companies, established fabless companies, and set and OEM makers.",
+   "Engineering service revenue, covering turnkey development projects and layout design, accounted for 78% of FY2025 revenue. Product revenue, from chips that moved into mass production, accounted for 22%. The company recognizes the full chip price as product revenue, and it says it can produce these chips only through itself because it holds the masks made during development. Total FY2025 revenue was KRW 90.512bn.",
+   "The company states that it is a design solution partner (DSP) of Samsung Foundry and a platinum partner of GlobalFoundries. It also states that it is the only Samsung Foundry DSP with a sales base in China. The filing does not give a market share or market rank for the company."
+  ],
+  "ko": [
+   "세미파이브는 2019년에 설립되었으며, 전용 시스템 반도체 개발을 위한 엔지니어링 서비스를 제공한다. 사업 범위는 Spec. 정의, 아키텍처 및 로직 설계, 레이아웃 디자인부터 파운드리 생산 관리와 패키징 및 테스트까지 걸쳐 있으며, 완성된 칩을 고객에게 납품한다. 고객군은 AI 반도체 팹리스, 기성 팹리스, 세트 및 OEM 업체로 구분된다.",
+   "2025년 매출에서 턴키 개발 프로젝트와 레이아웃 디자인을 포함한 용역매출이 78%를 차지했다. 양산 단계에 들어간 칩에서 발생하는 제품매출은 22%였다. 회사는 제품매출을 완제품 가격 전체로 인식하며, 개발 단계에서 제작한 마스크를 회사가 보유하고 있어 제품 생산이 회사를 통해서만 가능하다고 밝혔다. 2025년 총 매출은 905억 1,200만원이다.",
+   "회사는 삼성파운드리의 DSP(디자인 솔루션 파트너)이자 글로벌파운드리의 플래티넘 파트너라고 밝혔다. 또한 중국에 영업거점을 둔 유일한 삼성파운드리 DSP라고 밝혔다. 사업보고서에는 시장점유율이나 시장 내 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Engineering services (turnkey development and layout design)",
+    "ko": "용역매출 (턴키 개발 및 레이아웃 디자인)",
+    "pct": 78
+   },
+   {
+    "en": "Product sales (mass-produced chips)",
+    "ko": "제품매출 (양산 칩 공급)",
+    "pct": 22
+   },
+   {
+    "en": "Other (SiFive IP license fees)",
+    "ko": "기타매출 (SiFive IP 라이선스 수수료)",
+    "pct": 0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Engineering services: custom chip design from spec definition to layout, delivered as turnkey projects or layout design work for customers",
+   "ko": "용역매출: 고객 요청에 따른 전용 반도체 설계 엔지니어링으로, 턴키 프로젝트 또는 레이아웃 디자인 업무로 제공된다"
+  },
+  {
+   "en": "Product sales: mass-production chips from development projects that reached volume production, manufactured and supplied by the company",
+   "ko": "제품매출: 개발 프로젝트 중 양산 단계에 들어간 반도체를 회사가 위탁생산하여 공급하는 제품이다"
+  },
+  {
+   "en": "Merchandise: MCU (microcontroller) sales from Sesol Semiconductor, acquired in 2019, which the company says it is not actively expanding and recorded no sales in FY2025",
+   "ko": "상품매출: 2019년 인수한 세솔반도체의 MCU(마이크로컨트롤러) 판매이며, 회사는 추가 사업활동을 전개하지 않고 있으며 2025년 매출은 없었다"
+  },
+  {
+   "en": "Other: fee income from licensing IP of the US company SiFive, based on existing contracts",
+   "ko": "기타매출: 미국 SiFive사 IP 라이선스 판매에서 발생하는 수수료 매출이며, 기존 계약 기간에 따라 발생한다"
+  }
+ ],
+ "customers": {
+  "en": "The company's customer groups are AI chip fabless companies, established fabless companies, and set and service or OEM makers. The filing does not name its customers and lists them as A, B and C. In FY2025, customer A accounted for 19.99% of revenue, B for 13.59% and C for 11.56%. FY2025 engineering service revenue was KRW 45.036bn domestic and KRW 25.856bn export, and product revenue was KRW 18.744bn domestic and KRW 0.859bn export.",
+  "ko": "주요 고객군은 AI 반도체 팹리스, 기성 팹리스, 세트 및 서비스 또는 OEM 업체이다. 사업보고서는 고객명을 밝히지 않고 A사, B사, C사로 표기했다. 2025년 매출 기준으로 A사가 19.99%, B사가 13.59%, C사가 11.56%를 차지했다. 2025년 용역매출은 내수 450억 3,600만원, 수출 258억 5,600만원이었으며, 제품매출은 내수 187억 4,400만원, 수출 8억 5,900만원이었다."
+ },
+ "competition": {
+  "en": "The filing does not give a market share or rank, and it does not name competitors. The company describes its position through its partnerships: it is a Samsung Foundry DSP and a GlobalFoundries platinum partner. It says its reusable design platform allows it to serve several customers at once, and that its design assets have been verified. It also says that many fabless companies focus on leading-edge general-purpose chips or serve only a few large tech firms, which leaves set and service makers with difficulty getting custom chips on schedule.",
+  "ko": "사업보고서는 시장점유율이나 순위를 제시하지 않으며 경쟁사도 명시하지 않는다. 회사는 삼성파운드리 DSP 및 글로벌파운드리 플래티넘 파트너라는 점을 위치의 근거로 제시한다. 또한 재사용 가능한 설계 플랫폼으로 여러 고객사의 프로젝트를 동시에 수행할 수 있고, 검증된 설계 자산을 활용한다고 밝혔다. 아울러 대부분의 팹리스 업체가 최선단 범용 칩 개발에 치중하거나 소수 빅테크 기업만 대응하고 있어 세트 및 서비스 업체들이 원하는 시점에 전용 반도체를 확보하기 어렵다고 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2019",
+   "en": "Founded. The company acquired Sesol Semiconductor in the same year, which brought in its MCU sales business.",
+   "ko": "설립되었다. 같은 해 세솔반도체를 인수했으며, 이에 따라 MCU 판매 사업이 포함되었다."
+  },
+  {
+   "year": "2022",
+   "en": "Total revenue for the year was KRW 41.945bn, with engineering services at KRW 34.257bn.",
+   "ko": "해당 연도 총 매출은 419억 4,500만원이었으며, 용역매출은 342억 5,700만원이었다."
+  },
+  {
+   "year": "2023",
+   "en": "Total revenue for the year was KRW 40.077bn, with engineering services at KRW 31.908bn.",
+   "ko": "해당 연도 총 매출은 400억 7,700만원이었으며, 용역매출은 319억 800만원이었다."
+  },
+  {
+   "year": "2024",
+   "en": "Total revenue for the year was KRW 75.985bn, with engineering services at KRW 66.222bn and product sales at KRW 9.569bn.",
+   "ko": "해당 연도 총 매출은 759억 8,500만원이었으며, 용역매출은 662억 2,200만원, 제품매출은 95억 6,900만원이었다."
+  },
+  {
+   "year": "2025",
+   "en": "Total revenue for the year was KRW 90.512bn, with engineering services at KRW 70.892bn and product sales at KRW 19.603bn.",
+   "ko": "해당 연도 총 매출은 905억 1,200만원이었으며, 용역매출은 708억 9,200만원, 제품매출은 196억 300만원이었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The filing states that consolidated order intake at the end of December 2025 was KRW 168.4bn and the order backlog was KRW 109.4bn. By type, engineering services had an order intake of KRW 106.0bn (backlog KRW 81.1bn), product sales KRW 21.2bn (backlog KRW 8.3bn), and other KRW 41.2bn (backlog KRW 20.1bn).",
+   "ko": "사업보고서에 따르면 2025년 12월 말 기준 연결 수주액은 1,684억원, 수주잔고는 1,094억원이다. 유형별로 용역매출 수주액은 1,060억원(잔고 811억원), 제품매출은 212억원(잔고 83억원), 기타매출은 412억원(잔고 201억원)이다."
+  },
+  {
+   "en": "The report expects product sales to keep growing, citing the start of mass production for advanced-process projects developed with AI chip fabless and set or OEM customers, and steady increases in mass-production volume for legacy processes of 22nm and above.",
+   "ko": "보고서는 AI 반도체 팹리스 및 세트 OEM 고객과 개발한 선단공정 과제의 양산이 시작되었고, 22나노 이상 레거시 공정의 양산 물량이 꾸준히 증가하고 있다는 점을 들어 제품매출이 지속적으로 확대될 것으로 기대했다."
+  },
+  {
+   "en": "The report says the company plans to pursue the Japanese market, using Japanese government policy support for advanced logic semiconductors together with its AI chip development experience and reusable design platform, after recently achieving visible results in Japan.",
+   "ko": "보고서에 따르면 회사는 최근 일본에서 가시적인 성과를 거두었으며, 일본 정부의 첨단 로직반도체 산업 부흥 정책과 국내에서 축적한 AI 반도체 개발 경험 및 재사용 설계 플랫폼을 활용해 일본 시장을 적극 공략할 계획이다."
+  },
+  {
+   "en": "The report says new inbound orders are rising, including from customers seeking Samsung Foundry and GlobalFoundries processes, and that new customers are also arriving through its US subsidiary Analog Bits.",
+   "ko": "보고서에 따르면 삼성파운드리 및 글로벌파운드리 공정을 활용하려는 고객으로부터 인바운드 수주가 늘고 있으며, 미국 자회사 Analog Bits를 통해서도 신규 고객이 유입되고 있다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The company says it is closely monitoring US export controls on advanced semiconductors to China, which affect its push into the Chinese market through Samsung Foundry processes.",
+   "ko": "회사는 중국 시장에서 삼성파운드리 공정을 활용하는 사업을 추진하는 가운데 미국의 대중 첨단반도체 수출 규제 동향을 예의주시하고 있다고 밝혔다."
+  },
+  {
+   "en": "The company says project pricing depends on spec, IP used, staffing and duration, so it is difficult to average price trends across project types.",
+   "ko": "회사는 프로젝트 대금이 Spec., 사용 IP, 투입 인력 및 기간 등에 따라 결정되어 프로젝트 유형별 가격 추이를 평균화하여 파악하기 어렵다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001690",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

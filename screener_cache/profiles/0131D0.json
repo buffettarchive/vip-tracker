@@ -1,0 +1,60 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC that aims to merge with another company; no target named yet",
+  "ko": "코스닥 상장 후 다른 법인과 합병하는 것을 목적으로 하는 기업인수목적회사이며, 아직 합병 대상은 정해지지 않았다"
+ },
+ "overview": {
+  "en": [
+   "Kiwoom Hero No.2 is a special purpose acquisition company (SPAC) under the Enforcement Decree of the Financial Investment Services and Capital Markets Act. After listing on the KOSDAQ, its only business purpose is to merge with another company. The filing describes no operating business of its own.",
+   "The filing says the merger must be a pure merger, and simplified or small-scale mergers are not allowed. Shareholders of the target would receive the company's common shares for their shares. The merger price or the target's total assets must be at least 80% of the amount deposited or held in trust. Fractional shares would be paid in cash, based on the closing price on the first trading day after the new shares are listed.",
+   "The articles do not limit the target's industry or region, but the company says it is focusing on electronics and telecom, software and services, automotive, materials, bio and healthcare, energy, and other industries it judges to have future growth drivers. As of the filing, the company said it was not considering or investigating any target, so the merger timetable is not fixed."
+  ],
+  "ko": [
+   "키움히어로제2호스팩은 자본시장과 금융투자업에 관한 법률 시행령에 따른 기업인수목적회사이다. 코스닥시장 상장 후 다른 법인과 합병하는 것을 유일한 사업목적으로 하며, 자료에는 합병 전에 영위하는 자체 사업이 기술되어 있지 않다.",
+   "자료에 따르면 합병은 순수 합병 방식으로만 가능하며, 간이합병과 소규모 합병은 할 수 없다. 합병 대상 법인의 주주는 보유 주식을 이 회사의 보통주와 교환하게 된다. 합병가액 또는 대상 법인의 최근 사업연도말 자산총액은 예치 또는 신탁된 금액의 100분의 80 이상이어야 한다. 합병으로 생기는 단주는 합병신주의 추가 상장 후 첫 거래일 종가를 기준으로 현금 지급될 예정이다.",
+   "정관상 업종과 지역은 제한하지 않지만, 전자/통신, 소프트웨어/서비스, 자동차, 소재, 바이오/의료, 에너지 및 기타 미래 성장 동력을 갖춘 산업을 중점으로 합병 대상을 찾고 있다. 자료 작성 시점 현재 합병 대상을 검토하거나 조사, 협의를 진행하고 있지 않으며, 구체적인 합병 일정은 확정되지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [
+  {
+   "en": "The filing cites Gartner, which expects global IT spending in 2025 to reach about USD 5.61tn, up 9.8%, with software spending growing 14.2%.",
+   "ko": "자료는 Gartner가 2025년 글로벌 IT 지출이 약 5조 6,100억 달러로 9.8% 증가하고, 소프트웨어 지출은 14.2% 성장할 것으로 전망했다고 인용했다."
+  },
+  {
+   "en": "The filing cites Ericsson, which puts 5G subscriptions at about 24% of the total in 2024 and expects 5G to account for 75% of all mobile subscriptions by 2030.",
+   "ko": "자료는 Ericsson이 2024년 기준 5G 가입자 비중을 약 24%로 보았고, 2030년까지 전체 모바일 가입의 75%를 차지할 것으로 전망했다고 인용했다."
+  },
+  {
+   "en": "The filing cites IRENA, which puts the 2024 levelized cost of onshore wind at USD 0.034/kWh, 53% below fossil fuel generation.",
+   "ko": "자료는 IRENA가 2024년 육상풍력의 발전균등화비용을 0.034달러/kWh로 보았고, 이는 화석연료 발전보다 53% 낮다고 인용했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "If the merger registration is not completed within 36 months after payment for the initial IPO shares, the company must dissolve. The filing says it aims to complete the merger within 30 months.",
+   "ko": "최초 모집 주식의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 해산하여야 한다. 자료는 30개월 이내에 합병 절차를 마치도록 노력하겠다고 밝혔다."
+  },
+  {
+   "en": "If the company does not apply for a merger preliminary listing review at least six months before the deadline, or the required merger resolution filing is missing, it is designated as a managed stock. It is delisted if the reason is not resolved within one month of designation.",
+   "ko": "존속기한 만료 전 6개월 이전까지 합병을 위한 상장예비심사를 신청하지 않거나 합병결의에 따른 신고가 없으면 관리종목으로 지정된다. 지정 후 1개월 이내에 사유가 해소되지 않으면 상장폐지된다."
+  },
+  {
+   "en": "The merger value for an unlisted target may be set by agreement between the company and the target rather than by the standard formula, because the rules allow SPAC merger valuation to be set more freely.",
+   "ko": "비상장 대상 법인과의 합병가치는 표준 산정 방식이 아니라 합병 당사자 간 협의로 정해질 가능성이 있다. SPAC 합병에서는 가치산정 방식의 자율화가 허용된다고 자료에 규정되어 있기 때문이다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001252",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

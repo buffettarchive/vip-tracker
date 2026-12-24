@@ -1,0 +1,75 @@
+{
+ "tagline": {
+  "en": "Compound animal feed maker focused on layer hen feed, with pig feed as its second product line",
+  "ko": "산란계 사료 중심의 배합사료 제조 판매 업체이다"
+ },
+ "overview": {
+  "en": [
+   "Hyundai Feed manufactures and sells compound animal feed. Layer feed for egg-laying hens is the main product, and pig feed and other feeds, which the source says include quail feed, make up the rest. The source says the company designs layer feed around skeletal and organ development, digestibility and amino acid balance to support a high egg index and sustained laying.",
+   "Most raw materials, including corn and soybean meal, are imported, so feed prices move with international grain prices and exchange rates. The source states that all compound feed produced in Korea is consumed domestically and that demand is closely tied to the livestock industry cycle.",
+   "Sales are made entirely through direct transactions, with large trading partners accounting for 80% and full-time livestock farms for 20%. The company pays some sales commissions to dealers, which the source says are for farm introduction and farm management services rather than for feed sales through dealers."
+  ],
+  "ko": [
+   "현대사료는 배합사료를 제조하여 판매한다. 주요 제품은 산란계 사료이며, 양돈사료와 메추리사료 등을 포함한 기타 사료가 나머지를 구성한다. 회사는 산란계의 골격과 장기 발달, 소화율, 아미노산 균형을 고려해 산란계 사료를 설계하여 높은 산란지수와 산란 지속성을 유지하도록 한다고 밝혔다.",
+   "옥수수와 대두박 등 주요 원재료 대부분을 수입에 의존하여 배합사료 가격은 국제곡물가격과 환율 변동의 영향을 받는다. 국내에서 생산된 배합사료는 전량 국내에서 소비되며, 수요는 축산업 경기에 민감하게 반응한다고 밝혔다.",
+   "판매는 직거래 100%로 이루어지며, 대형 거래선 80%와 전업 양축 농가 20%에 공급한다. 대리점에 일부 판매수수료를 지급하나, 이는 농장 소개 및 농장 관리 대행에 대한 수수료이며 대리점을 통한 사료 판매 수수료가 아니다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Layer feed for egg-laying hens, the main product, formulated for skeletal and organ development and high egg index",
+   "ko": "산란계용 양계사료이다. 주력 제품으로 산란계의 골격과 장기 발달, 높은 산란지수 유지를 목표로 배합된다"
+  },
+  {
+   "en": "Pig feed (양돈사료), sold as manufactured product and also as traded product",
+   "ko": "양돈사료이다. 자체 제조 제품과 상품 형태로 함께 판매된다"
+  },
+  {
+   "en": "Other feeds (기타사료), which the source says include quail feed",
+   "ko": "기타사료이다. 원문에서 메추리사료 등이 포함된다고 언급된다"
+  }
+ ],
+ "customers": {
+  "en": "Direct sales account for 100% of sales, with large trading partners at 80% and full-time livestock farms at 20%. The main customers in 2025 are 농업회사법인 영신(주) and 대전충남양계축협, accounting for about 14% and 7% of total sales respectively.",
+  "ko": "판매는 직거래 100%이며, 대형 거래선 80%와 전업 양축 농가 20%이다. 2025년 주요 매출처는 농업회사법인 영신(주)과 대전충남양계축협이며, 전체 매출액 대비 각각 약 14%와 7%이다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [
+  {
+   "en": "The source states that the report expects compound feed to maintain and grow beyond a certain scale, citing the rising number of farms raising livestock on compound feed and steady farm scale expansion.",
+   "ko": "원문은 배합사료가 일정 수준 이상의 규모를 유지하고 성장할 것으로 전망한다고 밝혔다. 그 근거로 배합사료로 사육하는 농가의 증가와 농가 대규모화의 지속을 들었다."
+  },
+  {
+   "en": "Layer feed sales were KRW 117.462bn in 제41기, KRW 94.914bn in 제42기 and KRW 81.429bn in 제43기.",
+   "ko": "양계사료 매출액은 제41기 1,174억 6,200만원, 제42기 949억 1,400만원, 제43기 814억 2,900만원이다."
+  },
+  {
+   "en": "Average domestic layer feed price was KRW 557.28 per kg in 제41기, KRW 492.10 in 제42기 and KRW 467.07 in 제43기.",
+   "ko": "양계 사료의 내수 평균 가격은 제41기 kg당 557.28원, 제42기 492.10원, 제43기 467.07원이다."
+  },
+  {
+   "en": "Total sales were KRW 160.601bn in 제41기, KRW 128.462bn in 제42기 and KRW 113.026bn in 제43기, all from domestic sales.",
+   "ko": "전체 매출액은 제41기 160,601백만원, 제42기 128,462백만원, 제43기 113,026백만원이며, 모두 내수 매출이다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Feed prices depend on imported raw materials such as corn and soybean meal, so they are exposed to international grain prices and exchange rate movements.",
+   "ko": "배합사료 가격은 옥수수와 대두박 등 수입 원재료에 의존하여 국제곡물가격과 환율 변동에 노출되어 있다."
+  },
+  {
+   "en": "Demand is closely tied to the livestock industry and reacts sensitively to the livestock cycle.",
+   "ko": "수요는 축산업과 밀접하게 연관되어 있으며 축산업 경기에 민감하게 반응한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260324000011",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

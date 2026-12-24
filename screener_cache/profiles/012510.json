@@ -1,0 +1,83 @@
+{
+ "tagline": {
+  "en": "Korean enterprise software maker of ERP, accounting, groupware and B2B cloud services",
+  "ko": "ERP, 회계, 그룹웨어, 보안 소프트웨어와 B2B 클라우드 서비스를 공급하는 국내 소프트웨어 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Douzone Bizon develops software solutions for accounting, ERP, groupware and information security and provides them to companies ranging from small and mid-sized firms to large enterprises. Using a cloud center it built, it also offers B2B cloud services covering IaaS, PaaS and SaaS.",
+   "Software product sales, maintenance and services are the main sources of revenue. Products are sold directly through the sales team, nationwide directly operated IT coordination centers and partner agencies (Douzone Business Partners) under sales contracts. Revenue in the 49th fiscal term (제49기) was KRW 446.3bn, split as software 62.6%, cloud business 24.2%, security and groupware and other 7.0%, and other 6.1%.",
+   "The source describes the company as a domestic ICT specialist and cites its ERP experience, its cloud center, and certifications for e-government standard framework compatibility and CMMI level 3. The source gives no market share or rank for the company. For market context, the source cites IDC estimates of the Korean software market at KRW 12.3tn in 2025 and KRW 17.8tn in 2028, and a cloud market of KRW 7.5tn in 2025 growing to KRW 12.7tn in 2028 (CAGR 19%). At the report reference date, the source shows main-product order totals of KRW 147.9bn, delivered amounts of KRW 91.4bn and an order backlog of KRW 56.5bn."
+  ],
+  "ko": [
+   "더존비즈온은 회계, ERP, 그룹웨어, 정보보안 소프트웨어를 개발해 중소기업부터 대기업까지 다양한 규모의 기업에 제공하는 국내 ICT 전문 기업이다. 구축한 클라우드 센터를 바탕으로 IaaS, PaaS, SaaS를 포함한 B2B 클라우드 서비스 사업도 운영하는 것이다.",
+   "제품 판매, 유지보수, 용역이 주요 매출원이다. 소프트웨어 라이선스와 블루멤버십(유지보수) 등은 영업팀, 전국 직영 IT코디센터, 판매계약을 체결한 대리점(Douzone Business Partners)을 통해 직접 판매하는 방식이다. 제49기 매출은 KRW 446.3bn이며, 소프트웨어 62.6%, 클라우드 사업 24.2%, 보안 및 그룹웨어와 기타 7.0%, 기타 6.1%로 구성되었다.",
+   "보고서는 더존비즈온을 국내 ICT 전문 기업으로 소개하며, ERP 경험과 노하우, 클라우드 센터, 전자정부 표준프레임워크 호환성 인증과 CMMI 레벨 3 인증을 강점으로 들었다. 보고서에는 회사의 시장점유율이나 순위가 제시되지 않은 것이다. 시장 배경으로 IDC 추정에 따른 국내 소프트웨어 시장은 2025년 KRW 12.3tn, 2028년 KRW 17.8tn이며, 클라우드 시장은 2025년 KRW 7.5tn에서 2028년 KRW 12.7tn으로 CAGR 19%로 성장할 것으로 예상된다고 보고서는 밝혔다. 보고서 작성기준일 기준 주요 제품의 수주총액은 KRW 147.9bn, 기납품액은 KRW 91.4bn, 수주잔고는 KRW 56.5bn이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Consolidated revenue, 49th fiscal term (제49기)",
+   "ko": "제49기 매출 (연결)"
+  },
+  "items": [
+   {
+    "en": "Software (ERP and platform products)",
+    "ko": "소프트웨어 (ERP, 플랫폼)",
+    "pct": 62.6
+   },
+   {
+    "en": "Cloud business",
+    "ko": "클라우드 사업",
+    "pct": 24.2
+   },
+   {
+    "en": "Security and groupware, other",
+    "ko": "보안 및 그룹웨어, 기타",
+    "pct": 7.0
+   },
+   {
+    "en": "Other (rental income and other)",
+    "ko": "기타 (임대료 등)",
+    "pct": 6.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "ERP and platform software (Lite, Standard and Extended ERP, WEHAGO, Amaranth10, Smart A, iCUBE, OmniEsol), used for enterprise resource planning including construction ERP",
+   "ko": "ERP 및 플랫폼 소프트웨어(Lite, Standard, Extended ERP, WEHAGO, Amaranth10, Smart A, iCUBE, OmniEsol 등)이다. 건설 ERP 등 기업 업무 관리에 쓰이는 제품이다."
+  },
+  {
+   "en": "Cloud services (Smart A cloud, iCUBE cloud, Amaranth10 cloud, PrivateCloud, IDC, bizboxcloud, Giro36524 and mobile notice services), with B2B cloud offered across IaaS, PaaS and SaaS",
+   "ko": "클라우드 서비스(Smart A 클라우드, ICube 클라우드, Amaranth10 클라우드, PrivateCloud, IDC, bizboxcloud, 지로36524, 모바일고지 등)이다. IaaS, PaaS, SaaS 형태의 B2B 클라우드로 제공된다."
+  },
+  {
+   "en": "Security and groupware products (security solutions, server security services, Amaranth10, BIZBOX)",
+   "ko": "보안 및 그룹웨어 제품(보안솔루션, 서버보안서비스, 아마란스10, BIZBOX 등)이다."
+  },
+  {
+   "en": "Other revenue: S/W and H/W sales and rental income from the Gangchon Campus and Douzone Eulji Tower buildings",
+   "ko": "기타 매출로 S/W, H/W 판매와 강촌캠퍼스 및 더존을지타워 건물 임대료가 있다."
+  }
+ ],
+ "customers": {
+  "en": "The source says the company provides solutions to companies of many sizes, from small and mid-sized firms to large enterprises, and that its ERP experience supports customers' needs. It also states that its certifications meet requirements that public agencies set. The source does not name individual customers or give customer concentration.",
+  "ko": "보고서는 중소기업부터 대기업까지 다양한 규모의 기업에 솔루션을 제공한다고 밝혔다. 공공기관이 요구하는 전자정부 표준프레임워크 호환성 인증을 보유한다고 밝혔다. 보고서에는 개별 고객명이나 고객 집중도가 제시되지 않은 것이다."
+ },
+ "competition": {
+  "en": "The source gives no market share or rank for the company and names no competitors. Its stated advantages are ERP experience and know-how, a cloud center offering IaaS, PaaS and SaaS, and certifications for e-government standard framework compatibility and CMMI level 3. The industry figures cited are market-wide, not company share.",
+  "ko": "보고서에는 회사의 시장점유율이나 순위, 경쟁사 명칭이 제시되지 않은 것이다. 보고서가 든 강점은 ERP 경험과 노하우, IaaS, PaaS, SaaS를 제공하는 클라우드 센터, 전자정부 표준프레임워크 호환성 인증과 CMMI 레벨 3 인증이다. 인용된 산업 수치는 시장 전체 규모이며 회사의 점유율이 아니다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001198",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

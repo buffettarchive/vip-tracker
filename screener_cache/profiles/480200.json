@@ -1,0 +1,131 @@
+{
+ "tagline": {
+  "en": "Industrial AI software, hardware kits and consulting for autonomous manufacturing",
+  "ko": "제조 현장용 AI 솔루션, 하드웨어 키트, 플랫폼과 컨설팅을 제공하는 자율제조 기업"
+ },
+ "overview": {
+  "en": [
+   "InterX Co., Ltd. was founded in July 2020 and sells AI solutions to factories. Its stated goal is autonomous manufacturing, with the long-term aim of 'dark factories' that run with little or no human intervention. Its offerings include production-execution AI solutions for process conditions (Recipe.AI), quality prediction (Quality.AI), visual inspection (Inspection.AI), industrial safety monitoring (Safety.AI), a factory digital twin (Manufacturing.DT), a manufacturing-specific generative AI chatbot (Gen.AI), and document knowledge extraction (Document.AI). It also sells AI KIT packages that combine these solutions with cameras or edge hardware, the Manufacturing AX Foundry Platform for data collection and AI model development, and AX consulting covering strategy, build support, training and support services.",
+   "Revenue comes from two lines. AX solutions, including licences and hardware, accounted for 80.6% of revenue in 3Q 2026 and AX consulting services for 19.4%. Almost all sales are domestic, with exports of KRW 2mn in 3Q 2026 and KRW 4mn in FY2025. The source states that pricing is hard to standardise across customers because the cost and staff time for each project differ by customer and industry. The source also says the company plans to shift from build-type projects toward KIT sales and platform subscriptions.",
+   "The company says it has carried out more than 200 manufacturing AI projects since its founding and that more than 60% of its staff work in R&D. It cooperates with the Industrial Internet Consortium (IIC), the German Industrial Digital Twin Association (IDTA), Fraunhofer and KETI. The source names LG Electronics and Hyundai Motor as large reference sites. Its stated targets are domestic market leadership and expansion overseas, starting with Germany and Japan. The source does not name competitors."
+  ],
+  "ko": [
+   "인터엑스는 2020년 7월에 설립되었으며, 제조 현장에 AI 솔루션을 공급한다. 사람의 개입을 최소화한 다크 팩토리 구현을 장기 목표로 제시하고 있다. 제품으로는 생산조건 최적화 AI 솔루션(Recipe.AI), 품질 예측 AI 솔루션(Quality.AI), 품질 검사 AI 솔루션(Inspection.AI), 산업 안전 AI 솔루션(Safety.AI), 제조 디지털트윈(Manufacturing.DT), 제조 특화 생성형 AI(Gen.AI), 문서 기반 지식 추출 AI(Document.AI)가 있다. 여기에 AI 솔루션을 카메라나 엣지 장비와 묶은 AI KIT, 데이터 수집과 AI 모델 개발을 지원하는 제조 AX Foundry 플랫폼, 전략 수립과 구축, 교육을 제공하는 AX 컨설팅을 함께 공급한다.",
+   "매출은 두 부문에서 발생한다. 라이선스 및 하드웨어 성격의 AX솔루션은 2026년 3분기 매출의 80.6%, AX컨설팅 용역은 19.4%를 차지했다. 매출 대부분은 내수이며, 수출액은 2026년 3분기 2백만원, 2025년 4백만원이었다. 원문은 고객사마다 투입 원가와 인력 시간이 달라 공급 금액을 단일화하기 어렵다고 설명한다. 또한 구축형 프로젝트 중심에서 KIT 판매와 플랫폼 구독 모델로 수익 모델을 넓힐 계획이라고 밝혔다.",
+   "회사는 설립 이후 200건 이상의 제조 AI 프로젝트를 수행했으며, 전체 인원의 60% 이상이 연구개발 조직에 속한다고 밝혔다. 미국 산업인터넷컨소시엄(IIC), 독일 산업디지털트윈협회(IDTA), 프라운호퍼, KETI 등과 협력하고 있다. 원문은 LG전자와 현대자동차를 대표적인 대형 레퍼런스 사이트로 언급했다. 국내 시장 지배력 강화와 독일, 일본 등 해외 진출을 목표로 제시했으나, 원문은 경쟁사를 명시하지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue share by product, 3Q 2026",
+   "ko": "2026년 3분기 제품별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "AX solutions (licence and hardware)",
+    "ko": "AX솔루션 (라이선스 및 하드웨어)",
+    "pct": 80.6
+   },
+   {
+    "en": "AX consulting (services)",
+    "ko": "AX컨설팅 (용역)",
+    "pct": 19.4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "AX solutions: production-execution AI solutions including Recipe.AI (production condition optimisation), Quality.AI (quality prediction and root-cause analysis), Inspection.AI (image-based defect inspection), Safety.AI (video-based safety monitoring), Manufacturing.DT (factory digital twin), Gen.AI (manufacturing-specific generative AI chatbot) and Document.AI (extraction of knowledge from unstructured documents)",
+   "ko": "AX솔루션: 생산 실행 단계의 AI 솔루션으로, 생산조건 최적화(Recipe.AI), 품질 예측과 원인 분석(Quality.AI), 이미지 기반 품질 검사(Inspection.AI), 영상 기반 안전 모니터링(Safety.AI), 공장 디지털트윈(Manufacturing.DT), 제조 특화 생성형 AI 챗봇(Gen.AI), 비정형 문서 지식 추출(Document.AI)에 쓰인다."
+  },
+  {
+   "en": "AI KIT: AI solutions packaged with hardware such as cameras and edge devices for on-site installation, including Safety.Kit, Inspection.Kit and Gen.AI Server. The source lists Self-Learning.Kit with a planned launch in June 2025",
+   "ko": "AI KIT: AI 솔루션을 카메라와 엣지 장비 등 하드웨어와 묶어 현장에 바로 설치할 수 있도록 한 제품으로, Safety.Kit, Inspection.Kit, Gen.AI Server가 포함된다. 원문은 2025년 6월 출시 예정인 Self-Learning.Kit도 언급했다."
+  },
+  {
+   "en": "Manufacturing AX Foundry Platform: software and servers for manufacturing data collection and management, AI model development, LLM operations, digital twin development and data standardisation, including AAS-based servers",
+   "ko": "제조 AX Foundry 플랫폼: 제조 데이터 수집과 관리, AI 모델 개발, LLM 운영, 디지털트윈 개발, AAS 기반 데이터 표준화를 위한 소프트웨어와 서버 묶음이다."
+  },
+  {
+   "en": "AX consulting: pre-build strategy and build consulting, data collection and model training support during deployment, and training and support after deployment",
+   "ko": "AX컨설팅: 도입 전 전략과 구축 컨설팅, 도입 중 데이터 수집과 학습 지원, 도입 후 교육과 훈련 서비스를 제공한다."
+  }
+ ],
+ "customers": {
+  "en": "Customer names are not disclosed. The top customer (listed as 고객1 in the source) accounted for 28.3% of revenue in 3Q 2026, 13.6% in FY2025, 47.4% in FY2024 and 20.3% in FY2023. The source notes that the top customers differ by period. The table also lists a second customer at 11.0%, but its period is not clearly shown in the table layout. The source cites LG Electronics and Hyundai Motor as large reference sites, not as stated revenue shares.",
+  "ko": "고객사명은 공개되지 않았다. 최대 고객(원문 고객1)의 매출 비중은 2026년 3분기 28.3%, 2025년 13.6%, 2024년 47.4%, 2023년 20.3%였다. 원문은 기간별로 주요 고객사가 다르다고 밝혔다. 표에는 11.0%의 고객2도 있으나 표 구성상 해당 기간이 명확하지 않다. 원문은 LG전자와 현대자동차를 대형 레퍼런스 사이트로 언급했으며, 이들의 매출 비중을 밝힌 것은 아니다."
+ },
+ "competition": {
+  "en": "The source does not name competitors or give a market share or rank. It states the company's own claims of the largest domestic track record in manufacturing AI and more than 200 projects, but gives no third-party basis for the ranking. Its partners include IIC, IDTA, Fraunhofer and KETI, and it has joined Catena-X.",
+  "ko": "원문은 경쟁사를 명시하지 않았고 시장 점유율이나 순위도 밝히지 않았다. 회사는 자사가 국내 제조 AI 실적이 가장 많다고 주장했으나, 순위의 근거는 제시되지 않았다. 협력 기관으로는 IIC, IDTA, 프라운호퍼, KETI가 있으며, Catena-X에도 가입했다고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2020",
+   "en": "Company founded in July 2020 to apply AI to manufacturing problems",
+   "ko": "2020년 7월 제조 현장 문제 해결을 목적으로 설립되었다."
+  },
+  {
+   "year": "2020",
+   "en": "Recipe.AI production condition optimisation solution launched in September 2020",
+   "ko": "2020년 9월 생산조건 최적화 AI 솔루션(Recipe.AI)을 출시했다."
+  },
+  {
+   "year": "2022",
+   "en": "Joined the German Industrial Digital Twin Association (IDTA)",
+   "ko": "독일 산업디지털트윈협회(IDTA)에 가입했다."
+  },
+  {
+   "year": "2022",
+   "en": "Inspection.AI and Manufacturing.DT digital twin solution launched in June 2022",
+   "ko": "2022년 6월 품질 검사 AI(Inspection.AI)와 제조 디지털트윈(Manufacturing.DT)을 출시했다."
+  },
+  {
+   "year": "2024",
+   "en": "Gen.AI manufacturing generative AI solution launched in November 2024",
+   "ko": "2024년 11월 제조 특화 생성형 AI 솔루션(Gen.AI)을 출시했다."
+  },
+  {
+   "year": "2024",
+   "en": "Document.AI and Inspection.Kit launched in December 2024",
+   "ko": "2024년 12월 문서 지식 추출 AI(Document.AI)와 Inspection.Kit을 출시했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source expects the combination of AX solutions, AI KIT and the platform to create synergies and diversify revenue",
+   "ko": "원문은 AX솔루션, AI KIT, 플랫폼을 연계해 시너지를 내고 매출을 다변화할 것으로 예상했다."
+  },
+  {
+   "en": "The source states the company plans to move from build-type solutions toward KIT sales and platform subscriptions, which it expects to provide more stable revenue and better profitability",
+   "ko": "원문은 구축형 솔루션에서 KIT 판매와 플랫폼 구독 모델로 전환해 안정적인 매출과 수익성 향상을 기대한다고 밝혔다."
+  },
+  {
+   "en": "The source states the company plans to accompany key domestic customers to their overseas plants and expand the platform abroad with local partners, starting with Germany and Japan",
+   "ko": "원문은 국내 핵심 고객사의 해외 생산기지를 따라 진출하고 현지 파트너와 함께 독일과 일본 등에서 플랫폼을 확산할 계획이라고 밝혔다."
+  },
+  {
+   "en": "As of 30 September 2026, the source reports a total order backlog of KRW 20.04bn, against total orders of KRW 43.593bn, of which KRW 23.553bn had been delivered",
+   "ko": "원문에 따르면 2026년 9월 30일 기준 수주잔고는 200억 4,000만원(20,040백만원)이며, 수주총액 435억 9,300만원(43,593백만원) 중 기납품액은 235억 5,300만원(23,553백만원)이다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source states that the AI autonomous manufacturing market is still at an early stage, so customers face cost and psychological barriers to adoption",
+   "ko": "원문은 AI 자율제조 시장이 아직 초기 단계여서 고객이 기술을 도입할 때 비용과 심리적 장벽이 있다고 밝혔다."
+  },
+  {
+   "en": "The source states that pricing is hard to standardise because cost and staff time differ by customer, industry and project",
+   "ko": "원문은 고객사의 산업과 투입 원가, 인력 시간이 달라 공급 금액을 단일화하기 어렵다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20261118000136",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

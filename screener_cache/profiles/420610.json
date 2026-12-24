@@ -1,0 +1,128 @@
+{
+ "tagline": {
+  "en": "AI safety monitoring software, cameras and access control for public and industrial sites",
+  "ko": "공공과 산업 현장을 위한 AI 안전관제 소프트웨어, AI 카메라, 출입통제 시스템"
+ },
+ "overview": {
+  "en": [
+   "IntelliVIX sells AI safety monitoring systems. Its product line has three parts: software (the Gen AMS monitoring platform, the VIX 2.0 engine and the VIXA AI agent), hardware (on-device AI cameras and smart access control terminals), and services (custom software development, maintenance of delivered solutions and infrastructure construction). The filing says the target markets include public safety, industrial sites, smart cities and defense.",
+   "Revenue comes mainly from product sales, which are priced by project. The filing states that platform and service prices are negotiated contract by contract, depending on customer requirements, technical scope and service range. For large transport, public and large corporate projects, the company forms consortia with large SI companies and partners, and supplies its core software and engine. Sales run through a mix of direct sales to large group companies and national security facilities, and indirect sales through regional dealers and strategic distributors. Overseas sales go through local partners in Japan, Indonesia, Australia, Taiwan, Vietnam, Bangladesh and the Philippines.",
+   "In FY2025, revenue was 46,644 million won (KRW 46.6bn), of which 46,365 million won was domestic and 279 million won was export. The filing does not state the company's market share or rank. It describes itself as a safety AI deep tech company and cites the 방산혁신기업 100 designation, the CES 2026 innovation award, NEP certification and ISO 42001 certification as credibility markers used in sales proposals."
+  ],
+  "ko": [
+   "인텔리빅스는 AI 안전관제 솔루션을 판매한다. 제품군은 소프트웨어인 Gen AMS 관제 플랫폼, VIX 2.0 엔진, VIXA 안전 AI 에이전트, 하드웨어인 온디바이스 AI 카메라와 스마트 출입통제 단말기, 그리고 맞춤형 소프트웨어 개발, 납품 솔루션 유지보수, 인프라 구축 등의 용역으로 구성된다. 공시에 따르면 주요 적용 분야는 공공 안전, 산업 현장, 스마트시티, 국방이다.",
+   "수익은 주로 프로젝트 단위로 가격이 정해지는 제품 판매에서 발생한다. 공시에 따르면 플랫폼과 용역의 단가는 고객 요구사항, 기술 범위, 제공 서비스 범위에 따라 계약 건별로 협의해 정해진다. 교통, 공공, 대기업 중심의 대형 프로젝트에서는 대형 SI 기업 및 협력업체와 컨소시엄을 구성해 핵심 소프트웨어와 엔진을 공급한다. 판매는 대형 그룹사와 국가 보안 시설을 대상으로 한 직접 판매와 지역 대리점 및 전략적 총판을 통한 간접 판매를 병행한다. 해외에서는 일본, 인도네시아, 호주, 대만, 베트남, 방글라데시, 필리핀의 현지 파트너를 통해 판매한다.",
+   "2025년 매출은 46,644백만원이며, 이 중 내수가 46,365백만원, 수출이 279백만원이다. 공시는 시장 점유율이나 순위를 밝히지 않았다. 회사는 자신을 안전 AI 딥테크 기업으로 소개하며, 방산혁신기업 100 지위, CES 2026 혁신상, NEP 인증, ISO 42001 인증을 제안 과정의 신뢰 지표로 사용한다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "AI 관제 인프라 (On-device AI), hardware",
+    "ko": "AI 관제 인프라 (On-device AI), 하드웨어",
+    "pct": 47.92
+   },
+   {
+    "en": "AI 관제 플랫폼 (Gen AMS, VIX 2.0), software",
+    "ko": "AI 관제 플랫폼 (Gen AMS, VIX 2.0), 소프트웨어",
+    "pct": 45.43
+   },
+   {
+    "en": "용역 (services)",
+    "ko": "용역 (서비스)",
+    "pct": 6.65
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Gen AMS (Generative AI Monitoring System): an all-in-one safety monitoring platform that combines video management, recording, AI video analytics, GIS, dashboards and mobile linkage, and detects fire, traffic accidents and collapses automatically",
+   "ko": "Gen AMS (Generative AI Monitoring System): 영상관리, 녹화, AI 영상분석, GIS, 대시보드, 모바일 연동을 하나로 통합한 올인원 안전관제 플랫폼으로, 화재, 교통사고, 쓰러짐 등을 자동으로 탐지한다"
+  },
+  {
+   "en": "VIX 2.0: the safety OS engine that runs inside Gen AMS, combining vision AI and VLM, and passing detected events to the VIXA agent for action",
+   "ko": "VIX 2.0: Gen AMS에 탑재되는 안전 OS 엔진으로, 비전 AI와 VLM을 결합해 탐지된 위험 상황을 VIXA가 실행하도록 연결한다"
+  },
+  {
+   "en": "VIXA: a safety AI agent that monitors around the clock, sends alarms, automatically writes incident reports, and runs response steps based on standard operating procedures (SOP)",
+   "ko": "VIXA: 24시간 위험 상황을 감지하고 알람을 보내며, 상황 보고서를 자동 작성하고, 표준운영절차(SOP)에 따라 대응 단계를 실행하는 안전 AI 에이전트"
+  },
+  {
+   "en": "VIXallcam: an AI camera with gated imaging, NIR illumination and a VLM, which the filing says can understand situations up to 200m away in bad weather and generate incident reports automatically",
+   "ko": "VIXallcam: 게이티드 이미징, NIR 투광기, VLM을 탑재한 AI 카메라로, 공시에 따르면 악천후에서도 최대 200m 거리의 상황을 이해하고 사고 보고서를 자동 생성한다"
+  },
+  {
+   "en": "VIXcam: an on-device AI camera with the VIX engine built in, which runs analytics inside the camera to detect incidents, and which the filing says received NEP approval from the Ministry of Trade, Industry and Energy",
+   "ko": "VIXcam: VIX 엔진이 내장된 온디바이스 AI 카메라로, 카메라 내부에서 AI 연산을 수행해 사고를 탐지하며, 공시에 따르면 산업통상자원부 신제품(NEP) 승인을 받았다"
+  },
+  {
+   "en": "VIXone: an on-device AI gateway that turns existing IP cameras into AI cameras without replacing them, which the filing says received NEP certification from the Ministry of Trade, Industry and Energy",
+   "ko": "VIXone: 기존 IP카메라를 교체하지 않고 AI 카메라로 바꾸는 온디바이스 AI 영상분석 장치(AI Gateway)로, 공시에 따르면 산업통상자원부 신제품(NEP) 인증을 받았다"
+  },
+  {
+   "en": "VIXpass, VIXentry and VIXgate: access control products that combine face recognition, palm vein and mobile recognition (VIXpass), on-device terminals (VIXentry) and an integrated speed gate (VIXgate) that opens and closes passages",
+   "ko": "VIXpass, VIXentry, VIXgate: 얼굴, 장정맥, 모바일 인식을 결합한 출입보안 AI(VIXpass), 출입구 단말기(VIXentry), 통로를 개폐하는 통합 스피드 게이트(VIXgate)로 구성된 출입통제 제품군"
+  },
+  {
+   "en": "ARGOS: a four-legged patrol robot that carries VIXA as its brain, patrols industrial sites such as construction, logistics and defense autonomously, and writes reports",
+   "ko": "ARGOS: VIXA를 두뇌로 탑재한 4족 보행 순찰 로봇으로, 건설, 물류, 국방 등 산업 현장을 자율 순찰하며 보고서를 작성한다"
+  }
+ ],
+ "customers": {
+  "en": "The filing names target sectors as public safety, industrial sites, smart cities and defense, and cites transport, public and large corporate projects. Customers are not named in the filing. Top customers are anonymized as A사, B사 and so on. In FY2025, the largest named platform customer was A사 at 2,361 million won. Most revenue is domestic, with FY2025 export revenue at 279 million won.",
+  "ko": "공시는 주요 적용 분야로 공공 안전, 산업 현장, 스마트시티, 국방을 제시하며, 교통, 공공, 대기업 중심의 대형 프로젝트를 언급한다. 주요 고객사는 공시에서 실명이 아닌 A사, B사 등으로 표기되었다. 2025년 AI 관제 플랫폼 매출처 중 식별 가능한 항목은 A사 2,361백만원이다. 2025년 수출 매출은 279백만원으로 매출 대부분이 국내이다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2026",
+   "en": "The filing says the VIXallcam AI camera won the CES 2026 innovation award, which the company uses as a credential in sales.",
+   "ko": "공시에 따르면 VIXallcam AI 카메라가 CES 2026 혁신상을 받았으며, 회사는 이를 영업 과정의 신뢰 지표로 활용한다고 밝혔다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The filing states a backlog of about KRW 12.9bn (approximately 12,900 million won) at the filing date, and says customers place orders from time to time without disclosing order details.",
+   "ko": "공시는 증권신고서 제출일 현재 수주잔고가 약 129억원(약 KRW 12.9bn)이라고 밝혔으며, 고객사가 수시로 발주하고 수주 내용은 기재하지 않았다고 설명했다."
+  },
+  {
+   "en": "The filing reports 1H26 revenue of 23,436 million won, of which AI 관제 인프라 (H/W) was 58.05%, up from 47.92% in FY2025.",
+   "ko": "공시에 따르면 2026년 반기 매출은 23,436백만원이며, 이 중 AI 관제 인프라(H/W)의 비율은 58.05%로 2025년의 47.92%보다 높다."
+  },
+  {
+   "en": "The filing says the company plans to convert part of its build-type business to subscription SaaS to secure more stable recurring revenue, and to supply VSaaS services through platform partners.",
+   "ko": "공시는 회사가 안정적인 반복 매출을 확보하기 위해 구축형 사업의 일부를 구독형(SaaS)으로 전환하고, 플랫폼사와 연계한 VSaaS 서비스를 공급할 계획이라고 밝혔다."
+  },
+  {
+   "en": "The filing says the company plans to expand into defense and robotics, citing the VIXallcam camera and ARGOS robot as products for replacing imported equipment in GOP and coastal surveillance.",
+   "ko": "공시는 회사가 국방과 로보틱스 분야로 신규 시장을 개척할 계획이라고 밝혔으며, VIXallcam과 ARGOS를 GOP 및 해안 경계용 외산 장비의 국산화 대체 제품으로 제시했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Platform and service prices are negotiated per contract, and the filing states that price trends are hard to show because project scope and unit prices vary.",
+   "ko": "플랫폼과 용역의 단가는 계약 건별로 협의해 정해지며, 공시는 프로젝트별 과업과 단가가 상이해 가격 변동 추이를 나타내기 어렵다고 밝혔다."
+  },
+  {
+   "en": "Customers place orders irregularly, and the filing does not disclose order contents.",
+   "ko": "고객사는 수시로 발주하며, 공시는 수주 내용을 기재하지 않았다."
+  },
+  {
+   "en": "The filing says large projects carry order risk, which the company states it reduces by forming consortia with large SI companies.",
+   "ko": "공시는 대규모 프로젝트에는 수주 리스크가 있으며, 회사는 대형 SI 기업과 컨소시엄을 구성해 이를 분산한다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20261008000310",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,126 @@
+{
+ "tagline": {
+  "en": "Makes robot force/torque sensors and motor controllers sold to robot and appliance makers",
+  "ko": "로봇용 힘/토크센서와 모터 제어장치를 로봇 및 가전 제조사에 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "The company develops and supplies robot force/torque sensors and fusion control units. The sensors are joint-type torque sensors, which are mounted in robot joints, and 6-axis force/torque sensors, which are mounted on robot hands or end effectors to measure force and torque. The fusion control units include motor controllers, which cover BLDC motor control from 30W to 1kW, and sensor-fusion controllers, which are still in development. Products are customized to each customer's specifications.",
+   "Revenue comes from product sales, and sales were mostly direct. For FY2025, fusion control units made up 94.19% of revenue (KRW 14,114,565 thousand) and robot force/torque sensors made up 5.81% (KRW 869,997 thousand), out of total FY2025 revenue of KRW 14,984,563 thousand. The filing says orders are received on a purchase order basis, and because lead times are short, the company does not manage order backlog separately.",
+   "The filing does not state a market share or market rank. It says annual revenue grew from about KRW 1.2bn in 2020 to about KRW 15bn in 2025, an average annual growth rate of 64.74%. Sales in FY2025 were mainly domestic. From March 2026, the company began mass supply of joint-type torque sensors to Japanese robot maker SE, and it established a Japan branch on Nov 1, 2025."
+  ],
+  "ko": [
+   "에이엘로봇은 로봇용 힘/토크센서와 융합 제어장치를 개발하여 공급한다. 센서는 로봇 관절에 장착되는 관절형 토크센서와 로봇 핸드 또는 엔드이펙터에 장착되어 힘과 토크를 측정하는 6축 힘/토크센서로 구성된다. 융합 제어장치에는 30W에서 1kW까지 용량을 갖춘 BLDC 모터 제어장치와 아직 개발 중인 센서융합 제어장치가 포함된다. 제품은 고객사별 요구사양에 맞춰 커스터마이징하여 공급한다.",
+   "매출은 제품 판매에서 발생하며, 판매는 대부분 직접판매 방식으로 이루어진다. 2025년 매출은 총 14,984,563천원이었고, 이 가운데 융합 제어장치가 94.19%(14,114,565천원), 로봇용 힘/토크센서가 5.81%(869,997천원)를 차지했다. 신고서에 따르면 수주는 PO 기반으로 이루어지며 납기 기간이 짧아 수주잔고를 별도로 관리하지 않는다.",
+   "신고서에는 시장점유율이나 시장 순위가 기재되어 있지 않다. 신고서는 연간 매출액이 2020년 약 12억원에서 2025년 약 150억원으로 증가했고 연평균 성장률이 64.74%였다고 밝혔다. 2025년 매출은 주로 내수에서 발생했다. 2026년 3월부터 일본 로봇 제조사 SE사에 관절형 토크센서 양산품 공급을 시작했으며, 2025년 11월 1일에 일본 지점을 설립했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Fusion control units (motor controllers and sensor-fusion controllers)",
+    "ko": "융합 제어장치(모터 제어장치 및 센서융합 제어장치)",
+    "pct": 94.19
+   },
+   {
+    "en": "Robot force/torque sensors (joint-type torque sensors and 6-axis force/torque sensors)",
+    "ko": "로봇용 힘/토크센서(관절형 토크센서 및 6축 힘/토크센서)",
+    "pct": 5.81
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Joint-type torque sensors: mounted in cobot and other robot joints for contact force sensing, collision avoidance, easy teaching, force control and precision assembly. The filing lists models from 10Nm to 2,000Nm.",
+   "ko": "관절형 토크센서: 협동 로봇 등 로봇 관절에 장착되어 접촉력 감지, 충돌 방지, 이지티칭, 힘제어 및 정밀 조립에 사용된다. 신고서에는 10Nm급부터 2,000Nm급까지 라인업이 기재되어 있다."
+  },
+  {
+   "en": "6-axis force/torque sensors: mounted on end effectors of industrial and cobots for force feedback process automation such as polishing, deburring and precision assembly. Sizes range from 10mm diameter to 150mm.",
+   "ko": "6축 힘/토크센서: 산업용 로봇 및 협동 로봇의 엔드이펙터에 장착되어 연마, 디버링, 정밀 조립 등 힘 피드백 기반 공정 자동화에 사용된다. 직경 10mm 초소형부터 150mm급 중형까지 라인업이 있다."
+  },
+  {
+   "en": "Motor controllers: BLDC motor speed, position and current control with DC and AC input models from 30W to 1kW, used in F&B automation equipment, industrial automation and home ventilation appliances.",
+   "ko": "모터 제어장치: DC 및 AC 입력 모델을 포함하여 30W에서 1kW까지 용량을 갖춘 BLDC 모터 위치, 속도 및 전류 제어장치로, F&B 자동화 설비, 산업용 자동화 설비, 환기가전 등에 사용된다."
+  },
+  {
+   "en": "Rotary torque sensors: for measuring torque of rotating motors. The filing says customer development is in progress.",
+   "ko": "회전형 토크센서: 회전하는 모터의 토크 측정에 사용된다. 신고서에 따르면 고객사 발굴 및 협의 단계이다."
+  },
+  {
+   "en": "Sensor-fusion controllers and robot hand tools: in development for new customers, according to the filing.",
+   "ko": "센서융합 제어장치 및 로봇용 Hand Tool: 신규 고객사를 대상으로 개발 중이다."
+  }
+ ],
+ "customers": {
+  "en": "Robot force/torque sensors: cobot makers, industrial robot makers and medical robot makers. Rotary torque sensors are targeted at automotive makers, aircraft makers and firms adopting automation solutions. Fusion control units: motor makers, home appliance makers and manufacturers that operate production equipment. The filing withholds customer names and uses codes. Share of FY2025 revenue: CA 77.84%, CB 12.38%, SA 4.32%. Share of 1H26 revenue: CA 72.34%, CB 11.50%, SA 8.54%. The filing describes CA as a major domestic range hood maker, and says the company has supplied its premium lineup for a long period and is expanding into its kitchen range hood series. The company is also co-developing a tension control automation solution with Japanese robot maker SH.",
+  "ko": "로봇용 힘/토크센서: 협동 로봇 제조사, 산업용 로봇 제조사, 의료용 로봇 제조사가 주요 고객이다. 회전형 토크센서는 자동차 제조사, 항공기 제조사, 자동화 솔루션 도입 기업을 대상으로 한다. 융합 제어장치: 모터 제조사, 가전 제품 제조사, 생산설비를 보유한 제조사가 고객이다. 신고서는 고객명을 기재하지 않고 부호로 표시했다. 2025년 매출 비중은 CA사 77.84%, CB사 12.38%, SA사 4.32%이다. 2026년 반기 매출 비중은 CA사 72.34%, CB사 11.50%, SA사 8.54%이다. 신고서는 CA사를 국내 최대 환기가전 제조사로 기술하고 있으며, 프리미엄 라인업에 장기간 공급해 왔고 주방 환기 가전 시리즈로 공급을 확대하고 있다고 밝혔다. 또한 일본 완성로봇 제조사 SH사와 Tension 컨트롤 자동화 솔루션을 공동 개발 중이다."
+ },
+ "competition": {
+  "en": "The filing does not state a market share or rank, and it names no competitors. The company says its motor controllers offer customization of control parameters and interfaces, whereas other companies often provide standardized functions tied to specific motor specifications or limited communication and I/O. For medical robot customers, the company says it won replacement business from imported (foreign) products on local support and customization responsiveness.",
+  "ko": "신고서에는 시장점유율이나 순위가 기재되어 있지 않으며, 경쟁사도 명시되어 있지 않다. 회사는 자사 모터 제어장치가 제어 파라미터와 인터페이스를 고객사별로 최적화할 수 있는 반면, 타사 제품은 특정 모터 사양이나 제한된 통신 및 입출력 조건에 맞춘 표준화 기능에 그치는 경우가 많다고 설명했다. 또한 의료로봇 고객사의 경우 외산 제품에서 자사 제품으로 교체될 때 현지 지원과 커스터마이징 대응성이 주요 근거였다고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2017",
+   "en": "Fusion control unit product sales started (production and sales start date given as Oct 2017).",
+   "ko": "융합 제어장치 생산 및 판매를 개시했다(생산판매개시일 2017년 10월)."
+  },
+  {
+   "year": "2018",
+   "en": "Robot force/torque sensor product sales started (production and sales start date given as Mar 2018).",
+   "ko": "로봇용 힘/토크센서 생산 및 판매를 개시했다(생산판매개시일 2018년 3월)."
+  },
+  {
+   "year": "2021",
+   "en": "Selected for the KOTRA export company program.",
+   "ko": "KOTRA 수출기업화 사업에 선정되었다."
+  },
+  {
+   "year": "2022",
+   "en": "Established a Tokyo office in Japan to pursue market entry.",
+   "ko": "일본 시장 진출을 위해 일본 동경사무소를 설립했다."
+  },
+  {
+   "year": "2025",
+   "en": "Adoption and supply of products for SE's new collaborative robot lineup were finalized. A Japan branch was established on Nov 1, 2025.",
+   "ko": "일본 SE사 협동 로봇 신규 라인업에 대한 제품 채택 및 공급이 최종 확정되었다. 2025년 11월 1일 일본 지점을 설립했다."
+  },
+  {
+   "year": "2026",
+   "en": "Started mass supply of joint-type torque sensors to Japanese robot maker SE from March 2026.",
+   "ko": "2026년 3월부터 일본 로봇 제조사 SE사에 관절형 토크센서 양산품 공급을 시작했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The filing says annual revenue grew from about KRW 1.2bn in 2020 to about KRW 15bn in 2025, an average annual growth rate of 64.74%.",
+   "ko": "신고서는 연간 매출액이 2020년 약 12억원에서 2025년 약 150억원으로 증가했고 연평균 성장률이 64.74%였다고 밝혔다."
+  },
+  {
+   "en": "The filing says FY2025 sales were mainly domestic and that export sales are becoming significant from 2026, following the SE supply start.",
+   "ko": "신고서는 2025년 매출은 주로 내수에서 발생했으며, SE사 공급 개시 이후 2026년부터 해외 매출이 본격화되고 있다고 밝혔다."
+  },
+  {
+   "en": "The filing says the company plans to raise its share of the kitchen appliance market by expanding fusion control unit supply to the CA kitchen ventilation appliance series.",
+   "ko": "신고서는 융합 제어장치 공급을 CA사의 주방 환기 가전 시리즈로 확대하여 주방 가전 시장 내 점유율을 높일 계획이라고 밝혔다."
+  },
+  {
+   "en": "The filing says a tension control automation solution using its torque sensor and controller was shown at iREX 2025 and is being co-developed with SH.",
+   "ko": "신고서는 자사 토크센서와 제어장치를 탑재한 Tension 컨트롤 자동화 솔루션을 SH사와 공동 개발 중이며 iREX 2025에서 해당 기술이 적용된 제품 라인업을 공개했다고 밝혔다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20261030000140",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,130 @@
+{
+ "tagline": {
+  "en": "Robot automation solutions for logistics, manufacturing, food and auto parts inspection",
+  "ko": "물류, 제조, 식품 가공, 자동차 부품 검사용 로봇 자동화 솔루션을 설계부터 유지보수까지 제공"
+ },
+ "overview": {
+  "en": [
+   "BRILS, founded in 2015, designs, builds, controls, installs, commissions and maintains robot automation systems. It applies control, vision inspection and safety technology that it has standardized into modules, so the same modules can be reused across customer projects. Its customers are mainly in automotive, logistics, manufacturing and food processing. Revenue comes from project-based delivery of solutions, technical support and consulting, and paid maintenance.",
+   "Revenue was KRW 13.66bn in 1H26 (12th term), KRW 23.76bn in FY2025, KRW 18.73bn in FY2024 and KRW 15.71bn in FY2023. High-precision inspection solutions for automotive seats, electronics and safety sensors made up 68.79% of 1H26 revenue and 64.76% of FY2025 revenue. FY2025 revenue was split into KRW 8.77bn from exports and KRW 14.99bn from domestic sales. The filing says the inspection systems have been applied on many mass production lines at automakers and parts makers, and have been supplied to overseas plants of three global EV brands, identified in the filing as L, R and A.",
+   "The filing does not state the company's market share or rank. It describes its model as different from general robot system integration (SI) work, which it says is usually performed project by project. The company's stated approach is to reuse standardized control, inspection and hardware modules across projects in order to shorten development time and reduce cost."
+  ],
+  "ko": [
+   "브릴스는 2015년 설립된 로봇 자동화 솔루션 기업으로, 로봇 자동화 설비의 설계, 제작, 제어, 설치, 시운전과 유지보수를 일괄 수행한다. 제어, 비전 검사, 안전 기술을 모듈 형태로 표준화해 고객 프로젝트마다 반복 적용하는 구조이며, 주요 고객은 자동차, 물류, 제조, 식품 가공 분야에 있다. 수익은 프로젝트 단위 솔루션 납품, 기술지원 및 컨설팅 용역, 유상 유지보수 서비스에서 발생한다.",
+   "매출액은 2026년 반기(제12기) 136.57억원, 2025년(제11기) 237.59억원, 2024년(제10기) 187.32억원, 2023년(제9기) 157.08억원이다. 자동차 시트, 전장품, 안전센서를 검사하는 고정밀 검사 솔루션이 2026년 반기 매출의 68.79%, 2025년 매출의 64.76%를 차지했다. 2025년 매출은 수출 87.68억원, 내수 149.91억원으로 구성되었다. 원문은 검사 시스템이 자동차 완성차 및 주요 부품사의 양산라인에 다수 적용되었고, L사, R사, A사 등 글로벌 전기차 브랜드의 해외 거점에도 공급되었다고 밝히고 있다.",
+   "원문은 당사의 시장 점유율이나 순위를 밝히지 않는다. 당사 사업모델은 프로젝트 단위로 수행되는 일반적인 로봇 시스템 통합(SI) 사업과 구분된다고 설명한다. 당사는 표준화된 제어, 검사, 하드웨어 모듈을 프로젝트마다 재사용해 개발 기간과 원가를 줄이는 방식을 취하고 있다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2026 H1 (12th term) revenue",
+   "ko": "2026년 반기(제12기) 매출"
+  },
+  "items": [
+   {
+    "en": "High-precision inspection robot solution",
+    "ko": "고정밀 검사 로봇 솔루션",
+    "pct": 68.79
+   },
+   {
+    "en": "Logistics robot solution",
+    "ko": "물류 로봇 솔루션",
+    "pct": 15.34
+   },
+   {
+    "en": "Manufacturing robot solution",
+    "ko": "제조 로봇 솔루션",
+    "pct": 13.45
+   },
+   {
+    "en": "Technical support and consulting",
+    "ko": "기술지원 및 컨설팅",
+    "pct": 1.8
+   },
+   {
+    "en": "Food processing robot solution",
+    "ko": "식품 가공 로봇 솔루션",
+    "pct": 0.62
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Logistics robot solution: automated transfer, palletizing, depalletizing and sorting of irregular or heavy items, using 3D vision and RGB-D based algorithms, sold to logistics and factory users",
+   "ko": "물류 로봇 솔루션: 3D 비전과 RGB-D 기반 알고리즘을 활용해 비정형 또는 고중량 물품을 이송, 팔레타이징, 디팔레타이징, 분류하는 자동화 시스템"
+  },
+  {
+   "en": "Manufacturing robot solution: high-precision welding, assembly, fastening and machining of complex or heavy structures, with 3D path generation and positioner-linked control, applied in automotive parts, home appliances, electronics, secondary batteries, beauty and shipbuilding",
+   "ko": "제조 로봇 솔루션: 복잡한 형상이나 고중량 구조물을 대상으로 용접, 조립, 체결, 가공을 수행하는 고정밀 자동화 시스템으로, 자동차 부품, 가전, 전자, 이차전지, 뷰티, 조선 등에 적용된다"
+  },
+  {
+   "en": "Food processing robot solution: AI-based automation of irregular food processing, such as meat processing, boxing and palletizing, pouch transfer and kimchi precooling, for large domestic food companies; a raw produce peeling system is under development",
+   "ko": "식품 가공 로봇 솔루션: 딥러닝 기반 이미지 분석과 AI 제어로 비정형 식품 가공 공정을 자동화하는 시스템으로, 국내 주요 식품 기업을 대상으로 공급되며 원물 박피 자동화 시스템을 개발 중이다"
+  },
+  {
+   "en": "High-precision inspection robot solution: 3D vision and noise analysis based automated inspection of automotive seats, electronics and safety sensors, including seat operating noise, SBR and OCS sensor inspection, sold to automakers and parts makers",
+   "ko": "고정밀 검사 로봇 솔루션: 3D 비전과 소음 분석 기술로 자동차 시트 작동 소음, SBR 및 OCS 센서, 전장 부품 기능 등을 자동 검사하는 시스템으로, 완성차 및 부품사에 공급된다"
+  },
+  {
+   "en": "Technical support and consulting: on-site diagnosis, return on investment analysis, paid maintenance, and teaching and programming support for other makers' robot equipment",
+   "ko": "기술지원 및 컨설팅: 현장 진단, 투자 대비 효과 분석, 유상 유지보수, 타사 로봇 설비의 티칭 및 프로그래밍 지원 서비스"
+  }
+ ],
+ "customers": {
+  "en": "The filing does not name its largest customers, which appear only as A to E in its table. The five largest customers accounted for KRW 16.36bn of FY2025 revenue, or 68.86%, and KRW 8.39bn of 1H26 revenue, or 61.45%. Customer A alone accounted for KRW 7.76bn in FY2025. The customer count reached about 215 companies over the last five years, and the base has widened from automotive to food, beauty, logistics and shipbuilding. Sales run through direct sales by headquarters, a co-partner model with domestic and overseas robot firms, and an online sales platform aimed at small and mid-sized companies.",
+  "ko": "원문은 주요 매출처를 A사부터 E사까지 문자로만 표기하고 실명을 밝히지 않는다. 주요 5개사 매출은 2025년 163.61억원으로 전체 매출의 68.86%였고, 2026년 반기에는 83.92억원으로 61.45%였다. A사 매출은 2025년 77.60억원이었다. 고객사 수는 최근 5년간 약 215개사로 늘었으며, 고객군은 자동차 중심에서 식품, 뷰티, 물류, 조선 등으로 넓어졌다. 판매는 본사 직접 판매, 국내외 로봇 전문기업과의 공동 파트너 모델, 중소기업을 겨냥한 온라인 판매 플랫폼을 통해 이루어진다."
+ },
+ "competition": {
+  "en": "The filing does not state a market share or rank and does not name any competitor. It contrasts its modular platform model with general robot SI businesses, which it describes as project-based and customized for each customer. It also states that its inspection solutions have been applied on many automaker and parts maker mass production lines.",
+  "ko": "원문은 시장 점유율이나 순위를 밝히지 않고 경쟁사를 명시하지 않는다. 다만 모듈화 플랫폼 모델을 고객별 프로젝트 단위로 수행되는 일반 로봇 SI 사업과 구분하고 있으며, 고정밀 검사 솔루션이 완성차 및 부품사의 다수 양산라인에 적용되었다고 밝히고 있다."
+ },
+ "milestones": [
+  {
+   "year": "2015",
+   "en": "Founded. The company says it built its inspection robot business on accumulated technology and project experience from its early years.",
+   "ko": "설립되었다. 당사는 설립 이후 축적한 기술과 프로젝트 경험을 바탕으로 고정밀 검사 로봇 솔루션 사업을 기반으로 삼았다고 밝혔다."
+  },
+  {
+   "year": "2026",
+   "en": "Backlog at the filing date was 58 orders totaling KRW 17.47bn, of which inspection solutions accounted for 38 orders and KRW 11.09bn.",
+   "ko": "증권신고서 제출일 현재 수주잔고는 58건, 174.65억원이며, 이 중 검사솔루션이 38건, 110.87억원이다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The filing says the company intends to keep the high-precision inspection business as a stable earnings base while diversifying into logistics, food, secondary batteries, medical and healthcare, and shipbuilding.",
+   "ko": "원문에 따르면 당사는 고정밀 검사 솔루션을 안정적인 수익 기반으로 유지하면서 물류, 식품, 이차전지, 의료 및 헬스케어, 조선 등으로 사업을 다각화할 계획이다."
+  },
+  {
+   "en": "The filing says inspection know-how carries over to new vehicle models, overseas plant expansions and renewal projects, so that cost stability and delivery response are said to improve as orders accumulate.",
+   "ko": "원문은 검사 데이터, 제어 로직, 운영 경험이 신규 차종, 해외 공장, 리뉴얼 프로젝트에 재사용되어 수주가 쌓일수록 원가 안정화와 납기 대응력이 강화된다고 설명한다."
+  },
+  {
+   "en": "The filing reports that the customer count grew to about 215 companies over the last five years, with the customer base widening from automotive to food, beauty, logistics and shipbuilding.",
+   "ko": "원문은 최근 5년간 고객사 수가 약 215개사로 늘었고, 고객군이 자동차 중심에서 식품, 뷰티, 물류, 조선 등으로 확장되었다고 밝히고 있다."
+  },
+  {
+   "en": "The filing says order details are abbreviated because they are treated as trade secrets, and that the backlog at the filing date totaled KRW 17.47bn across 58 orders.",
+   "ko": "원문은 수주 상황이 영업기밀에 해당해 수주잔고를 약식으로 기재했다고 밝히며, 제출일 현재 58건, 174.65억원이라고 기재하고 있다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The filing says prices are quoted project by project based on scope, so unit prices vary between projects, and it notes that a time series of unit price changes is hard to compare.",
+   "ko": "원문에 따르면 가격은 고객별 공정 조건과 자동화 범위에 따라 프로젝트마다 개별 견적되어 단가 차이가 발생하며, 동일 제품 기준의 단가 변동 추이를 비교하기에는 한계가 있다."
+  },
+  {
+   "en": "Revenue is concentrated in a few customers. According to the filing's customer table, the five largest customers accounted for 68.86% of FY2025 revenue and 61.45% of 1H26 revenue.",
+   "ko": "원문 매출처 표에 따르면 주요 5개사 비중은 2025년 68.86%, 2026년 반기 61.45%로 매출이 소수 고객에 집중되어 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260825000476",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

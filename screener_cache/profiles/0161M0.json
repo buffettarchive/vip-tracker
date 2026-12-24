@@ -1,0 +1,122 @@
+{
+ "tagline": {
+  "en": "Generative AI voice service Typecast, sold as SaaS subscriptions and API to creators and enterprises",
+  "ko": "생성형 AI 음성 서비스 타입캐스트를 구독형 SaaS와 API로 크리에이터와 기업에 제공"
+ },
+ "overview": {
+  "en": [
+   "Neosapience develops its own generative AI foundation model and a text-to-speech service called Typecast. A user types a script into the Typecast editor, selects one of about 700 AI voice characters, and downloads an audio file for use in content such as YouTube videos, news, broadcasts, advertising, lectures and audiobooks. Users range from individual content creators to large companies, startups, public institutions and schools.",
+   "The company earns revenue in two main ways. Typecast Web/App is sold as a fixed monthly or annual subscription with plan tiers that depend on features and monthly download time. Typecast API is sold to businesses for system integration, with monthly billing, card-based charges for usage above plan credits, or custom contracts with annual committed volume and one- or three-year terms. The company sells directly without distributors or intermediary partners. Revenue was KRW 10.65bn in FY2025 and KRW 6.00bn in 1H26, and Typecast Web/App accounted for 90.4% of FY2025 revenue.",
+   "The company describes itself as a leading operator in the domestic AI voice generation market and says it has over 3 million registered users in 226 countries as of March 2026. It is extending its voice technology into conversational AI, AI agents, AI contact centers and physical AI voice interfaces, including the Neona Agents product that it began supplying in 2026."
+  ],
+  "ko": [
+   "네오사피엔스는 자체 개발한 생성형 인공지능 파운데이션 모델과 텍스트 음성변환 기술을 바탕으로 한 음성 생성 서비스 타입캐스트를 개발하고 운영한다. 이용자는 타입캐스트 에디터에 대본을 입력하고 700여 개 AI 음성 캐릭터 중 하나를 선택해 유튜브, 뉴스, 방송, 광고, 강의, 오디오북 등의 콘텐츠에 쓸 음성 파일을 내려받는다. 이용자는 개인 콘텐츠 크리에이터부터 대기업, 스타트업, 공공기관, 학교까지 다양하다.",
+   "수익은 두 가지 방식으로 발생한다. 타입캐스트 Web/App은 기능과 월간 음성 다운로드 허용 시간에 따라 나뉘는 월간 또는 연간 정액 구독으로 판매된다. 타입캐스트 API는 기업 고객의 시스템 연동용으로 판매되며, 매월 정기 결제하는 플랜, 플랜 크레딧을 넘는 사용분에 대한 카드 추가 결제, 연간 약정 호출량을 정한 1년 또는 3년 단위 맞춤 계약 방식이 있다. 판매는 유통 대리점이나 중개 파트너를 거치지 않는 직접 판매이다. 매출은 2025년 KRW 10.65bn, 2026년 상반기 KRW 6.00bn이었으며, 2025년 매출에서 타입캐스트 Web/App의 비중은 90.4%였다.",
+   "회사는 국내 AI 음성 생성 시장의 선도 사업자로서 안정적인 시장 지위를 구축하고 있다고 밝히고 있으며, 2026년 3월 기준 226개국에서 누적 300만 명 이상의 가입자를 확보했다고 밝혔다. 음성 기술을 대화형 AI, AI 에이전트, 지능형 컨택센터, 피지컬 AI 음성 인터페이스로 확장하고 있으며, 2026년 초부터 추진한 Neona Agents 제품을 포함한다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Typecast Web/App and related products",
+    "ko": "타입캐스트 Web/App 등",
+    "pct": 90.4
+   },
+   {
+    "en": "Typecast API",
+    "ko": "타입캐스트 API",
+    "pct": 9.6
+   },
+   {
+    "en": "Other projects",
+    "ko": "기타 프로젝트 등",
+    "pct": 0.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Typecast Web/App: browser and mobile platform where users write a script, choose an AI voice character and download generated audio for video or audio content, sold on monthly or annual subscription plans",
+   "ko": "타입캐스트 Web/App: 브라우저와 모바일 앱에서 대본을 입력해 AI 음성 캐릭터를 고르고 영상이나 오디오 콘텐츠에 쓸 음성 파일을 내려받는 플랫폼으로, 월간 또는 연간 구독으로 판매된다"
+  },
+  {
+   "en": "Typecast API: interface that lets businesses call voice generation from their own applications or legacy systems, billed monthly with usage charges or under custom annual or multi-year contracts",
+   "ko": "타입캐스트 API: 기업이 자체 애플리케이션이나 레거시 시스템에서 음성 생성 기능을 직접 호출하는 인터페이스로, 월간 정기 결제와 사용량 추가 과금 또는 연간이나 장기 맞춤 계약으로 판매된다"
+  },
+  {
+   "en": "Neona Agents: real-time conversational AI solution, in development and supply since early 2026, with a first supply contract with a domestic education company in May 2026",
+   "ko": "Neona Agents: 실시간 AI 대화가 가능한 대화형 AI 솔루션으로, 2026년 초부터 개발과 공급을 추진했으며 2026년 5월 국내 교육사와 최초 공급 계약을 체결했다"
+  }
+ ],
+ "customers": {
+  "en": "Individual users pay subscription fees, and payments are settled in bulk through electronic payment agencies (PG), so the domestic and overseas PG companies are counted as the top sales counterparties. B2B customers are mainly large platform and media entertainment companies, and the source names major B2B Enterprise API customers Customer A (29.3% of B2B Enterprise API revenue in both FY2025 and 1H26) and Customer B (13.4% in both periods). The company states that no single customer accounted for 20% or more of total revenue during the disclosure periods.",
+  "ko": "개별 구독료를 내는 불특정 다수의 개인 이용자와 API 연동 계약을 맺은 기업 고객으로 나뉜다. 개인 이용자의 결제는 전자결제대행사를 통해 일괄 정산되므로 국내외 PG사가 상위 매출처로 집계된다. 기업 고객은 주로 플랫폼 및 미디어 엔터테인먼트 대기업이며, B2B Enterprise API 주요 매출처로 고객 A가 2025년과 2026년 상반기 모두 B2B Enterprise API 매출의 29.3%, 고객 B가 13.4%를 차지했다. 회사는 공시 대상 기간 동안 전체 매출의 20% 이상을 차지하는 단일 매출처가 없다고 밝혔다."
+ },
+ "competition": {
+  "en": "The source does not state a market share or rank for the company and does not name any competitor. The company describes itself as a leading operator in the domestic AI voice generation market and says it has built a stable market position, without giving a stated basis for the claim.",
+  "ko": "자료에는 회사의 시장 점유율이나 순위가 기재되지 않았으며 경쟁사도 명시되지 않았다. 회사는 국내 AI 음성 생성 시장의 선도 사업자이며 안정적인 시장 지위를 구축하고 있다고 밝혔으나, 그 근거는 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2019",
+   "en": "Typecast was first launched in November 2019",
+   "ko": "2019년 11월 타입캐스트 서비스를 최초 출시했다"
+  },
+  {
+   "year": "2025",
+   "en": "In June 2025 the company won an official AI voice project from a global automaker to integrate its voice technology into the car infotainment system",
+   "ko": "2025년 6월 글로벌 완성차 브랜드의 공식 AI 보이스 생성 프로젝트를 수주해 완성차 인포테인먼트 시스템에 기술을 이식했다"
+  },
+  {
+   "year": "2026",
+   "en": "As of March 2026 the company reported over 3 million registered users in 226 countries",
+   "ko": "2026년 3월 기준 226개국에서 누적 300만 명 이상의 가입자를 확보했다고 밝혔다"
+  },
+  {
+   "year": "2026",
+   "en": "In May 2026 the company signed its first supply contract for Neona Agents with a domestic education company",
+   "ko": "2026년 5월 Neona Agents의 최초 공급 계약을 국내 교육사와 체결했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The company cites a customer case in which AI voice generation cut content production cost by 75% and shortened production time to one-third compared with using professional voice actors.",
+   "ko": "회사는 고객 사례를 들어 AI 음성 생성이 성우를 활용하는 경우 대비 콘텐츠 제작 비용을 75% 절감하고 제작 시간을 3분의 1로 줄였다고 밝혔다."
+  },
+  {
+   "en": "The company says it manages the ratio of customer lifetime value to customer acquisition cost (CLTV:CAC) at 10:1 or higher, which it compares with a global SaaS benchmark of 3:1.",
+   "ko": "회사는 신규 고객 유치 비용 대비 고객 생애 가치 비율(CLTV:CAC)을 10:1 이상으로 관리하고 있으며, 이를 글로벌 SaaS 시장 벤치마크 3:1과 비교하고 있다고 밝혔다."
+  },
+  {
+   "en": "The company states that its B2B API contracts are usage-based and do not form a fixed order backlog, so it tracks monthly recurring revenue (MRR) and annual recurring revenue (ARR) as its main performance indicators.",
+   "ko": "회사는 B2B API 계약이 사용량에 따라 과금되는 구조라 확정 수주잔고가 없으며, 이에 따라 월 반복 매출(MRR)과 연간 반복 매출(ARR)을 핵심 성과 지표로 관리한다고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue depends heavily on one product: Typecast Web/App accounted for 90.4% of FY2025 revenue.",
+   "ko": "매출이 한 제품에 크게 의존한다. 2025년 매출에서 타입캐스트 Web/App의 비중은 90.4%였다."
+  },
+  {
+   "en": "B2B API revenue is concentrated in a few customers: Customer A accounted for 29.3% and Customer B for 13.4% of B2B Enterprise API revenue in FY2025.",
+   "ko": "B2B API 매출이 소수 고객에 집중돼 있다. 2025년 B2B Enterprise API 매출에서 고객 A는 29.3%, 고객 B는 13.4%를 차지했다."
+  },
+  {
+   "en": "Sales are mostly domestic: domestic sales were KRW 10.03bn of KRW 10.65bn total revenue in FY2025, while export sales were KRW 0.62bn.",
+   "ko": "매출은 국내 비중이 높다. 2025년 전체 매출 KRW 10.65bn 중 국내 매출은 KRW 10.03bn, 수출은 KRW 0.62bn이었다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260907000079",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

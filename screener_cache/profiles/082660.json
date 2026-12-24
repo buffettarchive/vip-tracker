@@ -1,0 +1,66 @@
+{
+ "tagline": {
+  "en": "Cosmetics contract maker producing makeup and personal care products on OEM, ODM and OCM terms",
+  "ko": "고객사 요구에 맞춰 화장품을 OEM, ODM, OCM 방식으로 생산하는 화장품 제조업체"
+ },
+ "overview": {
+  "en": [
+   "Cosnine manufactures and distributes cosmetics and runs related businesses. It produces the full range of cosmetic products for customer companies on OEM, ODM and OCM terms, depending on what each customer needs. Under its OCM model, it also provides creative product development, design development and marketing consulting. The source says three research labs covering products, design and marketing were set up to support this work.",
+   "Revenue comes from cosmetics sales, delivered directly to each customer. The 25th term (제25기) revenue was KRW 5.677bn, all from the cosmetics division, and the source states these figures are on a consolidated basis. Production is order-based. Cosnine signs general supply contracts with customers, then receives specific orders in sequence according to delivery schedules, usually with 10 to 60 days' lead time. Customers pay in cash within 30 to 60 days. For 3Q of the 25th term, cosmetics sales were KRW 718mn in exports and KRW 4,117mn domestically, per the source.",
+   "The source describes an ERP system called CEP, built for cosmetics manufacturing, that links order, production and shipment data. Customers can follow manufacturing progress in real time through WEP and APP notifications. The source says competition in domestic and overseas cosmetics markets is intensifying and trends change quickly. It does not give Cosnine's market share or industry rank."
+  ],
+  "ko": [
+   "코스나인은 화장품 제조업과 유통판매업 및 관련 부대사업을 운영한다. 고객사의 필요에 따라 화장품 전 제품군을 OEM, ODM, OCM 방식으로 생산한다. OCM 사업에서는 창의적인 제품 개발과 디자인 개발, 마케팅 컨설팅까지 함께 제공한다. 원문에 따르면 이를 위해 제품, 디자인, 마케팅 3개 연구소를 설립했다.",
+   "매출은 화장품 판매에서 발생하며 각 고객사에 직접 납품하는 방식이다. 제25기 매출액은 5,677백만원이며 전액 화장품사업부에서 발생했다. 원문은 이 수치가 연결 방식으로 작성되었다고 밝혔다. 생산은 주문생산 방식이다. 고객사와 개괄적인 물품공급계약을 체결한 뒤 납품 일정에 따라 발주를 받으며, 발주는 통상 10~60일 내외의 형식으로 이루어진다. 결제는 30일에서 60일 이내 현금결제이다. 제25기 3분기 화장품 매출은 수출 718백만원, 내수 4,117백만원이었다.",
+   "원문은 화장품 제조에 특화된 ERP 시스템 CEP를 도입해 주문, 생산, 출고 정보를 통합 관리한다고 설명했다. 고객은 WEP과 APP 알림을 통해 제조 과정을 실시간으로 확인할 수 있다. 원문은 국내외 화장품 시장의 경쟁이 심화되고 트렌드 변화가 빠르다고 설명했으나 시장점유율이나 업계 순위는 제시하지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "25th term (제25기) revenue, consolidated",
+   "ko": "제25기 매출액"
+  },
+  "items": [
+   {
+    "en": "Cosmetics division (basic and color makeup products, hand sanitizers and similar items)",
+    "ko": "화장품사업부(기초 및 색조 메이크업 제품, 손소독제 등)",
+    "pct": 100
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Basic and color makeup cosmetics made to customer specifications on OEM, ODM or OCM terms, supplied by individual component units",
+   "ko": "고객사 사양에 맞춰 OEM, ODM 또는 OCM 방식으로 생산하는 기초 및 색조 메이크업 화장품, 개별 구성품 단위로 공급"
+  },
+  {
+   "en": "Hand sanitizers and similar items, as listed under the cosmetics division",
+   "ko": "화장품사업부에 포함된 손소독제 등 기타 제품"
+  },
+  {
+   "en": "OCM services covering product development, design development and marketing consulting",
+   "ko": "제품 개발, 디자인 개발, 마케팅 컨설팅을 포함한 OCM 서비스"
+  }
+ ],
+ "customers": {
+  "en": "Customer companies with direct delivery and cash payment within 30 to 60 days. Top customers for 3Q of the 25th term (consolidated basis, KRW thousand): Domi International Co., Ltd 343,546 (25.67%); BioMedical Research Laboratories, LLC 210,027 (15.69%); (주)험블럼블 182,121 (13.61%); BTNF Co., Ltd 128,717 (9.62%); Tiens Europe Region GmbH & Co.KG 105,271 (7.86%).",
+  "ko": "직접 납품 방식이며 결제는 30일에서 60일 이내 현금결제이다. 제25기 3분기 주요 매출처(원문은 연결 방식으로 작성되었다고 밝힘, 단위 천원)는 주식회사 도미인터내셔널 343,546(25.67%), BioMedical Research Laboratories, LLC 210,027(15.69%), (주)험블럼블 182,121(13.61%), 주식회사 비티엔프 128,717(9.62%), Tiens Europe Region GmbH & Co.KG 105,271(7.86%)이다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source says competition in domestic and overseas cosmetics markets is intensifying and consumer trends change quickly, which requires continued R&D and production responsiveness.",
+   "ko": "원문은 국내외 화장품 시장의 경쟁이 심화되고 소비자 트렌드가 빠르게 변한다고 설명했으며, 이에 따라 지속적인 연구개발과 생산 대응 능력이 요구된다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260324000091",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,148 @@
+{
+ "tagline": {
+  "en": "Enterprise generative AI platform GenOS, with AI agent consulting and services for B2B clients",
+  "ko": "기업용 생성형 AI 플랫폼 GenOS를 공급하며 B2B 고객에게 AI 에이전트 컨설팅과 서비스를 제공하는 기업"
+ },
+ "overview": {
+  "en": [
+   "The company was founded in November 2017 and develops and supplies GenOS, an integrated enterprise generative AI platform covering the adoption, operation and expansion of AI in business and institutional customers. Alongside the platform, it designs, builds and runs customer-specific AI agents on top of GenOS, and it also sells the GPU servers and related hardware that these systems need. The company also offers AI training and consulting. Its main target sectors are finance, public institutions and power generation, with manufacturing and bio named as areas it is expanding into.",
+   "Revenue comes from four streams: GenOS and application licence sales (product revenue), AI consulting, system operation and maintenance (service revenue), resale of GPU and hardware equipment bought from outside vendors (merchandise revenue), and education and other add-on services (other revenue). In FY2025, service revenue was 68.8% of total revenue, product revenue 23.7%, and merchandise revenue 7.4%. The company's strategy is to start with an initial platform sale and then sell follow-on AI agent development and paid maintenance to the same customer. Contract values differ by customer because of user counts, GPU scale, custom integration and multi-year licence terms, so the company states that its products cannot be priced on a single standard scale.",
+   "The company describes the enterprise generative AI platform market as a specialist market with strict technical and security requirements, distinct from consumer chatbots. It states that it holds multiple first commercial references by industry in closed network (air-gapped) environments, which it presents as a core strength. The company's own filing does not give its market share or rank, and it does not name any competitors."
+  ],
+  "ko": [
+   "회사는 2017년 11월에 설립되었으며, 기업 및 기관 고객을 대상으로 생성형 AI의 도입, 운영, 확장에 필요한 통합 플랫폼인 GenOS를 자체 개발하여 공급하고 있다. 회사는 GenOS 위에서 고객사의 산업 및 업무 환경에 맞는 AI 에이전트를 컨설팅, 설계, 구현, 운영하며, 이에 필요한 GPU 서버 등 하드웨어도 함께 공급하고 있다. AI 교육 및 컨설팅 서비스도 제공하고 있다. 주요 고객 산업은 금융, 공공, 발전이며, 제조와 바이오로 영역을 넓히고 있다고 밝혔다.",
+   "매출은 GenOS 및 응용 솔루션 라이선스 판매에 따른 제품매출, AI 컨설팅과 시스템 운영 및 유지보수에 따른 용역매출, 외부에서 매입한 GPU 등 하드웨어 장비 판매에 따른 상품매출, 교육 및 부가 서비스에 따른 기타매출로 구성된다. 2025년 매출에서 용역매출은 68.8%, 제품매출은 23.7%, 상품매출은 7.4%를 차지했다. 회사는 초기 플랫폼 공급을 진입점으로 삼아 후속 AI 에이전트 개발 사업과 유상 유지보수로 이어가는 전략을 추진하고 있다. 사용자 수, GPU 규모, 기존 시스템 연동 개발, 다년 영구라이선스 등 고객별 요구에 따라 계약금액이 달라 표준 가격 체계를 운영하기 어렵다고 밝혔다.",
+   "회사는 기업용 생성형 AI 솔루션 시장을 기술 이해도와 보안 요건 검증이 엄격한 전문 시장으로 설명하고 있다. 금융, 공공기관 등의 폐쇄망 환경에서 다수의 산업별 최초 상용화 레퍼런스를 보유하고 있다고 밝혔으며, 이를 핵심 강점으로 제시하고 있다. 다만 신고서에는 회사의 시장점유율이나 순위가 제시되어 있지 않으며, 경쟁사 역시 언급되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (9th fiscal year)",
+   "ko": "2025년 매출 (제9기)"
+  },
+  "items": [
+   {
+    "en": "Service revenue: AI consulting, system operation and maintenance",
+    "ko": "용역매출: AI 컨설팅, 시스템 운영 및 유지보수",
+    "pct": 68.8
+   },
+   {
+    "en": "Product revenue: GenOS and application licence sales",
+    "ko": "제품매출: GenOS 및 응용 솔루션 라이선스 판매",
+    "pct": 23.7
+   },
+   {
+    "en": "Merchandise revenue: GPU and hardware equipment resale",
+    "ko": "상품매출: GPU 및 하드웨어 장비 판매",
+    "pct": 7.4
+   },
+   {
+    "en": "Other revenue: AI education, consulting and add-on services",
+    "ko": "기타매출: AI 교육 및 컨설팅, 부가 서비스",
+    "pct": 0.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "GenOS: integrated enterprise generative AI platform covering LLMOps, AI search (RAG) and service builder for the full lifecycle of AI systems",
+   "ko": "GenOS: LLMOps, AI 검색(RAG), 서비스 빌더를 하나의 플랫폼에서 제공하는 기업용 생성형 AI 통합 플랫폼"
+  },
+  {
+   "en": "GenOS 2.0: upgraded version launched in June 2026, adding the GenBuilder app builder and linking to the GenPortal agent portal, the OneAgent execution agent and the GenD data platform",
+   "ko": "GenOS 2.0: 2026년 6월 출시된 상위 버전으로, 앱 빌더 GenBuilder를 추가하고 에이전트 포털 GenPortal, 실행 에이전트 OneAgent, 데이터 플랫폼 GenD와 연계된다"
+  },
+  {
+   "en": "OneAgent: Actionable AI agent that operates existing ERP, groupware and CRM systems through computer use and browser use",
+   "ko": "OneAgent: Computer Use 및 Browser Use 기술로 ERP, 그룹웨어, CRM 등 기존 시스템을 직접 조작하는 행동형 AI 에이전트"
+  },
+  {
+   "en": "GenD: AI-native data platform for data management and analysis, supplied under a separate licence from GenOS",
+   "ko": "GenD: 생성형 AI 환경에 맞춘 데이터 관리 및 분석 솔루션으로, GenOS와 별도 라이선스로 공급된다"
+  },
+  {
+   "en": "GenA: consumer-facing (B2C) AI agent portal combining chatbot, research, translation and image generation tools",
+   "ko": "GenA: 챗봇, 리서치, 번역, 이미지 생성 등을 하나의 화면에서 제공하는 일반 소비자 대상 AI 에이전트 포털"
+  },
+  {
+   "en": "GenP HealthCare and Physical AI Ops: Physical AI products under development, the former targeting assistive robots for elderly and nursing care and the latter a platform to monitor robots, IoT and edge devices",
+   "ko": "GenP HealthCare 및 Physical AI Ops: 개발 중인 Physical AI 제품으로, 전자는 요양 및 실버 케어용 자율 보조 로봇, 후자는 로봇과 IoT, 엣지 디바이스를 통합 관제하는 운영 플랫폼을 목표로 한다"
+  }
+ ],
+ "customers": {
+  "en": "Customers are mainly enterprises and public institutions, with finance, public and power generation as core sectors. Customers are not named in the filing (A to H). In FY2025 the largest customers were A (17.4% of revenue) and D (16.0%), and in 3Q 2026 the largest was B (18.2%). Overseas revenue was nil in 3Q 2026, KRW 0.19bn in FY2025 and KRW 0.06bn in FY2024.",
+  "ko": "주요 고객은 기업 및 공공기관이며, 금융, 공공, 발전을 핵심 산업으로 삼고 있다. 신고서에는 고객사가 A사부터 H사까지 익명으로 표시되어 있다. 2025년에는 A사가 매출의 17.4%, D사가 16.0%를 차지했으며, 2026년 3분기에는 B사가 18.20%로 가장 컸다. 수출 매출은 2026년 3분기 없었고, 2025년 1억 9천만원, 2024년 6천 2백만원이었다."
+ },
+ "competition": {
+  "en": "The company states that it holds multiple first commercial references by industry in closed network environments, which it presents as a core strength. The filing does not give a market share or rank, and it does not name any competitors.",
+  "ko": "회사는 폐쇄망 환경에서 다수의 산업별 최초 상용화 레퍼런스를 보유하고 있다고 밝히며, 이를 핵심 강점으로 제시하고 있다. 신고서에는 시장점유율이나 순위, 경쟁사가 제시되어 있지 않다."
+ },
+ "milestones": [
+  {
+   "year": "2017",
+   "en": "Company founded in November 2017",
+   "ko": "2017년 11월 회사 설립"
+  },
+  {
+   "year": "2023",
+   "en": "Revenue of KRW 3.4bn recorded for the 7th fiscal year, all from service revenue",
+   "ko": "제7기 매출 34.1억원 기록, 전액 용역매출"
+  },
+  {
+   "year": "2024",
+   "en": "Product revenue from GenOS recorded at KRW 1.8bn, with total revenue of KRW 8.6bn",
+   "ko": "GenOS 제품매출 17.7억원 기록, 총매출 86.3억원"
+  },
+  {
+   "year": "2025",
+   "en": "Total revenue of KRW 11.7bn for FY2025",
+   "ko": "2025년 총매출 117.4억원"
+  },
+  {
+   "year": "2026",
+   "en": "GenOS 2.0 launched in June 2026, and a new Indonesian subsidiary was set up to supply vision AI solutions for manufacturing processes",
+   "ko": "2026년 6월 GenOS 2.0 출시, 제조 공정 Vision AI 솔루션 공급을 위한 인도네시아 현지 법인 신규 설립"
+  }
+ ],
+ "points": [
+  {
+   "en": "The company expects that tighter AI regulation, including Korea's AI Basic Act, will work in its favour over the medium to long term because it offers a specialist platform with security, reliability and operational control.",
+   "ko": "회사는 AI 기본법 등 규제 강화가 보안, 신뢰성, 운영 통제력을 갖춘 전문 플랫폼 사업자인 회사에 중장기적인 경쟁 우위로 작용할 것으로 전망한다고 밝혔다."
+  },
+  {
+   "en": "As of the filing date, the order backlog was KRW 15.3bn, of which KRW 10.3bn related to service contracts, out of total orders of KRW 39.1bn.",
+   "ko": "증권신고서 제출일 현재 수주잔고는 153.2억원이며, 이 중 용역매출 관련 잔고는 103.0억원이다. 수주총액은 391.2억원이다."
+  },
+  {
+   "en": "The company states that it uses a direct sales model, with its business development group running proof of concept and benchmark tests together with the AI Core team during pre-sales.",
+   "ko": "회사는 직접 영업 방식으로 판매하며, 프리세일즈 단계에서 사업개발그룹이 AI Core 조직과 함께 PoC와 BMT 등 기술 검증을 수행한다고 밝혔다."
+  },
+  {
+   "en": "The company states that it is expanding into a Physical AI business through GenP products, which are still under development and have not yet contributed revenue.",
+   "ko": "회사는 GenP 제품군을 통해 Physical AI 사업으로 확장하고 있으며, 해당 제품은 현재 개발 중이라고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue is concentrated in a few large customers, with A and D accounting for 17.4% and 16.0% of FY2025 revenue.",
+   "ko": "매출이 소수 대형 고객에 집중되어 있으며, 2025년 매출에서 A사와 D사가 각각 17.4%와 16.0%를 차지했다."
+  },
+  {
+   "en": "Contract values vary by customer and project, so standard pricing is hard to apply and product prices cannot be compared across projects.",
+   "ko": "계약금액이 고객과 프로젝트별로 달라 표준 가격 체계를 적용하기 어렵고, 제품별 가격 추이를 일률적으로 비교하기 어렵다."
+  },
+  {
+   "en": "Demand for project work fluctuates, which the company addresses through outsourced partner arrangements.",
+   "ko": "프로젝트 수요가 변동하며, 회사는 외주 협력 체계를 통해 이에 대응하고 있다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20261113001531",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

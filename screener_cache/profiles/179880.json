@@ -1,0 +1,141 @@
+{
+ "tagline": {
+  "en": "Supplies THC and XPS environment control systems for semiconductor photolithography tools",
+  "ko": "반도체 포토 공정 장비용 THC, XPS 환경 제어 장비를 제조하고 유지보수하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "MELCON designs, manufactures, installs and maintains environment control equipment for the photolithography process in semiconductor fabs. Its main product is THC, which controls temperature, humidity, trace gases and particles inside the Track (Spinner, Coater/Developer) equipment. The other main product is XPS, which purifies dry clean air supplied to the Scanner optics. Both products are connected in-line to large core tools made by TEL and ASML.",
+   "The company works on a B2B basis. It proposes products to customers against their order specifications, then handles design, parts sourcing, fabrication, quality control, evaluation and installation. Maintenance, PM and BM services, refurbishment and parts replacement follow after installation. The filing states that service and other revenue forms a recurring revenue base, since equipment remains in use for years after the warranty period. In 1H26, the service revenue line accounted for 21.22% of total revenue. The filing states that the company has supplied about 2,100 units to IDM customers since its founding.",
+   "The filing says THC replaced equipment from Shinwa Controls, a Japanese maker, with domestic equipment. XPS was registered as a Qualified Supplier of ASML in October 2025, which the filing describes as the first such registration for a domestic company. Customers are mainly IDM semiconductor manufacturers in Korea, China and the United States, and sales are made through direct sales and through domestic equipment makers."
+  ],
+  "ko": [
+   "멜콘은 반도체 생산 공장의 포토 공정용 환경 제어 장비를 설계, 제조하고 설치, 유지보수하는 기업이다. 주력 제품인 THC는 Track(Spinner, Coater/Developer) 장비 내부의 온도, 습도, 미량가스, 파티클을 제어한다. 다른 주력 제품인 XPS는 Scanner 광학 모듈에 공급되는 건조 청정 공기를 정제한다. 두 제품은 TEL 및 ASML의 주요 핵심 장비와 인라인으로 연결되어 운용된다.",
+   "회사는 B2B 방식으로 사업을 영위한다. 고객의 주문 사양에 맞춰 제품을 제안해 수주한 뒤, 설계, 부품 수급, 제작, 품질관리, 평가, 설치 과정을 거쳐 납품한다. 설치 이후에는 PM, BM 등 유지보수와 리퍼비시, 부품 교체 서비스가 이어진다. 보증기간이 끝난 장비에 대해서도 유지보수 계약과 유상 부품 공급, 개조 서비스가 이어져 반복 매출 기반을 형성한다고 기재되어 있다. 2026년 상반기 기준 용역매출은 전체 매출의 21.22%이다. 창업 이후 IDM 고객사에 약 2,100여 대의 장비를 공급했다고 기재되어 있다.",
+   "THC는 일본 신와컨트롤스(Shinwa Controls) 장비를 국산 장비로 대체한 제품이라고 기재되어 있다. XPS는 2025년 10월 ASML의 Qualified Supplier로 등록되었으며, 국내 기업 최초의 등록이라고 기재되어 있다. 고객은 주로 국내, 중국, 미국의 IDM 반도체 기업이며, 직접 판매와 국내 장비업체를 통한 간접 판매를 병행한다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue (K-IFRS consolidated, share of total revenue)",
+   "ko": "2026년 상반기 매출 (K-IFRS 연결 기준, 매출 총계 대비 비율)"
+  },
+  "items": [
+   {
+    "en": "THC-EUV",
+    "ko": "THC-EUV",
+    "pct": 18.41
+   },
+   {
+    "en": "THC-ArF",
+    "ko": "THC-ArF",
+    "pct": 13.57
+   },
+   {
+    "en": "THC-KrF",
+    "ko": "THC-KrF",
+    "pct": 16.71
+   },
+   {
+    "en": "THC other",
+    "ko": "THC 기타",
+    "pct": 11.33
+   },
+   {
+    "en": "XPS",
+    "ko": "XPS",
+    "pct": 16.92
+   },
+   {
+    "en": "Service revenue (maintenance, refurbish, PM/BM, parts)",
+    "ko": "용역매출 (유지보수, 리퍼비시, PM/BM, 부품)",
+    "pct": 21.22
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 1.85
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "THC (Temperature Humidity Control system): controls temperature, humidity, trace gases such as NH3 and acids, and particles in the Track (Coater/Developer) of photo process equipment, so that the wafer pattern transfers accurately. The filing names STHC, R-Series, M-Series, V-Series and TS-Series sub-lines.",
+   "ko": "THC (초정밀 온습도 제어 장비): 포토 공정 장비의 Track(Coater/Developer)에서 온도, 습도, NH3 및 산성가스 등 미량가스, 파티클을 제어하여 웨이퍼 패턴이 정확히 전사되도록 한다. 기재된 세부 라인은 STHC, R-Series, M-Series, V-Series, TS-Series이다."
+  },
+  {
+   "en": "XPS (Extreme Purifier System): supplies ultra-high purity dry clean air to the Scanner optics module in DUV and EUV exposure tools. The filing describes a molecular sieve based purification platform that removes organics, ammonia, acid gases and moisture.",
+   "ko": "XPS (초정밀 정제제어시스템): DUV 및 EUV 노광 장비인 Scanner 광학 모듈에 초고순도 건조 청정 공기를 공급한다. 기재에 따르면 분자체 기반 선택 흡착 방식으로 유기물, 암모니아, 산성가스, 수분을 제거한다."
+  },
+  {
+   "en": "Service and other: maintenance of THC and XPS, refurbishment of used equipment to customer specifications, PM and BM services, and replacement of filters and parts.",
+   "ko": "용역 및 기타: THC 및 XPS 유지보수, 중고 장비의 고객 사양별 리퍼비시, PM 및 BM 서비스, 필터 및 부품 교체이다."
+  }
+ ],
+ "customers": {
+  "en": "Customers are mainly IDM (integrated device manufacturer) semiconductor makers. The filing names domestic customers only as A and B, with fabs in Pyeongtaek and Cheongju mentioned. Overseas direct orders come from the A company sites in Xi'an and Wuxi, China, and the Austin and Taylor sites in the USA. Some overseas sales go through domestic equipment makers. The filing states that the company supplies advanced-node tools to IDM customers.",
+  "ko": "고객은 주로 IDM(종합반도체 기업)이다. 국내 고객은 A사와 B사로 표기되어 있으며, 기재에는 A사 평택 Fab, B사 청주 Fab이 언급된다. 해외 직접 발주는 A사의 중국 시안 및 우시 사이트와 미국 오스틴 및 테일러 사이트에서 받는다. 일부 해외 판매는 국내 장비업체를 통해 간접적으로 이루어진다. 회사는 IDM 고객에게 선단 공정 장비를 납품한다고 기재되어 있다."
+ },
+ "competition": {
+  "en": "The filing does not give a market share or rank for THC or XPS. It states that THC replaced equipment from the Japanese maker Shinwa Controls with domestic equipment. It also states that in the Spinner market, Tokyo Electron (TEL) holds a share above 90% and is effectively dominant. The company says it competes on maintenance capability against rivals, without naming them. The XPS Qualified Supplier status with ASML is stated as the first for a domestic company.",
+  "ko": "기재에는 THC, XPS의 시장점유율이나 순위가 제시되어 있지 않다. THC가 일본 신와컨트롤스(Shinwa Controls) 장비를 국산 장비로 대체했다고 기재되어 있다. 또한 Spinner 시장은 일본 도쿄일렉트론(TEL)이 시장점유율 90% 이상으로 사실상 독점한다고 기재되어 있다. 회사는 경쟁사 대비 유지보수 역량을 바탕으로 고객 요구에 대응한다고 밝혔으며, 경쟁사 명칭은 기재되지 않았다. ASML Qualified Supplier 등록은 국내 기업 최초라고 기재되어 있다."
+ },
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "Began developing XPS alongside THC and delivering it to semiconductor customers, extending the business beyond THC.",
+   "ko": "THC 외에 XPS 개발을 시작하여 반도체 고객사에 납품하며 사업 영역을 확장했다."
+  },
+  {
+   "year": "2025",
+   "en": "In October, XPS was registered as a Qualified Supplier of ASML, described in the filing as the first domestic company to achieve this.",
+   "ko": "10월 XPS가 포토(노광) 공정 장비사 ASML의 Qualified Supplier로 등록되었으며, 국내 기업 최초라고 기재되어 있다."
+  },
+  {
+   "year": "2025",
+   "en": "In the second half, set up a U.S. subsidiary, Melcon US Corporation, with staff responsible for marketing and customer service in the Americas.",
+   "ko": "2025년 하반기부터 미주법인 Melcon US Corporation에서 마케팅과 CS를 담당하는 인력을 구성했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The filing reports a backlog as of the filing date of KRW 27.9bn for THC and XPS products, covering 159 units with delivery between January 2026 and August 2027.",
+   "ko": "증권신고서 제출일 기준 THC 및 XPS 등의 수주잔고는 278억 9천만원이며, 수량 159대로 납기는 2026년 1월부터 2027년 8월까지이다."
+  },
+  {
+   "en": "The filing expects additional overseas equipment orders, based on its record of supplying advanced-node equipment to global IDM customers.",
+   "ko": "기재에 따르면 회사는 글로벌 IDM 고객사에 선단 공정 장비를 납품한 실적을 바탕으로 해외 기업의 추가 장비 수주를 기대하고 있다."
+  },
+  {
+   "en": "For domestic repeat orders, the filing says customers ask for annual price cuts, and the company plans to defend margins by marketing options such as automatic flow control valves and gas detectors.",
+   "ko": "기재에 따르면 국내 IDM 고객은 반복 발주 시 매년 할인을 요구하며, 회사는 자동 유량제어 밸브, Gas Detector 등 옵션 마케팅을 강화해 수익 감소를 방어하고 있다."
+  },
+  {
+   "en": "The filing lists domestic strategies as additional investment orders from domestic customers, EUV orders, promotion of replacing older THC units, and commercialization of THC options.",
+   "ko": "기재된 국내 전략은 국내 고객사의 추가 투자 수주, EUV 수주 확보, 구형 THC 설비의 신규 설비 교체 판촉, THC 옵션 상용화이다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Equipment downtime is a major risk. The filing states that a stop in THC or XPS operation directly leads to wafer production losses and large economic losses for the customer.",
+   "ko": "장비 가동 중단은 중대한 위험요소이다. 기재에 따르면 THC 또는 XPS의 가동 중단은 고객사의 웨이퍼 생산 차질과 막대한 경제적 손실로 직결된다."
+  },
+  {
+   "en": "Domestic repeat orders carry annual price reduction pressure. The filing says domestic IDM customers demand discounts on repeat orders of the same equipment every year.",
+   "ko": "국내 반복 발주에는 매년 단가 인하 압력이 따른다. 기재에 따르면 국내 IDM 고객은 동일 장비의 반복 발주 시 매년 할인을 요구한다."
+  },
+  {
+   "en": "Demand depends on semiconductor manufacturers' capital expenditure trends. The filing states that the equipment business plans its activities in line with the CAPEX trends of downstream chipmakers.",
+   "ko": "수요는 반도체 제조사의 설비투자 동향에 좌우된다. 기재에 따르면 반도체 장비 산업은 전방산업인 반도체 제조사의 CAPEX 동향에 맞춰 사업을 유동적으로 수립한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260909000381",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

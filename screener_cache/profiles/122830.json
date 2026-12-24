@@ -1,0 +1,59 @@
+{
+ "tagline": {
+  "en": "Non-contact communication terminals for military, prisons, hospitals and schools",
+  "ko": "군부대, 교정시설, 병원, 학교 대상 비대면 통신 단말기 및 서비스 제공"
+ },
+ "overview": {
+  "en": [
+   "ONE4U, founded in 1998, provides integrated non-contact service systems that use devices installed at restricted sites so that people can communicate with family and friends remotely. The company describes its technology as combining AI face recognition, speech-to-text, large language models, real-time monitoring and WebRTC, and says it is moving toward becoming a specialist in AI non-contact services.",
+   "Revenue comes mainly from selling and operating these terminal-based services for the Ministry of Justice, the Ministry of National Defense, hospitals and schools. System contracts are awarded through competitive bidding with customers, and pricing depends on the system form, equipment and sales method. The company also reports communication fee revenue and other revenue, and it works with 8 regional outsourced partners that handle installation and maintenance.",
+   "Revenue was KRW 9.049bn in FY2025, KRW 10.034bn in FY2024 and KRW 10.126bn in FY2023. The report does not give the company's market share or rank, so its position in the market cannot be assessed from the source."
+  ],
+  "ko": [
+   "원포유는 1998년 설립되어 시설 내 설치된 디바이스를 활용해 가족 및 지인과 비대면으로 소통할 수 있는 통합 비대면 서비스 시스템을 제공하는 기업이다. 회사는 AI 얼굴인증, STT, LLM, 실시간 상황모니터링, WebRTC 기술을 결합한 AI 비대면 서비스 전문기업으로 거듭나고 있다고 밝혔다.",
+   "수익은 법무부, 국방부, 병원, 학교를 대상으로 한 단말기 기반 비대면 서비스의 판매와 운용에서 발생한다. 시스템 계약은 고객과의 경쟁입찰로 결정되며, 가격은 시스템 형태, 투입 장비, 판매 방식에 따라 정해진다. 통신료 매출과 기타 매출도 별도로 집계되며, 전국 8개 위탁 협력업체가 설치부터 유지보수까지 담당한다.",
+   "매출은 2025년 9,049백만원, 2024년 10,034백만원, 2023년 10,126백만원이다. 보고서에는 회사의 시장점유율이나 순위가 제시되어 있지 않아 시장 내 위치는 원문만으로 평가하기 어렵다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Ministry of Justice services: terminals for inmates and detained foreigners to call and video chat with family and friends, linked to the correction information system, with identity checks, call limits and automatic recording",
+   "ko": "법무부 서비스: 수용자 및 보호외국인이 가족, 친구와 통화하거나 화상으로 소통하는 단말기 서비스로, 교정정보시스템과 연동되며 신분 확인, 통화 제한, 자동녹음 기능을 갖춘다"
+  },
+  {
+   "en": "Greenbi (Ministry of National Defense service): terminals installed across army, navy, air force and marine units for video calls, text messages and photo or video sharing with family",
+   "ko": "그린비(국방부 서비스): 육군, 해군, 공군, 해병대 전 부대에 설치되는 단말기로, 가족과의 화상통화, 문자메시지, 사진 및 동영상 전송 기능을 제공한다"
+  },
+  {
+   "en": "Hospital non-contact service: call terminals in closed wards of psychiatric hospitals and care facilities",
+   "ko": "병원 비대면 서비스: 정신병원 폐쇄병동 및 요양시설에 설치되는 통화 단말기 서비스이다"
+  },
+  {
+   "en": "School non-contact service: call terminals at high schools operating dormitories and at boarding academies",
+   "ko": "학교 비대면 서비스: 기숙사를 운영하는 고등학교 및 기숙형 학원에 설치되는 통화 단말기 서비스이다"
+  }
+ ],
+ "customers": {
+  "en": "The main customers are the Ministry of National Defense (military units), the Ministry of Justice (inmates and protected foreigners), hospitals and schools. Contracts are made with individual military units and detention facilities, so the report does not disclose revenue by customer.",
+  "ko": "주요 매출처는 군부대로 대표되는 국방부, 수용자 및 보호외국인과 관련된 법무부, 병원, 학교이다. 계약 단위가 개별 군부대와 개별 구치소 등으로 나뉘어 있어 고객별 매출 금액은 공시되지 않았다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1998",
+   "en": "Founded. The company says it has built technology and service operation capability over the 28 years since its founding.",
+   "ko": "설립되었다. 회사는 설립 이후 28년간 기술력과 서비스 운용능력을 쌓아왔다고 밝혔다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000710",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

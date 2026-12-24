@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC with no operations, formed to merge with an unlisted company",
+  "ko": "운영 사업이 없이 비상장 기업과의 합병을 목적으로 하는 코스닥 상장 SPAC"
+ },
+ "overview": {
+  "en": [
+   "Shinyoung HappyTomorrow No.10 Special Purpose Acquisition Company was established on 2 November 2023. Under the Financial Investment Services and Capital Markets Act, it listed its shares on the KOSDAQ market. The company states that its sole business purpose is to merge with another company and that it runs no other business.",
+   "The company has no products and no revenue. It deposited 100% of the public offering amount with KB Kookmin Bank. Part of the KRW 1.85bn invested by the pre-IPO shareholders is to be used for merger-related costs. In a merger, the target's shareholders would exchange their shares for the company's common shares.",
+   "As of this report, no specific merger target or merger schedule had been fixed. The company plans to target a wide range of sound small and mid-sized unlisted companies. Its articles name priority industries including manufacturing, utilities, waste and environmental services, construction, transport, publishing, broadcasting and information services, and facility management and business support services. The company also selected ten future growth fields that it considers to have the highest growth potential."
+  ],
+  "ko": [
+   "신영해피투모로우제10호기업인수목적은 2023년 11월 2일 설립되었다. 자본시장과 금융투자업에 관한 법률에 따라 코스닥시장에 주권을 상장했으며, 다른 회사와 합병하는 것을 유일한 사업목적으로 밝히고 있다. 그 외 별도의 사업은 영위하지 않는다.",
+   "제품과 매출은 없다. 공모금액 100%는 국민은행에 예치되어 있으며, 최초 공모 전 주주들이 납입한 18.50억원 중 일부를 합병 관련 비용으로 사용할 예정이다. 합병 시 대상 법인의 주주는 보유 주식을 당사 보통주와 교환하게 된다.",
+   "보고서 기준으로 구체적인 합병 대상과 일정은 확정되지 않았다. 당사는 우량 중소 비상장기업을 폭넓게 검토할 계획이다. 정관상 중점 산업군은 제조업, 전기 가스 증기 및 수도사업, 하수 폐기물 처리 및 환경복원업, 건설업, 운수업, 출판 영상 방송통신 및 정보서비스업, 사업시설관리 및 사업지원 서비스업이다. 또한 미래성장동력 19대 분야 가운데 성장 가능성이 가장 높을 것으로 예상되는 10개 분야를 선정했다고 밝혔다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Established on 2 November 2023. The company must complete a merger registration within 36 months from the payment date of the IPO funds.",
+   "ko": "2023년 11월 2일 설립되었다. 최초 모집 주금 납입일로부터 36개월 이내에 합병등기를 완료해야 한다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the company does not complete a merger registration within 36 months from the IPO fund payment date, its articles require dissolution and the return of deposited funds to investors.",
+   "ko": "최초 모집 주금 납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 정관에 따라 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "No merger target or detailed merger schedule had been fixed as of this report, so the outcome of the merger is not yet determined.",
+   "ko": "보고서 작성 시점까지 합병 대상과 상세 일정이 확정되지 않아 합병 결과는 아직 정해지지 않았다."
+  },
+  {
+   "en": "The company estimates total operating and merger costs of KRW 556mn over three years, to be paid from the IPO funds. The company states that these estimates may change.",
+   "ko": "향후 3년간 운영비용과 합병비용을 합계 556백만원으로 예상하며, 이는 공모 전 주주 납입자금에서 지출될 예정이다. 당사는 해당 금액이 변경될 수 있다고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "Pre-IPO shareholders (sponsors) agreed under the shareholders agreement not to exercise voting rights at the merger shareholder meeting, or to delegate them to the Korea Securities Depository, so that their votes do not affect the outcome, and not to exercise appraisal rights. If the company dissolves, residual assets are distributed first to public offering shares up to their issue price, then to pre-IPO shares, then pro rata to all issued shares, according to the same agreement. Fractional shares arising from a merger are first acquired by the company and paid to the holders in cash.",
+  "ko": "최초 모집 전 발행주식 보유자인 발기인들은 주주등간 계약서에 따라 합병 승인 안건에 대해 의결권을 행사하지 않거나 예탁결제원에 위임하여, 그 의결 내용에 영향을 미치지 않도록 찬반 비율에 따라 의결권을 행사하기로 하였다. 또한 합병 반대에 따른 주식매수청구권을 행사하지 않기로 하였다. 해산 시 잔여재산은 공모주식 발행가액까지 공모주식 보유 주주에게 우선 분배하고, 이후 공모전 발행주식에 분배하며, 나머지는 모든 발행주식 비율에 따라 분배하기로 하였다. 합병 시 발생하는 단주는 우선 당사가 취득하고, 합병신주 추가 상장일 초일 종가를 기준으로 현금으로 지급할 예정이다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260310002778",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

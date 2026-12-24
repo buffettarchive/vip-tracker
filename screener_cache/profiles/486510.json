@@ -1,0 +1,113 @@
+{
+ "tagline": {
+  "en": "Fabless designer of LED driver ICs and LED modules for displays and vehicles",
+  "ko": "디스플레이와 차량용 LED 구동 IC와 LED 모듈을 설계하는 팩리스 시스템반도체 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Global Technologies is a fabless system semiconductor company focused on display driver ICs and next-generation LED light source chips. It was founded in October 2019 as a spin-off by CEO Kim Minsun, who previously worked on display and semiconductor projects at Samsung Electronics from 1987 to 2009. Its core technology combines low-power LED driver IC design with ultra-small packaging, module and micro process technology, and its main target markets are displays, automotive electronics, communications and Micro LED.",
+   "The company designs ICs in-house and outsources wafer foundry and packaging. It also designs its own modules and integrates systems, then supplies customer-specific LED systems. Its products are sold as system-level units rather than bare ICs, and it often works with customers from market analysis through design, prototyping, customer qualification and mass production. The source describes this project-based model as supporting long-term relationships and repeat orders. Products are sold under four groups: Mini and RGB LED driver ICs for LCD backlights, transparent LED displays, Micro LED ICs and modules, and automotive system semiconductors.",
+   "According to the source, revenue is currently centered on the Mini and RGB LED driver IC (LDI) group, which is already applied at several global display makers. The source states that transparent LED displays, Micro LED ICs and modules, and automotive system semiconductors are growth businesses expected to generate meaningful sales from 2026. In the industry structure described by the source, the company operates in the midstream segment, covering IC design through package and module integration, between downstream TV, monitor, automotive and commercial display makers and upstream foundry, packaging, test and materials suppliers. The company holds ISO9001 and ISO14001 quality management systems."
+  ],
+  "ko": [
+   "글로벌테크놀로지는 디스플레이 구동 반도체와 차세대 LED 광원 응용 반도체를 핵심 사업으로 하는 팩리스 시스템반도체 기업이다. 2019년 10월 김민선 대표이사가 분사하여 설립하였으며, 김 대표는 1987년부터 2009년까지 삼성전자에서 디스플레이 및 반도체 관련 프로젝트를 수행하였다. 저전력 LED 드라이버 IC 설계 기술과 초소형 패키징, 모듈, 마이크로 공정 기술을 결합하며, 디스플레이, 차량 전장, 통신 및 Micro LED를 주요 타깃 시장으로 한다.",
+   "자체적으로 IC를 설계하고 웨이퍼 생산과 패키징은 외주로 수행한다. 자체 모듈 설계와 시스템 통합을 거쳐 고객 맞춤형 LED 시스템을 공급한다. 단순 IC 판매가 아니라 패키지와 모듈 구조를 함께 고려한 시스템 단위 제품을 공급하며, 시장 분석부터 설계, 시제품 제작, 고객 인증, 양산 전환까지 고객과 공동으로 수행한다. 원문은 이러한 프로젝트형 모델이 장기 거래 관계와 반복 수주를 가능하게 한다고 설명하였다. 제품은 LCD 백라이트용 Mini 및 RGB LED 구동 IC, 투명 LED 디스플레이, Micro LED IC 및 모듈, 차량용 시스템 반도체의 4개 제품군으로 구분된다.",
+   "원문에 따르면 현재 매출은 Mini 및 RGB LED 구동 IC(LDI) 제품군을 중심으로 형성되어 있으며, 이 제품군은 이미 다수의 글로벌 디스플레이 업체에 적용되어 있다. 원문은 투명 LED 디스플레이, Micro LED IC 및 모듈, 차량용 시스템 반도체를 2026년 이후 본격적인 매출이 예상되는 성장 사업으로 구분하였다. 원문이 제시한 업종 산업구조에서 중간산업 영역에 속하며, 하류의 TV, 모니터, 자동차, 상업용 디스플레이 업체와 상류의 파운드리, 패키징, 테스트, 소재 영역 사이에서 IC 설계부터 패키지 및 모듈 통합까지 수행한다. ISO9001 및 ISO14001 기반 품질경영시스템을 운영한다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "LCD backlight Mini and RGB LED driver ICs (LDI), including 4-CH AMIC, 6-CH AQIC and 12-CH XDIC, used in LCD TV and monitor backlights, with 24-CH CQIC and XCIC dimming control ICs",
+   "ko": "LCD 백라이트용 Mini 및 RGB LED 구동 IC(LDI)로 4채널 AMIC, 6채널 AQIC, 12채널 XDIC을 포함하며, 주로 LCD TV와 모니터의 백라이트 및 구동 보드에 탑재된다. 24채널 CQIC와 XCIC 등 디밍 제어 IC도 함께 공급한다"
+  },
+  {
+   "en": "Transparent LED displays for signage, including solar-integrated ERD displays, with 4mm and 8mm pixel pitch products in mass production according to the source",
+   "ko": "사이니지용 투명 LED 디스플레이로 태양광 일체형 ERD 제품을 포함한다. 원문에 따르면 4mm 및 8mm 피치 제품은 양산이 개시되었다"
+  },
+  {
+   "en": "Micro LED driver ICs and modules, including the CED (CMOS Emitting Device) structure, targeted at large TVs, vehicle displays and commercial displays",
+   "ko": "CED(CMOS Emitting Device) 구조를 포함한 Micro LED 구동 IC 및 모듈로, 초대형 TV, 차량 디스플레이, 상업용 디스플레이를 주요 타깃으로 한다"
+  },
+  {
+   "en": "Automotive system semiconductors, including the SAL (Smart Ambient Light) LED package for vehicle interior lighting and the CAN FD transceiver IC for in-vehicle communication",
+   "ko": "차량 실내 조명용 SAL LED 패키지와 차량 내 통신용 CAN FD 트랜시버 IC를 포함하는 차량용 시스템 반도체이다"
+  }
+ ],
+ "customers": {
+  "en": "The source names customers only by anonymized labels: consumer customers A and B, IT customers A and B, automotive customer A and its Tier-1 supplier A, and consumer customer A's Tier-1 suppliers B, C, D and E. The source states that the company supplies LED driver ICs and LED systems to global customers, including consumer customer A, over many years. It also says NDA agreements and joint development are under way with BOE, ESWIN and Eong of China and with automotive customer A's Tier-1 supplier A.",
+  "ko": "원문은 고객사를 다음과 같이 익명 명칭으로만 제시하였다. 컨슈머 고객사 A와 B, IT 고객사 A와 B, 자동차 고객사 A와 그 1차사 A, 그리고 컨슈머 고객사의 1차사 B, C, D, E 등이다. 원문에 따르면 컨슈머 고객사 A를 포함한 글로벌 고객사에 LED 구동 IC와 LED 시스템을 다년간 공급하였다. 중국 BOE, ESWIN, Eong 및 자동차 고객사 A의 1차사 A와는 NDA 체결 및 공동개발을 진행 중이다"
+ },
+ "competition": {
+  "en": "The source does not disclose the company's market share or rank. For automotive CAN transceiver ICs, the source states that the market is led by global automotive semiconductor companies. No competitor is named in the source.",
+  "ko": "원문은 회사의 시장점유율이나 순위를 제시하지 않았다. 차량용 CAN 트랜시버 IC 시장은 글로벌 전장 반도체 기업이 주도하고 있다고 원문은 설명하였다. 원문에는 경쟁사 명칭이 제시되지 않았다"
+ },
+ "milestones": [
+  {
+   "year": "2013",
+   "en": "Kim Minsun founded Solution Korea Company, a distributor and solution provider of semiconductor and circuit products, supplying display and set makers",
+   "ko": "김민선 대표가 반도체 및 회로 제품 유통과 솔루션 사업을 하는 솔루션코리아컴퍼니를 설립하여 디스플레이 및 세트 업체에 반도체 제품을 공급하였다"
+  },
+  {
+   "year": "2019",
+   "en": "Spun off and founded the company in October to develop Mini LED driver ICs in-house",
+   "ko": "2019년 10월 Mini LED 구동 IC의 기술 내재화를 목표로 분사하여 설립되었다"
+  },
+  {
+   "year": "2020",
+   "en": "Developed the low-power 4-channel Mini LED driver IC (AMIC8030QR), which entered mass supply from 2021",
+   "ko": "저전력 4채널 Mini LED 구동 IC(AMIC8030QR)를 개발하였고, 2021년부터 양산 공급이 시작되었다"
+  },
+  {
+   "year": "2024",
+   "en": "Completed development of 6-channel and 24-channel dimming control ICs and began mass supply to a Tier-1 supplier of consumer customer A. Started commercialization of transparent RGB LED signage displays and began joint development of an automotive LED package in December",
+   "ko": "6채널 및 24채널 디밍 제어 IC의 개발을 완료하고 컨슈머 고객사 A 협력사의 1차사 B에 양산 공급을 시작하였다. 투명 디스플레이 사업화를 개시하였고, 12월에는 자동차 LED 패키지의 공동개발에 착수하였다"
+  },
+  {
+   "year": "2025",
+   "en": "Began mass supply of Mini and RGB LED driver ICs (XDIC and XCIC) from November, completed IBEE certification and conformance testing for the CAN FD transceiver IC, and signed Micro LED development contracts",
+   "ko": "11월부터 Mini 및 RGB LED 구동 IC(XDIC, XCIC) 양산 공급을 진행하였다. CAN FD 트랜시버 IC의 IBEE 인증과 적합성 시험을 완료하였고, Micro LED 구동 IC와 모듈 개발 계약을 체결하였다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source states that Mini and RGB LED driver IC revenue is stable because the products are already applied at several global display makers.",
+   "ko": "원문은 Mini 및 RGB LED 구동 IC 매출이 여러 글로벌 디스플레이 업체에 이미 적용되어 안정적이라고 설명하였다"
+  },
+  {
+   "en": "The source expects mass production of the automotive SAL product to begin in the fourth quarter of 2026.",
+   "ko": "원문은 자동차용 SAL 제품의 본격적인 양산이 2026년 4분기부터 시작될 것으로 예상하였다"
+  },
+  {
+   "en": "The source targets development completion of the automotive LED package in the first half of 2026 and mass supply in the second half of 2026.",
+   "ko": "원문은 자동차용 LED 패키지의 개발을 2026년 상반기에 완료하고 2026년 하반기에 양산 공급하는 것을 목표로 한다고 밝혔다"
+  },
+  {
+   "en": "The source states that Micro LED businesses are targeted for mass production in 2026 and 2028, pursued in stages as medium to long-term growth drivers.",
+   "ko": "원문은 Micro LED 사업을 중장기 성장 동력으로 보고 2026년과 2028년 양산을 목표로 단계적으로 추진한다고 밝혔다"
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source states that LCD TV and monitor demand, which the LDI products serve, is concentrated in the fourth quarter, so sales are seasonal.",
+   "ko": "원문에 따르면 LDI 제품이 공급되는 LCD TV와 모니터 수요는 4분기에 집중되어 매출에 계절성이 있다"
+  },
+  {
+   "en": "The source identifies yield, alignment and reliability issues as the largest barriers to Micro LED commercialization.",
+   "ko": "원문은 수율, 정렬, 신뢰성 문제를 Micro LED 상용화의 가장 큰 장벽으로 지적하였다"
+  },
+  {
+   "en": "The source states that transparent LED, Micro LED and automotive products are expected to contribute sales from 2026, while some items such as the CAN FD SIC are still under joint development, so their timing depends on development progress.",
+   "ko": "원문은 투명 LED, Micro LED, 차량용 제품이 2026년 이후 매출에 기여할 것으로 예상하였으나, CAN FD SIC 등 일부 제품은 아직 공동개발 중이어서 시점이 개발 진행에 달려 있다고 설명하였다"
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260908000396",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

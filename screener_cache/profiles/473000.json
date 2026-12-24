@@ -1,0 +1,49 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC that will merge with a target company and has no operating business",
+  "ko": "코스닥 상장 후 합병 대상 법인과 합병하는 것을 목적으로 하는 스팩(SPAC)이다"
+ },
+ "overview": {
+  "en": [
+   "The company is a special purpose acquisition company (SPAC). Under the Capital Markets Act, it plans to list its common shares on KOSDAQ and then merge with another company, called the target. Its only business purpose is this merger, and it runs no other business.",
+   "The company has no products or sales of its own. Investor funds are to be held in deposit or trust, and the merger value or total assets of the target must be at least 80% of the deposited amount. At merger, shareholders of the target would receive common shares of the company at a ratio set by the legal merger value and exchange ratio. The source does not describe a revenue or earnings model for the company itself.",
+   "The sponsor is SK Securities, which the source describes as specialising in finding and supporting small and mid-sized companies, with a dedicated team for this work. The other promoters run investment advisory businesses and are said to have a network across all domestic industries. As of the report, no target has been selected and no merger schedule has been fixed."
+  ],
+  "ko": [
+   "이 회사는 자본시장법에 따라 주권을 코스닥시장에 상장한 뒤 다른 법인과 합병하는 것을 유일한 사업 목적으로 하는 기업인수목적회사(스팩)이다. 합병 전까지 별도의 영업활동은 하지 않는다.",
+   "이 회사는 자체 제품이나 매출이 없다. 투자자 자금은 예치 또는 신탁되며, 합병 대상 법인의 합병가액 또는 총자산이 예치 금액의 100분의 80 이상이어야 한다. 합병 시 대상 법인 주주의 주식은 법률에 정한 합병가액과 합병비율에 따라 이 회사의 보통주와 교환될 예정이다. 원자료에는 이 회사 자체의 수익 구조에 대한 설명이 없다.",
+   "스폰서는 SK증권이며, 중소 및 중견기업의 발굴과 지원에 특화된 전문 조직과 인력을 보유하고 있다고 밝혔다. 스폰서를 제외한 다른 발기인은 투자자문업을 영위하며 국내 모든 산업 분야에 대한 네트워크를 보유하고 있다고 밝혔다. 보고서 작성 시점에 합병 대상 회사는 정해지지 않았으며 합병 일정도 확정되지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger registration is not completed within 36 months from the payment date of the initial share offering, the company must dissolve and pay deposited funds to investors. Failure to list within 90 days of that payment date is also a dissolution event under the articles.",
+   "ko": "최초 주권 모집의 주금 납입일로부터 36개월 이내에 합병 등기를 완료하지 못하면 회사를 해산하고 예치 자금 등을 투자자에게 지급해야 한다. 납입일로부터 90일 이내에 상장되지 않는 경우도 정관상 해산 사유이다."
+  },
+  {
+   "en": "If no request for preliminary listing review for the merger is filed at least six months before the end of the term, or no formal merger resolution filing is made (for mergers with listed companies), the shares are designated as administrative issues. If the reason is not resolved within one month of that designation, the shares are delisted.",
+   "ko": "존속기한 만료 6개월 전까지 합병을 위한 상장 예비심사를 청구하지 않거나 합병 결의에 따른 공식 신고가 없으면(상장법인과의 합병에 한함) 관리종목으로 지정된다. 지정 후 1개월 이내에 사유가 해소되지 않으면 상장폐지된다."
+  },
+  {
+   "en": "The company is not currently considering any target and has not begun investigation or negotiation to select one, so the merger timetable has not been fixed.",
+   "ko": "이 회사는 현재 합병 대상 회사를 고려하거나 선정을 위한 조사와 협의를 진행하고 있지 않아 합병 일정이 확정되지 않은 상태이다."
+  }
+ ],
+ "governance": {
+  "en": "The source does not name the largest shareholder or describe any family control or holding structure. It states that the sponsor's shares are subject to a lock-up period of 6 months, which would be extended to 1 year as one of the conditions for the flexible merger valuation method. Under the articles, residual assets after dissolution go first to holders of the public offering shares, up to the offering price.",
+  "ko": "원자료는 최대주주나 지배구조, 보유 구조를 명시하지 않는다. 스폰서 보유주식의 보호예수기간은 현재 6개월이며, 합병가액 자율 산정 방식의 요건 중 하나로 1년으로 확대된다고 밝혔다. 정관에 따르면 해산 후 잔여재산은 공모주식 발행가액에 도달할 때까지 공모주식 보유 주주에게 우선 배분된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260312001239",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

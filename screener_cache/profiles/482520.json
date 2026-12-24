@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "SPAC that will list on KOSDAQ and then merge with an unlisted Korean company",
+  "ko": "코스닥 상장 후 비상장법인과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사"
+ },
+ "overview": {
+  "en": [
+   "Kyobo 16 Special Purpose Acquisition Company was incorporated on 15 April 2024. Under Article 373 of the Capital Markets Act, its only business purpose is to list its shares on the KOSDAQ market and then merge with another company. The annual report states that it runs no other business, so it has no operating products or sales of its own.",
+   "The source does not describe any revenue or earnings model. Investor funds are deposited or held in trust, and under the articles they must be returned to investors if the company dissolves. After a merger, the target company's shareholders receive the company's common shares in exchange for their shares at the merger ratio, with fractional shares paid in cash.",
+   "As of the report, no specific merger target or schedule had been fixed, and the company stated that it would make the merger decision after a target is determined. The articles list 13 priority industry groups, including renewable energy, biopharmaceuticals and medical devices, 2차 batteries are not on that list, and the list includes software and services, games and mobile, and new materials. The company intends to screen sound small and mid-sized unlisted companies widely. The source does not state any market share or competitive ranking for the company."
+  ],
+  "ko": [
+   "교보16호스팩은 2024년 4월 15일에 설립되었다. 자본시장법 제373조에 따라 회사의 주권을 코스닥시장에 상장한 후 다른 회사와 합병하는 것이 유일한 사업목적이며, 그 외 별도의 사업을 영위하지 않는다. 따라서 자체 제품이나 매출 활동은 보고서에 없다.",
+   "보고서에는 수익 창출 구조에 관한 설명이 없다. 투자자 자금은 예치 또는 신탁되어 있으며, 정관에 따라 회사가 해산하는 경우 투자자에게 반환해야 한다. 합병이 이루어지면 합병대상회사의 주주는 합병비율에 따라 회사의 보통주를 받게 되며, 단주는 현금으로 지급할 예정이다.",
+   "보고서 작성 시점에 구체적인 합병대상과 일정은 확정되지 않았으며, 합병대상법인이 정해지는 시점에 상세 일정을 공고할 예정이다. 정관은 신재생에너지, 바이오제약 및 의료기기, 소프트웨어 및 서비스, 게임 및 모바일, 신소재 등 13개 중점 산업군을 예시하고 있다. 회사는 우량 중소 비상장기업을 광범위하게 탐색할 계획이다. 보고서에는 회사의 시장점유율이나 경쟁 순위에 관한 내용이 없다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Incorporated on 15 April 2024. No specific merger target or schedule had been fixed as of the report.",
+   "ko": "2024년 4월 15일 설립되었다. 보고서 작성 시점까지 구체적인 합병대상과 합병 일정은 확정되지 않았다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the shares are not listed on KOSDAQ within 90 days of the IPO payment date, the company must dissolve and return deposited funds to investors.",
+   "ko": "최초 주권모집의 주금납입일로부터 90일 이내에 회사 주권이 코스닥시장에 상장되지 않으면 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "If the merger registration is not completed within 36 months of the IPO payment date, the company must dissolve and return deposited funds to investors.",
+   "ko": "최초 주권모집의 주금납입일로부터 36개월 이내에 합병대상법인과의 합병등기를 완료하지 못하면 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "If the shares are delisted under the listing rules before the merger registration is completed, the company must dissolve and return deposited funds to investors.",
+   "ko": "합병등기를 완료하기 전에 회사 주권이 증권상장규정에 따라 상장폐지되면 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  }
+ ],
+ "governance": {
+  "en": "The annual report describes a shareholder agreement among the founding shareholders. Under it, the founding shareholders waive their right to residual distribution from deposited funds on shares issued before the IPO, including shares converted from convertible bonds issued before the IPO. Under the articles, public shareholders receive residual distribution first, up to the issue price of their shares. Convertible bond underwriters must convert before any dissolution distribution to receive it as shareholders.",
+  "ko": "보고서에 따르면 발기주주 간 주주간계약서에 따라 발기주주는 최초 주권모집 이전에 발행된 주식과 그 전환주식, 최초 주권모집 이전에 발행된 전환사채에 대해 예치자금 등으로부터 잔여재산 분배를 받을 권리를 포기한다. 정관에 따르면 공모주식은 발행가액에 도달할 때까지 잔여재산 분배에서 우선한다. 전환사채 인수인은 해산에 따른 잔여재산 분배 전에 반드시 전환 청구를 해야 주주로서 분배를 받을 수 있다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260304001040",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

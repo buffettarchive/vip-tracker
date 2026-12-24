@@ -1,0 +1,95 @@
+{
+ "tagline": {
+  "en": "Maker of Bare Board Testers that electrically inspect finished PCBs",
+  "ko": "완성된 PCB의 전기적 특성을 검사하는 BBT 장비 제조사이다"
+ },
+ "overview": {
+  "en": [
+   "NPX makes Bare Board Testers (BBT), equipment that checks finished printed circuit boards (PCBs) for electrical defects such as short circuits. According to the source, BBT is a required post-process tool because PCB makers must test every finished board 100 percent after manufacturing is complete. The source says NPX offers BBT equipment for all three PCB categories: HDI, FPC and package substrate.",
+   "NPX sells its equipment to PCB manufacturers in a B2B model. Its main product is BBT, which accounted for 85.06 percent of FY2025 revenue. Screw fastening machines, a smaller product line, accounted for 0.58 percent. FY2025 total revenue was KRW 3.648bn, of which exports were KRW 2.491bn and domestic sales were KRW 1.157bn. FY2024 total revenue was KRW 8.293bn. The source also lists KRW 0.524bn of domestic sales under a new business category without a stated breakdown.",
+   "The source describes NPX as the only domestic BBT maker. It entered the BBT market in 2003, where Japanese companies had dominated, and competes with them in Korea, China, Taiwan and Vietnam. The source states that NPX developed a FCBGA substrate BBT in June 2023, becoming the second company in the world to do so after Japan's READ. In September 2024, NPX developed the HP-10Q, which the source describes as the world's first hybrid BBT able to test both FCBGA and package products."
+  ],
+  "ko": [
+   "NPX는 완성된 인쇄회로기판(PCB)의 회로 단락 등 전기적 특성을 검사하는 BBT(Bare Board Tester) 장비를 제조한다. 사업보고서에 따르면 BBT는 PCB 제조가 끝난 뒤 100% 전량 검사를 해야 하는 후공정의 필수 장비이다. NPX는 HDI, FPC, Package Substrate 등 PCB 3대 분류에 대응하는 BBT 장비 라인업을 모두 갖추고 있다고 밝혔다.",
+   "NPX는 PCB 제조사를 대상으로 장비를 판매하는 B2B 방식으로 사업을 영위한다. 주력 제품인 BBT는 2025년 매출의 85.06%를 차지했으며, 스크류 자동체결기는 0.58%였다. 2025년 전체 매출은 3,648백만원으로 수출 2,491백만원, 내수 1,157백만원으로 구성되었다. 2024년 전체 매출은 8,293백만원이었다. 신사업 부문의 국내 매출 524백만원도 기재되었으나 비중은 제시되지 않았다.",
+   "사업보고서는 NPX를 국내 유일의 BBT 장비 제조사로 기술하고 있다. 일본이 독점하던 BBT 시장에 2003년 진입하여 한국, 중국, 대만, 베트남에서 일본 기업과 경쟁하고 있다. 2023년 6월 FCBGA Substrate용 BBT 장비를 개발하여 일본 READ사에 이어 세계 두 번째로 개발에 성공했다고 밝혔다. 2024년 9월에는 FCBGA와 Package를 모두 생산할 수 있는 HP-10Q를 개발했으며, 이를 세계 최초의 Hybrid Package용 BBT라고 설명했다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "BBT for HDI, FPC and package substrate PCBs, used to inspect finished boards for electrical defects such as short circuits",
+   "ko": "HDI, FPC, 패키지 기판 PCB용 BBT 장비로 완성된 기판의 단락 등 전기적 결함을 검사하는 데 쓰인다"
+  },
+  {
+   "en": "FCBGA substrate BBT, developed in June 2023 for high-complexity, high value-added FCBGA substrate production",
+   "ko": "2023년 6월 개발된 FCBGA 기판용 BBT 장비로 제조 난이도가 높고 고부가가치인 FCBGA 기판 생산에 쓰인다"
+  },
+  {
+   "en": "HP-10Q hybrid package BBT, which the source says can handle both FCBGA and package production",
+   "ko": "HP-10Q Hybrid Package용 BBT 장비로 사업보고서에 따르면 FCBGA와 Package를 모두 생산할 수 있다"
+  },
+  {
+   "en": "Screw fastening machine for automated screw tightening, product launch 2001",
+   "ko": "자동으로 나사를 체결하는 스크류 자동체결기로 2001년에 생산 및 판매를 시작했다"
+  }
+ ],
+ "customers": {
+  "en": "Customers are PCB manufacturers, and the source describes the business as typical B2B. The source states that BBT demand follows large orders from the downstream industry. It also says BBT runs 24 hours a day in PCB production and that customers often request inspection during trial production of new PCB products. No individual customer is named in the source. The order backlog as of March 20, 2026 was 23 units worth KRW 5.3bn, with deliveries due in May and July 2026.",
+  "ko": "고객은 PCB 제조사이며, 사업보고서는 사업을 전형적인 B2B 거래로 설명한다. BBT 수요는 전방산업의 대규모 발주에 따라 움직인다고 밝혔다. BBT 공정은 PCB 생산에서 24시간 가동되며, 신제품 시생산 단계에서도 검사가 함께 요구된다고 기재되었다. 개별 고객사는 명시되지 않았다. 2026년 3월 20일 기준 수주잔고는 23대, 53억원이며 납기는 2026년 5월과 7월이다."
+ },
+ "competition": {
+  "en": "The source gives no market share figure. It describes NPX as the only domestic BBT maker and says it competes with Japanese companies in Korea, China, Taiwan and Vietnam. Japan's READ is named as the first developer of FCBGA substrate BBT, and the source says the HP-10Q gives NPX a foothold in the package BBT market led by Japanese companies.",
+  "ko": "사업보고서에는 시장점유율 수치가 없다. NPX를 국내 유일의 BBT 장비 제조사로 기술하고 있으며, 한국, 중국, 대만, 베트남에서 일본 기업과 경쟁한다고 밝혔다. 일본의 READ사가 FCBGA 기판용 BBT를 세계 최초로 개발한 기업으로 명시되었다. HP-10Q로 일본이 주도하는 Package용 BBT 시장에서 경쟁할 수 있는 교두보를 확보했다고 기재되었다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Started production and sales of the BBT (semiconductor substrate electrical tester), per the product table",
+   "ko": "반도체기판 전기검사기 BBT의 생산 및 판매를 개시했다"
+  },
+  {
+   "year": "2001",
+   "en": "Started production and sales of the screw fastening machine",
+   "ko": "스크류 자동체결기의 생산 및 판매를 개시했다"
+  },
+  {
+   "year": "2003",
+   "en": "Entered the BBT market, which Japanese companies had dominated",
+   "ko": "일본이 독점하던 BBT 장비 시장에 진입했다"
+  },
+  {
+   "year": "2023",
+   "en": "In June, developed the FCBGA substrate BBT, the second in the world after Japan's READ",
+   "ko": "6월 FCBGA Substrate용 BBT 장비를 개발하여 일본 READ사에 이어 세계 두 번째로 개발에 성공했다"
+  },
+  {
+   "year": "2024",
+   "en": "In September, developed the HP-10Q hybrid package BBT, described in the source as the world's first",
+   "ko": "9월 FCBGA와 Package를 모두 생산할 수 있는 HP-10Q를 개발했으며, 세계 최초라고 설명했다"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source says BBT sales are closely affected by large orders from the downstream front-end industry, so demand can shift with those orders.",
+   "ko": "사업보고서에 따르면 BBT 사업은 전방산업의 대규모 발주 실적에 따라 밀접한 영향을 받는다."
+  },
+  {
+   "en": "The source states that maintaining close cooperation with PCB customers is critical in this B2B business.",
+   "ko": "사업보고서는 B2B 거래 특성상 PCB 고객사와의 긴밀한 협력관계 유지가 무엇보다 중요하다고 밝혔다."
+  },
+  {
+   "en": "The source says NPX must keep developing its technology to meet customer expectations and differentiate itself from Japanese competitors.",
+   "ko": "사업보고서는 고객 기대 수준을 충족하고 일본 기업과 차별화하기 위해 지속적인 기술 개발이 필요하다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320001395",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

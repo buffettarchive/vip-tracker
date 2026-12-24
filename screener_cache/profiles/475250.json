@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC whose sole purpose is to merge with an unlisted company",
+  "ko": "코스닥에 상장한 뒤 비상장 기업과 합병하는 것을 유일한 목적으로 하는 SPAC이다"
+ },
+ "overview": {
+  "en": [
+   "The company is a special purpose acquisition company (SPAC) under the Financial Investment Services and Capital Markets Act. Its only business purpose is to list its shares on the KOSDAQ and then merge with another company. The report says it runs no other business. The company was established on 5 January 2024.",
+   "The IPO raised KRW 7.0bn, which the company describes as support for the KOSDAQ listing of unlisted companies. The full KRW 7.0bn was deposited or placed in trust. Founding shareholders invested KRW 1.4bn, made up of KRW 0.2bn in shares and KRW 1.2bn in convertible bonds, and this amount is available as working capital. The report estimates total operating costs over three years at about KRW 0.655bn, including executive pay, offering costs, outside advisory fees and other expenses.",
+   "As of the report, no specific merger target or merger schedule had been set. The company plans to focus on unlisted companies with a pre-merger market capitalization of roughly KRW 40bn to KRW 150bn or net income of roughly KRW 2bn to KRW 10bn, as well as companies listed through the technology special listing route. The articles do not restrict the target to a specific industry, but list priority industry groups such as manufacturing, construction, and professional, scientific and technical services. The report does not state any market share or market rank for the company."
+  ],
+  "ko": [
+   "당사는 자본시장과 금융투자업에 관한 법률에 따른 기업인수목적회사(SPAC)이다. 코스닥시장에 주권을 상장한 후 다른 회사와 합병하는 것을 유일한 사업목적으로 하며, 그 외 별도의 사업은 영위하지 않는다고 보고서는 밝히고 있다. 당사는 2024년 01월 05일에 설립되었다.",
+   "당사는 공모를 통해 70억원을 모집하였으며, 이를 비상장 기업의 코스닥 상장 지원을 위한 자금으로 설명하고 있다. 공모자금 70억원 전액을 예치 또는 신탁하였다. 발기주주는 14억원을 투자하였으며, 이는 주식 2억원과 전환사채 12억원으로 구성된다. 이 금액은 운용가능자금으로 확보되어 있다. 보고서는 임원급여, 발행제비용, 합병 시 외부 자문료 및 기타 운영경비를 포함한 3년간 운영비용을 약 6억 5,500만원으로 예상하고 있다.",
+   "보고서 제출일 현재 구체적인 합병대상과 합병일정은 확정되지 않았다. 당사는 합병 전 시가총액 기준 약 400억원~1,500억원 또는 당기순이익 기준 약 20억원~100억원 규모의 기업과 기술특례상장 기업을 중점 합병대상으로 검토할 계획이다. 정관상 합병대상 업종은 특정되어 있지 않으나, 제조업, 건설업, 전문과학기술 서비스업 등이 중점 산업군으로 규정되어 있다. 보고서는 당사의 시장점유율이나 시장 내 순위를 제시하지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Incorporated on 5 January 2024.",
+   "ko": "2024년 01월 05일에 설립되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "No specific merger target or merger schedule had been determined as of the report, so the company has not yet identified a business to combine with.",
+   "ko": "보고서 제출일 현재 구체적인 합병대상과 합병일정이 확정되지 않아 합병할 기업이 아직 특정되지 않았다."
+  },
+  {
+   "en": "If the merger registration is not completed within 36 months of the share payment date for the IPO, the company must dissolve, and deposited funds are returned to shareholders under the articles.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 당사는 해산하며, 정관에 따라 예치자금 등을 반환한다."
+  },
+  {
+   "en": "The company must be listed on the KOSDAQ within 90 days of the IPO share payment date, and it dissolves if its shares are delisted before the merger is completed.",
+   "ko": "최초 주권 모집의 주금납입일로부터 90일 이내에 코스닥시장에 상장하지 못하거나 합병등기 전에 상장폐지되면 당사는 해산한다."
+  }
+ ],
+ "governance": {
+  "en": "Founding shareholders signed a shareholder agreement with the company and each other. They may not exercise voting rights on the merger approval, and they may not demand share purchase rights, including for shares acquired after founding through the IPO or convertible bond conversion. At the merger meeting they must vote in the same proportion as the other shareholders. They also waive rights to residual assets from deposited funds for shares and convertible bonds issued before the IPO.",
+  "ko": "발기주주는 당사 및 주주 간에 체결한 주주간계약서에 따라 합병승인 안건에 대한 의결권을 행사할 수 없고, 주식매수청구권도 행사할 수 없다. 이는 설립 후 공모 또는 전환사채 전환으로 추가 취득하는 주식에도 동일하게 적용된다. 합병 주주총회에서는 다른 주주들의 찬반 비율에 따라 의결권을 행사하여야 한다. 발기주주는 최초 주권 모집 이전에 발행된 주식과 전환사채에 대해 예치자금 등으로부터 잔여재산을 분배받을 권리를 포기하였다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260305001318",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

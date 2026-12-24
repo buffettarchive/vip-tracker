@@ -1,0 +1,49 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC whose only business is merging with an unlisted company",
+  "ko": "코스닥 상장 후 비상장 법인과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Shinhan 13th Special Purpose Acquisition Company is a SPAC. It plans to list its shares on the KOSDAQ and then merge with another company, the merger target. Under its articles of incorporation, the merger is its only business purpose, and it runs no other business. The report states that the company is not currently negotiating with any merger target to select one.",
+   "The company sells no products or services and has no revenue, so the report's products and sales sections are marked not applicable. Investor funds are held in trust. The source says 100% of the offering proceeds, KRW 6.0bn, was entrusted to KB Kookmin Bank Yongsan Corporate Finance Center, and KRW 1.2bn from pre-offering shareholders is used for issuance costs and operating funds. If a merger is completed, the source says the merger consideration will be paid in the company's common shares, at a price calculated under rules set by law.",
+   "The source does not give the company's market share, rank or competitors. Its articles list ten priority industries for future merger targets, including electronics and communications, software and services, biopharma and medical devices, and secondary batteries. The source also says the company may pursue merger targets outside these industries. It does not name a specific target industry."
+  ],
+  "ko": [
+   "신한제13호기업인수목적은 기업인수목적회사이다. 코스닥시장 상장 후 합병대상법인과 합병하는 것을 계획하고 있으며, 정관상 합병이 유일한 사업목적이고 그 외 별도의 사업은 영위하지 않는다. 보고서 제출일 현재 합병대상 회사를 선정하기 위한 협의는 진행하고 있지 않다고 밝혔다.",
+   "제품이나 서비스를 판매하지 않으며 매출이 없어 주요 제품 및 서비스, 매출 및 수주상황 항목은 해당사항이 없다고 기재했다. 투자자 자금은 신탁되어 보관된다. 공모자금의 100%인 60억원은 KB국민은행 용산종합금융센터에 전액 신탁되었고, 공모전 주주 투자금 12억원은 발행 제비용과 운영자금으로 사용하고 있다고 밝혔다. 합병이 이루어질 경우 합병대가는 법규에서 정한 방식으로 산정된 합병가액에 따라 당사의 보통주로 교환될 예정이다.",
+   "보고서에는 시장점유율, 순위, 경쟁사가 기재되어 있지 않다. 정관은 향후 합병을 위한 중점 산업군으로 전자/통신, 소프트웨어/서비스, 바이오제약/의료기기, 2차전지 등 10개 산업을 규정하고 있다. 다만 중점 산업군에 속하지 않는 우량회사와도 합병을 추진할 수 있다고 밝혔으며, 특정 업종을 합병대상으로 지정하지는 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger registration is not completed within 36 months of the initial share payment date, the company must dissolve and return the deposited funds to investors.",
+   "ko": "최초 주권 모집에 따른 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사를 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "If the company does not file a listing review for the merger at least 6 months before its term expires, or no merger resolution filing is made, it is designated as a managed issue. If the reason is not resolved within 1 month, its listing is delisted.",
+   "ko": "존속기한 만료 6개월 이전까지 합병을 위한 상장예비심사를 신청하지 않거나 합병결의에 따른 신고가 없으면 관리종목으로 지정되며, 지정 후 1개월 이내 사유가 해소되지 않으면 상장이 폐지된다."
+  },
+  {
+   "en": "As of the report date, the company is not negotiating with any merger target, so completing a merger depends on identifying a target within these deadlines.",
+   "ko": "보고서 제출일 현재 합병대상 회사와 협의를 진행하지 않고 있어, 합병 완료 여부는 정해진 기한 내 합병대상을 찾는지에 달려 있다."
+  }
+ ],
+ "governance": {
+  "en": "Shareholders who held shares before the public offering (sponsors) agreed under a shareholders agreement not to exercise voting rights on the merger approval item, or to entrust them to the Korea Securities Depository so that their votes do not affect the result. They also cannot exercise appraisal rights on the merger. Merger approval requires a special resolution of at least two-thirds of votes cast and one-third of total issued shares. If the company dissolves, residual assets go first to public offering shares up to their issue price.",
+  "ko": "최초 모집 전에 주식을 보유한 발기인들은 주주등간계약서에 따라 합병 승인 안건에 대해 의결권을 행사하지 않거나 한국예탁결제원에 위임하여 찬반 비율에 따라 행사하기로 되어 있으며, 주식매수청구권도 행사할 수 없다. 합병 승인은 출석 주주 의결권의 3분의 2 이상과 발행주식총수의 3분의 1 이상에 의한 특별결의로 이루어진다. 해산 시 잔여재산은 공모주식의 발행가액에 달할 때까지 공모주식에 우선 배분된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311004530",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

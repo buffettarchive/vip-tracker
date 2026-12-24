@@ -1,0 +1,158 @@
+{
+ "tagline": {
+  "en": "Designs and builds power converters for fuel cell power plants, ESS and hydrogen electrolysis, sold direct to businesses",
+  "ko": "연료전지 발전, ESS, 수전해용 전력변환장치를 설계, 제조해 기업 고객에 직접 공급"
+ },
+ "overview": {
+  "en": [
+   "DestinPower was founded in August 2012 by CEO Oh Sung-jin and designs and manufactures power conversion systems (PCS). Its main product is the inverter for fuel cell power generation, which converts the DC output of a fuel cell into AC for the grid. It also makes PCS for energy storage systems (ESS), which charge and discharge batteries in both directions, and rectifiers that supply DC power to water electrolysis stacks.",
+   "The company sells directly to fuel cell system makers, ESS operators and system integrators on a B2B basis. Products are configured to each customer's capacity, efficiency and site requirements. Printed circuit boards, harnesses, reactors and enclosures are bought from outside suppliers, while assembly, testing and shipment inspection are done at its Naju factory. IGBT power semiconductors are imported from overseas manufacturers through domestic distributors. After delivery, the company earns revenue from paid service, spare parts and maintenance contracts.",
+   "In FY2025, fuel cell inverters accounted for 80.6% of revenue, and in 3Q26 they accounted for 83.6%. The company states that it supplies all PAFC power system inverters for Doosan Fuel Cell in Korea under an exclusive contract signed in December 2024. Its own count shows 1,130 units (497.2MW) delivered in Korea from 2018 to 2025 that are operating or planned, or 1,180 units (519.2MW) including overseas installations."
+  ],
+  "ko": [
+   "당사는 2012년 8월 오성진 대표이사가 설립한 전력변환장치 기업이다. 주력 제품은 연료전지 발전시스템의 직류 전력을 계통연계용 교류로 바꾸는 발전용 연료전지 인버터이며, 배터리와 전력계통 사이에서 양방향 충전 및 방전을 수행하는 ESS용 PCS와 수전해 스택에 직류 전원을 공급하는 수전해 정류기도 생산한다.",
+   "당사는 연료전지 시스템 제조사, ESS 사업자, 시스템 통합사 등 기업 고객에게 직접 판매하는 B2B 방식으로 사업을 운영한다. 제품은 고객의 용량, 전력변환 효율, 설치 환경에 맞춰 구성된다. 제어보드용 PCB, 하네스, 리액터, 외함 등은 외부 협력사에서 조달하고, 조립, 시험 및 출하검사는 나주공장에서 직접 수행한다. IGBT 등 핵심 전력반도체는 해외 제조사 제품을 국내 유통사를 통해 구매한다. 제품 공급 이후에는 유상 서비스, 예비부품 판매 및 유지보수 계약에서 후속 매출이 발생한다.",
+   "2025년 매출에서 발전용 연료전지 인버터가 차지하는 비중은 80.6%였고, 2026년 3분기에는 83.6%였다. 당사는 2024년 12월 체결한 독점공급계약에 따라 국내 두산퓨얼셀 PAFC 발전시스템용 인버터를 전량 공급하고 있다고 밝혔다. 당사 집계로는 2018년부터 2025년까지 국내에 생산 납품되어 운영 중이거나 운영 예정인 제품이 1,130대(497.2MW)이며, 해외 설치분을 포함하면 1,180대(519.2MW)이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Fuel cell inverters for power generation",
+    "ko": "발전용 연료전지 인버터",
+    "pct": 80.6
+   },
+   {
+    "en": "ESS PCS",
+    "ko": "ESS용 PCS",
+    "pct": 4.0
+   },
+   {
+    "en": "Water electrolysis rectifiers and others",
+    "ko": "수전해 정류기 등",
+    "pct": 2.5
+   },
+   {
+    "en": "Service revenue",
+    "ko": "용역매출",
+    "pct": 3.4
+   },
+   {
+    "en": "Other revenue and others",
+    "ko": "기타매출 등",
+    "pct": 9.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "M400 Series fuel cell inverters (M400+ for Korea and the US, 440kW class PAFC systems) that convert fuel cell DC output into grid-connectable AC",
+   "ko": "M400 Series 연료전지 인버터(국내향 및 미국향 M400+, 440kW급 PAFC 발전시스템의 직류를 계통연계용 교류로 변환)"
+  },
+  {
+   "en": "H2 5CSA, a 550kW class inverter for pure hydrogen PAFC systems, supplied from 2024",
+   "ko": "H2 5CSA, 순수소 PAFC 발전시스템용 550kW급 인버터로 2024년부터 공급"
+  },
+  {
+   "en": "SAVEEN Series air-cooled ESS PCS for frequency regulation, peak reduction and renewable integration",
+   "ko": "SAVEEN Series 공랭식 ESS용 PCS(주파수조정, 피크저감, 신재생 연계용)"
+  },
+  {
+   "en": "SAVEEN IM 2500, a 2.5MW class ESS PCS cooled by immersion in insulating oil, co-developed with ESS customer B",
+   "ko": "SAVEEN IM 2500, ESS 고객사 B와 공동개발한 액침냉각 방식 2.5MW급 ESS용 PCS"
+  },
+  {
+   "en": "HYDEN EL Series rectifiers that supply high-current DC power to water electrolysis stacks, with products still being verified in demonstration plants",
+   "ko": "HYDEN EL Series 수전해 스택용 대전류 직류 정류기(실증 설비에서 제품화 검증 진행 중)"
+  },
+  {
+   "en": "STABLEEN Series voltage sag compensators for production lines such as semiconductor and display plants, with 300kW, 450kW and 600kW SC models",
+   "ko": "STABLEEN Series 순간전압보상장치(반도체 및 디스플레이 생산설비용, SC 방식은 300kW, 450kW, 600kW급)"
+  }
+ ],
+ "customers": {
+  "en": "Customers are businesses only, with no consumer sales. The source names Doosan Fuel Cell and HyAxiom for fuel cell inverters, ESS customers A and B for ESS PCS, and electrolysis customers A and B for rectifiers. Equipment is also supplied to EPC and system integration operators. In FY2025, sales to major customers totaled KRW 24,073mn, or 83.29% of revenue, from one customer above the 5% threshold. The source says sales are concentrated in fuel cell inverters for Doosan Fuel Cell.",
+  "ko": "고객은 기업에 한정되며 일반 소비자에게 판매하지 않는다. 연료전지 인버터는 두산퓨얼셀과 HyAxiom, ESS용 PCS는 ESS 고객사 A 및 B, 수전해 정류기는 수전해 고객사 A 및 B 등에 공급한 실적이 있다. EPC 및 SI 사업자에게도 기자재를 공급한다. 2025년에는 5% 이상 차지하는 주요 고객이 1곳이었고, 주요 고객에 대한 매출 합계는 24,073백만원으로 매출 비중은 83.29%였다. 당사는 매출이 두산퓨얼셀향 연료전지 인버터에 집중되어 있다고 밝혔다."
+ },
+ "competition": {
+  "en": "The source does not name any competitors. Its stated position includes supplying all Doosan Fuel Cell domestic PAFC inverters under an exclusive contract signed in December 2024, and being selected as the PCS supplier for KEPCO frequency regulation ESS projects for three consecutive years. The company also cites supply to Taiwan Power Company's automatic frequency control project and to Guam Power Authority ESS projects.",
+  "ko": "원문에서 경쟁사는 언급되지 않았다. 당사가 밝힌 시장 위치는 2024년 12월 체결한 독점공급계약에 따라 두산퓨얼셀 국내 PAFC 인버터를 전량 공급하고 있다는 점과, 한국전력공사 주파수조정용 ESS 사업에서 3개년 연속 PCS 공급업체로 선정되었다는 점이다. 대만전력공사 자동주파수조정 사업과 괌 전력청 ESS 사업에 PCS를 공급한 실적도 있다고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2012",
+   "en": "Founded in August 2012 to localize large-capacity ESS PCS, which was then largely imported",
+   "ko": "2012년 8월 설립, 당시 해외 의존도가 높던 대용량 ESS용 PCS의 국산화를 목적으로 함"
+  },
+  {
+   "year": "2016",
+   "en": "Co-developed the 440kW M400 fuel cell inverter with Doosan Fuel Cell and HyAxiom",
+   "ko": "두산퓨얼셀, HyAxiom과 440kW급 M400 연료전지 인버터를 공동개발"
+  },
+  {
+   "year": "2019-2021",
+   "en": "Completed and began mass production at the Naju factory, moved headquarters to Naju, and signed a fuel cell inverter supply contract with Doosan Fuel Cell",
+   "ko": "나주공장 준공 및 양산 개시, 본점을 나주로 이전, 두산퓨얼셀과 연료전지 인버터 공급계약 체결 및 양산 개시"
+  },
+  {
+   "year": "2022",
+   "en": "Designated a hydrogen specialist company in February 2022",
+   "ko": "2022년 2월 수소전문기업으로 지정"
+  },
+  {
+   "year": "2024",
+   "en": "Signed an exclusive supply contract with Doosan Fuel Cell in December 2024 and began supplying the 550kW H2 5CSA",
+   "ko": "2024년 12월 두산퓨얼셀과 독점공급계약 체결, 550kW급 H2 5CSA 공급 개시"
+  },
+  {
+   "year": "2025",
+   "en": "Designated a materials, parts and equipment specialist company in February 2025",
+   "ko": "2025년 2월 소재, 부품, 장비 전문기업으로 지정"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source states that the company was selected as the PCS supplier for KEPCO frequency regulation ESS projects for three consecutive years.",
+   "ko": "원문에 따르면 당사는 한국전력공사 주파수조정용 ESS 사업에서 3개년 연속 PCS 공급업체로 선정되었다."
+  },
+  {
+   "en": "According to the source, two evaluation agencies designated by KRX rated the company's technologies in June 2026, with grades of A and BBB.",
+   "ko": "원문에 따르면 2026년 6월 한국거래소 지정 전문평가기관 2곳이 당사 기술을 평가하여 각각 A등급과 BBB등급을 통보하였다."
+  },
+  {
+   "en": "The company plans to use its immersion-cooled ESS PCS, developed with ESS customer B, to enter large ESS markets such as the domestic central contract market.",
+   "ko": "당사는 ESS 고객사 B와 공동개발한 액침냉각 ESS용 PCS로 국내 ESS 중앙계약시장 등 대규모 ESS 시장 진입을 추진하고 있다고 밝혔다."
+  },
+  {
+   "en": "The company's strategy table expects new business models such as PEBB modules, UPS and ASIM/DSIM to generate first revenue in 2028 and to scale from 2030.",
+   "ko": "당사 전략표는 PEBB 모듈, UPS, ASIM/DSIM 등 신규 사업모델이 2028년 첫 매출을 기록하고 2030년부터 본격화될 것으로 제시하였다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue is concentrated in fuel cell inverters, and the source states that sales focus on those supplied to Doosan Fuel Cell.",
+   "ko": "매출이 연료전지 인버터에 집중되어 있으며, 원문에 따르면 두산퓨얼셀향 판매에 집중되어 있다."
+  },
+  {
+   "en": "Core IGBT power semiconductors are imported from overseas manufacturers, so product costs can change with global supply conditions and exchange rates.",
+   "ko": "IGBT 등 핵심 전력반도체를 해외 제조사 제품에 의존하여 글로벌 수급 상황과 환율에 따라 원가가 변동할 수 있다."
+  },
+  {
+   "en": "Demand depends on the investment schedules and policy volumes of downstream customers, such as hydrogen power bidding markets and ESS central contracts.",
+   "ko": "수요가 전방산업의 설비투자 일정과 일반수소발전 입찰시장, ESS 중앙계약시장 등 정책 물량에 연동되어 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20261201000242",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

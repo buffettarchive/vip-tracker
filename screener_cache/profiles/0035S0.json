@@ -1,0 +1,127 @@
+{
+ "tagline": {
+  "en": "Robot automation platform for sales, integration and control of multi-vendor robots",
+  "ko": "여러 제조사의 로봇 판매, 구축, 통합관제를 제공하는 온라인 로봇 자동화 플랫폼이다"
+ },
+ "overview": {
+  "en": [
+   "Bigwave Robotics operates Marosol, an online platform that reviews a customer's process, site conditions and budget, then proposes suitable robot products, build methods, SI partners and operating plans. It also operates SOLlink, a cloud software platform that monitors and controls several robot brands and connected site equipment from one screen. The company says the two platforms cover robot adoption, build, operation, maintenance and asset disposal.",
+   "Revenue comes from robot product sales, system integration projects, SOLlink subscriptions and licenses, maintenance, RaaS (robot as a service) contracts and used robot distribution. In FY2025, commercial robot products accounted for 34.16% of revenue, manufacturing robot products for 32.58%, system integration for 25.95% and other services excluding robot hardware for 4.79%. Direct sales accounted for 87.1% of FY2025 sales, and the remaining 12.9% went through 15 dealers.",
+   "The company cites 640 cumulative customers that have made actual purchases, more than 400 supply partners, more than 1 million robot operation data records and a database of about 400 implementation videos. The filing states that no official market share figures for the robot industry are published, so the company does not disclose its own market share. It has set up a US subsidiary to enter North America and plans to extend its model into industrial humanoid robots and Physical AI solutions."
+  ],
+  "ko": [
+   "빅웨이브로보틱스는 고객의 공정, 현장 환경, 예산을 검토해 적합한 로봇 제품, 구축 방식, SI기업과 운영 방안을 제안하는 온라인 플랫폼 마로솔을 운영하고 있다. 또한 여러 제조사의 로봇과 현장 설비를 하나의 화면에서 관제하고 제어하는 클라우드 소프트웨어 솔링크를 운영하고 있다. 두 플랫폼으로 로봇의 도입, 구축, 운영, 유지보수부터 자산처분까지 지원한다고 회사는 밝혔다.",
+   "매출은 로봇 상품 판매, 시스템 구축 프로젝트, 솔링크 구독과 라이선스, 유지보수, RaaS 서비스, 중고로봇 유통에서 발생한다. 2025년 매출 기준 상업용 로봇 상품이 34.16%, 제조용 로봇 상품이 32.58%, 시스템구축이 25.95%, 로봇 하드웨어 외 서비스 용역이 4.79%였다. 2025년 매출은 직접판매 비중이 87.1%였고, 나머지 12.9%는 대리점 15개사를 통해 발생했다.",
+   "회사는 누적 실구매 고객 640개사, 400여 개 이상의 공급 파트너, 100만 건 이상의 로봇 운용 데이터, 약 400건의 도입 사례 영상 DB를 보유하고 있다고 밝혔다. 신고서는 로봇 업계에서 공식적인 시장 점유율을 발표하는 기관이 없다고 기재하여, 회사는 자체 시장 점유율을 제시하지 않았다. 북미 진출을 위해 미국 현지 법인을 설립했으며, 산업용 휴머노이드 로봇과 Physical AI 솔루션 영역으로 사업을 확장할 계획이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Commercial robot products",
+    "ko": "상업용 로봇 상품",
+    "pct": 34.16
+   },
+   {
+    "en": "Manufacturing robot products",
+    "ko": "제조용 로봇 상품",
+    "pct": 32.58
+   },
+   {
+    "en": "System integration projects",
+    "ko": "시스템구축",
+    "pct": 25.95
+   },
+   {
+    "en": "Other services excluding robot hardware",
+    "ko": "기타(로봇 하드웨어 외 서비스 용역)",
+    "pct": 4.79
+   },
+   {
+    "en": "Other product sales",
+    "ko": "기타 상품 매출",
+    "pct": 2.53
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Commercial service robots, such as cleaning, delivery and guide robots, for F&B, hospitals, offices, hotels and apartments, with added software functions such as patrol and inter-floor movement",
+   "ko": "청소, 배송, 안내 로봇 등 서비스 로봇을 식음료, 병원, 오피스, 호텔, 아파트 현장에 공급하며, 순찰 기능이나 층간 이동 솔루션 등 소프트웨어 기능을 추가한다"
+  },
+  {
+   "en": "Manufacturing and logistics robots, including collaborative robots, articulated robots, AMRs and AGVs, for factory and warehouse process automation",
+   "ko": "협동로봇, 다관절로봇, AMR, AGV 등을 공장과 물류 현장의 공정 자동화에 공급한다"
+  },
+  {
+   "en": "System integration projects that design layouts and operation scenarios, with installation and commissioning carried out with OSI partners",
+   "ko": "로봇 레이아웃과 운영 시나리오를 설계하는 시스템 구축 프로젝트이며, 설치와 시운전은 OSI 파트너와 협업한다"
+  },
+  {
+   "en": "SOLlink, a subscription cloud software for monitoring, remote maintenance, scenario changes and data analysis across multiple robot brands",
+   "ko": "여러 로봇 브랜드의 상태 관제, 원격 유지보수, 시나리오 변경, 운영 데이터 분석을 지원하는 구독형 클라우드 소프트웨어 솔링크이다"
+  },
+  {
+   "en": "RaaS subscription and maintenance services, including predictive maintenance based on robot operation data",
+   "ko": "로봇 가동 데이터를 활용한 예지 정비를 포함하는 RaaS 구독과 유지보수 서비스이다"
+  },
+  {
+   "en": "Used robot marketplace for trading pre-owned robots",
+   "ko": "중고로봇 마켓플레이스를 통해 중고 로봇을 유통한다"
+  }
+ ],
+ "customers": {
+  "en": "The filing says customers are mainly companies or public institutions. Service robot deployments are described at hospitals, hotels and apartments, and industrial deployments at automotive, secondary battery and semiconductor production sites in Korea. The company cites 640 cumulative customers that have made actual purchases. Customers are grouped by revenue share of 3% or more. In FY2025, the top three customers accounted for 13.33%, 6.63% and 4.32% of revenue, and other customers for 63.83%. Dealer-led sales focus mainly on cleaning robots.",
+  "ko": "신고서에 따르면 고객은 주로 기업 또는 공공기관이다. 서비스 로봇은 병원, 호텔, 아파트에 도입된 사례가 기재되어 있으며, 산업용 로봇은 국내 자동차, 2차전지, 반도체 제조 공정에서 사용되었다. 회사는 실구매 고객이 누적 640개사라고 밝혔다. 2025년 매출 기준 고객1이 13.33%, 고객2가 6.63%, 고객3이 4.32%를 차지했으며, 기타 고객은 63.83%였다. 대리점 판매는 주로 청소로봇을 중심으로 이루어진다."
+ },
+ "competition": {
+  "en": "The filing does not state a market share or market rank for the company. It notes that no official market share for the robot industry is published by any body. The filing names no competitors. It describes the company as operating a platform that is not tied to any single robot maker, with more than 400 supply partners, and it states that the company holds a leading position in the robot industry without giving a basis for that claim.",
+  "ko": "신고서는 회사의 시장 점유율이나 순위를 제시하지 않았다. 로봇 업계에서 공식적인 시장 점유율을 발표하는 기관이 없다고 기재하고 있다. 경쟁사는 신고서에 명시되지 않았다. 회사는 특정 제조사에 종속되지 않는 플랫폼이며 400여 개 이상의 공급 파트너를 보유하고 있다고 밝혔으나, 업계 내 독보적 지위라는 주장에 대한 근거 수치는 제시하지 않았다."
+ },
+ "milestones": [],
+ "points": [
+  {
+   "en": "The filing says the company plans to apply its Marosol and SOLlink model in North America, citing reshoring, logistics automation and labor shortages as drivers of demand that it expects to grow there.",
+   "ko": "신고서에 따르면 회사는 제조업 리쇼어링, 물류 자동화 수요 확대, 인력 부족에 따른 자동화 필요성 증가를 근거로 북미에서도 마로솔과 솔링크 기반 사업모델을 적용할 계획이다."
+  },
+  {
+   "en": "The filing reports backlog of KRW 9.386bn at the filing date, compared with KRW 7.067bn at the end of 2Q26, and says the large project with customer A is recognized in full only after inspection, so the backlog includes the full project value even where some progress has been reached.",
+   "ko": "신고서는 증권신고서 제출일 기준 수주잔고가 9,386백만원으로, 2026년 2분기말 7,067백만원 대비 높다고 기재했다. 고객 A와의 대형 프로젝트는 검수 완료 시점에 전액을 인식하므로, 기성분이 있더라도 프로젝트 전액이 수주잔고에 포함된다고 밝혔다."
+  },
+  {
+   "en": "The filing says the company plans to extend its platform to industrial humanoid robots and Physical AI solutions, and reports humanoid backlog of KRW 1.154bn at the filing date.",
+   "ko": "신고서에 따르면 회사는 마로솔의 산업별 수요 데이터와 솔링크의 다종 로봇 통합관제 기술을 활용해 휴머노이드 로봇 기반 Physical AI 솔루션을 개발할 계획이며, 제출일 기준 휴머노이드 수주잔고는 1.154bn원에 해당하는 1,154백만원이다."
+  },
+  {
+   "en": "The filing says humanoid robots cannot be deployed on hardware alone, and that work scenarios, integration with existing robots and equipment, integrated control, maintenance and data management are also required.",
+   "ko": "신고서는 휴머노이드 로봇이 하드웨어만으로 산업 현장에 바로 투입되기 어렵고, 작업 시나리오, 기존 로봇과 설비의 연동, 통합관제, 유지보수, 데이터 관리가 함께 필요하다고 기재했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Product and system integration sales are recognized only after full project inspection, so reported revenue and backlog timing depend on when customer projects are completed and accepted.",
+   "ko": "상품 및 시스템구축 매출은 프로젝트 검수가 완료되면 전액을 인식하므로, 매출 인식 시점은 프로젝트의 완료와 검수 일정에 좌우된다."
+  },
+  {
+   "en": "Revenue is disclosed by sales category only, which the company says limits investors' ability to assess profitability and sales trends for individual products.",
+   "ko": "매출은 산업별 분류로만 공시되어 있어, 회사의 설명에 따르면 투자자가 개별 품목의 수익성과 매출 추이를 파악하는 데 일부 제한이 있을 수 있다."
+  },
+  {
+   "en": "Prices are set separately by each supplier and vary project by project, and the company does not disclose price history for individual products, which makes project budgets and unit prices hard to predict.",
+   "ko": "공급처별로 가격 정책이 독립적으로 운영되고 프로젝트마다 로봇 종류와 시스템 규모가 달라, 회사는 개별 제품의 가격 변동 추이를 공시하지 않았고 프로젝트별 예산과 단가를 예측하기 어렵다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260903000077",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,82 @@
+{
+ "tagline": {
+  "en": "Fertilizer and agrochemical maker selling mainly through NH cooperatives and agrochemical stores",
+  "ko": "농협과 농약사를 통해 비료와 농약을 개발, 생산, 판매하는 회사"
+ },
+ "overview": {
+  "en": [
+   "Daeyu was founded in 1977. It develops, produces and sells fertilizers, including fertilizers and eco-friendly organic farm inputs, and agrochemicals, including agrochemicals and veterinary quasi-drugs.",
+   "Sales are generated mainly through NH cooperatives (NH Central Association, regional headquarters and local cooperatives) and through agrochemical and seed stores. The company states that it is expanding into overseas and online markets and has released eco-friendly organic farm inputs in response to changes in agriculture. In FY2025, gross sales were KRW 36,974mn and net sales were KRW 33,681mn after sales discounts and incentives. Fertilizers accounted for 89.59% of gross sales. Exports were KRW 36mn against domestic sales of KRW 33,645mn.",
+   "The company covers 43 regions nationwide through 8 branches and about 50 staff. Its sales approach combines seasonal product advertising, farmer education, new account development, ODM supply for accounts that avoid carrying the same product as a neighboring seller, and online marketing through a homepage and a YouTube channel that the source says has passed 100,000 subscribers."
+  ],
+  "ko": [
+   "대유는 1977년에 설립되었다. 비료와 친환경 유기농업자재 등 비료부문, 농약과 동물용의약외품 등 농약부문의 개발, 생산, 판매를 영위한다.",
+   "매출은 주로 농협(농협중앙회, 지역본부, 단위농협)과 농약사, 종묘사 등 시판을 통해 발생한다. 회사는 해외시장과 온라인 시장으로 판매를 확대하고 있으며, 농업 환경과 시장 변화에 대응해 친환경 유기농 농업자재 등을 출시했다고 밝혔다. 2025년 총매출총계는 36,974백만원, 매출 총계는 판매장려금 등을 차감한 33,681백만원이었다. 비료는 총매출총계의 89.59%를 차지했다. 2025년 수출은 36백만원이었고 내수 매출은 33,645백만원이었다.",
+   "전국 43개 지역을 8개 지점과 50여명의 직원이 관리한다. 판매 전략은 계절별 제품 광고, 대농민 영농교육, 신규 거래처 발굴, 인접 판매처와 같은 제품을 꺼리는 경우에 활용하는 ODM 납품, 홈페이지와 유튜브 채널을 통한 온라인 마케팅으로 구성된다. 회사는 유튜브 채널 구독자가 10만명을 돌파했다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 gross sales",
+   "ko": "2025년 총매출총계"
+  },
+  "items": [
+   {
+    "en": "Fertilizer (fertilizers and eco-friendly organic farm inputs)",
+    "ko": "비료 (비료와 친환경 유기농업자재 등)",
+    "pct": 89.59
+   },
+   {
+    "en": "Agrochemicals (agrochemicals and veterinary quasi-drugs)",
+    "ko": "농약 (농약과 동물용의약외품 등)",
+    "pct": 9.75
+   },
+   {
+    "en": "Others",
+    "ko": "기타",
+    "pct": 0.67
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Nargen (나르겐), Mirigeun (미리근) and Buri-o (부리오): main fertilizer products, sold under the fertilizer segment",
+   "ko": "나르겐, 미리근, 부리오: 비료부문의 주요 제품"
+  },
+  {
+   "en": "Gibberellin (지베레린) and Abamekil (아바멕킬): main agrochemical products, sold under the agrochemical segment",
+   "ko": "지베레린, 아바멕킬: 농약부문의 주요 제품"
+  },
+  {
+   "en": "Eco-friendly organic farm inputs and veterinary quasi-drugs, included in the fertilizer and agrochemical segments",
+   "ko": "친환경 유기농업자재와 동물용의약외품, 비료 및 농약부문에 포함된다"
+  }
+ ],
+ "customers": {
+  "en": "The main customers are NH cooperatives (NH Central Association, regional headquarters and local cooperatives) and agrochemical and seed stores (시판). In FY2025, before sales discounts and incentives, the NH route accounted for 32.9% of sales (KRW 10,881mn), the agrochemical and seed store route for 66.7% (KRW 22,021mn) and other routes for 0.4% (KRW 138mn). The total for this table was KRW 33,040mn.",
+  "ko": "주요 고객은 농협(농협중앙회, 지역본부, 단위농협)과 농약사, 종묘사 등 시판이다. 2025년 판매장려금, 매출할인, 반품추정손실 차감 전 기준으로 농협 경로는 32.9%(10,881백만원), 시판 경로는 66.7%(22,021백만원), 기타 경로는 0.4%(138백만원)였다. 이 표의 합계는 33,040백만원이었다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1977",
+   "en": "Founded, with fertilizer and agrochemical development, production and sales as its main business.",
+   "ko": "설립되었으며, 비료와 농약의 개발, 생산, 판매를 주된 사업으로 하고 있다."
+  },
+  {
+   "year": "2021",
+   "en": "Renewed the company homepage to provide agricultural information online and launched and expanded a YouTube channel to strengthen online marketing.",
+   "ko": "홈페이지를 개편해 온라인에서 농업 정보를 제공하고, 유튜브 채널을 구축해 온라인 마케팅을 강화했다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320000908",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

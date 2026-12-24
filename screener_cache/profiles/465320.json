@@ -1,0 +1,52 @@
+{
+ "tagline": {
+  "en": "Korean SPAC formed to list on KOSDAQ and then merge with an unlisted company",
+  "ko": "코스닥 상장 후 비상장법인과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Kyobo 15 Special Purpose Acquisition Company was established on August 8, 2023. Under the Capital Markets Act, its sole business purpose is to list its shares on the KOSDAQ market and then merge with another company. The source states that the company does not conduct any other business.",
+   "The source limits the merger method to a pure merger (기업결합방식). It cannot use a new-establishment merger or a simplified or small-scale merger under the Commercial Act. The merger value or the total assets on the latest balance sheet must be at least 80% of the deposited funds. Shareholders of the merger target are to receive the company's common shares in exchange for their shares, at a ratio set under the applicable rules.",
+   "The articles of association list 13 industry categories as priority targets, including renewable energy, biopharmaceuticals (resources) and medical devices, IT convergence systems, and software and services. The source states that the company has not specified the industry of its future merger target. The source does not describe any operating revenue, customers or products, since the company's stated business is the merger itself."
+  ],
+  "ko": [
+   "교보15호기업인수목적은 2023년 08월 08일에 설립되었다. 자본시장법에 따라 주권을 코스닥시장에 상장한 뒤 다른 회사와 합병하는 것을 유일한 사업목적으로 하며, 그 외 별도의 사업은 영위하지 않는다고 밝혔다.",
+   "합병 방식은 기업결합방식 합병으로 한정되며, 상법상 신설합병과 간이합병, 소규모 합병은 할 수 없다. 합병가액 또는 최근 사업연도말 재무상태표상 자산총액은 예치자금의 100분의 80 이상이어야 한다. 합병대상법인의 주주는 법규에서 정한 합병가액과 합병비율에 따라 주주가 보유한 1주당 교보15호기업인수목적의 보통주와 교환하게 된다.",
+   "정관 제64조는 성장성이 높은 중소 및 중견기업으로서 신재생에너지, 바이오제약(자원) 및 의료기기, IT융합시스템 등 13개 산업군을 중점 합병 추진 대상으로 예시하고 있다. 다만 향후 추진할 합병대상회사의 업종은 특정하지 않았다. 원문에는 영업 매출, 고객 및 제품에 관한 내용이 없다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Established on August 8, 2023 as a special purpose acquisition company.",
+   "ko": "2023년 08월 08일에 설립되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "According to the source, the merger target and the merger schedule have not been fixed yet.",
+   "ko": "원문에 따르면 구체적인 합병대상과 합병 일정은 아직 확정되지 않았다."
+  },
+  {
+   "en": "If the merger registration is not completed within 36 months of the payment date for the shares sold in the initial public offering, the company must dissolve and return deposited funds to investors, with any remaining assets distributed under the articles.",
+   "ko": "최초 주권모집에 따른 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사를 해산하고 예치자금 등을 투자자에게 지급하며, 남은 재산은 정관에 따라 배분된다."
+  },
+  {
+   "en": "Under the articles, the company must dissolve if its shares are not listed within 90 days of the initial share payment date, or if its shares are delisted before the merger registration is completed.",
+   "ko": "정관에 따르면 최초 주권모집의 주금납입일로부터 90일 이내에 주권이 상장되지 않거나, 합병등기 완료 전에 상장폐지되면 회사를 해산해야 한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260304001383",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,80 @@
+{
+ "tagline": {
+  "en": "Korean maker of RF base station equipment, antennas and filters, plus LED sports and outdoor lighting",
+  "ko": "무선통신 기지국용 RF 장비와 부품, LED 스포츠 및 실외조명을 생산하는 기업"
+ },
+ "overview": {
+  "en": [
+   "KMW operates through two segments. The RF segment produces and sells equipment and components mounted on wireless telecom base stations, mainly SYSTEM products, ANTENNA products and FILTER products. The LED segment produces and sells sports lighting and outdoor lighting. The consolidated group includes subsidiaries for research, sales and manufacturing in the US, Japan, China, Vietnam, Germany, Turkey and India, plus Korean subsidiaries Nissi and GigaTera Lighting.",
+   "In the 32nd fiscal term (제32기), consolidated sales were KRW 97.5bn, of which KRW 88.9bn was export and KRW 8.6bn was domestic. The domestic figure includes local exports. Products are sold directly by the head office sales department to customers in Korea and through overseas subsidiaries or directly to customers abroad. Production is either made to order or planned production followed by sale. Export receipts are settled by telegraphic transfer and domestic receipts in cash.",
+   "The source does not disclose current order backlog, citing customer confidentiality and competitive sensitivity. It also does not state the company's market share or rank in its industries. Among the RF products, FILTER and other items were the largest contributor to 32nd term sales, while LED lighting accounted for a further share."
+  ],
+  "ko": [
+   "케이엠더블유 연결실체는 두 개의 사업 부문으로 운영된다. RF 부문은 무선통신 기지국에 장착되는 장비와 부품을 생산, 판매하며, 주요 제품은 SYSTEM 류, ANTENNA 류, FILTER 류 등이다. LED 부문은 스포츠조명과 실외조명을 생산, 판매한다. 연결 대상 종속회사는 미국, 일본, 중국, 베트남, 독일, 터키, 인도에 있으며, 국내 종속회사로 닛시와 기가테라라이팅이 있다.",
+   "제32기 연결 매출액은 975억원이었으며, 이 중 수출은 889억원, 내수는 86억원이었다. 내수에는 로컬 수출이 포함되어 있다. 제품은 본사 영업부서가 국내 고객에게 직접 판매하거나 해외판매법인 또는 고객에게 판매하는 방식으로 공급된다. 생산 방식은 주문생산 또는 계획생산 후 판매이다. 수출 대금은 TT 방식, 내수 대금은 현금으로 수금된다.",
+   "수주 현황은 고객 기밀 유지와 과열 경쟁 방지를 이유로 보고서 기준일 현재 기재되지 않았다. 시장점유율이나 순위도 원문에 제시되지 않았다. RF 부문에서는 FILTER 류 및 기타 매출이 제32기 총매출의 58.7%를 차지했으며, LED 조명은 19.6%였다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Share of consolidated sales by product, 32nd fiscal term (제32기)",
+   "ko": "제32기 연결 매출 제품별 비중"
+  },
+  "items": [
+   {
+    "en": "SYSTEM products (RF)",
+    "ko": "SYSTEM 류 (RF)",
+    "pct": 2.2
+   },
+   {
+    "en": "ANTENNA products (RF)",
+    "ko": "ANTENNA 류 (RF)",
+    "pct": 19.5
+   },
+   {
+    "en": "FILTER products and other (RF)",
+    "ko": "FILTER 류 및 기타 (RF)",
+    "pct": 58.7
+   },
+   {
+    "en": "LED lighting (LED)",
+    "ko": "LED 조명 (LED)",
+    "pct": 19.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "SYSTEM products such as MMR, RRA and RTS, used as RF equipment mounted on wireless telecom base stations",
+   "ko": "MMR, RRA, RTS 등 무선통신 기지국에 장착되는 RF 시스템 장비"
+  },
+  {
+   "en": "ANTENNA products, RF components used in wireless telecom base stations",
+   "ko": "무선통신 기지국에 사용되는 RF 부품인 ANTENNA 류"
+  },
+  {
+   "en": "FILTER products and other RF items, RF components used in wireless telecom base stations",
+   "ko": "무선통신 기지국에 사용되는 RF 부품인 FILTER 류 및 기타 제품"
+  },
+  {
+   "en": "Sports lighting and outdoor lighting, produced and sold by the LED segment",
+   "ko": "LED 부문에서 생산, 판매하는 스포츠조명 및 실외조명"
+  }
+ ],
+ "customers": {
+  "en": "During the current term, the main customers in the RF segment were Samsung Electronics (47.8% of sales), ZTE (16.2%), Fujitsu (4.2%) and Rakuten (3.1%). The source does not name the main customers for the LED segment.",
+  "ko": "당기 RF 부문의 주요 매출처는 Samsung Electronics 47.8%, ZTE 16.2%, Fujitsu 4.2%, Rakuten 3.1%이다. 원문은 LED 부문의 주요 매출처를 밝히지 않았다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000852",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

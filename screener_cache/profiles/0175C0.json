@@ -1,0 +1,151 @@
+{
+ "tagline": {
+  "en": "Designs and builds LTE and 5G base station and core network gear for private networks",
+  "ko": "LTE 및 5G 기지국과 코어망 장비를 설계 제조해 특화망 구축에 공급"
+ },
+ "overview": {
+  "en": [
+   "EUCAST designs, makes and integrates LTE and 5G mobile base station and core network equipment, using its own core technology from hardware and software design through final assembly and integrated maintenance. Its products include radio base stations, core networks and an integrated network monitoring system (EMS), used to build private networks for public safety, defense, smart ports and smart factories.",
+   "EUCAST earns money from two streams: product sales of its own hardware, and service revenue from development, proof of concept (POC) builds, general construction, maintenance and software development. Service revenue was 85.58% of FY2025 revenue of KRW 5.93bn, while product sales made up 52.10% of 1H26 revenue of KRW 2.24bn. The source describes development projects as a step toward defense mass-production orders, POC work as low-margin in the short term but a required precondition for larger deployments, and maintenance as a source of recurring revenue.",
+   "Domestic sales are made directly to government and defense customers, including the Defense Acquisition Program Administration and the Army, Navy and Air Force, and to shipbuilding and smart factory companies. Overseas sales are made through its US subsidiary EUCAST Global Inc., established in 2021, and through US resellers. Overseas direct sales were KRW 2,712 thousand, or 0.1%, of FY2025 revenue. The source does not state the company's market share or rank. It states that the company aims to become a global smart mobile communication solution leader and describes the US market as strategically important."
+  ],
+  "ko": [
+   "유캐스트는 LTE 및 5G 이동통신 기지국과 코어망 장비를 자체 원천기술로 하드웨어와 소프트웨어 설계부터 완제품 조립과 통합 유지보수까지 일괄 수행한다. 주요 제품은 무선 기지국, 코어망, 네트워크 통합관제시스템(EMS)이며, 공공안전, 국방, 스마트항만, 스마트팩토리 분야의 특화망 구축에 쓰인다.",
+   "유캐스트의 수익은 자체 하드웨어 판매에서 나오는 제품매출과, 개발, 개념검증(POC) 구축, 일반구축, 유지보수, 소프트웨어 개발에서 나오는 용역매출의 두 축으로 구성된다. 용역매출은 2025년 매출 5,933,615천원의 85.58%였으며, 2026년 상반기 매출 2,242,668천원 중 제품매출은 52.10%였다. 자료는 개발용역을 국방 양산 제품 공급으로 이어지는 징검다리로, POC 구축용역을 단기 마진은 낮지만 본사업의 필수 선행 단계로, 유지보수용역을 반복 매출 기반으로 설명했다.",
+   "국내 매출은 방위사업청 등 국방 및 공공기관과 조선소, 스마트팩토리 등 수요 기업에 직접 판매하는 방식이다. 해외 매출은 2021년 설립된 미국 자회사 EUCAST Global Inc.와 미국 현지 리셀러를 통해 이뤄진다. 2025년 해외 직접판매액은 2,712천원, 비중은 0.1%였다. 자료에는 시장점유율이나 순위가 기재되어 있지 않다. 자료는 글로벌 스마트 이동통신 솔루션 선도기업으로 도약하는 것을 목표로 한다고 밝히고, 미국 시장을 전략적으로 중요한 시장으로 평가했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (total KRW 5.93bn)",
+   "ko": "2025년 매출 (총 5,933,615천원)"
+  },
+  "items": [
+   {
+    "en": "Product sales (LTE and 5G base stations)",
+    "ko": "제품매출 (LTE 및 5G 기지국)",
+    "pct": 12.73
+   },
+   {
+    "en": "Development services",
+    "ko": "개발용역",
+    "pct": 43.98
+   },
+   {
+    "en": "General construction services",
+    "ko": "일반구축용역",
+    "pct": 29.02
+   },
+   {
+    "en": "POC construction services",
+    "ko": "POC 구축용역",
+    "pct": 9.17
+   },
+   {
+    "en": "Maintenance services",
+    "ko": "유지보수용역",
+    "pct": 3.41
+   },
+   {
+    "en": "Merchandise sales",
+    "ko": "상품매출",
+    "pct": 0.9
+   },
+   {
+    "en": "Other revenue",
+    "ko": "기타매출",
+    "pct": 0.8
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "EL2000 (indoor femtocell) and EL4000 (outdoor macro) LTE base stations for indoor coverage gaps and wide-area coverage, mainly sold for national infrastructure and overseas private networks",
+   "ko": "EL2000(실내형 펨토셀)과 EL4000(옥외형 매크로) LTE 기지국으로, 실내 음영 해소와 광역 커버리지에 쓰이며 주로 국가 인프라와 해외 기업전용망에 공급"
+  },
+  {
+   "en": "EPL2000 (backpack) and EPL4000 (vehicle mounted) LTE network-in-a-box units that run independently without external backhaul, used in disasters and defense communications",
+   "ko": "EPL2000(배낭형)과 EPL4000(차량 탑재형) LTE 일체형 이동기지국으로, 외부 백홀 없이 독립 운용이 가능해 재난과 국방 통신에 활용"
+  },
+  {
+   "en": "ECL2000 and ECL4000 LTE band 48 base stations for the US CBRS shared spectrum",
+   "ko": "ECL2000 및 ECL4000 LTE 밴드 48 기지국으로, 미국 CBRS 공유주파수 대역용 제품"
+  },
+  {
+   "en": "EPNR2000, EPNR4000 and EPNR1000 5G network-in-a-box units (backpack, vehicle and drone types) for tactical and defense use",
+   "ko": "EPNR2000, EPNR4000, EPNR1000 5G 일체형 이동기지국(배낭형, 차량형, 드론형)으로, 전술 및 국방용 통신 장비"
+  },
+  {
+   "en": "Sub6 GHz and mmWave 5G small cells and Sub6 GHz 5G outdoor gNB for indoor and outdoor 5G private networks such as data centers, smart factories and shipyards",
+   "ko": "Sub6 GHz 및 mmWave 5G 스몰셀과 Sub6 GHz 5G 옥외형 gNB로, 데이터센터, 스마트공장, 조선소 등 실내외 5G 특화망에 적용"
+  }
+ ],
+ "customers": {
+  "en": "The source anonymizes most customers as Customer A to Customer L. It names government agencies, defense customers (the Defense Acquisition Program Administration and the Army, Navy and Air Force), large Korean corporates and shipyards as core targets. Largest customer shares: 1H26 Customer A 44.6%; FY2025 Customer C 44.0%; FY2024 Customer C 46.2%; FY2023 Customer C 28.5%.",
+  "ko": "자료는 대부분의 고객사를 고객사 A부터 L로 표기했다. 정부기관, 국방 고객(방위사업청, 육군, 해군, 공군), 국내 대기업과 조선소가 주요 대상으로 기재되어 있다. 최대 고객사 비중은 2026년 상반기 고객사 A 44.6%, 2025년 고객사 C 44.0%, 2024년 고객사 C 46.2%, 2023년 고객사 C 28.5%였다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2021",
+   "en": "Established US subsidiary EUCAST Global Inc. to expand overseas sales.",
+   "ko": "해외 판매 확대를 위해 미국 현지법인 EUCAST Global Inc.을 설립했다."
+  },
+  {
+   "year": "2023",
+   "en": "Signed two defense projects with company H totaling KRW 5.55bn.",
+   "ko": "H사와 총 55.5억원 규모의 국방 사업 과제 2건을 체결했다."
+  },
+  {
+   "year": "2025",
+   "en": "Won a KRW 0.55bn defense development contract, a shipyard private 5G construction project and a UN PKO South Sudan base smart project.",
+   "ko": "5.5억원 규모의 국방 개발용역을 수주했고, 조선소 프라이빗 5G 구축 사업과 유엔 평화유지군 남수단 기지 스마트화 사업을 수주했다."
+  },
+  {
+   "year": "2026",
+   "en": "Completed a KRW 1.0bn data center small cell supply contract in 1H26, which lifted 5G products above half of product sales.",
+   "ko": "2026년 상반기 10억원 규모의 데이터센터용 스몰셀 공급 계약을 완료해 전체 제품매출에서 5G 제품 비중이 과반을 넘었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source says LTE product sales were weak in 1H26 while 5G products drove results, and that 5G products exceeded half of product sales after the data center small cell delivery.",
+   "ko": "자료는 2026년 상반기 LTE 제품 매출이 부진했던 반면 5G 제품군이 실적을 견인했으며, 데이터센터용 스몰셀 납품 이후 전체 제품매출에서 5G 제품 비중이 과반을 넘었다고 밝혔다."
+  },
+  {
+   "en": "The source expects private 5G projects at shipyards and smart work sites to keep expanding, and says 2026 is the year the 2023 and 2024 development projects reach first-stage completion.",
+   "ko": "자료는 조선소와 스마트 사업장 등 프라이빗 5G 구축 프로젝트가 지속 확대될 것으로 전망했고, 2026년은 2023년과 2024년에 수주한 개발 용역이 1차 마무리되는 해라고 밝혔다."
+  },
+  {
+   "en": "The company expects general construction services to become its main growth driver, according to the source.",
+   "ko": "자료에 따르면 회사는 일반구축용역이 향후 주력 성장 동력이 될 것으로 기대하고 있다."
+  },
+  {
+   "en": "The source gives a backlog as of 30 June 2026 of KRW 11.75bn in order value and KRW 3.51bn remaining, covering service revenue orders only.",
+   "ko": "자료는 2026년 6월 30일 기준 수주총액 11,749,077천원, 수주잔고 3,514,657천원을 기재했으며, 용역매출 수주에 한정된 수치라고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Prices are set project by project and can vary with contract timing and customization, particularly in defense and public projects, according to the source.",
+   "ko": "자료에 따르면 가격은 프로젝트별로 정해지며, 특히 국방과 공공 프로젝트에서 계약 시점과 커스터마이징 범위에 따라 변동할 수 있다."
+  },
+  {
+   "en": "The source states that short-term margins are lower for POC construction and software development services.",
+   "ko": "자료는 POC 구축용역과 소프트웨어 개발용역의 단기 마진율이 상대적으로 낮다고 밝혔다."
+  },
+  {
+   "en": "Revenue is concentrated among a few customers, with the largest customer at 44.6% of 1H26 revenue.",
+   "ko": "매출이 소수 고객에 집중되어 있으며, 2026년 상반기 최대 고객사 비중은 44.6%였다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20261021000443",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

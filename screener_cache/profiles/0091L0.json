@@ -1,0 +1,131 @@
+{
+ "tagline": {
+  "en": "Offensive security firm selling pentesting, attack surface management and cyber training",
+  "ko": "공격형 보안 기술 기반 침투 테스트, 공격표면 관리, 보안 교육 솔루션 공급 기업이다"
+ },
+ "overview": {
+  "en": [
+   "The company develops and supplies cyber threat response solutions based on offensive security, which tests systems the way an attacker would. Its core services are penetration testing, vulnerability research and attack surface management. Customers named in the filing include financial institutions, public agencies and general companies, and the filing cites finance, public sector, defense and critical infrastructure as target areas.",
+   "The business has three revenue lines. The first is the White Hat Solution, which combines the OFFen platform (attack surface management plus penetration testing as a service) with services delivered by white hacker specialists. The second is services such as malware analysis, vulnerability research and red team work. The third is CAMP, a cyber security training and exercise platform. Pricing is set contract by contract based on asset size, attack surface, project difficulty, staffing and duration, and collection typically starts with an advance payment followed by milestone payments tied to progress or delivery.",
+   "Revenue was KRW 5.58bn in 2023, KRW 7.95bn in 2024 and KRW 14.18bn in 2025. Revenue for the third quarter of 2026 (FY2026 Q3, reported as 제11기 3분기) was KRW 11.46bn, of which exports were KRW 0.96bn. The filing says the company leads a domestic offensive security market that it describes as still at an early stage, but it does not give a market share or rank."
+  ],
+  "ko": [
+   "당사는 공격자의 관점에서 시스템을 점검하는 공격형(오펜시브) 보안 기술을 바탕으로 사이버 위협 대응 솔루션을 개발해 공급하는 정보보안 기업이다. 침투 테스트, 취약점 연구, 공격표면 관리가 핵심 서비스이며, 고객은 금융기관, 공공기관 및 일반 기업으로 명시되어 있다. 공시는 금융, 공공, 국방 및 주요 기간산업을 주요 적용 영역으로 제시했다.",
+   "사업은 세 가지 매출 축으로 나뉜다. 첫째는 화이트햇 솔루션으로, 공격표면관리와 서비스형 모의해킹을 통합한 OFFen 플랫폼과 화이트해커 인력이 수행하는 서비스로 구성된다. 둘째는 악성코드 분석, 취약점 연구, 레드팀 서비스 등 서비스 부문이다. 셋째는 실전 시나리오 기반 사이버 보안 교육과 훈련 플랫폼 CAMP다. 가격은 표준 정가 없이 자산 규모, 공격 표면 범위, 프로젝트 난이도, 투입 인력과 수행 기간에 따라 계약별로 산정되며, 수금은 계약 체결 후 착수금을 받고 진행률이나 납품 일정에 따라 중도금과 잔금을 정산하는 방식이다.",
+   "매출은 2023년 KRW 5.58bn, 2024년 KRW 7.95bn, 2025년 KRW 14.18bn이었다. 제11기 3분기(2026년 09월) 매출은 KRW 11.46bn이었으며, 이 중 수출은 KRW 0.96bn이었다. 공시는 당사가 아직 초기 단계에 있는 국내 오펜시브 보안 시장을 선도하고 있다고 밝혔으나, 시장점유율이나 순위는 제시하지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "OFFen platform (attack surface management and penetration testing as a service)",
+    "ko": "OFFen 플랫폼(공격표면관리 및 서비스형 모의해킹)",
+    "pct": 41.07
+   },
+   {
+    "en": "Services (malware analysis, vulnerability research, red team)",
+    "ko": "서비스(악성코드 분석, 취약점 연구, 레드팀)",
+    "pct": 35.79
+   },
+   {
+    "en": "CAMP (cyber security training platform)",
+    "ko": "CAMP(사이버 보안 교육 플랫폼)",
+    "pct": 12.23
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 10.92
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "OFFen: integrated offensive security platform combining automated detection of exposed IT assets with white hacker penetration tests to verify whether vulnerabilities can actually be exploited, run on a continuous basis",
+   "ko": "OFFen: 외부 노출 IT 자산을 자동 탐지하고 화이트해커의 침투 테스트로 취약점의 실제 악용 가능성을 검증하는 통합 오펜시브 보안 플랫폼으로, 일정 기간 지속 수행된다"
+  },
+  {
+   "en": "Offensive security services delivered by white hacker specialists, including malware analysis of real incidents, new vulnerability research and red team attacks against client environments",
+   "ko": "화이트해커 전문 인력이 수행하는 오펜시브 보안 서비스로, 실제 침해사고 악성코드 분석, 신규 취약점 연구, 고객사 대상 레드팀 공격을 포함한다"
+  },
+  {
+   "en": "CAMP: scenario-based cyber security training platform with cloud lab practice, CTF challenges and red team versus blue team exercises, with a learning management system to assess skills",
+   "ko": "CAMP: 실전 시나리오 기반 사이버 보안 교육 플랫폼으로, 클라우드 실습, CTF 문제 풀이, 레드팀과 블루팀 공방 훈련을 제공하고 학습관리시스템으로 역량을 진단한다"
+  }
+ ],
+ "customers": {
+  "en": "The filing describes customers as financial institutions, public agencies and general companies, sold mainly through direct sales. Top customers are anonymized as A to E. Customer A accounted for 11.42 percent of revenue in the 3Q26 period and 11.99 percent in 2025. Customer D accounted for 4.75 percent in 3Q26 and 4.42 percent in 2025, and Customer E for 3.18 percent in 3Q26 and 2.51 percent in 2025. Customers B and C appear only in the 3Q26 table, at 6.25 percent and 7.03 percent. The filing says customers order from the company from time to time and does not disclose order details for confidentiality.",
+  "ko": "공시는 고객을 금융기관, 공공기관 및 일반 기업으로 설명하며, 주로 직접 판매 방식으로 거래한다고 밝혔다. 주요 매출처는 A부터 E까지 익명으로 표기되었다. 매출처 A의 비중은 제11기 3분기(2026년 09월) 11.42%, 2025년 11.99%였다. 매출처 D의 비중은 제11기 3분기 4.75%, 2025년 4.42%였고, 매출처 E의 비중은 제11기 3분기 3.18%, 2025년 2.51%였다. 매출처 B와 C는 제11기 3분기 표에만 각각 6.25%, 7.03%로 나타났다. 고객사는 수시로 발주하며, 수주 내용은 고객 비밀유지를 이유로 공시하지 않았다고 밝혔다."
+ },
+ "competition": {
+  "en": "The filing says the company is pioneering and leading a domestic offensive security market that is still at an early stage, and that it has accumulated public and financial sector references under the expansion of security inspection demand from regulatory changes. No market share or rank is given, and no competitors are named in the source.",
+  "ko": "공시는 당사가 아직 초기 단계에 있는 국내 오펜시브 보안 시장을 개척하고 선도하고 있으며, 규제 환경 변화에 따른 보안 점검 수요 확대에 맞춰 공공 및 금융 부문 레퍼런스를 쌓고 있다고 밝혔다. 시장점유율이나 순위는 제시되지 않았으며, 경쟁사도 공시에 명시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Total revenue was KRW 5.58bn, with services at KRW 3.93bn, CAMP at KRW 0.61bn and other revenue at KRW 1.03bn. No OFFen revenue was recorded.",
+   "ko": "매출은 KRW 5.58bn이었으며, 서비스 KRW 3.93bn, CAMP KRW 0.61bn, 기타 KRW 1.03bn이었다. OFFen 매출은 기록되지 않았다."
+  },
+  {
+   "year": "2024",
+   "en": "OFFen revenue of KRW 0.42bn is first recorded. Total revenue was KRW 7.95bn.",
+   "ko": "OFFen 매출 KRW 0.42bn이 처음으로 기록되었다. 총매출은 KRW 7.95bn이었다."
+  },
+  {
+   "year": "2025",
+   "en": "Total revenue rose to KRW 14.18bn, with OFFen at KRW 5.82bn. Services recorded export revenue of KRW 0.06bn for the first time in the table.",
+   "ko": "총매출은 KRW 14.18bn으로 증가했으며, OFFen 매출은 KRW 5.82bn이었다. 서비스 부문에서 표에 처음으로 수출 매출 KRW 0.06bn이 나타났다."
+  },
+  {
+   "year": "2026",
+   "en": "For the third quarter of FY2026 (as of September 2026), revenue was KRW 11.46bn, including export revenue of KRW 0.96bn, mostly from services.",
+   "ko": "제11기 3분기(2026년 09월) 매출은 KRW 11.46bn이었으며, 수출 매출 KRW 0.96bn을 포함했고 대부분 서비스 부문이었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The filing says OFFen's main strength is that it turns one-off penetration tests into continuous testing over a set period, which it presents as moving beyond the limits of one-time inspections.",
+   "ko": "공시는 OFFen의 핵심 강점으로, 일회성에 그쳤던 모의해킹을 일정 기간 지속 수행하여 일회성 점검의 한계를 넘는 상시 관리 체계를 구축할 수 있다는 점을 들었다."
+  },
+  {
+   "en": "The company says it is automating penetration testing that previously depended on human resources using artificial intelligence in the private sector, which it states expands the testing cycle and scope.",
+   "ko": "당사는 민간 분야에서 인적 역량에 의존하던 침투 테스트를 인공지능 기반으로 자동화하고 있으며, 이로써 검증 주기와 범위가 확대된다고 밝혔다."
+  },
+  {
+   "en": "The filing states that the company plans to keep expanding its business into national cyber security more broadly, using its automation and AI capabilities.",
+   "ko": "공시는 당사가 자동화와 인공지능 역량을 바탕으로 국가 사이버안보 전반으로 사업 영역을 넓힐 계획이라고 밝혔다."
+  },
+  {
+   "en": "The filing says the company intends to build a lock-in structure in which customers can start with any one of penetration testing, OFFen or CAMP and then expand to other offerings.",
+   "ko": "공시는 고객이 모의침투, OFFen, CAMP 중 어느 하나로 시작해 다른 솔루션으로 자연스럽게 확장하도록 락인 구조를 구축하는 것이 목표라고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue depends on a small number of customers. The filing lists customer A at 11.42 percent of 3Q26 revenue and 11.99 percent in 2025.",
+   "ko": "매출이 소수 고객에 의존한다. 공시에 따르면 매출처 A의 비중은 제11기 3분기 11.42%, 2025년 11.99%였다."
+  },
+  {
+   "en": "Order timing is irregular. The filing says customers place orders from time to time, and the company does not disclose order details, so the order backlog shown is a point-in-time figure as of 30 September 2026.",
+   "ko": "수주 시점이 불규칙하다. 공시는 고객이 수시로 발주하며 수주 내용을 공시하지 않는다고 밝혔고, 표시된 수주잔고는 2026년 09월 30일 기준 시점 금액이다."
+  },
+  {
+   "en": "Pricing is not standardized. Prices are set contract by contract, so the filing says no comparable unit price exists and it omits annual price trends.",
+   "ko": "가격이 표준화되어 있지 않다. 계약별로 가격이 산정되어 비교 가능한 단위 가격이 없으며, 공시는 연도별 가격 변동 추이를 생략했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20261118000343",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

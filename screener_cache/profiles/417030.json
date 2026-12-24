@@ -1,0 +1,115 @@
+{
+ "tagline": {
+  "en": "AI autonomous drone software for wind turbine blade inspection and defense drone solutions",
+  "ko": "AI 자율비행 드론 솔루션으로 풍력발전기 점검과 방산 분야에 공급하는 기술 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Nearthlab develops and supplies AI-based autonomous drone solutions. Its core technology is Aerial Intelligence, in-house flight software that lets a drone perceive its surroundings, make decisions and carry out missions. The filing describes the business as an integrated platform covering perception, navigation, guidance and control, distinct from the hardware-centric drone industry.",
+   "The business has two segments. Enterprise provides wind turbine blade inspection services and the Zoomable AI SaaS platform for analysing inspection data. Defense has developed KAiDEN, an anti-drone hard-kill solution, and XAiDEN, a swarm strike solution. Revenue in FY2025 was KRW 6.658bn, of which Enterprise accounted for 88.43% and Defense for 11.57%. Exports accounted for 88.42% of FY2025 revenue.",
+   "The filing states that the company operates in North America, Europe, Latin America and Asia for wind inspection, with US and German subsidiaries supporting sales. Defense sales are made mainly through large defense system integrators in each region. As of the filing date, total order backlog was KRW 20.862bn, of which the UAE A company XAiDEN order accounted for KRW 14.678bn."
+  ],
+  "ko": [
+   "니어스랩은 자체 개발한 자율비행 소프트웨어 Aerial Intelligence를 기반으로 AI 자율비행 드론 솔루션을 개발하고 공급하는 기술 기업이다. 드론이 주변 환경을 인지하고 판단해 임무를 수행하도록 하는 소프트웨어이며, 회사는 기체 제조 중심의 기존 드론 산업과 구분되는 인지, 항법, 유도, 제어 기술을 통합한 플랫폼 사업으로 소개했다.",
+   "사업은 엔터프라이즈와 디펜스 두 부문으로 나뉜다. 엔터프라이즈 부문은 풍력발전기 블레이드 점검 서비스와 AI 기반 SaaS 플랫폼 Zoomable을 제공하며, 디펜스 부문은 대드론 하드킬 솔루션 KAiDEN과 군집 타격 솔루션 XAiDEN을 개발했다. 2025년 매출은 6,658,007천원이었으며, 엔터프라이즈가 88.43%, 디펜스가 11.57%를 차지했다. 2025년 수출 비중은 88.42%였다.",
+   "공시에 따르면 풍력 점검 사업은 북미, 유럽, 중남미, 아시아 지역을 대상으로 하며, 미국과 독일 현지법인이 영업 네트워크를 맡고 있다. 디펜스 판매는 권역별 대형 방산 체계업체를 통해 이루어진다. 증권신고서 제출일 기준 수주잔고 합계는 20,862백만원이었으며, 이 중 UAE A사 XAiDEN 수주가 14,678백만원이었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Enterprise (wind turbine blade inspection solution and related)",
+    "ko": "엔터프라이즈 (풍력발전기 점검 솔루션 등)",
+    "pct": 88.43
+   },
+   {
+    "en": "Defense (KAiDEN/XAiDEN products, R&D services and others)",
+    "ko": "디펜스 (KAiDEN/XAiDEN 제품, 연구개발 서비스 등)",
+    "pct": 11.57
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "NearthWIND: wind turbine blade inspection service. The autonomous drone scans the four faces of a stopped blade in about 15 minutes at 0.3 mm/pixel resolution, and an AI-based defect report is delivered 1 to 2 weeks after inspection.",
+   "ko": "NearthWIND: 풍력발전기 블레이드 점검 서비스이다. 자율비행 드론이 정지된 블레이드 4개 면을 약 15분 내 0.3 mm/pixel 해상도로 스캔하며, 점검 완료 후 1~2주 내 AI 기반 결함 분석 보고서를 제공한다."
+  },
+  {
+   "en": "Zoomable: AI SaaS platform that automates defect detection, classification, image quality checks and blade segmentation for inspection data, with API links to customer systems.",
+   "ko": "Zoomable: 점검 데이터의 결함 탐지와 등급 분류를 자동화하는 AI 기반 SaaS 플랫폼이다. 이미지 품질 검증과 블레이드 영역 분할도 자동화하며, 고객사 시스템과 API로 연동된다."
+  },
+  {
+   "en": "KAiDEN: anti-drone hard-kill solution that destroys hostile drones through physical impact, without explosives. The filing gives a maximum speed of 280 km/h and 60 Hz vision AI detection.",
+   "ko": "KAiDEN: 폭발물 없이 물리적 충격으로 적 무인항공기를 무력화하는 대드론 하드킬 솔루션이다. 최고속도 280 km/h, 비전 AI 기반 60 Hz 실시간 탐지를 제시했다."
+  },
+  {
+   "en": "XAiDEN: swarm strike solution in which one operator runs 10 drones at once, a commander drone and 9 striker drones, to strike ground targets.",
+   "ko": "XAiDEN: 운용자 1명이 커맨더 드론 1기와 스트라이커 드론 9기 등 총 10대를 동시에 운용하는 군집 타격 솔루션이다."
+  }
+ ],
+ "customers": {
+  "en": "The filing names Siemens, RWE and Axess Group as major customers for wind blade inspection. Zoomable links to Siemens systems Hermes and ONYX Insight. In defense, the filing refers to Singapore A company for KAiDEN, UAE A company for XAiDEN, and LIG Defense and Aerospace as a consortium partner in a 2026 rapid pilot programme. Sales tables omit customer names as trade secrets.",
+  "ko": "공시는 풍력 블레이드 점검의 주요 고객사로 Siemens, RWE, Axess Group을 명시했다. Zoomable은 Siemens의 Hermes, ONYX Insight 시스템과 연동된다. 디펜스 부문에서는 KAiDEN 관련 싱가포르 A사, XAiDEN 관련 UAE A사가 언급되었으며, 2026년 신속시범사업에서는 LIG디펜스앤에어로스페이스와 구성한 컨소시엄이 언급되었다. 매출처 명은 영업기밀로 생략되었다."
+ },
+ "competition": {
+  "en": "The filing does not state a market share or ranking, and it names no competitors. The company says XAiDEN achieves the same tactical purpose at about one tenth of the cost of global competing models. The cost comparison is the company's own statement.",
+  "ko": "공시는 시장점유율이나 순위를 제시하지 않았으며, 경쟁사도 명시하지 않았다. 회사는 XAiDEN이 글로벌 경쟁 모델 대비 약 1/10 수준의 비용으로 동일한 전술적 목적을 달성한다고 밝혔다. 이 비용 비교는 회사의 주장이다."
+ },
+ "milestones": [
+  {
+   "year": "2025",
+   "en": "XAiDEN launched, with a supply contract of about USD 10mn (about KRW 14.7bn) signed with UAE A company and delivery scheduled for end June 2026.",
+   "ko": "XAiDEN을 출시했으며, UAE A사와 약 1,000만 달러 규모의 공급 계약을 체결했다. 납품은 2026년 6월 말로 예정되었다."
+  },
+  {
+   "year": "2026",
+   "en": "In June 2026, a consortium with LIG Defense and Aerospace was selected as final contractor for KAiDEN in the 25-2 rapid pilot programme for anti-drone hard-kill close defence.",
+   "ko": "2026년 6월 LIG디펜스앤에어로스페이스와 구성한 컨소시엄이 국내 '25-2차 신속시범사업(대드론 하드킬 근접방호체계)'의 최종계약자로 선정되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The filing says the company plans to build a mass production system to pursue global defense market entry.",
+   "ko": "공시는 회사가 양산 체계를 구축해 글로벌 방산 시장 진출을 추진할 계획이라고 밝혔다."
+  },
+  {
+   "en": "The filing says Aerial Intelligence is optimised for real-time AI inference and precise flight control under limited computing resources.",
+   "ko": "공시는 Aerial Intelligence가 제한된 연산 환경에서도 실시간 AI 추론과 정밀 비행 제어가 가능하도록 최적화되어 있다고 밝혔다."
+  },
+  {
+   "en": "The filing says KAiDEN uses a human-in-the-loop model, with people making strategic decisions and the drone carrying out tactical execution autonomously.",
+   "ko": "공시는 KAiDEN이 Human-in-the-Loop 방식을 채택해 전략적 결정은 사람이, 전술적 실행은 드론이 자율 수행한다고 밝혔다."
+  },
+  {
+   "en": "The filing says the company applies technology shared between Enterprise and Defense, which it describes as supporting cost competitiveness and business scalability.",
+   "ko": "공시는 엔터프라이즈와 디펜스 간 기술 공용화를 통해 사업 확장성과 원가 경쟁력을 강화하고 있다고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Defense unit prices can vary by contract timing and customisation scope, since the segment mixes R&D, pilot and early mass production stages, and the company has no standardised price system.",
+   "ko": "디펜스 부문은 연구개발, 시범사업, 초기 양산이 혼재되어 계약 시점과 커스터마이징 범위에 따라 공급 단가가 달라질 수 있다. 회사도 표준화된 단일 가격 체계가 없다고 밝혔다."
+  },
+  {
+   "en": "Export dependence is high, with exports at 88.42% of FY2025 revenue.",
+   "ko": "2025년 매출의 88.42%가 수출이어서 해외 시장 의존도가 높다."
+  },
+  {
+   "en": "Backlog is concentrated in one order, the UAE A company XAiDEN contract of KRW 14.678bn, out of total backlog of KRW 20.862bn as of the filing date.",
+   "ko": "증권신고서 제출일 기준 수주잔고 20,862백만원 중 UAE A사 XAiDEN 수주가 14,678백만원으로 대부분을 차지한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260810000140",
+  "checked": "2026-12-25",
+  "doc": "prospectus"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

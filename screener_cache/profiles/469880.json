@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "SPAC that will list on KOSDAQ and then merge with an unlisted company, with no other business",
+  "ko": "코스닥 상장 후 비상장법인과 합병하는 것을 유일한 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Hana 30 Special Purpose Acquisition Company was established on October 11, 2023. Under the Capital Markets Act, its sole business purpose is to list its shares on the KOSDAQ market and then merge with another company. The company states that it conducts no other business.",
+   "The company has no operating revenue. Its merger targets are unlisted companies, and in a merger it would issue common shares to the target's shareholders. The company expects targets with a pre-merger market cap of about KRW 40bn to 150bn, or net income of about KRW 2bn to 10bn, or technology special listing companies. No specific target or schedule has been fixed yet.",
+   "The company deposited or placed in trust KRW 14.0bn, which it states is 100% of the offering proceeds. Founder shareholders invested KRW 3.3bn in total, made up of KRW 0.305bn in shares and KRW 2.995bn in convertible bonds, which the company plans to use as operating funds. It estimates three-year operating costs of about KRW 0.761bn."
+  ],
+  "ko": [
+   "하나30호기업인수목적㈜는 2023년 10월 11일 설립되었다. 자본시장법에 따라 코스닥시장 상장 후 다른 회사와 합병하는 것을 유일한 사업목적으로 하며, 그 외 별도의 사업은 영위하지 않는다고 밝혔다.",
+   "당사는 영업수익을 창출하는 사업을 영위하지 않는다. 합병 대상은 비상장법인이며, 합병 시 합병대상 회사의 주주에게 당사 보통주를 교부하게 된다. 당사는 합병 전 시가총액 약 400억원~1,500억원 또는 당기순이익 약 20억원~100억원 사이의 기업과 기술특례상장 기업을 중점 대상으로 예상하였다. 구체적인 합병대상과 일정은 아직 확정되지 않았다.",
+   "당사는 공모자금의 100%인 140억원을 예치 또는 신탁하였다고 밝혔다. 발기주주는 주식 3억 500만원과 전환사채 29억 9,500만원, 합계 33억원을 투자하였으며, 이를 운용가능자금으로 사용할 계획이다. 3년간 운영비용은 약 7억 6,100만원으로 예상하였다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Established on October 11, 2023. Its sole purpose is a KOSDAQ listing followed by a merger with an unlisted company.",
+   "ko": "2023년 10월 11일 설립되었다. 코스닥시장 상장 후 비상장법인과 합병하는 것이 유일한 목적이다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the company does not complete a merger registration within 36 months of the first share payment date, it will begin dissolution, and deposited funds will be returned to investors under the articles.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 해산 절차를 진행하며, 정관에 따라 예치자금 등이 반환된다."
+  },
+  {
+   "en": "The company must list on KOSDAQ within 90 days of the first share payment date, and it will dissolve if it is delisted before the merger is registered. No merger target has been confirmed yet.",
+   "ko": "최초 주권 모집의 주금납입일로부터 90일 이내에 코스닥시장에 상장하지 못하면 해산하며, 합병등기 전에 상장폐지되는 경우에도 해산한다. 현재까지 합병대상 법인은 확정되지 않았다."
+  },
+  {
+   "en": "Merger approval requires a special resolution at a shareholder meeting, with at least two-thirds of votes cast and at least one-third of total issued shares. Founder shareholders cannot vote their shares on the merger.",
+   "ko": "합병에는 주주총회 특별결의가 필요하며, 출석주주 의결권의 3분의 2 이상과 발행주식총수의 3분의 1 이상의 승인이 요구된다. 발기주주는 보유 주식의 의결권을 행사할 수 없다."
+  }
+ ],
+ "governance": {
+  "en": "Founder shareholders have agreed not to vote their shares on the merger approval resolution and not to exercise appraisal rights. This applies to all their shares, including shares acquired after establishment. For deposited funds, founder shareholders waived residual distribution rights on shares issued before the first offering and on convertible bonds. Other shareholders receive deposited funds in proportion to their shareholding, with offering shares paid first up to the issue price.",
+  "ko": "발기주주는 합병승인 안건에 대하여 보유 주식의 의결권을 행사하지 않고, 주식매수청구권도 행사하지 않기로 하였다. 이는 설립 후 추가로 취득하는 주식에도 동일하게 적용된다. 예치자금 등의 분배와 관련하여 발기주주는 최초 모집 이전에 발행된 주식과 전환사채에 대한 잔여재산분배 및 상환 권리를 포기하였다. 그 외 주주에게는 보유비율에 따라 지급되며, 공모주식은 발행가액에 달할 때까지 우선 분배된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260305001409",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}
