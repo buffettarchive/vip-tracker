@@ -58,6 +58,7 @@ def base():
     # 얕은 checkout에서도 태그가 가리키는 커밋 하나만 받아 오면 두 커밋의 파일 목록을 비교할 수 있음
     if git("fetch", "-q", "--depth=1", "origin", f"+refs/tags/{TAG}:refs/tags/{TAG}").returncode == 0 and git("rev-parse", "-q", "--verify", TAG).returncode == 0:
         return TAG
+    git("fetch", "-q", "--deepen=1", "origin")       # 얕은 checkout에는 HEAD~1이 없을 수 있음
     return "HEAD~1"
 
 
@@ -67,7 +68,7 @@ def mark():
         return
     git("tag", "-f", TAG, "HEAD")
     r = git("push", "-q", "-f", "origin", f"refs/tags/{TAG}")
-    print("[indexnow] 기준 태그 이동" if r.returncode == 0 else f"[indexnow] 태그 push 실패: {r.stderr[:200]}")
+    print("[indexnow] 기준 태그 이동" if r.returncode == 0 else f"[indexnow] 태그 push 실패: {r.stderr.strip()[-600:]}")
 
 
 def changed():
