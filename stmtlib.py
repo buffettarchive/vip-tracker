@@ -19,6 +19,28 @@ def _load(p):
         return {}
 
 
+RATE = {}      # 원화가 아닌 통화로 보고하는 회사: 고유번호 → 원 환산율 (두산밥캣, 아남전자 USD, 중국 기업 CNY, JTC JPY)
+
+
+def load_rates(cache_dir="screener_cache", market="docs/market.json"):
+    """주요계정 캐시(fin3)의 보고 통화와 홈 화면 환율(market.json)로 환산율 표를 만듦. DART 전체 재무제표 값은 보고 통화 그대로라
+    원화 시가총액과 섞으면 P/E 13,315 같은 값이 나왔음 (두산밥캣은 미국 달러로 보고)"""
+    try:
+        q = json.load(open(market, encoding="utf-8")).get("quotes", {})
+        fx = {"USD": (q.get("USD/KRW") or {}).get("price"), "CNY": (q.get("CNY/KRW") or {}).get("price"), "JPY": (q.get("JPY/KRW") or {}).get("price"), "EUR": (q.get("EUR/KRW") or {}).get("price")}
+    except Exception:
+        return
+    for fn in sorted(os.listdir(cache_dir)):
+        if not re.fullmatch(r"fin3_\d{4}_\d{5}\.json", fn):
+            continue
+        for c, v in (_load(os.path.join(cache_dir, fn)) or {}).items():
+            for fs in ("CFS", "OFS"):
+                cur = ((v or {}).get(fs) or {}).get("_cur") if isinstance(v, dict) else None
+                if cur and cur != "KRW" and fx.get(cur):
+                    RATE[c] = fx[cur]
+                    break
+
+
 def stmt_load(cache_dir="screener_cache"):
     for fn in os.listdir(cache_dir):
         m = re.fullmatch(r"stmt_(\d{4})_(\d{5})\.json", fn)
@@ -119,6 +141,11 @@ def stmt_data(c, ft=None, shares=None):
         latest_annual_year = max(ann)
         if (qs[0][0], qs[0][1]) != (latest_annual_year, 4):
             out["ttm"] = {"p": "TTM", "end": "", "v": t, "shs": shs.get(qs[0])}
+    if RATE.get(c):                      # 보고 통화를 원으로 환산 (금액과 주당이익 모두, 비율은 그대로)
+        r_ = RATE[c]
+        for part in out["y"] + out["q"] + ([out["ttm"]] if out["ttm"] else []):
+            part["v"] = {k: (v * r_ if isinstance(v, (int, float)) else v) for k, v in part["v"].items()}
+        out["fx"] = r_
     return out
 
 

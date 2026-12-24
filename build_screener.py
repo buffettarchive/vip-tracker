@@ -1078,6 +1078,7 @@ def main():
     NEWS = load("news_latest.json", {}) or {}
     EST.update(load("est_hist.json", {}) or {})
     stmtlib.stmt_load(CACHE_DIR)
+    stmtlib.load_rates(CACHE_DIR)
     EARN = {}
     for t, lst in (load("filings.json", {}) or {}).items():
         for d, no, nm, en, who in lst:
@@ -1292,6 +1293,8 @@ def main():
             row["eps"] = et
         if row.get("eps") is not None and row.get("mcap"):        # 시가총액 의심으로 배수를 비운 종목은 그대로 둠
             row["pe"] = round(price / row["eps"], 2) if (price and row["eps"] > 0) else None
+        elif row.get("eps") is None:
+            row["pe"] = None                                       # Finviz처럼 EPS가 없으면 P/E도 없음 (LG 등 25종목)
         if not row.get("pe"):
             row["peg"] = None
         elif row.get("epsny") and row["epsny"] >= 1 and row["pe"] <= 1000:

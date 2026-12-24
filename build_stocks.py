@@ -1049,6 +1049,7 @@ def main():
     CONS = load(f"{CACHE}/consensus_summary.json", {}) or {}
     FILINGS = load(f"{CACHE}/filings.json", {}) or {}
     stmtlib.stmt_load(CACHE)
+    stmtlib.load_rates(CACHE)
     GOV.update(load(f"{CACHE}/gov.json", {}) or {})
     XC.update(load(f"{CACHE}/xcheck.json", {}) or {})
     HELDBY.update(load("docs/heldby.json", {}) or {})

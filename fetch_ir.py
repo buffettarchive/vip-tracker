@@ -368,8 +368,10 @@ def main():
             continue
         jobs.append((0, r["d"], t, "kirs", rid, r))
     # 리포트가 없는 종목: 사업보고서 (시가총액이 작은 종목도 모두, 이미 쓴 종목은 새 사업보고서가 나왔을 때만)
+    # 리포트 PDF를 두 번 받지 못한 종목도 사업보고서로 (APS이노베이션, 하이즈에어로, 프로티아가 이 때문에 빠져 있었음)
+    dead = {t for t, (rid, r) in latest.items() if state["failed"].get(f"kirs:{rid}", 0) >= 2 and not load(f"{PROF}/{t}.json", {})}
     for t, (c, v) in by_stock.items():
-        if t in latest:
+        if t in latest and t not in dead:
             continue
         cur = load(f"{PROF}/{t}.json", {}).get("source", {})
         if cur.get("type") == "dart" and (cur.get("checked") or "") >= (TODAY - dt.timedelta(days=30)).isoformat():
