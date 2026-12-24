@@ -176,10 +176,13 @@ def metrics(c, mcap, shares=None):
                 out["roic"] = op * 0.78 / ic * 100   # 세후 영업이익(법인세율 22% 가정) / 투하자본
     gb = base if (g(base, "gp") is not None or g(base, "cogs") is not None) else (y[0]["v"] if y else {})
     grev = g(gb, "rev")
-    if grev and g(gb, "gp") is not None:
+    # 매출총이익률은 손익계산서에 매출총이익을 적은 회사만 (FnGuide, 네이버증권과 같이). 영업수익, 영업비용 한 줄로 적는 회사
+    # (바이오, 금융)는 영업비용이 매출원가 계정에 잡혀 -438,151% 같은 값이 나왔음
+    if grev and grev > 0 and g(gb, "gp") is not None:
         out["gm"] = g(gb, "gp") / grev * 100
-    elif grev and g(gb, "cogs") is not None:
-        out["gm"] = (grev - g(gb, "cogs")) / grev * 100
+    # Finviz의 EPS (ttm): 최근 4개 분기 기본주당이익 합, TTM이 없으면 최근 사업연도
+    if g(base, "eps") is not None:
+        out["eps_ttm"] = g(base, "eps")
     ys = [x["v"] for x in y]
     if len(ys) >= 4:
         out["s3"] = cagr(ys[3].get("rev"), ys[0].get("rev"), 3)

@@ -1285,9 +1285,23 @@ def main():
             for k in ("mcap", "mcap_usd", "pe", "ps", "pb", "peg", "evebitda", "evsales", "pc", "pfcf"):     # 시가총액으로 계산한 배수 모두 (PEG 1,055,663 문제)
                 row[k] = None
             suspect += 1
-        # 순이익(연결)은 양수인데 지배주주 EPS가 0 이하이면 P/E가 의미 없음 (085810 EPS -16인데 P/E 5,811)
-        if row.get("pe") and row.get("eps") is not None and row["eps"] <= 0:
-            row["pe"] = row["peg"] = None
+        # Finviz와 같은 정의: EPS (ttm) = 최근 4개 분기 기본주당이익 합, P/E = 현재가 / EPS (ttm). EPS가 0 이하면 P/E 없음
+        # (예전: P/E는 시가총액 / 연간 순이익, EPS는 연간 기본주당이익이라 같은 화면에서 0.96과 3.41처럼 어긋났음)
+        et = row.pop("eps_ttm", None)
+        if et is not None:
+            row["eps"] = et
+        if row.get("eps") is not None and row.get("mcap"):        # 시가총액 의심으로 배수를 비운 종목은 그대로 둠
+            row["pe"] = round(price / row["eps"], 2) if (price and row["eps"] > 0) else None
+        if not row.get("pe"):
+            row["peg"] = None
+        elif row.get("epsny") and row["epsny"] >= 1 and row["pe"] <= 1000:
+            row["peg"] = round(row["pe"] / row["epsny"], 2)
+        # 최근 보고서 기준일 뒤에 상장한 회사(신규 스팩 등)는 자본이 공모 전 금액이라 P/B가 수십 배로 나옴: 상장 뒤 보고서가 나올 때까지 비움
+        lab = recent_label.get(c)
+        if lab and row.get("ipo") and row.get("pb"):
+            end = f"{lab[0]}-" + {"11013": "03-31", "11012": "06-30", "11014": "09-30", "11011": "12-31"}.get(lab[1], "12-31")
+            if row["ipo"] > end:
+                row["pb"] = None
         out_rows.append([rnd(row[k]) if isinstance(row.get(k), float) else row.get(k) for k in FIELDS])   # metrics는 값이 없는 항목을 빼고 돌려줌
         GSRC.append((c, row["sec"], row["ind"], row.get("mcap")))
 
