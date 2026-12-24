@@ -2,7 +2,8 @@
 ops/indexnow.py - 바뀐 페이지 주소를 IndexNow(Bing 등)에 알림
 
 사용
-  python ops/indexnow.py            직전 커밋(HEAD~1..HEAD)에서 바뀐 docs/ 아래 HTML 페이지만 제출
+  python ops/indexnow.py            지난 제출 지점(태그 indexnow-last) 이후 바뀐 docs/ 아래 HTML 페이지만 제출하고 태그를 HEAD로 옮김.
+                                    누가 커밋했든(봇, 사람) 바뀐 페이지는 한 번씩 제출됨. 태그가 없으면 HEAD~1 기준
   python ops/indexnow.py --all      sitemap.xml의 주소 전체를 제출 (처음 한 번)
   python ops/indexnow.py --dry      제출하지 않고 목록만 출력
 
@@ -43,9 +44,34 @@ def indexable(path):
     return "noindex" not in head and 'http-equiv="refresh"' not in head
 
 
+TAG = "indexnow-last"
+
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True)
+
+
+def base():
+    # 얕은 checkout에서도 태그가 가리키는 커밋 하나만 받아 오면 두 커밋의 파일 목록을 비교할 수 있음
+    if git("fetch", "-q", "--depth=1", "origin", f"+refs/tags/{TAG}:refs/tags/{TAG}").returncode == 0 and git("rev-parse", "-q", "--verify", TAG).returncode == 0:
+        return TAG
+    return "HEAD~1"
+
+
+def mark():
+    """제출을 마친 지점을 태그로 남김 (GitHub Actions에서만)"""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    git("tag", "-f", TAG, "HEAD")
+    r = git("push", "-q", "-f", "origin", f"refs/tags/{TAG}")
+    print("[indexnow] 기준 태그 이동" if r.returncode == 0 else f"[indexnow] 태그 push 실패: {r.stderr[:200]}")
+
+
 def changed():
+    b = base()
+    print(f"[indexnow] 비교 기준 {b}")
     try:
-        out = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD", "--", DOCS],
+        out = subprocess.run(["git", "diff", "--name-only", b, "HEAD", "--", DOCS],
                              capture_output=True, text=True, check=True).stdout.split()
     except Exception as e:
         print("[indexnow] git diff 실패:", e)
@@ -62,16 +88,19 @@ def from_sitemap():
 
 
 def submit(k, urls):
+    ok = True
     for i in range(0, len(urls), MAX):
         body = json.dumps({"host": HOST, "key": k, "keyLocation": f"{SITE}/{k}.txt", "urlList": urls[i:i + MAX]}).encode()
         req = urllib.request.Request(ENDPOINT, data=body, headers={"Content-Type": "application/json; charset=utf-8"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 print(f"[indexnow] {len(urls[i:i + MAX])}건 제출, 응답 {r.status}")
+                ok = ok and r.status in (200, 202)
         except urllib.error.HTTPError as e:
-            print(f"[indexnow] 응답 {e.code}: {e.read()[:300]!r}")
+            print(f"[indexnow] 응답 {e.code}: {e.read()[:300]!r}"); ok = False
         except Exception as e:
-            print("[indexnow] 제출 실패:", e)
+            print("[indexnow] 제출 실패:", e); ok = False
+    return ok
 
 
 def main():
@@ -82,8 +111,11 @@ def main():
     urls = from_sitemap() if "--all" in sys.argv else changed()
     urls = list(dict.fromkeys(urls))
     print(f"[indexnow] 대상 {len(urls)}건", *urls[:5], "..." if len(urls) > 5 else "", sep="\n  ")
-    if urls and "--dry" not in sys.argv:
-        submit(k, urls)
+    if "--dry" in sys.argv:
+        return
+    if not urls or submit(k, urls):
+        if "--all" not in sys.argv:
+            mark()          # 실패하면 태그를 그대로 두어 다음 실행에서 다시 제출
 
 
 if __name__ == "__main__":
