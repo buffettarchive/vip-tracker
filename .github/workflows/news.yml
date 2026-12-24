@@ -26,6 +26,8 @@ jobs:
       - name: 뉴스와 리포트
         env:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python fetch_news.py
       - name: 경제지표 일정
         continue-on-error: true

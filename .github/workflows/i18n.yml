@@ -43,6 +43,8 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python build_i18n.py
       - name: 머리말, 꼬리말 채우기와 한국어판 생성 (docs/ko)
         run: python build_shell.py

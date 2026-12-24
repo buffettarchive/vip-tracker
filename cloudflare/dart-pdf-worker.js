@@ -6,7 +6,7 @@
  *
  * 사용: GET https://<worker 주소>/?rcp=접수번호14자리&dcm=문서번호&name=파일이름
  * 차트: GET https://<worker 주소>/chart?s=005930.KS&r=1d|5d|2y|10y  (종목 페이지 주가 차트, Yahoo Finance 시세. 당일 분봉 1분, 일봉 15분 캐시)
- * 뉴스: GET /news?s=005930&l=en|ko  (네이버 증권 종목 뉴스 제목과 링크, 영문은 DEEPL_KEY 비밀값이 있으면 번역, 30분 캐시)
+ * 뉴스: GET /news?s=005930&l=en|ko  (네이버 증권 종목 뉴스 제목과 링크, 영문은 DeepL, Gemini, Workers AI 순으로 번역(제목별 30일 캐시), 목록 30분 캐시)
  * 애널리스트: GET /analyst?s=005930&l=en|ko  (네이버 증권 컨센서스 목표주가와 투자의견, 증권사 리포트 목록, 6시간 캐시)
  * 안전장치: DART 공시 PDF만, 허용된 사이트(koreanstocks.net, 구 buffettarchive.co.kr)에서 온 요청만 처리. 같은 공시는 하루 동안 캐시.
  */
@@ -159,22 +159,82 @@ async function naverJson(path) {
   let j = null; try { j = JSON.parse(text); } catch (e) {}
   return { ok: r.ok, j, raw: text.slice(0, 1500) };
 }
-// 제목 번역: 비밀값 DEEPL_KEY가 있으면 DeepL, 없고 Workers AI 연결(AI)이 있으면 Cloudflare 번역 모델(m2m100). 둘 다 없으면 한국어 원문 그대로
-async function translate(env, texts) {
-  if (!texts.length) return null;
+// 제목 번역: DeepL(비밀값 DEEPL_KEY) → Google Gemini 무료 티어(비밀값 GEMINI_KEY, 선택 GEMINI_MODEL) → Workers AI(바인딩 AI, m2m100)
+// 제목 하나하나의 번역을 30일 캐시해 30분마다 뉴스 목록을 새로 받아도 같은 제목은 다시 번역하지 않는다
+const TR_TTL = 30 * 86400;
+let deeplOffUntil = 0, geminiOffUntil = 0;
+const GEMINI_PROMPT = `You translate Korean stock market headlines and analyst report titles into concise, natural financial English as used by Bloomberg, Reuters and Finviz.
+Return ONLY a JSON array of strings, same length and order as the input. No Korean characters, no explanations, no trailing periods.
+Keep numbers, tickers, percentages and dates exactly. 억원 and 조원 amounts become KRW figures (500억원 -> KRW 50 billion).
+Use official English company names when well known (삼성전자 Samsung Electronics, SK하이닉스 SK hynix, 현대차 Hyundai Motor).
+Glossary: 수주잔고 order backlog; 수주 order win; 흑자전환 swing to profit; 적자전환 swing to loss; 유상증자 rights offering; 무상증자 bonus issue;
+전환사채 convertible bonds; 자기주식 취득 share buyback; 자기주식 소각 share cancellation; 자사주 treasury shares; 공매도 short selling;
+주주환원 shareholder returns; 실적 컨센서스 earnings consensus; 어닝 서프라이즈 earnings beat; 어닝 쇼크 earnings miss;
+목표주가 상향 target price raised; 목표주가 하향 target price cut; 투자의견 rating; 매수 Buy; 중립 Hold; 영업이익 operating profit;
+매출 revenue; 순이익 net profit; 잠정실적 preliminary results; 최대주주 largest shareholder; 상장폐지 delisting; 거래정지 trading halt.
+Input:
+`;
+async function trKey(t) {
+  const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(t));
+  return new Request("https://cache.local/tr1/" + [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join(""));
+}
+async function deeplTr(env, texts) {
   const key = env && env.DEEPL_KEY;
-  if (key) {
-    const host = key.endsWith(":fx") ? "https://api-free.deepl.com" : "https://api.deepl.com";
-    const body = new URLSearchParams(); texts.forEach(t => body.append("text", t)); body.append("source_lang", "KO"); body.append("target_lang", "EN-US");
+  if (!key || Date.now() < deeplOffUntil) return null;
+  const host = key.endsWith(":fx") ? "https://api-free.deepl.com" : "https://api.deepl.com";
+  const body = new URLSearchParams(); texts.forEach(t => body.append("text", t)); body.append("source_lang", "KO"); body.append("target_lang", "EN-US");
+  try {
     const r = await fetch(host + "/v2/translate", { method: "POST", headers: { "Authorization": "DeepL-Auth-Key " + key }, body });
-    if (r.ok) { const j = await r.json(); return (j.translations || []).map(x => x.text); }
-  }
-  if (env && env.AI) {
-    const out = await Promise.all(texts.map(t => env.AI.run("@cf/meta/m2m100-1.2b", { text: t, source_lang: "korean", target_lang: "english" })
-      .then(r => (r && r.translated_text) || null).catch(() => null)));
-    return out.some(Boolean) ? out.map((x, i) => x || texts[i]) : null;
+    if (r.ok) { const j = await r.json(); return (j.translations || []).map(x => x.text || null); }
+    if (r.status === 456 || r.status === 403 || r.status === 429) deeplOffUntil = Date.now() + 3600e3;   // 한도 소진 등: 1시간 동안 건너뜀
+  } catch (e) {}
+  return null;
+}
+async function geminiTr(env, texts) {
+  const key = env && env.GEMINI_KEY;
+  if (!key || Date.now() < geminiOffUntil) return null;
+  const models = [...new Set([env.GEMINI_MODEL, "gemini-flash-lite-latest", "gemini-flash-latest"].filter(Boolean))];
+  for (const m of models) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+        method: "POST", headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: GEMINI_PROMPT + JSON.stringify(texts) }] }],
+          generationConfig: { temperature: 0.1, responseMimeType: "application/json", responseSchema: { type: "ARRAY", items: { type: "STRING" } } } }) });
+      if (r.status === 404) continue;
+      if (r.status === 429) { geminiOffUntil = Date.now() + 60e3; return null; }   // 분당 한도: 1분 쉬고 Workers AI로
+      if (!r.ok) return null;
+      const j = await r.json();
+      const arr = JSON.parse(((((j.candidates || [])[0] || {}).content || {}).parts || []).map(p => p.text || "").join(""));
+      if (!Array.isArray(arr) || arr.length !== texts.length) return null;
+      return arr.map(x => (x && !/[가-힣]/.test(x)) ? String(x).trim() : null);
+    } catch (e) { return null; }
   }
   return null;
+}
+async function aiTr(env, texts) {
+  if (!(env && env.AI)) return null;
+  return Promise.all(texts.map(t => env.AI.run("@cf/meta/m2m100-1.2b", { text: t, source_lang: "korean", target_lang: "english" })
+    .then(r => (r && r.translated_text) || null).catch(() => null)));
+}
+async function translate(env, texts, ctx) {
+  if (!texts.length) return null;
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const out = new Array(texts.length).fill(null), keys = await Promise.all(texts.map(trKey));
+  if (cache) await Promise.all(keys.map(async (k, i) => { const h = await cache.match(k); if (h) out[i] = await h.text(); }));
+  let miss = texts.map((t, i) => out[i] ? -1 : i).filter(i => i >= 0);
+  for (const step of [deeplTr, geminiTr, aiTr]) {
+    if (!miss.length) break;
+    const res = await step(env, miss.map(i => texts[i]));
+    if (!res) continue;
+    const save = [];
+    miss.forEach((i, j) => { if (res[j]) { out[i] = res[j]; save.push(i); } });
+    if (cache && step !== aiTr) {   // 품질이 낮은 m2m100 결과는 오래 두지 않음
+      const p = Promise.all(save.map(i => cache.put(keys[i], new Response(out[i], { headers: { "Cache-Control": `public, max-age=${TR_TTL}` } }))));
+      ctx && ctx.waitUntil ? ctx.waitUntil(p) : await p;
+    }
+    miss = miss.filter(i => !out[i]);
+  }
+  return out.some(Boolean) ? out : null;   // 번역 못 한 항목은 null (호출부가 원문으로 두고 짧게 캐시)
 }
 
 // 종목 뉴스: 네이버 증권 종목 뉴스 (제목, 언론사, 시각, 네이버 뉴스 링크. 본문은 가져오지 않음)
@@ -196,10 +256,11 @@ async function news(u, origin, ctx, env) {
     }
     if (!items.length) return { items: [], raw: res.raw };
     if (lang === "en") {
-      const tr = await translate(env, items.map(x => x.ko));
+      const tr = await translate(env, items.map(x => x.ko), ctx);
       if (tr) items.forEach((x, i) => { x.t = tr[i] || x.ko; });
       items.forEach(x => { x.tr = !!tr; });
       if (!tr) { items.sort((a, b) => (b.d || 0) - (a.d || 0)); return { items, _retry: true }; }
+      if (tr.some(x => !x)) { items.sort((a, b) => (b.d || 0) - (a.d || 0)); return { items, _retry: true }; }
     }
     items.sort((a, b) => (b.d || 0) - (a.d || 0));
     return { items };
@@ -223,8 +284,9 @@ async function analyst(u, origin, ctx, env) {
     const out = { tmean: num(pick(ci, ["priceTargetMean", "targetPrice"])), rmean: num(pick(ci, ["recommMean", "recommendMean"])), asof: pick(ci, ["createDate", "date"]), reps };
     if (out.tmean == null && !reps.length) return { reps: [], raw: res.raw };
     if (lang === "en" && reps.length) {
-      const tr = await translate(env, reps.map(x => x.ko));
-      if (tr) reps.forEach((x, i) => { x.t = tr[i] || x.ko; }); else out._retry = true;
+      const tr = await translate(env, reps.map(x => x.ko), ctx);
+      if (tr) reps.forEach((x, i) => { x.t = tr[i] || x.ko; });
+      if (!tr || tr.some(x => !x)) out._retry = true;
     }
     return out;
   });

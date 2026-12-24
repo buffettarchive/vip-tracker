@@ -13,6 +13,7 @@ fetch_etf.py - 국내 상장 ETF 스크리너 자료 (docs/etf.json)
 영문 표기는 screener_cache/etf_en.json 사전으로 바꾸고, 사전에 없는 한글이 남으면 영문판에서는 비워 둡니다.
   python fetch_etf.py --build   원자료만으로 docs/etf.json 다시 만들기 (네트워크 없음)
 """
+import trlib
 import json, os, re, sys, time, datetime as dt
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
@@ -277,30 +278,13 @@ def classify(ko, tab, lev, ctry):
 
 def deepl(texts, bucket, D):
     """DeepL 번역을 사전(D[bucket])에 저장 (DEEPL_API_KEY가 있을 때). 월 한도 90%를 넘으면 하지 않음"""
-    key = os.environ.get("DEEPL_API_KEY", "")
-    if not key or not texts:
+    if not texts or not trlib.available():
         return 0
-    host = "https://api-free.deepl.com" if key.endswith(":fx") else "https://api.deepl.com"
-    hd = {"Authorization": "DeepL-Auth-Key " + key}
-    try:
-        u = S.get(host + "/v2/usage", headers=hd, timeout=15).json()
-        if u.get("character_limit") and u.get("character_count", 0) + sum(map(len, texts)) > u["character_limit"] * 0.9:
-            log("DeepL 월 한도 90% 도달, 건너뜀"); return 0
-    except Exception:
-        pass
     n = 0
-    for i in range(0, len(texts), 50):
-        chunk = texts[i:i + 50]
-        try:
-            r = S.post(host + "/v2/translate", headers=hd, data=[("text", t) for t in chunk] + [("source_lang", "KO"), ("target_lang", "EN-US")], timeout=60)
-            if r.status_code != 200:
-                log("DeepL", r.status_code); break
-            for t, x in zip(chunk, r.json().get("translations", [])):
-                if x.get("text") and (bucket == "summary" or not HANGUL.search(x["text"])):
-                    D.setdefault(bucket, {})[t] = x["text"].replace("·", ", ").replace("\u201c", "").replace("\u201d", "").replace('"', "")
-                    n += 1
-        except Exception as e:
-            log("DeepL 오류", e); break
+    for t, x in zip(texts, trlib.translate(texts, 50)):   # DeepL (월 90%까지), 그다음 Gemini
+        if x and (bucket == "summary" or not HANGUL.search(x)):
+            D.setdefault(bucket, {})[t] = x.replace("·", ", ").replace("\u201c", "").replace("\u201d", "").replace('"', "")
+            n += 1
     return n
 
 

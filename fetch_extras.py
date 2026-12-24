@@ -9,6 +9,7 @@ fetch_extras.py - 종목 페이지와 스크리너에 넣는 추가 자료 (매�
 
 목표주가 평균은 증권사마다 최근 90일 안의 가장 최근 리포트 하나만 써서 계산함 (오래된 목표가가 평균을 끌어올리지 않게)
 """
+import trlib
 import os, re, json, time, html, datetime as dt
 import requests
 
@@ -45,20 +46,11 @@ TR = load("tr_en.json", {})
 
 def translate(texts):
     todo = [t for t in dict.fromkeys(texts) if t and t not in TR]
-    if not todo or not DEEPL:
+    if not todo or not trlib.available():
         return
-    host = "https://api-free.deepl.com" if DEEPL.endswith(":fx") else "https://api.deepl.com"
-    for i in range(0, len(todo), 40):
-        chunk = todo[i:i + 40]
-        try:
-            r = S.post(host + "/v2/translate", headers={"Authorization": "DeepL-Auth-Key " + DEEPL},
-                       data=[("text", t) for t in chunk] + [("source_lang", "KO"), ("target_lang", "EN-US")], timeout=30)
-            if r.status_code != 200:
-                log("DeepL", r.status_code, r.text[:200]); break
-            for t, x in zip(chunk, r.json().get("translations", [])):
-                TR[t] = x.get("text") or t
-        except Exception as e:
-            log("DeepL 오류", e); break
+    for t, x in zip(todo, trlib.translate(todo)):   # DeepL (월 90%까지), 그다음 Gemini
+        if x:
+            TR[t] = x
     save("tr_en.json", TR)
 
 

@@ -12,6 +12,7 @@ fetch_biz.py - 사업보고서의 부문별, 지역별 매출 (종목 페이지 
       screener_cache/biz_text.json {종목: 사업 개요 앞부분}
       screener_cache/biz_state.json (처리한 접수번호)
 """
+import trlib
 import datetime as dt
 import io
 import json
@@ -169,27 +170,17 @@ REG_EN = {"수출": "Exports", "내수": "Domestic", "국내": "Domestic", "해�
 
 def translate(names, cache):
     """부문, 지역 이름 영문화: 지역은 사전, 나머지는 DeepL (DEEPL_API_KEY가 있을 때, 결과는 cache에 저장)"""
-    key = os.environ.get("DEEPL_API_KEY", "")
     todo = [n for n in dict.fromkeys(names) if n not in cache and re.search(r"[가-힣]", n)]
     for n in list(todo):
         k = re.sub(r"\s+", "", n)
         if k in REG_EN:
             cache[n] = REG_EN[k]; todo.remove(n)
-    if not key or not todo:
+    if not trlib.available() or not todo:
         return
-    host = "https://api-free.deepl.com" if key.endswith(":fx") else "https://api.deepl.com"
-    for i in range(0, min(len(todo), 3000), 50):
-        chunk = todo[i:i + 50]
-        try:
-            r = S.post(host + "/v2/translate", headers={"Authorization": "DeepL-Auth-Key " + key},
-                       data=[("text", t) for t in chunk] + [("source_lang", "KO"), ("target_lang", "EN-US")], timeout=60)
-            if r.status_code != 200:
-                log("DeepL", r.status_code); return
-            for t, x in zip(chunk, r.json().get("translations", [])):
-                if x.get("text") and not re.search(r"[가-힣]", x["text"]):
-                    cache[t] = x["text"].replace("·", ", ").replace('"', "")
-        except Exception as e:
-            log("DeepL 오류", e); return
+    todo = todo[:3000]
+    for t, x in zip(todo, trlib.translate(todo, 50)):   # DeepL (월 90%까지), 그다음 Gemini
+        if x and not re.search(r"[가-힣]", x):
+            cache[t] = x.replace("·", ", ").replace('"', "")
 
 
 def main():

@@ -11,8 +11,10 @@ build_i18n.py - 영어판 대시보드용 번역 사전(docs/i18n_en.json) 생�
 환경변수
   DART_API_KEY   필수 (회사 영문명)
   DEEPL_API_KEY  선택 (없으면 규칙 기반 번역과 로마자 표기만 사용)
+  GEMINI_API_KEY 선택 (DeepL이 없거나 한도에 걸리면 Gemini 무료 티어, trlib.py)
 """
 
+import trlib
 import os, io, re, json, time, zipfile
 import datetime as dt
 import xml.etree.ElementTree as ET
@@ -21,7 +23,7 @@ import requests
 DOCS = "docs"
 OUT = os.path.join(DOCS, "i18n_en.json")
 DART_KEY = os.environ.get("DART_API_KEY", "")
-DEEPL_KEY = os.environ.get("DEEPL_API_KEY", "")
+DEEPL_KEY = os.environ.get("DEEPL_API_KEY", "") or os.environ.get("GEMINI_API_KEY", "")  # 기계 번역 사용 가능 여부
 DEEPL_BUDGET = 40000          # 1회 실행당 DeepL 최대 글자 수 (무료 한도 보호)
 HANGUL = re.compile(r"[가-힣]")
 
@@ -348,23 +350,14 @@ def deepl(texts):
     global _deepl_used
     if not DEEPL_KEY or not texts:
         return {}
-    host = "https://api-free.deepl.com" if DEEPL_KEY.endswith(":fx") else "https://api.deepl.com"
     out = {}
     batch = []
     def flush(b):
         if not b:
             return
-        try:
-            r = requests.post(f"{host}/v2/translate", headers={"Authorization": f"DeepL-Auth-Key {DEEPL_KEY}"},
-                              data=[("text", t) for t in b] + [("source_lang", "KO"), ("target_lang", "EN-US")],
-                              timeout=30)
-            if r.status_code == 200:
-                for src, tr in zip(b, r.json().get("translations", [])):
-                    out[src] = tr.get("text", "").strip()
-            else:
-                print(f"[DeepL] HTTP {r.status_code} {r.text[:200]}")
-        except Exception as e:
-            print(f"[DeepL] 실패: {e}")
+        for src, tr in zip(b, trlib.translate(b)):   # DeepL, 막히면 Gemini
+            if tr:
+                out[src] = tr.strip()
     for t in texts:
         if _deepl_used + len(t) > DEEPL_BUDGET:
             print("[DeepL] 이번 실행 한도 도달, 나머지는 다음 실행")

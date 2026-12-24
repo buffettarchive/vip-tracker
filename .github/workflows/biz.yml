@@ -28,6 +28,8 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           BIZ_BUDGET: '900'
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       - name: 커밋 & 푸시
         run: |
           git config user.name "github-actions[bot]"

@@ -5,6 +5,7 @@
 오른쪽 열(Finviz의 Blogs 자리)은 증권사 리포트 제목: screener_cache/consensus_summary.json의 최근 리포트.
 출력: docs/news.json
 """
+import trlib
 import datetime as dt
 import json
 import os
@@ -75,34 +76,14 @@ def fetch(cat, pages):
 
 def translate(texts, tr):
     todo = [t for t in dict.fromkeys(texts) if t and t not in tr][:TR_MAX]
-    if not todo or not DEEPL:
+    if not todo or not trlib.available():
         return 0
-    host = "https://api-free.deepl.com" if DEEPL.endswith(":fx") else "https://api.deepl.com"
-    # 월 한도 보호: 이번 달 사용량이 한도의 90%를 넘으면 이번 실행은 번역하지 않음
-    try:
-        u = S.get(host + "/v2/usage", headers={"Authorization": "DeepL-Auth-Key " + DEEPL}, timeout=15).json()
-        used, lim = u.get("character_count", 0), u.get("character_limit") or 0
-        print(f"DeepL 사용량 {used:,}/{lim:,}")
-        if lim and used + sum(len(t) for t in todo) > lim * 0.9:
-            print("DeepL 월 한도 90% 도달, 번역 건너뜀")
-            return 0
-    except Exception as e:
-        print("DeepL 사용량 확인 실패", e)
     n = 0
-    for i in range(0, len(todo), 40):
-        chunk = todo[i:i + 40]
-        try:
-            r = S.post(host + "/v2/translate", headers={"Authorization": "DeepL-Auth-Key " + DEEPL},
-                       data=[("text", t) for t in chunk] + [("source_lang", "KO"), ("target_lang", "EN-US")], timeout=30)
-            if r.status_code != 200:
-                print("DeepL", r.status_code, r.text[:200])
-                break
-            for t, x in zip(chunk, r.json().get("translations", [])):
-                tr[t] = [x.get("text") or "", int(time.time())]
-                n += 1
-        except Exception as e:
-            print("DeepL 오류", e)
-            break
+    for t, x in zip(todo, trlib.translate(todo)):   # DeepL (월 90%까지), 그다음 Gemini
+        if x:
+            tr[t] = [x, int(time.time())]
+            n += 1
+    print(trlib.summary())
     return n
 
 

@@ -26,6 +26,8 @@ jobs:
       - run: python fetch_etf.py
         env:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       - name: ETF 페이지
         run: python build_etfs.py
       - name: 커밋 & 푸시
