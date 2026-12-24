@@ -25,3 +25,4 @@ jobs:
       - run: python fetch_market.py
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}

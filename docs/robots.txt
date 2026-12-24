@@ -5,5 +5,8 @@ Disallow: /screener.html?
 Disallow: /ko/screener.html?
 Disallow: /etf.html?
 Disallow: /ko/etf.html?
+# Add to watchlist links (watchlist.html?add=) only act in the visitor's browser
+Disallow: /watchlist.html?
+Disallow: /ko/watchlist.html?
 
 Sitemap: https://koreanstocks.net/sitemap.xml

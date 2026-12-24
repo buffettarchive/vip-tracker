@@ -164,7 +164,13 @@ def doc_sections(corp, rno):
         if len(text) >= 1500:
             return rno, text
         best = max(best, text, key=len)
-    log(f"  {corp} {rno} 사업 절을 찾지 못함 (파일 {len(files)}개)")
+    titles = []
+    for info in files[:2]:
+        try:
+            titles += [re.sub(r"<[^>]+>", "", m).strip() for m in re.findall(r"<TITLE[^>]*>.*?</TITLE>", zf.read(info).decode("utf-8", "replace"))[:30]]
+        except Exception:
+            pass
+    log(f"  {corp} {rno} 사업 절을 찾지 못함 (파일 {len(files)}개, 가장 긴 추출 {len(best)}자), 제목: {' / '.join(t for t in titles if '사업' in t or '개요' in t)[:400]}")
     return rno, best
 
 

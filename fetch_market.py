@@ -1,7 +1,7 @@
 """
 fetch_market.py — 시장 지표 수집 → docs/market.json
 ──────────────────────────────────────────────────────
-KOSPI, KOSDAQ, S&P 500, USD/KRW, KOSPI 200 야간선물
+KOSPI, KOSDAQ, S&P 500, USD/KRW, KOSPI 200 야간선물, 국고채 10년(홈 상단 차트)
 Yahoo Finance API 사용 (무료, 인증 불필요)
 GitHub Actions cron에서 5분마다 실행.
 
@@ -237,6 +237,70 @@ def fetch_intraday(symbol):
         return None
 
 
+def daily_yahoo(symbol, n=125):
+    """일봉 (t, o, h, l, c) 최근 n개, 오래된 순. 홈 상단 원/달러 차트용"""
+    try:
+        r = s.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"interval": "1d", "range": "1y"}, timeout=10)
+        res = r.json()["chart"]["result"][0]
+        q = res["indicators"]["quote"][0]
+        out = {"t": [], "o": [], "h": [], "l": [], "c": []}
+        for i, t in enumerate(res.get("timestamp") or []):
+            row = [q["open"][i], q["high"][i], q["low"][i], q["close"][i]]
+            if None in row:
+                continue
+            out["t"].append(t)
+            for k, v in zip("ohlc", row):
+                out[k].append(round(v, 2))
+        for k in out:
+            out[k] = out[k][-n:]
+        out["src"] = "Yahoo Finance"
+        return out if len(out["t"]) > 1 else None
+    except Exception as e:
+        print(f"[warn] daily {symbol}: {e}", file=sys.stderr)
+        return None
+
+
+def daily_ktb10(n=125):
+    """국고채 10년 금리 일별 (연%). 한국은행 ECOS 키(ECOS_API_KEY)가 있으면 ECOS 817Y002 국고채(10년) 종가,
+    없으면 네이버 증권 시장지표(KR10YT=RR) 일별 시가, 고가, 저가, 종가."""
+    key = os.environ.get("ECOS_API_KEY", "")
+    out = {"t": [], "o": [], "h": [], "l": [], "c": []}
+    try:
+        if key:
+            end = dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
+            url = (f"https://ecos.bok.or.kr/api/StatisticSearch/{key}/json/kr/1/{n + 20}/817Y002/D/"
+                   f"{(end - dt.timedelta(days=n * 2)).strftime('%Y%m%d')}/{end.strftime('%Y%m%d')}/010210000")
+            rows = s.get(url, timeout=15).json()["StatisticSearch"]["row"]
+            for x in rows:
+                d = dt.datetime.strptime(x["TIME"], "%Y%m%d").replace(hour=15, minute=30, tzinfo=ZoneInfo("Asia/Seoul"))
+                v = float(x["DATA_VALUE"])
+                out["t"].append(int(d.timestamp()))
+                for k in "ohlc":
+                    out[k].append(v)
+            out["src"] = "Bank of Korea ECOS"
+        else:
+            rows = []
+            for page in (1, 2, 3):
+                j = s.get("https://api.stock.naver.com/marketindex/bond/KR10YT=RR/prices", params={"page": page, "pageSize": 60}, timeout=15).json()
+                if not j:
+                    break
+                rows += j
+                if len(rows) >= n:
+                    break
+            for x in reversed(rows[:n]):
+                t = int(dt.datetime.fromisoformat(x["localTradedAt"]).timestamp())
+                out["t"].append(t)
+                for k, f in zip("ohlc", ("openPrice", "highPrice", "lowPrice", "closePrice")):
+                    out[k].append(float(x[f]))
+            out["src"] = "Naver Finance"
+        for k in "tohlc":
+            out[k] = out[k][-n:]
+        return out if len(out["t"]) > 1 else None
+    except Exception as e:
+        print(f"[warn] daily KTB 10Y: {e}", file=sys.stderr)
+        return None
+
+
 def gh_get_file():
     url = f"{GH_API}/repos/{GH_OWNER}/{GH_REPO}/contents/{GH_PATH}?ref={GH_BRANCH}"
     r = s.get(url, headers=GH_HEADERS, timeout=15)
@@ -302,10 +366,24 @@ def main():
             intraday[name] = bars
         time.sleep(0.3)
 
+    # 홈 상단 차트 3, 4번째 칸: 원/달러, 국고채 10년 (일봉)
+    daily = {}
+    fx = daily_yahoo("KRW=X")
+    if fx:
+        daily["USD/KRW"] = fx
+    kt = daily_ktb10()
+    if kt:
+        daily["Korea 10Y"] = kt
+        c = kt["c"]
+        quotes["Korea 10Y"] = {"price": c[-1], "prev_close": c[-2], "change": round(c[-1] - c[-2], 4),
+                               "change_pct": round((c[-1] / c[-2] - 1) * 100, 2) if c[-2] else 0}
+        print(f"  Korea 10Y: {c[-1]} ({kt['src']})")
+
     payload = {
         "updated_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "quotes": quotes,
         "intraday": intraday,
+        "daily": daily,
     }
     if not gh_put_file(payload, sha):
         sys.exit(1)

@@ -62,6 +62,7 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           IR_MAX: ${{ inputs.ir_max || '400' }}
+          IR_WORKERS: "6"
         run: python fetch_ir.py
       - name: 커밋 & 푸시
         if: always()

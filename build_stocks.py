@@ -755,9 +755,25 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         [("Perf Week", "pw"), ("Perf Month", "pm"), ("Perf Quarter", "pq"), ("Perf Half Y", "ph"), ("Perf YTD", "pytd"), ("Perf Year", "py"), ("Perf 3Y", "p3y"), ("Perf 5Y", "p5y"),
          ("Prev Close", "prev"), ("Open", "open"), ("Day Range", "range"), ("Change from Open", "open_chg"), ("Price", "price"), ("Change %", "chg")],
     ]
+    # 검색엔진이 보는 정적 HTML에도 값이 있게: 전일 종가 기준(하루에 한 번만 바뀜) 시가총액, P/E, 전일 종가.
+    # 현재가 기준 값을 넣으면 시세 갱신마다 모든 페이지가 다시 쓰이므로 넣지 않음. 방문자 화면은 stock.js가 현재 값으로 바꿈
+    def _krw(v, cur):
+        a = abs(v)
+        return cur + (f"{v / 1e12:,.2f}T" if a >= 1e12 else f"{v / 1e9:,.2f}B" if a >= 1e9 else f"{v / 1e6:,.2f}M" if a >= 1e6 else f"{v:,.0f}")
+    pre = {}
+    pv, px = r.get("prev"), r.get("price")
+    if pv and px:
+        k_ = pv / px
+        if r.get("mcap"):
+            pre["mcap"] = _krw(r["mcap"] * k_, "\u20a9")
+        if r.get("mcap_usd"):
+            pre["mcap_usd"] = _krw(r["mcap_usd"] * k_, "$")
+        if r.get("pe"):
+            pre["pe"] = f"{r['pe'] * k_:,.2f}"
+        pre["prev"] = f"{pv:,.0f}"
     snap_html = '<div class="snapw">' + "".join(
         "<table><tbody>" + "".join(
-            (f'<tr><td class="l">{esc(lab)}</td><td class="v">{esc(k[7:])}</td></tr>' if k.startswith("static:") else f'<tr><td class="l">{esc(lab)}</td><td class="v" data-k="{k}">-</td></tr>')
+            (f'<tr><td class="l">{esc(lab)}</td><td class="v">{esc(k[7:])}</td></tr>' if k.startswith("static:") else f'<tr><td class="l">{esc(lab)}</td><td class="v" data-k="{k}">{esc(pre.get(k, "-"))}</td></tr>')
             for lab, k in col) + "</tbody></table>" for col in snap_cols) + "</div>"
     # 머리말
     co_link = f'<a class="co" href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(name)}</a>' if hm and re.match(r"https?://[\w.-]+", hm) else f'<span class="co">{esc(name)}</span>'
@@ -905,7 +921,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   <div class="why" id="why" hidden></div>
   <section class="ch" id="chart">
     <div class="tb">
-      <div class="grp"><a class="btn" href="screener.html?t={t}" title="Open in the screener"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3h12v1.5H2zm2 4.25h8v1.5H4zm2 4.25h4V13H6z"/></svg>Screen</a><a class="btn" href="watchlist.html?add={t}" title="Add to watchlist"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.4L8 11.2l-3.9 2.2.9-4.4-3.3-3 4.4-.5z"/></svg>Watchlist</a></div>
+      <div class="grp"><a class="btn" href="screener.html?t={t}" rel="nofollow" title="Open in the screener"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 3h12v1.5H2zm2 4.25h8v1.5H4zm2 4.25h4V13H6z"/></svg>Screen</a><a class="btn" href="watchlist.html?add={t}" rel="nofollow" title="Add to watchlist"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.4L8 11.2l-3.9 2.2.9-4.4-3.3-3 4.4-.5z"/></svg>Watchlist</a></div>
       <div class="grp"><button class="btn ol" type="button" id="ctype">Candle</button>{''.join(f'<button type="button" class="tf" data-v="{v}">{l}</button>' for v, l in (("i", "Intraday"), ("d", "Daily"), ("w", "Weekly"), ("m", "Monthly")))}</div>
       <div class="grp"><button class="btn ic" type="button" id="creset" title="Reset zoom"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2a6 6 0 1 1-5.66 8h1.6A4.5 4.5 0 1 0 4.6 4.6L6.5 6.5H1.5v-5l2.03 2.03A5.98 5.98 0 0 1 8 2z"/></svg></button><a class="btn" href="map.html?m={r['x'].lower()}"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h5v5H2zm7 0h5v3H9zm0 4h5v8H9zM2 8h5v6H2z"/></svg>Map</a></div>
     </div>
