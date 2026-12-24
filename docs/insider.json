@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T17:15+09:00",
+  "updated_at": "2026-12-24T17:19+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261224000543",
+  "last_seen": "20261224000559",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -126,10 +126,50 @@
     "20261224000535",
     "20261224000537",
     "20261224000543",
+    "20261224000550",
     "20261224000552",
-    "20261224000556"
+    "20261224000556",
+    "20261224000559"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261224000547",
+      "rcept_dt": "2026-12-24",
+      "corp_name": "오스코텍",
+      "stock_code": "039200",
+      "market": "KOSDAQ",
+      "corp_code": "00263654",
+      "repror": "신동준",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "1,500",
+      "total_cnt": "1,500",
+      "irds_rate": "0.004",
+      "hold_rate": "0.004",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261224000547&dcm_no=11722334",
+      "dcm_no": "11722334"
+    },
+    {
+      "rcept_no": "20261224000544",
+      "rcept_dt": "2026-12-24",
+      "corp_name": "녹십자홀딩스",
+      "stock_code": "005250",
+      "market": "KOSPI",
+      "corp_code": "00108135",
+      "repror": "김중수",
+      "ofcps": "전무",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "2,291",
+      "total_cnt": "11,295",
+      "irds_rate": "0.00",
+      "hold_rate": "0.02",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261224000544&dcm_no=11722246",
+      "dcm_no": "11722246"
+    },
     {
       "rcept_no": "20261224000540",
       "rcept_dt": "2026-12-24",
