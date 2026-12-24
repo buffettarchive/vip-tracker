@@ -1,0 +1,120 @@
+{
+ "tagline": {
+  "en": "Korean spatial information software and system integrator, mainly serving public institutions",
+  "ko": "공공기관을 주 고객으로 하는 국내 공간정보 솔루션 및 시스템 구축 기업이다"
+ },
+ "overview": {
+  "en": [
+   "WAVUS was founded in 2004 and provides spatial information solutions in Korea, mainly to central government ministries, local governments and public agencies. Its business areas are spatial information platform products, SI projects for national, cadastral and real estate spatial information, e-government support, the spatial information SM business, and IT consulting and infrastructure construction.",
+   "Revenue is largely project-based. Under K-IFRS, revenue is recognized by stage of completion, so the company does not calculate unit prices. The company sells directly to public institutions as the lead contractor and also through partner companies that resell its GeOnPaaS platform. The source states that the company has focused on the public sector since 2006, when the Korea Land Information System was completed. It also maintains and operates administrative systems used by local governments and the Ministry of Land, Infrastructure and Transport, and it provides one year of free maintenance after a system is delivered.",
+   "In December 2023 WAVUS acquired the GIS business division of Naver Systems, which added production and processing of spatial source data to its scope. Its newer products include GeOnCity for smart cities, GeOnAirX for urban air mobility, and GeOnAI for AI-based spatial analysis. The source describes GeOnPaaS as holding a unique position in its market, according to partner companies, but it does not give a market share or ranking."
+  ],
+  "ko": [
+   "웨이버스는 2004년 설립된 공간정보 통합 솔루션 기업이다. 주로 중앙정부 부처, 지방자치단체, 공공기관을 고객으로 하며, 사업 영역은 공간정보 플랫폼, 국토, 지적, 부동산 공간정보 SI, 전자정부 지원, 공간정보 SM, IT컨설팅 및 인프라 구축이다.",
+   "매출은 대부분 프로젝트 단위로 발생한다. K-IFRS 진행기준에 따라 매출이 인식되어 개당 단가는 산출되지 않는다. 직접 판매는 공공기관을 대상으로 주관사 역할을 맡는 방식이며, 협력업체가 GeOnPaaS 플랫폼을 구매해 판매하는 간접 판매 경로도 있다. 회사는 2006년 한국토지정보시스템 구축 완료 이후 공공부문에 집중해 왔다. 지방자치단체와 국토교통부의 행정 업무시스템을 구축하고 운영하며, 구축 후 1년간 무상 유지보수를 수행한다.",
+   "2023년 12월 웨이버스는 네이버시스템즈 GIS사업부문을 양수해 공간정보 원천데이터의 생산 및 가공 영역을 추가했다. 최근 출시한 제품으로는 스마트시티 패키지 지온시티, 도심항공모빌리티 관제 제품 지온에어엑스, AI 기반 공간분석 플랫폼 지온에이아이가 있다. 원문은 협력업체의 평가를 인용해 GeOnPaaS가 시장에서 독보적인 위치를 선점하고 있다고 서술하고 있으나, 시장점유율이나 순위는 제시하지 않는다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "GeOnPaaS: cloud-native 2D spatial information development platform with modular common components and an integrated package for designing, developing and operating spatial software",
+   "ko": "GeOnPaaS, 클라우드 네이티브 기반 2D 공간정보 개발 플랫폼으로 공통 개발요소를 모듈화하고 공간정보 소프트웨어의 설계, 개발, 운영을 위한 통합 패키지를 제공한다"
+  },
+  {
+   "en": "GeOnDT: high-performance 3D GIS and digital twin engine that combines 2D, terrain and imagery data for analysis and simulation",
+   "ko": "GeOnDT, 2D, 지형, 영상 데이터를 합성해 3차원 공간으로 표출하고 디지털트윈 기반 분석과 시뮬레이션 기능을 제공하는 3D GIS 엔진이다"
+  },
+  {
+   "en": "Mappick: cloud-based map collaboration SaaS for building and sharing thematic maps without coding, offered in biz, gov and edu versions and holding CSAP cloud security certification",
+   "ko": "Mappick, 코딩 없이 주제도를 만들고 공유하는 클라우드 기반 지도 협업 SaaS이며 biz, gov, edu 버전으로 운용되고 CSAP 인증을 획득했다"
+  },
+  {
+   "en": "GeOnAirX: 3D-based urban air mobility control and digital vertiport tool for departure and arrival simulation, vertiport site analysis and flight corridor design",
+   "ko": "GeOnAirX, 3D 공간정보 기반 도심항공모빌리티 통합관제, 디지털 버티포트, 출발 및 도착 시뮬레이션, 버티포트 입지분석, 회랑 설계를 지원하는 제품이다"
+  },
+  {
+   "en": "GeOnCity: smart city administration package for local governments and public agencies combining GeOnPaaS and GeOnDT, covering about 30 administrative services in 7 fields including disaster response, facility management and urban planning",
+   "ko": "GeOnCity, GeOnPaaS와 GeOnDT를 결합한 스마트시티 행정지원 패키지로 재난 대비, 시설물 관리, 도시 계획 등 7개 분야 약 30개 세부 행정 서비스를 제공한다"
+  },
+  {
+   "en": "GeOnAI: next-generation spatial intelligence platform that adds AI to automate data production and analysis, with chat-based queries and intelligent change detection",
+   "ko": "GeOnAI, 공간정보 플랫폼에 AI를 결합해 데이터 생산을 자동화하고 지능형 분석을 수행하는 차세대 공간지능 플랫폼이다"
+  },
+  {
+   "en": "WeMap, WeFramework and ImFramework: solutions that improve the efficiency of spatial information system development, applied individually or together on GeOnPaaS and GeOnDT",
+   "ko": "WeMap, WeFramework, ImFramework, 공간정보 시스템 개발 효율을 높이는 솔루션으로 GeOnPaaS와 GeOnDT에 개별 또는 통합 적용된다"
+  },
+  {
+   "en": "SMART-SM: product sold in the spatial information SM business, which the source places in the mature stage of its product life cycle",
+   "ko": "SMART-SM, 공간정보 SM 사업에서 판매되는 제품이며 원문은 성숙기 제품으로 분류한다"
+  }
+ ],
+ "customers": {
+  "en": "Public institutions are the main customers. The source names central government ministries, local governments and public agencies, and it cites the Ministry of Land, Infrastructure and Transport and local governments as operators of systems the company built. Partner companies buy and resell the GeOnPaaS platform, and the source says these partners have extended sales to customers beyond the company's own sales reach. GeOnAirX is in demonstration projects with Korean Air and Korea Airports Corporation.",
+  "ko": "주요 고객은 공공기관이다. 원문은 중앙정부 부처, 지방자치단체, 공공기관을 고객으로 명시하며, 국토교통부와 지방자치단체가 회사가 구축한 시스템을 운영하는 것으로 기술한다. 협력업체는 GeOnPaaS 플랫폼을 구매해 판매하며, 원문은 이를 통해 회사의 영업 범위 밖 고객까지 판매 경로가 넓어졌다고 서술한다. 지온에어엑스는 대한항공, 한국공항공사와 실증 사업을 추진하고 있다."
+ },
+ "competition": {
+  "en": "The source does not give a market share or ranking for the company and does not name any competitors. It cites partner companies as recognizing GeOnPaaS as the only product of its kind in Korea, and it states that GeOnPaaS has a leading position in that market. The source also contrasts the company with general spatial information firms that compete in standardized tenders based on public RFPs, and says the company instead proposes new business models and positions itself on AI-based spatial intelligence.",
+  "ko": "원문은 회사의 시장점유율이나 순위를 제시하지 않으며, 경쟁사를 명시하지 않는다. 협력업체가 GeOnPaaS를 국내 유일의 제품 기술력을 갖춘 제품으로 평가한다고 인용하며, 이를 근거로 해당 시장에서 독보적인 위치를 선점하고 있다고 서술한다. 원문은 일반 공간정보 기업이 공공기관 제안요청서에 의존한 규격화된 입찰 경쟁에 참여한다고 대비하면서, 회사는 신규 사업 모델을 역제안하고 AI 기반 공간지능을 중심으로 차별화한다고 밝힌다."
+ },
+ "milestones": [
+  {
+   "year": "2004",
+   "en": "Company was founded.",
+   "ko": "회사가 설립되었다."
+  },
+  {
+   "year": "2006",
+   "en": "After the Korea Land Information System was completed, the company focused its business on the public sector.",
+   "ko": "한국토지정보시스템 구축이 완료된 이후 사업을 공공부문에 집중하게 되었다."
+  },
+  {
+   "year": "2021",
+   "en": "Sales of the GeOnPaaS platform through partner companies began.",
+   "ko": "협력업체를 통한 GeOnPaaS 관련 매출이 발생하기 시작했다."
+  },
+  {
+   "year": "2023",
+   "en": "In December the company acquired the GIS business division of Naver Systems.",
+   "ko": "12월에 네이버시스템즈 GIS사업부문을 양수했다."
+  },
+  {
+   "year": "2025",
+   "en": "GeOnCity won an award in the AI and data category at WSCE 2025.",
+   "ko": "지온시티가 WSCE 2025 AI 및 데이터 부문 어워즈에서 수상했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source says the company is developing GeOnAI as its next core growth driver and continues R&D investment in GeoAI technology.",
+   "ko": "원문은 회사가 GeOnAI를 차세대 핵심 동력으로 육성하고 있으며 GeoAI 원천 기술을 위한 R&D 투자를 지속하고 있다고 밝힌다."
+  },
+  {
+   "en": "The source's order table lists total contract value of KRW 39.02bn, cumulative recognized revenue of KRW 22.08bn and remaining backlog of KRW 16.94bn, with contract end dates between 2026 and 2027.",
+   "ko": "원문의 수주 현황표는 수주총액 390.22억원, 누적매출액 220.78억원, 수주잔고 169.44억원을 기재하고 있으며, 납기일은 2026년부터 2027년 사이에 걸쳐 있다."
+  },
+  {
+   "en": "The source states that delivering projects on schedule with appropriately staffed development teams has become more important to protect the company's profitability.",
+   "ko": "원문은 수익성을 높이기 위해 적정 개발인력을 투입해 사업 기간 내 구축을 완료하는 필요성이 커지고 있다고 서술한다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source states that most of the business is carried out with public institutions, so the company depends heavily on public sector clients.",
+   "ko": "원문에 따르면 대부분의 사업이 공공기관을 대상으로 진행되므로 공공부문 고객에 대한 의존도가 높다."
+  },
+  {
+   "en": "The source states that most of the company's spatial information work consists of functions for business efficiency and data processing, and that completing builds within the project period with appropriate development staff is necessary for profitability.",
+   "ko": "원문에 따르면 회사의 공간정보 사업 대부분은 업무 효율화와 데이터 처리 기능으로 구성되며, 수익성을 위해 사업 기간 내 구축 완료가 필요하다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318000548",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

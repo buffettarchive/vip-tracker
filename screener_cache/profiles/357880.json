@@ -1,0 +1,148 @@
+{
+ "tagline": {
+  "en": "Graph database software and services for Korean and overseas agencies, financial firms and large enterprises",
+  "ko": "국내외 공공기관, 금융기관, 대기업을 대상으로 그래프 데이터베이스 소프트웨어와 서비스를 제공"
+ },
+ "overview": {
+  "en": [
+   "Bitnine sells graph database software and related services to public agencies, financial institutions and large enterprises in Korea and overseas. The company was founded in October 2013 and listed on KOSDAQ in November 2021. A graph database stores entities as points and their relationships as lines, which the source says suits uses such as fraud detection and social network analysis. KB Kookmin Bank uses Bitnine software to detect money mule accounts, according to the source.",
+   "Revenue comes from three sources: database software licenses, which clients buy as a lump sum or on an annual subscription, expert and build services that help clients deploy and run the software, and IT system integration projects. The source says the license share of revenue rose from 14% in 2019 to 61% in 1Q22, while system integration fell from 58% to 16% over the same period. The source identifies software licenses as the highest-margin revenue type.",
+   "The source names Oracle as Bitnine's competitor in Korea and describes Oracle as the dominant vendor in relational database systems. It says Bitnine is the only Korean company with meaningful revenue in the graph database market. Its Apache AGE project, which adds graph database functions to relational databases, was promoted to a top-level Apache Software Foundation project in May 2022."
+  ],
+  "ko": [
+   "비트나인은 그래프 데이터베이스 소프트웨어와 관련 서비스를 국내외 공공기관, 금융기관, 대기업에 제공하는 IT 소프트웨어 및 서비스 기업이다. 2013년 10월에 설립했으며 2021년 11월에 코스닥에 상장했다. 그래프 데이터베이스는 객체를 점으로, 객체 간 관계를 선으로 표현하는 방식으로, 사기 행위 탐지나 소셜 네트워크 분석 등에 활용된다고 소개되어 있다. KB국민은행은 비트나인 소프트웨어를 대포 통장 탐지에 사용하고 있다고 보고서는 밝혔다.",
+   "매출은 데이터베이스 소프트웨어 라이선스 판매, 고객의 사용을 돕는 전문가 서비스와 구축 서비스, 그리고 IT 시스템 구축 사업에서 발생한다. 라이선스는 일시불 또는 연 단위 과금 방식으로 판매된다. 라이선스 매출 비중은 2019년 14%에서 2022년 1분기 61%로 상승했고, 창업 초기 현금창출원 역할을 한 시스템 구축 비중은 같은 기간 58%에서 16%로 낮아졌다. 보고서는 소프트웨어 라이선스 매출의 마진이 가장 높다고 설명했다.",
+   "보고서는 경쟁사로 미국 오라클을 언급했다. 오라클은 관계형 데이터베이스 시장의 지배적 기업으로 소개되었다. 보고서는 비트나인이 국내 그래프 데이터베이스 시장에서 유의미한 매출을 내는 유일한 기업이라고 설명했다. 관계형 데이터베이스 어디에서나 그래프 기능을 쓰게 하는 아파치 AGE 프로젝트는 2022년 5월에 아파치 재단의 탑 레벨 프로젝트로 승격했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1Q22 revenue",
+   "ko": "2022년 1분기 매출"
+  },
+  "items": [
+   {
+    "en": "Software license",
+    "ko": "소프트웨어 라이선스",
+    "pct": 61
+   },
+   {
+    "en": "Services",
+    "ko": "서비스",
+    "pct": 23
+   },
+   {
+    "en": "System integration",
+    "ko": "시스템 구축(SI)",
+    "pct": 16
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "AgensGraph: graph database software, released in January 2017, used to store and query relationships between entities",
+   "ko": "AgensGraph: 2017년 1월 출시한 그래프 데이터베이스 소프트웨어로, 객체 간 관계를 저장하고 조회하는 데 사용"
+  },
+  {
+   "en": "Hybrid graph database: combines relational and graph database functions, aimed at clients moving from traditional relational systems",
+   "ko": "하이브리드 그래프 데이터베이스: 관계형 데이터베이스와 그래프 데이터베이스 기능을 결합한 제품으로, 기존 관계형 데이터베이스 고객을 대상으로 함"
+  },
+  {
+   "en": "Apache AGE: graph database extension compatible with relational databases, promoted to an Apache top-level project in May 2022",
+   "ko": "Apache AGE: 관계형 데이터베이스와 호환되는 그래프 데이터베이스 확장 프로그램으로, 2022년 5월 아파치 탑 레벨 프로젝트로 승격"
+  },
+  {
+   "en": "Expert services: graph data modeling, performance tuning, environment setup, consulting, algorithm development and graph query development",
+   "ko": "전문가 서비스: 그래프 데이터 모델링, 성능 최적화, 운영 환경 구성, 컨설팅, 알고리듬 개발, 그래프 전용 쿼리 개발"
+  },
+  {
+   "en": "Build services: database-based application development, interface development and ETL development",
+   "ko": "구축 서비스: 데이터베이스 기반 애플리케이션 개발, 인터페이스 개발, ETL 개발"
+  },
+  {
+   "en": "System integration: IT system construction projects, historically the main cash source in the early years",
+   "ko": "시스템 구축(SI): IT 시스템 구축 사업으로, 창업 초기 현금창출원 역할을 했다고 소개됨"
+  }
+ ],
+ "customers": {
+  "en": "The source lists Poongsan, NEC Korea, SK Telecom, NH Investment & Securities, Samsung SDI, Kyowon, SK hynix, Intel and KB Kookmin Bank as customers that contributed to revenue. It also names Intel, UN and the Korea Customs Service as users of its graph database software and services. New clients secured in 2021 and 2022 include KT, Korea Environment Corporation, Seoul Metropolitan Government, Shinhan Bank, the Ministry of Science and ICT and the KEPCO Research Institute.",
+  "ko": "보고서는 매출에 기여했거나 기여 중인 고객사로 풍산, NEC 코리아, SK텔레콤, NH투자증권, 삼성SDI, 교원, SK하이닉스, 인텔, KB국민은행을 제시했다. 인텔, UN, 관세청도 그래프 데이터베이스 소프트웨어와 서비스를 이용하는 기관으로 언급되었다. 2021년과 2022년에 신규로 확보한 고객사는 KT, 한국환경공단, 서울시, 신한은행, 과학기술정보통신부, 한국전력공사 중앙연구소 등이다."
+ },
+ "competition": {
+  "en": "The source names Oracle as Bitnine's competitor in Korea. It says Oracle's share of Korea's database management system market was maintained above 60% until recently, and that Korea Oracle recorded 2021 revenue of KRW 884.3bn and operating profit of KRW 14.2bn. The source says Bitnine is the only Korean company with meaningful revenue in the graph database market, a position it attributes to the technology development period required to launch a product, which it describes as about three years.",
+  "ko": "보고서는 국내에서 비트나인의 경쟁사로 오라클을 제시했다. 국내 데이터베이스 관리 시스템 시장에서 오라클의 점유율은 최근까지 60% 이상으로 유지되었다고 설명했다. 한국 오라클은 2021년 매출 8,843억원, 영업이익 142억원을 기록했다. 보고서는 그래프 데이터베이스 시장에서 유의미한 매출을 내는 국내 기업이 비트나인뿐이라고 설명했다. 제품 개발에 약 3년이 걸려 진입장벽이 상대적으로 높다고 보고서는 분석했다."
+ },
+ "milestones": [
+  {
+   "year": "2013",
+   "en": "Incorporated on October 28, 2013.",
+   "ko": "2013년 10월 28일 법인을 설립했다."
+  },
+  {
+   "year": "2017",
+   "en": "Released AgensGraph v1.0, its graph database product, in January 2017.",
+   "ko": "2017년 1월 그래프 데이터베이스 제품 AgensGraph v1.0을 출시했다."
+  },
+  {
+   "year": "2018",
+   "en": "Raised KRW 3.0bn in Series A funding in March 2018 from Neoflux, Daedeok Venture Capital and Seoul Investment Partners.",
+   "ko": "2018년 3월 시리즈A 투자로 30억원을 네오플럭스, 대덕벤처투자, 서울투자파트너스로부터 유치했다."
+  },
+  {
+   "year": "2020",
+   "en": "Selected for incubation by the Apache Software Foundation for the AGE project in July 2020.",
+   "ko": "2020년 7월 아파치 소프트웨어 재단의 AGE 프로젝트 인큐베이팅 대상으로 선정되었다."
+  },
+  {
+   "year": "2021",
+   "en": "Listed on the KOSDAQ market in November 2021 after passing the technology evaluation for the special listing.",
+   "ko": "2021년 11월 코스닥 기술 특례 상장을 위한 기술성 평가를 통과한 뒤 코스닥시장에 신규 상장했다."
+  },
+  {
+   "year": "2022",
+   "en": "The Apache AGE project was promoted to a top-level project of the Apache Software Foundation in May 2022.",
+   "ko": "2022년 5월 아파치 AGE 프로젝트가 아파치 재단의 탑 레벨 프로젝트로 승격했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2022 revenue of KRW 19.0bn, up 15.7%, operating profit of KRW 3.1bn, up 126.4%, and net profit of KRW 2.8bn, up 106.2%, with operating profit growth outpacing revenue growth.",
+   "ko": "보고서는 2022년 매출 190억원(전년 대비 15.7% 증가), 영업이익 31억원(126.4% 증가), 순이익 28억원(106.2% 증가)을 전망했다. 영업이익 증가율이 매출 증가율을 웃돌 것으로 전망했다."
+  },
+  {
+   "en": "The report says the Apache AGE promotion improves the overseas business environment, and that growth in AgensGraph sales, a product line with relatively high margins, is expected.",
+   "ko": "보고서는 아파치 AGE의 탑 레벨 승격으로 해외 사업 환경이 우호적이며, 상대적으로 마진이 높은 AgensGraph 매출 증가를 기대했다."
+  },
+  {
+   "en": "The report says software license revenue share already rose from 1Q22, which it views as evidence of margin improvement.",
+   "ko": "보고서는 2022년 1분기부터 소프트웨어 라이선스 매출 비중이 늘어나 마진 개선이 가시적이라고 평가했다."
+  },
+  {
+   "en": "The report notes that 1Q to 3Q is seasonally slow, that major clients execute budgets by year-end, and that 4Q results will have the largest effect on annual earnings visibility.",
+   "ko": "보고서는 1분기부터 3분기는 상대적으로 비수기이고, 주요 고객사가 연내에 예산을 집행하므로 4분기 실적이 연간 실적의 가시성에 가장 크게 영향을 미칠 것으로 전망했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Earnings are concentrated in 4Q because 1Q to 3Q is seasonally slow and major clients spend their budgets within the year, so annual results depend heavily on 4Q.",
+   "ko": "1분기부터 3분기는 비수기이고 주요 고객사가 연내에 예산을 집행하므로 연간 실적이 4분기에 크게 의존한다."
+  },
+  {
+   "en": "The source notes that, during the 2018 Series A round, investors were concerned about the small size of the Korean software market and how the company's software is applied.",
+   "ko": "보고서는 2018년 시리즈A 투자 유치 당시 투자자들이 국내 소프트웨어 시장의 규모가 작다는 점과 회사 소프트웨어의 응용처를 이해하기 어렵다는 점을 우려했다고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder group, Kang Cheol-soon and 4 others, holds 23.29%. Kang Cheol-soon is the company's representative director, and the source describes him as having worked at LG-CNS and IBK Korea before founding Bitnine. The source shows a dividend yield of 0.0% for 2021 and 0.0% for 2022F.",
+  "ko": "최대주주 측인 강철순 외 4인이 23.29%를 보유하고 있다. 강철순은 대표이며, 비트나인 설립 전 LG-CNS와 IBK Korea에서 근무한 경력이 소개되어 있다. 배당수익률은 2021년과 2022년 전망 모두 0.0%로 표시되어 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "59608",
+  "date": "2022-06-28",
+  "title": "국내 그래프 DB 시장에서 글로벌 시장으로 발돋움",
+  "page": "https://m.stock.naver.com/research/company/59608"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

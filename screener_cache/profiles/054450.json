@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Fabless automotive chip designer selling infotainment and ADAS processors to carmakers",
+  "ko": "차량용 시스템 반도체를 설계해 완성차 및 전장부품 기업에 공급하는 팹리스 기업"
+ },
+ "overview": {
+  "en": [
+   "Telechips, founded in 1999 and listed on KOSDAQ in December 2004, is a fabless company that designs automotive system chips without owning manufacturing facilities. Its main products are application processors (AP) for in-vehicle infotainment (IVI), including car audio, AVN (audio, video and navigation), digital clusters, HUD and rear seat entertainment. It also supplies mobile TV receiver chips, connectivity modules and MCU products. Samsung Electronics foundry manufactures its AP and MCU chips, and OSAT partners such as Hana Micron, Amkor, ITEK and Dusan Tesna complete assembly and testing.",
+   "Telechips earns revenue by selling chips to global automakers and automotive parts makers. Its 1H26 revenue split was DMP 70.89%, mobile TV receiver chips 0.84% and other 28.27%. Consolidated revenue for FY2025 was KRW 192.8bn (+3.3% YoY), with an operating loss of KRW -6.2bn, which the report attributes to lower demand from some customers and higher R&D headcount costs. Hyundai and Kia are estimated by the report to account for 30 to 35% of 2026 revenue, with the rest from overseas and other customers.",
+   "The report expects FY2026 revenue of KRW 240.5bn (+24.7% YoY) and operating profit of KRW 17.1bn, a return to profit, supported by a large SoC development service contract worth KRW 77.2bn in total (disclosed on 2025.10.10). The report cites the global automotive chip market at USD 77.4bn in 2025, growing at a CAGR of 11.4% to 2030 according to Mordor Intelligence. The source does not state a Telechips market share."
+  ],
+  "ko": [
+   "텔레칩스는 1999년 설립되어 2004년 12월 코스닥에 상장한 팹리스 기업으로, 제조설비 없이 차량용 시스템 반도체를 설계한다. 주요 제품은 카오디오, AVN, 디지털 클러스터, HUD, RSE 등 차량 내 IVI에 쓰이는 AP이며, 모바일TV 수신칩, 커넥티비티 모듈, MCU 제품도 개발해 공급한다. AP와 MCU 칩은 삼성전자 파운드리 사업부에 제조를 위탁하며, 하나마이크론, Amkor, 아이텍, 두산테스나 등 OSAT 업체가 최종 조립과 양품 테스트를 맡는다.",
+   "텔레칩스는 글로벌 완성차 및 전장부품 기업에 칩을 판매해 매출을 올린다. 2026년 반기 사업보고서 기준 매출 비중은 DMP 70.89%, 모바일TV 수신칩 0.84%, 기타 28.27%이다. 2025년 연결 매출액은 1,928억원(+3.3% YoY), 영업손실은 -62억원으로, 일부 고객 수요 감소와 연구개발인력 증가에 따른 비용 부담이 주요 원인이었다. 보고서는 현대차 및 기아향 매출이 2026년 전사 매출의 30~35%를 차지할 것으로 추정했으며, 나머지는 해외 고객 및 기타향이다.",
+   "보고서는 2026년 매출액을 2,405억원(+24.7% YoY), 영업이익을 171억원으로 전망하며 흑자 전환을 예상했다. 이는 2025년 10월 10일 공시된 총 772억원 규모의 대형 SoC 개발 용역 계약이 뒷받침한다. 보고서는 글로벌 차량용 반도체 시장을 Mordor Intelligence 자료 기준으로 2025년 774억 달러, 2030년까지 연평균 11.4% 성장 전망으로 제시했다. 자료에는 텔레칩스의 시장점유율이 명시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue split (2026 half-year report)",
+   "ko": "2026년 반기 매출 비중 (반기 사업보고서 기준)"
+  },
+  "items": [
+   {
+    "en": "DMP (digital media processor)",
+    "ko": "DMP (디지털 미디어 프로세서)",
+    "pct": 70.89
+   },
+   {
+    "en": "Mobile TV receiver chip",
+    "ko": "모바일TV 수신칩",
+    "pct": 0.84
+   },
+   {
+    "en": "Other (the report attributes the expected growth in this line in 2026 mainly to SoC development service revenue)",
+    "ko": "기타 (보고서는 2026년 이 항목 성장이 주로 SoC 개발 용역 매출에 따른 것으로 봤다)",
+    "pct": 28.27
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "IVI AP for AVN, car audio, digital cluster, HUD and rear seat entertainment. Representative products are TCC897x, Dolphin Plus and Dolphin3. Dolphin5 has completed development and generates small volume revenue, and Dolphin7 is under development with added ADAS functions.",
+   "ko": "AVN, 카오디오, 디지털 클러스터, HUD, RSE용 IVI AP이다. 대표 제품은 TCC897x, 돌핀플러스, 돌핀3이며, 돌핀5는 개발을 마쳐 소량 매출이 발생하고 있고 ADAS 기능을 추가한 돌핀7을 개발 중이다."
+  },
+  {
+   "en": "Automotive MCU for controlling motors and sensors in the vehicle. VCP1 was launched in 2021 as an infotainment MCU, and VCP3 for body and chassis has completed development.",
+   "ko": "차량 내 모터와 센서를 제어하는 Automotive MCU이다. 2021년 출시한 인포테인먼트용 VCP1과 바디 및 샤시용 VCP3 개발을 완료했다."
+  },
+  {
+   "en": "AXON gateway chipset, a vehicle network processor supporting OTA updates, diagnostics, network management and application integration. Development is expected to complete in early 2027, and the report expects demand to grow substantially as zonal architectures spread.",
+   "ko": "차량용 네트워크 프로세서인 AXON 게이트웨이 칩셋이다. OTA 업데이트, 진단, 네트워크 관리, 애플리케이션 통합을 지원하며, 개발 완료는 2027년 초로 예정되어 있다. 보고서는 Zonal 아키텍처 확산 시 수요가 대량으로 늘 것으로 기대했다."
+  },
+  {
+   "en": "N-Dolphin ADAS vision processor integrating multi-function camera, driver monitoring, interior monitoring, electronic mirror and ADAS sensor module functions in a single chip. Development is complete and the product is being promoted.",
+   "ko": "다기능 카메라, 운전자 모니터링, 실내 모니터링, 전자식 미러, ADAS 센서 모듈 기능을 단일 칩에 통합한 ADAS용 비전 프로세서이다. 개발을 완료해 프로모션 중이다."
+  }
+ ],
+ "customers": {
+  "en": "Main customers are global automakers and automotive electronics parts companies. The report estimates Hyundai and Kia at 30 to 35% of 2026 revenue, with overseas and other customers at 65 to 70%. Volkswagen (Germany) was about 5% of FY2025 revenue, and the report estimates 5 to 10% in 2026. The report expects Japanese and Indian customer shares to rise gradually over the medium term.",
+  "ko": "주 고객은 글로벌 완성차 및 전장부품 기업이다. 보고서는 현대차 및 기아향 매출이 2026년 전사 매출의 30~35%, 해외 고객군 및 기타향이 65~70%를 차지할 것으로 추정했다. 독일 폭스바겐향 매출은 2025년 연간 전사 매출의 약 5%였고, 2026년에는 5~10%대를 차지할 것으로 추정했다. 중장기적으로는 일본과 인도 고객 비중이 점진적으로 상승할 것으로 기대했다."
+ },
+ "competition": {
+  "en": "The source does not state a Telechips market share or rank. The global automotive chip market is dominated by the top 10 companies, which the report says hold about 60% of revenue. Named competitors are NXP Semiconductors, Infineon Technologies, Renesas Electronics, Texas Instruments, STMicroelectronics and Qualcomm. The report says Qualcomm holds about 50% global share in IVI, based on the source's estimate, and its automotive revenue was USD 4.0bn in FY2025 with a target of USD 8.0bn in 2029.",
+  "ko": "자료에는 텔레칩스의 시장점유율이나 순위가 명시되어 있지 않다. 보고서에 따르면 매출 상위 10개 기업이 글로벌 차량용 반도체 매출의 약 60%를 차지하며, 주요 경쟁사로 NXP, Infineon, Renesas, TI, STM, Qualcomm이 언급되었다. 보고서는 Qualcomm이 IVI 분야에서 약 50% 수준의 글로벌 점유율로 1위로 파악된다고 보았고, Qualcomm의 자동차 사업부문 매출은 2025 회계연도 기준 40억 달러, 2029년 목표는 80억 달러라고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Founded as a fabless automotive and non-memory chip company, initially making Caller ID chips and multimedia chips for MP3 players.",
+   "ko": "비메모리 팹리스 기업으로 설립되었으며, 초기에는 Caller ID 칩과 MP3 플레이어용 멀티미디어칩을 생산했다."
+  },
+  {
+   "year": "2004",
+   "en": "Listed on KOSDAQ in December 2004.",
+   "ko": "2004년 12월 코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2013",
+   "en": "Operating loss of KRW -7.9bn (-79억원) after tablet AP inventory and write-off effects. Restructured the mobile AP business and focused on automotive system chips.",
+   "ko": "태블릿PC향 AP 재고 누적과 손실처리 영향으로 영업손실 -79억원을 기록했고, 이때 모바일용 AP 사업을 구조조정하고 차량용 시스템 반도체에 집중했다."
+  },
+  {
+   "year": "2015",
+   "en": "Supplied AVN AP for automobiles, the first in Korea according to the source, and expanded the business from there.",
+   "ko": "자동차 AVN용 AP를 국내 최초로 납품했으며, 이후 사업을 확대했다."
+  },
+  {
+   "year": "2021",
+   "en": "Launched VCP1, an infotainment MCU, described by the source as the first of its kind in Korea, during the chip supply shortage.",
+   "ko": "차량 인포테인먼트용 MCU 제품 VCP1을 국내 최초로 출시해 자동차 업계의 관심을 받았다."
+  },
+  {
+   "year": "2025",
+   "en": "Signed a large SoC development service contract worth KRW 77.2bn in total (disclosed on 2025.10.10). FY2025 operating loss of KRW -6.2bn.",
+   "ko": "총 772억원 규모의 대형 SoC 개발 용역 계약을 체결했다 (2025.10.10 공시). 2025년 영업손실은 -62억원이었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report attributes the expected 2026 turnaround mainly to the SoC development service contract and to customer diversification.",
+   "ko": "보고서는 2026년 흑자 전환의 배경을 SoC 개발 용역 계약과 고객 다변화로 제시했다."
+  },
+  {
+   "en": "The report expects FY2026 operating profit of KRW 17.1bn, after a 4Q25 quarterly profit of KRW 2.7bn (27억원).",
+   "ko": "보고서는 2026년 영업이익을 171억원으로 전망했으며, 2025년 4분기에는 영업이익 27억원으로 분기 흑자를 기록했다고 밝혔다."
+  },
+  {
+   "en": "The report expects the Volkswagen share of revenue to reach 5 to 10% in 2026, and expects Japan and India customer shares to rise gradually over the medium term.",
+   "ko": "보고서는 2026년 폭스바겐향 매출 비중이 5~10%대에 이를 것으로 추정했고, 중장기적으로 일본과 인도 고객 비중이 높아질 것으로 기대했다."
+  },
+  {
+   "en": "The report expects overseas export expansion and benefits from SDV and autonomous driving growth.",
+   "ko": "보고서는 해외 수출 확대와 SDV 및 자율주행 산업 성장의 수혜를 기대할 수 있다고 봤다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Demand for automotive chips weakened as the EV market stayed in a prolonged chasm, and competition with overseas rivals reduced orders from some existing main customers.",
+   "ko": "전기차 산업의 캐즘이 장기화되며 차량용 반도체 수요가 약해졌고, 해외 경쟁사와의 경쟁 심화로 기존 주 고객 내 주문이 일부 감소했다."
+  },
+  {
+   "en": "The report judges that Qualcomm expanding from upper to lower platforms could increase the response burden on domestic automotive chip companies.",
+   "ko": "보고서는 Qualcomm이 상위 플랫폼에서 하위 플랫폼으로 제품군을 넓히면 국내 차량용 반도체 기업의 대응 부담이 커질 것으로 판단했다."
+  },
+  {
+   "en": "Higher labor and R&D headcount costs and a weaker product mix were the main causes of the FY2025 operating loss, according to the report.",
+   "ko": "보고서에 따르면 2025년 영업손실의 주요 원인은 인건비 및 연구개발인력 증가에 따른 비용 부담과 제품믹스 악화였다."
+  }
+ ],
+ "governance": {
+  "en": "As of 1H26, the largest shareholder is Lee Jang-gyu, CEO, with 20.0%. Together with related party Lee Sang-gon (vice president), the largest shareholder and related parties hold 20.10%. LX Semicon, a KOSDAQ-listed fabless company, holds 10.0%, having invested in May 2022, which the report says appears aimed at the automotive electronics market. Employee stock ownership is 0.40%. Co-founder Seo Min-ho stepped back in 2013, after which Lee Jang-gyu has served as sole CEO. Dividend yield in the report's valuation table was 1.2% (2022), 0.6% (2023), 0.5% (2024), 0.0% (2025) and 0.4% (2026F).",
+  "ko": "2026년 반기 말 기준 최대주주는 이장규 대표이사로 지분 20.0%를 보유하고 있다. 특수관계인 이상곤 부사장을 포함한 최대주주 및 특수관계인 지분율은 20.10%이다. 코스닥 상장사 LX세미콘이 10.0%를 보유하고 있으며, 2022년 5월에 투자했다. 보고서는 이 투자가 전장 관련 시장 대응 목적으로 보인다고 밝혔다. 우리사주조합 지분은 0.40%이다. 공동 창업자 서민호 전 대표이사가 2013년 경영에서 물러난 이후 이장규 대표이사가 단독 CEO로 회사를 이끌고 있다. 밸류에이션 표의 배당수익률은 2022년 1.2%, 2023년 0.6%, 2024년 0.5%, 2025년 0.0%, 2026F 0.4%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "97965",
+  "date": "2026-11-11",
+  "title": "다시 뛰는 차량용 반도체 전문기업",
+  "page": "https://m.stock.naver.com/research/company/97965"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

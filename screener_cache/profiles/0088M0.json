@@ -1,0 +1,127 @@
+{
+ "tagline": {
+  "en": "Wearable patch and software for remote patient monitoring and Holter ECG in hospitals",
+  "ko": "병원용 웨어러블 패치와 소프트웨어로 원격 환자 모니터링과 홀터 심전도 모니터링 솔루션을 공급하는 의료기기 기업이다"
+ },
+ "overview": {
+  "en": [
+   "MEZOO Co., Ltd. sells wearable patch patient monitoring devices and software to hospitals and clinics. Its main product line is the HiCardi series of wearable smart patches, used with the SmartView mobile gateway software and the LiveStudio web-based central monitoring software. The company describes its business as two pillars: remote patient monitoring for inpatients, and Holter ECG monitoring for outpatient and testing settings.",
+   "Revenue comes from device sales, software and analysis services. Total FY2025 product revenue was KRW 7.377bn, of which the patient monitor product group accounted for 34.77% and the Holter ECG recorder group for 5.72%. The company states that it operates a platform-based subscription model centered on LiveStudio, with fees linked to the number of beds. It also reports that a reimbursement code for remote ECG monitoring (EX871) was recognized in December 2025.",
+   "In Korea, sales run through Dong-A ST Co., Ltd., which has 21 sales branches nationwide. As of January 2026, the products were in use at 25 tertiary general hospitals, 56 general hospitals and more than 500 hospitals and clinics. Overseas, the company reports medical device registration in more than 19 countries based on CE, FDA and ANVISA approvals, with sales through local distributors. The source does not state a market share or market rank."
+  ],
+  "ko": [
+   "메쥬는 병원과 의료기관에 웨어러블 패치형 환자 감시장치와 소프트웨어를 공급하는 의료기기 기업이다. 주력 제품은 HiCardi 시리즈 웨어러블 스마트 패치이며, 이를 모바일 게이트웨이 소프트웨어 SmartView 및 웹 기반 중앙 감시 소프트웨어 LiveStudio와 함께 운용한다. 회사는 사업을 입원 환자 대상의 원격 환자 모니터링과 외래 및 검사 환경의 홀터 심전도 모니터링의 두 축으로 설명하고 있다.",
+   "매출은 제품 판매, 소프트웨어 및 분석 서비스에서 발생한다. 2025년도 총 매출은 7,377백만원이며, 이 중 환자감시장치 제품군은 34.77%, 홀터 심전계 제품군은 5.72%였다. 회사는 LiveStudio를 중심으로 병상 수를 기준으로 한 플랫폼 기반 구독형 모델을 운영한다고 밝혔다. 또한 2025년 12월 원격심박기술에 의한 심전도 감시(EX871) 수가를 인정받았다고 밝혔다.",
+   "국내 판매는 전국 21개 영업지점을 보유한 동아에스티㈜를 통해 이루어진다. 2026년 1월 기준 25개 상급종합병원, 56개 종합병원, 500여 개 병 및 의원에서 실제 진료에 활용되고 있다. 해외에서는 CE, FDA, ANVISA 인허가를 바탕으로 19개국 이상에서 의료기기 등록을 완료했으며 현지 유통사를 통해 수출을 확대하고 있다. 원문에는 시장점유율이나 시장 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 product revenue share (total KRW 7.377bn)",
+   "ko": "2025년도 주요 제품 매출 비중 (총 매출 7,377백만원)"
+  },
+  "items": [
+   {
+    "en": "Patient monitor products (HiCardi+ and HiCardi M300), remote patient monitoring",
+    "ko": "환자감시장치 제품군 (HiCardi+ 및 HiCardi M300, 원격 환자 모니터링)",
+    "pct": 34.77
+   },
+   {
+    "en": "Holter ECG recorder products (HiCardi and HiCardi+ H100)",
+    "ko": "홀터 심전계 제품군 (HiCardi 및 HiCardi+ H100)",
+    "pct": 5.72
+   },
+   {
+    "en": "Other products and services",
+    "ko": "기타 제품 및 용역",
+    "pct": 32.07
+   },
+   {
+    "en": "Merchandise (resold products, including pulse oximeter 3150 and others)",
+    "ko": "상품 (펄스옥시미터 3150 등 재판매 상품)",
+    "pct": 27.44
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "HiCardi+: wearable smart patch that measures, analyzes and wirelessly transmits ECG, arrhythmia, respiration, temperature and activity for up to 72 hours, with real-time alarms. Certified as both a patient monitor and a Holter recorder.",
+   "ko": "HiCardi+: 심전도, 부정맥, 호흡, 온도, 활동 상태를 최대 72시간 동안 측정, 분석 및 무선 전송하며 실시간 알람 기능을 갖춘 웨어러블 스마트 패치이다. 환자감시장치와 홀터 심전계 인증을 동시에 받았다."
+  },
+  {
+   "en": "HiCardi M300: multichannel ECG patch that transmits ECG, respiration and activity in real time for up to 72 hours. Measures 2 ECG channels directly and calculates 4 more for a 6-channel ECG, connected by USB-C.",
+   "ko": "HiCardi M300: 심전도, 호흡, 활동을 최대 72시간 동안 실시간 측정 및 전송하는 다채널 심전도 패치이다. 2채널 심전도를 직접 측정하고 4채널을 추가로 계산해 총 6채널 심전도를 구현하며, USB-C 케이블로 연결한다."
+  },
+  {
+   "en": "HiCardi+ H100: Holter-only wearable patch that records ECG, arrhythmia and activity for 72 hours into internal memory for detailed analysis. Used for diagnosis rather than real-time monitoring.",
+   "ko": "HiCardi+ H100: 심전도, 부정맥, 활동 상태를 72시간 동안 내장 메모리에 기록해 정밀 분석에 활용하는 홀터 전용 웨어러블 패치이다. 실시간 모니터링이 아닌 진단 목적의 기록 제품이다."
+  },
+  {
+   "en": "HiCardi M350: multiparameter wearable patch planned for launch in 2026. Adds SpO2, respiration, blood pressure and temperature to 6-channel ECG, for up to 48 hours.",
+   "ko": "HiCardi M350: 2026년 출시를 계획한 멀티파라미터 웨어러블 패치이다. 6채널 심전도에 산소포화도, 호흡, 혈압, 체온을 더해 최대 48시간 연속 측정한다."
+  },
+  {
+   "en": "SmartView: mobile gateway software that displays vital signs from the patches in real time and sends them to the hospital server, with waveform display and alarms.",
+   "ko": "SmartView: 스마트 패치에서 수집한 생체신호를 실시간으로 표시하고 병원 서버로 전송하는 모바일 게이트웨이 소프트웨어이다."
+  },
+  {
+   "en": "LiveStudio: web-based central patient monitoring software that shows up to 256 patients on one screen, with event log analysis and automatic alarms. Supports on-premise and cloud environments.",
+   "ko": "LiveStudio: 최대 256명 환자의 데이터를 한 화면에서 보여주는 웹 기반 중앙 환자 감시 소프트웨어이다. 파형 및 이벤트 로그 분석과 자동 알람을 지원하며, 온프레미스와 클라우드 환경을 모두 지원한다."
+  },
+  {
+   "en": "Holter analysis rights for recordings over 48 hours, reported as a service revenue line under Holter ECG monitoring.",
+   "ko": "48시간 초과 홀터 기록에 대한 분석권으로, 홀터 심전도 모니터링 항목의 용역 매출로 보고된다."
+  },
+  {
+   "en": "Resold merchandise, including the pulse oximeter 3150 and other products.",
+   "ko": "펄스옥시미터 3150 등 회사가 재판매하는 상품이다."
+  }
+ ],
+ "customers": {
+  "en": "Customers are hospitals, including tertiary general hospitals and general hospitals, and the company also supplies check-up centers and public health centers. As of January 2026, the products were in use at 25 tertiary general hospitals, 56 general hospitals and more than 500 hospitals and clinics. In FY2025, 3 customers each accounted for 5% or more of revenue, totaling KRW 6.826bn or 92.4% of revenue. The source does not name these customers.",
+  "ko": "주요 고객은 상급종합병원과 종합병원을 포함한 병원이며, 검진센터와 보건소 등 병원 외 기관에도 납품한다. 2026년 1월 기준 25개 상급종합병원, 56개 종합병원, 500여 개 병 및 의원에서 활용되고 있다. 2025년도에는 매출액의 5% 이상을 차지한 주요 고객이 3곳이었으며, 합계 매출액은 6,826,246천원으로 매출 비중은 92.4%였다. 원문에는 주요 고객명이 기재되어 있지 않다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2007",
+   "en": "Began research on biomedical telemetry based measurement and processing of vital signs, including non-contact measurement, MRI gating and wearable blood glucose measurement.",
+   "ko": "바이오메디컬 텔레메트리 기반 생체신호 계측 및 처리 기술 연구를 시작했다. 비접촉식 측정, MRI 환경 생체신호 게이팅, 웨어러블 혈당 측정 등을 연구했다."
+  },
+  {
+   "year": "2018",
+   "en": "Converted to a corporation and began moving research results toward commercialization.",
+   "ko": "법인으로 전환한 이후 연구 성과의 상용화를 추진했다."
+  },
+  {
+   "year": "2020",
+   "en": "HiCardi received domestic medical device manufacturing certification and reimbursement coverage. The source also says HiCardi was the first in Korea to receive reimbursement for ECG bedside monitoring and Holter recording at the same time.",
+   "ko": "HiCardi가 국내 의료기기 제조 인증을 받고 요양급여대상으로 인정받았다. 원문은 HiCardi가 심전도 침상감시와 홀터기록에 대해 동시에 요양급여대상으로 인정받은 국내 최초 사례라고 밝혔다."
+  },
+  {
+   "year": "2021",
+   "en": "HiCardi patch, SmartView and LiveStudio were released, according to the product status table.",
+   "ko": "제품 사업 현황표에 따르면 HiCardi, SmartView, LiveStudio가 2021년에 출시되었다."
+  },
+  {
+   "year": "2025",
+   "en": "HiCardi M300 was released. In December 2025, the remote patient monitoring solution received reimbursement recognition for remote ECG monitoring (EX871).",
+   "ko": "HiCardi M300이 출시되었다. 2025년 12월에는 원격 환자 모니터링 솔루션이 원격심박기술에 의한 심전도 감시(EX871) 수가를 인정받았다."
+  },
+  {
+   "year": "2026",
+   "en": "HiCardi M350 is scheduled for launch.",
+   "ko": "HiCardi M350의 출시가 예정되어 있다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260331001630",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

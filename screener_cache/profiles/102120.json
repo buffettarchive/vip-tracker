@@ -1,0 +1,146 @@
+{
+ "tagline": {
+  "en": "Fabless maker of MCUs, sensors and power chips for consumer and industrial electronics",
+  "ko": "가전 및 산업용 전자기기용 MCU, 센서, 파워 반도체를 설계하는 팹리스 기업"
+ },
+ "overview": {
+  "en": [
+   "Aone Semiconductor is a fabless chip designer. Its core product is the microcontroller unit (MCU), a small computer that controls appliances, cars and IoT devices. According to the source, it supplies more than 1,000 MCU types for consumer and industrial electronics, mainly 8-bit and 32-bit parts. Its portfolio also includes touch sensors, ambient light sensors and high-voltage power semiconductors. Manufacturing is outsourced to foundries, and assembly and test to back-end specialists.",
+   "Consumer MCUs are the largest revenue source. In 1H25 they generated KRW 66.7bn, or 54% of revenue. Winpack, a back-end company in which Aone took a stake in November 2021, contributed KRW 22.0bn (18%) from packaging and KRW 7.8bn (6%) from testing. Aone gained control of Winpack in October 2022 and consolidated it.",
+   "The source describes Aone as a leading domestic non-memory chip company and names Samsung Electronics, LG Electronics, Midea and XIAOMI as customers. It says consolidated operating profit turned positive in 1H25 as cost reduction efforts took effect."
+  ],
+  "ko": [
+   "어보브반도체는 팹리스 방식의 칩 설계 기업이다. 핵심 제품은 MCU로, 가전제품, 자동차, IoT 기기를 제어하는 소형 컴퓨터이다. 출처에 따르면 가전용 및 산업용 전자기기에 적용되는 MCU 1,000여 가지 이상을 공급하며, 주력은 8-bit와 32-bit 제품이다. 터치 센서, 주변광 센서, 고전압 파워 반도체도 포트폴리오에 포함된다. 제조는 외주 파운드리에, 조립과 검사는 후공정 전문업체에 맡기는 방식이다.",
+   "가전용 MCU가 최대 매출원이다. 2025년 상반기 가전용 MCU 매출은 667억 원으로 전체의 54%였다. 2021년 11월 지분을 취득한 후공정 기업 윈팩의 패키징 사업은 220억 원(18%), 테스트 사업은 78억 원(6%)을 기록했다. 어보브반도체는 2022년 10월 윈팩의 지배력을 확보해 연결종속회사로 편입했다.",
+   "출처는 어보브반도체를 국내 대표적인 비메모리 반도체 칩 기업으로 설명하며, 고객으로 삼성전자, LG전자, 중국의 Midea와 XIAOMI를 언급한다. 2025년 상반기 비용 절감 노력이 가시적 성과를 거두면서 연결 영업이익이 흑자로 전환했다고 짚었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H25 revenue",
+   "ko": "2025년 상반기 매출"
+  },
+  "items": [
+   {
+    "en": "Consumer MCU (KRW 66.7bn)",
+    "ko": "가전용 MCU (667억 원)",
+    "pct": 54
+   },
+   {
+    "en": "Winpack packaging PKG (KRW 22.0bn)",
+    "ko": "윈팩 패키징 PKG (220억 원)",
+    "pct": 18
+   },
+   {
+    "en": "Mobile Solution (KRW 8.4bn)",
+    "ko": "모바일 솔루션 (84억 원)",
+    "pct": 7
+   },
+   {
+    "en": "Remote Controller (KRW 7.7bn)",
+    "ko": "리모컨 (77억 원)",
+    "pct": 6
+   },
+   {
+    "en": "Winpack test TEST (KRW 7.8bn)",
+    "ko": "윈팩 테스트 TEST (78억 원)",
+    "pct": 6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "8-bit and 32-bit MCUs for appliances and industrial devices, with the core control logic of each product",
+   "ko": "가전 및 산업용 기기의 제어를 담당하는 8-bit, 32-bit MCU"
+  },
+  {
+   "en": "Touch sensors and ambient light sensors for detecting touch and surrounding brightness",
+   "ko": "터치 감지 및 주변 밝기 감지용 센서 제품"
+  },
+  {
+   "en": "Power semiconductor chips that use high-voltage devices",
+   "ko": "고전압 소자가 적용된 파워 반도체 칩"
+  },
+  {
+   "en": "Packaging and test services through Winpack, mounting chips on PCBs and checking their function",
+   "ko": "윈팩을 통한 칩 패키징과 기능 테스트 서비스"
+  }
+ ],
+ "customers": {
+  "en": "The source names Samsung Electronics and LG Electronics, along with China's Midea and XIAOMI. It also says the company supplies leading companies in Japan, Europe and the United States, without naming them.",
+  "ko": "출처는 삼성전자, LG전자, 중국의 Midea와 XIAOMI를 언급한다. 일본, 유럽, 미국의 유수 업체에도 공급한다고 밝혔으나 업체명은 제시하지 않았다."
+ },
+ "competition": {
+  "en": "The source gives no market share or rank and names no competitors. It describes the company as a leading domestic non-memory chip firm and says its in-house analog IP design sets it apart from rivals that rely on licensed IP.",
+  "ko": "출처에는 시장점유율이나 순위가 제시되지 않았으며 경쟁사도 구체적으로 거론되지 않았다. 출처는 국내 대표적인 비메모리 반도체 칩 기업이라고 설명하며, 자체 설계 아날로그 IP가 기성 IP에 의존하는 경쟁사와 구별되는 요소라고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2006",
+   "en": "Founded on January 11, 2006 as a non-memory chip company",
+   "ko": "2006년 1월 11일 비메모리 반도체 칩 전문 기업으로 설립"
+  },
+  {
+   "year": "2009",
+   "en": "Listed on KOSDAQ on June 5, 2009",
+   "ko": "2009년 6월 5일 코스닥시장 상장"
+  },
+  {
+   "year": "2019",
+   "en": "Winpack, a back-end affiliate, began SK hynix flip chip mass production",
+   "ko": "후공정 계열사 윈팩이 SK하이닉스 플립칩 양산을 개시"
+  },
+  {
+   "year": "2021",
+   "en": "Acquired a stake in Winpack in November, becoming its largest shareholder",
+   "ko": "2021년 11월 윈팩 지분 취득으로 최대주주가 됨"
+  },
+  {
+   "year": "2022",
+   "en": "Gained control of Winpack in October and consolidated it as a subsidiary",
+   "ko": "2022년 10월 윈팩의 지배력을 확보해 연결종속회사로 편입"
+  },
+  {
+   "year": "2024",
+   "en": "Choi Won, Aone's CEO, became CEO of Winpack in January",
+   "ko": "2024년 1월 최원 대표이사가 윈팩 대표이사로 취임"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects FY2025 revenue of KRW 240bn (up 3.5% YoY) and operating profit of KRW 13bn, rising to KRW 254bn and KRW 18bn in FY2026F.",
+   "ko": "보고서는 2025년 매출 2,400억 원(전년 대비 3.5% 증가)과 영업이익 130억 원을 전망했으며, 2026년에는 매출 2,540억 원, 영업이익 180억 원으로 늘어날 것으로 예상했다."
+  },
+  {
+   "en": "The report says the consolidated profitability has been somewhat lower than standalone results since Winpack was consolidated, but expects packaging companies like Winpack to stop underperforming given a shortage of legacy chip supply, citing Micron's results.",
+   "ko": "보고서는 윈팩 연결 이후 연결 기준 수익성이 별도 실적보다 다소 낮아진 점은 아쉽다고 평가했다. 다만 레거시 반도체 공급 부족을 근거로 윈팩 같은 패키징 기업의 실적이 더 이상 부진하지 않을 것으로 전망했으며, 그 근거로 Micron 실적을 들었다."
+  },
+  {
+   "en": "The report views positively that cost reduction efforts from the first half of 2025 turned consolidated operating profit positive.",
+   "ko": "보고서는 2025년 상반기부터 비용 절감 노력이 성과를 내면서 연결 영업이익이 흑자로 전환한 점을 긍정적으로 평가했다."
+  },
+  {
+   "en": "The report highlights next-generation products such as high-speed charging MCUs, Ultra Low Power MCUs and the Intelligent SAR sensor MCU.",
+   "ko": "보고서는 고속충전용 MCU, Ultra Low Power MCU, Intelligent SAR sensor MCU 등 차세대 제품군을 강조했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report notes that consolidated profitability has been somewhat lower than standalone results since the 2022 Winpack consolidation.",
+   "ko": "보고서는 2022년 윈팩 연결 편입 이후 연결 기준 수익성이 별도 실적보다 다소 낮아진 점을 아쉬운 부분으로 지적했다."
+  }
+ ],
+ "governance": {
+  "en": "Choi Won, a founder and CEO, is the largest shareholder with 18.65% (3,315,643 shares). Related company Green Chips Holdings holds 2.50% (444,648 shares), bringing the family total to 21.15%. Excluding treasury shares, public shareholders hold 11,296,502 of 16,498,754 issued shares, or 68.47%. The company is run by two CEOs: Choi Won, who has led management since the 2006 founding, and Kim Kyung-ho, who has overseen business operations since 2023.",
+  "ko": "창업자이자 대표이사인 최원이 18.65%(331만 5,643주)를 보유한 최대주주이다. 계열회사 그린칩스홀딩스가 2.50%(44만 4,648주)를 보유해 최대주주 일가의 총 지분율은 21.15%이다. 자기주식을 제외한 발행주식 1,649만 8,754주 중 소액주주 보유분은 1,129만 6,502주, 68.47%이다. 대표이사 2인 체제로, 최원 대표이사는 2006년 설립 이후 경영을 총괄했으며, 김경호 대표이사는 2023년부터 사업운영을 총괄하고 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "86586",
+  "date": "2025-10-01",
+  "title": "온디바이스 AI로 도약하는 MCU 강자",
+  "page": "https://m.stock.naver.com/research/company/86586"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

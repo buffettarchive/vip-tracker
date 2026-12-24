@@ -1,0 +1,154 @@
+{
+ "tagline": {
+  "en": "Semiconductor reliability testing and failure analysis, plus in-house test equipment sales",
+  "ko": "반도체 및 전자부품 신뢰성평가, 불량분석, 자체개발 평가장비 판매"
+ },
+ "overview": {
+  "en": [
+   "The company provides reliability testing and comprehensive analysis for semiconductors and electronic components, and also sells BOARD products and self-developed test equipment. Reliability testing checks product lifespan and stability during development and certification. Comprehensive analysis identifies the causes of defects and examines materials and structures using TEM, FIB and SEM equipment. It was spun off from the QRT business division of SK Hi-Eng in April 2014, was established in Icheon, Gyeonggi, and listed on KOSDAQ in November 2022. Its domestic testing infrastructure is based in Icheon, with sites in Suwon and Cheongju.",
+   "Revenue comes from testing and analysis services for customers and from equipment sales. By 1H26, reliability testing accounted for 59.8% of revenue, comprehensive analysis 30.2%, BOARD 5.7%, equipment 4.3% and other 0.1%, so technology testing services made up 90.0% of the total. Customers across the semiconductor value chain include fabless companies, IDMs, foundries, semiconductor equipment makers, and packaging and test companies. The report forecasts 2026F revenue of KRW 83.4bn (+21.2% YoY), operating profit of KRW 10.4bn (+117.1% YoY) and an OPM of 12.4%.",
+   "The report does not give a market share or rank for the company and does not name competitors. It notes that independent testing and analysis firms supplement the in-house capabilities of customers. The company obtained KOLAS accreditation as the first in Korea in the semiconductor field in 2004 and as the first in Korea in the automotive semiconductor field in 2009, and began offering TEM analysis as the first private company in 2024. It has three wholly owned unlisted subsidiaries in China (Wuxi), the United States (California) and Hong Kong."
+  ],
+  "ko": [
+   "큐알티는 반도체 및 전자부품의 신뢰성평가와 종합분석을 제공하고, BOARD 제품과 자체개발 평가장비를 판매하는 기업이다. 신뢰성평가는 개발과 인증 단계에서 제품의 수명과 사용 환경에 대한 안정성을 검증하는 서비스이다. 종합분석은 TEM, FIB, SEM 등 분석장비를 활용해 불량 원인과 소재, 구조를 분석하는 서비스이다. 2014년 4월 SK하이이엔지 QRT사업부 분할로 경기도 이천에 설립되었고, 2022년 11월 코스닥시장에 상장했다. 국내 평가 인프라는 이천 본사를 중심으로 수원과 청주 사업장을 갖추고 있다.",
+   "수익은 고객사에 제공하는 평가와 분석 용역 매출과 장비 판매에서 발생한다. 1H26 기준 신뢰성평가 59.8%, 종합분석 30.2%, BOARD 5.7%, 장비 4.3%, 기타 0.1%로 구성되며, 기술평가 서비스가 전체 매출의 90.0%를 차지한다. 고객은 팹리스, IDM, 파운드리, 반도체 장비업체, 패키징 및 테스트 업체 등 반도체 밸류체인 전반에 걸쳐 분포한다. 보고서는 2026F 매출액 834억 원(+21.2% YoY), 영업이익 104억 원(+117.1% YoY), OPM 12.4%를 전망했다.",
+   "보고서는 동사의 시장점유율이나 순위를 제시하지 않았으며 경쟁사도 언급하지 않았다. 독립 시험 및 분석업체가 고객사의 자체 평가와 분석 역량을 보완하는 역할을 한다고 설명했다. 동사는 2004년 반도체 분야에서 국내 최초로 KOLAS 공인시험기관 인증을 획득했고, 2009년 자동차용 반도체 분야에서도 국내 최초로 인증을 받았다. 2024년에는 민간 기업 최초로 TEM 분석 서비스를 시작했다. 해외에는 중국 우시, 미국 캘리포니아, 홍콩에 지분 100%의 연결 종속회사 3개사를 두고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue share",
+   "ko": "1H26 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Reliability testing",
+    "ko": "신뢰성평가",
+    "pct": 59.8
+   },
+   {
+    "en": "Comprehensive analysis",
+    "ko": "종합분석",
+    "pct": 30.2
+   },
+   {
+    "en": "BOARD",
+    "ko": "BOARD",
+    "pct": 5.7
+   },
+   {
+    "en": "Equipment",
+    "ko": "장비",
+    "pct": 4.3
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 0.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Reliability testing: applies temperature, humidity, voltage, vibration and shock conditions, mainly before mass production, to check product lifespan and failure risk. Test items vary with the use environment and required specifications.",
+   "ko": "신뢰성평가: 양산 이전 단계에서 온도, 습도, 전압, 진동, 충격 등의 조건을 적용해 제품의 수명과 고장 가능성을 평가한다. 시험 항목과 조건은 사용 환경과 요구 규격에 따라 달라진다."
+  },
+  {
+   "en": "Comprehensive analysis: uses X-ray, SEM, FIB and TEM to find the causes of defects during development and mass production, covering electrical, non-destructive and destructive analysis and material analysis.",
+   "ko": "종합분석: X-ray, SEM, FIB, TEM 등을 활용해 개발과 양산 과정의 불량 원인을 찾는 서비스로, 전기적 특성검사, 비파괴검사, 파괴분석, 재료분석 등을 수행한다."
+  },
+  {
+   "en": "In-house test equipment: SEE analysis system, RF lifespan evaluation system, SSD RDT Tester and AI Burn-in System, developed to customer specifications for test areas that existing commercial equipment cannot cover, along with testing services that use this equipment.",
+   "ko": "자체개발 평가장비: SEE 분석 시스템, RF 수명평가 시스템, SSD RDT Tester, AI Burn-in System 등을 고객별 요구 사양에 맞춰 개발해 판매하며, 이 장비를 활용한 신뢰성평가 용역도 제공한다."
+  },
+  {
+   "en": "BOARD: a reported revenue segment, with no further description of the product in the source.",
+   "ko": "BOARD: 보고서에서 매출 구성 항목으로만 제시되었으며 제품에 대한 추가 설명은 없다."
+  }
+ ],
+ "customers": {
+  "en": "Customers are spread across the semiconductor value chain, including fabless companies, IDMs, foundries, semiconductor equipment makers, and packaging and test companies. Fabless firms and IDMs use testing and failure analysis in design verification and certification, while foundries and equipment makers use analysis during new process, equipment and material development. The source also names Rebellions, with which an AI chip reliability testing MOU was signed in 2023, and Hyperexcel, with which a mass production quality cooperation MOU was signed in April 2026.",
+  "ko": "고객은 팹리스, IDM, 파운드리, 반도체 장비업체, 패키징 및 테스트 업체 등 반도체 밸류체인 전반에 분포한다. 팹리스와 IDM은 설계 검증과 인증 과정에서 신뢰성평가와 불량분석을 활용하고, 파운드리와 장비업체는 신규 공정, 장비, 소재의 개발과 고객사 인증 과정에서 분석 서비스를 이용한다. 보고서는 2023년 리벨리온과 AI 반도체 신뢰성 평가 업무협약을, 2026년 4월 하이퍼엑셀과 양산 품질 확보를 위한 상호 협력 MOU를 체결했다고 언급했다."
+ },
+ "competition": {
+  "en": "The report gives no market share or rank and names no competitors. It states that independent testing and analysis firms complement the in-house testing and analysis capacity of customers, which the source cites as the reason outside firms are used for high-cost analysis equipment, specialist staff or capacity that customers cannot handle internally. Its stated qualifications include the first KOLAS accreditation in Korea for semiconductors in 2004 and for automotive semiconductors in 2009, and the first private TEM analysis service in 2024.",
+  "ko": "보고서는 시장점유율이나 순위를 제시하지 않았으며 경쟁사도 언급하지 않았다. 고가 분석장비나 전문인력이 필요하거나 내부 CAPA로 대응하기 어려운 영역에서 고객사가 외부 전문업체를 활용한다고 설명하며, 독립 시험 및 분석업체가 고객사의 자체 역량을 보완한다고 보았다. 동사의 인증 이력으로는 2004년 반도체 분야, 2009년 자동차용 반도체 분야 국내 최초 KOLAS 인증과 2024년 민간 기업 최초 TEM 분석 서비스가 제시되었다."
+ },
+ "milestones": [
+  {
+   "year": "2004",
+   "en": "Became the first company in Korea in the semiconductor field to obtain KOLAS accreditation as a testing laboratory.",
+   "ko": "반도체 분야에서 국내 최초로 KOLAS 공인시험기관 인증을 획득했다."
+  },
+  {
+   "year": "2009",
+   "en": "Became the first company in Korea in the automotive semiconductor field to obtain KOLAS accreditation as a testing laboratory.",
+   "ko": "자동차용 반도체 분야에서 국내 최초로 KOLAS 공인시험기관 인증을 획득했다."
+  },
+  {
+   "year": "2014",
+   "en": "QRT was spun off from the QRT business division of SK Hi-Eng and established in Icheon, Gyeonggi.",
+   "ko": "SK하이이엔지 QRT사업부 분할로 경기도 이천에 설립되었다."
+  },
+  {
+   "year": "2022",
+   "en": "Listed on KOSDAQ in November.",
+   "ko": "11월 코스닥시장에 상장했다."
+  },
+  {
+   "year": "2024",
+   "en": "Began providing TEM analysis service as the first private company in Korea.",
+   "ko": "민간 기업 최초로 투과전자현미경 TEM 분석 서비스를 시작했다."
+  },
+  {
+   "year": "2026",
+   "en": "Added one TEM unit in March, bringing the total in operation to two.",
+   "ko": "3월 TEM 1대를 추가해 총 2대를 운용하게 되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report forecasts 2026F revenue of KRW 83.4bn (+21.2% YoY) and operating profit of KRW 10.4bn (+117.1% YoY), with OPM of 12.4% (+5.5%p YoY), citing revenue growth, higher utilization of comprehensive analysis capacity and expansion of the equipment business.",
+   "ko": "보고서는 2026F 매출액 834억 원(+21.2% YoY), 영업이익 104억 원(+117.1% YoY), OPM 12.4%(+5.5%p YoY)를 전망했으며, 매출 성장, 종합분석 CAPA 가동률 상승, 장비사업 확대를 근거로 들었다."
+  },
+  {
+   "en": "The report expects reliability testing revenue of KRW 45.9bn (+12.2% YoY), driven by new products such as HBM4, CXL and SoCAMM and by resumed low-orbit satellite Up-Screening work in the second half.",
+   "ko": "보고서는 신뢰성평가 매출을 459억 원(+12.2% YoY)으로 전망했으며, HBM4, CXL, SoCAMM 등 신규 제품 평가와 하반기 저궤도 위성향 Up-Screening 재개가 성장을 이끌 것으로 보았다."
+  },
+  {
+   "en": "The report expects equipment and other revenue of KRW 9.9bn (+184.0% YoY), led by RF and SSD equipment sales and testing services that use in-house equipment.",
+   "ko": "보고서는 장비 및 기타 매출을 99억 원(+184.0% YoY)으로 전망했으며, RF와 SSD 장비 판매와 자체개발 장비를 활용한 신뢰성평가 서비스 확대가 성장을 주도할 것으로 보았다."
+  },
+  {
+   "en": "The report expects Custom HBM and HBF testing projects to start in the second half of 2026, although it says these are not yet fully reflected in results. It also expects the TEM unit added in 2026 to contribute to revenue from the second half.",
+   "ko": "보고서는 Custom HBM과 HBF 관련 신뢰성평가 프로젝트가 2026년 하반기부터 시작될 것으로 기대했으나, 아직 실적에 본격적으로 반영되는 단계는 아니라고 보았다. 또한 2026년 추가된 TEM 2호기가 하반기부터 매출 확대에 기여할 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source notes that reliability testing revenue weakened after its 2021 peak, because key customers concentrated on HBM development and the number of products tested by the company declined.",
+   "ko": "보고서에 따르면 신뢰성평가 매출은 2021년 최대 매출 이후 주요 고객사가 HBM 개발에 역량을 집중하면서 평가 대상 제품 수가 줄어 부진했다."
+  },
+  {
+   "en": "The source states that Custom HBM and HBF are not yet fully reflected in results, so the expected growth from these products depends on projects that the report expects to begin in the second half of 2026.",
+   "ko": "보고서는 Custom HBM과 HBF가 아직 실적에 본격 반영되지 않았다고 밝혀, 이들 제품에 기대되는 성장은 2026년 하반기 이후 시작될 프로젝트에 의존한다."
+  },
+  {
+   "en": "The source states that testing demand is more sensitive to the number of new development projects and test items per project than to chip output, so the timing of projects affects results.",
+   "ko": "보고서는 평가 수요가 반도체 생산량보다 신규 개발 프로젝트 수와 프로젝트당 평가 항목에 더 민감하다고 설명해, 프로젝트 일정이 실적에 영향을 미친다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder, chairman Kim Yeong-bu, held 57.56% at 1H26 end. With related party Kim Hong-seop (inside director, 2.03%), the combined stake was 59.60%, which the source says gives the group a stable base to pass ordinary shareholder resolutions alone. Kim Yeong-bu is the only holder of 5% or more at period end, and no employee stock ownership association holds shares. In March 2026 he stepped down as representative director and inside director and now serves as an unregistered chairman, with professional CEO Lee Gyu-bok running the company. Small shareholders held 29.57% as of June 2026 (12,536 holders). In September 2025 the company issued exchangeable bonds covering all 606,833 treasury shares. 111,755 shares were exchanged in May 2026, leaving 495,078 treasury shares at 1H26 end, which carry no voting rights.",
+  "ko": "최대주주인 김영부 회장은 1H26말 기준 지분 57.56%(7,073,987주)를 보유하고 있다. 특수관계인인 김홍섭 사내이사(2.03%)를 포함한 지분 합계는 59.60%이며, 보고서는 이를 주주총회 보통결의를 단독으로 통과시킬 수 있는 안정적인 지배 기반으로 설명했다. 반기말 기준 5% 이상 주주는 김영부 회장 1인이며, 우리사주조합이 보유한 지분은 없다. 김영부 회장은 2026년 3월 대표이사와 사내이사에서 물러나 미등기 회장으로 참여하고 있으며, 전문경영인 이규복 대표이사가 경영을 맡고 있다. 2026년 6월 말 기준 소액주주는 12,536명으로 발행주식총수의 29.57%를 보유했다. 2025년 9월 보유 자기주식 전량(606,833주)을 대상으로 교환사채를 발행했으며, 2026년 5월 교환권 111,755주가 행사되어 1H26말 잔여 자기주식 495,078주는 의결권 없는 상태로 남아 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96575",
+  "date": "2026-10-12",
+  "title": "신뢰성평가 성장 지속, 분석과 장비로 성장축 확대",
+  "page": "https://m.stock.naver.com/research/company/96575"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

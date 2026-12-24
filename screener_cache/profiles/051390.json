@@ -1,0 +1,78 @@
+{
+ "tagline": {
+  "en": "Corporate equipment wholesale and rental, plus corporate bond and loan investing",
+  "ko": "기업고객 대상 물품 도매 및 렌탈, 기업 회사채와 대출 운용"
+ },
+ "overview": {
+  "en": [
+   "YW sources equipment and other goods that corporate customers request, buying items to the customer's specifications at its own responsibility. It then sells them outright or rents them for a contract period, generally around three years, in exchange for rental fees. The wholesale and rental business is its main business, and the company has expanded rental items since 2015 to include OA equipment, home appliances, medical devices, industrial equipment, smart unmanned stores and automation robots.",
+   "YW's corporate finance business invests idle funds in safe assets, including purchases of corporate bonds and corporate loans. It does not target the general public and instead lends to or invests in specific companies with which it has an established relationship of trust.",
+   "On a consolidated basis, YW reported FY2025 revenue of KRW 16.54bn, operating profit of KRW 5.78bn and net income of KRW 5.08bn. The source describes these as roughly 0%, 6.3% and 19% increases from the prior year, respectively. Wholesale and rental accounted for 76.4% of FY2025 revenue, corporate finance for 5.3% and other segments for 18.4%. The source does not give YW's market share or rank."
+  ],
+  "ko": [
+   "YW는 기업고객이 요청한 물품 등을 고객의 사양에 맞춰 자사의 책임으로 매입한 뒤, 일시불로 판매하거나 약 3년 전후의 약정기간 동안 대여하고 렌탈료를 받는 방식으로 사업을 운영하고 있다. 도매업(렌탈포함)이 주력사업이며, 2015년부터 OA기기, 가전제품, 의료기기, 산업장비, 스마트 무인매장, 자동화 로봇 렌탈솔루션 등으로 렌탈 품목을 확대했다.",
+   "YW의 기업금융 사업은 기업 회사채 매입과 기업금융 대출 등을 통해 유휴자금을 안전자산에 운용하는 것이다. 불특정 다수가 아닌 신뢰관계가 형성된 특정기업을 대상으로 한다.",
+   "연결재무제표 기준 YW의 2025년 매출은 165.4억원, 영업이익은 57.8억원, 당기순이익은 50.8억원이었다. 보고서는 전년대비 각각 약 0%, 6.3%, 19% 증가한 수치라고 밝혔다. 2025년 매출 비중은 도매업(렌탈포함) 76.4%, 기업금융 5.3%, 기타부문 18.4%였다. 보고서에는 YW의 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue, consolidated financial statements",
+   "ko": "2025년 매출, 연결재무제표 기준"
+  },
+  "items": [
+   {
+    "en": "Wholesale (incl. rental)",
+    "ko": "도매업(렌탈포함)",
+    "pct": 76.4
+   },
+   {
+    "en": "Corporate finance",
+    "ko": "기업금융",
+    "pct": 5.3
+   },
+   {
+    "en": "Other segments",
+    "ko": "기타부문",
+    "pct": 18.4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Equipment sold outright or rented for a contract period (about three years), including OA equipment, home appliances, medical devices, industrial equipment, smart unmanned stores and automation robot rental solutions, sourced to customer specifications",
+   "ko": "고객 사양에 맞춰 매입한 OA기기, 가전제품, 의료기기, 산업장비, 스마트 무인매장, 자동화 로봇 렌탈솔루션 등을 일시불 판매하거나 약 3년 전후 약정기간 동안 렌탈하는 상품이다."
+  },
+  {
+   "en": "Corporate bond purchases and corporate loans, used to put idle funds into safe assets",
+   "ko": "유휴자금을 안전자산에 운용하기 위한 기업 회사채 매입과 기업금융 대출이다."
+  }
+ ],
+ "customers": {
+  "en": "Corporate customers, either individual business owners or corporations, that request equipment and goods for their operations. The corporate finance business targets specific companies with which it has an established relationship of trust, not the general public.",
+  "ko": "사업에 필요한 물품이나 장비를 요청하는 기업고객(개인사업자 또는 법인사업자)이다. 기업금융은 불특정 다수가 아니라 신뢰관계가 형성된 특정기업을 대상으로 한다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2015",
+   "en": "Began continuously expanding rental items, adding OA equipment, home appliances, medical devices, industrial equipment, smart unmanned stores and automation robot rental solutions, and built competitiveness through partnerships with several companies.",
+   "ko": "이후 OA기기, 가전제품, 의료기기, 산업장비, 스마트 무인매장, 자동화 로봇 렌탈솔루션 등으로 렌탈 품목을 지속적으로 확대하고, 여러 업체와의 제휴를 통해 경쟁력을 쌓아왔다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report notes that in wholesale and corporate finance, product types are not fixed and prices are not determined in advance.",
+   "ko": "보고서는 도매업과 기업금융의 경우 상품의 종류가 일정하지 않고 가격도 미리 정해지지 않는다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260316001669",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

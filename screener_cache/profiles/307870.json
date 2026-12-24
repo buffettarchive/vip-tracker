@@ -1,0 +1,106 @@
+{
+ "tagline": {
+  "en": "Data consulting and data management software for Korean public and corporate clients",
+  "ko": "공공기관과 대기업을 대상으로 데이터 컨설팅과 자체 데이터 관리 솔루션을 제공하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "B2En (비투엔) provides data consulting and in-house data management software to organizations that need to manage and use data for AI and analytics. Consulting covers data strategy, data architecture, big data system design and construction, and AI or ML analytics. Its software lineup includes SDQ for data quality, SMETA for metadata, SFLOW for data integration, SPORTAL for data catalog and lineage, and HYPERGLORY, a RAG-based enterprise knowledge platform launched in 2025.",
+   "Revenue comes from service contracts (data consulting, big data consulting and IT services), solution sales, resale of a third-party big data product (HPE Ezmeral data Fabric), and rental income. The report states that service revenue made up 86.93 percent of 제8기 revenue, while solutions accounted for 2.79 percent and the Ezmeral resale for 9.27 percent. Revenue was KRW 32.029bn in 제6기, KRW 25.109bn in 제7기 and KRW 14.631bn in 제8기. The business is order-based. The backlog table shows total contract amount of KRW 38.755bn, cumulative revenue of KRW 34.176bn and a remaining balance of KRW 4.579bn. Sales run through direct contracts, SI partners, nine partner firms and the Public Procurement Service digital service mall for solutions.",
+   "According to the report, the company holds first place in public market share for data quality and metadata management, and it ranked first by contract count on the Public Procurement Service digital service mall for three consecutive years from 2022 to 2024. The report describes the data industry's customer base as still mainly public agencies and large corporations, and it describes the market for data consulting and solutions as not yet mature."
+  ],
+  "ko": [
+   "비투엔은 AI와 분석을 위해 데이터를 관리하고 활용하려는 기관에 데이터 컨설팅과 자체 개발 데이터 관리 소프트웨어를 제공하는 기업이다. 컨설팅은 데이터 전략, 데이터 아키텍처, 빅데이터 시스템 설계와 구축, AI와 ML 분석을 포함한다. 솔루션 라인업은 데이터 품질관리 SDQ, 메타데이터 관리 SMETA, 데이터 통합 SFLOW, 카탈로그와 리니지 기능을 갖춘 포털 SPORTAL, 그리고 2025년 출시된 RAG 기반 엔터프라이즈 지식 플랫폼 HYPERGLORY로 구성되어 있다.",
+   "수익은 용역 매출(데이터 컨설팅, 빅데이터 컨설팅, IT 서비스), 솔루션 등 제품 매출, 외부 빅데이터 제품인 HPE Ezmeral data Fabric의 상품 매출, 임대료 수입 등에서 발생한다. 원문에 따르면 제8기 매출에서 용역 매출 비중은 86.93%, 솔루션 등 제품 매출 비중은 2.79%, Ezmeral 상품 매출 비중은 9.27%였다. 매출액은 제6기 32,029백만원, 제7기 25,109백만원, 제8기 14,631백만원이다. 사업은 수주 산업이며, 수주현황표 기준 총 계약금액은 38,755백만원, 누적매출액은 34,176백만원, 계약잔액은 4,579백만원이다. 판매는 직접 계약, SI 협업, 9개 파트너사, 솔루션의 경우 조달청 디지털 서비스몰을 통해 이루어진다.",
+   "원문에 따르면 데이터 품질관리와 메타데이터 관리 영역의 공공시장 점유율 1위를 유지하고 있으며, 2022년부터 2024년까지 3년 연속 조달청 디지털 서비스몰 계약 건수 1위를 기록했다. 원문은 데이터산업의 고객이 아직 공공기관과 대기업 위주이며, 데이터 컨설팅과 솔루션 시장은 아직 무르익지 않은 시장으로 판단한다고 설명한다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "SDQ (Smart Data Quality): data quality management solution for diagnosing and improving data quality, with visual status reporting. The report describes it as the official tool for public data quality assessment, and it has variants SDQ for Bigdata and SDQ for AI.",
+   "ko": "SDQ(Smart Data Quality): 데이터 품질 진단과 개선 프로세스를 지원하고 품질 현황을 시각화하는 데이터 품질관리 솔루션이다. 원문은 공공데이터 품질수준평가의 공식 도구로 활용되었다고 설명하며, SDQ for Bigdata와 SDQ for AI 버전이 있다."
+  },
+  {
+   "en": "SMETA (Smart Metadata): solution that manages metadata centrally and provides data standards, data structure and change impact information to improve transparency of data assets.",
+   "ko": "SMETA(Smart Metadata): 데이터의 메타정보를 통합 관리하며, 데이터 표준, 데이터 구조, 데이터 변경 영향 정보를 제공하는 솔루션이다."
+  },
+  {
+   "en": "SFLOW (Smart Data Integration): solution that collects internal and external data of various types and delivers it to business and analytics systems, with de-identification features. The source price table shows KRW 375mn in 2025 against KRW 260mn in 2024.",
+   "ko": "SFLOW(Smart Data Integration): 기업 내외부의 다양한 유형의 데이터를 수집해 업무시스템과 데이터 분석시스템에 제공하는 데이터 수집 및 통합 솔루션이다. 원문 가격표 기준 가격은 2024년 260백만원, 2025년 375백만원이다."
+  },
+  {
+   "en": "SPORTAL (Smart Data Portal): data portal that provides catalog and lineage information so users can search, explore and use company data assets, with data map as a core function.",
+   "ko": "SPORTAL(Smart Data Portal): 사용자 관점에서 기업 내 데이터 자산을 조회하고 활용하도록 카탈로그와 리니지 정보를 제공하는 데이터 포털 솔루션이다."
+  },
+  {
+   "en": "HYPERGLORY: enterprise knowledge platform that integrates documents, reports, email, video and RDB data, then uses RAG to retrieve information and AI to support recommendation, interpretation and judgment. The report says it can run as an on-premise LLM service.",
+   "ko": "HYPERGLORY: 문서, 보고서, 이메일, 영상, RDB 등 흩어진 데이터를 통합 관리하고, RAG 기술로 정보를 검색한 뒤 AI가 맥락을 이해해 추천, 해석, 판단을 수행하는 엔터프라이즈 지식 플랫폼이다. 원문은 온프레미스 환경의 LLM 서비스로 제공할 수 있다고 설명한다."
+  },
+  {
+   "en": "Data consulting: data architecture, data modeling, data tuning and big data governance, analytics and AI services for clients.",
+   "ko": "데이터 컨설팅: 고객을 위한 데이터 아키텍처, 데이터 모델링, 데이터 튜닝, 빅데이터 거버넌스, 분석, AI 서비스 컨설팅이다."
+  },
+  {
+   "en": "IT services: IT maintenance and related services, which form the largest revenue block in 제8기.",
+   "ko": "IT 서비스: IT 유지보수 등 서비스이며, 제8기 매출에서 가장 큰 비중을 차지한다."
+  },
+  {
+   "en": "DQMAC (Data Quality Management Assurance Consulting): on-demand consulting service that aims to guarantee stable operation of a client's database, combining the company's technical elements to fit the client's environment.",
+   "ko": "DQMAC(Data Quality Management Assurance Consulting): 고객사가 운영하는 데이터베이스의 안정적인 운용을 보장하는 주문형 종합 보장 컨설팅 서비스이다."
+  }
+ ],
+ "customers": {
+  "en": "The report says the data industry's customers are still mainly public agencies and large corporations, and the company has led data work in information system projects for top companies in each industry and for large public agencies. Named counterparties in the source include SGI Seoul Guarantee (next-generation system), SKB CATV (sales support system), Samsung Electronics (N-SRM construction, turnkey), KCB (Oracle DBMS license supply) and the Korea Institute of Science and Technology Evaluation and Planning (data-centered R&D integrated information system). Other cited projects include an NIPA-ordered chatbot and search platform demonstration for Mongolian customs administration and an AI-based talent recommendation service for a top-tier headhunting firm (C).",
+  "ko": "원문은 데이터산업의 고객이 아직 공공기관과 대기업 위주라고 설명한다. 회사는 업종별 최상위 기업과 대규모 공공기관의 정보시스템 구축에서 데이터 영역을 총괄 수행한 사례가 있다고 밝혔다. 원문에 명시된 거래처는 SGI서울보증(차세대 시스템 구축), SKB CATV(영업지원시스템), 삼성전자(N-SRM 구축 턴키), KCB(Oracle DBMS ULA 공급), 한국과학기술기획평가원(데이터 중심 R&D 통합정보시스템 DB 고도화)이다. 그 밖에 NIPA가 발주한 몽골 관세행정 업무지원 챗봇 및 증강검색 플랫폼 실증 사업, 국내 Top Tier 헤드헌팅사 C사의 AI 기반 인력 추천 서비스가 언급된다."
+ },
+ "competition": {
+  "en": "Market position as stated in the report: first place in public market share for data quality and metadata management, based on ranking first by contract count on the Public Procurement Service digital service mall for three consecutive years (2022 to 2024). The report also says the company has a strong data consulting track record with top corporations and large public agencies. The report does not name specific competitors. It describes the market as having many firms at growth stage competing on technology and operating history.",
+  "ko": "원문에 따른 시장 위치는 다음과 같다. 2022년부터 2024년까지 3년 연속 조달청 디지털 서비스몰 계약 건수 1위를 기록해 데이터 품질관리와 메타데이터 관리 영역의 공공시장 점유율 1위를 유지하고 있다고 밝혔다. 원문은 특정 경쟁사를 명시하지 않으며, 여러 기업이 성장 단계에서 기술력과 업력을 바탕으로 경쟁하고 있다고 설명한다."
+ },
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "Started developing its own data solution lineup and began shifting from a consulting-centred model toward solutions and platforms, according to the report.",
+   "ko": "자체 데이터 솔루션 라인업 개발을 시작했으며, 원문에 따르면 컨설팅 중심 사업에서 솔루션과 플랫폼 중심 사업으로 전환을 추진해 왔다."
+  },
+  {
+   "year": "2020",
+   "en": "Began AI training data quality projects and MyData projects, which the report cites as areas for new business opportunities.",
+   "ko": "AI 학습데이터 품질 사업과 마이데이터 사업을 시작했으며, 원문은 이를 신규 사업 기회 발굴 영역으로 언급한다."
+  },
+  {
+   "year": "2022",
+   "en": "Ranked first by number of contracts on the Public Procurement Service digital service mall for data quality management and metadata management, a position the report says it held for three consecutive years through 2024.",
+   "ko": "조달청 디지털 서비스몰에서 데이터 품질관리와 메타데이터 관리 영역 계약 건수 1위를 기록했으며, 원문은 2024년까지 3년 연속 1위였다고 설명한다."
+  },
+  {
+   "year": "2025",
+   "en": "Launched the HYPERGLORY enterprise RAG knowledge platform, which the report says is used in an NIPA-ordered demonstration project and a headhunting firm AI recommendation service.",
+   "ko": "RAG 기반 엔터프라이즈 지식 플랫폼 HYPERGLORY를 출시했으며, 원문은 이를 기반으로 NIPA 발주 실증 사업과 헤드헌팅사 AI 인력 추천 서비스를 수행 중이라고 설명한다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report describes the data consulting and solutions market as not yet mature, with many growth-stage companies competing.",
+   "ko": "원문은 데이터 컨설팅과 솔루션 시장이 아직 무르익지 않았으며, 성장 단계의 여러 기업이 경쟁하고 있다고 설명한다."
+  },
+  {
+   "en": "The report notes that data reliability and security issues in early AI adoption caused temporary adjustments in the AI and big data markets.",
+   "ko": "원문은 초기 AI 도입 과정에서 나타난 데이터 신뢰성과 보안 이슈로 AI와 빅데이터 시장이 일시적으로 조정을 겪었다고 설명한다."
+  },
+  {
+   "en": "The report describes the business as order-based, with quarterly sales depending on customer budget execution, and says the first quarter is typically the lowest.",
+   "ko": "원문은 수주 산업 특성상 분기별 매출이 고객사의 예산 집행 성향에 따라 달라지며, 1분기가 통상 가장 적다고 설명한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319001119",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,79 @@
+{
+ "tagline": {
+  "en": "Cyber threat intelligence provider selling CTX platform, MNX, MDX and MAX products plus SI projects",
+  "ko": "사이버 위협 인텔리전스 전문기업, CTX 플랫폼과 MNX, MDX, MAX 제품 및 SI 사업 운영"
+ },
+ "overview": {
+  "en": [
+   "SANDS LAB is a cyber threat intelligence (CTI) company. It collects threat data such as malware from various channels, analyzes it automatically with its own AI and big data technology, and provides intelligence that supports responses to and prediction of cyber attacks. Its customers are public institutions, private companies and major IT security companies that need to build information security systems.",
+   "The company earns revenue from threat intelligence and security products sold under direct contracts, and from SI (system integration) projects that are delivered through outside service providers. In FY2025, CTX accounted for 28.29%, MNX for 4.32% and SI for 67.39% of total revenue of KRW 11,612mn. MDX recorded no revenue in FY2025. Total revenue was KRW 5,414mn in FY2021 and KRW 8,297mn in FY2024. The source states that most contracts are annual or short-term project contracts and that there is no separate order backlog.",
+   "The source does not state the company's market share or industry rank. It says the company has secured a technical advantage through generative AI work, including CTX for GPT launched on the GPT Store and SANDY, an LLM specialized in cyber security. It also says the CTX platform holds more than 30 billion intelligence data items, which are used in its network and endpoint products."
+  ],
+  "ko": [
+   "샌즈랩은 사이버 위협 인텔리전스(CTI) 전문기업이다. 다양한 채널에서 악성코드 등 위협 정보를 수집하고, 자체 인공지능과 빅데이터 기술로 자동 분석하여 사이버 공격 대응과 예측에 활용되는 인텔리전스를 제공한다. 고객은 정보 보안 구축이 필요한 공공기관, 민간기업 및 주요 IT 보안 기업이다.",
+   "매출은 위협 인텔리전스와 보안 제품을 고객사와 직접 계약해 얻는 구조이며, 외부 용역업체를 통해 수행하는 SI(시스템 통합) 사업도 포함된다. 2025년 매출 11,612백만원 중 CTX 28.29%, MNX 4.32%, SI 67.39%였다. MDX는 2025년 매출이 없었다. 총매출은 2021년 5,414백만원, 2024년 8,297백만원이었다. 원문에 따르면 제품은 주로 연간 계약이나 단기 프로젝트 계약이며, 별도의 수주잔량은 없다.",
+   "원문에는 시장점유율이나 업계 순위가 기재되어 있지 않다. 회사는 생성형 AI 기술 연구를 통해 기술적 우위를 확보하고 있다고 밝혔으며, 그 일환으로 GPT 스토어에 출시한 CTX for GPT와 사이버 보안 특화 LLM인 SANDY를 제시했다. 또한 CTX 플랫폼에 300억 개가 넘는 인텔리전스 데이터가 축적되어 네트워크 및 엔드포인트 대응 제품에 적용된다고 설명했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (total KRW 11,612mn)",
+   "ko": "2025년 매출 (총 11,612백만원)"
+  },
+  "items": [
+   {
+    "en": "CTX (CTI platform)",
+    "ko": "CTX (CTI 플랫폼)",
+    "pct": 28.29
+   },
+   {
+    "en": "MNX (network detection appliance)",
+    "ko": "MNX (네트워크 탐지 어플라이언스)",
+    "pct": 4.32
+   },
+   {
+    "en": "SI (system integration)",
+    "ko": "SI (시스템 통합)",
+    "pct": 67.39
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "CTX (Cyber Threat X): CTI service platform that provides malware analysis, attacker profiles, related IPs, URLs and C&C server data, delivered through API integration and a Feed service that supplies active malicious file, IP, domain and URL information.",
+   "ko": "CTX (Cyber Threat X): 악성코드 분석, 공격자 프로파일, 연관 IP, URL, C&C 서버 정보를 제공하는 CTI 서비스 플랫폼이다. API 연동과 악성 파일, IP, 도메인, URL 정보를 제공하는 Feed 서비스로 전달된다."
+  },
+  {
+   "en": "MNX (Malware Network Shield): AI-based network detection and response appliance that monitors IT, OT and IoT network traffic to identify security threats and support rapid response.",
+   "ko": "MNX (Malware Network Shield): IT, OT, IoT 네트워크 트래픽을 모니터링하여 보안 위협을 식별하고 신속한 대응을 지원하는 AI 기반 네트워크 탐지 및 대응 어플라이언스이다."
+  },
+  {
+   "en": "MDX (Malware Document Shield): detection product for document-type malware used in APT attacks, with separate AI models for formats such as PDF, HWP, Microsoft Office and OpenDocument files.",
+   "ko": "MDX (Malware Document Shield): APT 공격에 많이 쓰이는 문서형 악성코드를 조기에 탐지하는 제품이며, PDF, 한글, 오피스, ODF 등 문서 형식별 AI 모델을 탑재했다."
+  },
+  {
+   "en": "MAX (Malware Agent Shield): AI-based antivirus product that detects malware with self-trained models rather than pattern databases. It is offered free to individual users, and newly collected malware is sent to CTX.",
+   "ko": "MAX (Malware Agent Shield): 패턴 데이터베이스 대신 자체 학습 모델로 악성코드를 탐지하는 AI 기반 안티바이러스 제품이다. 개인 사용자에게 무료로 공개되며, 수집된 신규 악성코드는 CTX로 전송된다."
+  },
+  {
+   "en": "SI (system integration): building customer IT systems by combining IT elements into one operating system, based on the company's security and related products.",
+   "ko": "SI (시스템 통합): 보안 및 관련 제품을 기반으로 고객사의 IT 시스템을 구축하는 사업이다."
+  }
+ ],
+ "customers": {
+  "en": "Public institutions, private companies and major IT security companies that need information security systems. The two largest customers, A and B, accounted for 20.54% and 17.72% of current-period revenue, and other customers for 61.74%. Products are sold under direct contracts, and SI projects are delivered through outside service providers.",
+  "ko": "정보 보안 구축이 필요한 공공기관, 민간기업 및 주요 IT 보안 기업이다. 당기 기준 주요 매출처 A와 B의 매출 비중은 각각 20.54%, 17.72%이며, 기타 고객의 비중은 61.74%이다. 제품은 고객사와 직접 계약하며, SI 사업은 외부 용역업체를 통해 제공된다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260313000886",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,156 @@
+{
+ "tagline": {
+  "en": "Mobile payment PG expanding into cards, prepaid cards and seller settlement services",
+  "ko": "휴대폰 결제 기반 PG사, 신용카드, 선불카드, 先정산 서비스로 사업 확장"
+ },
+ "overview": {
+  "en": [
+   "KG파이낸셜 is a payment gateway (PG) company in KG Group, operating alongside KG이니시스. It processes mobile phone and credit card payments for online merchants, runs the Mobilians Card prepaid card business, and offers mobile virtual network operator (MVNO) service KG Mobile. Revenue for 2025 was KRW 233.8bn, of which electronic payment accounted for 87.7%, education 8.7% and IT 3.6%.",
+   "The company earns PG fees on transaction volume. Fees for PG providers are generally 2 to 3 percent of payment value, and the net margin is what remains after paying card companies and VAN costs. For mobile phone payment, the average fee is about 4.5 percent, but the PG pays the merchant before the consumer's phone bill is settled, so it carries the bad debt risk. For credit card payment, the average fee is about 2.0 to 2.5 percent, and the PG settles after the card company has paid, so its credit risk is more limited.",
+   "In domestic mobile phone payment, the company holds about 37 percent share (2025) and ranks first. The top three operators hold more than 80 percent of transaction value. In credit card payment, its share is 2 percent by 2025 transaction value. The company is building 先정산 seller early payment, launched in July 2026, and stablecoin payment and settlement infrastructure to move from pure PG into a broader digital finance platform."
+  ],
+  "ko": [
+   "KG파이낸셜은 KG그룹 내에서 KG이니시스와 함께 전자지불결제를 영위하는 PG사이다. 온라인 가맹점을 대상으로 휴대폰 결제와 신용카드 결제를 처리하고, 모빌리언스카드 선불카드 사업과 알뜰폰 서비스 KG모바일을 운영한다. 2025년 매출액은 2,338억원이며, 전자결제 87.7%, 교육 8.7%, IT 3.6%로 구성되었다.",
+   "수익은 결제 취급액에 수수료를 적용해 발생한다. PG사의 결제수수료는 일반적으로 2~3% 수준의 범위이나, 카드사 가맹점수수료와 VAN 이용료를 차감한 금액이 실질 수익이다. 휴대폰 결제의 평균 수수료율은 약 4.5%이지만, 소비자의 통신요금 납부 전에 PG사가 가맹점에 대금을 먼저 지급하므로 대손 위험을 부담한다. 신용카드 결제의 평균 수수료율은 약 2.0~2.5%이며, 카드사로부터 대금을 받은 뒤 정산하므로 신용위험이 제한적이다.",
+   "국내 휴대폰 결제에서는 2025년 기준 약 37% 점유율로 업계 1위이다. 상위 3개 사업자가 전체 거래액의 80% 이상을 차지한다. 신용카드 결제에서는 2025년 거래금액 기준 점유율이 2%이다. 회사는 2026년 7월 정식 출시한 先정산 서비스와 스테이블코인 결제 및 정산 인프라를 추진하며, 기존 PG 중심 사업에서 디지털 금융 인프라 기업으로 전환을 목표로 하고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue split (consolidated, 2025 revenue basis)",
+   "ko": "2025년 매출액 기준 사업부문 구성"
+  },
+  "items": [
+   {
+    "en": "Electronic payment (PG)",
+    "ko": "전자결제",
+    "pct": 87.7
+   },
+   {
+    "en": "Education (KG에듀원)",
+    "ko": "교육",
+    "pct": 8.7
+   },
+   {
+    "en": "IT",
+    "ko": "IT",
+    "pct": 3.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Mobile phone payment: PG service that lets consumers pay online through their phone bill. About 39% of separate-basis revenue in 2025.",
+   "ko": "휴대폰 결제: 소비자가 통신요금을 통해 온라인 결제 대금을 납부하는 PG 서비스이다. 2025년 별도 매출액의 39%이다."
+  },
+  {
+   "en": "Credit card payment: PG service for online merchants, with settlement after the card company pays. About 44% of separate-basis revenue in 2025.",
+   "ko": "신용카드 결제: 온라인 가맹점을 대상으로 한 PG 서비스이며, 카드사가 대금을 지급한 후 정산한다. 2025년 별도 매출액의 44%이다."
+  },
+  {
+   "en": "Mobilians Card: physical prepaid card that can be topped up by phone payment, credit card or gift certificates and used at online and offline merchants. About 11% of separate-basis revenue in 2025.",
+   "ko": "모빌리언스카드: 휴대폰 결제, 신용카드, 상품권 등으로 충전해 국내 온라인 및 오프라인 가맹점에서 사용하는 실물 선불카드이다. 2025년 별도 매출액의 11%이다."
+  },
+  {
+   "en": "KG Mobile: MVNO service that leases the LG U+ network and aims to add subscribers linked to the payment customer base. About 6% of separate-basis revenue in 2025.",
+   "ko": "KG모바일: LG U+ 통신망을 임차해 제공하는 알뜰폰 서비스이며, 결제 고객 기반과 연계해 가입자를 확보하는 것을 목적으로 한다. 2025년 별도 매출액의 6%이다."
+  },
+  {
+   "en": "先정산 (seller early payment): pays sellers on e-commerce platforms their sales proceeds early. Launched in July 2026.",
+   "ko": "先정산 서비스: 이커머스 플랫폼 입점 셀러에게 판매대금을 조기에 지급하는 금융서비스이다. 2026년 7월 정식 출시되었다."
+  },
+  {
+   "en": "Stablecoin payment and settlement infrastructure: under development to link digital assets to everyday payments. Still at the development stage in the source.",
+   "ko": "스테이블코인 결제 및 정산 인프라: 디지털자산을 실생활 결제수단으로 연결하기 위해 구축을 추진 중이다."
+  },
+  {
+   "en": "Education (KG에듀원, 76.49% owned): education content production and delivery, with weak recent results according to the source.",
+   "ko": "교육(KG에듀원, 지분율 76.49%): 교육 콘텐츠 제작 및 제공 사업이며, 원문은 최근 실적이 부진한 편이라고 설명한다."
+  }
+ ],
+ "customers": {
+  "en": "Online merchants that route mobile phone and credit card payments through the company, and sellers on e-commerce platforms that use 先정산 early payouts. Consumers using mobile phone payment, plus Mobilians Card holders (650,000 at end 2025, target 800,000 at end 2026) and KG Mobile subscribers (about 65,000).",
+  "ko": "휴대폰 결제와 신용카드 결제를 통해 거래하는 온라인 가맹점, 先정산 서비스를 이용하는 이커머스 플랫폼 입점 셀러가 주요 고객이다. 소비자 측에서는 휴대폰 결제 이용자, 모빌리언스카드 사용자 65만명(2025년 말, 2026년 말 목표 80만명), KG모바일 고객 약 6.5만명이 있다."
+ },
+ "competition": {
+  "en": "Mobile phone payment: about 37 percent domestic share (2025), ranked first. The top three operators hold more than 80 percent of transaction value. Credit card payment: 2 percent share by 2025 transaction value. Named peers include KG이니시스, NHN KCP and 나이스페이먼츠 (traditional PG), 토스페이먼츠, 카카오페이 and 네이버파이낸셜 (big tech and fintech), and 다날 (mobile payment specialist).",
+  "ko": "휴대폰 결제: 2025년 기준 국내 점유율 약 37%로 업계 1위이며, 상위 3개 사업자가 전체 거래액의 80% 이상을 점유하는 과점 구조이다. 신용카드 결제: 2025년 거래금액 기준 점유율은 2%이다. 원문에서 언급된 경쟁사는 KG이니시스, NHN KCP, 나이스페이먼츠(종합 PG), 토스페이먼츠, 카카오페이, 네이버파이낸셜(빅테크 및 핀테크), 다날(휴대폰 결제 특화)이다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Established in March 2000 by KT Freetel (as 모빌리언스닷컴 in the source timeline).",
+   "ko": "2000년 3월 ㈜케이티프리텔에 의해 설립되었다."
+  },
+  {
+   "year": "2004",
+   "en": "Listed on KOSDAQ in December 2004. The business was centered on mobile phone payment at the time.",
+   "ko": "2004년 12월 코스닥 시장에 상장했다. 설립 초기에는 휴대폰 결제 서비스를 중심으로 사업을 전개했다."
+  },
+  {
+   "year": "2020",
+   "en": "Absorbed KG올앳 in a merger in February, extending the business from mobile phone payment into credit card payment.",
+   "ko": "2020년 2월 KG올앳을 흡수합병하며 휴대폰 결제 중심 사업을 신용카드 결제 영역으로 확대했다."
+  },
+  {
+   "year": "2021",
+   "en": "Launched the Mobilians Card prepaid card in July, extending mobile payment offline.",
+   "ko": "2021년 7월 모빌리언스카드를 출시하며 휴대폰 결제의 오프라인 진출을 추진했다."
+  },
+  {
+   "year": "2023",
+   "en": "Officially launched the KG Mobile MVNO service in January.",
+   "ko": "2023년 1월 알뜰폰 사업 KG모바일을 공식 오픈했다."
+  },
+  {
+   "year": "2026",
+   "en": "Renamed the company to KG파이낸셜 in March and launched the 先정산 service in July.",
+   "ko": "2026년 3월 사명을 KG파이낸셜로 변경했고, 7월에 先정산 서비스를 정식 출시했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report highlights a five-year shareholder return plan (2026 to 2031) that uses 50% of adjusted net income on a separate basis for cash dividends and share buybacks or cancellations.",
+   "ko": "보고서는 2026년부터 2031년까지 별도 기준 조정 당기순이익의 50%를 현금배당과 자사주 매입 및 소각에 활용하는 5년 주주환원 계획을 주요 포인트로 제시했다."
+  },
+  {
+   "en": "The report expects 2026 revenue of KRW 247.0bn (+5.7% YoY) and operating profit of KRW 33.8bn (+2.2% YoY), indicating a return to top-line growth with stable profitability.",
+   "ko": "보고서는 2026년 매출액 2,470억원(+5.7% YoY), 영업이익 338억원(+2.2% YoY)을 전망하며, 외형 성장 회복과 안정적 수익성 유지를 예상했다."
+  },
+  {
+   "en": "The report says the 2026 expected PER of 5.6x sits at the lower end of the historical valuation range, and that visible growth in 先정산 and stablecoin businesses is the key variable for revaluation.",
+   "ko": "보고서는 2026년 예상 PER 5.6배가 역사적 밸류에이션 범위의 하단에 위치한다고 보았으며, 先정산 및 스테이블코인 사업의 성장 가시화가 밸류에이션 재평가의 핵심 변수가 될 것으로 전망했다."
+  },
+  {
+   "en": "The report estimates 2026 dividend per share of KRW 280, a dividend yield of 7.2% at the current share price, and says this provides support for the share price.",
+   "ko": "보고서는 2026년 주당배당금을 280원으로 추정했고, 현재 주가 기준 배당수익률 7.2%가 주가의 하방 지지 요인이 될 것으로 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Bad debt rates in 先정산 must be managed as transaction volume grows, and the report calls this the key variable for profitability.",
+   "ko": "先정산 취급액이 늘어남에 따라 대손율 관리가 중요해지며, 보고서는 이를 수익성 확보의 핵심 변수로 보았다."
+  },
+  {
+   "en": "Mobile phone micropayments are capped at up to KRW 1m per user per month, which limits growth in transaction value for that business.",
+   "ko": "휴대폰 소액결제는 이용자별 월간 결제한도가 최대 100만원으로 제한되어 있어 거래액 성장에 한계가 있다."
+  },
+  {
+   "en": "MVNO profitability could be hurt if carriers stop providing subsidies 2 to 3 years after activation while subscriber numbers remain small, raising questions about the business continuing.",
+   "ko": "가입자가 많지 않은 상황에서 통신사가 개통 2~3년 이후 지원금을 중단하면 알뜰폰 사업의 수익성이 훼손될 수 있어, 사업 지속 여부가 이슈가 될 수 있다."
+  }
+ ],
+ "governance": {
+  "en": "KG이니시스 is the largest shareholder with 51.45% as of end June 2026. Related parties hold 0.25%, bringing the combined total to 51.7%. Treasury shares were 1,960,416 (5.16%). On August 12 the company cancelled 1,760,416 treasury shares under its value-up plan, leaving 200,000 shares (0.6% of issued shares). Under the five-year plan, 50% of adjusted net income on a separate basis is allocated to cash dividends and buybacks or cancellations. The 2025 dividend was KRW 250 per share (+13.6% YoY) with a 39% payout ratio.",
+  "ko": "최대주주는 2026년 6월 말 기준 KG이니시스로 지분율 51.45%이며, 특수관계인 지분 0.25%를 합하면 최대주주 및 특수관계인 합계는 51.7%이다. 자사주는 1,960,416주(지분율 5.16%)였으며, 8월 12일 기업가치제고 계획에 따라 1,760,416주를 소각해 200,000주(발행주식 총수의 0.6%)가 남았다. 5년 주주환원 계획에 따라 별도 기준 조정 당기순이익의 50%를 현금배당과 자사주 매입 및 소각에 활용할 예정이다. 2025년 주당배당금은 250원(전년 대비 13.6% 증가), 배당성향은 39%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "97102",
+  "date": "2026-10-28",
+  "title": "PG사에서 디지털 금융 인프라 기업으로!",
+  "page": "https://m.stock.naver.com/research/company/97102"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

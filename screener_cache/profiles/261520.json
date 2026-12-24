@@ -1,0 +1,157 @@
+{
+ "tagline": {
+  "en": "Korean digital twin platform built on a 3D digital earth, mostly sold to public agencies",
+  "ko": "3D 디지털 어스 기반 디지털 트윈 플랫폼을 공공기관에 주로 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "EcoGIS, listed on KOSDAQ, was founded in Daegu in February 2001 and provides digital twin platforms built on a 3D digital earth. Clients layer real estate, weather, traffic, disaster and other datasets on a 3D base map so they can analyze them in one place. Its main clients are central government ministries, local governments and public institutions.",
+   "The company earns most of its revenue from system construction projects ordered by public bodies, which carry large contract sizes and long project periods, and this segment accounted for 69% of 2025 revenue. Subscription revenue from the XDCloud platform and XDRoadMap licenses made up 12%, maintenance 2%, and other revenue 17%, which includes hotel operating and lease income from a Haenam hotel that the source describes as a testbed. Revenue in 2025 was KRW 21.3bn, down 29.8% YoY, with an operating loss of KRW 6.8bn.",
+   "The source places spatial information digital twins apart from the manufacturing segment, where Dassault Systemes, Siemens and PTC are described as established players. It names ESRI, Cesium, Google and SuperMap as other companies holding digital earth technology, alongside EcoGIS. Because the buyers are public, the source says the industry cycle follows public budgets and policy schedules rather than private capital spending."
+  ],
+  "ko": [
+   "이지스는 2001년 2월 대구에서 설립되었으며 코스닥에 상장된 기업으로, 3D 디지털 어스를 바탕으로 한 디지털 트윈 플랫폼을 제공한다. 고객은 부동산, 기상, 교통, 재난 등 여러 이종 데이터를 3D 지도 위에 레이어 형태로 결합해 한 화면에서 분석한다. 주요 고객은 중앙부처, 지방자치단체, 공공기관이다.",
+   "이지스는 공공기관이 발주하는 구축 사업에서 매출의 대부분을 얻으며, 건당 계약 규모가 크고 프로젝트 기간이 긴 이 부문이 2025년 매출 비중 69%를 차지했다. XDCloud 플랫폼 구독과 XDRoadMap 구독형 라이선스 매출은 12%, 유지보수는 2%, 기타는 17%였다. 기타 부문에는 해남 오시아노호텔 위탁운영 수입과 임대수입이 포함되며, source는 이를 디지털 트윈 활용 모델을 검증하는 실증 공간으로 설명한다. 2025년 매출액은 213억원으로 전년 대비 29.8% 감소했고 영업손실은 68억원이었다.",
+   "source는 공간정보 기반 디지털 트윈을 Dassault Systemes, Siemens, PTC 등 기존 사업자가 자리 잡은 제조 기반 디지털 트윈과 구분한다. 디지털 어스 기술을 보유한 기업으로는 이지스와 함께 ESRI, Cesium, Google, SuperMap이 언급된다. 발주처가 공공이므로 산업 사이클은 민간 설비투자가 아니라 공공 예산과 정책 주기에 맞춰진다고 source는 설명한다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Build (system construction for public bodies)",
+    "ko": "구축 (공공기관 발주 시스템 구축)",
+    "pct": 69
+   },
+   {
+    "en": "Other (hotel operating and lease income, testbed)",
+    "ko": "기타 (호텔 위탁운영 및 임대수입, 실증 공간)",
+    "pct": 17
+   },
+   {
+    "en": "Subscription (XDCloud and XDRoadMap licenses)",
+    "ko": "구독 (XDCloud 및 XDRoadMap 라이선스)",
+    "pct": 12
+   },
+   {
+    "en": "Maintenance services",
+    "ko": "유지보수 용역",
+    "pct": 2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "XDCloud, a digital twin platform launched in 2022 that lets government, local bodies and companies handle their needs on one platform",
+   "ko": "XDCloud, 2022년 출시된 디지털 트윈 플랫폼으로 정부, 지자체, 민간기업의 수요를 단일 플랫폼에서 처리한다"
+  },
+  {
+   "en": "3D digital earth, a base map of terrain, imagery and buildings that serves as the common spatial backdrop for other data",
+   "ko": "3D 디지털 어스, 지형, 영상, 건물 데이터를 3차원으로 구현한 기본 공간 배경이다"
+  },
+  {
+   "en": "User data layer, which converts Excel, drone, LiDAR, BIM, IoT and other location data in the cloud and displays them in 3D",
+   "ko": "사용자 데이터 계층, 엑셀, 드론, 라이다, BIM, IoT 등 위치 기반 데이터를 클라우드에서 자동 변환해 3차원으로 시각화한다"
+  },
+  {
+   "en": "App store, with about 1,600 APIs open to outside developers for building analysis and simulation apps, with subscription revenue shared",
+   "ko": "앱 스토어, 외부 개발사가 분석 및 시뮬레이션 앱을 만들 수 있도록 약 1,600개의 API를 공개하고 구독 수익을 공유한다"
+  },
+  {
+   "en": "XDRoadMap, which builds precision road maps from MMS point cloud, imagery and GPS data for autonomous driving, sold on a subscription license",
+   "ko": "XDRoadMap, MMS로 수집한 점군, 영상, GPS 데이터로 자율주행용 정밀도로지도를 제작하며 구독형 라이선스로 판매된다"
+  },
+  {
+   "en": "GeoPhysical AI, an AI layer announced in March 2026 that automates spatial data interpretation and service creation",
+   "ko": "GeoPhysical AI, 2026년 3월 발표된 AI 계층으로 공간 데이터 해석과 서비스 생성을 자동화한다"
+  }
+ ],
+ "customers": {
+  "en": "Central government ministries, local governments and public institutions order most of the company's digital twin and spatial information projects. Public institutions accounted for 84% of total revenue in 2023 and 88% in 2024. The source also notes demand from defense, shipbuilding and national key facilities that require intranet-based systems. The report says the company has won work in the EU data ecosystem project and in Cambodia, Indonesia and Tanzania.",
+  "ko": "중앙부처, 지방자치단체, 공공기관이 이지스의 디지털 트윈 및 공간정보 사업 대부분을 발주한다. 전체 매출 내 공공기관 비중은 2023년 84%, 2024년 88%였다. source는 정부, 방위산업, 조선, 국가 주요 시설 등 보안 수준이 높은 고객군에서 폐쇄망 기반 통합 운영 수요가 꾸준히 발생한다고 설명한다. 보고서는 EU의 데이터 생태계 구축 프로젝트와 캄보디아, 인도네시아, 탄자니아 지역에서 수주한 사실을 언급한다."
+ },
+ "competition": {
+  "en": "The source does not give EcoGIS a market share or rank. It lists ESRI, Cesium and Google (United States) and SuperMap (China) as the representative companies holding digital earth technology, alongside EcoGIS, and describes this platform technology as scarce. In manufacturing digital twins, the source names Dassault Systemes, Siemens and PTC as established market leaders, but it treats them as a separate market.",
+  "ko": "source는 이지스의 시장 점유율이나 순위를 제시하지 않는다. 디지털 어스 기술 보유 기업으로 미국의 ESRI, Cesium, Google과 중국의 SuperMap을 이지스와 함께 대표적으로 언급하며, 이 원천 플랫폼 기술을 희소성이 높은 것으로 설명한다. 제조 기반 디지털 트윈에서는 Dassault Systemes, Siemens, PTC가 기존 시장 주도 사업자로 언급되나, source는 이를 별도의 시장으로 구분한다."
+ },
+ "milestones": [
+  {
+   "year": "2001",
+   "en": "Founded in Daegu in February 2001",
+   "ko": "2001년 2월 대구에서 설립되었다"
+  },
+  {
+   "year": "2002",
+   "en": "Developed the XDBuilder 3D GIS engine",
+   "ko": "3차원 GIS 엔진 XDBuilder를 개발했다"
+  },
+  {
+   "year": "2011",
+   "en": "Built and operated V-World, the national spatial information open platform run by the Ministry of Land, Infrastructure and Transport",
+   "ko": "국토교통부 공간정보 오픈플랫폼 V-World를 구축하고 운영했다"
+  },
+  {
+   "year": "2022",
+   "en": "Launched the digital twin platform XDCloud",
+   "ko": "디지털 트윈 플랫폼 XDCloud를 출시했다"
+  },
+  {
+   "year": "2024",
+   "en": "Raised about KRW 13bn in a pre-IPO round in February, at a stated company value of KRW 100bn",
+   "ko": "2월 프리IPO로 약 130억원을 유치했다 (기업가치 1,000억원 평가)"
+  },
+  {
+   "year": "2025",
+   "en": "Listed on KOSDAQ through the technology special listing route on December 11",
+   "ko": "12월 11일 기술특례로 코스닥 시장에 상장했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 32.2bn, up 52% YoY, and operating profit of KRW 0.1bn, a turn to profit, on higher build revenue from public demand.",
+   "ko": "보고서는 정부 예산 집행 확대에 따른 구축 매출 증가와 수요처 확대로 2026년 매출액 322억원(YoY +52%), 영업이익 1억원(흑자 전환)을 기대한다."
+  },
+  {
+   "en": "The report expects company-wide revenue to rise gradually as unspent public spatial information budgets are executed faster.",
+   "ko": "보고서는 미집행 공간정보 예산의 집행이 빨라지면서 전사 매출액이 점진적으로 증가할 것으로 본다."
+  },
+  {
+   "en": "The report notes that the 2026F PSR of 1.2x is low compared with peers, despite the high revenue growth it expects.",
+   "ko": "보고서는 높은 매출 성장률이 기대되는 구간임에도 2026F PSR 1.2배가 동종업체 대비 낮다고 평가한다."
+  },
+  {
+   "en": "The report views the company's platform technology, which the source says is not aligned with either the US or China bloc, as a basis for overseas expansion in data sovereignty demand.",
+   "ko": "보고서는 미국과 중국 어느 진영에도 속하지 않는 플랫폼 기술이 국토 정보를 자국이 통제하려는 데이터 주권 흐름 속에서 해외 진출 기회 요인이 된다고 본다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Heavy reliance on public clients, with public institutions making up 84% of total revenue in 2023 and 88% in 2024.",
+   "ko": "공공 부문 의존도가 높으며, 전체 매출 내 공공기관 비중은 2023년 84%, 2024년 88%였다."
+  },
+  {
+   "en": "Industry demand follows public budgets and policy cycles rather than private investment, according to the source.",
+   "ko": "source에 따르면 산업 사이클이 민간 설비투자가 아니라 공공 예산 및 정책 주기에 맞춰진다."
+  },
+  {
+   "en": "Revenue fell 29.8% YoY in 2025 to KRW 21.3bn with an operating loss of KRW 6.8bn, and the 2026 outlook depends on public budget execution.",
+   "ko": "2025년 매출은 전년 대비 29.8% 감소한 213억원, 영업손실은 68억원이었으며, 2026년 전망은 정부 예산 집행에 기대고 있다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder and related parties held 61.02% at the end of 1Q26, and Chairman Kim Seong-ho alone held 55.52%. Kim resigned as CEO in February 2026 and Park Kwang-mok took over as CEO. Related parties include CTO Choi Hyeong-hwan and division head Park Chan-su, who each hold 1.39%, and CEO Park Kwang-mok, who holds 0.33%. Two investment partnerships hold 3.64% (2024 Acestone Project No. 5) and 2.38% (Harang-HCI New Technology Investment Partnership No. 3), and both shares are tradable. The company holds no treasury shares, and employee stock ownership is 0.02%. Dividend yield is shown as 0.0% for 2025 and 2026F.",
+  "ko": "2026년 1분기 말 기준 최대주주 및 특수관계인 합계 지분율은 61.02%이며, 1대 주주인 김성호 이사회의장의 지분율은 55.52%이다. 김성호는 2026년 2월 대표이사직을 사임했고 박광목 대표이사가 취임했다. 특수관계인으로 최형환 CTO와 박찬수 부문장이 각각 1.39%, 박광목 대표이사가 0.33%를 보유한다. 벤처금융 2024 에이스톤 프로젝트 제5호 투자조합이 3.64%, 하랑-HCI신기술투자조합3호가 2.38%를 보유하며 두 지분 모두 유통 가능하다. 자사주는 없으며 우리사주 지분은 0.02%이다. 배당수익률은 2025년과 2026F 모두 0.0%로 표시되어 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "95049",
+  "date": "2026-08-05",
+  "title": "디지털 트윈 플랫폼 기업",
+  "page": "https://m.stock.naver.com/research/company/95049"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

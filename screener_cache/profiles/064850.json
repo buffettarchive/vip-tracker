@@ -1,0 +1,153 @@
+{
+ "tagline": {
+  "en": "Financial data and research platform provider that also calculates ETF indices in Korea",
+  "ko": "금융 데이터 제공과 ETF 지수 산출을 함께 하는 국내 기업이다."
+ },
+ "overview": {
+  "en": [
+   "FnGuide was founded in July 2000 to organize financial data and provide it to institutional and individual investors. Its revenue split for the cumulative period through 3Q25 was financial information services 58%, index 27%, fund rating 5%, and other 10%. The company describes itself as the largest financial information distribution and solutions company in Korea. Its 2025 revenue of KRW 35.4bn is preliminary according to the source.",
+   "The financial information services segment earns money from brokerage research reports, consensus data, and analysis tools such as DataGuide and Quantiwise, which are Excel-based or investment analysis programs. It also earns from Data Feed, which transfers large volumes of data to the internal servers of large financial institutions, and SI Projects, which build custom systems. The index business calculates indices that serve as the base for ETFs and ETNs. The company receives a royalty, set as a share of managed assets, from the asset managers that use these indices. As of 2025 it supplied base indices to 162 ETFs and 12 ETNs. The source says net assets of ETFs tracking its indices exceeded KRW 45tn in February 2026.",
+   "The source states that the financial information services business is competitive and that index growth is driving earnings. It estimates that the index share of revenue rose 6%p from the prior year to reach 30% in 2025, which is the source's estimate and not a reported figure. The company has been registered with the financial regulator as a collective investment vehicle rating firm since 2006, and it also runs a fund rating business for public funds and pension fund consulting."
+  ],
+  "ko": [
+   "에프앤가이드는 2000년 7월 금융 정보의 표준화를 목표로 설립된 기업으로, 방대한 금융 데이터를 정리해 기관과 개인 투자자에게 제공한다. 원문은 이 회사를 국내 최대의 금융 정보 유통 및 솔루션 전문 기업으로 소개했다. 2025년 3분기 누적 매출 비중은 금융정보서비스 58%, 인덱스 27%, 펀드평가 5%, 기타 10%이며, 2025년 매출액 354억원은 잠정치이다.",
+   "금융정보서비스 부문은 증권사 리서치 보고서, 컨센서스 데이터, DataGuide와 Quantiwise 같은 전문가용 분석 툴로 수익을 얻는다. 또한 대형 금융기관의 내부 서버로 대용량 데이터를 전송하는 Data Feed와 맞춤형 시스템을 구축하는 SI Project도 운영한다. 인덱스 사업은 ETF와 ETN의 기초가 되는 지수를 산출하고, 이를 사용하는 자산운용사로부터 운용자산의 일정 비율을 로열티로 받는다. 2025년 기준 162개 ETF와 12개 ETN에 기초지수를 공급하고 있으며, 원문에 따르면 2026년 2월 이 지수를 추종하는 ETF 순자산은 45조 원을 돌파했다.",
+   "원문은 금융정보서비스 부문의 경쟁력이 굳건하다고 평가하고, 인덱스 사업의 호조가 실적을 이끌고 있다고 밝혔다. 원문은 2025년 인덱스 사업 매출 비중이 전년 대비 6%p 확대된 30%에 도달했을 것으로 추정했으며, 이는 원문의 추정치이다. 에프앤가이드는 2006년 금융감독위원회에 집합투자기구평가회사로 등록한 이후 공모펀드 평가와 연기금 대상 컨설팅도 제공하고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue mix, cumulative 3Q25",
+   "ko": "2025년 3분기 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Financial information services",
+    "ko": "금융정보서비스",
+    "pct": 58
+   },
+   {
+    "en": "Index",
+    "ko": "인덱스",
+    "pct": 27
+   },
+   {
+    "en": "Fund rating",
+    "ko": "펀드평가",
+    "pct": 5
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 10
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "FnGuide.com and WiseReport: online research platforms that deliver brokerage reports from domestic and overseas securities firms, along with consensus data on investment ratings and expected earnings",
+   "ko": "FnGuide.com과 WiseReport는 국내외 증권사 리포트를 전달하고, 투자의견과 예상 실적을 종합한 컨센서스 데이터를 제공하는 온라인 리서치 플랫폼이다."
+  },
+  {
+   "en": "DataGuide and Quantiwise: Excel-based analysis tool and investment analysis program, used daily by analysts and fund managers, with more than 20 years of stock and financial data",
+   "ko": "DataGuide와 Quantiwise는 엑셀 기반 분석 툴과 투자분석 프로그램으로, 애널리스트와 펀드매니저가 20년 이상의 주식 및 재무 데이터를 조회하고 분석하는 데 쓰인다."
+  },
+  {
+   "en": "Data Feed and SI Project: bulk data transfer to the internal servers of large financial institutions, and custom system development for them",
+   "ko": "Data Feed와 SI Project는 대형 금융기관의 내부 서버로 대용량 데이터를 전송하고, 맞춤형 시스템을 구축하는 B2B 서비스이다."
+  },
+  {
+   "en": "Index calculation for ETP, benchmark and institutional indices, built on the in-house FnAIDX platform, with theme indices using machine learning and AI, and expansion into bond and overseas indices",
+   "ko": "ETP 지수, 벤치마크 지수, 기관 맞춤형 지수를 자체 플랫폼 FnAIDX로 산출하며, 머신러닝과 AI 기법을 활용한 테마 지수와 채권지수, 해외지수로 영역을 넓히고 있다."
+  },
+  {
+   "en": "Public fund evaluation, institutional consulting and investment platform: fund ratings through FnSpectrum, Data Feed and FundGuide.net, and performance analysis and asset management advice for pension funds",
+   "ko": "공모펀드 평가, 기관 컨설팅, 투자 플랫폼으로 구성되며, FnSpectrum, Data Feed, FundGuide.net 등으로 펀드를 평가하고 연기금의 기금 운용성과를 분석해 자문한다."
+  }
+ ],
+ "customers": {
+  "en": "Securities firms, asset managers, pension funds, and other financial institutions and research institutes. Individual investors are also listed as customers in the source's business model chart. In the index business, the paying customers are asset managers that use the indices for their ETFs.",
+  "ko": "증권사, 자산운용사, 연기금, 그 밖의 금융기관과 연구소가 주요 고객이며, 원문의 사업 모델 도식에는 개인투자자도 고객으로 포함되어 있다. 인덱스 사업에서는 지수를 ETF에 사용하는 자산운용사가 로열티를 지급한다."
+ },
+ "competition": {
+  "en": "The source does not state a market share for the company. It says the company has secured reports and consensus data from nearly all domestic securities firms, that it has effectively dominated the domestic financial data market since 2000, and that its data is used as a de facto standard across financial institutions. In indices, the source says the market was previously split between the Korea Exchange and global providers such as S&P and MSCI, and that private index providers are now expanding their influence. Wise FN, a long-time rival, was merged into the company in 2018.",
+  "ko": "원문은 회사의 시장점유율을 제시하지 않았다. 원문은 국내 거의 모든 증권사의 리포트와 컨센서스 데이터를 확보하고 있으며, 2000년 설립 이후 국내 금융 데이터 시장을 사실상 독과점해 왔다고 밝혔다. 인덱스 시장에서는 한국거래소, S&P, MSCI가 양분해 왔으나 민간 지수 사업자의 영향력이 빠르게 커지고 있다고 설명했다. 오랜 경쟁사였던 와이즈에프엔은 2018년 합병되었다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded in July 2000 to standardize financial information. Launched the FnGuide.com online research service in September 2000.",
+   "ko": "2000년 7월 금융 정보의 표준화를 목표로 설립되었고, 같은 해 9월 온라인 리서치 서비스 FnGuide.com을 런칭했다."
+  },
+  {
+   "year": "2018",
+   "en": "Merged with Wise FN, a long-time rival, and moved headquarters to Magok-dong. The source says operating margin rose to around 20% after the merger.",
+   "ko": "오랜 경쟁사였던 와이즈에프엔을 합병하고 본사를 마곡동으로 이전했다. 원문에 따르면 합병 후 영업이익률이 20% 수준으로 상승했다."
+  },
+  {
+   "year": "2020",
+   "en": "Moved its listing from KONEX to the KOSDAQ market in December 2020.",
+   "ko": "2020년 12월 코스닥 시장으로 이전 상장했다."
+  },
+  {
+   "year": "2021",
+   "en": "Obtained a full license for personal credit information management services (MyData), entering personalized asset management.",
+   "ko": "2021년 본인신용정보관리업(마이데이터) 본허가를 취득해 개인 맞춤형 자산관리 시장에 진출했다."
+  },
+  {
+   "year": "2023",
+   "en": "Founder Kim Gun-ho stepped down as CEO in October 2023 after 23 years, and the company moved to a professional management structure.",
+   "ko": "2023년 10월 창업자 김군호 대표이사가 사임하고 전문경영인 체제로 전환했다."
+  },
+  {
+   "year": "2024",
+   "en": "Largest shareholder changed to Hwacheon Kigong. In May 2024 the company announced its value-up plan, targeting 15% annual revenue growth through 2028 and ROE of 18%.",
+   "ko": "최대주주가 화천기공으로 변경되었다. 2024년 5월 기업가치 제고 계획을 발표해 2028년까지 매출액 연평균 15% 성장과 ROE 18%를 목표로 제시했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source says the company is following its value-up plan faithfully and has met the dividend guideline, with DPS of KRW 220 in 2024 (payout ratio 61%) and KRW 260 in 2025 (payout ratio 29%).",
+   "ko": "원문은 회사가 기업가치 제고 계획을 충실히 이행하고 있으며, 주당 배당금이 2024년 220원(배당성향 61%), 2025년 260원(배당성향 29%)으로 가이드라인을 준수했다고 평가했다."
+  },
+  {
+   "en": "The source says index strength has brought the company close to its 2028 target of 15% annual revenue growth, while visible results in the B2C business have been limited.",
+   "ko": "원문은 인덱스 부문의 호조로 2028년 매출 연평균 15% 성장 목표에 근접해 있으나, B2C 부문의 가시적 성과는 제한적이라고 평가했다."
+  },
+  {
+   "en": "The report expects 2026 revenue of KRW 41.4bn (up 17% year on year) and operating profit of KRW 13.3bn (up 25% year on year), led by index growth.",
+   "ko": "원문은 인덱스 호조에 힘입어 2026년 매출액 414억원(yoy 17%), 영업이익 133억원(yoy 25%)을 전망했다."
+  },
+  {
+   "en": "The report expects 2026 ROE of 16.3% as operating margin improves, and says the operating margin could settle around 30%, which leaves room for a valuation re-rating.",
+   "ko": "원문은 영업이익률 개선으로 2026년 ROE 16.3% 달성이 전망되며, 영업이익률이 30%로 안착하면 밸류에이션 재평가 여지가 충분하다고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source says visible results from the B2C business have been limited so far.",
+   "ko": "원문은 B2C 사업에서 가시적인 성과가 아직 제한적이라고 지적했다."
+  },
+  {
+   "en": "The source says improving capital efficiency through disposal of idle assets is still an outstanding task.",
+   "ko": "원문은 유휴 자산 처분을 통한 자본 효율성 개선이 아직 남은 과제라고 밝혔다."
+  },
+  {
+   "en": "The source describes the other segment, 10% of cumulative 3Q25 revenue, as one-off in nature. It arose from gaining and then losing control of 에프앤자산평가, and only the 1Q25 results were consolidated during the control period.",
+   "ko": "원문은 2025년 3분기 누적 매출의 10%인 기타 부문이 일회성 성격이라고 밝혔다. 자회사 에프앤자산평가의 지배력 취득과 상실 과정에서 발생했으며, 지배력 보유 기간인 2025년 1분기 실적만 연결되었다."
+  }
+ ],
+ "governance": {
+  "en": "As of the end of 3Q25, Hwacheon Kigong is the largest shareholder with 12.2%, and the largest shareholder and related parties together hold 47.7%. Related parties include Hwacheon Kigye (9.9%), Kwon Yeong-yeol (7.0%), Kwon Hyeong-seok (5.6%), and other related parties (13.1%). The source describes the Hwacheon Group as an industrial group of machine tool makers and says Kwon Yeong-yeol is its owner. Founder Kim Gun-ho held 10.5% at the end of 3Q25 and reduced his stake to 10.0% during 4Q25. A management dispute between the Hwacheon Group and Kim was effectively settled after an extraordinary shareholders meeting on 31 October 2024 approved the Hwacheon-backed director slate with 63% of votes in favor. The source says the company now operates under professional management within the Hwacheon Group's governance structure. Other 5% or larger holders include BoX Holdings LP (8.5%) and Brilliant Korea (6.8%). The source does not discuss treasury shares.",
+  "ko": "2025년 3분기 말 기준 최대주주는 화천기공(지분율 12.2%)이며, 최대주주 및 특수관계인 지분율은 총 47.7%이다. 특수관계인에는 화천기계(9.9%), 권영열(7.0%), 권형석(5.6%), 기타특수관계인(13.1%)이 포함된다. 원문은 화천기공과 화천기계를 공작기계 제조업체로서 화천그룹을 구성한다고 설명했다. 창업자 김군호는 2025년 3분기 말 10.5%를 보유했으나 2025년 4분기 중 10.0%까지 축소했다. 화천그룹과 김군호 사이의 경영권 분쟁은 2024년 10월 31일 임시주주총회에서 화천그룹 측 이사 선임안이 63% 찬성으로 통과되면서 사실상 마무리되었다. 원문은 현재 화천그룹의 안정적인 지배구조 아래 전문경영인 체제로 운영된다고 밝혔다. 5% 이상 주주로는 BoX Holdings LP(8.5%)와 브릴리언트 코리아(6.8%)가 있다. 원문은 자기주식에 대해서는 언급하지 않았다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "90543",
+  "date": "2026-02-19",
+  "title": "금융정보서비스 기업에서 인덱스 사업자로",
+  "page": "https://m.stock.naver.com/research/company/90543"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

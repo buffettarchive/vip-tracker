@@ -1,0 +1,131 @@
+{
+ "tagline": {
+  "en": "Korean security software: DB encryption, access control and PKI for financial clients",
+  "ko": "DB 암호화, 접근통제, PKI 정보보안 소프트웨어를 판매하며 주로 금융 고객을 대상으로 한다"
+ },
+ "overview": {
+  "en": [
+   "KSIGN sells information security software to companies and government agencies in Korea. Its main products are SecureDB, which covers database encryption and database access control, KSignAccess for system access control, and KSignPKI, a public key infrastructure product for issuing digital certificates. Financial companies are a major group of customers.",
+   "Revenue comes from licences and services. Sales are made through direct contracts with customers and through partner companies, including system integrators. FY2025 revenue was KRW 48.39bn, FY2024 KRW 51.87bn and FY2023 KRW 47.10bn, and all three years are recorded as domestic sales. Maintenance services accounted for KRW 6.62bn of FY2025 revenue. The company says its main revenue arises from individual customer and partner contracts, so product price trends are hard to estimate.",
+   "The report says a reasonable market share cannot be estimated, because no reliable third-party data exists and competitors do not publish product sales. For each product, the report says 5 to 10 domestic companies compete. Among new initiatives, the company is developing AI-based threat prevention, a blockchain-based smart city convergence security management solution and a blockchain e-wallet, and it plans to export the smart city solution to other countries."
+  ],
+  "ko": [
+   "케이사인은 국내 기업과 정부기관을 대상으로 정보보안 소프트웨어를 판매한다. 주력 제품은 데이터베이스 암호화와 접근통제 기능을 담은 SecureDB, 시스템 접근통제 제품인 KSignAccess, 디지털 인증서를 발급하는 공개키기반구조 제품인 KSignPKI이다. 금융사가 주요 고객군이다.",
+   "매출은 라이센스와 용역 형태로 발생한다. 고객사와의 직접 계약과 시스템 통합 업체를 포함한 파트너사를 통한 판매로 이루어진다. 매출액은 2025년 48,394,106천원, 2024년 51,866,277천원, 2023년 47,101,229천원이며 세 해 모두 내수 매출로 기록되었다. 유지보수 매출은 2025년 6,624,526천원이다. 회사 측은 주요 매출이 고객사별 개별 계약과 파트너사 계약에서 발생하므로 제품별 가격 변동 추이를 추정하기 어렵다고 밝혔다.",
+   "보고서는 신뢰할 만한 외부 자료가 없고 경쟁사가 제품별 매출을 공개하지 않아 합리적인 시장점유율 추정이 불가능하다고 밝혔다. 제품별로 국내에서 5~10여 개 기업이 경쟁하고 있다는 것이 보고서의 설명이다. 신규 사업으로는 AI 기반 보안위협 방지, 블록체인 기반 스마트시티 융합보안관리 솔루션, 블록체인 전자지갑을 개발 중이며 스마트시티 솔루션의 해외 수출도 계획하고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "SecureDB",
+    "ko": "SecureDB",
+    "pct": 52.21
+   },
+   {
+    "en": "KSignAccess (Access)",
+    "ko": "KSignAccess (Access)",
+    "pct": 9.64
+   },
+   {
+    "en": "KSignPKI (PKI)",
+    "ko": "KSignPKI (PKI)",
+    "pct": 1.77
+   },
+   {
+    "en": "Others, including products under 5% of sales, subsidiaries and maintenance",
+    "ko": "기타 (매출비중 5% 미만 제품, 종속회사, 유지보수 매출 합계)",
+    "pct": 36.38
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "SecureDB (KSignSecureDB): database encryption and database access control, launched December 2008. Accounted for 52.21% of FY2025 sales.",
+   "ko": "SecureDB (KSignSecureDB): 데이터베이스 암호화 및 접근통제 제품, 2008년 12월 생산(판매) 개시. 2025년 매출 비중 52.21%."
+  },
+  {
+   "en": "KSignAccess: system access control, launched December 2003. Accounted for 9.64% of FY2025 sales.",
+   "ko": "KSignAccess: 시스템 접근통제 제품, 2003년 12월 생산(판매) 개시. 2025년 매출 비중 9.64%."
+  },
+  {
+   "en": "KSignPKI: public key infrastructure for issuing digital certificates, launched February 2000. Accounted for 1.77% of FY2025 sales. The company has also packaged a lighter version for certificates for smart appliances and smart meters.",
+   "ko": "KSignPKI: 디지털 인증서 발급을 위한 공개키기반구조 제품, 2000년 2월 생산(판매) 개시. 2025년 매출 비중 1.77%. 회사는 스마트가전과 스마트 전력 계측기용 인증서를 위한 경량 패키지도 구성했다고 밝혔다."
+  },
+  {
+   "en": "Maintenance services for installed products, recorded as service revenue of KRW 6.62bn in FY2025.",
+   "ko": "설치된 제품에 대한 유지보수 용역, 2025년 용역 매출 6,624,526천원."
+  },
+  {
+   "en": "Anti-malware: AI-based malicious file detection developed by the company and its subsidiary Saint Security. The source does not give a sales figure for this product.",
+   "ko": "악성코드 대응 제품: 당사와 자회사 (주)세인트시큐리티가 인공지능 기반 악성파일 탐지 기술로 개발. 원문에 매출 수치는 없다."
+  }
+ ],
+ "customers": {
+  "en": "Financial companies are the main reference customers for DB encryption. The source names Hyundai Marine, MG Community Credit Union, Suhyup Bank, Mirae Asset Securities, KTB Investment & Securities, KDB Life, Hanwha Life, Korea Policy Financial Corporation, Lotte Non-Life Insurance, Samsung Card and Korea Investment & Securities. For PKI, the company has supplied a chip authentication system to Samsung Electronics every year since 2012. It also cites joint R&D on an AMI smart meter security system with the KEPCO KDN research institute. Government agencies are named as a focus for cloud services.",
+  "ko": "금융사가 DB 암호화의 주요 레퍼런스 고객이다. 원문에 언급된 고객은 현대해상, MG새마을금고, 수협은행, 미래에셋증권, KTB투자증권, KDB생명, 한화생명, 한국정책금융공사, 롯데손해보험, 삼성카드, 한국투자증권이다. PKI 분야에서는 2012년부터 매년 삼성전자에 칩 인증 시스템을 납품하고 구축했다. 한전 KDN 연구소와 AMI 전력계측기 보안 인증시스템을 공동 연구 중이다. 주요 정부기관은 클라우드 서비스 환경 확대의 중심으로 언급되었다."
+ },
+ "competition": {
+  "en": "The report says a reasonable market share cannot be estimated, because no reliable third-party data exists and competitors do not disclose product sales, unit prices or other details. For each product in Korea, the report says 5 to 10 companies compete. The report does not name any competitors. The company states that its DB encryption technical stability and performance give it an advantage over competitors, and it cites its exclusive position on the largest encryption projects in the financial sector.",
+  "ko": "보고서는 신뢰할 만한 외부 자료가 없고 경쟁사가 제품별 매출, 단가 등을 공개하지 않아 합리적인 시장점유율 추정이 불가능하다고 밝혔다. 국내에서는 제품별로 5~10여 개 기업이 경쟁하고 있다. 원문에 경쟁사 이름은 나오지 않는다. 회사는 DB 암호화 분야의 기술적 안정성과 성능이 경쟁사 대비 비교우위에 있다고 주장하며, 금융 분야 최대 규모 암호화 프로젝트를 독점하고 있다는 점을 근거로 들었다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "PKI product started production and sales on 17 February 2000.",
+   "ko": "PKI 제품이 2000년 2월 17일 생산(판매)을 개시했다."
+  },
+  {
+   "year": "2003",
+   "en": "KSignAccess started production and sales on 16 December 2003.",
+   "ko": "KSignAccess가 2003년 12월 16일 생산(판매)을 개시했다."
+  },
+  {
+   "year": "2008",
+   "en": "SecureDB started production and sales on 5 December 2008.",
+   "ko": "SecureDB가 2008년 12월 5일 생산(판매)을 개시했다."
+  },
+  {
+   "year": "2010",
+   "en": "The company's DB encryption product was selected as a Samsung standard product.",
+   "ko": "DB 암호화 제품이 삼성 표준화 제품으로 선정되었다."
+  },
+  {
+   "year": "2012",
+   "en": "The company began supplying and building a chip authentication system for Samsung Electronics, a delivery repeated each year.",
+   "ko": "삼성전자에 칩 인증 시스템 납품 및 구축을 시작했으며 이후 매년 납품하고 있다."
+  },
+  {
+   "year": "2019",
+   "en": "The integrated authentication product obtained Common Criteria (CC) certification. The company was also given priority selection as a national R&D company for cyber threat management in smart buildings.",
+   "ko": "통합인증 제품이 CC 인증을 확보했다. 스마트빌딩 사이버위협관리 국가 R&D 수행기업으로 우선 선정되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "All sales in the FY2023 to FY2025 period are recorded as domestic, with export sales shown as nil, so revenue depends on the Korean market.",
+   "ko": "2023년부터 2025년까지 모든 매출이 내수로 기록되었고 수출 매출은 없어 매출이 국내 시장에 의존한다."
+  },
+  {
+   "en": "Revenue is generated through individual customer and partner contracts, and the company says product price trends are difficult to estimate.",
+   "ko": "매출이 고객사별 개별 계약과 파트너사 계약을 통해 발생하며, 회사 측은 제품 가격 변동 추이를 추정하기 어렵다고 밝혔다."
+  },
+  {
+   "en": "The company states that, because its export sales are very limited, it has no market risk disclosures for interest rate, price or currency exposure to report.",
+   "ko": "수출 매출이 극히 제한적이어서 금리, 가격, 환율 등 시장위험에 대해 보고할 사항은 없다고 회사 측이 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318000845",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,112 @@
+{
+ "tagline": {
+  "en": "Builds AI infrastructure, cloud and network systems for telecom carriers and enterprises",
+  "ko": "통신사업자와 기업을 대상으로 AI 인프라, 클라우드, 네트워크 시스템을 구축하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "The company designs and builds AI data center infrastructure based on GPU computing platforms, including HPC servers, big data storage, AI networks and AI cloud platforms, for on-premise, cloud and hybrid environments. Its Full-Stack AI service covers consulting, data platform design, infrastructure deployment, pilot operation and optimization, followed by AI MSP operations, data management, security and technical support. It also provides cloud transition services, including design, deployment and operation, through partner contracts with several cloud service companies. Its core business is network solutions for internet core and access networks used by telecom carriers, along with system integration, data center builds, integrated security and mobile or smart office systems for general enterprises, financial institutions and public bodies.",
+   "In the 제26기 report, revenue was KRW 206.5bn (206,499,542 thousand won). Product sales of network and AI infrastructure equipment accounted for 85.6% of revenue, service revenue from maintenance and construction for the internet core network accounted for 14.3%, and other revenue, including rental income, accounted for 0.1%. Domestic sales were KRW 206.3bn of the total. Network solution services are mainly sold through direct orders from telecom carriers and enterprises, with technical support and maintenance provided after delivery. As of 31 December 2025, the order backlog for network items was KRW 23.7bn (23,739 million won) out of total orders of KRW 25.6bn (25,630 million won), for orders of KRW 2.0bn or more excluding VAT.",
+   "The source does not state the company's market share or ranking. It says that telecom carriers select two to three vendors for core network supply, which limits entry by new suppliers, and that the company has built core network supply references with carriers. For its AI infrastructure business, the source says the company works with several AI hardware and software makers and operates an AI research lab that uses current AI infrastructure for customer demonstrations."
+  ],
+  "ko": [
+   "이 회사는 GPU 컴퓨팅 플랫폼 기반의 AI 데이터센터를 온프레미스, 클라우드, 하이브리드 환경에 맞춰 설계하고 구축한다. 제공 장비에는 HPC 서버, 빅데이터 통합 스토리지, AI 고성능 네트워크, AI 클라우드 플랫폼이 포함된다. Full-Stack AI 서비스는 컨설팅, 데이터 플랫폼 설계, 인프라 구축, 시범 운영과 최적화를 포함하며, 구축 이후에는 AI MSP 형태로 인프라 운영, 데이터 관리, 보안, 기술 지원을 제공한다. 클라우드 부문에서는 여러 클라우드 서비스 회사와 파트너 계약을 맺고 설계, 도입, 구축, 운영 지원을 통해 고객의 클라우드 전환을 지원한다. 주력사업인 네트워크 솔루션은 기간통신사업자의 인터넷 핵심망과 접속망 구축을 중심으로 하며, 일반 기업, 금융 및 공공기관을 대상으로 시스템 통합, 데이터센터 구축, 통합보안, 모바일과 스마트 오피스 구축 서비스를 제공한다.",
+   "제26기 매출액은 206,499,542천원이었다. 네트워크 및 AI인프라 장비 상품매출이 85.6%, 인터넷 핵심망 유지보수와 구축 등 용역매출이 14.3%, 임대매출 등 기타매출이 0.1%를 차지했다. 국내 매출은 206,277,379천원이었다. 네트워크 솔루션 용역은 주로 기간통신사업자와 기업으로부터 직접 수주하는 방식으로 진행되며, 납품 이후 기술 지원과 유지보수 서비스가 이어진다. 2025년 12월 31일 기준 네트워크 품목의 수주잔고는 23,739백만원이었으며, 수주총액은 25,630백만원이었다. 해당 수주현황은 계약금액 기준 20억원 이상(부가세 별도)을 대상으로 작성되었다.",
+   "보고서에는 회사의 시장점유율이나 순위가 기재되어 있지 않다. 보고서는 기간통신사업자가 핵심망 공급업체를 보통 2~3개 과점체제로 선정하며, 신규 업체의 진입이 어려운 산업 특성이 있다고 설명한다. 회사는 기간통신사업자의 네트워크 핵심망 공급 레퍼런스를 보유하고 있다. AI인프라 부문에서는 다수의 AI 하드웨어 및 소프트웨어 제조사와 파트너십을 맺고 있으며, 최신 AI인프라를 갖춘 인공지능 연구실을 운영하며 고객 참관 시연을 진행한다고 보고서는 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue by sales type, 제26기",
+   "ko": "제26기 매출유형별 비중"
+  },
+  "items": [
+   {
+    "en": "Product sales of network and AI infrastructure equipment",
+    "ko": "네트워크 및 AI인프라 장비 상품매출",
+    "pct": 85.6
+   },
+   {
+    "en": "Service revenue from internet core network construction and maintenance",
+    "ko": "인터넷 핵심망 구축 및 유지보수 용역매출",
+    "pct": 14.3
+   },
+   {
+    "en": "Other revenue, including rental income",
+    "ko": "임대매출 등 기타매출",
+    "pct": 0.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "AI infrastructure: GPU-based AI data center design and build, including HPC servers, big data storage, AI high-performance networks and AI cloud platforms, for on-premise, cloud or hybrid environments",
+   "ko": "AI 인프라 구축: GPU 기반 AI 데이터센터 설계와 구축, HPC 서버, 빅데이터 통합 스토리지, AI 고성능 네트워크, AI 클라우드 플랫폼을 온프레미스, 클라우드, 하이브리드 환경에 맞춰 제공"
+  },
+  {
+   "en": "Full-Stack AI services: consulting, data platform design, infrastructure deployment, pilot operation, and AI MSP operations covering data management, security, support and training",
+   "ko": "Full-Stack AI 서비스: 컨설팅, 데이터 플랫폼 설계, 인프라 구축, 시범 운영, 데이터 관리, 보안, 기술 지원, 교육을 포함한 AI MSP 운영"
+  },
+  {
+   "en": "Cloud transition services: design, deployment, construction, management and operating support for public, enterprise, education and commercial customers, delivered through partner contracts with cloud service companies",
+   "ko": "클라우드 전환 서비스: 클라우드 서비스 회사와의 파트너 계약을 통해 공공, 기업, 교육, 커머셜 고객을 대상으로 한 클라우드 설계, 도입, 구축, 관리, 운영 지원"
+  },
+  {
+   "en": "Network solutions for internet core and access networks: infrastructure for carriers to connect users and transmit data, including routing and traffic management",
+   "ko": "인터넷 핵심망과 접속망 솔루션: 기간통신사업자가 사용자 접속과 데이터 전송을 위해 사용하는 통신 인프라, 경로 설정과 트래픽 관리 기능 포함"
+  },
+  {
+   "en": "Enterprise and public sector solutions: system integration, cloud and data center builds, integrated security (firewall, intrusion detection, DDoS blocking) and mobile or smart office infrastructure",
+   "ko": "기업 및 공공 솔루션: 시스템 통합, 클라우드와 데이터센터 구축, 방화벽, 침입 탐지, DDoS 차단 등 통합보안, 모바일과 스마트 오피스 인프라 구축"
+  }
+ ],
+ "customers": {
+  "en": "Telecom carriers (기간통신사업자), which account for most service orders through direct bidding, and general enterprises, financial institutions and public sector bodies. Cloud services are offered to public, enterprise, education and commercial customers.",
+  "ko": "기간통신사업자가 주요 고객이며 대부분 직접 수주 방식으로 거래한다. 이 밖에 일반 기업, 금융기관, 공공기관이 고객이며, 클라우드 서비스는 공공, 기업, 교육, 커머셜 고객을 대상으로 한다."
+ },
+ "competition": {
+  "en": "The source does not state a market share or rank. It says that carriers typically select two to three core network suppliers, which limits new entrants, and that the IT services market is relatively competitive, where technical skill, delivery experience and quality control determine advantage. No competitors are named in the source.",
+  "ko": "보고서에는 시장점유율이나 순위가 기재되어 있지 않다. 기간통신사업자가 핵심망 공급업체를 보통 2~3개로 선정하는 과점 구조로 신규 진입이 어렵다고 설명한다. IT 서비스 시장은 경쟁 강도가 비교적 높은 편이며, 기술력, 수행 경험, 품질관리 역량이 경쟁 우위 요인이라고 보고서는 밝혔다. 보고서는 경쟁사를 명시하지 않았다."
+ },
+ "milestones": [],
+ "points": [
+  {
+   "en": "The report expects demand for data center systems to rise in 2026 as enterprises increase investment in AI infrastructure.",
+   "ko": "보고서는 기업의 AI 인프라 투자 확대로 2026년 데이터센터 시스템 수요가 증가할 것으로 예상했다."
+  },
+  {
+   "en": "The report expects AI investment, cloud market expansion and enterprise digital transformation to drive growth in the IT services market. It gives 3.3% growth for the domestic enterprise ICT market, with market size shown as KRW 41.1tn in the text and KRW 42.1tn in the table for 2026.",
+   "ko": "보고서는 AI 투자, 클라우드 시장 확대, 기업 디지털 전환이 IT 서비스 시장 성장을 이끌 것으로 예상했다. 국내 기업용 ICT 시장은 3.3% 성장하는 것으로 제시했으며, 2026년 시장 규모는 본문에 41조 1,000억원, 표에 42.1조 원으로 각각 기재되어 있다."
+  },
+  {
+   "en": "As of 31 December 2025, the order backlog for network items was KRW 23.7bn (23,739 million won) of total orders of KRW 25.6bn (25,630 million won), with delivered amounts of KRW 1.9bn (1,891 million won).",
+   "ko": "2025년 12월 31일 기준 네트워크 품목의 수주총액은 25,630백만원, 기납품액은 1,891백만원, 수주잔고는 23,739백만원이었다."
+  },
+  {
+   "en": "As of the report date, the source states that no new business has been specifically planned through board resolutions.",
+   "ko": "보고서 제출일 현재 이사회 결의 등을 통해 구체화된 신규 사업은 없다고 보고서는 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source states that competition in the IT services market is relatively high.",
+   "ko": "보고서는 IT 서비스 산업의 경쟁 강도가 비교적 높은 편이라고 밝혔다."
+  },
+  {
+   "en": "The source states that customer investment follows plans set at the start of the year, so investment is executed mainly in the second half, which can make revenue timing uneven.",
+   "ko": "보고서는 고객 투자가 연초 수립된 계획에 따라 진행되며 주로 하반기에 집행된다고 밝혀 매출 시점이 고르지 않을 수 있다."
+  },
+  {
+   "en": "The source states that prices for its solutions are not standardized because they vary by user count, system capacity, service type and contract terms, so the company cannot easily track price trends by product.",
+   "ko": "보고서는 솔루션 공급가격이 사용자 수, 시스템 용량, 서비스 종류, 사업 조건에 따라 달라 표준화된 시장가격이 없으며, 품목별 가격 변동 추이를 산출하기 어렵다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260814003249",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

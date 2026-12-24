@@ -1,0 +1,123 @@
+{
+ "tagline": {
+  "en": "Provides PKI and encryption security products and financial IT outsourcing in Korea",
+  "ko": "PKI와 암호화 보안 제품, 금융IT 아웃소싱 서비스를 국내에 공급한다"
+ },
+ "overview": {
+  "en": [
+   "INITECH runs two business divisions. The security division sells encryption and authentication products, mainly PKI, DB encryption and integrated access management (SSO/EAM) solutions. In response to government cyber security policy directions, the company launched Secure AI, a security service that adds its encryption technology to generative AI, and says it plans to extend its offering to zero trust and post-quantum cryptography. The financial IT division provides IT staff outsourcing (ITO), system operation services run from the company's own data center (ASP) and system construction for internet banking and other e-finance (SI). Customers include first and second tier financial institutions, card companies and insurers. Following an amendment to the Electronic Financial Supervision Regulation, the company also launched real-time security monitoring and ransomware monitoring services.",
+   "Revenue comes from product sales made on customer order, with payment collected after delivery and inspection. Maintenance is billed monthly under fixed-term contracts, and ITO and ASP are provided as ongoing services. Third-party software, servers and PCs are resold as goods. For 2025, ITO was the largest revenue line at 44.79 percent of total revenue. By sales channel, direct sales accounted for 40.02 percent, agency sales for 58.54 percent and other channels for 1.44 percent, as of 31 December 2025.",
+   "The company states that its encryption and unified authentication security products and its financial IT services create synergies across the two divisions, and that it is pursuing public sector sales through procurement agency registration. It describes its financial IT business as holding a unique position in the market, but the source does not give a market share or rank. The company also cites its system development and construction experience for the internet bank K bank as a basis for its sales strategy. As of the report date, the source states that there were no long-term supply contracts with a material effect on the financial statements."
+  ],
+  "ko": [
+   "이니텍은 두 개의 사업부문을 운영한다. 보안사업은 공개키기반구조(PKI), DB암호화, 통합접근관리(SSO/EAM) 솔루션을 주력으로 공급한다. 정부의 사이버 보안 정책 방향에 맞추어 생성형 AI에 암호화 기술을 접목한 보안 서비스 Secure AI를 출시했으며, 제로 트러스트와 양자내성암호 등으로 제품군을 넓힐 계획이라고 밝혔다. 금융IT사업은 IT인력 아웃소싱(ITO), 자체 전산센터를 활용한 서비스 운영대행(ASP), 인터넷뱅킹 등 전자금융 시스템 구축(SI)으로 구성된다. 고객은 제1, 2금융권, 카드사, 보험사 등이다. 전자금융 감독규정 개정에 따라 실시간 보안관제 서비스와 랜섬웨어 관제 서비스도 출시했다.",
+   "수익은 고객 주문에 따른 제품 판매에서 발생하며, 제품 납품 후 검수가 완료되면 대금을 회수한다. 유지보수는 일정 기간의 공급계약에 따라 월별로 용역을 제공하고 세금계산서를 발행한 뒤 대금을 회수한다. 타사 소프트웨어, 서버, PC 등은 상품으로 판매한다. 2025년 기준 ITO가 전체 매출의 44.79%로 가장 큰 비중을 차지했다. 판매경로별로는 2025년 12월 31일 기준 직접판매 40.02%, 대리판매 58.54%, 기타 1.44%였다.",
+   "회사는 암호와 통합인증 중심의 보안사업과 금융IT 서비스 사업 간 시너지를 확대할 계획이라고 밝혔다. 또한 조달청 등록을 통해 공공시장 매출 확대를 추진하고 있다. 금융IT사업이 시장 내 독보적 위치를 차지하고 있다고 설명했으나, 시장점유율이나 순위는 제시되지 않았다. 인터넷 전문은행 케이뱅크의 시스템 개발 및 구축 경험을 판매전략의 바탕으로 삼고 있다고 밝혔다. 보고서 작성기준일 현재 재무제표에 중요한 영향을 미치는 장기공급계약 수주거래는 없다고 기재되었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue by product and service type",
+   "ko": "2025년 매출 제품 및 서비스 유형별"
+  },
+  "items": [
+   {
+    "en": "ITO (IT staff outsourcing)",
+    "ko": "ITO (IT인력 아웃소싱)",
+    "pct": 44.79
+   },
+   {
+    "en": "Certification, encryption and integrated security management products",
+    "ko": "인증 및 암호화, 통합보안관리 제품",
+    "pct": 18.42
+   },
+   {
+    "en": "Solution and channel maintenance",
+    "ko": "솔루션/채널 유지보수 등",
+    "pct": 17.63
+   },
+   {
+    "en": "Financial ASP",
+    "ko": "금융ASP",
+    "pct": 13.1
+   },
+   {
+    "en": "SI (e-finance solutions and system construction)",
+    "ko": "SI (전자금융 솔루션 및 구축)",
+    "pct": 3.98
+   },
+   {
+    "en": "Rental income (other)",
+    "ko": "임대수익 (기타)",
+    "pct": 1.44
+   },
+   {
+    "en": "Security equipment (hardware security module)",
+    "ko": "보안장비 (하드웨어 보안 모듈)",
+    "pct": 0.43
+   },
+   {
+    "en": "Third-party goods (software, servers, PCs, peripherals)",
+    "ko": "상품 (타사 소프트웨어, 서버, PC, 주변기기 등)",
+    "pct": 0.21
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "PKI server systems that verify service users, issue and manage electronic certificates (INISAFE PKI, INISAFE PublicPKI)",
+   "ko": "서비스 이용자의 신원을 확인하고 전자인증서를 발급, 관리하는 PKI 서버 시스템 (INISAFE PKI, INISAFE PublicPKI)"
+  },
+  {
+   "en": "Web data encryption, selective DB column encryption and user access control, with single sign-on and unified account management (INISAFE Web-SAFE DB, INISAFE NEXESS)",
+   "ko": "웹 데이터 암복호화, DB 칼럼 선택 암호화 및 접근제어, 싱글사인온과 계정통합관리 (INISAFE Web-SAFE DB, INISAFE NEXESS)"
+  },
+  {
+   "en": "Hardware security module providing cryptographic acceleration, key management and key access control (INISAFE Paccel)",
+   "ko": "암호 가속, 키 관리, 키 접근 제어를 제공하는 하드웨어 보안 모듈 (INISAFE Paccel)"
+  },
+  {
+   "en": "Financial ASP: internet banking and e-finance system planning, construction and hosted operation, with real-time backup, monitoring and IPTV banking through a partnership with KT",
+   "ko": "금융ASP: 인터넷뱅킹 등 전자금융 시스템 기획, 구축 및 운영대행, 실시간 백업과 모니터링, KT와 협력한 IPTV 뱅킹 서비스"
+  },
+  {
+   "en": "SI solutions for internet banking, internet lending and multi-payment services, plus performance testing and monitoring tools",
+   "ko": "인터넷뱅킹, 인터넷 대출, 멀티지불서비스 등에 적용되는 솔루션과 성능시험 및 모니터링 도구"
+  },
+  {
+   "en": "ITO: system operation and management services for customers",
+   "ko": "ITO: 고객사 시스템 운영관리 서비스"
+  },
+  {
+   "en": "Maintenance of solutions and channels under fixed-term contracts",
+   "ko": "일정 기간 계약에 따른 솔루션 및 채널 유지보수"
+  },
+  {
+   "en": "Secure AI, a security service combining generative AI with user authentication, data encryption, access control and section encryption",
+   "ko": "생성형 AI에 사용자 인증, 데이터 암호화, 접근권한 관리, 구간 암호화를 결합한 Secure AI 보안 서비스"
+  },
+  {
+   "en": "Real-time security monitoring and ransomware monitoring services for financial companies, with optional NDR and EDR products",
+   "ko": "금융회사를 대상으로 한 실시간 보안관제 및 랜섬웨어 관제 서비스, 선택형 NDR 및 EDR 제품 포함"
+  }
+ ],
+ "customers": {
+  "en": "First and second tier financial institutions, card companies and insurance companies. Public sector sales are being pursued through procurement agency registration.",
+  "ko": "제1금융권, 제2금융권, 카드사, 보험사. 공공시장은 조달청 등록을 통해 매출 확대를 추진 중이다."
+ },
+ "competition": {
+  "en": "The source does not state a market share or rank, and does not name competitors. The company says its financial IT business holds a unique position in the market, without giving a basis.",
+  "ko": "시장점유율이나 순위와 경쟁사는 원문에 제시되지 않았다. 회사는 금융IT 서비스 사업이 시장 내 독보적 위치를 점하고 있다고 설명했으나, 근거는 제시하지 않았다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320001193",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

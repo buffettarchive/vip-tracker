@@ -1,0 +1,136 @@
+{
+ "tagline": {
+  "en": "Korean optical transmission gear maker selling MSPP, PTN and WDM systems to carriers",
+  "ko": "국내 통신사에 MSPP, PTN, WDM 등 광전송장비를 제조해 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "COWEAVER develops, manufactures and sells optical transmission equipment, including MSPP, PTN, CWDM, WDM and next-generation ROADM products. Its main customers are carriers KT, LG U+ and SK Broadband. Korea Expressway Corporation and Korea Rail Network Authority are also named as supply destinations. Equipment is sold directly to carriers after a standard proposal and technical certification, and some devices are delivered through KD Net.",
+   "Consolidated revenue for FY2025 was KRW 62.6bn, up KRW 15.8bn or 33.7% from the prior year. Product sales were KRW 52.8bn and goods and services sales were KRW 9.8bn. All sales were domestic, and export sales were shown as zero in the 24th to 26th fiscal years. The largest products by revenue share were PTN (24.8%), WDM (15.6%) and power transmission and substation equipment (11.2%). The subsidiary WeaverBridge, which is 100% owned, develops and manufactures wireless mobile terminal equipment. The source does not disclose the subsidiary's revenue.",
+   "The source estimates the global backbone network equipment market at about KRW 389tn in 2025, and expects it to grow to about KRW 402tn in 2026 and KRW 414tn in 2027, driven by 5G upgrades, high-capacity transmission and private network demand. The source does not state COWEAVER's market share or ranking."
+  ],
+  "ko": [
+   "코위버는 MSPP, PTN, WDM, CWDM, 차세대 ROADM 등 광전송장비를 개발하고 제조해 판매하는 기업이다. 주요 고객은 KT, LG U+, SK브로드밴드 등 통신사업자이며, 한국도로공사와 한국철도시설공단도 주요 공급처로 제시되었다. 통신사업자에게는 규격을 제안해 기술심사와 인증을 거친 뒤 직접 납품하고, 일부 장비는 케이디넷을 통해 납품한다.",
+   "2025년말 연결재무제표 기준 매출액은 62,599백만원으로 전년대비 15,763백만원(33.7%) 증가했다. 제품매출은 52,818백만원, 상품 및 용역매출은 9,781백만원이다. 매출은 전량 내수이며, 제24기부터 제26기까지 수출 매출은 나타나지 않았다. 매출 비중이 큰 제품은 PTN(24.8%), WDM(15.6%), 송변전용 장치(11.2%)이다. 자회사 위버브릿지는 코위버가 지분 100%를 보유하고 있으며 무선이동 단말장비를 개발하고 제조한다. 자회사의 매출 규모는 원문에 제시되지 않았다.",
+   "원문은 2025년 글로벌 백본장비 시장 규모를 약 389조원으로 추정하고, 2026년 약 402조원, 2027년 약 414조원으로 확대될 것으로 전망했다. 5G 고도화, 고용량 전송망 구축, 기업용 전용망 수요가 배경으로 제시되었다. 원문은 코위버의 시장 점유율이나 순위를 제시하지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 consolidated revenue",
+   "ko": "2025년말 연결재무제표 기준 매출"
+  },
+  "items": [
+   {
+    "en": "PTN",
+    "ko": "PTN",
+    "pct": 24.8
+   },
+   {
+    "en": "WDM",
+    "ko": "WDM",
+    "pct": 15.6
+   },
+   {
+    "en": "Power transmission and substation equipment",
+    "ko": "송변전용 장치",
+    "pct": 11.2
+   },
+   {
+    "en": "MSPP",
+    "ko": "MSPP",
+    "pct": 6.1
+   },
+   {
+    "en": "5G-MUX",
+    "ko": "5G-MUX",
+    "pct": 8.8
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 31.9
+   },
+   {
+    "en": "Goods (raw material sales)",
+    "ko": "상품 (원자재 매출)",
+    "pct": 1.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "PTN (packet transport network): carrier Ethernet equipment that carries voice and data services over a single network, based on MPLS-TP",
+   "ko": "PTN: MPLS-TP 기반 캐리어 이더넷 장비로, 음성과 데이터 서비스를 단일 통신망에서 제공하는 데 쓰인다"
+  },
+  {
+   "en": "WDM: optical transmission system that combines several wavelength channels onto one optical fiber",
+   "ko": "WDM: 파장이 다른 여러 채널을 묶어 하나의 광섬유로 전송하는 광전송 시스템이다"
+  },
+  {
+   "en": "Power transmission and substation equipment: devices that multiplex power communication signals and convert them to optical signals for transmission",
+   "ko": "송변전용 장치: 전력통신용 종속신호를 수용해 다중화한 뒤 광신호로 변환해 전송하는 장치이다"
+  },
+  {
+   "en": "MSPP: next-generation MSPP equipment that carries leased line and Ethernet services for users who need both",
+   "ko": "MSPP: 전용회선과 이더넷을 함께 전송하는 NG-MSPP 장비로, 두 서비스를 요구하는 사용자에게 쓰인다"
+  },
+  {
+   "en": "5G-MUX: link between the digital unit (DU) and remote radio unit (RU) in the mobile radio access network",
+   "ko": "5G-MUX: 이동통신 무선 접속망에서 디지털 처리장치(DU)와 원격무선신호 처리장치(RU)를 연결하는 링크 장비이다"
+  },
+  {
+   "en": "CWDM and next-generation ROADM product lines, which the source lists among its manufactured products",
+   "ko": "소형 CWDM 제품군과 차세대 ROADM 제품군으로, 원문이 제조 제품으로 제시했다"
+  },
+  {
+   "en": "AI-based solutions and quantum-based security products (QKD and PQC), which the source says are under development or commercialization",
+   "ko": "AI 기반 솔루션과 양자암호(QKD), 양자내성암호(PQC) 기반 보안 솔루션으로, 원문은 개발 또는 상용화 단계라고 밝혔다"
+  }
+ ],
+ "customers": {
+  "en": "Main customers are carriers KT, LG U+ and SK Broadband. Korea Expressway Corporation and Korea Rail Network Authority are also named as supply destinations. Equipment is sold directly to carriers after a standard proposal and technical certification, and some devices are delivered through KD Net. Sales are 100% domestic. Overseas target markets named by the source are the Middle East, China and Southeast Asia, but no export revenue is shown in the 24th to 26th fiscal years.",
+  "ko": "주요 고객은 KT, LG U+, SK브로드밴드 등 통신사업자이다. 한국도로공사와 한국철도시설공단도 공급처로 제시되었다. 통신사업자에게는 규격 제안과 기술심사 인증을 거쳐 직접 납품하며, 일부 장비는 케이디넷을 통해 납품한다. 매출은 전량 내수이다. 원문이 해외 주요 대상국으로 밝힌 곳은 중동, 중국, 동남아이나, 제24기부터 제26기까지 수출 매출은 나타나지 않았다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "Order received on 29 December 2022 for a control system build and related work, total KRW 13.4bn, with delivery deadline 30 December 2023. Fully delivered per the source.",
+   "ko": "2022년 12월 29일 관제시스템 구축 외 품목을 수주했다. 수주총액은 13,426백만원이며 납기는 2023년 12월 30일이다. 원문 기준 전량 납품되었다."
+  },
+  {
+   "year": "2023",
+   "en": "Order received on 6 April 2023 for optical multiplexing devices, total KRW 7.9bn, with delivery deadline 31 December 2024. Fully delivered per the source.",
+   "ko": "2023년 4월 6일 광다중화장치를 수주했다. 수주총액은 7,912백만원이며 납기는 2024년 12월 31일이다. 원문 기준 전량 납품되었다."
+  },
+  {
+   "year": "2023",
+   "en": "Order received on 26 October 2023 for Access PTN equipment, total KRW 7.0bn, with delivery deadline 31 October 2024. Fully delivered per the source.",
+   "ko": "2023년 10월 26일 Access PTN 장비를 수주했다. 수주총액은 7,032백만원이며 납기는 2024년 10월 31일이다. 원문 기준 전량 납품되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source says revenue can fluctuate with semiconductor and core component supply, geopolitical risk and exchange rate moves.",
+   "ko": "원문은 반도체 및 핵심부품 수급, 지정학적 리스크, 환율 변동에 따라 실적 변동성이 발생할 수 있다고 밝혔다."
+  },
+  {
+   "en": "The source notes that changes in carriers' investment cycles and facility investment strategies can affect demand for telecom equipment.",
+   "ko": "원문은 서비스 사업자의 투자 사이클과 통신사 설비투자 전략 변화가 장비 수요에 영향을 미칠 수 있다고 밝혔다."
+  },
+  {
+   "en": "The source names global economic fluctuations and supply chain conditions for semiconductors and major parts as variables that could affect market growth.",
+   "ko": "원문은 글로벌 경기 변동과 반도체 및 주요 부품 공급망 상황을 시장 성장에 영향을 줄 수 있는 변수로 제시했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260316000323",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

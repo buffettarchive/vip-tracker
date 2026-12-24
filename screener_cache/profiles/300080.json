@@ -1,0 +1,146 @@
+{
+ "tagline": {
+  "en": "Sells AI training language data and runs the Vogl AI translation solution",
+  "ko": "AI 학습용 언어 데이터를 판매하고 AI 통번역 솔루션 보글을 운영하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Flitto was founded in 2012 and listed on KOSDAQ in July 2019 under the tech growth special listing route. It builds AI training data from language contributions made on its own collective-intelligence platform, where the source says 14 million users in 173 countries take part. Users complete missions such as recording sentences, evaluating speech recognition output and writing or rating dialogue, and receive points that can be exchanged for cash or mobile gift certificates. The company processes this data and sells it to global IT companies and public institutions, and it also applies the accumulated data to its own translation and speech recognition engines.",
+   "The company earns money through four segments: data sales, platform services, the Vogl AI translation solution and other revenue from government-subsidised projects. Platform services include crowd translation for up to 42 languages, one-to-one professional translation and subtitling for video and webtoon content. Vogl is sold to enterprises and institutions on contract, and to individual users on a subscription with free and paid plans. Revenue for the company as a whole was KRW 36.0bn in FY2025, up 77.2% year on year, with operating profit of KRW 62 hundred million won, a turnaround from a loss.",
+   "Data sales is the largest segment, at 60.5% of FY2025 revenue and 49.5% in 1H26. Revenue from one US global big tech customer, referred to as Company A in the source, was 40.7% of 1H26 total revenue, down from 48.7% in FY2025. The source does not state the company's share of its markets. It cites a market report estimating the global AI training dataset market at USD 3.2bn in 2025, rising to USD 16.3bn by 2033."
+  ],
+  "ko": [
+   "플리토는 2012년 설립되었으며 2019년 7월 기술성장기업 특례로 코스닥에 상장하였다. 자체 집단지성 플랫폼에서 173개국 1,400만 명의 이용자가 참여하며 생성한 언어 데이터를 바탕으로 AI 학습용 데이터를 구축한다. 이용자는 문장 녹음, 음성 인식 결과 평가, 대화 문장 작성 및 평가 등의 미션을 수행하고, 현금이나 모바일 상품권으로 교환할 수 있는 포인트를 받는다. 회사는 이 데이터를 가공해 글로벌 IT 기업과 공공기관에 판매하며, 축적한 데이터를 자체 번역 및 음성인식 엔진에도 적용한다.",
+   "회사의 매출은 데이터 판매, 플랫폼 서비스, 보글 등 AI 통번역 솔루션, 정부보조금 사업을 포함한 기타 등 네 개 부문에서 발생한다. 플랫폼 서비스는 최대 42개 언어를 지원하는 집단지성 번역, 요청자와 전문 번역가를 1대1로 연결하는 전문 번역, 영상과 웹툰 자막을 다국어로 번역하는 콘텐츠 번역으로 구성된다. 보글은 기업과 기관에 개별 계약으로 공급되며, 개인 이용자에게는 무료 플랜과 유료 플랜으로 구성된 구독형으로 제공된다. 2025년 매출액은 360억원으로 전년 대비 77.2% 증가하였고, 영업이익은 62억원으로 적자에서 흑자로 전환되었다.",
+   "데이터 판매는 2025년 매출 비중 60.5%, 2026년 상반기 비중 49.5%로 가장 큰 부문이다. 원문에서 A사로 표기된 미국 글로벌 빅테크 고객향 매출은 2026년 상반기 전체 매출액의 40.7%를 차지했으며, 2025년 48.7%에서 하락하였다. 원문은 회사의 시장 점유율을 제시하지 않았다. 원문이 인용한 시장 전망에 따르면 글로벌 AI 학습용 데이터셋 시장은 2025년 32억 달러에서 2033년 163억 달러로 확대될 것으로 예상된다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue mix",
+   "ko": "2025년 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Data sales",
+    "ko": "데이터 판매",
+    "pct": 60.5
+   },
+   {
+    "en": "Platform services",
+    "ko": "플랫폼 서비스",
+    "pct": 18.1
+   },
+   {
+    "en": "Solution",
+    "ko": "솔루션",
+    "pct": 13.6
+   },
+   {
+    "en": "Other (government-subsidised projects)",
+    "ko": "기타 (정부보조금 사업)",
+    "pct": 7.8
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "AI training data (text, speech and image data for language models, including RLHF, benchmark and domain-specific sets) sold to global IT companies and public institutions",
+   "ko": "언어 모델 연구와 개발에 쓰이는 텍스트, 음성, 이미지 데이터로, RLHF 학습 데이터, 성능 평가용 벤치마크, 의료 및 법률 등 분야별 데이터를 포함하며 글로벌 IT 기업과 공공기관에 공급된다"
+  },
+  {
+   "en": "Platform services: crowd translation (up to 42 languages), one-to-one professional translation and content subtitling for video and webtoons",
+   "ko": "플랫폼 서비스로, 최대 42개 언어를 지원하는 집단지성 번역, 요청자와 전문 번역가를 연결하는 전문 번역, 영상과 웹툰 자막 번역으로 구성된다"
+  },
+  {
+   "en": "Vogl AI translation solution: Vogl for individuals, Vogl Stage for real-time subtitles at conferences, Vogl Zone for shops and information desks, Vogl API and on-premises versions for enterprises",
+   "ko": "AI 통번역 솔루션 보글로, 개인용 대화 및 노트 기능, 국제회의용 실시간 다국어 자막 보글 스테이지, 매장 및 안내데스크용 보글 존, 보글 API, 기업용 온프레미스 제품으로 구성된다"
+  },
+  {
+   "en": "Image Translation, which translates text in product detail images and magazines while keeping the original design, with an upgraded version released in April 2026",
+   "ko": "이미지 번역 솔루션으로, 상품 상세 이미지나 매거진의 텍스트를 원본 디자인을 유지한 채 번역하며, 2026년 4월 디자인 속성까지 복원하는 이미지 번역 프로가 출시되었다"
+  }
+ ],
+ "customers": {
+  "en": "Global IT companies, led by a US global big tech customer referred to as Company A, along with public institutions such as the National Institute of Korean Language for Korean-foreign language corpus projects. Solution customers include event, distribution, manufacturing and public organisations, and the source also mentions a construction contract with a global semiconductor company.",
+  "ko": "미국 글로벌 빅테크 A사를 포함한 글로벌 IT 기업과 국립국어원 등 공공기관이 데이터 판매 고객이다. 솔루션 고객은 행사, 유통, 제조 및 공공기관 등으로 구성되며, 원문은 글로벌 반도체 기업과의 구축 계약 매출을 언급하였다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2012",
+   "en": "Founded as an AI training language data and translation company",
+   "ko": "AI 학습용 언어 데이터 및 통번역 전문기업으로 설립되었다"
+  },
+  {
+   "year": "2019",
+   "en": "Listed on KOSDAQ in July under the tech growth special listing route",
+   "ko": "7월 기술성장기업 특례로 코스닥에 상장하였다"
+  },
+  {
+   "year": "2023",
+   "en": "Launched the Live Translation and Chat Translation AI solutions, starting the solution business",
+   "ko": "12월 AI 실시간 통번역 솔루션 Live Translation과 Chat Translation을 출시하며 솔루션 사업을 시작하였다"
+  },
+  {
+   "year": "2025",
+   "en": "Selected in August as a participant in the Upstage consortium for a sovereign AI foundation model project; FY2025 revenue reached KRW 36.0bn with operating profit of KRW 6.2bn",
+   "ko": "8월 독자 AI 파운데이션 모델 프로젝트의 업스테이지 컨소시엄 참여기관으로 선정되었다. 2025년 매출액 360억원, 영업이익 62억원을 기록하였다"
+  },
+  {
+   "year": "2025",
+   "en": "Individual subscription service for Vogl officially launched in December",
+   "ko": "12월 개인 이용자 대상 보글 구독형 서비스가 정식 출시되었다"
+  },
+  {
+   "year": "2026",
+   "en": "In September, Live Translation and Chat Translation were consolidated under the Vogl brand",
+   "ko": "9월 Live Translation과 Chat Translation 등 통번역 서비스가 보글 브랜드로 통합되었다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says Vogl customer expansion across events, distribution and public bodies is expected to reduce concentration on Company A as solution revenue grows.",
+   "ko": "보고서는 보글의 행사, 유통 및 공공 고객 확대로 솔루션 매출이 늘면 A사향 매출 집중도가 완화될 것으로 전망하였다."
+  },
+  {
+   "en": "The report expects 2026 revenue of KRW 50.5bn (+40.3%) and operating profit of KRW 12.6bn (+105.0%), with an operating margin of 25.0%.",
+   "ko": "보고서는 2026년 매출액 505억원(+40.3%), 영업이익 126억원(+105.0%), 영업이익률 25.0%를 전망하였다."
+  },
+  {
+   "en": "The report expects 2026 data sales of KRW 30.1bn (+38.4%) and solution sales of KRW 10.7bn (+118.7%).",
+   "ko": "보고서는 2026년 데이터 판매 매출액 301억원(+38.4%)과 솔루션 매출액 107억원(+118.7%)을 전망하였다."
+  },
+  {
+   "en": "The report says the share price stood at 9,070 won on 2 November, at a PSR of 2.9x on 2026 estimates, which it describes as the lower part of a PSR band of 2.0x to 16.0x since 2024.",
+   "ko": "보고서는 11월 2일 기준 주가 9,070원이 2026년 추정 실적 기준 PSR 2.9배로, 2024년 이후 PSR Band 2.0배에서 16.0배의 하단에 위치한다고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue depends heavily on one customer, Company A, which accounted for 40.7% of 1H26 total revenue.",
+   "ko": "A사향 매출이 2026년 상반기 전체 매출액의 40.7%를 차지하는 등 특정 고객에 대한 매출 의존도가 높다."
+  },
+  {
+   "en": "Data sales are recognised on delivery, and large orders were delivered in the second half, so 1H26 data sales fell 37.6% year on year.",
+   "ko": "데이터 판매는 납품 시점에 매출로 인식되며 대규모 수주 납품이 하반기에 집중되어 2026년 상반기 데이터 판매 매출액이 전년 동기 대비 37.6% 감소하였다."
+  },
+  {
+   "en": "Government-subsidised revenue depends on a project running from August 2025 to December 2026, with the company's government contribution at a cumulative KRW 5.25bn.",
+   "ko": "정부보조금 매출은 2025년 8월부터 2026년 12월까지 수행되는 사업에 의존하며, 동사의 정부출연금은 누적 52.5억원이다."
+  }
+ ],
+ "governance": {
+  "en": "As of end June 2026, the largest shareholder is CEO Lee Jung-su with 24.2%. Together with related parties, including Kang Dong-han (3.7%) and Kim Jin-gu (3.5%), the largest shareholder and related parties hold 31.3%. The company's dividend yield is 0.0% in each year from 2022 to 2026F. Subsidiaries are Flitto Japan (100%, established 2018) and Yitemawang Technology (Beijing) (100%).",
+  "ko": "2026년 6월 말 기준 최대주주는 이정수 대표이사로 지분율 24.2%이며, 강동한 사내이사(3.7%)와 김진구 사내이사(3.5%)를 포함한 최대주주 및 특수관계인 지분율은 31.3%이다. 2022년부터 2026년 예상치까지 배당수익률은 모든 연도에서 0.0%이다. 종속기업은 플리토 재팬(지분율 100%)과 역특망락기술(북경)유한공사(지분율 100%) 등 2개사이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "97634",
+  "date": "2026-11-05",
+  "title": "흑자전환과 확대되는 솔루션 및 데이터 유통사업",
+  "page": "https://m.stock.naver.com/research/company/97634"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

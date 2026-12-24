@@ -1,0 +1,150 @@
+{
+ "tagline": {
+  "en": "Builds financial platforms and fintech services for financial, public and non-financial clients",
+  "ko": "금융기관, 공공기관, 비금융회사를 대상으로 금융 플랫폼 구축과 핀테크 서비스를 제공하는 기업"
+ },
+ "overview": {
+  "en": [
+   "Finger Co. (KOSDAQ: 163730) develops financial platforms and provides fintech services. It builds fintech-solution-based financial platforms for domestic and overseas financial institutions, public institutions and non-financial companies, and supports financial work through data brokerage and cloud services.",
+   "Platform revenue comes from development fees for building the platform and operating fees for running it. Development revenue is recognized according to project progress, and the firm also offers ITO (IT outsourcing) services that run platforms after they are built. Other revenue lines are solutions (add-on program tools), and fees from CMS (cash and collection management) services, data brokerage, overseas remittance and cloud services. By 2022 revenue split, platforms accounted for 74.0%, other 22.9%, fees 2.4% and solutions 0.7%.",
+   "The report places the company in the platform construction industry and says it mainly develops and sells financial-company-type platforms, a model usually led by large financial companies. The source does not give a market share or ranking for the company. Revenue was KRW 90.1bn in 2022, down 4.9% from 2021, and the report estimates 2023 revenue of KRW 104.6bn (+16.1%)."
+  ],
+  "ko": [
+   "핑거는 금융 플랫폼 개발과 핀테크 서비스를 제공하는 코스닥 상장사이다. 국내외 금융기관, 공공기관, 비금융회사에 핀테크 솔루션 기반의 금융 플랫폼을 구축하고, 데이터 중개와 클라우드 서비스로 금융 업무를 지원한다.",
+   "플랫폼 수익은 플랫폼 구축에 따른 개발비와 구축 후 운영을 맡는 운영 대행비로 구성된다. 개발 수익은 프로젝트 진행률에 따라 인식하며, 구축 이후 운영을 담당하는 ITO 서비스도 제공한다. 그 밖에 부가 프로그램 툴인 솔루션과, CMS 서비스, 데이터 중개, 해외송금, 클라우드 서비스에서 발생하는 수수료 사업이 있다. 2022년 매출 기준 비중은 플랫폼 74.0%, 기타 22.9%, 수수료 2.4%, 솔루션 0.7%이다.",
+   "보고서는 핑거를 플랫폼 구축 산업에 속하며 금융회사형 금융 플랫폼을 주로 개발, 판매하는 기업으로 분류한다. 해당 유형은 주로 대형 금융회사가 주도한다. 보고서에는 시장점유율이나 순위가 제시되지 않았다. 2022년 매출액은 901억원으로 전년 대비 4.9% 감소했으며, 보고서는 2023년 매출액을 1,046억원(+16.1%)으로 추정했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2022 revenue",
+   "ko": "2022년 매출액"
+  },
+  "items": [
+   {
+    "en": "Platform",
+    "ko": "플랫폼",
+    "pct": 74.0
+   },
+   {
+    "en": "Solution",
+    "ko": "솔루션",
+    "pct": 0.7
+   },
+   {
+    "en": "Fees",
+    "ko": "수수료",
+    "pct": 2.4
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 22.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Full banking platform: mobile banking covering inquiries, transfers, simple payments and asset management. The source cites Kookmin Bank Star Banking, Shinhan Bank SOL, NH Smart Banking and Hana One Q as examples.",
+   "ko": "풀뱅킹: 모바일 뱅킹으로 조회, 이체, 간편결제, 자산관리 등 대부분의 금융 서비스를 이용하는 플랫폼이다. 보고서는 국민은행 스타뱅킹, 신한은행 SOL, 농협 스마트뱅킹, 하나은행 하나원큐를 예로 들었다."
+  },
+  {
+   "en": "Financial portal: a content-centred sales and marketing channel for non-face-to-face services, selling deposits, loans and funds. Examples cited are IBK Industrial Bank BOX platform and Shinhan SOL Shinhan Plus.",
+   "ko": "금융포털: 비대면 고객 서비스를 위한 영업 채널로, 예금, 대출, 펀드 등 상품 판매와 마케팅 기능을 제공한다. 보고서는 IBK기업은행 BOX 플랫폼과 신한 SOL신한플러스를 예로 들었다."
+  },
+  {
+   "en": "Open banking: a shared finance-sector platform that lets fintech operators use core financial services without separate partnerships. Examples cited are Amway wallet and Tmoney Pay.",
+   "ko": "오픈뱅킹: 핀테크 사업자와 은행이 별도 제휴 없이 핵심 금융 서비스를 이용할 수 있도록 한 금융권 공동 플랫폼이다. 보고서는 Amway 월렛과 티머니페이를 예로 들었다."
+  },
+  {
+   "en": "Global banking: a platform that lets domestic financial institutions offer global non-face-to-face channel services. No 2022 revenue was recorded in this category.",
+   "ko": "글로벌뱅킹: 국내 금융기관이 해외 비대면 채널 서비스를 제공할 수 있도록 한 플랫폼이다. 2022년에는 이 부문의 매출이 발생하지 않았다."
+  },
+  {
+   "en": "Solutions: MyData tools including the BIG scraping-based data collection tool and Open API, banking tool Orchestra, regtech tools for voice phishing prevention and investor profiling, and F-Chain blockchain-based remittance and payment solutions.",
+   "ko": "솔루션: 스크래핑 기반 데이터 취합 도구인 BIG와 Open API를 포함한 마이데이터 솔루션, 모바일 채널 개발 툴 오케스트라, 보이스피싱 방지 기술과 투자성향 분석을 포함한 레그테크 솔루션, 블록체인 기반 F-Chain 송금 결제 솔루션이다."
+  },
+  {
+   "en": "Fee services: CMS services such as the InsideBank app for Shinhan Bank corporate clients, data brokerage for document simplification, remittance and payment services including the Rele Transfer small overseas remittance service, and SaaS and PaaS cloud services on subscription.",
+   "ko": "수수료 사업: 신한은행 InsideBank 앱 등을 활용한 CMS 서비스, 서류 간소화를 위한 데이터 중개, 렐레트랜스퍼 소액해외송금과 소상공인 매출 선정산을 포함한 송금 결제 서비스, 구독형 SaaS, PaaS 클라우드 서비스이다."
+  },
+  {
+   "en": "Consumer and new businesses: the Finddy consumer finance platform, the Ddangyo delivery app merchant support center operated by subsidiary Moneytec, and the Dokdo Bus metaverse platform.",
+   "ko": "소비자금융 및 신사업: 소비자금융 플랫폼 픤디, 자회사 머니택이 위탁 운영하는 배달앱 땡겨요 가맹점 지원 센터, 금융 메타버스 플랫폼 독도버스이다."
+  }
+ ],
+ "customers": {
+  "en": "Platform revenue in 2022 came from financial institutions (86.5%), non-financial companies (2.3%) and public institutions (11.2%). The source names large banks such as Kookmin, Shinhan, NH, Hana and IBK Industrial Bank as examples of platform clients. Fintech companies and small business operators are served through cloud and fee services.",
+  "ko": "2022년 플랫폼 매출처별 비중은 금융기관 86.5%, 비금융기관 2.3%, 공공기관 11.2%이다. 보고서는 국민은행, 신한은행, 농협, 하나은행, IBK기업은행 등을 플랫폼 서비스 사례로 제시했다. 핀테크 기업과 중소사업자는 클라우드와 수수료 사업을 통해 서비스를 받는다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded in December 2000 with capital of KRW 640m.",
+   "ko": "2000년 12월 설립되었으며 자본금은 6억 4천만원이다."
+  },
+  {
+   "year": "2009",
+   "en": "With IBK Industrial Bank, built what the source describes as the first smart banking system in Korea.",
+   "ko": "기업은행과 연계하여 보고서가 국내 최초라고 밝힌 스마트뱅킹을 구축했다."
+  },
+  {
+   "year": "2017",
+   "en": "Started the Rele Transfer overseas remittance service for Vietnam, expanding to 25 countries by 2021.",
+   "ko": "베트남을 대상으로 해외송금 서비스 렐레 트랜스퍼를 시작했으며, 2021년 총 25개국으로 확대했다."
+  },
+  {
+   "year": "2021",
+   "en": "Listed on KOSDAQ in January 2021. Subsidiary Fintech was selected as a MyData operator the same month.",
+   "ko": "2021년 1월 코스닥 시장에 상장했으며, 같은 달 종속회사 핀테크가 마이데이터 사업자로 선정되었다."
+  },
+  {
+   "year": "2022",
+   "en": "Opened the Dokdo Bus financial metaverse platform in August 2022, operated by affiliate MyCreditChain together with NH Bank partnership.",
+   "ko": "2022년 8월 계열사 마이크레딧체인을 통해 금융 메타버스 플랫폼 독도버스를 오픈했다."
+  },
+  {
+   "year": "2023",
+   "en": "CEO changed from Park Min-soo to Ahn In-ju.",
+   "ko": "대표이사가 박민수에서 안인주로 변경되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects platform revenue to grow over the medium term from a wider client base and financial firms expanding their use of the development platform. It cites expected 13.3% growth in 2023 after an 11.6% decline in 2022.",
+   "ko": "보고서는 고객군 확대와 금융사의 개발 플랫폼 활용 확대로 플랫폼 매출이 중기적으로 성장할 것으로 기대했다. 2022년 11.6% 감소 이후 2023년에는 13.3% 증가할 것으로 전망했다."
+  },
+  {
+   "en": "The report views the ITO operating service that follows platform construction as a source of stable revenue.",
+   "ko": "보고서는 플랫폼 구축 이후 제공하는 ITO 운영 서비스가 안정적인 매출원이 된다고 평가했다."
+  },
+  {
+   "en": "The report expects medium to long-term growth from new businesses centred on B2C digital finance, including the Finddy consumer finance platform, the Ddangyo merchant support center, and metaverse and IPNFT preparation.",
+   "ko": "보고서는 픤디 소비자금융 플랫폼, 땡겨요 가맹점 지원 센터, 메타버스와 IPNFT 준비 등 B2C 디지털 금융 신사업을 통한 중장기 성장을 기대했다."
+  },
+  {
+   "en": "The report says the 2023 expected PBR of 2.9x is relatively high versus peers, which it attributes to the share price reflecting expectations for the STO (security token offering) business.",
+   "ko": "보고서는 2023년 예상 PBR 2.9배가 경쟁사 대비 높은 편이며, STO 사업에 대한 기대가 주가에 반영된 결과라고 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report flags the possibility that financial regulators change their stance on easing regulation, which could slow revenue growth.",
+   "ko": "보고서는 금융당국의 규제 완화 스탠스가 바뀔 가능성이 있으며, 이에 따라 매출 성장이 둔화될 수 있다고 지적했다."
+  }
+ ],
+ "governance": {
+  "en": "As of end-December 2022, the largest shareholder, CEO Park Min-soo, held 25.5%. Related parties including Ahn In-ju (2.2%) and other related persons (2.3%) brought the total to 29.9%. Treasury shares were 2.0% and the employee stock ownership association 1.3%. BK Medical Group Pte. Ltd, a Singapore company founded by the founder of BK Plastic Surgery, held 10.3%. The cover page shows slightly different figures of 28.66% for Park Min-soo and 6 others and 10.29% for BK Medical Group. The company has subsidiaries Fintech (76.4%), Moneytec (60%) and Finger IS (70%), and affiliates Finger Vina (40%), Finddy (60%), My Ally (36.1%) and MyCreditChain (49.4%).",
+  "ko": "2022년 12월말 기준 최대주주인 박민수 대표이사가 지분 25.5%를 보유했다. 안인주 사장 2.2%, 기타 특수관계인 2.3%를 합산한 최대주주 및 특수관계자 지분은 29.9%이다. 자사주는 2.0%, 우리사주조합은 1.3%이다. 주요 주주인 BK Medical Group Pte. Ltd는 10.3%를 보유했다. 표지에는 박민수 외 6인 28.66%, BK Medical Group 10.29%로 다소 다른 수치가 표시되어 있다. 종속회사는 핀테크 76.4%, 머니택 60%, 핑거아이에스 70% 보유이며, 관계회사는 핑거비나 40%, 픤디 60%, 마이앨리 36.1%, 마이크레딧체인 49.4% 보유이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "63794",
+  "date": "2023-04-11",
+  "title": "금융 플랫폼 개발 전문 핀테크 기업",
+  "page": "https://m.stock.naver.com/research/company/63794"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

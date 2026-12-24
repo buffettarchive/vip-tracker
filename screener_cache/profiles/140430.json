@@ -1,0 +1,86 @@
+{
+ "tagline": {
+  "en": "Access control and perimeter security platforms for airports, nuclear plants and data centers",
+  "ko": "공항, 원자력발전소, 데이터센터 등을 위한 출입통제 및 경계선방호 보안플랫폼 공급 기업"
+ },
+ "overview": {
+  "en": [
+   "CATIS describes itself as a spatial-awareness security platform company. It defines a secured space as a network connected by nodes such as gates, fences, doors, stairs and elevators, and builds software and hardware platforms that process the status of moving objects such as people, robots, vehicles, baggage and goods. Named customers include government agencies, nuclear power plants, airports, internet data centers, financial institutions and computing centers. The product line covers industrial infrastructure security platforms and perimeter intrusion detection system (PIDS) products. The source states that boundary protection for more than 500 national critical facilities is a legal requirement.",
+   "CATIS earns revenue mainly from selling security platforms and devices and from technical services such as maintenance, upgrades and training. For each contract, it designs a security system to the customer's requirements, purchases the devices, and builds the platform on site. Sales are made directly to customers, either directly or through consortiums. Customers pay part of the price in advance and the balance in cash within 0 to 60 days depending on terms. Contracts with supply periods of more than one year are recognized as construction revenue. Total revenue was KRW 27.901bn in 2025, compared with KRW 31.673bn in 2024 and KRW 30.016bn in 2023.",
+   "The source does not state a market share or market rank for CATIS. It says CATIS holds the sole domestic sales right in Korea for Leidos ProVision and other security detection products. Year-end 2025 backlog was 28 orders worth KRW 39.053bn. The source also says CATIS is applying post-quantum cryptography and quantum key distribution to its platform and is preparing high-end security services, with a business agreement signed with GQT Korea for quantum communication technology."
+  ],
+  "ko": [
+   "카티스는 공간인지 보안플랫폼 전문 기업이다. 보안 대상 공간을 게이트, 펜스, 도어, 계단, 엘리베이터 등 노드로 연결된 네트워크로 정의하고, 소프트웨어와 하드웨어로 구성된 플랫폼을 통해 사람, 로봇, 차량, 수하물, 물건 등 이동체의 상태 정보를 처리한다. 명시된 고객은 정부기관, 원자력발전소, 공항, 인터넷 데이터센터, 금융기관, 전산센터이다. 제품군은 산업인프라 보안플랫폼과 경계선방호 보안플랫폼(PIDS)으로 나뉜다. 원문은 500개 이상의 국가 중요 시설에서 경계선 방호 보안이 법정 의무사항이라고 밝혔다.",
+   "카티스는 보안플랫폼과 장비 공급, 그리고 유지보수, 업그레이드, 교육 등 기술서비스에서 매출을 얻는다. 계약마다 고객 요구에 맞춰 보안시스템을 설계한 뒤 장치를 매입하여 현장에 플랫폼을 구축한다. 판매는 고객과 직접 이루어지며, 직접 또는 컨소시엄 형태로 수주한다. 대금은 일부 선결제 후 거래조건에 따라 0~60일 이내 현금으로 결제된다. 공급기간이 1년 이상 소요되는 계약은 공사형 건설계약으로 분류해 공사매출로 인식한다. 전체 매출액은 2025년 27,901백만원으로, 2024년 31,673백만원, 2023년 30,016백만원이었다.",
+   "원문은 카티스의 시장 점유율이나 순위를 제시하지 않았다. 원문은 미국 Leidos사의 ProVision 등 보안 검색 시스템 제품에 대해 국내 유일 판매권을 확보하고 있다고 밝혔다. 2025년 기말 수주잔고는 39,053백만원이며 수주 수량은 28건이다. 원문은 양자보안 기술을 PQC와 QKD 방식으로 기존 플랫폼에 적용하고 있으며, 지큐티코리아와 업무협약을 체결했다고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "ACAM and Detection System (industrial infrastructure security platform)",
+    "ko": "ACAM 및 Detection System (산업인프라 보안플랫폼)",
+    "pct": 85.7
+   },
+   {
+    "en": "PIDS products (AxiCos and IHS)",
+    "ko": "PIDS 제품 (AxiCos, IHS)",
+    "pct": 6.7
+   },
+   {
+    "en": "Technical services (preventive maintenance and services)",
+    "ko": "기술서비스 (예방정비 및 용역 등)",
+    "pct": 7.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "AxiQuant: integrated access control and alarm monitoring platform on premises, with post-quantum cryptography, used at government facilities, power plants, data centers and financial institutions",
+   "ko": "AxiQuant: 온프레미스 방식의 통합 출입통제 및 경보감시 플랫폼으로, 양자내성암호 기술을 핵심 보안 요소로 채택했으며 정부시설, 발전소, 데이터센터, 금융기관에서 사용된다"
+  },
+  {
+   "en": "AxiLog: IP-based access control platform on Windows OS with dual server setup and Good Software certification from KTL, used for integrated access control and device control",
+   "ko": "AxiLog: Windows OS 기반 IP 방식 출입통제 플랫폼으로, 이중서버 구성과 KTL의 Good Software 인증을 받았으며 장치 제어에 사용된다"
+  },
+  {
+   "en": "Detection System: passenger, body, baggage and cargo screening system for airports and ports, including full-body scanners, CT baggage scanners, X-ray scanners, tray return systems and liquid explosives detectors",
+   "ko": "Detection System: 공항과 항만에서 사람, 소지품, 수하물, 화물을 검색하는 시스템으로, 전신검색기, CT수하물검색기, 엑스선검색기, Tray회수시스템, 액체폭발물탐지기로 구성된다"
+  },
+  {
+   "en": "AxiCos: perimeter intrusion detection software for industrial sites, plants, power plants and airports, used for real-time monitoring, sensor integration and reporting",
+   "ko": "AxiCos: 산업시설, 플랜트, 발전소, 공항의 경계에 설치되는 침입감시 소프트웨어로, 실시간 모니터링, 센서 통합관리, 보고 기능을 수행한다"
+  },
+  {
+   "en": "IHS sensors: perimeter intrusion sensors for national critical facilities that detect vibration frequency with machine learning based alarm filtering, with an Edge AI version named IHS-Alpha",
+   "ko": "IHS 센서: 국가중요시설 외곽에 설치되는 침입감지 센서로, 머신러닝 기반 경보 필터링과 진동주파수 분석 기능을 갖추었으며 Edge AI 기능을 탑재한 IHS-Alpha가 개발되었다"
+  },
+  {
+   "en": "Technical services: security platform design, installation, stabilization, preventive and predictive maintenance, upgrades and professional training",
+   "ko": "기술서비스: 보안플랫폼 설계, 구축, 안정화, 예방정비, 예측보수, 업그레이드, 전문교육을 제공하는 서비스이다"
+  }
+ ],
+ "customers": {
+  "en": "The source names government agencies, nuclear power plants, airports, internet data centers, financial institutions and computing centers as customers. It names Korea Hydro & Nuclear Power as a customer for IHS sensors. It cites Incheon Airport, nuclear power plants, large banks, Naver and Kakao as projects in which it took part directly. For 2025, domestic sales were KRW 27.685bn and export sales were KRW 0.216bn. The source states that customer names for certain contracts are omitted because of confidentiality obligations.",
+  "ko": "원문은 정부기관, 원자력발전소, 공항, 인터넷 데이터센터, 금융기관, 전산센터를 고객으로 명시했다. IHS 센서의 고객으로는 한국수력원자력을 명시했다. 직접 참여한 사업으로 인천공항, 원자력발전소, 대형은행, 네이버, 카카오를 제시했다. 2025년 매출은 내수 27,685백만원, 수출 216백만원이었다. 원문은 일부 계약의 발주처 기재를 보안 유지 의무에 따라 생략했다고 밝혔다."
+ },
+ "competition": {
+  "en": "The source gives no market share or ranking. It states that CATIS holds the sole domestic sales right in Korea for Leidos ProVision and other security detection products from the US company Leidos. It also states that its IHS sensor was confirmed to have better detection technology than foreign-made sensors with high false alarm rates, and cites a global intrusion detection system market of USD 76.2bn (Brainy Insights, 2023). The source does not name any competitors.",
+  "ko": "원문은 시장 점유율이나 순위를 제시하지 않았다. 원문은 미국 Leidos사의 ProVision 등 보안 검색 시스템 제품에 대해 국내 유일 판매권을 확보하고 있다고 밝혔다. 또한 IHS 센서가 오보율이 높은 외국산 센서보다 우수한 감지기술을 보유한 것으로 확인받았다고 밝혔다. 글로벌 침입감지 시스템시장 규모로 76.2십억달러(762억달러, Brainy Insights, 2023)를 인용했다. 원문은 경쟁사를 명시하지 않았다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323000561",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

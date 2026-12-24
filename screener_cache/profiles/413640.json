@@ -1,0 +1,118 @@
+{
+ "tagline": {
+  "en": "Korean BI, AI data analysis and SCM software vendor for enterprises and public agencies",
+  "ko": "기업과 공공기관을 대상으로 BI, AI 데이터 분석, SCM 소프트웨어를 공급하는 업체이다"
+ },
+ "overview": {
+  "en": [
+   "BI MATRIX, founded in 2005, sells business intelligence software that turns company data into information for management decisions. Since the 2010s it has extended into predictive analytics that combine big data processing with AI modeling. The company states that it has provided solutions to about 750 companies, public agencies and financial institutions. Its main products are the AUD platform (low-code BI and business system development), G-MATRIX (generative AI data analysis launched commercially in 2024), TRINITY (ontology-based agentic AI development platform launched in September 2025), i-STREAM (AI analytics tool) and M4PLAN (supply chain planning package).",
+   "Revenue comes from three types of income. In FY2025, product sales were 41.1% of total revenue, service sales (developer labor for PoC and solution builds at customer sites) were 45.7%, and maintenance under separate contracts after solution delivery was 13.0%. Total FY2025 revenue was KRW 31.448bn. The company says its pricing depends on the number of users or the scale of work, and that customized designs make it difficult to show a price trend. Sales run through direct contracts, public procurement via the Korean government marketplace (Nara Marketplace), indirect sales through large SI firms and partners, and overseas sales through its Japanese branch and partnerships. The company expects the share of indirect sales to keep rising. Order backlog as of December 31, 2025 was KRW 11.651bn.",
+   "The company states that it has held a high market share and strong recognition in BI since its founding, but the source gives no market share figure. It also states that it was the first in Korea to sign a generative AI data analysis supply contract in May 2024, and that its AUD platform is the only product in the market that combines BI/OLAP, dashboards, reporting, web portal and UI/UX development in one platform. Its M4PLAN SCM product is compared with o9, SAP IBP, Kinaxis and Zionex in the company's own comparison table."
+  ],
+  "ko": [
+   "비아이매트릭스는 2005년 설립된 기업으로, 기업 데이터를 경영 의사결정에 활용할 수 있도록 하는 비즈니스 인텔리전스(BI) 소프트웨어를 판매한다. 2010년대 이후에는 빅데이터 처리와 AI 모델링을 결합한 예측 분석 분야로 사업을 넓혔다. 회사는 현재까지 약 750여 개 기업, 공공기관, 금융기관에 솔루션을 제공했다고 밝혔다. 주요 제품은 로우코드 기반 BI와 업무시스템 개발 플랫폼인 AUD플랫폼, 2024년 상용화된 생성형 AI 데이터 분석 솔루션 G-MATRIX, 2025년 9월 출시된 온톨로지 기반 에이전틱 AI 개발 플랫폼 TRINITY, AI 분석 도구 i-STREAM, SCM 패키지 M4PLAN이다.",
+   "수익은 세 가지 유형에서 발생한다. 2025년 제품 매출은 전체 매출의 41.1%, 서비스매출(PoC 및 솔루션 구축을 위한 개발자 인건비)은 45.7%, 솔루션 구축 이후 별도 계약에 따른 유지보수매출은 13%였다. 2025년 매출총계는 31,448백만원이다. 회사는 제품 가격이 고객사의 사용자 수나 업무 규모에 따라 달라지고, 맞춤 설계 사례도 있어 가격 변동 추이를 산출하기 어렵다고 밝혔다. 판매는 고객사 직접 계약, 조달청 나라장터를 통한 공공기관 계약, 대기업 SI사와 파트너사를 통한 간접 판매, 해외지사 및 파트너십을 통한 해외 판매로 이루어진다. 회사는 간접판매 비중이 매년 늘고 있으며 장기적으로 더 늘어날 것으로 예상했다. 2025년 12월 31일 기준 수주잔고는 11,651백만원이다.",
+   "회사는 창업 이후 BI 사업 영역에서 높은 시장점유율과 인지도를 보유하고 있다고 밝혔으나, 원문에는 구체적인 점유율 수치가 없다. 또한 2024년 5월 국내 최초로 생성형 AI 기반 데이터 분석 시스템 구축 계약을 체결했다고 밝혔으며, AUD플랫폼은 BI/OLAP, 대시보드, 보고서, 웹 포털, UI/UX 개발 기능을 하나의 플랫폼에서 제공하는 시장 유일의 제품이라고 주장했다. SCM 제품 M4PLAN은 회사 자체 비교표에서 o9, SAP IBP, Kinaxis, Zionex와 비교되었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue by type (total KRW 31.448bn)",
+   "ko": "2025년 매출 유형별 비중(매출총계 31,448백만원)"
+  },
+  "items": [
+   {
+    "en": "Product sales (solution licenses)",
+    "ko": "제품 매출",
+    "pct": 41.1
+   },
+   {
+    "en": "Service sales (developer labor for PoC and solution builds)",
+    "ko": "서비스매출",
+    "pct": 45.7
+   },
+   {
+    "en": "Maintenance (separate contracts after solution delivery)",
+    "ko": "유지보수매출",
+    "pct": 13.0
+   },
+   {
+    "en": "Other revenue",
+    "ko": "기타매출",
+    "pct": 0.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "AUD platform: low-code all-in-one platform for BI/OLAP, dashboards, reporting, web portal and business system UI/UX, including Excel process automation (EPA) and SW robots, used for EIS, performance analysis and demand or production forecasting systems",
+   "ko": "AUD플랫폼: BI/OLAP, 대시보드, 보고서, 웹 포털, 업무시스템 UI/UX를 하나의 플랫폼에서 제공하는 로우코드 솔루션으로, EIS, 성과분석, 생산 및 수요예측 시스템 구축에 사용된다"
+  },
+  {
+   "en": "G-MATRIX: generative AI data analysis platform where users ask questions in natural language to query databases, analyze data and visualize results without writing SQL, built on in-house sLLM engines (MX-7B, 14B, 70B)",
+   "ko": "G-MATRIX: 자연어로 질문하면 데이터베이스 조회, 분석, 시각화를 수행하는 생성형 AI 데이터 분석 플랫폼으로, 자체 개발 sLLM 엔진(MX-7B, 14B, 70B)을 사용한다"
+  },
+  {
+   "en": "TRINITY: ontology-based agentic AI development platform for building AI agents that analyze, reason and execute tasks, launched in September 2025, offered as conversational UI or API",
+   "ko": "TRINITY: 온톨로지 기반으로 분석, 추론, 업무 실행까지 수행하는 AI 에이전트를 개발하는 플랫폼으로, 2025년 9월 출시되었으며 대화형 UI 또는 API 형태로 제공된다"
+  },
+  {
+   "en": "i-STREAM: AI analytics tool linking with BI and big data engines, covering data preprocessing, mining, prediction, analysis and visualization, with R, machine learning and deep learning support",
+   "ko": "i-STREAM: BI 솔루션 및 빅데이터 엔진과 연계해 데이터 전처리, 마이닝, 예측, 분석, 시각화를 수행하는 AI 분석 도구이다"
+  },
+  {
+   "en": "M4PLAN: SCM package for demand and supply planning, optimization, simulation and S&OP, combining the company's BI solution with its AI engine",
+   "ko": "M4PLAN: 수요 공급계획, 최적화, 시뮬레이션, S&OP를 지원하는 SCM 패키지로, 자사 BI 솔루션과 AI 엔진을 결합했다"
+  }
+ ],
+ "customers": {
+  "en": "The company states that it has provided solutions to about 750 companies, public agencies and financial institutions. Sales are organized by Samsung group, enterprise (manufacturing, distribution and service companies), and public and financial customers. The source names Samsung Electronics, Samsung Display, POSCO and SK as large-enterprise project references for its SCM business, along with other named SCM references such as Samsung Biologics, Hyundai Motor Group and LG Chem. The company also states that it is in active discussions with large global enterprise customers.",
+  "ko": "회사는 약 750여 개 기업, 공공기관, 금융기관에 솔루션을 제공했다고 밝혔다. 영업은 삼성사업본부, Enterprise사업본부(제조, 유통, 서비스 기업), 공공금융사업본부로 나뉜다. SCM 사업의 대기업 프로젝트 레퍼런스로 삼성전자, 삼성Display, 포스코, SK가 원문에 명시되어 있으며, 삼성바이오로직스, 현대기아차, LG화학 등도 SCM 적용 사례로 표에 기재되었다. 회사는 국내 글로벌 대기업 고객과 도입을 본격적으로 논의 중이라고 밝혔다."
+ },
+ "competition": {
+  "en": "The source gives no numeric market share. It claims a high market share and recognition in BI since founding, and that it holds an early lead in Korean generative AI data analysis after its May 2024 contract. It also states that the AUD platform is the only product in the market offering the combined BI, dashboard, reporting and UI/UX functions. In its SCM comparison table, the company lists o9, SAP IBP, Kinaxis and Zionex as competitors.",
+  "ko": "원문에는 구체적인 시장점유율 수치가 없다. 회사는 BI 사업에서 높은 점유율과 인지도를 보유한다고 밝혔고, 2024년 5월 계약 이후 국내 생성형 AI 기반 데이터 분석 시장을 선점하고 있다고 주장했다. AUD플랫폼은 BI, 대시보드, 보고서, UI/UX 기능을 통합 제공하는 시장 유일의 제품이라고 밝혔다. SCM 비교표에서는 o9, SAP IBP, Kinaxis, Zionex가 경쟁 제품으로 기재되었다."
+ },
+ "milestones": [
+  {
+   "year": "2005",
+   "en": "Founded. AUD platform first production and sales start recorded in April 2005.",
+   "ko": "설립되었다. 2005년 4월 AUD플랫폼의 생산(판매)이 개시되었다."
+  },
+  {
+   "year": "2010",
+   "en": "SCM product M4PLAN production and sales start recorded in May 2010.",
+   "ko": "2010년 5월 SCM 제품 M4PLAN의 생산(판매)이 개시되었다."
+  },
+  {
+   "year": "2017",
+   "en": "Established a Japanese branch to enter the Japanese market.",
+   "ko": "일본 시장 진출을 위해 일본지사를 설립했다."
+  },
+  {
+   "year": "2023",
+   "en": "Completed development of G-MATRIX, a generative AI database analysis solution, in July 2023.",
+   "ko": "2023년 7월 생성형 AI 기반 DB 데이터 분석 솔루션 G-MATRIX의 개발을 완료했다."
+  },
+  {
+   "year": "2024",
+   "en": "Signed the first generative AI data analysis supply contract in Korea with G-MATRIX in May 2024, and commercialized G-MATRIX.",
+   "ko": "2024년 5월 생성형 AI 기반 데이터 분석 솔루션으로 국내 최초 G-MATRIX 공급계약을 체결했다."
+  },
+  {
+   "year": "2025",
+   "en": "Launched TRINITY, an ontology-based agentic AI platform, in September 2025.",
+   "ko": "2025년 9월 온톨로지 기반 에이전틱 AI 플랫폼 TRINITY를 출시했다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320001308",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

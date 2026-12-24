@@ -1,0 +1,62 @@
+{
+ "tagline": {
+  "en": "Maker of leisure and functional camping tents, sold under customer brands through ODM and OEM",
+  "ko": "customer brand 제품을 ODM과 OEM 방식으로 생산하는 레저 및 기능성 텐트 제조사이다"
+ },
+ "overview": {
+  "en": [
+   "ES CUBE manufactures leisure and functional tents through its tent segment, which is the only segment disclosed in the source. The company does not sell under its own brand in the source. It develops products with brand customers and supplies them either under the customer's brand name (ODM) or as models built to the customer's specification (OEM).",
+   "Revenue comes from supplying finished tents and from supplying raw materials. For finished-goods exports, the company receives orders from brand customers and has production carried out by its Chinese and Vietnamese subsidiaries through an intermediary trade model. It also buys raw materials such as fabric and poles in Korea and abroad and supplies them to the overseas subsidiaries. The source says payment terms for intermediary trade are T/T.",
+   "The company runs R&D functions at its Chinese subsidiary and set up an R&D office at its Vietnamese subsidiary in 2022. The source describes ES CUBE as a leader in the high-end tent market, based on its own development capability and product quality. The source gives no market share or ranking to support this statement."
+  ],
+  "ko": [
+   "ES큐브는 텐트사업부문에서 레저 및 기능성 텐트를 제조한다. 원문에 공시된 사업부문은 텐트사업부문 하나뿐이다. 원문에서 자체 브랜드 판매는 확인되지 않는다. ES큐브는 판매사와 함께 제품을 개발한 뒤, 고객 브랜드명으로 납품하는 ODM 방식과 주문자 요청에 따른 모델을 생산하는 OEM 방식으로 공급한다.",
+   "매출은 완제품 공급과 원자재 공급에서 발생한다. 완제품 수출은 판매사로부터 주문을 받아 중국과 베트남 종속법인에 생산을 의뢰하는 중계무역 방식으로 진행된다. 판매조건은 중계무역의 경우 T/T 조건이다. ES큐브는 원단과 POLE 등 원자재를 국내외에서 구매해 해외 종속법인에 제공하기도 한다.",
+   "ES큐브는 중국 자회사에 연구개발 조직을 두고 있으며, 2022년에 베트남 법인에도 연구개발실을 신설했다. 원문은 ES큐브를 자체 개발능력과 품질을 바탕으로 하이엔드 텐트 시장을 선도하는 기업으로 설명한다. 다만 원문에는 이를 뒷받침하는 시장점유율이나 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Dome, cabin, living shell and bell tents for family, auto camping and glamping use, supplied under brands such as SNOW PEAK, OGAWA and COLEMAN",
+   "ko": "가족 단위 캠핑, 오토캠핑, 글램핑에 쓰이는 돔, 캐빈, 거실형, 벨 텐트이며 SNOW PEAK, OGAWA, COLEMAN 등 브랜드로 공급된다"
+  },
+  {
+   "en": "Shelters such as dome, hub, circus and tarp shelters, which provide cooking and resting space beside a tent or shade in summer",
+   "ko": "돔, 허브, 서커스, 타프쉘 등 쉘터이며 텐트 옆에서 조리와 휴식 공간 또는 여름철 그늘막으로 쓰인다"
+  },
+  {
+   "en": "Tarps such as hexa, rectangular, wing and sil tarps, used for shelter from sun and rain, with sil tarps for hiking and backpacking",
+   "ko": "헥사, 렉타, 윙, 실 타프 등이며 햇빛과 비를 피하는 용도로 쓰이고 실 타프는 등산과 백패킹용이다"
+  },
+  {
+   "en": "Lightweight backpacking and ultralight tents and shelters, supplied to customers such as GOSSAMER GEAR and MEC",
+   "ko": "백패킹용 초경량 텐트와 쉘터이며 GOSSAMER GEAR, MEC 등에 공급된다"
+  }
+ ],
+ "customers": {
+  "en": "The source names SNOW PEAK, OGAWA, HELINOX, MEC, KOLON, NEWTEC JAPAN and COLEMAN as main customers. Products are sold through the customers in Japan, Taiwan, Korea, North America, the UK, Thailand and China. The source gives no revenue share for individual customers.",
+  "ko": "원문은 SNOW PEAK, OGAWA, HELINOX, MEC, KOLON, NEWTEC JAPAN, COLEMAN을 주요 매출처로 기재한다. 제품은 일본, 대만, 한국, 북미, 영국, 태국, 중국에서 판매된다. 원문에는 개별 고객의 매출 비중이 기재되어 있지 않다."
+ },
+ "competition": {
+  "en": "The source states that ES CUBE is in a leading position in the high-end tent market, based on its own development capability and quality. No market share, rank or named competitors are given in the source.",
+  "ko": "원문은 ES큐브가 자체 개발능력과 품질을 바탕으로 하이엔드 텐트 시장을 선도하는 위치에 있다고 밝힌다. 원문에는 시장점유율, 순위, 경쟁사가 기재되어 있지 않다."
+ },
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "Set up an R&D office at its Vietnamese subsidiary, in addition to the R&D organisation at its Chinese subsidiary",
+   "ko": "중국 자회사의 연구개발 조직에 더해 베트남 법인에 연구개발실을 신설했다"
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001702",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

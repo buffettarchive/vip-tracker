@@ -1,0 +1,129 @@
+{
+ "tagline": {
+  "en": "Port and logistics IT software, mainly terminal operating systems and stowage planning",
+  "ko": "항만 물류 IT 솔루션, 터미널 운영과 적재계획 시스템 중심"
+ },
+ "overview": {
+  "en": [
+   "TOTAL SOFT BANK develops and supplies IT systems for port and logistics operations. Its main product line includes the container terminal operating system CATOS, the stowage planning systems CASP and Cloud CASP, the shipboard loading computer TSB Supercargo, the web-based port community system PLUS, and the multi-purpose terminal system MOST. It also sells e-learning products, including crane operator training simulators and a welding simulator.",
+   "In FY2025 (37th fiscal year, 1 Jan to 31 Dec 2025), revenue was KRW 27,495,025,159. Service revenue was KRW 27,462,603,383 and goods sales were KRW 32,421,776. Operating profit was KRW 9.3bn and net income was KRW 8.5bn. CATOS alone accounted for 73.7% of FY2025 revenue.",
+   "Most revenue came from overseas customers. Export sales were KRW 25,149,042,736 and domestic sales were KRW 2,345,982,423. The head office sales team leads sales, supported by local subsidiaries, regional service centers in Japan, Malaysia, China, Spain, Taiwan, Thailand and Vietnam, and regional agencies in Egypt, France, Hong Kong, Taiwan, Spain and Japan. The source does not state the company's market share or rank."
+  ],
+  "ko": [
+   "토탈소프트는 항만과 물류 운영을 위한 IT 시스템을 개발해 공급하는 기업이다. 주력 제품은 컨테이너 터미널 운영 시스템인 CATOS, 적재계획 시스템인 CASP와 Cloud CASP, 본선 탑재용 적재 컴퓨터인 TSB Supercargo, 웹 기반 항만 커뮤니티 시스템인 PLUS, 다목적 터미널 운영 시스템인 MOST이다. 이 외에 크레인 기사 훈련용 시뮬레이션과 용접 시뮬레이터 등 E-learning 제품도 판매한다.",
+   "제37기(2025.1.1~2025.12.31) 매출액은 27,495,025,159원이며, 이 중 용역매출은 27,462,603,383원, 상품매출은 32,421,776원이다. 영업이익은 93억원, 당기순이익은 85억원이다. CATOS는 FY2025 매출의 73.7%를 차지했다.",
+   "매출은 해외 고객 비중이 크다. 수출 매출은 25,149,042,736원, 내수 매출은 2,345,982,423원이다. 본사 영업팀이 영업을 주관하며, 일본, 말레이시아, 중국, 스페인, 대만, 태국, 베트남에는 지역 서비스센터를, 이집트, 프랑스, 홍콩, 대만, 스페인, 일본에는 지역 Agency를 두고 있다. 보고서에는 시장 점유율이나 순위가 제시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue by product (% of total)",
+   "ko": "2025년 제품별 매출 비중(전체 대비 %)"
+  },
+  "items": [
+   {
+    "en": "CATOS (container terminal operating system)",
+    "ko": "CATOS (컨테이너 터미널 운영 시스템)",
+    "pct": 73.7
+   },
+   {
+    "en": "CASP (stowage planning)",
+    "ko": "CASP (적재계획 시스템)",
+    "pct": 13.0
+   },
+   {
+    "en": "Cloud CASP",
+    "ko": "Cloud CASP",
+    "pct": 4.2
+   },
+   {
+    "en": "TSB Supercargo (shipboard loading computer)",
+    "ko": "TSB Supercargo (본선 탑재용 적재 컴퓨터)",
+    "pct": 3.7
+   },
+   {
+    "en": "E-learning",
+    "ko": "E-learning",
+    "pct": 2.4
+   },
+   {
+    "en": "MOST (multi-purpose terminal system)",
+    "ko": "MOST (다목적 터미널 시스템)",
+    "pct": 1.3
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 1.2
+   },
+   {
+    "en": "PLUS (port community system)",
+    "ko": "PLUS (항만 커뮤니티 시스템)",
+    "pct": 0.4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "CATOS: automates container terminal planning, operation and management, including ship and yard planning and the C3IT monitoring and control system.",
+   "ko": "CATOS: 컨테이너 터미널의 계획, 운영, 관리를 자동화하며, 선박 및 장치장 계획과 지능형 관제 시스템 C3IT를 포함한다."
+  },
+  {
+   "en": "MOST: operating system for multi-purpose terminals handling liquid, dry and non-standard cargo, used for vessel pre-planning, berth and space booking, and invoicing. The source says small and mid-sized conventional terminals use it.",
+   "ko": "MOST: 액체, 건화물, 탈규격 화물을 취급하는 다목적 터미널의 운영 시스템으로, 선박 사전 운영, 자원 배치, 적재공간 예약, 청구서 작성 등을 지원한다. 보고서는 중소형 재래식 터미널이 사용한다고 설명한다."
+  },
+  {
+   "en": "PLUS: web-based port management information system that gives shipowners, agents, vessels, service providers and government departments real-time access to vessel operation information.",
+   "ko": "PLUS: 웹 기반 항만 관리 정보 시스템으로, 선주, 대행사, 선박, 서비스업체, 정부 부서가 선박 운영 정보에 실시간으로 접속하도록 한다."
+  },
+  {
+   "en": "CASP: stowage planning software that prepares container loading and unloading plans, considering vessel operating stability.",
+   "ko": "CASP: 선박의 컨테이너 적하 계획을 작성하는 소프트웨어로, 선박 운항 안정성 요소를 고려한다."
+  },
+  {
+   "en": "Cloud CASP: web-based stowage planning system that multiple users, including terminals, shipping lines and port authorities, can access and share data through.",
+   "ko": "Cloud CASP: 웹 기반 적하 계획 시스템으로, 터미널, 선사, 항만청 등 다수의 사용자가 접근해 데이터를 공유한다."
+  },
+  {
+   "en": "TSB Supercargo: shipboard loading computer that automatically calculates stability and longitudinal strength and suggests an optimized operating condition.",
+   "ko": "TSB Supercargo: 본선 탑재용 적재 컴퓨터로, 복원성과 종강도를 자동 계산하고 최적화된 운항 상태를 제시한다."
+  },
+  {
+   "en": "E-learning: simulation systems for crane equipment operator training and a welding simulator, designed to train beginners in a virtual environment.",
+   "ko": "E-learning: 크레인 장비 기사 훈련용 시뮬레이션 시스템과 용접 시뮬레이터로, 초보자 교육을 위해 가상 환경을 구현한다."
+  }
+ ],
+ "customers": {
+  "en": "The source names users of PLUS as shipowners, agents, vessels, service providers and government departments, and users of Cloud CASP as terminals, shipping lines and port authorities. It gives no customer-level revenue breakdown or concentration data. Export sales account for most of FY2025 revenue.",
+  "ko": "보고서는 PLUS 이용자로 선주, 대행사, 선박, 서비스업체, 정부 부서를, Cloud CASP 이용자로 터미널, 선사, 항만청을 언급했다. 고객별 매출 비중이나 집중도는 제시되지 않았다. 수출 매출이 FY2025 매출의 대부분을 차지했다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [
+  {
+   "en": "The report states that the company is strengthening its technology competitiveness through continued R&D and investment in AI, machine learning, big data analytics, cloud computing, digitalization and edge computing.",
+   "ko": "보고서는 AI, 머신러닝, 빅데이터 분석, 클라우드 컴퓨팅, 디지털화, 엣지 컴퓨팅에 대한 연구개발과 투자를 지속해 기술 경쟁력을 강화하고 있다고 밝혔다."
+  },
+  {
+   "en": "The report shows a total order amount of KRW 58,582,533,681, a delivered amount of KRW 27,495,025,159 and an order backlog of KRW 31,087,508,522.",
+   "ko": "보고서에 따르면 수주총액은 58,582,533,681원, 기납품액은 27,495,025,159원, 수주잔고는 31,087,508,522원이다."
+  },
+  {
+   "en": "CATOS accounts for an order backlog of KRW 20,456,375,609 in the report.",
+   "ko": "보고서에서 CATOS의 수주잔고는 20,456,375,609원이다."
+  },
+  {
+   "en": "Maintenance orders show a total order amount of KRW 16,983,041,942 and a remaining backlog of KRW 5,843,147,093.",
+   "ko": "유지보수 수주총액은 16,983,041,942원, 수주잔고는 5,843,147,093원이다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001011",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

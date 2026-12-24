@@ -1,0 +1,140 @@
+{
+ "tagline": {
+  "en": "Remote control and remote support software for businesses, mostly sold as cloud subscriptions",
+  "ko": "기업용 원격제어 및 원격지원 소프트웨어 공급, 매출의 70% 이상이 클라우드 기반이다"
+ },
+ "overview": {
+  "en": [
+   "The company supplies remote software that lets a user connect to a PC, mobile device or IT system in another location to fix problems (remote support) or to work on that device as if on site (remote control). The source says the company was founded in 2001 and has focused on this software since then, adding products such as video conferencing.",
+   "Revenue comes from three sales models. Cloud (SaaS) subscriptions are charged per user ID or device slot for the period of use, mainly to small and mid-sized companies and individuals, and the source describes this as a steady annual revenue stream. The Solution model builds or customises a remote system for a single company, mainly large corporations, with a large amount of revenue at contract signing and recurring maintenance fees. The License model, used mainly for the Mobizen mobile screen recording editor, pays a fee per unit of phones that have the software installed. The source states that cloud-based sales exceed 70% of revenue and that exports to Japan contribute more than 60% of revenue.",
+   "The source states that the company has around 15,000 corporate customers and deals with major mobile device makers and telecom carriers. It compares the cloud share favourably with Oracle, where the cloud share of revenue was below 30% in FY 2023 1Q, and describes the company's cloud share as unusually high for a software company. Financials cited in the source: revenue KRW 52.5bn and operating profit KRW 17.5bn in 2021, with 2021 net income of KRW 24.5bn including non-operating gains."
+  ],
+  "ko": [
+   "원격지에 있는 PC, 모바일 기기 또는 IT 시스템에 접속하여 문제를 해결하는 원격지원과, 원격지의 기기를 사무실에 있는 것처럼 조작하는 원격제어 소프트웨어를 공급하는 회사이다. 보고서에 따르면 2001년 창사 이후 원격 소프트웨어 연구개발에 집중해 왔으며 화상회의 등 제품을 추가해 왔다.",
+   "매출은 세 가지 판매 방식에서 발생한다. 클라우드(SaaS) 방식은 사용 기간에 따라 ID 또는 단말기 기준으로 과금하는 임대형 구독으로, 주로 중소기업과 개인을 고객으로 하며 매년 꾸준한 수익이 발생하는 방식이라고 설명했다. Solution 방식은 대기업을 대상으로 원격 시스템을 구축하거나 개발하는 방식으로, 계약 시점에 큰 규모의 실적이 발생하고 이후 유지보수 수익이 매년 이어진다. License 방식은 주로 모바일 화면 녹화 편집기 Mobizen에 적용되며, 해당 소프트웨어가 탑재된 휴대폰 판매 수량에 따라 수익을 지급받는다. 보고서는 클라우드 기반 판매가 매출의 70% 이상이며 일본으로의 수출이 매출의 60% 이상을 기여한다고 밝혔다.",
+   "보고서에 따르면 고객사는 15,000여 곳이며 세계 유수의 모바일 제조사 및 통신사와 거래한다. 보고서는 2023년 1분기(2022년 8월 결산) 기준 매출에서 클라우드가 차지하는 비중이 30% 이하인 Oracle과 비교하며, 알서포트의 클라우드 비중이 보기 드물게 높다고 평가했다. 보고서에 제시된 재무 실적은 2021년 매출 525억원, 영업이익 175억원, 당기순이익 245억원이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H22 revenue by business unit",
+   "ko": "2022년 상반기 사업부별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Remote control (RemoteView)",
+    "ko": "원격제어 (RemoteView)",
+    "pct": 52
+   },
+   {
+    "en": "Remote support (RemoteCall)",
+    "ko": "원격지원 (RemoteCall)",
+    "pct": 39
+   },
+   {
+    "en": "Other products",
+    "ko": "기타 제품",
+    "pct": 9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "RemoteView: remote control of PCs and mobile devices, used for remote work, home work and device management, without installing a separate program on the user side",
+   "ko": "RemoteView: PC 및 모바일 기기를 원격으로 제어하는 제품으로, 재택근무나 기기 관리에 사용되며 사용자 측에 별도 프로그램을 설치하지 않아도 된다"
+  },
+  {
+   "en": "RemoteCall: remote support that lets a support agent view a user's screen and fix PC or IT system problems without a site visit, supporting Windows, macOS, Android and iOS",
+   "ko": "RemoteCall: 담당자가 현장을 방문하지 않고 사용자 화면을 직접 보면서 PC 또는 IT 시스템 문제를 해결하는 원격지원 솔루션으로, Windows, macOS, Android, iOS를 지원한다"
+  },
+  {
+   "en": "Other products: RemoteMeeting (browser-based video conferencing), Mobizen (mobile screen recording and editing), ColaBox (multipurpose meeting booth) and video recording programs",
+   "ko": "기타 제품: RemoteMeeting(웹브라우저 기반 화상회의), Mobizen(모바일 화면 녹화 및 편집), ColaBox(다목적 회의 부스) 및 영상 녹화 프로그램 제품군"
+  }
+ ],
+ "customers": {
+  "en": "The source states about 15,000 corporate customers, including major mobile device makers and telecom carriers. Named customers and partners include NTT DoCoMo, KT, AT&T, Huawei and Hutchison Whampoa Limited. Cloud (SaaS) subscriptions are mainly sold to small and mid-sized companies and individuals, while the Solution model targets large corporations and the License model applies to Mobizen.",
+  "ko": "보고서에 따르면 고객사는 15,000여 곳이며 세계 유수의 모바일 제조사 및 통신사와 거래한다. 언급된 고객 및 협력사는 NTT DoCoMo, KT, AT&T, Huawei, Hutchison Whampoa Limited이다. 클라우드(SaaS) 판매는 주로 중소기업과 개인을 대상으로 하고, Solution 방식은 대기업을 대상으로 하며, License 방식은 Mobizen에 적용된다."
+ },
+ "competition": {
+  "en": "The source shows a global remote software market share chart that includes the company, but the text does not clearly assign each percentage to a specific vendor, so no company-specific share is given here. Vendors named in the chart are TeamViewer, SolarWinds, Cisco Systems, GoTo, Citrix Systems and BeyondTrust. The source adds that Zoom and Webex are alternatives for video meetings, though they require an app to be installed in advance. The source also cites a forecast that the global remote software market will grow at a CAGR of 18.0% from 2018 to 2027 (market research estimate).",
+  "ko": "보고서의 글로벌 원격 소프트웨어 시장 점유율 차트에는 알서포트가 포함되어 있으나, 본문에서 각 비율이 어느 업체에 해당하는지 명확히 밝히지 않아 여기서는 회사별 점유율을 제시하지 않는다. 차트에 표시된 업체는 TeamViewer, SolarWinds, Cisco Systems, GoTo, Citrix Systems, BeyondTrust이다. 보고서는 화상회의 분야의 대안으로 Zoom과 Webex를 언급하며, 이들은 사전에 앱 설치가 필요하다고 설명했다. 또한 보고서는 시장조사기관 자료를 인용해 글로벌 원격 소프트웨어 시장이 2018년부터 2027년까지 연평균 18.0% 성장할 것으로 전망된다고 밝혔다."
+ },
+ "milestones": [
+  {
+   "year": "2001",
+   "en": "Company founded and began focusing on remote control and support software",
+   "ko": "법인 설립, 원격제어 및 지원 소프트웨어 연구개발 집중"
+  },
+  {
+   "year": "2007",
+   "en": "RemoteCall delivered to the US Department of Defense",
+   "ko": "RemoteCall 미 국방부 납품"
+  },
+  {
+   "year": "2012",
+   "en": "Received USD 14 million investment from NTT DoCoMo, after RemoteCall mobile pack was provided to DoCoMo customers",
+   "ko": "NTT DoCoMo로부터 USD 14 million 투자 유치, 이전에 리모트콜 모바일팩을 DoCoMo 고객사에 제공"
+  },
+  {
+   "year": "2016",
+   "en": "RemoteCall with Face ranked first in non-face-to-face video authentication for the financial sector",
+   "ko": "RemoteCall + Face 금융권 비대면 영상인증 1위"
+  },
+  {
+   "year": "2020",
+   "en": "Launched Colabox, an installed video conferencing booth",
+   "ko": "설치형 화상회의 부스 Colabox 출시"
+  },
+  {
+   "year": "2022",
+   "en": "Selected as a KOSDAQ Rising Star company; started developing a metaverse virtual office product",
+   "ko": "코스닥 라이징스타 선정, 메타버스 가상 오피스 제품 개발 착수"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source expects earnings growth to continue as demand for remote work solutions keeps rising, provided the yen stabilises.",
+   "ko": "보고서는 원격 업무 수요 증가가 이어지므로 엔화 환율이 안정화되면 실적 성장세가 이어질 것으로 전망했다."
+  },
+  {
+   "en": "The source forecasts 2022 revenue of KRW 54.5bn (+3.8% YoY) and operating profit of KRW 14.7bn (-15.9% YoY).",
+   "ko": "보고서는 2022년 매출 545억원(전년 대비 +3.8%), 영업이익 147억원(전년 대비 -15.9%)을 예상했다."
+  },
+  {
+   "en": "The source forecasts 2023 revenue of KRW 59.9bn and operating profit of KRW 18.3bn, assuming the yen weakness eases.",
+   "ko": "보고서는 엔화 약세 이슈가 완화된다는 가정하에 2023년 매출 599억원, 영업이익 183억원을 전망했다."
+  },
+  {
+   "en": "The source says the stock fell after early 2022 despite a 2020 rally on the non-face-to-face boom, and that the weak yen weighed on the share price.",
+   "ko": "보고서는 2020년 비대면 수혜로 주목받았던 주가가 2022년 연초 이후 부진했으며, 엔화 약세가 주가에 부정적 영향을 끼쳤다고 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Japan accounts for over 60% of revenue, so a weaker yen is a negative for earnings and the share price, according to the source.",
+   "ko": "보고서에 따르면 일본 수출이 매출의 60% 이상을 차지해 엔화 약세가 실적과 주가에 부정적으로 작용한다."
+  },
+  {
+   "en": "The source states that the short-term earnings variable is the yen, and that the growth outlook depends on exchange rates stabilising.",
+   "ko": "보고서는 단기적으로 실적의 변수가 엔화 약세이며, 환율이 안정화되어야 실적 성장세가 이어질 수 있다고 밝혔다."
+  },
+  {
+   "en": "Enterprise adoption depends on demanding requirements such as stability, security and ease of use, which the source describes as numerous and difficult to meet.",
+   "ko": "보고서는 기업의 원격지원 도입 요건으로 안정성, 편의성, 보안 등 까다로운 조건이 많다고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder and CEO Seo Hyung-su held 13,821,953 shares, about 26%, and 34.4% including related parties, according to the source. The cover lists the major shareholders as Seo Hyung-su and two others at 41.50%, and Park Hae-seon at 9.44%. The second-largest shareholder is NTT DoCoMo Inc. with 8,220,352 shares, or 15.4%. The source notes that NTT DoCoMo invested USD 14 million in 2012.",
+  "ko": "보고서에 따르면 최대주주이자 대표이사인 서형수가 13,821,953주, 약 26%를 보유하고 있으며 특수관계인 포함 시 34.4%이다. 표지에는 주요주주로 서형수 외 2인이 41.50%, 박해선이 9.44%로 표시되어 있다. 2대 주주는 NTT DoCoMo Inc.로 8,220,352주, 15.4%를 보유하고 있으며, 2012년 USD 14 million을 투자했다고 보고서는 밝혔다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "60311",
+  "date": "2022-09-29",
+  "title": "기업의 비용 절감에 안성맞춤인 원격지원과 원격제어",
+  "page": "https://m.stock.naver.com/research/company/60311"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

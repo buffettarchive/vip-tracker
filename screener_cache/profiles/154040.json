@@ -1,0 +1,70 @@
+{
+ "tagline": {
+  "en": "Maker of electromagnetic shielding materials, mainly conductive tape and conductive cushions for electronics",
+  "ko": "전자제품용 전도성테이프와 전도성쿠션 등 전자파차단소재를 제조하고 판매하는 회사이다"
+ },
+ "overview": {
+  "en": [
+   "Dasan Solueta operates a single business segment, electromagnetic shielding materials, which covers the manufacture and sale of products made from shielding materials used in electronic products. Its main products are conductive tape, conductive cushions and electromagnetic absorbers.",
+   "Conductive tape blocks electromagnetic interference through shielding. Conductive cushion combines interference shielding with shock absorption and is used to protect smart devices from external impacts. Revenue in FY2025 was KRW 31.40bn, with conductive cushion at 51.96%, conductive tape at 37.66% and other items, including rental income, at 10.39%. Products are sold through domestic and overseas electronic parts makers, and export sales accounted for KRW 24.25bn of FY2025 revenue against KRW 7.15bn in domestic sales.",
+   "Orders are placed individually based on the production plans of final customers, so the company does not disclose order backlog. Total revenue was KRW 31.31bn in FY2023, KRW 35.44bn in FY2024 and KRW 31.40bn in FY2025."
+  ],
+  "ko": [
+   "다산솔루에타는 전자제품에 쓰이는 전자파 차단 소재를 주원료로 한 제품을 제조하고 판매하는 전자파차단소재 단일 부문으로 사업을 운영한다. 주요 제품은 전도성테이프, 전도성쿠션, 전파흡수체 등이다.",
+   "전도성테이프는 전자파 간섭을 차단하는 제품이다. 전도성쿠션은 전자파 간섭 차단과 충격 완화 기능을 함께 갖춘 제품으로 스마트기기를 외부 충격으로부터 보호하는 데 쓰인다. 2025년 매출액은 314억 easy 정도가 아니라 314억 successful 대신 정확히 313억 9,940만 4천원이며 비중은 전도성쿠션 51.96%, 전도성테이프 37.66%, 임대수익 등을 포함한 기타 10.39%이다. 제품은 국내외 전자 부품업체를 통해 판매되며 2025년 수출 매출은 242억 4,545만원, 내수 매출은 71억 5,395만원이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Conductive cushion",
+    "ko": "전도성쿠션",
+    "pct": 51.96
+   },
+   {
+    "en": "Conductive tape",
+    "ko": "전도성테이프",
+    "pct": 37.66
+   },
+   {
+    "en": "Other, including rental income",
+    "ko": "기타 (임대수익 포함)",
+    "pct": 10.39
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Conductive tape: blocks electromagnetic interference through shielding, available in general and composite types",
+   "ko": "전도성테이프: 전자파 간섭을 단순 차단하는 제품으로 일반형과 복합형 제품이 있다"
+  },
+  {
+   "en": "Conductive cushion: combines electromagnetic interference shielding with shock absorption to protect smart devices from external impacts",
+   "ko": "전도성쿠션: 전자파 간섭 차단과 충격 완화 기능을 함께 갖추고 스마트기기를 외부 충격으로부터 보호하는 제품이다"
+  },
+  {
+   "en": "Electromagnetic absorber: named in the source as a main product, without further description in the source text",
+   "ko": "전파흡수체: 주요 생산 제품으로 언급되었으나 원문에 별도 설명은 없다"
+  }
+ ],
+ "customers": {
+  "en": "The source names existing customers Samsung, Apple and LG. Sales are made through domestic electronic parts makers and, for exports, through domestic electronic parts makers and overseas electronic parts makers. The sales strategy aims to expand business with existing customers and to diversify customers by winning new ones, including Chinese local companies and makers of other electronic devices and industrial products. Domestic payment terms are prepayment, cash payment in the current month, or cash and notes within 30 to 60 days of the invoice date. Export payment is cash within 30 to 90 days after shipment.",
+  "ko": "원문에 명시된 기존 거래처는 삼성, 애플, LG이다. 국내에서는 국내 전자 부품업체를 통해 거래하고, 수출은 국내 전자 부품업체를 통한 수출거래와 해외 전자 부품업체와의 거래로 이루어진다. 판매전략은 기존 거래처의 사업영역 확대와 중국 로컬 업체, 타 전자기기 및 산업 업체 등 신규 거래처 확보를 통한 매출처 다변화이다. 내수는 선 입금, 당월 현금 결제 또는 계산서 발행일로부터 30일에서 60일 이내 현금 및 어음 결제 조건이며, 수출은 선적일로부터 30일에서 90일 후 현금 결제 조건이다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260324000018",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,119 @@
+{
+ "tagline": {
+  "en": "Designs, makes and sells enterprise, consumer and BGA SSDs, with enterprise data center SSDs as the core",
+  "ko": "데이터센터용 기업용 SSD를 중심으로 소비자용 및 BGA SSD를 설계, 제조, 판매하는 SSD 전문기업이다"
+ },
+ "overview": {
+  "en": [
+   "Mdevice is an SSD specialist that handles the full chain itself, from design, manufacturing, assembly and testing to sales and distribution. Its products are enterprise SSDs for data centers and servers, consumer SSDs for desktops and laptops, and BGA SSDs, which place NAND, DRAM and a controller in a single package without a PCB substrate for embedded uses such as robotics, medical equipment and automotive systems.",
+   "Revenue is concentrated in enterprise SSDs. In FY2025, total revenue was KRW 96.49bn, of which enterprise SSDs accounted for 96.23% (KRW 92.85bn) and consumer SSDs for 0.13%. Other revenue, which the source describes as temporary semiconductor parts sales, accounted for 3.64%. Sales are made directly, and exports were KRW 96.385bn of FY2025 revenue, with domestic sales of KRW 0.106bn. The FY2024 total was KRW 48.31bn.",
+   "The company says the consumer SSD business accounts for about 15% of the total SSD market and is maintained to meet high-capacity demand and to keep its share lead over competitors. The company also reports that it has built an ICT strategy division for servers, storage, network switches, NAS and security solutions. The subsidiary Nefer Co., Ltd., founded in June 2025, makes drone flight controllers and semiconductor OS testers."
+  ],
+  "ko": [
+   "엠디바이스는 SSD 설계, 제조, 조립과 검사, 판매와 유통까지 전 과정을 직접 수행하는 SSD 전문기업이다. 주력 제품은 데이터센터와 서버에 쓰이는 기업용 SSD, 데스크톱과 노트북에 쓰이는 소비자용 SSD, 그리고 PCB 기판 없이 낸드, 디램, 컨트롤러를 하나의 패키지에 담은 BGA SSD이다. BGA SSD는 로봇, 의료, 자동차 등 임베디드 응용처에 적용된다고 설명하고 있다.",
+   "수익은 기업용 SSD에 집중되어 있다. 2025년 전체 매출은 964.91억원이며, 이 중 기업용 SSD가 96.23%(928.50억원), 소비자용 SSD가 0.13%를 차지했다. 반도체 부품 매출로 일시적이라고 설명한 기타 매출은 3.64%였다. 판매는 모두 직접판매이며, 2025년 수출액은 963.85억원, 내수는 1.06억원이었다. 2024년 전체 매출은 483.05억원이었다.",
+   "회사는 소비자용 시장이 전체 SSD 시장의 약 15% 비중이라고 밝히며, 고용량 제품 수요를 충족하고 경쟁사와의 점유율 차이를 유지하기 위해 소비자용 사업을 영위한다고 설명했다. 또한 서버, 스토리지, 네트워크 스위치, NAS, 보안 솔루션을 담당하는 ICT전략사업본부를 신설했다고 밝혔다. 자회사 네패르는 2025년 6월 설립되었으며 드론 비행제어장치와 반도체 OS 테스터를 공급한다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Enterprise SSD (KRW 92.85bn)",
+    "ko": "기업용 SSD (928.50억원)",
+    "pct": 96.23
+   },
+   {
+    "en": "Consumer SSD",
+    "ko": "소비자용 SSD",
+    "pct": 0.13
+   },
+   {
+    "en": "Other, temporary semiconductor parts sales (KRW 3.51bn)",
+    "ko": "기타, 반도체 부품 일시 매출 (35.12억원)",
+    "pct": 3.64
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Enterprise SSD: data center and server storage for hyperscale datacenters and cloud, with requirements for read/write speed, reliability and data security. Source says the company launched Gen5x4 U.2, E1.S and E3.S models.",
+   "ko": "기업용 SSD: 초대형 데이터센터, 클라우드, 기업 서버에 쓰이는 저장장치로 읽기 쓰기 속도, 신뢰성, 데이터 보안이 요구된다. 회사는 Gen5x4 U.2, E1.S, E3.S 제품을 출시했다고 밝혔다."
+  },
+  {
+   "en": "Consumer SSD: Dram-less models for price competitiveness and DRAM-equipped high-performance models for desktops and laptops. The company launched a PCIe Gen5 model.",
+   "ko": "소비자용 SSD: 가격경쟁력을 갖춘 디램리스 제품과 디램을 탑재한 고성능 제품으로 데스크톱과 노트북에 쓰인다. PCIe Gen5 제품을 출시했다고 밝혔다."
+  },
+  {
+   "en": "BGA SSD: ultra-small SSD with NAND, DRAM and controller in one package, for robotics, medical, automotive and other embedded systems. Uses an EMI shield structure and features such as E2E data-path protection, ECC, TCG OPAL 2.0 and AES 256. The company has developed a PCIe Gen4 model.",
+   "ko": "BGA SSD: 낸드, 디램, 컨트롤러를 하나의 패키지에 담은 초소형 SSD로 로봇, 의료, 자동차 등 임베디드 시스템에 쓰인다. 전자파 차폐 구조와 E2E 데이터 경로 보호, ECC, TCG OPAL 2.0, AES 256 기능을 갖췄다. PCIe Gen4 기반 제품을 개발했다고 밝혔다."
+  },
+  {
+   "en": "ICT infrastructure solutions (planned, under the ICT strategy division): servers, NVMe-based storage, network switches, NAS and security solutions offered as an integrated infrastructure package.",
+   "ko": "ICT 인프라 솔루션 (추진 중, ICT전략사업본부 담당): 서버, NVMe 기반 스토리지, 네트워크 스위치, NAS, 보안 솔루션을 통합 인프라 솔루션으로 제공할 계획이다."
+  },
+  {
+   "en": "Drone flight controller (subsidiary Nefer): the core control module for drones and unmanned vehicles, built on the NXP RT1170 microcontroller, covering hardware design, flight control firmware and tuning.",
+   "ko": "드론 비행제어장치 (자회사 네패르): 드론과 무인이동체에 탑재되는 핵심 제어 모듈로 NXP RT1170 마이크로컨트롤러 기반이며 하드웨어 설계, 비행 제어 펌웨어, 기체별 튜닝을 수행한다."
+  },
+  {
+   "en": "Semiconductor OS tester (subsidiary Nefer): test equipment for electrical characteristics, open/short inspection and functional testing of memory and non-memory packages at the back-end stage.",
+   "ko": "반도체 OS 테스터 (자회사 네패르): 메모리와 비메모리 반도체 패키지의 전기적 특성, 개방 단락 검사, 기능 시험을 수행하는 후공정 테스트 장비이다."
+  }
+ ],
+ "customers": {
+  "en": "In FY2025, China H사 accounted for 93.19% of revenue (KRW 89.93bn), with China C사 at 3.47%. The source says H사 revenue is generated through partner companies, so sales are recorded under H사. The share for China H사 was 85.07% in FY2024 and 46.21% in FY2023. All product lines are sold directly.",
+  "ko": "2025년 매출에서 중국 H사가 93.19%(899.26억원), 중국 C사가 3.47%를 차지했다. 회사는 H사 매출이 파트너사를 통해 발생하는 구조라서 H사를 최종 매출처로 분류했다고 설명했다. 중국 H사 비중은 2024년 85.07%, 2023년 46.21%였다. 모든 제품군은 직접판매로 이루어진다."
+ },
+ "competition": {
+  "en": "The source does not give a market share or rank for the company. It says only a few technology companies worldwide hold enterprise SSD development and mass production capability, and names a Korean S company and a US M company as examples. The company says it is the fourth in the world to develop a BGA SSD in-house. It also states that it leads the SSD market, which is the company's own view.",
+  "ko": "원문에는 회사의 시장점유율이나 순위가 나와 있지 않다. 글로벌에서 기업용 SSD의 개발과 양산 기술을 보유한 기업은 소수이며, 국내 S사와 미국 M사 등이 예로 제시되었다. 회사는 BGA SSD를 세계 4번째로 자체 개발했다고 밝혔으며, SSD 시장을 선도한다는 것은 회사의 자체 평가이다."
+ },
+ "milestones": [
+  {
+   "year": "2017",
+   "en": "Started development of SATA III U.2 for data centers, the first step in its enterprise SSD line.",
+   "ko": "데이터센터용 SATA III U.2 제품 개발을 시작했다."
+  },
+  {
+   "year": "2025",
+   "en": "Subsidiary Nefer Co., Ltd. was founded in June 2025 to make drone flight controllers and semiconductor OS testers.",
+   "ko": "자회사 네패르가 2025년 6월 설립되어 드론 비행제어장치와 반도체 OS 테스터 사업을 맡았다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source describes enterprise SSDs as the highest value-added segment among NAND storage products and the company's main target market.",
+   "ko": "원문은 기업용 SSD를 NAND 저장장치 제품 중 가장 고부가가치 영역으로 설명하며 회사의 목표 시장으로 제시했다."
+  },
+  {
+   "en": "The company cites a Gartner forecast that the consumer SSD market will grow at an average annual rate of 36.1% through 2027.",
+   "ko": "회사는 시장조사기관 Gartner가 소비자용 SSD 시장이 2027년까지 연평균 36.1% 성장한다고 전망했다고 인용했다."
+  },
+  {
+   "en": "The company says it is expanding into ICT infrastructure with an integrated solution approach and plans to strengthen its position in that market.",
+   "ko": "회사는 통합 인프라 솔루션을 중심으로 ICT 인프라 사업을 확대하고 시장 경쟁력을 강화할 계획이라고 밝혔다."
+  },
+  {
+   "en": "The company says it aims to show that its BGA SSD outperforms competitors on reliability, cost and overall efficiency.",
+   "ko": "회사는 BGA SSD가 신뢰성, 비용, 전체 효율성 측면에서 경쟁사 제품보다 우위에 있음을 입증해 나갈 예정이라고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source describes merchandise and other sales as temporary semiconductor parts sales, so this revenue may not recur.",
+   "ko": "원문은 상품매출과 기타매출을 반도체 부품 매출로 일시적인 매출이라고 설명했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260313001373",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

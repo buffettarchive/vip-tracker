@@ -1,0 +1,151 @@
+{
+ "tagline": {
+  "en": "VDI, cloud-native PaaS and AI software for corporate and public clients",
+  "ko": "VDI 데스크톱 가상화, 클라우드 네이티브 PaaS, AI 소프트웨어를 기업과 공공 고객에 제공"
+ },
+ "overview": {
+  "en": [
+   "Namu Technology sells desktop virtualization (VDI) for network separation and smart-work environments, along with a cloud-native platform business. It was founded in 2001 as Namu Information and Communication, moved to KONEX in 2016 and transferred to KOSDAQ in 2018. Its customers are about 1,000 companies, mainly large corporations, financial firms and public institutions.",
+   "Revenue on a separate basis for FY2025 was split into product sales 37.38%, services 32.29%, usage fees 28.65% and own-product sales 1.68%. Product sales include Citrix virtualization technology. Services cover build-out projects, maintenance and technical support after installation. The source does not map usage fees to a specific product line. Cloud business is sold as build-out projects, licence supply, and maintenance and operation support.",
+   "On a consolidated basis, FY2025 revenue was KRW 102.3bn (+11.9% YoY) and operating profit was KRW 2.3bn, a turnaround to profit. Subsidiary SK Pack, a maker of automated liquid-filling and packaging equipment for food, pharma and cosmetics, accounted for about 27% of FY2025 consolidated revenue. Cocktail IO, 77.68% owned, provides cloud-native development and cloud infrastructure support. Namu ICT, 50.00% owned, provides network test equipment and server virtualization support to overseas telecom operators.",
+   "The source describes Namu Technology as a small-to-mid software company in virtualization, cloud and AI. It does not state the company's market share or domestic rank. The AI business, built around NAA launched in H2 2025, is treated by the source as a new growth business from 2026."
+  ],
+  "ko": [
+   "나무기술은 망분리와 스마트워크 환경 구축을 위한 VDI 데스크톱 가상화 사업과 클라우드 네이티브 플랫폼 사업을 영위한다. 2001년 나무정보통신으로 설립되었고, 2016년 코넥스에 상장한 뒤 2018년 코스닥으로 이전 상장했다. 고객은 대기업, 금융기업, 공공기관 등 1천여 개 기업이다.",
+   "2025년 별도 기준 매출 비중은 상품 매출 37.38%, 용역 매출 32.29%, 사용료 매출 28.65%, 제품 매출 1.68%이다. 상품 매출에는 미국 시트릭스의 가상화 기술이 포함된다. 용역 매출은 구축 이후 유지보수와 기술지원 서비스에서 발생한다. 사용료 매출이 어떤 제품에서 나오는지는 자료에 명시되지 않았다. 클라우드 사업은 구축형 프로젝트, 라이선스 공급, 유지관리 및 운영지원 서비스 형태로 진행된다.",
+   "2025년 연결 기준이 아닌 연결 매출액은 1,023억 원(KRW 102.3bn, +11.9% YoY), 영업이익은 23억 원(KRW 2.3bn)으로 흑자전환했다. 종속회사 에스케이팩은 식품, 제약, 화장품 분야의 액체충전 포장 자동화 설비를 제조하며, 2025년 전사 연결 매출액의 약 27%를 차지했다. 칵테일아이오는 지분율 77.68%로 클라우드 네이티브 개발과 인프라 지원을 제공한다. 나무ICT는 지분율 50.00%로 해외 이동통신사업자에 네트워크 테스트 장비와 서버 가상화 지원 서비스를 제공한다.",
+   "자료는 나무기술을 가상화, 클라우드, AI 관련 소프트웨어 강소기업으로 설명한다. 나무기술의 시장점유율이나 국내 순위는 제시되지 않았다. 2025년 하반기 출시된 NAA 기반 AI 사업은 2026년부터 신성장 동력이 될 것으로 자료는 전망한다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue, separate basis",
+   "ko": "2025년 별도 기준 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Product sales (incl. Citrix virtualization technology)",
+    "ko": "상품 매출 (시트릭스 가상화 기술 포함)",
+    "pct": 37.38
+   },
+   {
+    "en": "Own-product sales",
+    "ko": "제품 매출",
+    "pct": 1.68
+   },
+   {
+    "en": "Services (build-out, maintenance, technical support)",
+    "ko": "용역 매출 (구축, 유지보수, 기술지원)",
+    "pct": 32.29
+   },
+   {
+    "en": "Usage fees",
+    "ko": "사용료 매출",
+    "pct": 28.65
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "VDI virtualization service: centrally hosted virtual desktops for network separation and smart work, built on Citrix technology and the in-house NCC management solution, with maintenance after installation",
+   "ko": "VDI 가상화 서비스: 망분리와 스마트워크를 위한 중앙 서버 기반 가상 데스크톱 구축, 시트릭스 기술과 자체 NCC 관리 솔루션 활용, 구축 후 유지보수 제공"
+  },
+  {
+   "en": "Cocktail Cloud: container-based cloud-native PaaS for application deployment and operation in multi-cloud and hybrid environments, with multi-cluster management from one control point",
+   "ko": "칵테일 클라우드: 멀티 및 하이브리드 클라우드 환경에서 애플리케이션 배포와 운영을 지원하는 컨테이너 기반 클라우드 네이티브 PaaS, 단일 제어 지점에서 멀티 클러스터 관리"
+  },
+  {
+   "en": "SPERO: integrated cloud management solution for cloud resource integration, orchestration automation, resource management and security monitoring, awarded GS grade 1 in 2025",
+   "ko": "SPERO: 클라우드 자원 통합, 오케스트레이션 자동화, 자원관리와 보안감시를 제공하는 통합 클라우드 관리 솔루션, 2025년 GS인증 1등급 획득"
+  },
+  {
+   "en": "NAA (Namu AI Agent): AI infrastructure and platform for model training and inference on enterprise internal data, launched in H2 2025",
+   "ko": "NAA (Namu AI Agent): 기업 내부 데이터 기반 AI 모델 학습과 추론 환경을 지원하는 AI 인프라와 플랫폼, 2025년 하반기 출시"
+  }
+ ],
+ "customers": {
+  "en": "About 1,000 companies, including large corporations, financial and public institutions, and financial firms. Large corporations are the largest customer group, followed by financial and public institutions. Cloud customers are mainly in public, financial, manufacturing and service industries.",
+  "ko": "대기업, 금융기업, 공공기관 등 1천여 개 기업이다. 대기업군이 가장 큰 비중을 차지하고, 금융기업과 공공기관이 그 다음이다. 클라우드 사업의 주요 고객은 공공, 금융, 제조, 서비스 산업의 기업이다."
+ },
+ "competition": {
+  "en": "The source does not state Namu Technology's market share or domestic rank. It names Microsoft, VMware, Citrix and Amazon (AWS) as main players in global virtualization, and says AWS, Azure and Google Cloud together hold about 65% of the global cloud market. Namu's own VDI business is described as built on licensed Citrix technology.",
+  "ko": "자료에는 나무기술의 시장점유율이나 국내 순위가 제시되지 않았다. 글로벌 가상화 시장의 주요 기업으로 Microsoft, VMware, Citrix, Amazon(AWS)을 제시했다. 글로벌 클라우드 시장은 AWS, Azure, Google Cloud가 전체의 약 65%를 차지한다고 자료는 설명한다."
+ },
+ "milestones": [
+  {
+   "year": "2001",
+   "en": "Founded as Namu Information and Communication, renamed Namu Technology in 2005",
+   "ko": "나무정보통신으로 설립, 2005년 나무기술로 사명 변경"
+  },
+  {
+   "year": "2016",
+   "en": "Listed on KONEX",
+   "ko": "코넥스 상장"
+  },
+  {
+   "year": "2018",
+   "en": "Transferred listing to KOSDAQ",
+   "ko": "코스닥 이전 상장"
+  },
+  {
+   "year": "2022",
+   "en": "Acquired SK Pack stake (71.07% at the time) for KRW 9.6bn, consolidated as a subsidiary",
+   "ko": "에스케이팩 지분 취득(당시 71.07%), 96억 원 투입, 연결대상 종속회사로 편입"
+  },
+  {
+   "year": "2023",
+   "en": "Launched SPERO integrated cloud management service",
+   "ko": "통합 클라우드 관리 서비스 SPERO 출시"
+  },
+  {
+   "year": "2025",
+   "en": "Launched NAA (Namu AI Agent) AI service in H2",
+   "ko": "하반기 NAA(Namu AI Agent) 서비스 출시"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source highlights three investment points: benefits from AI industry policy, growth from GPU efficiency solutions, and growth expected at subsidiary SK Pack.",
+   "ko": "자료는 AI 산업 정책 수혜, GPU 효율화 솔루션 관련 성장성, 에스케이팩의 성장 기대를 투자포인트로 제시했다."
+  },
+  {
+   "en": "The source expects 2026 revenue of KRW 118.6bn (+16.0% YoY) and operating profit of KRW 5.5bn (+146.0% YoY), based on higher profit at SK Pack and further improvement at Cocktail IO and Namu Technology itself.",
+   "ko": "자료는 2026년 매출액 1,186억 원(KRW 118.6bn, +16.0% YoY), 영업이익 55억 원(KRW 5.5bn, +146.0% YoY)을 전망했다. 에스케이팩의 증익 가능성과 칵테일아이오, 나무기술 본사의 이익개선을 근거로 한다."
+  },
+  {
+   "en": "The source states the stock rose 312.3% from the start of 2026 to 15 Apr 2026 and trades at 1.6x 2026 PSR. It says further upside is possible if NAA sales, GPU solution progress and SK Pack earnings growth become clear.",
+   "ko": "자료는 연초부터 2026년 4월 15일까지 주가가 312.3% 상승했고 2026년 PSR은 1.6배라고 밝혔다. NAA 매출 강도, GPU 솔루션 사업 속도, 에스케이팩 실적 성장이 뚜렷해지면 추가 상승이 가능할 것으로 전망했다."
+  },
+  {
+   "en": "The source describes FY2025 as a turnaround year after operating losses in 2023 and 2024, with 2026 expected to see further growth.",
+   "ko": "자료는 2025년을 2023년과 2024년 영업손실 이후의 실적 턴어라운드 해로 설명하고, 2026년 성장을 기대했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source makes further upside conditional on NAA sales strength, the pace of GPU efficiency business and SK Pack earnings growth.",
+   "ko": "자료는 추가 상승이 NAA 매출 강도, GPU 효율화 솔루션 사업 속도, 에스케이팩 실적 성장에 달려 있다고 밝혔다."
+  },
+  {
+   "en": "The source says the cloud industry is in flux and competition over AI-centred cloud upgrades is intensifying.",
+   "ko": "자료는 클라우드 산업이 격변기에 있으며 AI 중심 클라우드 고도화 경쟁이 격화되고 있다고 설명했다."
+  },
+  {
+   "en": "The source notes that large cloud companies lead the global virtualization market, with Microsoft, VMware, Citrix and AWS named as main players.",
+   "ko": "자료는 글로벌 가상화 시장을 거대 클라우드 기업들이 주도하고 있으며 Microsoft, VMware, Citrix, AWS를 주요 기업으로 제시했다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder is Lee Su-byung, founder and chairman of the board and non-executive director, with 13.20%. Lee and five related parties hold 17.99% in total (related parties 4.79%), as of end-2025. CEO Jeong Cheol is a professional manager who has served as CEO since 2015. The dividend yield is shown as 0.0% for 2022 through 2026F.",
+  "ko": "최대주주는 설립자이자 이사회의장 및 기타비상무이사인 이수병으로 지분 13.20%를 보유한다. 이수병 외 5인의 최대주주 등 지분율은 17.99%이며, 특수관계인 지분은 4.79%이다(2025년말 기준). 정철 대표이사는 2015년부터 대표를 맡은 전문경영인이다. 배당수익률은 2022년부터 2026F까지 0.0%로 제시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91761",
+  "date": "2026-04-22",
+  "title": "클라우드, AI 사업 성장판이 열린다",
+  "page": "https://m.stock.naver.com/research/company/91761"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

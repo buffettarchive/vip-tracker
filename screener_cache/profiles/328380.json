@@ -1,0 +1,163 @@
+{
+ "tagline": {
+  "en": "AWS-focused cloud managed services and IT integration firm, expanding into AI products",
+  "ko": "AWS 중심 클라우드 관리형 서비스와 IT 시스템 통합을 제공하며 AI 제품으로 사업을 확대 중이다"
+ },
+ "overview": {
+  "en": [
+   "Saltware was founded in 2003 and listed on KOSDAQ in 2022. Its core businesses are cloud services, centered on AWS, AI services under the FitSapie brand, system integration, solution building and a smart farm business. Cloud accounted for 68.8% of revenue in cumulative 3Q25, the largest share by far.",
+   "The company earns most revenue from cloud services and from maintenance of cloud infrastructure and software. It also earns system integration and solution revenue. The report says AI revenue is still minimal but has begun, through supplying its AI solutions to customers and supporting large domestic companies' system integration projects. The smart farm business is run through Gahwatex, an 85.0% owned subsidiary that makes hydroponic growing materials and designs and builds plant-factory smart farms.",
+   "The report describes Saltware as the only KOSDAQ-listed AWS MSP in Korea and says it provides managed cloud services to more than 500 companies. Its FitSapie Korean LLM ranked first among Korean open-source models in a Korean category of the W&B leaderboard, according to the report."
+  ],
+  "ko": [
+   "솔트웨어는 2003년 설립되어 2022년 코스닥 시장에 상장했다. 핵심 사업은 AWS 중심 클라우드 서비스, FitSapie 브랜드의 AI 서비스, 시스템 통합, 솔루션 구축, 스마트팜이다. 3Q25 누적 기준 클라우드가 매출의 68.8%를 차지해 비중이 가장 크다.",
+   "솔트웨어는 클라우드 서비스와 클라우드 인프라 및 소프트웨어 유지보수에서 매출의 대부분을 얻는다. 이 밖에 시스템 통합과 솔루션 구축에서 매출이 발생한다. 보고서에 따르면 AI 매출은 아직 미미하지만 AI 솔루션을 고객사에 공급하는 형태와 대기업 시스템 통합 사업 지원을 통해 발생하기 시작했다. 스마트팜 사업은 지분 85.0%를 보유한 종속회사 가화텍을 통해 수행하며, 가화텍은 수경재배 자재를 제조하고 식물공장형 스마트팜을 설계 및 구축한다.",
+   "보고서는 솔트웨어를 국내 유일의 AWS MSP 코스닥 상장사로 소개하며 500여개 기업에 매니지드 클라우드 서비스를 제공한다고 밝혔다. 보고서에 따르면 자체 LLM인 FitSapie는 미국 W&B사 리더보드의 한글 오픈 소스 모델 부문에서 국내 1위를 기록했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q25 cumulative revenue mix",
+   "ko": "3Q25 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Cloud (FitCloud, AWS-based services)",
+    "ko": "클라우드(FitCloud, AWS 기반 서비스)",
+    "pct": 68.8
+   },
+   {
+    "en": "Infrastructure maintenance",
+    "ko": "인프라 유지보수",
+    "pct": 22.4
+   },
+   {
+    "en": "System integration",
+    "ko": "시스템 통합",
+    "pct": 4.1
+   },
+   {
+    "en": "Software maintenance",
+    "ko": "소프트웨어 유지보수",
+    "pct": 2.0
+   },
+   {
+    "en": "Solution building",
+    "ko": "솔루션 구축",
+    "pct": 0.9
+   },
+   {
+    "en": "Other (including smart farm)",
+    "ko": "기타(스마트팜 등)",
+    "pct": 1.7
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "FitCloud: AWS-focused cloud services including public cloud management, private cloud build and operation, cloud native container platform management, security and a business portal",
+   "ko": "FitCloud: 공개 클라우드 관리, 사설 클라우드 구축 및 운영, 쿠버네티스 기반 컨테이너 플랫폼 관리, 보안, 비즈니스 포털 등을 포함하는 AWS 특화 클라우드 서비스이다"
+  },
+  {
+   "en": "FitSapie AI services: consulting, infrastructure, model and data setup, system build and operating support for generative AI adoption, with products such as Sapie-Bot chatbot, Sapie-LLM Korean language models (4B to 105B parameters), Sapie-Guardian chatbot security filter and Sapie-SQL",
+   "ko": "FitSapie AI 서비스: 생성형 AI 도입을 위한 컨설팅, 인프라 구축, 모델 및 데이터 설정, 시스템 구축, 운영 지원을 제공하며 Sapie-Bot 챗봇, 4B에서 105B 파라미터 규모의 자체 한국어 언어모델 Sapie-LLM, 챗봇 보안 필터 Sapie-Guardian, Sapie-SQL 등의 제품을 갖췄다"
+  },
+  {
+   "en": "System integration: building IT systems with mid-size and large servers, PC-class servers, storage and network devices, together with OS, DBMS and WAS software",
+   "ko": "시스템 통합: 중대형 서버, PC급 서버, 스토리지, 네트워크 장치와 OS, DBMS, WAS 등 시스템 소프트웨어를 이용한 전산시스템 구축 서비스이다"
+  },
+  {
+   "en": "BIPS enView: self-developed software package for building customers' enterprise portal systems",
+   "ko": "BIPS enView: 고객사의 업무포털 시스템 구축에 쓰이는 자체 개발 소프트웨어 패키지이다"
+  },
+  {
+   "en": "NewWayFarm smart farm: AI smart farm service combining IoT crop data collection with an AI-linked farming platform, operated through subsidiary Gahwatex",
+   "ko": "NewWayFarm 스마트팜: IoT 작물 생육 데이터 수집 장치와 AI를 연동한 농업 플랫폼을 제공하며 종속회사 가화텍을 통해 운영한다"
+  }
+ ],
+ "customers": {
+  "en": "Public institutions, universities, financial institutions, game companies, general enterprises and startups across various industries. The company provides managed cloud services to more than 500 companies.",
+  "ko": "공공기관, 대학, 금융기관, 게임업체, 일반기업, 스타트업 등 다양한 산업군에 걸쳐 있다. 500여개 기업에 매니지드 클라우드 서비스를 제공한다."
+ },
+ "competition": {
+  "en": "The report describes the company as the only KOSDAQ-listed AWS MSP in Korea, and says it holds several AWS partner competencies. FitSapie ranked first in the Korean open-source model category of the W&B leaderboard, which the report calls the Hohrang-i leaderboard. The report names no specific competitors and says foreign LLMs generally are weaker in Korean localization and data security for domestic firms.",
+  "ko": "보고서는 솔트웨어를 국내 유일의 AWS MSP 코스닥 상장사로 소개하며 여러 AWS 컴피턴시 자격을 보유한다고 밝혔다. FitSapie는 미국 W&B사 리더보드의 한글 오픈 소스 모델 부문에서 1위를 기록했다. 보고서는 특정 경쟁사를 언급하지 않았으며, 외산 LLM이 한글화와 국내 기업의 데이터 처리 보안 측면에서 취약하다고 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2003",
+   "en": "Founded and obtained an IBM solution provider partnership shortly after founding",
+   "ko": "2003년 솔트웨어㈜ 설립 직후 IBM 솔루션 프로바이더 파트너십을 확보했다"
+  },
+  {
+   "year": "2015",
+   "en": "Began AWS partnership",
+   "ko": "AWS 파트너 제휴를 시작했다"
+  },
+  {
+   "year": "2020",
+   "en": "Named the first AWS DevOps Competency partner in Korea",
+   "ko": "국내 최초로 AWS DevOps Competency 파트너로 선정되었다"
+  },
+  {
+   "year": "2022",
+   "en": "Listed on the KOSDAQ market",
+   "ko": "코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2024",
+   "en": "Acquired Gahwatex in August, which became a subsidiary",
+   "ko": "2024년 8월 가화텍을 인수해 종속회사로 편입했다"
+  },
+  {
+   "year": "2025",
+   "en": "Announced a value-up plan on 12 November 2025 with a mid-term revenue target",
+   "ko": "2025년 11월 12일 중기 매출 목표를 포함한 기업가치 제고 계획을 발표했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says the value-up plan announced on 12 November 2025 sets a mid-term revenue target of KRW 200bn, driven by AI IT services, stable cloud (CSP) operations and new AI businesses.",
+   "ko": "보고서는 2025년 11월 12일 발표된 기업가치 제고 계획에서 AI 기반 IT 서비스 확장, 안정적인 CSP 부문, AI 신사업을 바탕으로 중기 매출 2,000억원을 핵심 목표로 설정했다고 설명했다."
+  },
+  {
+   "en": "The report expects FY2025 revenue of KRW 60.7bn (+4.8% YoY) and operating profit of KRW 0.05bn, a return to profit, with profitability improvement limited by AI-related costs.",
+   "ko": "보고서는 2025년 매출액 607억원(+4.8% YoY)과 영업이익 0.5억원(흑자전환 YoY)을 예상했으며, AI 투자 비용으로 수익성 개선은 제한적일 것으로 전망했다."
+  },
+  {
+   "en": "The report expects FY2026 revenue of KRW 77.2bn (+27.2%) and operating profit of KRW 2.0bn.",
+   "ko": "보고서는 2026년 매출액 772억원(+27.2%)과 영업이익 20억원을 전망했다."
+  },
+  {
+   "en": "The report says AI revenue has only just begun, and it expects about KRW 3.0bn of revenue in 2026 from a large company AI agent pilot project.",
+   "ko": "보고서는 AI 매출이 미미하지만 첫 매출이 발생했다고 평가했으며, 대기업 AI 에이전트 시범 사업을 통해 2026년 약 30억원 규모의 매출이 발생할 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says AI service development costs, including hiring of development staff, are limiting profitability improvement in 2025.",
+   "ko": "보고서에 따르면 AI 서비스 관련 개발 인원 충원 등 비용이 발생하고 있어 2025년 수익성 개선은 제한적이다."
+  },
+  {
+   "en": "AI revenue is still minimal, so the AI business outlook depends on converting current pilots and customer deployments into revenue, as the report notes.",
+   "ko": "AI 사업 매출은 아직 미미하며, 보고서가 제시한 AI 사업 전망은 현재 진행 중인 시범 사업과 고객 도입을 매출로 연결하는 데 달려 있다."
+  },
+  {
+   "en": "The report notes that rising data security and privacy rules may lead companies to strengthen security and favor on-premise AI deployment, a shift it describes for the market overall.",
+   "ko": "보고서는 AI 확산에 따른 데이터 보안 및 개인정보 보호 규정 강화로 기업들이 보안 대책을 강화하고 온프레미스 배포를 병행할 것으로 예상했으며, 이는 시장 전반에 대한 설명이다."
+  }
+ ],
+ "governance": {
+  "en": "As of 3Q25 end, founder and CEO Lee Jeong-geun is the largest shareholder with 32.88%, and related parties hold 59.59% in total. Lee has served as CEO since founding. The value-up plan says the company will review dividends and treasury-share-based shareholder returns, funded by profit growth, and will broaden communication channels. The source table shows a dividend yield of 0.0% for 2022 to 2026F.",
+  "ko": "3Q25말 기준 창립자이자 대표이사인 이정근이 최대주주로 지분 32.88%를 보유하고 있으며, 특수관계인을 포함한 지분 총계는 59.59%이다. 이정근 대표이사는 창립 이후 현재까지 대표이사를 맡고 있다. 기업가치 제고 계획에서 회사는 이익 규모 확대를 통해 재원을 마련해 배당 및 자사주를 활용한 주주환원 정책을 검토할 계획이라고 밝혔다. 보고서 재무표에서 2022년부터 2026F까지 배당수익률은 0.0%로 제시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "88769",
+  "date": "2025-12-18",
+  "title": "AI로의 전환 시도 중",
+  "page": "https://m.stock.naver.com/research/company/88769"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

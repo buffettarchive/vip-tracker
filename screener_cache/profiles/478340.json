@@ -1,0 +1,141 @@
+{
+ "tagline": {
+  "en": "Small satellite maker that builds, launches, operates satellites and sells Earth imagery",
+  "ko": "초소형위성을 설계, 제작하고 발사, 운용하며 위성영상을 판매하는 기업"
+ },
+ "overview": {
+  "en": [
+   "Naraspace Technology is a small satellite company founded in March 2015 in Busan. It designs and builds small satellites to customer specifications, arranges their launch and operation, and sells imagery and analysis from its own satellites. The company is described as a small satellite systems integrator, combining satellite body, payload and system design. Its satellites are mostly 6U, 12U and 16U cubesat class, and it was listed on KOSDAQ in December 2025.",
+   "Revenue comes mainly from satellite platform manufacturing, which is project-based and priced per customer order, often with advance payments. In FY2025, satellite platform manufacturing was 83.1% of revenue of KRW 13.24bn, satellite operations 8.8%, satellite imagery 5.9% and other 2.3%. The company recorded an operating loss of KRW 5.5bn in FY2025. The report expects continued annual losses in 2026, with the loss widening, as headcount and infrastructure costs rise.",
+   "The company's main claim to a position in the market is its orbital track record. In November 2023 its self-developed Observer-1A launched, communicated bidirectionally with the ground and delivered Earth observation imagery, which the source describes as the first case of a domestic private company doing so with its own small satellite. Later launches of EEETester-2 and Gyeonggi-Sat-2A also established two-way communication, according to the source. The source does not give a market share or rank."
+  ],
+  "ko": [
+   "나라스페이스테크놀로지는 2015년 3월 부산에서 설립된 초소형위성 기업이다. 고객 사양에 맞춰 초소형위성을 설계, 제작하고, 발사와 운용을 수행하며, 자체 위성에서 촬영한 영상과 분석 서비스를 판매한다. 위성 본체, 탑재체, 시스템 설계를 통합하는 체계종합 기업으로 소개되어 있다. 주력 규격은 6U, 12U, 16U 큐브샛 규격이며, 2025년 12월 코스닥 시장에 상장했다.",
+   "매출은 주로 위성플랫폼 제조에서 발생하며, 고객별 건별 맞춤 제작 방식의 수주산업이다. 통상 일정 부분 계약금(선수금)을 받는 구조이다. 2025년 매출액 132.4억원 가운데 위성플랫폼(제조)이 83.1%, 위성운용이 8.8%, 위성영상이 5.9%, 기타가 2.3%를 차지했다. 2025년 영업손실은 55억원이었다. 보고서는 2026년에도 연간 적자가 지속되고, 인력과 인프라 비용 증가로 적자가 확대될 것으로 전망했다.",
+   "시장에서의 위치를 뒷받침하는 근거는 우주 운용 이력이다. 2023년 11월 자체 개발한 Observer-1A가 발사 후 양방향 교신과 지구관측 영상 획득에 성공했으며, 이는 국내 민간기업이 자체 개발한 초소형위성으로 궤도에서 지구관측 영상을 확보한 첫 사례로 소개되어 있다. 이후 EEETester-2와 경기샛-2A도 발사 후 양방향 교신에 성공했다. 원문에는 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (KRW 13.24bn)",
+   "ko": "2025년 매출 (132.4억원)"
+  },
+  "items": [
+   {
+    "en": "Satellite platform (manufacturing)",
+    "ko": "위성플랫폼(제조)",
+    "pct": 83.1
+   },
+   {
+    "en": "Satellite operations",
+    "ko": "위성운용",
+    "pct": 8.8
+   },
+   {
+    "en": "Satellite imagery",
+    "ko": "위성영상",
+    "pct": 5.9
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 2.3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Satellite platform: custom design and manufacture of small satellites (mainly 6U, 12U and 16U) to customer payload and system requirements, used for cybersecurity, quantum encryption, anti-jamming, communication, environmental gas monitoring, radiation measurement and semiconductor verification missions",
+   "ko": "위성플랫폼: 고객 탑재체와 시스템 요구에 맞춘 초소형위성(주로 6U, 12U, 16U) 설계 및 제작이며, 사이버보안, 양자암호, 항재밍, 통신, 온실가스 관측, 방사선 측정, 반도체 우주 검증 임무에 쓰인다"
+  },
+  {
+   "en": "Satellite operations: launch services on SpaceX Falcon 9 rideshare (Transporter) arranged through intermediaries, ground station services using KSAT antennas and AWS cloud, offered as a turnkey package with manufacturing",
+   "ko": "위성운용: SpaceX Falcon 9 라이드셰어(Transporter)를 주로 활용한 발사 대행, KSAT 안테나와 AWS 클라우드를 임차해 운용하는 지상국 서비스이며, 제조와 함께 턴키로 제공된다"
+  },
+  {
+   "en": "Satellite imagery: sales of imagery from Observer-1A and Observer-1B, plus AI-based analysis reports such as illegal fishing vessel detection and disaster damage area estimates, delivered through the EarthPaper data platform",
+   "ko": "위성영상: Observer-1A와 Observer-1B 촬영 영상 판매와 AI 기반 분석 서비스이며, 위성 데이터 플랫폼 EarthPaper를 통해 제공된다. 불법 어선 탐지, 재난 피해 면적 산정 등의 분석 리포트를 포함한다"
+  }
+ ],
+ "customers": {
+  "en": "In FY2025 the largest customers were Korea Astronomy and Space Science Institute (KRW 4.8bn, 36.5%), Korea Aerospace Research Institute (KRW 3.0bn, 22.6%) and Hanwha Systems (KRW 2.2bn, 16.2%). The source says government research institutes and large company projects account for most of revenue. Public customers listed in the project overview include the National Security Research Institute, KISA, the Agency for Defense Development, ETRI, Busan city and Gyeonggi province.",
+  "ko": "2025년 주요 매출처는 한국천문연구원 48억원(36.5%), 한국항공우주연구원 30억원(22.6%), 한화시스템 22억원(16.2%)이었다. 원문은 정부 출연연구기관과 대기업 발주 프로젝트가 매출의 대부분을 차지한다고 설명한다. 공개된 프로젝트 고객에는 국가보안기술연구소, KISA, 국방과학연구소, ETRI, 부산시, 경기도 등이 포함된다."
+ },
+ "competition": {
+  "en": "The source gives no market share, market rank or named competitors. Its stated basis for competitive standing is space heritage: Observer-1A is described as a domestic first for a private company capturing orbital Earth observation imagery with its own small satellite. The source says customers in space projects prefer suppliers with proven operating records, and that space heritage is close to a precondition for winning orders.",
+  "ko": "원문에는 시장점유율, 시장 순위, 경쟁사가 제시되어 있지 않다. 경쟁력의 근거로 제시된 것은 우주 운용 이력이다. 원문은 Observer-1A가 국내 민간기업이 자체 초소형위성으로 궤도에서 지구관측 영상을 확보한 첫 사례라고 설명한다. 또한 우주 프로젝트 고객이 실제 우주에서 작동한 이력이 있는 기업을 선호하며, 스페이스 헤리티지가 수주의 전제조건에 가깝다고 설명한다."
+ },
+ "milestones": [
+  {
+   "year": "2015",
+   "en": "Founded in March in Busan as a small satellite design, manufacturing, operations and data company",
+   "ko": "2015년 3월 부산에서 초소형위성 설계, 제조, 위성 운용, 데이터 판매 기업으로 설립"
+  },
+  {
+   "year": "2023",
+   "en": "Observer-1A launched in November, with bidirectional communication and imagery reception, securing space heritage",
+   "ko": "11월 Observer-1A 발사, 양방향 교신과 영상 수신에 성공하며 스페이스 헤리티지 확보"
+  },
+  {
+   "year": "2025",
+   "en": "Observer-1B launched in November; EEETester launched on Nuri rocket fourth flight with the company's satellite",
+   "ko": "11월 Observer-1B 발사. 누리호 4차 발사에 동사 제작 위성 탑재"
+  },
+  {
+   "year": "2025",
+   "en": "Listed on KOSDAQ in December through a public offering of KRW 28.4bn",
+   "ko": "12월 코스닥 시장 상장, 공모 284억원"
+  },
+  {
+   "year": "2026",
+   "en": "K-RadCube launched on NASA Artemis 2 in April",
+   "ko": "4월 K-RadCube가 NASA 아르테미스 2호에 탑재되어 발사"
+  },
+  {
+   "year": "2026",
+   "en": "Signed a methane observation satellite data supply contract with Kazakhstan's national space company KGS in September, according to the source",
+   "ko": "9월 카자흐스탄 국영우주공사 KGS와 메탄 관측 위성 데이터 공급계약 체결"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 14.96bn (YoY +13.0%) and an operating loss of KRW 9.26bn, with the first-half loss narrowing as second-half satellite manufacturing revenue expands.",
+   "ko": "보고서는 2026년 매출액 149.6억원(YoY +13.0%), 영업손실 92.6억원을 전망했다. 하반기 위성 제조 매출 확대로 반기 영업손실은 축소되나 연간 적자는 확대될 것으로 보았다."
+  },
+  {
+   "en": "Backlog at the end of June 2026 was KRW 28.61bn, up 62.2% from the end of 2025, of which satellite manufacturing was KRW 23.56bn (82.4%).",
+   "ko": "2026년 6월 말 수주잔고는 286.1억원으로 2025년 말 대비 62.2% 증가했으며, 이 중 위성 제조가 235.6억원(82.4%)이었다."
+  },
+  {
+   "en": "The report states that the 2026F EV/Sales of 5.6x is 59% above the median of major peer companies, and says the conversion of manufacturing orders and data service growth into actual revenue and profit needs to be confirmed.",
+   "ko": "보고서는 2026F EV/Sales 5.6배가 주요 비교기업 중앙값 대비 59% 높다고 밝혔다. 또한 위성 제조 수주와 데이터 서비스 성장 가능성이 실제 매출과 이익으로 이어지는지 확인할 필요가 있다고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Delays in the company's own satellite constellation and data supply schedule, which the source says will push back the full revenue contribution of satellite imagery sales and analysis later than originally expected.",
+   "ko": "자체 위성군 구축과 데이터 공급 일정이 지연되고 있어, 영상 판매와 분석 사업의 본격적인 매출 기여가 당초 예상보다 늦어질 것으로 전망된다."
+  },
+  {
+   "en": "Continued losses: the report expects the annual loss to widen in 2026 because of rising headcount and infrastructure costs, and says short-term profitability improvement cannot be assumed given upfront costs of building its own constellation.",
+   "ko": "적자 지속 위험: 보고서는 인력과 인프라 비용 증가로 2026년 연간 적자가 확대될 것으로 전망했다. 자체 위성군 구축에는 제작과 발사비가 선행되고 감가상각비와 운용 비용도 발생하므로 단기 수익성 개선을 전제하기 어렵다고 보았다."
+  },
+  {
+   "en": "Conversion risk: the source notes that the Gyeonggi province imagery revenue had not been recognized as of early September 2026 and that the Mexico contract contributed limited revenue, so the data business is still at an early stage.",
+   "ko": "매출 전환 위험: 원문은 2026년 9월 초 기준 경기도 관련 영상 매출이 아직 인식되지 않았고, 멕시코 계약의 매출 기여도 제한적이었다고 밝혔다. 데이터 사업은 아직 초기 단계로 판단된다."
+  }
+ ],
+ "governance": {
+  "en": "As of end-June 2026, the largest shareholder is CEO Park Jae-pil with 2,340,900 shares (20.23%). Related parties and six executives, including Park Ki-yeon (3.84%) and Lee Sung-hwan (2.75%), hold a combined 31.58% (3,654,116 shares). The largest shareholder has not changed since Park became CEO in 2016. Korea Development Bank holds 5.78% per the report body, while the cover data table shows 5.76%. The source does not discuss treasury shares or shareholder returns.",
+  "ko": "2026년 6월 말 기준 최대주주는 박재필 대표이사로 2,340,900주(20.23%)를 보유하고 있다. 박기연 미등기임원(3.84%), 이성환 등기임원(2.75%) 등 특수관계인과 임원 6인을 합산한 지분율은 31.58%(3,654,116주)이다. 최대주주는 2016년 대표이사 취임 이후 변동이 없었다. 한국산업은행은 본문 기준 5.78%, 표지 재무지표 기준 5.76%를 보유한다. 원문은 자기주식과 주주환원에 대해서는 다루지 않는다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96906",
+  "date": "2026-10-21",
+  "title": "나라스페이스테크놀로지",
+  "page": "https://m.stock.naver.com/research/company/96906"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

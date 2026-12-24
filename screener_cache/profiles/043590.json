@@ -1,0 +1,114 @@
+{
+ "tagline": {
+  "en": "Fabless display driver and touch IC designer, plus IC packaging and automotive parts",
+  "ko": "디스플레이 구동 IC와 터치 IC를 설계하고 IC 패키징 및 자동차 부품을 생산하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Founded in 1974, WELKEEPS HITECH operates four businesses. The first is fabless driver IC design, mainly Display Drive IC (DDI) and Touch Screen Controller IC. The second is driver IC packaging, which bonds driver ICs onto circuit film using TCP, COF or COG methods. The third supplies transformer and coil parts and wireless charging components, which convert AC power to DC inside chargers, monitors and TVs. The fourth makes automotive parts, including plastic injection products for EV battery module assemblies (BMA), drive motors, inverters and modules, supplied to Hyundai Kia Motor and others.",
+   "Sales by business unit for 제52기 (as of December 31, 2025, consolidated) were KRW 7,676,307 thousand for semiconductors, KRW 13,192,200 thousand for automotive and KRW 484,560 thousand for electronics, totaling KRW 21,353,067 thousand (KRW 21.35bn). Sales for 제51기 were KRW 29,840,104 thousand and for 제50기 were KRW 20,230,593 thousand. Most products are made to order, and the largest single item in the sales table is IC wafer and package at 35.9% of total sales.",
+   "The report shows a Touch IC order placed in 2025 with delivery scheduled for February 2026, for a total of 10,800 units worth KRW 6,853,983 thousand. By the end of the period, 8,297 units worth KRW 5,095,891 thousand had been delivered, leaving a backlog of 2,503 units worth KRW 1,758,092 thousand. These order figures are on an individual company basis, not consolidated."
+  ],
+  "ko": [
+   "웰킵스하이텍은 1974년에 설립되었으며 네 가지 사업을 영위한다. 첫째는 팹리스 반도체 설계 사업으로, 주로 DDI(Display Drive IC)와 터치 스크린 컨트롤러 IC를 다룬다. 둘째는 구동 IC 패키징 사업으로, 구동 IC를 회로 필름에 TCP, COF 또는 COG 방식으로 본딩한다. 셋째는 트랜스포머와 코일 부품 및 무선 충전 부품 납품 사업으로, 충전기기, 모니터, TV 등에 내장되어 교류전원을 직류로 변환하는 역할을 한다. 넷째는 자동차 부품 제조 사업으로, 전기차용 BMA(Battery Module Ass'y), 구동 모터, 인버터, 모듈 등의 플라스틱 사출 제품을 현대 기아자동차 등에 공급한다.",
+   "제52기(2025년 12월 31일 기준, 연결재무정보 기준) 사업부문별 매출은 반도체사업부 7,676,307천원, 자동차사업부 13,192,200천원, 전자사업부 484,560천원으로 합계 21,353,067천원(21.35bn원)이다. 제51기 매출은 29,840,104천원, 제50기 매출은 20,230,593천원이었다. 제품 대부분은 주문생산 방식이며, 매출현황표에서 가장 큰 비중을 차지하는 품목은 IC Wafer & PKG로 전체 매출의 35.9%이다.",
+   "보고서에 따르면 2025년에 수주된 Touch IC는 납기가 2026년 2월이며, 수주총액은 10,800개 6,853,983천원이다. 기말 기준으로 8,297개 5,095,891천원이 납품되었고, 수주잔고는 2,503개 1,758,092천원이다. 이 수주 수치는 개별 기준으로 작성되었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 sales mix by product (share of total sales, consolidated)",
+   "ko": "2025년 품목별 매출 비중 (연결재무정보 기준)"
+  },
+  "items": [
+   {
+    "en": "IC wafer and package",
+    "ko": "IC Wafer & PKG",
+    "pct": 35.9
+   },
+   {
+    "en": "Other products (all other items)",
+    "ko": "기타 (대상품목 외 전 품목)",
+    "pct": 37.9
+   },
+   {
+    "en": "Busbar assembly",
+    "ko": "BUSBAR ASSY",
+    "pct": 9.4
+   },
+   {
+    "en": "VC over mold",
+    "ko": "VC_OVER MOLD",
+    "pct": 7.2
+   },
+   {
+    "en": "Top cover",
+    "ko": "TOP COVER",
+    "pct": 7.0
+   },
+   {
+    "en": "Transformer and coil",
+    "ko": "TRANS/COIL",
+    "pct": 2.3
+   },
+   {
+    "en": "Other sales",
+    "ko": "기타매출 외",
+    "pct": 0.2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Display Drive IC (DDI): receives digital or analog video data and converts it into analog voltages that drive TFT and AMOLED display panels.",
+   "ko": "DDI(Display Drive IC)는 디지털 또는 아날로그 영상 데이터를 받아 TFT 및 AMOLED 디스플레이 패널을 구동하는 아날로그 전압으로 변환하는 IC이다."
+  },
+  {
+   "en": "Touch Screen Controller IC: reads voltage changes at the touch point on a portable device screen, converts them to digital, and sends accurate coordinates to the host application processor (AP).",
+   "ko": "터치 스크린 컨트롤러 IC는 휴대형 기기의 터치 스크린에서 접촉 지점의 전압 변동을 읽어 디지털로 변환하고, 좌표를 추출하여 호스트 AP로 전달하는 IC이다."
+  },
+  {
+   "en": "Driver IC packaging: bonds driver ICs onto circuit film using TCP, COF or COG methods.",
+   "ko": "구동 IC 패키징은 구동 IC를 회로 필름에 TCP, COF 또는 COG 방식으로 본딩하는 사업이다."
+  },
+  {
+   "en": "Transformer and coil and wireless charging components: built into chargers, monitors and TVs to convert AC power to DC.",
+   "ko": "트랜스포머 및 코일과 무선 충전 부품은 충전기기, 모니터, TV 등에 내장되어 교류전원을 직류로 변환하는 핵심 부품이다."
+  },
+  {
+   "en": "EV parts: battery module assembly (BMA), drive motor, inverter and module plastic injection products for electric vehicles.",
+   "ko": "전기차 부품은 배터리 모듈 어셈블리(BMA), 구동 모터, 인버터, 모듈 등 전기차용 플라스틱 사출 제품이다."
+  }
+ ],
+ "customers": {
+  "en": "The report states that automotive parts are supplied to Hyundai Kia Motor and others. The sales table lists 지2터치, Molex, 인팩이피엠 and 인팩 in its brand or customer column, with Molex named against transformer and coil sales. The source gives no customer-level revenue share.",
+  "ko": "보고서에 따르면 자동차 부품은 현대 기아자동차 등에 공급된다. 매출현황표의 주요상표등 항목에는 지2터치, Molex, 인팩이피엠, 인팩이 기재되어 있으며 트랜스포머 및 코일 매출에는 Molex가 명시되어 있다. 보고서는 고객별 매출 비중을 제시하지 않았다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1974",
+   "en": "The company was founded.",
+   "ko": "회사가 설립되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report attributes changes in product prices to shifts in sales mix by customer and product, exchange rate movements, selling price changes, raw material prices and freight costs.",
+   "ko": "보고서는 제품 가격 변동의 원인으로 판매처 및 제품별 매출 비중 변동, 환율 변동, 판매가격 변동, 원자재 가격 및 운송료 변동을 제시했다."
+  },
+  {
+   "en": "Electronics sales were KRW 484,560 thousand in 제52기 compared with KRW 1,684,038 thousand in 제51기, and automotive sales were KRW 13,192,200 thousand compared with KRW 18,708,895 thousand. The report presents these figures without stating a cause.",
+   "ko": "전자사업부 매출은 제52기 484,560천원으로 제51기 1,684,038천원보다 낮았고, 자동차사업부 매출은 제52기 13,192,200천원으로 제51기 18,708,895천원보다 낮았다. 보고서는 이 수치의 원인을 명시하지 않았다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320000938",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,66 @@
+{
+ "tagline": {
+  "en": "Tactical radios, command and control systems and aviation electronics for defense customers",
+  "ko": "전술통신장비, 지휘통제체계, 항공 전장품을 방산 고객에게 공급하는 방산 전자 업체이다"
+ },
+ "overview": {
+  "en": [
+   "Huneed Technologies reports two business segments. The defense segment covers tactical communication radios, special equipment, command and control systems and software for building weapon systems. The overseas segment covers aviation electrical and electronic equipment and wire harnesses, sold through strategic alliances with global defense companies and through export and offset trade.",
+   "Defense contracts are signed case by case, after which the company may receive some down payments and interim payments, with cash settlement at delivery. Overseas contracts follow the same pattern but are settled in foreign currency. Prices for the main tactical communication equipment and tactical systems are set through sole-source tender with the Defense Acquisition Program Administration (DAPA), and the company omits details for national security reasons.",
+   "Revenue in the 57th term (FY2025) was KRW 137.2bn, of which the defense segment accounted for 68.2% and the overseas segment for 31.8%. Total revenue was KRW 230.8bn in the 56th term and KRW 228.8bn in the 55th term. Domestic defense sales were KRW 93.5bn in the 57th term against KRW 205.0bn in the 56th term, while overseas sales were KRW 43.7bn against KRW 25.8bn."
+  ],
+  "ko": [
+   "휴니드테크놀러지스는 두 개의 사업부문을 보고한다. 방산사업은 전술통신용 무전기, 특수장비, 지휘통제체계 및 무기체계 구축을 위한 소프트웨어를 포함한다. 해외사업은 항공 전기/전자장비와 와이어하네스를 포함하며, 글로벌 기업들과의 전략적 제휴와 수출 및 절충교역을 통해 판매한다.",
+   "방산 계약은 개별 계약 후 일정 수준의 착수금과 중도금을 받고, 납품과 동시에 현금으로 결제받는 조건이다. 해외 계약도 같은 방식이나 외화로 거래한다. 주요 전술통신장비와 전술시스템의 가격은 방위사업청과의 수의 입찰로 결정되며, 국가보안상 구체적인 내용은 기재하지 않았다.",
+   "제57기(2025년) 매출액은 1,371.9억원이었으며, 방산사업이 68.2%, 해외사업이 31.8%를 차지했다. 전체 매출액은 제56기 2,308.0억원, 제55기 2,288.4억원이었다. 국내 방산 매출은 제57기 935.1억원으로 제56기 2,049.8억원에서 감소했고, 해외 매출은 제57기 436.8억원으로 제56기 258.2억원보다 많았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 (57th term) revenue",
+   "ko": "2025년(제57기) 매출"
+  },
+  "items": [
+   {
+    "en": "Defense segment (tactical communications and tactical systems, KRW 93.5bn)",
+    "ko": "방산사업(전술통신 및 전술시스템, 935.1억원)",
+    "pct": 68.2
+   },
+   {
+    "en": "Overseas segment (aviation electrical and electronic equipment and related products, KRW 43.7bn)",
+    "ko": "해외사업(항공 전기/전자장비 등, 436.8억원)",
+    "pct": 31.8
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Tactical communication radios and related equipment (listed as TICN HCTRS and others), used in defense applications",
+   "ko": "전술통신용 무전기 및 관련 장비(TICN HCTRS 외), 방위산업용으로 쓰인다"
+  },
+  {
+   "en": "Special equipment, command and control systems and software for building weapon systems, used in defense applications",
+   "ko": "특수장비, 지휘통제체계 및 무기체계 구축용 소프트웨어, 방위산업용으로 쓰인다"
+  },
+  {
+   "en": "Aviation electrical and electronic equipment and wire harnesses (listed as Electrical Panel and others), used in defense applications",
+   "ko": "항공 전기/전자장비 및 와이어하네스(Electrical Panel 외), 방위산업용으로 쓰인다"
+  }
+ ],
+ "customers": {
+  "en": "In FY2025, the Defense Acquisition Program Administration (DAPA) was the largest customer at KRW 49.0bn (35.7% of revenue). Hanwha Systems and others accounted for KRW 44.5bn (32.5%). The Boeing Company accounted for KRW 38.1bn (27.8%), and General Atomics and others for KRW 5.6bn (4.1%). Domestic sales were 68.2% and overseas sales 31.8%, both through direct sales.",
+  "ko": "2025년 주요 매출처는 방위사업청이 489.9억원(35.7%)으로 가장 컸다. 한화시스템 외 445.2억원(32.5%), The Boeing Company 380.7억원(27.8%), General Atomics 외 56.1억원(4.1%)이었다. 국내 매출 68.2%와 해외 매출 31.8%는 모두 직판 경로였다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319001066",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

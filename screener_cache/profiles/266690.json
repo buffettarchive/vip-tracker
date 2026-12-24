@@ -1,0 +1,108 @@
+{
+ "tagline": {
+  "en": "Defense navigation maker of satellite navigation, anti-jamming and datalink equipment for military and space use",
+  "ko": "위성항법, 항재밍, 데이터링크 등 방산 항법 장비를 설계하고 제작하는 방산기업이다"
+ },
+ "overview": {
+  "en": [
+   "Duksan Navcours was founded as Hanyang Navicom in 1996, and it acquired the defense division of Hanyang Navicom in 2013. The company designs and makes special-purpose navigation and defense equipment for defense and space applications. Its product range covers satellite navigation receivers, anti-jamming satellite navigation devices, integrated navigation units (EGI and IFCC based), electronic warfare equipment, datalink equipment, seekers, test equipment, and PNT accessories such as antennas, dividers and amplifiers.",
+   "The company sells mainly to defense system houses and government agencies. It supplies products that meet customer requirements under orders or contracts, and most products are designed and built individually for each weapon system. Contract terms and prices are omitted from the report for security reasons. Payment usually starts with an advance at contract signing, followed by interim and delivery payments, and in some cases inspection is linked to collection. As of December 31, 2025, the total order value was KRW 113.4bn, delivered amount KRW 48.5bn, and order backlog KRW 64.9bn. The defense backlog is adjusted from the opening balance for changes, because detailed disclosure is restricted for national security reasons. Domestic sales accounted for 99.46% of FY2025 revenue, and export sales, including local exports, for 0.54%.",
+   "The source does not state the company's market share or rank. It describes a sales strategy that centers on supplying domestic major system houses and related agencies, expanding into mass production through development programs and follow-on orders. In civilian markets, it describes expanding into national infrastructure such as power plants, base stations and key national facilities, and into alternative navigation for marine vessels. It also reports that it is building civilian references with government and public institutions and is expanding direct overseas sales."
+  ],
+  "ko": [
+   "덕산넵코어스는 1996년 설립된 한양네비콤의 방산부문을 2013년에 인수하여 사업을 이어받은 항법 전문 방산기업이다. 방위산업과 우주산업에 쓰이는 특수목적용 항법 및 방산 장비를 설계하고 제작한다. 제품군은 위성항법장치, 항재밍 위성항법장치, EGI와 IFCC 기반의 통합항법장치, 전자전 장비, 데이터링크 장비, 탐색기, 시험평가 장비, 안테나와 분배기, 증폭기 등 PNT 관련 액세서리이다.",
+   "주요 고객은 방위산업 체계업체와 정부기관이다. 발주 또는 계약에 따라 고객 요구조건에 맞춘 제품을 납품하며, 대부분의 제품은 적용 무기체계별로 개별 설계하고 제작하는 사업 특성을 지닌다. 방위산업 특성상 계약 조건과 제품 가격은 보안상의 이유로 보고서에 기재되지 않았다. 수금은 통상 계약 체결 후 착수금을 받고, 이후 중도금과 납품대금을 단계적으로 정산하는 방식이며, 일부는 검수 절차가 수금조건과 연동된다. 2025년 12월 31일 기준 수주총액은 1,134억원, 기납품액은 485억원, 수주잔고는 649억원이다. 방위산업부문의 수주잔고는 국가 보안상의 이유로 기초 수주잔고에 증감액을 가감하여 표시했다. 2025년 매출 중 내수 비중은 99.46%, 수출 비중은 0.54%이며, 수출에는 Local 수출이 포함되어 있다.",
+   "보고서에는 시장점유율이나 순위가 기재되어 있지 않다. 영업전략은 국내 주요 체계업체와 관계 기관을 중심으로 개발사업 참여를 통해 양산에 진입하고 후속물량을 확대하는 방향이다. 민수 부문에서는 발전소, 기지국, 국가 주요시설 등 국가 인프라와 해양선박의 대체 항법 분야로 적용을 넓히고 있다. 정부 및 공공기관을 대상으로 민수 레퍼런스를 축적하고 있으며, 해외 직접수출을 위한 고객 접점도 확대하고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue split by domestic and export",
+   "ko": "2025년 매출 내수 및 수출 구분"
+  },
+  "items": [
+   {
+    "en": "Domestic sales",
+    "ko": "내수",
+    "pct": 99.46
+   },
+   {
+    "en": "Export sales (including local exports)",
+    "ko": "수출 (Local 수출 포함)",
+    "pct": 0.54
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Satellite navigation receivers: multi-mode, multi-band units for space launch vehicles, guided weapons and ground vehicles",
+   "ko": "위성항법장치: 위성발사체, 유도무기, 지상차량에 쓰이는 다중모드 및 다중대역 수신장치"
+  },
+  {
+   "en": "Anti-jamming satellite navigation devices: tailored by satellite, frequency band, array antenna element count and standard, for guided weapons, ground vehicles and satellites",
+   "ko": "항재밍 위성항법장치: 사용 위성, 주파수 대역, 배열안테나 소자 수, 적용 규격에 맞춘 장치로 유도무기, 지상차량, 위성체에 적용"
+  },
+  {
+   "en": "Integrated navigation units: EGI and IFCC based systems for small robots, tanks, unmanned aircraft and other air and ground weapons",
+   "ko": "통합항법장치: EGI와 IFCC 기반으로 소형로봇부터 전차, 무인기 등 지상 및 항공무기에 적용"
+  },
+  {
+   "en": "Electronic warfare equipment: jams or spoofs navigation and communication signals for military and public facility protection and tactical operations",
+   "ko": "전자전 장비: 항법 및 통신 주파수를 재밍하거나 기만 신호를 제공하여 군, 공공시설 보호와 전술 작전에 활용"
+  },
+  {
+   "en": "Datalink equipment: real-time data transmission and reception for aircraft, unmanned aircraft, guided weapons and tactical vehicles",
+   "ko": "데이터링크 장비: 항공기, 무인항공기, 유도무기, 전술차량의 실시간 데이터 송수신 장치"
+  },
+  {
+   "en": "Seeker equipment: detects, tracks and identifies targets using electromagnetic sensors for missiles, smart weapons and satellites",
+   "ko": "탐색기 장비: 전자기파 센서로 표적을 탐지, 추적, 식별하는 장치로 미사일, 스마트무기, 위성에 적용"
+  },
+  {
+   "en": "Test equipment and PNT accessories: equipment to check operating status of systems, and antennas, dividers and amplifiers for PNT information",
+   "ko": "시험장비 및 PNT 액세서리: 장비 운용 상태 점검용 시험장비와 PNT 정보 획득용 안테나, 분배기, 증폭기"
+  }
+ ],
+ "customers": {
+  "en": "Mainly defense system houses and government agencies, supplied under orders or contracts. The report describes civilian targets including power plants, base stations, national key facilities, and marine vessels for alternative navigation, and says it is building civilian references with government and public institutions.",
+  "ko": "주로 방위산업 체계업체와 정부기관을 대상으로 발주 또는 계약에 따라 납품한다. 민수 부문에서는 발전소, 기지국, 국가 주요시설과 해양선박의 대체 항법 분야를 대상으로 하며, 정부 및 공공기관을 대상으로 민수 레퍼런스를 축적하고 있다고 밝혔다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1996",
+   "en": "Hanyang Navicom Co., Ltd. was founded, the predecessor business of the company.",
+   "ko": "사업의 전신인 한양네비콤(주)이 설립되었다."
+  },
+  {
+   "year": "2013",
+   "en": "The company acquired the defense division of Hanyang Navicom Co., Ltd.",
+   "ko": "한양네비콤(주)의 방산부문을 인수했다."
+  },
+  {
+   "year": "2023",
+   "en": "Revenue was KRW 31.40bn, of which export was KRW 1.34bn (12th business year).",
+   "ko": "매출은 31.40억원이 아닌 314억원 규모로, 이 중 수출은 13.39억원이었다."
+  },
+  {
+   "year": "2024",
+   "en": "Revenue was KRW 45.24bn, of which export was KRW 0.29bn (13th business year).",
+   "ko": "매출은 452.4억원이었으며, 이 중 수출은 2.88억원이었다."
+  },
+  {
+   "year": "2025",
+   "en": "Revenue was KRW 48.50bn, of which export was KRW 0.26bn (14th business year).",
+   "ko": "매출은 485.0억원이었으며, 이 중 수출은 2.64억원이었다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260327000781",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

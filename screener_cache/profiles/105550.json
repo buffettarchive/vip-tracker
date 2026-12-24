@@ -1,0 +1,177 @@
+{
+ "tagline": {
+  "en": "Supplies automotive pedal and stop lamp sensors plus infrared thermal imaging sensors",
+  "ko": "자동차 페달 및 스탑램프 센서와 적외선 열영상 센서를 공급하는 센서 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Edge Foundry is a sensor company that develops, manufactures and supplies automotive pedal sensors, including accelerator pedal sensors (IAPS, NAPS), a brake pedal sensor (BPS) and a stop lamp switch (SLS), as well as infrared thermal imaging sensors, cameras and modules. The automotive products are supplied to Tier-1 vendors for autonomous, hybrid and electric vehicles.",
+   "The company earns revenue by selling these products to automotive parts makers and vehicle makers. Products are designed together with vehicle makers from the development stage, covering specifications, design and purchase cost. Revenue for FY2025 was KRW 36.391bn on a separate financial statement basis, compared with KRW 37.298bn in FY2024. SLS accounted for 24.80% of FY2025 revenue and NAPS for 19.72%. Infrared thermal imaging cameras accounted for 0.66%. The order table also records an infrared thermal sensor supply order from HK KEMEI Group worth KRW 46.097bn, with delivery scheduled through 31 December 2028.",
+   "The company states that it localized automotive sensors that had previously been fully imported. The source does not give the company's market share or market rank. The report expects demand for automotive sensors to keep growing as smart and green cars expand, and expects demand for civilian infrared thermal cameras to grow rapidly from a base previously concentrated in military use."
+  ],
+  "ko": [
+   "엣지파운드리는 자동차용 페달 센서를 개발, 제조 및 공급하는 센서 기업이다. 제품은 가속 페달 센서(IAPS, NAPS), 브레이크 페달 센서(BPS), 스탑램프 스위치(SLS)로 구성되며, 적외선 열영상 센서, 카메라 및 모듈도 함께 공급한다. 자동차용 제품은 자율주행차와 친환경차(HEV, EV)에 적용되며 1차 벤더를 고객으로 공급한다.",
+   "매출은 자동차 부품사와 완성차 업체에 제품을 판매하여 발생한다. 제품은 개발 단계부터 완성차 업체와 사양, 디자인, 매입원가까지 협의한 뒤 생산한다. 2025년 매출액은 별도 재무제표 기준 363.91억원으로, 2024년 372.98억원과 비교된다. 2025년 매출에서 SLS가 24.80%, NAPS가 19.72%를 차지했으며, 적외선 열영상 카메라는 0.66%였다. 수주상황표에는 HK KEMEI 그룹과의 열화상 센서 공급 수주가 460.97억원(46.097bn원 기준 표기) 규모로 기재되어 있으며, 납기는 2028년 12월 31일까지이다.",
+   "당사는 기존에 전량 수입하던 자동차용 센서의 국산화에 성공했다고 밝혔다. 원문에는 당사의 시장점유율이나 순위가 제시되어 있지 않다. 보고서는 스마트카와 그린카 성장에 따라 자동차용 센서 수요가 계속 늘어날 것으로 예상하며, 군수용 중심이던 적외선 열영상 카메라의 민수용 시장도 빠르게 커질 것으로 전망한다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (separate financial statements)",
+   "ko": "2025년 매출액(별도 재무제표 기준)"
+  },
+  "items": [
+   {
+    "en": "SLS (stop lamp switch sensor)",
+    "ko": "SLS(스탑램프 스위치 센서)",
+    "pct": 24.8
+   },
+   {
+    "en": "NAPS (non-contact accelerator pedal sensor)",
+    "ko": "NAPS(비접촉 가속 페달 센서)",
+    "pct": 19.72
+   },
+   {
+    "en": "Controller (PWM / HI Console)",
+    "ko": "컨트롤러(PWM / HI 콘솔)",
+    "pct": 11.16
+   },
+   {
+    "en": "IAPS (accelerator pedal sensor)",
+    "ko": "IAPS(가속 페달 센서)",
+    "pct": 10.49
+   },
+   {
+    "en": "Solenoid",
+    "ko": "솔레노이드",
+    "pct": 10.36
+   },
+   {
+    "en": "BPS (brake pedal sensor)",
+    "ko": "BPS(브레이크 페달 센서)",
+    "pct": 9.33
+   },
+   {
+    "en": "Merchandise sales",
+    "ko": "상품매출",
+    "pct": 7.37
+   },
+   {
+    "en": "Other (including TPS and actuator)",
+    "ko": "기타(TPS, 액추에이터 등)",
+    "pct": 6.11
+   },
+   {
+    "en": "Infrared thermal imaging camera",
+    "ko": "적외선 열영상 카메라",
+    "pct": 0.66
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "IAPS: variable resistance accelerator pedal sensor that converts pedal travel into an electrical signal sent to the ECU, replacing mechanical drive systems",
+   "ko": "IAPS: 가속 페달의 밟은 양을 전기 신호로 바꿔 ECU에 전송하는 가변 저항식 가속 페달 센서로, 기계식 구동 방식을 전자식으로 바꾼 제품이다"
+  },
+  {
+   "en": "BPS: brake pedal sensor that measures the voltage when the driver presses the brake, converts it to an electrical signal and sends it to the ECU to decelerate or stop the vehicle",
+   "ko": "BPS: 운전자가 브레이크를 밟을 때의 전압값을 측정해 전기 신호로 바꾸어 ECU에 전송하는 브레이크 페달 센서이다"
+  },
+  {
+   "en": "SLS: inductive electronic stop lamp switch that replaces contact-type mechanical switches, used in vehicle electronics such as smart keys, eco systems, body control, braking and cruise control",
+   "ko": "SLS: 접점 방식 기계식 스위치의 접점 마모와 노이즈 문제를 줄인 인덕티브 방식 전자식 스탑램프 스위치로, 스마트키, 제동, 크루즈 컨트롤 등에 쓰인다"
+  },
+  {
+   "en": "NAPS: non-contact inductive accelerator pedal sensor that detects pedal angle through coupler movement, used to read how far the accelerator is pressed",
+   "ko": "NAPS: 커플러의 움직임을 인덕티브 방식으로 감지해 페달 각도를 측정하는 비접촉 가속 페달 센서이다"
+  },
+  {
+   "en": "Controller (PWM / HI Console): module that controls the blower motor in the HVAC unit to adjust airflow for in-car air conditioning and heating",
+   "ko": "컨트롤러(PWM / HI 콘솔): 차량 실내 공조 장치의 송풍 모터를 제어해 풍량을 조절하는 부품이다"
+  },
+  {
+   "en": "Solenoid: valve component that uses ECU control to change the oil flow path to the CVVT (variable valve timing) unit, adjusting valve timing",
+   "ko": "솔레노이드: ECU의 제어를 받아 CVVT(가변 밸브 타이밍 장치)로 가는 엔진오일 통로 방향을 바꿔 밸브 개폐 시기를 조정하는 부품이다"
+  },
+  {
+   "en": "Infrared thermal imaging camera and sensors: devices that detect infrared radiation to measure heat information from living bodies or machines. The company is also developing high-spec new models and military and night vision models",
+   "ko": "적외선 열영상 카메라 및 센서: 적외선으로 생체나 기계에서 발생하는 열 정보를 측정하는 장치이다. 당사는 고사양 신규 모델과 군사용 및 나이트 비전용 모델을 개발 중이다"
+  },
+  {
+   "en": "Other products including TPS and actuators, which are part of the company's product range",
+   "ko": "TPS와 액추에이터 등을 포함한 기타 제품이다"
+  }
+ ],
+ "customers": {
+  "en": "The sales data names the following customers by product: Donghee Jeonggong, HL Mando, S&L, Kyungchang Industrial, Gwangjin Machinery, Hyosung Electric, Malle Donghyun, LS E-Mobility Solutions, Hanwha Systems (thermal cameras), Tata Daewoo Commercial Vehicle and Hyundai Wia. The sales routes end at vehicle makers Hyundai Kia, KG Mobility, Ford, NIO and Renault Samsung. The sales section also names Continental, Volkswagen and Crouse among companies the company works with on joint business and quality improvement.",
+  "ko": "제품별 주요 매출처로 동희정공, 에이치엘만도, 에스엘, 경창산업, 광진기계, 효성전기, 말레동현, 엘에스이모빌리티, 한화시스템(열영상 카메라), 타타대우상용차, 현대위아가 기재되어 있다. 판매경로의 최종 완성차 업체는 현대기아차, KG모빌리티, Ford, NIO, 르노삼성이다. 판매 전략 항목에는 Continental, 폭스바겐, Crouse가 업무협조 및 품질 개선을 함께 진행하는 업체로 언급되어 있다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "Order dated 2 March 2022 for the Quantum Red Mini infrared camera, KRW 13.5bn total, with delivery planned from 2 March 2022 to 30 April 2026. The overview links this to a KRW 13.5bn supply contract with Hanwha Systems. The camera was originally contracted for kiosk and fever-screening systems used during COVID-19.",
+   "ko": "2022년 3월 2일자로 퀀텀레드미니 적외선 열영상 카메라 수주가 체결되었으며, 수주총액은 135억원, 납기는 2022년 3월 2일부터 2026년 4월 30일까지이다. 개요에서는 이를 한화시스템과의 135억원 규모 공급계약으로 설명한다. 해당 계약은 코로나19 당시 키오스크 및 발열검사 일체형 시스템 용도로 체결되었다."
+  },
+  {
+   "year": "2023",
+   "en": "Revenue of KRW 37.04bn on a separate financial statement basis, with infrared thermal cameras at KRW 0.685bn.",
+   "ko": "별도 재무제표 기준 매출액은 370.40억원이었으며, 적외선 열영상 카메라 매출은 6.85억원이었다."
+  },
+  {
+   "year": "2024",
+   "en": "Revenue of KRW 37.298bn on a separate financial statement basis, with infrared thermal cameras at KRW 0.447bn.",
+   "ko": "별도 재무제표 기준 매출액은 372.98억원이었으며, 적외선 열영상 카메라 매출은 4.47억원이었다."
+  },
+  {
+   "year": "2025",
+   "en": "Revenue of KRW 36.391bn on a separate financial statement basis, with infrared thermal cameras at KRW 0.24bn.",
+   "ko": "별도 재무제표 기준 매출액은 363.91억원이었으며, 적외선 열영상 카메라 매출은 2.4억원이었다."
+  },
+  {
+   "year": "2025",
+   "en": "Order dated 10 December 2025 for 410,000 infrared thermal sensors from HK KEMEI Group, with delivery from 10 December 2025 to 31 December 2028 and a total of KRW 46.097bn in the order table. The company's press release on 11 December 2025 cited a contract of about KRW 46.0bn. The order table amount is converted from the contract currency at 1,470.4 won per US dollar, the first market rate on 10 December 2025, and the contract is delivered against purchase orders issued by the counterparty over three years.",
+   "ko": "2025년 12월 10일자로 HK KEMEI 그룹과 열화상 센서 41만개 공급 수주가 체결되었으며, 납기는 2025년 12월 10일부터 2028년 12월 31일까지이다. 수주상황표상 수주총액은 460.97억원(46.097bn원 기준)이다. 회사는 2025년 12월 11일 보도자료에서 약 460억원 규모의 계약이라고 밝혔다. 원화 금액은 2025년 12월 10일자 최초 매매기준환율 1달러당 1,470.4원으로 환산한 것이며, 상대방이 발행하는 서면주문서에 따라 3년간 납품한다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The overview says the company localized automotive sensors that had been fully imported and continues to grow sales to global automotive parts makers and vehicle makers.",
+   "ko": "개요에 따르면 당사는 전량 수입하던 자동차용 센서의 국산화에 성공했으며, 글로벌 자동차 부품사와 완성차 업체에 대한 매출을 계속 늘리고 있다고 밝혔다."
+  },
+  {
+   "en": "The report expects demand for automotive sensors to keep rising as smart and green cars grow. It cites an expected rise in vehicle electronics content from 35% in 2010 to above 50% by 2030, and forecasts global automotive electronics growth of 5.4% a year to 2032.",
+   "ko": "보고서는 스마트카와 그린카의 성장에 따라 자동차용 센서 수요가 계속 늘어날 것으로 예상한다. 자동차 전장화 비중은 2010년 35% 수준에서 2030년에는 50%를 상회할 것으로 전망하며, 세계 자동차 전장 시장은 2032년까지 연평균 5.4% 성장할 것으로 예측했다."
+  },
+  {
+   "en": "The overview says BPS and SLS sales expanded in FY2025 on EV and eco-vehicle demand. The product table, however, shows BPS revenue of KRW 3.395bn in FY2025 against KRW 4.035bn in FY2024, and SLS revenue of KRW 9.023bn against KRW 9.400bn.",
+   "ko": "개요에서는 2025년 전기차 및 친환경차 공급 증가로 BPS와 SLS 매출이 확대되었다고 설명한다. 다만 제품별 매출표에서는 BPS 매출이 2024년 40.35억원에서 2025년 33.95억원으로, SLS 매출이 94.00억원에서 90.23억원으로 감소한 것으로 기재되어 있어 두 자료의 설명이 다르다."
+  },
+  {
+   "en": "The overview says the company plans to vertically integrate and build a product line around thermal sensors, camera modules and related systems through collaboration with Hanwha Systems, and to develop additional products.",
+   "ko": "개요에 따르면 당사는 한화시스템과의 협업을 통해 열화상 센서, 카메라 모듈 및 관련 시스템을 수직화, 계열화하고 추가 제품을 개발할 예정이다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The Quantum Red Mini camera order still has KRW 10.8bn in backlog with delivery through 30 April 2026. The company says it internally judges that fully delivering the expected sales under this contract is practically difficult, because camera demand fell sharply after the COVID-19 boom ended.",
+   "ko": "퀀텀레드미니 카메라 수주는 잔고 108억원이 남아 있으며 납기는 2026년 4월 30일까지이다. 코로나19 특수가 끝나면서 열영상 카메라 수요가 급감했으며, 계약상 매출 예상금액을 전부 이행하기는 현실적으로 어렵다고 내부적으로 판단하고 있다고 밝혔다."
+  },
+  {
+   "en": "Infrared thermal camera revenue fell to KRW 0.24bn in FY2025 from KRW 0.447bn in FY2024 and KRW 0.685bn in FY2023.",
+   "ko": "적외선 열영상 카메라 매출은 2023년 6.85억원, 2024년 4.47억원에서 2025년 2.4억원으로 줄었다."
+  },
+  {
+   "en": "The source states that the average price of a product can move with demand for the vehicles it is applied to, because specifications change by vehicle even within the same product.",
+   "ko": "원문에 따르면 동일 제품이라도 적용 차량에 따라 사양이 일부 달라 단가 차이가 생기며, 적용 차량의 수요 변동에 따라 제품별 평균 가격이 변동할 수 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001355",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

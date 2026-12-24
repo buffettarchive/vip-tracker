@@ -1,0 +1,140 @@
+{
+ "tagline": {
+  "en": "Fabless maker of T-Con and TED display driver ICs for Korean display panel makers",
+  "ko": "국내 디스플레이 패널 업체向 T-Con과 TED IC를 설계하는 팹리스 업체"
+ },
+ "overview": {
+  "en": [
+   "Anapass is a fabless semiconductor company founded in 2002 and listed on KOSDAQ in November 2010. It designs T-Con (timing controller) chips and TED (TCON Embedded Driver) ICs for display panels. Production is outsourced to foundries such as UMC.",
+   "Anapass sells these chips mainly to Korean display panel makers. In the cumulative first nine months of 2023, OLED T-Con/TED made up 77.5% of revenue, LCD T-Con 0.7%, and other items, including service revenue, 21.8%. LCD T-Con sales fell sharply after the customer shut down its mid and large LCD fabs, and the customer had shut down all LCD fabs by 4Q22. The report says the company's T-Con now supplies the customer's IT OLED panels, starting with tablets.",
+   "The company has an associate, GCT Semiconductor, Inc., in which it held a 27.6% stake as of end-September 2023. GCT is a US communications chip fabless company founded in 1998 by Anapass founder and CEO 이경호, and it filed for a NYSE listing through a merger with a SPAC in December 2023."
+  ],
+  "ko": [
+   "아나패스는 2002년 설립되어 2010년 11월 코스닥 시장에 상장한 디스플레이용 반도체 팹리스 업체이다. 디스플레이 패널을 구동하는 T-Con(Timing Controller)과 모바일용 TED(TCON Embedded Driver) IC를 설계하며, 생산은 UMC 등 파운드리에 위탁한다.",
+   "아나패스는 국내 디스플레이 패널 업체를 주요 고객으로 칩을 판매한다. 2023년 3분기 누적 매출 비중은 OLED T-Con/TED 77.5%, LCD T-Con 0.7%, 용역매출 등 기타 21.8%였다. 고객사가 중대형 LCD Fab을 단계적으로 Shutdown하면서 LCD T-Con 공급이 크게 감소했으며, 고객사는 2022년 4분기에 LCD Fab을 모두 Shutdown했다. 현재는 고객사의 태블릿을 시작으로 IT OLED 패널용 T-Con을 공급하고 있다고 보고서는 설명한다.",
+   "관계회사인 GCT Semiconductor, Inc.에 2023년 9월말 기준 27.6% 지분을 보유하고 있다. GCT는 아나패스 창업자인 이경호 대표이사가 1998년 설립한 통신용 반도체 팹리스 미국 법인으로, 2023년 12월 기업인수목적회사와의 합병을 통한 뉴욕증권거래소 상장을 위해 SEC에 증권신고서를 제출했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Cumulative 3Q23 revenue mix",
+   "ko": "2023년 3분기 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "OLED T-Con/TED",
+    "ko": "OLED T-Con/TED",
+    "pct": 77.5
+   },
+   {
+    "en": "LCD T-Con",
+    "ko": "LCD T-Con",
+    "pct": 0.7
+   },
+   {
+    "en": "Other (including service revenue)",
+    "ko": "기타 (용역매출 등)",
+    "pct": 21.8
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "T-Con (timing controller) for mid and large LCD and OLED panels, which converts image data from the DTV SoC into the timing and order the DDI needs",
+   "ko": "중대형 LCD 및 OLED 패널용 T-Con, DTV SoC에서 받은 영상 데이터를 DDI가 요구하는 시간과 순서로 변환하는 칩"
+  },
+  {
+   "en": "TED (TCON Embedded Driver) IC for mobile OLED panels, which combines T-Con, DDI and GRAM in one chip",
+   "ko": "모바일 OLED 패널용 TED IC, T-Con, DDI, GRAM을 하나의 칩에 집적한 제품"
+  },
+  {
+   "en": "T-Con for premium notebook OLED panels, with mass production announced in February 2023",
+   "ko": "프리미엄 노트북 OLED 패널용 T-Con, 2023년 2월 양산 발표"
+  }
+ ],
+ "customers": {
+  "en": "The main customers are Korean display panel makers. The report does not name the IT OLED customer, but says the company holds a high T-Con share there and that the customer's 2024 IT OLED shipments are expected to rise about 50% YoY excluding North American smartphone makers. The company is registered as a Samsung Electronics component supplier (2008) and was named an excellent cooperative partner by Samsung Display (2017, 2018). The customer's large QD-OLED panels use T-Con supplied by competitors.",
+  "ko": "주요 고객은 국내 디스플레이 패널 업체이다. 보고서는 IT OLED 고객사를 특정하지 않았으나, 동사가 해당 고객사에서 높은 T-Con 점유율을 확보하고 있다고 설명한다. 고객사의 2024년 IT OLED 출하량은 북미 스마트폰 업체향을 제외하고도 전년대비 약 50% 이상 확대될 것으로 파악된다. 동사는 2008년 삼성전자 부품공급 업체로 등록되었고, 삼성디스플레이 우수 협력사로 2017년과 2018년에 선정되었다. 고객사의 대형 QD-OLED 패널용 T-Con은 경쟁사가 공급하고 있다."
+ },
+ "competition": {
+  "en": "The source gives no market share or rank for the company. It states that the company has a high share of T-Con supply to its customer's IT OLED business. The only competitor named is in QD-OLED T-Con, where the source says competitors supply the chips without naming them. For context, Omdia shows 2022 small and mid OLED panel shares of SDC 56%, BOE 12%, LGD 11%, Visonox 6%, Everdisplay 6%, and others 9%. These are panel makers, not competitors of the company.",
+  "ko": "보고서는 동사의 시장점유율이나 순위를 제시하지 않았다. 고객사 IT OLED향 T-Con에서 높은 점유율을 확보하고 있다고만 설명한다. 경쟁사는 고객사 대형 QD-OLED향 T-Con 공급사로 언급되었으나 이름은 특정되지 않았다. 참고로 Omdia 기준 2022년 중소형 OLED 패널 점유율은 SDC 56%, BOE 12%, LGD 11%, Visonox 6%, Everdisplay 6%, 기타 9%이다. 이는 패널 업체의 점유율이며 동사의 경쟁사 점유율이 아니다."
+ },
+ "milestones": [
+  {
+   "year": "2002",
+   "en": "Founded as Anachips Inc. in November 2002",
+   "ko": "2002년 11월 주식회사 아나칩스로 설립"
+  },
+  {
+   "year": "2008",
+   "en": "Registered as a Samsung Electronics component supplier and began full-scale T-Con deliveries",
+   "ko": "삼성전자 부품공급 업체로 등록되고 본격적으로 T-Con 납품 시작"
+  },
+  {
+   "year": "2010",
+   "en": "Listed on KOSDAQ in November 2010",
+   "ko": "2010년 11월 코스닥 시장 상장"
+  },
+  {
+   "year": "2018",
+   "en": "Announced mass production of TED IC chipsets for mobile OLED panels",
+   "ko": "모바일 OLED 패널용 TED IC 칩셋 양산 발표"
+  },
+  {
+   "year": "2023",
+   "en": "Announced mass production of T-Con for premium notebook OLED panels in February",
+   "ko": "2023년 2월 프리미엄 노트북 OLED 패널용 T-Con 양산 발표"
+  },
+  {
+   "year": "2023",
+   "en": "Announced TED IC adoption in a flagship foldable phone (Google Pixel Fold) in May",
+   "ko": "2023년 5월 플래그십 폴더블폰(구글 픽셀 폴드)에 모바일 OLED 패널용 TED IC 채택 발표"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2024 revenue of KRW 100.9bn, up 66.3% YoY, and operating profit of KRW 15.4bn, up 123.5% YoY.",
+   "ko": "보고서는 2024년 매출액 1,009억원(+66.3% YoY), 영업이익 154억원(+123.5% YoY)을 전망한다."
+  },
+  {
+   "en": "The report expects the operating margin to improve to 15.3% as sales of T-Con for mid-size OLED, which it describes as more profitable, grow.",
+   "ko": "보고서는 수익성이 상대적으로 좋은 중형 OLED향 T-Con 매출 확대로 영업이익률이 15.3%로 개선될 것으로 전망한다."
+  },
+  {
+   "en": "The report expects the customer's 2024 IT OLED shipments to rise about 50% YoY excluding North American smartphone makers, which it expects to lift T-Con sales.",
+   "ko": "보고서는 고객사의 2024년 IT OLED 출하량이 북미 스마트폰 업체향을 제외하고도 전년대비 약 50% 이상 확대되어 T-Con 매출을 끌어올릴 것으로 기대한다."
+  },
+  {
+   "en": "The report expects mobile TED volumes to grow, citing higher domestic customer shipments of mid-to-high-end smartphones and an expected recovery in the global smartphone market in 2024.",
+   "ko": "보고서는 국내 고객사의 중고가 스마트폰 출하량이 해외 고객사를 크게 상회하는 점과 2024년 글로벌 스마트폰 시장 개선을 근거로 TED 물량이 증가할 것으로 기대한다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "LCD T-Con sales fell sharply after the customer shut down its LCD fabs, and the customer had closed all LCD fabs by 4Q22.",
+   "ko": "고객사의 LCD Fab Shutdown에 따라 LCD T-Con 공급이 크게 감소했으며, 고객사는 2022년 4분기에 LCD Fab을 모두 Shutdown했다."
+  },
+  {
+   "en": "The customer's large QD-OLED T-Con is supplied by competitors, so the company is not positioned in that segment.",
+   "ko": "고객사의 대형 QD-OLED향 T-Con은 경쟁사가 공급하고 있다."
+  },
+  {
+   "en": "The report says the smartphone market is not favorable and expects 2023 global smartphone shipments to fall about 3.1% YoY.",
+   "ko": "보고서는 전반적인 스마트폰 시장이 우호적이지 않다고 보며, 2023년 글로벌 스마트폰 출하량이 약 -3.1% YoY 감소할 것으로 예상한다."
+  }
+ ],
+ "governance": {
+  "en": "As of end-September 2023, the largest shareholder is CEO 이경호 with 13.9%. Other related parties hold 1.4%, bringing the largest shareholder and related parties to 15.4%. 아이베스트투자 holds 9.1%, and the company holds treasury shares equal to 1.4%. The report's valuation table shows a dividend yield of 0.0% for 2020 to 2024F.",
+  "ko": "2023년 9월말 기준 최대주주는 이경호 대표이사로 지분율 13.9%이다. 기타 특수관계인이 1.4%를 보유해 최대주주 및 특수관계인 지분율 합은 15.4%이다. 아이베스트투자가 9.1%를 보유하고 있으며, 동사는 1.4%에 해당하는 자기주식을 보유하고 있다. 보고서의 재무표에서 2020년부터 2024F까지 배당수익률은 0.0%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "70481",
+  "date": "2024-01-11",
+  "title": "IT OLED 확대와 함께 성장 기대",
+  "page": "https://m.stock.naver.com/research/company/70481"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,153 @@
+{
+ "tagline": {
+  "en": "Supplies AI chip design IP: NPU, on-chip interconnect and memory controller/PHY blocks",
+  "ko": "AI 반도체 설계용 NPU와 인터커넥트, 메모리 컨트롤러, PHY IP를 공급하는 기업"
+ },
+ "overview": {
+  "en": [
+   "Open Edges Technology is a semiconductor IP company founded in December 2017. It designs reusable circuit blocks that chip designers, such as fabless companies and design houses, license into their SoCs instead of designing those functions from scratch. Its core portfolio covers an NPU for AI computation, an on-chip interconnect for moving data between blocks, a DDR memory controller, and DDR PHY for the physical data link to external memory. The company also says it is expanding into HBM.",
+   "The company earns revenue in two main ways. License revenue is booked when an IP is delivered to a customer, after customization that typically takes one to two quarters, so backlog converts to revenue with a lag of about half a year. Royalty revenue follows when the IP is in a customer's chip in mass production and is tied to chip shipment volumes. The source notes that not every license leads to royalties, since an IP adopted in design may not reach mass production.",
+   "The source describes the global IP market as an oligopoly with high entry barriers and strict track record requirements. It names Arm as the global IP market leader, and Synopsys and Cadence as larger players that started in EDA software. Open Edges reported FY2025 revenue of KRW 16.1bn (+4.8% YoY) and an operating loss of KRW 28.9bn, which it attributes to upfront R&D spending typical of the IP business. As of end April 2026 it had 75 cumulative license agreements and more than 30 customers, including Samsung Electronics, SK hynix and Micron."
+  ],
+  "ko": [
+   "오픈엣지테크놀로지는 2017년 12월 설립된 반도체 설계자산(IP) 전문기업이다. 팹리스와 디자인하우스가 SoC를 설계할 때 필요한 기능 블록을 미리 설계해 두고, 이를 고객이 라이선스로 도입하도록 공급한다. 주요 제품군은 AI 연산을 담당하는 NPU, 블록 간 데이터 이동을 담당하는 인터커넥트, DDR 메모리 컨트롤러, 외부 메모리와 데이터를 주고받는 DDR PHY로 구성된다. 회사는 HBM 영역으로도 제품군을 넓혀가고 있다고 밝혔다.",
+   "수익은 두 가지 방식으로 발생한다. 라이선스 매출은 고객사 요구에 맞춘 커스터마이징을 거쳐 IP가 인도되는 시점에 인식되며, 이 과정에 통상 1~2개 분기가 소요되어 수주잔고가 매출로 전환되기까지 반년가량의 시차가 있다. 로열티 매출은 IP가 고객사 칩에 탑재되어 양산에 들어간 뒤 칩 판매량 또는 출하량에 연동되어 발생한다. 다만 설계 단계에서 채택된 IP가 최종 양산까지 이어지지 않을 수 있어 모든 라이선스가 로열티로 연결되지는 않는다고 설명했다.",
+   "보고서는 글로벌 IP 시장을 진입장벽이 높고 엄격한 트랙레코드를 요구하는 과점 시장으로 설명한다. 글로벌 IP 시장 1위 사업자로 Arm을 들었고, EDA에서 출발한 Synopsys와 Cadence를 주요 경쟁 사업자로 언급했다. 오픈엣지테크놀로지의 2025년 연간 매출액은 161억원(YoY +4.8%), 영업손실은 -289억원이었으며, 회사는 이를 IP 사업 특성상 선행 투입되는 개발비에 따른 결과로 판단했다. 2026년 4월말 기준 누적 라이선스 계약은 75건, 고객사는 삼성전자, SK하이닉스, 마이크론 등을 포함해 30개 이상이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue mix by business line (25.01 to 25.12)",
+   "ko": "2025년 사업부문별 매출 비중 (25.01~25.12)"
+  },
+  "items": [
+   {
+    "en": "License",
+    "ko": "라이선스",
+    "pct": 67.6
+   },
+   {
+    "en": "Maintenance",
+    "ko": "유지보수",
+    "pct": 26.1
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 5.6
+   },
+   {
+    "en": "Royalty",
+    "ko": "로열티",
+    "pct": 0.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "NPU (neural processing unit IP): the AI computation block in a chip, used in on-device AI and edge devices",
+   "ko": "NPU(신경망처리장치) IP: 칩 내 AI 연산을 담당하는 블록으로, 온디바이스 AI와 엣지 기기에 쓰인다"
+  },
+  {
+   "en": "On-chip interconnect IP: moves data between IP blocks inside an SoC to reduce bottlenecks",
+   "ko": "온칩 인터커넥트 IP: SoC 내부에서 IP 블록 사이의 데이터 이동을 담당해 병목을 줄인다"
+  },
+  {
+   "en": "DDR memory controller IP: manages data flow between the chip and external memory",
+   "ko": "DDR 메모리 컨트롤러 IP: 칩과 외부 메모리 사이의 데이터 흐름을 관리한다"
+  },
+  {
+   "en": "DDR PHY IP: the physical interface for high-speed data transfer to external memory, including LPDDR5X on Samsung 5nm (SF5A)",
+   "ko": "DDR PHY IP: 외부 메모리와 고속으로 데이터를 송수신하는 물리 인터페이스이며, 삼성 5나노(SF5A) LPDDR5X PHY 라이선스와 실리콘 검증을 마쳤다"
+  },
+  {
+   "en": "HBM-related IP: the company says it is widening its product range into HBM",
+   "ko": "HBM 관련 IP: 회사는 HBM 영역으로 제품군을 넓혀가고 있다고 밝혔다"
+  }
+ ],
+ "customers": {
+  "en": "Customers include Samsung Electronics, SK hynix and Micron (US), among more than 30 customers. Samsung Foundry is an important ecosystem partner, as the company was selected as an official partner of Samsung's SAFE IP ecosystem in 2018.",
+  "ko": "고객사는 삼성전자, SK하이닉스, 마이크론(미국) 등을 포함해 30개 이상이다. 2018년 삼성 파운드리 IP 생태계인 SAFE의 공식 파트너로 선정되었다."
+ },
+ "competition": {
+  "en": "The source does not state the company's market share or rank. It describes the IP market as an oligopoly with a few leading players. Named global peers are Arm (described as the global IP market leader, strong in CPU IP), Synopsys and Cadence (mainly EDA businesses that also sell IP).",
+  "ko": "보고서는 회사의 시장점유율이나 순위를 밝히지 않았다. IP 시장은 상위 업체 중심의 과점 구조로 설명되며, 글로벌 경쟁 사업자로 Arm(글로벌 IP 시장 1위, CPU IP 강점), Synopsys와 Cadence(주력은 EDA이며 IP 사업도 함께 영위)가 언급되었다."
+ },
+ "milestones": [
+  {
+   "year": "2017",
+   "en": "Founded in December as a semiconductor IP company",
+   "ko": "12월 반도체 설계자산(IP) 전문기업으로 설립"
+  },
+  {
+   "year": "2018",
+   "en": "Selected as an official partner of Samsung Foundry's SAFE ecosystem and launched interconnect IP",
+   "ko": "삼성 파운드리 SAFE 생태계 공식 파트너로 선정되고 인터커넥트 IP를 출시"
+  },
+  {
+   "year": "2020",
+   "en": "Launched memory controller IP and signed its first PHY IP supply contract",
+   "ko": "메모리 컨트롤러 IP를 출시하고 첫 PHY IP 공급계약을 체결"
+  },
+  {
+   "year": "2022",
+   "en": "Released 7nm LPDDR5x and HBM3 test chips",
+   "ko": "7나노 LPDDR5x 및 HBM3 테스트칩을 선보임"
+  },
+  {
+   "year": "2024",
+   "en": "Completed licensing and silicon verification of Samsung 5nm (SF5A) LPDDR5X PHY, covering 2023 to 2024",
+   "ko": "2023~2024년 삼성 5나노(SF5A) LPDDR5X PHY 라이선스 및 실리콘 검증을 완료"
+  },
+  {
+   "year": "2025",
+   "en": "Cumulative license agreements reached 71 by year end. The US subsidiary completed liquidation in August",
+   "ko": "연말 누적 라이선스 계약 71건을 기록했고, 미국 법인은 8월에 청산을 완료"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 17.9bn (+11.4% YoY) and an operating loss of KRW 23.1bn, with the loss narrowing",
+   "ko": "보고서는 2026년 매출액 179억원(YoY +11.4%), 영업적자 231억원을 전망하며 적자 폭이 축소될 것으로 예상했다"
+  },
+  {
+   "en": "The report expects domestic and overseas orders to concentrate in 2H26, and cost pressure to ease after the North America reduction and larger government subsidies",
+   "ko": "보고서는 2026년 하반기에 국내외 수주가 집중될 가능성이 높고, 북미법인 정리와 정부보조금 확대로 비용 부담이 완화될 것으로 전망했다"
+  },
+  {
+   "en": "The source cites the government K-on-device AI semiconductor program, a 2026 to 2030 project totaling KRW 800.2bn (8,002억원), as a medium to long-term driver",
+   "ko": "보고서는 2026~2030년 5년간 총 8,002억원 규모인 정부의 K-온디바이스 AI 반도체 기술개발 사업을 중장기 수혜 요인으로 꼽았다"
+  },
+  {
+   "en": "The report expects rising demand for LPDDR5X and higher memory IP at Samsung foundry advanced nodes of 8nm and below",
+   "ko": "보고서는 삼성 파운드리 8나노 이하 첨단 공정에서 LPDDR5X 이상 메모리 IP 수요가 확대될 것으로 예상했다"
+  }
+ ],
+ "risks": [
+  {
+   "en": "License agreements do not always convert to royalties, since an adopted IP may not reach mass production",
+   "ko": "라이선스 계약이 모두 로열티로 이어지지 않으며, 설계 단계에서 채택된 IP가 양산까지 가지 않을 수 있다"
+  },
+  {
+   "en": "Results depend on the speed at which license backlog converts to revenue, and on customers' mass production and shipment volumes for royalties",
+   "ko": "실적은 라이선스 수주잔고의 매출 전환 속도와, 로열티 측면에서 고객사의 양산 성공 여부와 출하량에 좌우된다"
+  },
+  {
+   "en": "The company remains loss-making, with the 2025 operating loss widening and the 2026 loss still forecast at KRW 23.1bn",
+   "ko": "2025년 영업손실이 확대되었고, 2026년에도 231억원의 영업적자가 전망되는 등 적자 기조가 이어진다"
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is CEO Lee Seong-hyun, who held about 13.48 percent after the April 2026 third-party rights offering. The largest shareholder and related parties combined hold about 14.94 percent, including 10 related persons. The cover lists Lee Seong-hyun and 9 others at 15.43 percent. Atinum Growth Investment Partnership 2023 rose from 8.02 percent to about 11.9 percent after the offering. Stonebridge New Growth 4.0 Investment Partnership was diluted to about 7.7 percent. Free float is about 65.7 percent. Subsidiaries are The Six Semiconductor (Canada) and Openedges Technology Japan, both 100 percent owned. Open Edges Square, the domestic online IP sales platform, is 100 percent owned on an ordinary share basis, but 65.4 percent on a voting basis after considering redeemable convertible preferred shares held by financial investors. The source does not mention dividends or treasury shares, with the dividend yield shown as 0.0 percent for each year.",
+  "ko": "최대주주는 이성현 대표로, 2026년 4월 제3자배정 유상증자 이후 지분율은 약 13.48%이다. 특별관계자 10인을 포함한 최대주주 및 특수관계인 합산 지분율은 약 14.94%이다. 표지에는 이성현 외 9인이 15.43%로 표시되어 있다. 에이티넘성장투자조합2023은 유상증자 이후 기존 8.02%에서 약 11.9%로 확대되었고, 스톤브릿지 신성장4.0투자조합은 희석으로 약 7.7%가 되었다. 기타 유동주식은 약 65.7%이다. 자회사로 캐나다 The Six Semiconductor와 일본 Openedges Technology Japan은 지분 100%를 보유하고 있다. 국내 온라인 IP 세일즈 플랫폼 법인 오픈엣지스퀘어는 보통주 기준 지분 100%이나, 재무적 투자자가 보유한 상환전환우선주를 고려한 의결권 기준 지분율은 65.4%이다. 보고서는 배당수익률을 연도별로 0.0%로 표시했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "93859",
+  "date": "2026-07-03",
+  "title": "AI SoC 병목을 푸는 인프라 IP 기업",
+  "page": "https://m.stock.naver.com/research/company/93859"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,135 @@
+{
+ "tagline": {
+  "en": "Network separation and secure data transfer software for public and defense clients",
+  "ko": "공공, 국방, 통신 고객을 대상으로 망연계 및 보안 솔루션을 공급하는 소프트웨어 기업"
+ },
+ "overview": {
+  "en": [
+   "Hansak is a software company founded in 1992 that develops network link (망연계) and security solutions. The company listed on KOSDAQ in October 2023. It began by developing and supplying telecom carrier systems, including a traffic control system, a spam SMS filtering system and an e-fax solution. It started supplying network link solutions, which transfer data between internet and intranet networks, in 2011.",
+   "According to the 1H24 business report, revenue is split into goods 17%, products 61% and services 22%. The four main products are SecureGate for network link, PassGuard for password management, OfficeGate for secure e-fax and UNIBILL for telecom billing. Two wholly owned subsidiaries are included in consolidation: HS Security (100%), which sells IT solutions, and Incom Information and Communication (100%), an administrative support solution company that Hansak acquired on July 1, 2024. For FY2023, consolidated revenue was KRW 24.1bn (+10.0% YoY) and operating profit was KRW 2.6bn (+41.9% YoY).",
+   "The report places the company in the domestic network separation and link solution market, which it says is driven by cloud adoption. The market size and the company's reference base are described in the competition section. The report does not name any competitors."
+  ],
+  "ko": [
+   "한싹은 1992년 설립된 망연계 및 보안 솔루션 소프트웨어 전문기업이며, 2023년 10월 코스닥 시장에 상장했다. 설립 초에는 이동통신사업자를 대상으로 통신 관제 시스템, 스팸문자필터링 서비스 시스템, 전자팩스 등의 솔루션을 개발해 납품했다. 2011년부터는 인터넷망과 인트라넷망 간 자료전송을 가능하게 하는 망연계 솔루션을 납품하기 시작했다.",
+   "1H24 사업보고서 기준 매출 비중은 상품 17%, 제품 61%, 용역 22%로 구분된다. 주요 제품은 망연계 솔루션 SecureGate, 패스워드관리 솔루션 PassGuard, 보안전자팩스 OfficeGate, 통합 빌링 솔루션 UNIBILL의 4가지이다. 연결대상 종속회사는 IT솔루션 판매업을 영위하는 에이치에스 시큐리티(지분율 100.0%)와 2024년 7월 1일 인수한 행정지원 솔루션 전문기업 인콤정보통신(지분율 100.0%)의 2개사이다. 2023년 연간 연결기준 매출액은 241억원(+10.0% YoY), 영업이익은 26억원(+41.9% YoY)이다.",
+   "보고서는 클라우드 환경 확산으로 망분리 및 망연계 솔루션 시장이 성장할 것으로 보고 있다. 시장 규모와 고객 레퍼런스는 경쟁 항목에서 정리했다. 보고서는 경쟁사를 명시하지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue mix, 1H24 business report",
+   "ko": "1H24 사업보고서 기준 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Goods",
+    "ko": "상품",
+    "pct": 17
+   },
+   {
+    "en": "Products",
+    "ko": "제품",
+    "pct": 61
+   },
+   {
+    "en": "Services",
+    "ko": "용역",
+    "pct": 22
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "SecureGate, a network link solution that transfers files and streams data between separated networks, with CC EAL4 and GS grade 1 certification, used by government, defense and enterprise customers",
+   "ko": "SecureGate 망연계 솔루션으로, 분리된 망 환경에서 파일 전송과 서버 간 실시간 데이터 연계를 제공하며 CC인증 EAL4와 GS 1등급을 획득했다. 국방, 공공기관, 기업 고객이 주로 사용한다"
+  },
+  {
+   "en": "PassGuard, an automated password management solution for server, network, security equipment, CCTV, database and application platforms, supporting OTP and fingerprint authentication without agent installation",
+   "ko": "PassGuard 패스워드관리 솔루션으로, 서버, 네트워크, 보안장비, CCTV, 데이터베이스, 애플리케이션 등 다양한 플랫폼의 계정과 패스워드를 자동으로 관리한다. 에이전트 설치 없이 통합 관리가 가능하다고 설명했다"
+  },
+  {
+   "en": "OfficeGate, a secure e-fax solution that sends and receives faxes from PCs and mobile devices with encryption and approval functions, used by public, financial and general enterprises",
+   "ko": "OfficeGate 보안전자팩스 솔루션으로, PC와 모바일에서 팩스를 송수신하며 암호화와 결재승인 기능을 제공한다. 공공, 금융, 일반 기업이 개인정보 보호 환경에서 사용한다"
+  },
+  {
+   "en": "UNIBILL, an integrated billing solution for managing telecom service fees, covering product applications, pricing and discount policies, settlement and personal information security",
+   "ko": "UNIBILL 통합 빌링 솔루션으로, 통신 서비스 요금의 계산, 청구, 수납과 상품 신청, 할인 정책, 정산 등을 처리한다"
+  }
+ ],
+ "customers": {
+  "en": "Main customers are public institutions, defense-related public enterprises, telecom carriers, hospitals, and financial institutions and companies. Medium to long term, the company plans to win overseas customers directly in Southeast Asia and Latin America, based on its domestic enterprise references.",
+  "ko": "주고객은 공공기관, 국방 공기업, 이동통신사, 병원, 금융기관 및 금융사이다. 중장기적으로는 국내 기업향 납품 레퍼런스를 바탕으로 동남아와 중남미에서 해외 고객을 직접 확보할 계획이다."
+ },
+ "competition": {
+  "en": "The report states that SecureGate has more than 1,500 domestic customers, including financial institutions and companies, and describes this as the largest domestic reference base. It also states that SecureGate ranks first in deliveries to local government smart city integrated platform projects. The domestic network separation and link market was about KRW 167.7bn in 2020, growing at an average 31.1% a year since 2014, according to the Korea Information Security Industry Association. The public procurement market for these solutions was KRW 22.0bn in 2021, growing at an average 14.8% a year, based on Public Procurement Service data. The report does not name competitors.",
+  "ko": "보고서는 SecureGate가 금융기관, 기업 등 1,500여개 국내 고객사를 확보해 국내 최대 레퍼런스를 보유했다고 밝혔다. 또한 지자체 스마트시티 통합플랫폼 사업 납품 실적 1위라고 밝혔다. 한국정보보호산업협회에 따르면 국내 망분리 및 망연계 시장 규모는 2020년 약 1,677억원으로 2014년 이후 연평균 31.1% 성장했다. 조달청 자료 기준 공공부문 망분리 및 망연계 솔루션 시장 규모는 2021년 220억원이며 연평균 14.8% 성장하고 있다. 보고서는 경쟁사를 명시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "1992",
+   "en": "Founded as a software company for telecom solutions",
+   "ko": "통신 솔루션 소프트웨어 기업으로 설립되었다"
+  },
+  {
+   "year": "2011",
+   "en": "Began developing and supplying network link solutions, with SecureGate as the main product",
+   "ko": "망연계 솔루션 개발 및 납품을 시작했으며, 이후 SecureGate를 주력 제품으로 업그레이드했다"
+  },
+  {
+   "year": "2019",
+   "en": "Launched password management and secure e-fax solutions, expanding the product line",
+   "ko": "패스워드관리 솔루션과 보안전자팩스 솔루션을 출시해 제품군을 확대했다"
+  },
+  {
+   "year": "2023",
+   "en": "Listed on the KOSDAQ market in October",
+   "ko": "10월 코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2024",
+   "en": "Acquired Incom Information and Communication on July 1, 2024, a company providing administrative support solutions",
+   "ko": "2024년 7월 1일 행정지원 솔루션 전문기업 인콤정보통신을 인수했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report highlights technology competitiveness and customer diversification as the basis for stable growth, and expects new businesses such as an AI security mail service to contribute over the medium to long term.",
+   "ko": "보고서는 기술 경쟁력과 고객 다변화를 안정적 성장의 바탕으로 보았으며, AI 보안 메일 서비스 등 신사업이 중장기적으로 기여할 것으로 기대했다."
+  },
+  {
+   "en": "The report expects 2024 revenue of KRW 27.7bn (+15.0% YoY) and operating profit of KRW 1.8bn (-30.9% YoY). It cites continued SecureGate growth and revenue from homenetwork security and CDS, offset by higher labor costs and ordinary R&D expenses.",
+   "ko": "보고서는 2024년 매출액을 277억원(+15.0% YoY), 영업이익을 18억원(-30.9% YoY)으로 전망했다. 망연계 솔루션 성장과 홈네트워크 보안 솔루션 및 CDS 사업 매출 발생을 근거로 들었으며, 인건비 부담과 경상연구개발비 증가가 영업이익 감소 요인이라고 보았다."
+  },
+  {
+   "en": "The report expects financial network separation regulation to ease over the medium term, which it says could accelerate digital transition and push network solution vendors to develop more flexible products.",
+   "ko": "보고서는 금융권 망분리 규제가 중장기적으로 완화되어 디지털 전환이 가속화될 것으로 예상했으며, 망연계 솔루션 업체들이 유연하게 적용 가능한 개량 제품을 개발할 것으로 전망했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Demand from public and defense customers is tied to government policy intent, which the report says is unavoidable.",
+   "ko": "공공기관 및 국방 부문 수요가 정부의 정책 의지에 연동되는 것은 불가피하다고 보고서는 밝혔다."
+  },
+  {
+   "en": "The report expects operating profit to decline in 2024 because of higher labor costs and rising ordinary R&D expenses.",
+   "ko": "보고서는 인건비 부담과 경상연구개발비 증가로 2024년 영업이익이 감소할 것으로 전망했다."
+  },
+  {
+   "en": "According to the report, the new businesses it highlights must become visible in revenue before they support profitability recovery.",
+   "ko": "보고서에 따르면 신사업이 수익성 회복으로 이어지려면 향후 매출로 가시화되어야 한다."
+  }
+ ],
+ "governance": {
+  "en": "As of the end of 2Q24, the largest shareholder is Lee Ju-do, representative director, with 37.08%. Including six related parties, the largest shareholder and related parties hold 59.05%, according to the 2Q24 business report. Lee, born in 1962, founded the company in 1992 and has served as representative director since then.",
+  "ko": "2024년 2분기말 기준 최대주주는 이주도 대표이사로 지분율 37.08%이다. 특수관계인 6인을 포함한 최대주주 및 특수관계인 지분율은 59.05%이며, 2024년 2분기 사업보고서 기준이다. 이주도 대표이사는 1962년생으로 1992년 한싹을 창업했고 창업 이래 대표이사직을 맡고 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "76786",
+  "date": "2024-08-21",
+  "title": "망연계 및 보안 솔루션 분야 강소기업",
+  "page": "https://m.stock.naver.com/research/company/76786"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

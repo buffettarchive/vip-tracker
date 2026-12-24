@@ -1,0 +1,149 @@
+{
+ "tagline": {
+  "en": "Automotive cybersecurity and in-vehicle electronics firm that added parts manufacturing through 2026 acquisitions",
+  "ko": "자동차 사이버보안과 전장 제어 소프트웨어에 2026년 인수를 통해 부품 제조를 더한 업체"
+ },
+ "overview": {
+  "en": [
+   "FESCARO was founded in July 2016 by automotive electronics software developers and a white hacker. It sells cybersecurity products that help carmakers meet vehicle security regulations, mainly UN R155 and R156. Its business now runs from software to hardware: embedded cybersecurity software, a security gateway controller, in-vehicle electronics control development, and automotive parts manufacturing. The company listed on KOSDAQ on 10 December 2025 under the technology growth company special listing route.",
+   "Revenue comes from several sources. Embedded cybersecurity projects are contracted per project with OEMs and Tier 1 and Tier 2 suppliers, and some chip-level software is licensed on a per-chip royalty basis. The gateway controller earns development revenue first, followed by mass production revenue tied to vehicle output, which the source says usually lasts five years. Government work is awarded through public bids on the Korea Public Procurement Service platform. The parts business, JS Automotive, supplies wiring harnesses, connectors and electronic modules to parts makers from factories in Incheon, Vietnam and China. It was consolidated from 1 May 2026, so the 1H26 figures include only two months of it.",
+   "The source describes automotive cybersecurity as a regulation-driven market, where certification is a precondition for selling vehicles. It does not give FESCARO market share or a competitive rank. The source notes that the company acted as an auxiliary body supporting certification reviews under the CSMS framework in Korea. Consolidated revenue for 1H26 was KRW 17.1bn."
+  ],
+  "ko": [
+   "페스카로는 2016년 7월 자동차 전장 소프트웨어 개발자와 화이트해커가 공동으로 설립했다. 유엔 규정 155호와 156호 등 차량 보안 규제 대응을 위한 사이버보안 제품을 완성차 제작사에 공급한다. 사업 영역은 임베디드 사이버보안 소프트웨어, 보안 게이트웨이 제어기, 전장 제어 소프트웨어 개발, 자동차 부품 제조로 이어진다. 2025년 12월 10일 기술성장기업 특례로 코스닥에 상장됐다.",
+   "매출은 여러 경로에서 발생한다. 임베디드 사이버보안 사업은 완성차 제작사와 1차, 2차 부품사를 대상으로 프로젝트 단위로 계약하며, 반도체에 내장하는 보안 소프트웨어는 칩당 로열티를 받는 모델도 확장하고 있다. 게이트웨이 제어기는 선행 개발 단계의 개발 매출 이후 차량 생산 대수에 연동되는 양산 매출이 발생하며, 양산은 통상 5년간 이어진다고 보고서는 설명한다. 정부 사업은 조달청 나라장터 공개입찰로 수주한다. 부품 사업은 2026년 5월 편입된 JS오토모티브가 인천 본사와 베트남, 중국 공장에서 전장 모듈, 와이어링 하네스, 커넥터를 생산해 부품 제조사에 공급하며, 편입 이후 2개월분만 2026년 반기 실적에 반영됐다.",
+   "보고서는 자동차 사이버보안을 규제와 인증 중심의 시장으로 설명한다. 규제 인증을 받지 못하면 차량을 판매할 수 없기 때문이다. 보고서는 페스카로의 시장점유율이나 업계 순위는 제시하지 않는다. 국내에서는 사이버보안 관리체계 인증의 보조기관으로 지정되어 인증 심사와 기술 검증을 지원했다고 설명한다. 2026년 반기 연결 매출은 171억원이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue share",
+   "ko": "2026년 반기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Embedded cybersecurity",
+    "ko": "임베디드 사이버보안",
+    "pct": 44
+   },
+   {
+    "en": "Vehicle electronics solutions",
+    "ko": "차량전장 솔루션",
+    "pct": 20
+   },
+   {
+    "en": "Automotive parts manufacturing",
+    "ko": "자동차 부품 제조",
+    "pct": 36
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Vehicle component security software that protects individual ECUs, using virtual HSM technology so that general-purpose chips can run equivalent security functions without a dedicated HSM core",
+   "ko": "가상 HSM 기술을 적용해 HSM 하드웨어 코어가 없는 범용 반도체에도 보안 기능을 소프트웨어로 구현하는 제어기별 보안 솔루션"
+  },
+  {
+   "en": "Security gateway controller with firewall, intrusion detection and OTA update functions, developed in-house in both hardware and software",
+   "ko": "방화벽, 침입탐지, OTA 기능을 통합한 자체 개발 보안 게이트웨이 제어기"
+  },
+  {
+   "en": "Web-based CSMS Portal that helps carmakers manage cybersecurity regulation work from design through monitoring after mass production",
+   "ko": "완성차 제작사의 사이버보안 규제 대응 업무를 설계부터 양산 후 모니터링까지 관리하는 웹 기반 CSMS 포털"
+  },
+  {
+   "en": "Government and public agency cybersecurity projects, including operation of a car cybersecurity response management system for KATRI from 2025",
+   "ko": "정부와 공공기관 대상 사이버보안 사업으로, 2025년부터 한국교통안전공단 자동차안전연구원 대응관리시스템 운영사업을 단독 수행"
+  },
+  {
+   "en": "Electronics control development service that builds software for high-performance controllers that parts makers are developing for mass production, based on AUTOSAR",
+   "ko": "부품사가 양산 개발 중인 고성능 제어기의 AUTOSAR 기반 소프트웨어를 개발해 주는 전장제어 개발솔루션"
+  },
+  {
+   "en": "Automotive electronic modules, wiring harnesses and connectors manufactured by JS Automotive for parts makers",
+   "ko": "JS오토모티브가 부품 제조사에 공급하는 전장 모듈, 와이어링 하네스, 커넥터"
+  }
+ ],
+ "customers": {
+  "en": "The source names OEM customers only as K company, which signed an integrated security solution project in July 2021, and says the company supplies OEMs and Tier 1 and Tier 2 suppliers. Other named customers are a Chinese semiconductor company, which signed a development and supply contract in November 2024, and Daedong, an agricultural machinery maker, which awarded a cybersecurity project in September 2025. Government customers include KATRI under the Ministry of Land, Infrastructure and Transport and public agencies such as KISA and ETRI. JS Automotive sells to parts makers.",
+  "ko": "보고서는 완성차 고객을 K사로만 표기하고, 2021년 7월 통합보안 솔루션 공급 프로젝트를 수행했다고 설명한다. 그 밖에 2024년 11월 보안 소프트웨어 개발 및 공급 계약을 맺은 중국 반도체 기업, 2025년 9월 사이버보안 프로젝트를 수주한 농기계 업체 대동이 있다. 정부 고객은 국토교통부 산하 한국교통안전공단 자동차안전연구원이며, 한국인터넷진흥원과 한국전자통신연구원 등과 정부 연구용역도 수행했다. 부품 사업의 고객은 부품 제조사다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "Founded in July 2016 by automotive electronics software developers and a white hacker",
+   "ko": "2016년 7월 자동차 전장 소프트웨어 개발자와 화이트해커가 공동 설립"
+  },
+  {
+   "year": "2021",
+   "en": "Began an integrated security solution supply project with a domestic carmaker K in July, which the source describes as a turning point",
+   "ko": "2021년 7월 국내 완성차 제작사 K사와 통합보안 솔루션 공급 프로젝트에 착수하며 사업의 전환점을 맞음"
+  },
+  {
+   "year": "2023",
+   "en": "Supplied in-house gateway controllers to all K company models from October 2023 and supported four international certifications in November 2023",
+   "ko": "2023년 10월부터 자체 게이트웨이 제어기를 K사 전 차종에 양산 공급하기 시작하고, 2023년 11월 국제 인증 4건 획득을 지원"
+  },
+  {
+   "year": "2025",
+   "en": "Listed on KOSDAQ on 10 December 2025 under the technology growth company special listing route",
+   "ko": "2025년 12월 10일 기술성장기업 특례로 코스닥 상장"
+  },
+  {
+   "year": "2026",
+   "en": "Acquired 100% of Motrap for KRW 5.0bn on 5 January, a software developer for in-vehicle electronics controllers",
+   "ko": "1월 5일 전장제어 소프트웨어 개발사 모트랩 지분 100%를 50억원에 취득"
+  },
+  {
+   "year": "2026",
+   "en": "Acquired 70% of JS Automotive for KRW 2.8bn on 1 May, a parts manufacturer of electronic modules, wiring harnesses and connectors",
+   "ko": "5월 1일 자동차부품 제조기업 JS오토모티브 지분 70%를 28억원에 확보"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 51.8bn (518억원, up 211.5% YoY) and operating profit of KRW 2.3bn (23억원, up 162% YoY), driven by two companies newly consolidated from 2026",
+   "ko": "보고서는 2026년 매출액 518억원(전년 대비 211.5% 증가), 영업이익 23억원(전년 대비 162% 증가)을 전망하며, 2026년부터 2개 기업이 신규 연결 편입되면서 외형이 확장된다고 설명"
+  },
+  {
+   "en": "The report says the company has completed the value chain from software to hardware through the Motrap and JS Automotive acquisitions, and that the market's high expectations need to be justified by financial results",
+   "ko": "보고서는 모트랩과 JS오토모티브 인수로 소프트웨어에서 하드웨어까지 밸류체인이 완성됐다고 설명하고, 시장의 높은 기대감을 정당화할 재무 성과가 중요하다고 평가"
+  },
+  {
+   "en": "The report notes that the company's PBR is similar to peers in the auto parts sector, but its ROE is at a low level",
+   "ko": "보고서는 동종 업계 대비 PBR은 유사하나 ROE는 낮은 수준이라고 평가"
+  },
+  {
+   "en": "The report says demand is set by regulation timing, with Korean rules extending to all models in August 2027, and that a one-year delay in a past Korean law revision delayed contracts that had been expected earlier",
+   "ko": "보고서는 국내 규제가 2027년 8월 전 차종으로 확대되며, 과거 자동차관리법 개정 시행이 1년가량 유예되면서 계약이 함께 지연된 전례가 있다고 설명"
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue timing depends on regulation schedules. The report notes that a one-year delay in a past Korean law revision delayed contracts that had been expected earlier.",
+   "ko": "매출 시점은 규제 일정에 좌우된다. 보고서는 과거 국내 자동차관리법 개정 시행이 1년가량 유예되면서 계약이 지연된 전례를 언급한다."
+  },
+  {
+   "en": "The report says financial results must justify market expectations, and notes that ROE is at a low level relative to peers.",
+   "ko": "보고서는 시장의 기대감을 정당화할 재무 성과가 필요하며, ROE가 동종 업계 대비 낮은 수준이라고 지적한다."
+  },
+  {
+   "en": "The report notes that hardware-including products carry raw material costs, and projects the 2026F operating margin at 4.4%, compared with 5.3% in 2025.",
+   "ko": "보고서는 하드웨어를 포함하는 제품은 원재료비가 발생한다고 설명하며, 영업이익률은 2025년 5.3%에서 2026F 4.4%로 전망했다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is Hong Seok-min, CEO, with 34.68%. The second largest shareholder, Lee Hyun-jung, an internal director, holds 10.36%. Koo Seong-seo and Lee Young-tak, registered directors, hold 0.41% each. The total for the largest shareholder and related parties is 45.86% as of 2Q26. The company holds no treasury shares and no employee stock ownership association shares.",
+  "ko": "최대주주는 홍석민 대표이사로 지분율 34.68%다. 2대 주주인 이현정 사내이사가 10.36%를 보유하고, 등기임원 구성서와 이영탁이 각각 0.41%를 보유한다. 2026년 2분기 말 기준 최대주주 및 특수관계인 지분율 합계는 45.86%다. 자사주와 우리사주조합 보유분은 없다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "95914",
+  "date": "2026-08-28",
+  "title": "자동차 보안 수직계열화 업체",
+  "page": "https://m.stock.naver.com/research/company/95914"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

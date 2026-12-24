@@ -1,0 +1,104 @@
+{
+ "tagline": {
+  "en": "Optical amplifiers, RFoG and DAS optical transceivers, and industrial fiber lasers for telecom and industry",
+  "ko": "통신용 광증폭기, RFoG 및 DAS 광송수신 모듈, 산업용 광섬유레이저 제조사"
+ },
+ "overview": {
+  "en": [
+   "LiComm was founded in November 1999 by optical researchers and converted to a corporation in March 2000. Its core product is the optical amplifier, which boosts weakened optical signals directly without optical-electrical-optical conversion. The company also sells analog optical transceivers for CATV networks (RFoG), optical transceiver modules for mobile repeater systems (DAS), optical repeater products, and fiber lasers for industrial processing and rangefinding. Its customers are telecom equipment makers, telecom operators and data center operators.",
+   "Product sales for FY2025 totaled 17,688 million KRW (KRW 17.7bn), against 13,136 million KRW in FY2024 and 19,463 million KRW in FY2023. By product line in FY2025, optical amplifiers were 9,906 million KRW, fiber lasers 4,271 million KRW, optical repeaters 2,742 million KRW and optical transceivers 753 million KRW. The report states that domestic direct sales account for about 10% of total sales, and overseas sales run mainly through independent local dealers in Japan and parts of Europe. The order status table shows a year-end order backlog of 6,583 million KRW.",
+   "The report does not state a market share for LiComm itself. It describes Ssolid (쏠리드), a DAS customer, as fifth in global DAS market share, and says LiComm has supplied it with various optical transceiver modules for about 15 years. In single channel amplifiers, the report says Chinese competitors are catching up because the products are structurally simpler, and it argues that LiComm keeps its position through fast technical response and verified components. The company states that its SFP+ EDFA is the smallest optical amplifier that can currently be supplied worldwide."
+  ],
+  "ko": [
+   "라이콤은 1999년 11월 광 관련 연구원들이 주축이 되어 설립되었고, 2000년 3월 법인으로 전환되었다. 주력 제품은 약해진 광신호를 광-전-광 변환 없이 직접 증폭하는 광증폭기이다. 이 밖에 RFoG 등 CATV망용 아날로그 광송수신기, 이동통신 중계기용 광송수신 모듈, 광중계기 제품, 산업 가공 및 거리측정용 광섬유레이저를 판매하고 있다. 주요 고객은 통신장비 제조사, 통신사업자, 데이터센터 사업자이다.",
+   "2025년 제품 매출 합계는 17,688백만원(KRW 17.7bn)이며, 2024년은 13,136백만원, 2023년은 19,463백만원이었다. 2025년 제품군별로는 광증폭기 9,906백만원, 광섬유레이저 4,271백만원, 광중계기 2,742백만원, 광송수신기 753백만원이었다. 보고서는 국내 직접판매가 전체 매출의 약 10% 수준이라고 밝혔으며, 해외 판매는 일본과 유럽 일부 지역의 독립 대리점을 통해 주로 이루어진다고 했다. 수주현황 표에 따르면 수주잔고는 6,583백만원이다.",
+   "보고서에는 라이콤 자체의 시장점유율이 기재되어 있지 않다. 보고서는 DAS 고객사인 쏠리드가 세계 DAS 시장 점유율 5위라고 설명하며, 라이콤이 약 15년간 쏠리드에 다양한 광송수신 모듈을 공급해 왔다고 밝혔다. 단일 채널 광증폭기 시장에서는 제품 구조가 상대적으로 단순하여 중국 업체의 추격이 늘고 있다고 보고서는 설명했다. 회사는 SFP+ EDFA가 현재 전 세계적으로 공급 가능한 가장 작은 광증폭기라고 밝히고 있다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Optical amplifiers (single channel, multi channel WDM, high power, Raman, EDFA and EYDFA for CATV) used to restore optical signal strength over long-distance and metro backbone networks",
+   "ko": "광신호 세기를 복구하고 장거리 및 메트로 백본망 전송을 가능하게 하는 광증폭기(단일 채널, 다채널 WDM, 고출력, 라만, CATV용 EDFA 및 EYDFA)"
+  },
+  {
+   "en": "Pluggable optical amplifiers, including the SFP+ EDFA, that fit existing system platforms without extra hardware, used for data center networks",
+   "ko": "기존 시스템 플랫폼에 추가 장치 없이 장착하는 플러거블형 광증폭기(SFP+ EDFA 포함), 데이터센터 네트워크용"
+  },
+  {
+   "en": "Analog optical transceivers for RFoG (Radio Frequency over Glass) that carry broadcast and data signals over a single fiber in CATV networks",
+   "ko": "CATV망에서 하나의 광케이블로 방송과 데이터 신호를 전송하는 RFoG용 아날로그 광송수신기(R-ONU 포함)"
+  },
+  {
+   "en": "Optical transceiver modules for DAS (Distributed Antenna System) repeaters that convert base station RF signals to optical signals for remote antenna units",
+   "ko": "기지국 RF 신호를 광신호로 변환해 원격 안테나 유닛으로 전달하는 DAS 중계기용 광송수신 모듈"
+  },
+  {
+   "en": "Fiber lasers for automated welding and precision machining, rangefinders for drones and military uses, and a transmitter platform for automotive LiDAR",
+   "ko": "자동화 용접 및 정밀 가공용 광섬유레이저, 드론 및 군용 거리측정기, 차량용 라이다 송신기 플랫폼"
+  }
+ ],
+ "customers": {
+  "en": "The report names a Japanese Tier 1 telecom system maker for DWDM amplifiers, a major European telecom operator for RFoG optical transceivers (more than 500,000 units supplied), data center operators and internet service providers for pluggable amplifiers, and Ssolid (쏠리드) for DAS modules for about 15 years. It also cites Gaon Group (가온그룹) as a large domestic new customer for repeater products from 2020, European CATV operators as the target for CATV amplifiers, and European subsidiaries in Germany, France, Sweden and Denmark as major overseas customers.",
+  "ko": "보고서는 DWDM 광증폭기의 일본 Tier 1급 시스템 제조사, RFoG 광송수신기의 유럽 최대 통신사업자(50만대 이상 공급), 플러거블 광증폭기의 데이터센터 및 종합 인터넷 서비스 사업자, DAS 광송수신 모듈의 쏠리드(약 15년 공급)를 언급했다. 또한 2020년부터 협력한 국내 대형 신규 고객으로 가온그룹을 들었으며, CATV용 증폭기는 유럽 CATV 사업자를 겨냥한 제품이라고 설명했다. 주요 해외 고객사로는 독일, 프랑스, 스웨덴, 덴마크 법인이 포함된다고 밝혔다."
+ },
+ "competition": {
+  "en": "The report gives no market share or rank for LiComm itself. It cites Ssolid (쏠리드), a customer, as ranked fifth in global DAS market share. In single channel optical amplifiers, the report says Chinese competitors are catching up. No other competitor is named in the source.",
+  "ko": "보고서는 라이콤 자체의 시장점유율이나 순위를 제시하지 않았다. 고객사인 쏠리드가 세계 DAS 시장 점유율 5위라고 언급했다. 단일 채널 광증폭기에서는 중국 업체의 추격이 늘고 있다고 설명했으며, 보고서에 다른 경쟁사는 명시되어 있지 않다."
+ },
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Founded in November by researchers in the optical field",
+   "ko": "11월 광 분야 연구원들이 주축이 되어 설립"
+  },
+  {
+   "year": "2001",
+   "en": "Set up a corporate R&D institute and achieved the first domestic localization of optical amplifiers",
+   "ko": "기업부설연구소를 설립하고 국내 최초로 광증폭기 국산화를 달성"
+  },
+  {
+   "year": "2010",
+   "en": "Succeeded in developing a 2.7GHz class DAS optical transceiver module, after starting 2.1GHz class development in 2009",
+   "ko": "2009년 2.1GHz급 DAS 광송수신모듈 개발을 시작한 뒤 2010년 2.7GHz급 개발에 성공"
+  },
+  {
+   "year": "2016",
+   "en": "Developed a fiber laser based rangefinder able to measure a 20km long-distance target",
+   "ko": "20km 장거리 표적을 측정하는 광섬유레이저 기반 거리측정기를 개발"
+  },
+  {
+   "year": "2019",
+   "en": "Developed a combined 3kW fiber laser system",
+   "ko": "결합형 3kW 광섬유레이저 시스템을 개발"
+  },
+  {
+   "year": "2022",
+   "en": "Began full-scale mass production of pluggable optical amplifiers after customer qualification",
+   "ko": "고객 인증을 마친 플러거블형 광증폭기의 본격 양산을 시작"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Chinese competitors are catching up in single channel optical amplifiers, which the report describes as structurally simpler products",
+   "ko": "단일 채널 광증폭기는 구조가 상대적으로 단순하여 중국 업체의 추격이 늘고 있다고 보고서는 설명했다"
+  },
+  {
+   "en": "In 2021, COVID-19 delayed projects at some customers, and sales declined partly as a result",
+   "ko": "2021년 코로나 상황으로 일부 고객사의 사업이 지연되어 매출이 일부 감소했다"
+  },
+  {
+   "en": "Japanese sales fell 61% in 2023 compared with 2022, which the report attributes to deteriorating US-China relations and digestion of excess inventory",
+   "ko": "일본 매출은 2022년 대비 61% 감소했으며, 보고서는 미중 관계 악화와 과잉재고 소진 등의 영향이라고 설명했다"
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323000697",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,143 @@
+{
+ "tagline": {
+  "en": "Network security equipment and managed security services for data centers and enterprises",
+  "ko": "데이터센터용 네트워크 보안 장비와 보안 관제 서비스를 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Piolink, founded in 2000 and listed on KOSDAQ in August 2013, develops network products for data centers and sells them to enterprises and public institutions. Its core lines are security switches, application delivery controllers (ADC), web application firewalls, and hyper-converged infrastructure (HCI) products. It also provides security control (monitoring and response) and security consulting services, which the source describes as one of its two business pillars.",
+   "Revenue comes from two segments. Network and information security solution manufacturing accounted for 61% of business mix in 1H26, and security services for 39%. Hardware and solutions are sold to public institutions, financial firms, large and mid-sized companies, and universities. Export share was 19% in 1H26, up from 15% in 1H25, with new customers in Japan and Southeast Asia.",
+   "The source describes Piolink as a small network solution and security company. Its ADC product line (PAS series) accounted for 30% to 40% of total revenue according to the source, making it the largest single product. The company's product material claims the top share of the domestic ADC market, but the source gives no market share figure. The company's security switches are compared with products from Cisco and HP abroad and Dasan Networks and Ubiquoss in Korea."
+  ],
+  "ko": [
+   "파이오링크는 2000년 설립되어 2013년 8월 코스닥 시장에 상장한 기업이다. 데이터센터 최적화를 위한 네트워크 제품을 개발해 기업과 공공기관에 공급하며, 주요 제품은 보안스위치, ADC, 웹방화벽, HCI 등이다. 또한 보안 관제와 보안 컨설팅 서비스를 제공하고 있으며, 원문은 이를 사업의 두 축 중 하나로 설명하고 있다.",
+   "매출은 두 부문에서 발생한다. 2026년 상반기 사업 비중은 네트워크 및 정보보안 솔루션 제조 부문 61%, 보안 서비스 부문 39%였다. 제품과 솔루션은 공공기관, 금융기업, 대기업 및 중견기업, 대학교 등에 공급된다. 2026년 상반기 수출 비중은 19%로 2025년 상반기 15%보다 4%p 늘었으며, 일본과 동남아 지역에서 신규 고객을 확보하는 중이다.",
+   "원문은 파이오링크를 소규모 네트워크 솔루션 및 보안 전문기업으로 설명하고 있다. ADC 제품군인 PAS 시리즈는 원문 기준 전체 매출의 30%에서 40%를 차지해 단일 제품 중 가장 비중이 크다. 회사 제품 자료에는 국내 ADC 시장 점유율 1위라는 문구가 있으나, 원문에는 점유율 수치가 제시되지 않았다. 보안스위치는 해외에서 미국 시스코와 미국 HP, 국내에서 다산네트웍스와 유비쿼스 등과 경쟁하는 것으로 원문에 나와 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 business mix",
+   "ko": "2026년 상반기 사업 비중"
+  },
+  "items": [
+   {
+    "en": "Network and information security solution manufacturing",
+    "ko": "네트워크 및 정보보안 솔루션 제조 부문",
+    "pct": 61
+   },
+   {
+    "en": "Security services (security control and consulting)",
+    "ko": "보안 서비스 부문 (보안 관제 및 컨설팅)",
+    "pct": 39
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Security switch (TiFRONT): L2 switches with security functions for internal office and data center networks, with zero trust access control and cloud-based management",
+   "ko": "보안스위치(TiFRONT): 사무실 및 데이터센터 내부망에 쓰이는 보안 기능 중심의 L2 스위치로, 제로 트러스트 접근통제와 클라우드 기반 관리를 지원한다"
+  },
+  {
+   "en": "ADC (PAS series): application delivery controller that distributes traffic across servers and keeps applications running without interruption, for on-premise and cloud environments",
+   "ko": "ADC(PAS 시리즈): 서버에 몰리는 트래픽을 분산해 애플리케이션을 중단 없이 전송하는 장비로, 온프레미스와 클라우드 환경에 모두 쓰인다"
+  },
+  {
+   "en": "Web application firewall (WEBFRONT): protects web servers from web attacks, unauthorized logins and data leaks, with throughput from 600Mbps to 40Gbps",
+   "ko": "웹방화벽(WEBFRONT): 웹 공격, 부정 로그인, 민감정보 유출 등으로부터 웹서버를 보호하며, 처리 성능은 600Mbps에서 40Gbps까지 제품군이 있다"
+  },
+  {
+   "en": "HCI (POPCON HCI): hyper-converged product that combines server, storage and network equipment in one system, sold since around 2021 to 2022",
+   "ko": "HCI(POPCON HCI): 서버, 스토리지, 네트워크 장비를 하나의 시스템으로 통합한 제품으로, 2021년에서 2022년경부터 판매되기 시작했다"
+  },
+  {
+   "en": "Security control service: outsourced 24/7 monitoring and response to security threats, delivered remotely, in the cloud, in hybrid form, or on-site at the customer",
+   "ko": "보안 관제 서비스: 24시간 365일 보안 위협을 모니터링하고 대응을 위탁받는 서비스로, 원격, 클라우드, 하이브리드, 파견 형태로 제공된다"
+  },
+  {
+   "en": "Security consulting: ISMS and ISMS-P certification support, ISO 27001 consulting, vulnerability assessment and penetration testing, personal data protection consulting, and training",
+   "ko": "보안 컨설팅: ISMS 및 ISMS-P 인증 지원, ISO 27001 컨설팅, 취약점 진단 및 모의해킹, 개인정보보호 컨설팅, 교육 서비스 등을 제공한다"
+  }
+ ],
+ "customers": {
+  "en": "Customers are spread across public institutions, financial firms, large and mid-sized companies, and universities, with no concentration in one industry according to the source. Export share was 19% in 1H26 (15% in 1H25), and the company is adding public institutions, universities and IT companies in Japan and Southeast Asia as new customers.",
+  "ko": "고객은 공공기관, 금융기업, 대기업, 중견기업, 대학교 등으로 분산되어 있으며, 원문에 따르면 특정 산업에 쏠려 있지 않다. 수출 비중은 2026년 상반기 19%, 2025년 상반기 15%였으며, 일본과 동남아의 공공기관, 대학교, IT 기업을 신규 고객으로 확보하는 중이다."
+ },
+ "competition": {
+  "en": "The company's product material states it holds the top share of the domestic ADC market, and its PAS-K is described as the best-selling product on the Public Procurement Service marketplace, but the source gives no market share figure. Named ADC competitors are F5, Citrix and Radware. Named security switch competitors are Cisco and HP (overseas) and Dasan Networks and Ubiquoss (Korea).",
+  "ko": "회사 제품 자료에는 국내 ADC 시장 점유율 1위라는 내용과 조달청 나라장터에서 PAS-K가 판매 1위를 기록하고 있다는 내용이 있으나, 원문에는 점유율 수치가 없다. ADC 경쟁사로는 미국 F5, 미국 씨트릭스, 이스라엘 라드웨어가 언급되었다. 보안스위치 경쟁사는 해외의 미국 시스코와 미국 HP, 국내의 다산네트웍스와 유비쿼스가 언급되었다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded by Cho Young-cheol, then a researcher at the Seoul National University automation systems lab, and six colleagues",
+   "ko": "조영철 대표이사 등 서울대학교 자동화시스템 연구소 연구원 6명이 공동 창업했다"
+  },
+  {
+   "year": "2004",
+   "en": "Set up a Japan branch as the base for local business, and launched the PAS application delivery switch",
+   "ko": "일본지사를 설립해 현지 사업 진출의 기반을 다졌다"
+  },
+  {
+   "year": "2013",
+   "en": "Listed on the KOSDAQ market in August",
+   "ko": "2013년 8월 코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2015",
+   "en": "NHN Entertainment became largest shareholder in March, investing KRW 20.6bn for a 29.7% stake through a share purchase and a third-party rights offering",
+   "ko": "2015년 3월 NHN엔터테인먼트가 최대주주가 되었으며, 구주매입과 제3자배정 유상증자로 총 206억원을 투자해 29.7% 지분을 확보했다"
+  },
+  {
+   "year": "2015",
+   "en": "Started the security control service business alongside security switches, with security consulting services fully launched in 2018",
+   "ko": "보안스위치 외에 보안 관제 서비스 사업을 시작했으며, 보안 컨설팅 서비스는 2018년 본격화되었다"
+  },
+  {
+   "year": "2021",
+   "en": "Largest shareholder changed from NHN to Igloo Corporation in October, as NHN sold its stake to focus on cloud data center operations",
+   "ko": "2021년 10월 최대주주가 NHN에서 이글루코퍼레이션으로 변경되었다. NHN그룹은 클라우드 데이터센터 운영 사업에 집중하기 위해 지분을 매각했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 consolidated revenue of KRW 74.7bn (up 13.8% YoY) and operating profit of KRW 8.0bn (up 47.6% YoY), driven by growth in the network service segment, which it says has better margins.",
+   "ko": "원문은 2026년 연결 기준 매출액 747억원(전년 대비 13.8% 증가)과 영업이익 80억원(전년 대비 47.6% 증가)을 전망한다. 마진이 상대적으로 좋은 네트워크 서비스 부문의 성장이 근거로 제시되었다."
+  },
+  {
+   "en": "The report notes that 1H26 revenue rose to KRW 28.7bn from KRW 26.7bn in 1H25 (up 7.3%), but operating losses continued, so the stock has not attracted market attention.",
+   "ko": "원문에 따르면 2026년 상반기 매출액은 287억원으로 2025년 상반기 267억원보다 7.3% 증가했으나, 영업적자가 이어져 시장의 주목을 받지 못하고 있다."
+  },
+  {
+   "en": "The report cites strong seasonality, with results concentrated in the second half and especially the fourth quarter, as one factor behind the valuation discount. It expects the discount could ease if quarterly concentration falls and export share rises.",
+   "ko": "원문은 실적이 하반기, 특히 4분기에 집중되는 계절성이 밸류에이션 할인의 한 요인으로 작용하고 있다고 보았다. 분기 실적 집중도가 완화되고 수출 비중이 확대되면 할인이 줄어들 수 있다고 전망했다."
+  },
+  {
+   "en": "The report puts the stock at a 2026F PER of 5.9x and cites Japan export growth and Southeast Asia expansion as potential upside to profitability.",
+   "ko": "원문은 2026년 예상 PER을 5.9배로 제시하고, 일본 수출 증가 가능성과 중장기적인 동남아 수출 확대가 수익성 개선 요인이 될 수 있다고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Earnings are highly seasonal and concentrated in the fourth quarter, which the report cites as a factor weighing on valuation.",
+   "ko": "실적이 4분기에 집중되는 계절성이 강하며, 원문은 이를 밸류에이션을 누르는 요인으로 꼽았다."
+  },
+  {
+   "en": "The company recorded operating losses in 1H26 even though revenue grew 7.3%.",
+   "ko": "2026년 상반기 매출이 7.3% 증가했음에도 영업적자가 이어졌다."
+  }
+ ],
+ "governance": {
+  "en": "Igloo Corporation (IGLOO) is the largest shareholder with 31.04% as of the 2026 half-year report, and Igloo is a security company that consolidates Piolink as a subsidiary based on de facto control. Including three related parties, the largest shareholder group holds 42.24%. Cho Young-cheol, the CEO and a founder, is the second largest shareholder with 10.31%. The company's ownership changed from NHN Entertainment (29.7% after 2015) to Igloo in October 2021. The subsidiary PIOPLATFORM, Inc. was established in July 2024, with Piolink holding 54.0%.",
+  "ko": "2026년 반기 사업보고서 기준 최대주주인 이글루코퍼레이션이 31.04%를 보유하고 있으며, 최대주주 등 4인 합산 지분율은 42.24%이다. 이글루는 실질지배력을 근거로 파이오링크를 연결대상 종속기업으로 반영하고 있다. 조영철 대표이사는 창업 멤버로 10.31%를 보유한 2대 주주이다. 종속기업 PIOPLATFORM, Inc.는 2024년 7월 설립되었으며 파이오링크의 지분율은 54.0%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96034",
+  "date": "2026-09-08",
+  "title": "데이터센터용 네트워크 장비 및 보안 관제 관련 강소기업",
+  "page": "https://m.stock.naver.com/research/company/96034"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

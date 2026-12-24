@@ -1,0 +1,79 @@
+{
+ "tagline": {
+  "en": "Korean software maker of integration, document security and cloud monitoring solutions",
+  "ko": "연계, 문서 보안, 클라우드 모니터링 솔루션을 개발하는 국내 소프트웨어 회사"
+ },
+ "overview": {
+  "en": [
+   "Innotena develops and sells software in three segments: integration solutions that connect applications, on-premise and cloud systems, and AI or big data platforms through Open API links; security solutions that centralize documents in the cloud; and cloud solutions for application performance and cloud infrastructure monitoring. It also builds, maintains and supports the systems it sells.",
+   "Revenue comes from software licenses, construction services and maintenance fees. The source says prices are hard to set as a standard because each customer's requirements, system environment, capacity and staffing differ. Sales are made directly in all segments, with the integration business sometimes contracted through large Korean SI companies such as Samsung SDS, SK, LG CNS and Hanwha Systems, and the security business sold partly through regional partners and a partner with many customers, Douzone Bizon.",
+   "The company says its security business is built on Mpower Cloud and the G Drive service for about 100,000 central government officials of the Ministry of the Interior and Safety. Its AI platform MOAI is applied mainly within the security business, where document-based AI services are in demand. The source gives no market share or industry ranking for the company."
+  ],
+  "ko": [
+   "당사는 연계, 보안, 클라우드 세 개 사업부문에서 소프트웨어를 개발하고 판매한다. 연계솔루션사업은 기업 내외부 애플리케이션, 온프레미스와 클라우드, AI와 빅데이터 간 연계를 Open API 방식으로 지원하는 솔루션이다. 보안솔루션사업은 클라우드 기반 문서 중앙화 솔루션을 다루며, 클라우드솔루션사업은 APM 등 클라우드 인프라와 애플리케이션 모니터링 서비스를 제공한다. 세 사업 모두 솔루션 구축과 유지보수를 함께 수행한다.",
+   "수익은 솔루션 제품, 구축 서비스, 유지보수에서 발생한다. 원문에 따르면 고객사마다 요구 조건, 시스템 환경, 솔루션 종류, 용량, 투입 인력과 기간이 달라 일반적인 제품 가격을 산출하기 어렵다. 판매는 모든 사업에서 직접 판매 방식으로 이루어진다. 연계솔루션은 삼성SDS, SK, LG CNS, 한화시스템 등 대기업 계열 SI 회사를 경유하는 경우와 고객과 직접 계약하는 경우가 있다. 보안솔루션은 지방 영업 협력사와 다수 고객사를 보유한 더존비즈온 등과 협력하여 영업 기회를 발굴한다.",
+   "당사는 보안솔루션의 기반으로 행정안전부 중앙부처 공무원 10만명을 위한 G드라이브 구축 사례와 엠파워 클라우드를 제시한다. AI 플랫폼 모아이(MOAI)는 Chatbot 등 앱과 서비스에 적용되며, 문서 기반 AI 서비스 수요가 많아 보안솔루션사업 중심으로 AI 사업을 추진한다. 원문에는 시장 점유율이나 업계 순위에 관한 수치가 없다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "MI, ILink, MI API, MI Advanced, MI MFT, IIP and MTE: integration software for connecting applications, systems and APIs, including Open API links for data and digital services",
+   "ko": "MI, ILink, MI API, MI Advanced, MI MFT, IIP, MTE: 애플리케이션, 시스템, API 간 연계를 위한 소프트웨어이며 Open API 연계를 포함한다"
+  },
+  {
+   "en": "Mpower Cloud, Mpower EZis-C, Mpower SFS, Mpower S-Filter and Mpower Capsule: cloud document centralization and document security products for secure data use and collaboration",
+   "ko": "Mpower Cloud, Mpower EZis-C, Mpower SFS, Mpower S-Filter, Mpower Capsule: 클라우드 환경에서 보안을 유지하며 데이터 활용과 협업을 지원하는 문서 중앙화 및 문서 보안 제품이다"
+  },
+  {
+   "en": "Cloud observability and monitoring software, including APM and network and application monitoring based on packet analysis, covering Metrics, Logs, Traces, Events and Security data with AIOps",
+   "ko": "APM 등을 포함한 클라우드 옵저버빌리티 및 모니터링 소프트웨어이며 패킷 분석 기반 네트워크 및 애플리케이션 모니터링과 AIOps 기능을 포함한다"
+  },
+  {
+   "en": "MOAI (MOcomsys AI): AI platform applied to chatbots and other apps and services, mainly in document-based AI services within the security business",
+   "ko": "모아이(MOAI, MOcomsys AI): 챗봇 등 앱과 서비스에 적용되는 AI 플랫폼이며 주로 보안솔루션사업의 문서 기반 AI 서비스에 활용된다"
+  }
+ ],
+ "customers": {
+  "en": "Large Korean enterprises and public bodies. Named integration customers include WooriCard, GS Retail, Shinhan Investment Corp, NH Nonghyup Bank, KDB Industrial Bank of Korea, NH Property and Casualty Insurance, Shinhan Bank and S-Oil, as direct contracts, and clients reached through Samsung SDS, SK, LG CNS and Hanwha Systems. Named cloud solution core customers are Hyundai Motor Group and POSCO. The security business cites the Ministry of the Interior and Safety, the National Information Society Agency, Heungkuk Fire and Marine Insurance and the Korea Transportation Safety Authority as reference sites.",
+  "ko": "대기업과 공공기관이 주요 고객이다. 연계솔루션은 우리카드, GS리테일, 신한투자증권, 농협중앙회, KDB산업은행, 농협손해보험, 신한은행, S-Oil과 직접 계약하며, 삼성SDS, SK, LG CNS, 한화시스템 등 SI 회사를 경유하는 고객도 있다. 클라우드솔루션의 핵심 고객으로는 현대차그룹과 포스코가 언급된다. 보안솔루션은 행정안전부, 한국지능정보사회진흥원, 흥국화재, 한국교통안전공단을 구축 사례로 제시한다."
+ },
+ "competition": {
+  "en": "The source gives no market share or industry ranking. The company describes itself as the developer of the G Drive cloud storage used by the Ministry of the Interior and Safety, which it calls the largest user base in Korea, and as having a verified distributed file system track record. Competitors named in the source are IBM MQ, IBM API Connect, IBM ACE and Vitria Businessware in integration, and Dynatrace and Netscout in cloud monitoring. The security business has no named foreign competitor.",
+  "ko": "원문에는 시장 점유율이나 업계 순위가 없다. 당사는 행정안전부 클라우드저장소 G드라이브의 개발사이며 국내 최초이자 최대 사용자를 보유했다고 설명한다. 원문에 언급된 경쟁사는 연계 분야의 IBM MQ, IBM API Connect, IBM ACE, Vitria Businessware, 클라우드 모니터링 분야의 Dynatrace와 Netscout이다. 보안솔루션사업은 경쟁사를 명시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2017",
+   "en": "Began building the G Drive service for about 100,000 central government officials of the Ministry of the Interior and Safety, described in the source as the largest deployment in Korea at the time",
+   "ko": "행정안전부 중앙부처 공무원 10만명을 위한 G드라이브 구축을 시작했으며, 원문은 당시 국내 최대 규모라고 설명한다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source says the company plans to use the brand value built through G Drive and other reference sites to widen its share in the security business through various sales channels",
+   "ko": "원문에 따르면 당사는 G드라이브 등 구축 사례로 높인 브랜드 가치를 바탕으로 다양한 영업 채널을 통해 보안솔루션사업의 점유율을 넓힐 계획이다"
+  },
+  {
+   "en": "The source says the cloud solution business, which has relied on direct technical sales to a limited customer base, plans to expand webinars, direct mail and viral marketing to reach more customers",
+   "ko": "원문에 따르면 제한된 고객에 집중해 온 클라우드솔루션사업은 웨비나, DM, 바이럴 마케팅을 확대해 영업 대상을 넓힐 계획이다"
+  },
+  {
+   "en": "The source says the integration business plans to offer system diagnosis and upgrades to existing customers, and to offer its own or Standard Edition solutions to price-sensitive SMB customers",
+   "ko": "원문에 따르면 연계솔루션사업은 기존 고객에게 정밀 진단과 업그레이드를 제안하고, 가격에 민감한 SMB 고객에게는 자체 솔루션 또는 Standard Edition을 제안할 계획이다"
+  },
+  {
+   "en": "The source reports 2025 new orders of KRW 28.12bn (28,118,195 thousand KRW) and an order backlog of KRW 18.25bn at period end (18,248,026 thousand KRW), with integration accounting for KRW 15.71bn of the backlog",
+   "ko": "원문은 2025년 1월부터 12월까지 신규 수주금액을 28,118,195천원(28.12bn원)으로, 보고기간말 수주잔고를 18,248,026천원(18.25bn원)으로 기재했으며, 이 중 연계솔루션 수주잔고는 15,710,805천원이다"
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000465",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

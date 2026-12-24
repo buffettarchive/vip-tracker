@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Hospital information system (HIS) maker and operator for Korean and overseas hospitals",
+  "ko": "국내외 병원을 대상으로 병원정보시스템(HIS)을 개발, 판매, 운영하는 헬스케어 IT 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Ezcaretech develops, sells, operates and maintains hospital information systems (HIS), the software that runs hospital clinical and management work. Its main products are BESTCare, an on-premise HIS installed on the hospital's own servers, and EDGE&NEXT, a cloud-based HIS. The company was spun off from Seoul National University Hospital in 2001 and listed on KOSDAQ in March 2019.",
+   "Revenue comes from three streams: system development and sales (SI), operation and maintenance (SM), and cloud services. In 1Q26, SM accounted for 58.19% of consolidated revenue, SI for 36.18% and cloud services for 5.63%. The source notes that SM contracts are long-term and provide stable earnings, and that SI build projects are recognized on a percentage-of-completion basis. Hospital customers sign contracts directly or through public competitive tenders in Korea, and overseas sales go through its Japan and US subsidiaries and a Middle East joint venture.",
+   "The source describes domestic electronic medical record (EMR) penetration above 90% and HIS replacement cycles of 7 to 10 years, which it says sustains demand for replacement and upgrades. It states that Ezcaretech has the largest number of installations among large hospitals in Korea. BESTCare is used by 25% of Korean tertiary hospitals according to the source. Overseas, BESTCare has been installed in more than 20 hospitals, with exports to Saudi Arabia, the UAE, the US and Japan."
+  ],
+  "ko": [
+   "이지케어텍은 병원의 진료와 경영 업무를 통합 관리하는 병원정보시스템(HIS)을 개발, 판매, 운영 및 유지보수하는 기업이다. 주요 제품은 병원 자체 서버에 설치하는 온프레미스형 베스트케어(BESTCare)와 클라우드 기반 엣지앤넥스트(EDGE&NEXT)이다. 2001년 서울대학교병원에서 분사하여 설립되었고, 2019년 3월 코스닥시장에 상장했다.",
+   "매출은 의료정보시스템 개발 및 판매(SI), 운영 및 유지보수(SM), 클라우드 서비스의 세 가지에서 발생한다. 2026년 1분기 연결 매출에서 SM이 58.19%, SI가 36.18%, 클라우드 서비스가 5.63%를 차지했다. 출처에 따르면 SM 계약은 장기계약으로 안정적인 수익을 제공하며, SI 구축 프로젝트는 진행률 기준으로 매출을 인식한다. 국내에서는 직접 영업과 공공기관 경쟁입찰 방식으로 계약을 체결하며, 해외에서는 일본과 미국의 100% 자회사와 중동의 합작법인을 통해 영업한다.",
+   "출처는 국내 전자의무기록(EMR) 보급률이 90%를 상회하고 HIS 교체 주기가 7년에서 10년이라고 설명하며, 이에 따라 교체 및 고도화 수요가 지속된다고 보았다. 출처는 국내 대형 의료기관 의료정보시스템 구축 실적이 가장 많은 기업이 이지케어텍이라고 밝혔다. 출처에 따르면 베스트케어는 국내 상급종합병원의 25%가 도입했다. 해외에서는 20개 이상의 병원에 구축되었으며 사우디아라비아, 아랍에미리트, 미국, 일본 등에 수출하고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1Q26 consolidated revenue",
+   "ko": "2026년 1분기 연결 매출"
+  },
+  "items": [
+   {
+    "en": "SM (operation and maintenance of HIS)",
+    "ko": "SM (의료정보시스템 운영 및 유지보수)",
+    "pct": 58.19
+   },
+   {
+    "en": "SI (HIS development and sales)",
+    "ko": "SI (의료정보시스템 개발 및 판매)",
+    "pct": 36.18
+   },
+   {
+    "en": "Cloud services",
+    "ko": "클라우드 서비스",
+    "pct": 5.63
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "BESTCare, an on-premise integrated HIS covering clinical care, nursing, medical support, administration, HR and finance for hospitals. Source says it is used by 25% of Korean tertiary hospitals.",
+   "ko": "베스트케어, 진료, 간호, 진료지원, 원무, 인사, 재무 등 병원 운영 기능을 지원하는 온프레미스 통합형 HIS이다. 출처에 따르면 국내 상급종합병원의 25%가 도입했다."
+  },
+  {
+   "en": "EDGE&NEXT, a cloud-based HIS offered as a subscription (SaaS) product, which the source positions for small and mid-sized hospitals.",
+   "ko": "엣지앤넥스트, 구독형(SaaS)으로 제공되는 클라우드 기반 HIS이며, 출처는 중소형 병원 확산용 제품으로 설명했다."
+  },
+  {
+   "en": "AI solutions for hospitals, including voice-recognition support for medical record writing and automatic record summaries, developed in-house.",
+   "ko": "음성인식 기반 의무기록 작성 지원과 의무기록 요약 생성 등, 자체 개발한 의료 AI 솔루션이다."
+  },
+  {
+   "en": "Platform integration of more than 40 external solutions, including medical AI, medical devices and private insurance claims, connected to the HIS.",
+   "ko": "의료 AI, 의료기기, 실손보험 청구 등 40여 개 이상의 외부 솔루션을 HIS와 연동하는 플랫폼 기능이다."
+  }
+ ],
+ "customers": {
+  "en": "Domestic customers named in the source include Seoul National University Hospital, Wonju Severance Christian Hospital and Joongang Veterans Hospital. In 1Q26, the source says Seoul National University Hospital, Wonju Severance Christian Hospital and Veterans Hospital each accounted for at least 10% of revenue. 1Q26 revenue by region was Korea KRW 18.6bn (91.1%), Saudi Arabia KRW 1.5bn, Japan KRW 0.2bn and the US KRW 0.1bn. Overseas projects are in Saudi Arabia, the UAE, the US and Japan.",
+  "ko": "출처가 밝힌 주요 매출처는 서울대학교병원, 원주세브란스기독병원, 중앙보훈병원이다. 출처에 따르면 2026년 1분기 매출액의 10% 이상을 차지한 외부 고객은 서울대학교병원, 원주세브란스기독병원, 보훈병원이다. 2026년 1분기 지역별 매출은 한국 186억원(91.1%), 사우디아라비아 15억원, 일본 2억원, 미국 1억원이었다. 해외 공급 국가는 사우디아라비아, 아랍에미리트, 미국, 일본이다."
+ },
+ "competition": {
+  "en": "The source says Ezcaretech has the largest number of HIS installations among large hospitals in Korea, including tertiary hospitals. It ranked 5th by bed-count share and 2nd in user satisfaction in the global market research firm KLAS, according to the source. Named competitors in the US are Epic, Oracle (Cerner) and Meditech, which the source describes as global leaders.",
+  "ko": "출처는 이지케어텍이 상급종합병원을 포함한 국내 대형 의료기관 HIS 구축 실적이 가장 많다고 밝혔다. 출처에 따르면 글로벌 시장조사기관 KLAS에서 병상 수 기준 점유율 5위, 사용자 만족도 2위를 기록했다. 출처가 명시한 미국 경쟁사는 Epic, Oracle(Cerner), Meditech이며, 출처는 이들을 글로벌 리더 기업으로 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2001",
+   "en": "Spun off from Seoul National University Hospital and established on February 7, 2001.",
+   "ko": "2001년 2월 7일 서울대학교병원에서 분사하여 설립되었다."
+  },
+  {
+   "year": "2019",
+   "en": "Listed on the KOSDAQ market on March 22, 2019.",
+   "ko": "2019년 3월 22일 코스닥시장에 상장했다."
+  },
+  {
+   "year": "2019",
+   "en": "Set up EZCARETECH USA, INC., a 100% subsidiary in the US, on October 30, 2019.",
+   "ko": "2019년 10월 30일 미국에 100% 자회사 EZCARETECH USA, INC.를 설립했다."
+  },
+  {
+   "year": "2020",
+   "en": "Set up ezCaretech Japan Co., Ltd., a 100% subsidiary in Japan, on November 2, 2020.",
+   "ko": "2020년 11월 2일 일본에 100% 자회사 ezCaretech Japan Co., Ltd.를 설립했다."
+  },
+  {
+   "year": "2023",
+   "en": "Issued 448,776 common shares through a third-party allotment rights offering on February 10, 2023.",
+   "ko": "2023년 2월 10일 제3자배정 유상증자로 보통주 448,776주를 발행했다."
+  },
+  {
+   "year": "2025",
+   "en": "Carried out a bonus issue of one new share for each common share held, with a record date of December 19, 2025.",
+   "ko": "2025년 12월 19일 기준일로 보통주 1주당 1주를 배정하는 무상증자를 실시했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source reports 1Q26 consolidated revenue of KRW 20.5bn, up 28.5% YoY, and operating profit of KRW 0.3bn, up 148.2% YoY. Net profit turned to KRW 0.7bn from a loss a year earlier.",
+   "ko": "출처에 따르면 2026년 1분기 연결 매출액은 205억원으로 전년 동기 대비 28.5% 증가했고, 영업이익은 3억원으로 148.2% 증가했다. 당기순이익은 7억원으로 전년 동기 순손실에서 흑자로 전환했다."
+  },
+  {
+   "en": "The source states a backlog of KRW 55.7bn as of the filing date.",
+   "ko": "출처는 공시서류 작성기준일 현재 수주잔고가 557억원이라고 밝혔다."
+  },
+  {
+   "en": "The source views cloud and AI as the two pillars of the company's expansion into a platform business built on its HIS capabilities.",
+   "ko": "출처는 이지케어텍이 HIS 역량을 바탕으로 클라우드와 AI를 두 축으로 플랫폼 사업으로 영역을 넓히고 있다고 보았다."
+  },
+  {
+   "en": "The source says the company plans to strengthen its large-hospital position with on-premise systems, expand share among small and mid-sized hospitals with cloud, and keep growing overseas.",
+   "ko": "출처에 따르면 회사는 구축형 제품으로 대형병원 시장 우위를 강화하고, 클라우드 제품으로 중소형 병원 점유율을 높이며, 해외 진출을 지속 확대할 계획이다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source says order timing may shift temporarily due to changes in medical policy, internal hospital issues, or delays in public tender schedules.",
+   "ko": "출처에 따르면 의료정책 변화, 병원 내부 이슈, 공공 발주 일정 지연 등으로 수주 일정이 일시적으로 조정될 수 있다."
+  },
+  {
+   "en": "The source describes a labor-cost-based cost structure, with average software engineer wages rising 2% to 4% a year, as a burden on profitability.",
+   "ko": "출처는 소프트웨어 기술자 평균임금이 매년 2~4% 인상되는 인건비 중심 원가 구조가 수익성 부담 요인이라고 설명했다."
+  },
+  {
+   "en": "The source says intense competition from Epic, Oracle (Cerner) and Meditech in the US creates uncertainty for overseas expansion.",
+   "ko": "출처는 미국 시장에서 Epic, Oracle(Cerner), Meditech 등과의 치열한 경쟁이 해외 확장의 불확실성 요인이라고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "Seoul National University Hospital is the largest shareholder, holding 4,491,222 shares (32.88%) as of June 30, 2026. Including related parties, the total stake of the largest shareholder and related parties is 35.08%. Other holders of 5% or more are Bynex with 1,367,128 shares (10.01%) and Kakao Healthcare with 897,552 shares (6.57%). The company holds 10,379 treasury shares, which the source says were acquired for share price stability and shareholder value. The source shows no dividends paid for 2021 to 2025 (DPS 0, dividend yield 0.0%).",
+  "ko": "서울대학교병원이 2026년 6월 30일 기준 4,491,222주(32.88%)를 보유한 최대주주이다. 특수관계인을 포함한 최대주주 측 지분율은 35.08%이다. 5% 이상 주주로는 바이넥스가 1,367,128주(10.01%), 카카오헬스케어가 897,552주(6.57%)를 보유하고 있다. 자기주식은 10,379주이며, 출처는 주가 안정과 주주가치 제고를 위해 취득한 주식이라고 밝혔다. 출처 데이터에 따르면 2021년부터 2025년까지 배당은 없었다(DPS 0, 배당수익률 0.0%)."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96184",
+  "date": "2026-09-17",
+  "title": "[AI] 대형병원 의료정보시스템(HIS) 전문기업",
+  "page": "https://m.stock.naver.com/research/company/96184"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

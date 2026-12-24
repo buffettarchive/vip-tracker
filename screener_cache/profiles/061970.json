@@ -1,0 +1,137 @@
+{
+ "tagline": {
+  "en": "Back-end chip maker for display driver ICs, offering bumping, wafer test and packaging services",
+  "ko": "디스플레이 구동칩 중심의 반도체 후공정 업체로 범핑, 웨이퍼 테스트, 패키징 서비스를 제공"
+ },
+ "overview": {
+  "en": [
+   "LB Semicon is an OSAT (outsourced semiconductor assembly and test) company that performs bumping, wafer test and back-end packaging on chips made by fabless and IDM customers. It was founded in 2000 as Microscale and listed on KOSDAQ in 2011. Its main chip is the display driver IC (DDI). The source describes DDI as about 70% of company revenue, while its 2022 chart shows DDI at 77% of consolidated revenue. The company also serves PMIC, CIS and AP chips.",
+   "The company earns service fees for each process it performs on customers' wafers. On a 2022 consolidated basis, back-end accounted for 43.7% of revenue, bumping for 28.8% and test for 27.5%. The consolidated figures include subsidiary LB루셈 (listed on KOSDAQ in June 2021), whose main business is back-end service using COF packaging. COF made up 91% of that subsidiary's 2021 revenue. The parent held a 48.78% stake as of September 2022.",
+   "The source does not give LB Semicon's market share or industry rank. It does state that the company owns dedicated testers for DDI, PMIC, CIS and AP. Measured by equipment capacity, DDI accounts for 68%, PMIC 12%, CIS 11% and AP 9%. The source notes that weak TV and smartphone shipments in 2022 left high inventory in the DDI market, which has weighed on the company's volumes."
+  ],
+  "ko": [
+   "엘비세미콘은 팹리스와 IDM 고객사의 칩에 범핑, 웨이퍼 테스트, 백엔드 패키징을 수행하는 OSAT 업체이다. 2000년 마이크로스케일이라는 이름으로 설립되었고, 2011년 코스닥 시장에 상장했다. 주요 칩은 디스플레이 구동칩(DDI)이며, 자료는 DDI가 회사 매출의 약 70%를 차지한다고 설명한다. 다만 자료의 2022년 차트에서는 DDI가 연결 매출액의 77%로 표시되어 있다. 이 밖에 PMIC, CIS, AP 칩에 대한 서비스도 제공한다.",
+   "회사는 고객사 웨이퍼에 수행한 공정별로 서비스 수수료를 받는 구조이다. 2022년 연결 매출 구성은 백엔드 43.7%, 범핑 28.8%, 테스트 27.5%였다. 연결 매출에는 자회사 엘비루셈의 실적이 포함되며, 엘비루셈은 2021년 6월 코스닥에 상장했고 COF 방식의 백엔드 서비스를 영위한다. 엘비루셈의 2021년 매출에서 COF가 차지한 비중은 91%였다. 모회사의 지분율은 2022년 9월 기준 48.78%이다.",
+   "자료에는 엘비세미콘의 시장점유율이나 업계 순위가 나와 있지 않다. 자료는 DDI, PMIC, CIS, AP 전용 테스터를 보유하고 있다고 밝히며, 장비 기준 CAPA는 DDI 68%, PMIC 12%, CIS 11%, AP 9%라고 설명한다. 자료는 2022년 TV와 스마트폰 출하량 부진으로 DDI 시장에 높은 재고가 남았다고 언급하며, 이것이 회사 물량에 부담으로 작용했다고 본다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2022 consolidated revenue",
+   "ko": "2022년 연결 매출액 비중"
+  },
+  "items": [
+   {
+    "en": "Back-End",
+    "ko": "백엔드",
+    "pct": 43.7
+   },
+   {
+    "en": "Bumping",
+    "ko": "범핑",
+    "pct": 28.8
+   },
+   {
+    "en": "Test",
+    "ko": "테스트",
+    "pct": 27.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Au Bump for DDI, the largest bump type at about 70% of bumping revenue. Solder Bump for sensors, Cu Pillar Bump for AP and WLCSP for PMIC",
+   "ko": "DDI용 Au Bump, 범핑 매출의 약 70%를 차지하는 주력 범프이다. 센서용 Solder Bump, AP용 Cu Pillar Bump, PMIC용 WLCSP도 공급한다"
+  },
+  {
+   "en": "Wafer test (EDS process) using dedicated testers for DDI, PMIC, CIS and AP to check electrical performance and quality before packaging",
+   "ko": "웨이퍼 테스트(EDS 공정)로, DDI, PMIC, CIS, AP 전용 테스터를 이용해 패키징 전 전기적 성능과 품질을 검사한다"
+  },
+  {
+   "en": "Back-end packaging: COG and COP at the parent for DDI, mainly for small mobile panels and flexible OLED. COF at subsidiary LB루셈 for mid to large panels such as TV, notebook and monitor",
+   "ko": "백엔드 패키징으로, 모회사는 COG와 COP 방식을, 자회사 엘비루셈은 COF 방식을 공급한다. COG는 모바일 등 소형 패널, COP는 플렉시블 OLED, COF는 TV, 노트북, 모니터 등 중대형 패널에 주로 쓰인다"
+  }
+ ],
+ "customers": {
+  "en": "The source names Samsung Electronics as a main customer and LX Semicon, a major DDI fabless company, as a customer. Its milestones also list mass production with Magnachip, Siliconworks, Himax, Novatek and Hynix. The source does not give revenue share by customer.",
+  "ko": "자료는 삼성전자를 주요 고객사로, LX세미콘을 주요 DDI 팹리스 고객사로 언급한다. 연혁에는 Magnachip, Siliconworks, Himax, Novatek, Hynix 등과의 양산 개시도 나열되어 있다. 고객별 매출 비중은 자료에 나오지 않는다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded as Microscale, starting with EDS test",
+   "ko": "마이크로스케일 명의로 설립되어 EDS 테스트 사업을 시작했다"
+  },
+  {
+   "year": "2002",
+   "en": "Began Au Bump mass production for Samsung Electronics",
+   "ko": "삼성전자향 Au Bump 양산을 시작했다"
+  },
+  {
+   "year": "2005",
+   "en": "Renamed LB세미콘",
+   "ko": "LB세미콘으로 사명을 변경했다"
+  },
+  {
+   "year": "2011",
+   "en": "Listed on the KOSDAQ market",
+   "ko": "코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2018",
+   "en": "Acquired LB루셈 and brought it in as a subsidiary",
+   "ko": "LB루셈을 인수해 계열사로 편입했다"
+  },
+  {
+   "year": "2022",
+   "en": "Began mass production of Samsung AP and CIS wafer test",
+   "ko": "삼성전자향 AP와 CIS 웨이퍼 테스트 양산을 시작했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2023 revenue of KRW 546.1bn (+4.1% YoY) and operating profit of KRW 60.6bn (+6.7% YoY)",
+   "ko": "보고서는 2023년 매출액을 546.1십억원, 영업이익을 60.6십억원으로 전망하며, 각각 전년 대비 4.1%, 6.7% 증가를 예상한다"
+  },
+  {
+   "en": "The report expects a full year of operation for 2022 CIS and AP equipment in 2023, plus additional CIS tester investment in 1H23, with capacity expansion supporting earnings",
+   "ko": "보고서는 2022년 투자된 CIS와 AP 장비가 2023년에 연간 가동되고 상반기 추가 CIS 테스터 투자가 있을 것으로 본다. 증설 효과가 실적 개선을 뒷받침할 것으로 기대한다"
+  },
+  {
+   "en": "The report expects DDI demand weakness to end mostly in 1H23 and chipmakers to raise utilization in 2H23 as demand recovers",
+   "ko": "보고서는 DDI 수요 부진이 상반기에 대부분 마무리될 가능성이 높다고 판단하며, 하반기에는 수요 회복에 따라 반도체 업체들의 가동률이 높아질 것으로 본다"
+  },
+  {
+   "en": "The report expects AP test volume to rise as Samsung Electronics expands volume-zone models, and plans to diversify CIS test products and cover high-end products within the year",
+   "ko": "보고서는 삼성전자의 볼륨 존 모델 확대로 AP 테스트 물량이 늘어날 것으로 보며, 연내 CIS 테스트 제품을 다변화하고 하이엔드 제품에도 대응할 계획이라고 밝힌다"
+  }
+ ],
+ "risks": [
+  {
+   "en": "Weak DDI demand from TV and smartphone shipment declines in 2022 left high inventory in the DDI market",
+   "ko": "2022년 TV와 스마트폰 출하량 부진으로 DDI 시장에 높은 재고가 남았다"
+  },
+  {
+   "en": "Chipmakers cut utilization after overbuilding capacity, which reduces OSAT volumes. UMC utilization fell from 100% in 3Q22 to 90% in 4Q22 and was guided to 70% in 1Q23",
+   "ko": "반도체 업체들이 과잉 증설 후 가동률을 조정하면서 OSAT 물량이 줄어들었다. UMC의 가동률은 2022년 3분기 100%에서 4분기 90%로 떨어졌고 2023년 1분기에는 70%까지 하락할 것으로 제시되었다"
+  },
+  {
+   "en": "Mobile demand is pressured by China lockdowns, and the report expects smartphone shipments to fall 1.1% YoY to 1.19bn units in 2023",
+   "ko": "중국의 봉쇄 정책으로 모바일 수요가 위축되었으며, 보고서는 2023년 스마트폰 출하량이 전년 대비 1.1% 감소한 11.9억대에 이를 것으로 예상한다"
+  }
+ ],
+ "governance": {
+  "en": "LB, the largest shareholder, holds 11.0%. Including related parties, the stake totals 36.5% as of 30 September 2022. The second largest shareholder is director Koo Bon-chun with 10.17%, who is also CEO of LB Investment, a subsidiary of LB. The company's ownership changed hands in 2004 and 2005 before Koo became the largest shareholder. The source does not discuss shareholder returns beyond a dividend yield of 0.8% for 2022 and 2023F.",
+  "ko": "최대주주 ㈜LB의 지분율은 11.0%이며, 특수관계인을 포함하면 2022년 9월 30일 기준 36.5%이다. 2대 주주는 10.17%를 보유한 구본천 이사이며, 구본천 이사는 ㈜LB의 자회사 엘비인베스트먼트의 대표이사도 맡고 있다. 최대주주는 2004년과 2005년에 변경되었다. 배당수익률은 2022년과 2023F에 각각 0.8%로 제시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "63425",
+  "date": "2023-03-17",
+  "title": "어려워도 성장",
+  "page": "https://m.stock.naver.com/research/company/63425"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

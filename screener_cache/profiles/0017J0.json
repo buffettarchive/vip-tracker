@@ -1,0 +1,140 @@
+{
+ "tagline": {
+  "en": "Clean conveyor and nitrogen purge systems for wafer transport in semiconductor fabs",
+  "ko": "반도체 Fab 내 웨이퍼 용기 이송용 클린 컨베이어와 질소퍼지 시스템 공급"
+ },
+ "overview": {
+  "en": [
+   "Semitechs was founded in February 2014 by Min Nam-hong, the current CEO and a former field service engineer at Brooks Automation. It is a specialist in automated material handling systems (AMHS) for semiconductor fabs, centered on clean conveyor systems that move FOUP wafer carriers between process tools, storage and between fabs. The company listed on KOSDAQ in June 2026 through a merger with the SPAC NH SPAC No. 29.",
+   "Revenue comes from three lines: products (mainly clean conveyor systems), goods (spare parts such as sensors for clean conveyors), and other (installation services and maintenance). On a 3Q26 cumulative basis these accounted for 85.85%, 3.51% and 10.63% of revenue. Because systems are built to each customer's specifications, the report notes that maintenance demand recurs, and maintenance revenue has held at 10 to 20% of total revenue. The report forecasts 2026 revenue of KRW 30.3bn (+31.8% YoY) and operating profit of KRW 9.1bn (+41.8% YoY).",
+   "The report describes clean conveyor supply as limited to a few suppliers because it requires cleanroom cleanliness and precise linkage with overhead transport (OHT) tools. Global leaders named in the report are Japanese companies Daifuku and Murata Machinery, and the company is named as a domestic supplier alongside others. Customers named include SK hynix in Korea, YMTC and HHGrace in China, and SONY and KIOXIA in Japan. The report does not state the company's market share or rank."
+  ],
+  "ko": [
+   "세미티에스는 2014년 2월 前 Brooks Automation 엔지니어였던 민남홍 대표이사가 설립한 반도체 물류자동화(AMHS) 전문기업이다. 반도체 공장 내에서 웨이퍼 용기인 FOUP을 공정장비, 저장장치, 공장 간에 옮기는 클린 컨베이어 시스템을 중심으로 사업을 하고 있다. 2026년 6월 엔에이치스팩29호와의 소멸합병을 통해 코스닥 시장에 상장했다.",
+   "매출은 제품(클린 컨베이어 시스템 등), 상품(클린 컨베이어 관련 센서 등 부품), 기타(설치 용역 및 유지보수)에서 발생한다. 2026년 3분기 누적 기준 매출 비중은 제품 85.85%, 상품 3.51%, 기타 10.63%이다. 고객별 스펙과 규모에 맞춘 맞춤 제작형이라 유지보수 수요가 지속적으로 발생하며, 유지보수 매출은 전사 매출의 10~20% 비중을 꾸준히 유지해 왔다고 보고서는 설명했다. 보고서는 2026년 매출액 303억 원(+31.8% YoY), 영업이익 91억 원(+41.8% YoY)을 전망했다.",
+   "보고서에 따르면 클린 컨베이어는 청정도와 OHT 연동 정밀도가 요구되어 공급사가 제한적이다. 글로벌에서는 일본의 다이후쿠와 무라텍이 시장을 주도하고 있으며, 국내 공급사로 세미티에스 등이 언급되었다. 주요 고객은 국내 SK하이닉스, 중국의 YMTC와 HHGrace, 일본의 SONY와 KIOXIA 등이다. 보고서에는 회사의 시장 점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q26 cumulative revenue mix (as reported)",
+   "ko": "2026년 3분기 누적 매출 비중 (보고서 기준)"
+  },
+  "items": [
+   {
+    "en": "Products, mainly clean conveyor systems",
+    "ko": "제품 (클린 컨베이어 시스템 등)",
+    "pct": 85.85
+   },
+   {
+    "en": "Goods, mainly spare parts such as sensors",
+    "ko": "상품 (부품 등)",
+    "pct": 3.51
+   },
+   {
+    "en": "Other, installation services and maintenance",
+    "ko": "기타 (설치 용역, 유지보수 등)",
+    "pct": 10.63
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Clean conveyor system: moves FOUP wafer carriers in a clean environment between process tools, between tools and storage, and between fabs. It works with OHT ceiling rail transport, and the ceiling type is the main product. The report cites up to 720 FOUP transfers per hour.",
+   "ko": "클린 컨베이어 시스템: 청정 환경에서 FOUP 웨이퍼 용기를 공정장비 간, 장비와 저장장치 간, 공장 간에 옮긴다. OHT와 연동해 작동하며 천장형이 주력 제품이다. 보고서는 시간당 최대 720회의 FOUP 반송을 처리할 수 있다고 설명했다."
+  },
+  {
+   "en": "N2 purge system: circulates nitrogen inside FOUP stockers or overhead buffers to prevent wafer oxidation and contamination. It can be fitted to existing equipment without structural modification. The company delivered one to a Chinese customer in 2024, and qualification tests are in progress with Japanese and Korean customers.",
+   "ko": "질소퍼지 시스템: FOUP 보관 스토커나 천장형 임시보관장치(OHB) 내부에 질소를 주입, 순환시켜 웨이퍼의 산화와 오염을 막는다. 기존 설비를 물리적으로 개조하지 않고 장착할 수 있다. 2024년 중화권 고객에 납품한 레퍼런스가 있으며, 일본과 국내 고객에 대한 퀄 테스트가 진행 중이다."
+  },
+  {
+   "en": "Spare parts and installation or maintenance services: sensors and other parts for clean conveyor systems, plus installation and maintenance of delivered systems.",
+   "ko": "부품 및 설치, 유지보수 서비스: 클린 컨베이어 관련 센서 등 부품과 납품 설비의 설치 및 유지보수."
+  }
+ ],
+ "customers": {
+  "en": "Large domestic and overseas semiconductor companies. Named customers are SK hynix (Korea and China), YMTC and HHGrace (China), and SONY and KIOXIA (Japan). Export share of revenue was 7.2% in 3Q26 cumulative, 74.2% in 2024 and 72.2% in 2025, as reported. The report expects Taiwan and European customers to be added from 2027.",
+  "ko": "국내외 대형 반도체 기업이 주 고객이다. 보고서에 언급된 고객은 국내 SK하이닉스, 중국의 SK하이닉스, YMTC, HHGrace, 일본의 SONY와 KIOXIA이다. 보고서에 따르면 수출 비중은 2026년 3분기 누적 7.2%, 2024년 74.2%, 2025년 72.2%이다. 보고서는 2027년 이후 대만과 유럽 고객도 추가로 확보할 수 있을 것으로 기대했다."
+ },
+ "competition": {
+  "en": "No market share or rank is stated for the company. The report says transfer equipment for the front end of the fab has limited suppliers, with Japanese companies Daifuku and Murata Machinery leading globally and the company named as a domestic supplier. In N2 purge, the report names the domestic rival 저스템, which focuses on the Load Port and EFEM area, while the company focuses on the overhead buffer (OHB) section. Market sizes cited from QYResearch and other sources: global AMHS USD 4.11bn in 2026 rising to USD 5.99bn in 2032 (6.5% CAGR); global semiconductor conveyor systems about USD 1.2bn in 2024 rising to about USD 1.8bn in 2032; global N2 purge systems about USD 1.5bn in 2025 with about 8% annual growth to 2033.",
+  "ko": "보고서에 회사의 시장 점유율이나 순위는 제시되어 있지 않다. 전공정 반송설비는 공급사가 제한적이며, 글로벌에서는 일본의 다이후쿠와 무라텍이 시장을 주도하고 국내 공급사로 세미티에스 등이 있다고 설명했다. 질소퍼지 분야의 국내 경쟁사는 저스템으로, 저스템은 공정장비 입구(Load Port, EFEM) 구간에 초점을 두고 세미티에스는 FOUP 보관, 대기 구간(OHB)을 중심으로 공급한다. 시장 규모로는 글로벌 AMHS 시장이 2026년 41.1억 달러에서 2032년 59.9억 달러로 연평균 6.5% 성장할 것으로 전망되었다(QYResearch). 글로벌 반도체 컨베이어 시스템 시장은 2024년 약 12억 달러에서 2032년 약 18억 달러, 질소퍼지 시스템 시장은 2025년 약 15억 달러에서 2033년까지 연평균 약 8% 성장할 것으로 보고서는 제시했다."
+ },
+ "milestones": [
+  {
+   "year": "2014",
+   "en": "Company founded by Min Nam-hong to provide AMHS for semiconductor fabs.",
+   "ko": "민남홍 대표이사가 반도체 물류자동화 사업을 위해 회사를 설립했다."
+  },
+  {
+   "year": "2015",
+   "en": "Started the clean conveyor system business.",
+   "ko": "클린 컨베이어 시스템 사업을 시작했다."
+  },
+  {
+   "year": "2018",
+   "en": "Established a Chinese subsidiary and began clean conveyor business for Chinese chipmakers.",
+   "ko": "중국 현지법인을 설립하고 중국 반도체 기업을 대상으로 클린 컨베이어 사업을 전개했다."
+  },
+  {
+   "year": "2020",
+   "en": "Began full-scale supply of clean conveyor systems to a Tier-1 customer and was certified as an Inno-Biz company.",
+   "ko": "주요 고객사에 클린 컨베이어 시스템을 본격 공급하기 시작했고 기술혁신형 중소기업(이노비즈) 인증을 받았다."
+  },
+  {
+   "year": "2025",
+   "en": "Completed development of the N2 purge system, with demonstrations at two Japanese global fab companies.",
+   "ko": "질소퍼지 시스템(N2 LPR) 개발을 완료하고 일본 글로벌 Fab 2개사에서 데모를 진행했다."
+  },
+  {
+   "year": "2026",
+   "en": "Listed on KOSDAQ in June through a merger with NH SPAC No. 29.",
+   "ko": "2026년 6월 엔에이치스팩29호와의 소멸합병을 통해 코스닥 시장에 상장했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report highlights that N2 purge system sales are expected to become meaningful from 2027, and that the company is expected to keep growing alongside its semiconductor customers.",
+   "ko": "보고서는 질소퍼지 시스템 매출이 2027년부터 본격화되고, 반도체 고객과 동반 성장이 이어질 것으로 기대했다."
+  },
+  {
+   "en": "The report forecasts 2026 revenue of KRW 30.3bn (+31.8% YoY) and operating profit of KRW 9.1bn (+41.8% YoY), and 2027 revenue of KRW 42.6bn (+40.6% YoY) and operating profit of KRW 12.3bn (+35.3% YoY).",
+   "ko": "보고서는 2026년 매출액 303억 원(+31.8% YoY), 영업이익 91억 원(+41.8% YoY), 2027년 매출액 426억 원(+40.6% YoY), 영업이익 123억 원(+35.3% YoY)을 전망했다."
+  },
+  {
+   "en": "The report expects the operating margin to improve from 27.8% in 2025 to 29.9% in 2026, and expects N2 purge system revenue of KRW 10.0bn in 2027.",
+   "ko": "보고서는 영업이익률이 2025년 27.8%에서 2026년 29.9%로 개선되고, 2027년 질소퍼지 시스템 매출이 100억 원 발생할 것으로 예상했다."
+  },
+  {
+   "en": "The report says growth visibility after 2028 could become clearer depending on how far customer diversification into Europe and Taiwan progresses.",
+   "ko": "보고서는 2028년 이후 성장성이 유럽과 대만 고객 다변화 정도에 따라 더 명확해질 수 있다고 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "N2 purge system revenue timing depends on quality tests with Japanese and Korean customers, which the report says are still in progress.",
+   "ko": "질소퍼지 시스템 매출 시점은 일본과 국내 고객의 퀄 테스트 결과에 달려 있으며, 보고서에 따르면 테스트가 진행 중이다."
+  },
+  {
+   "en": "The report ties growth visibility after 2028 to customer diversification into Taiwan and Europe, which is still an expectation.",
+   "ko": "보고서는 2028년 이후 성장성 가시성을 대만과 유럽 고객 다변화에 연결했으며, 이는 아직 기대 단계이다."
+  },
+  {
+   "en": "The report names domestic rival 저스템 in N2 purge, and global leaders Daifuku and Murata Machinery in transfer equipment.",
+   "ko": "보고서는 질소퍼지 분야의 국내 경쟁사로 저스템을, 반송설비 분야의 글로벌 선두 기업으로 다이후쿠와 무라텍을 언급했다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder is CEO Min Nam-hong, who held 52.91% at the end of 3Q26 per the quarterly report. His stake was 100% at the end of 2024, and changed after a share transfer in January and February 2025, a rights offering in February 2025, a 480% free share issue in September 2025, and a par value split from KRW 500 to KRW 100 in November 2025. The percentage also moved with the SPAC merger listing on June 10, 2026 and the stock option exercise on August 6, 2026, which changed total shares outstanding.",
+  "ko": "최대주주는 민남홍 대표이사이며, 2026년 3분기 말 분기보고서 기준 지분율은 52.91%이다. 지분율은 2024년 말 100%였으나 2025년 1~2월 주식 양도, 2025년 2월 유상증자, 2025년 9월 무상증자(480%), 2025년 11월 액면분할(액면가 500원에서 100원)을 거치며 변동되었다. 2026년 6월 10일 스팩 합병상장과 2026년 8월 6일 주식매수선택권 행사에 따라 총발행주식수가 바뀌면서 지분율도 함께 변동되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "98681",
+  "date": "2026-12-09",
+  "title": "반도체 고객과 동반 성장 기대",
+  "page": "https://m.stock.naver.com/research/company/98681"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

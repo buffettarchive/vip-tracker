@@ -1,0 +1,80 @@
+{
+ "tagline": {
+  "en": "Builds public and private buildings and civil works, and sells apartments in Korea",
+  "ko": "관급 및 민간 건축, 토목 공사와 아파트 분양을 하는 국내 건설사"
+ },
+ "overview": {
+  "en": [
+   "HS Hwasung reports four business segments: construction, civil works, sales, and other. Construction covers public facility projects, private commercial buildings and apartments. Civil works cover roads, bridges, tunnels, subways, and water and sewer systems. Sales covers apartment projects and real estate business, and the other segment covers leasing, facility maintenance and product supply.",
+   "Construction and civil works are described as order-based businesses. The order table lists total contract amounts of KRW 3,190.76bn and contract balance of KRW 2,237.07bn. Apartment sales are carried out under the 화성파크드림 brand, and the sales location is recorded as Pyeongtaek, Gyeonggi Province. Pyeongtaek Seokjeong Park Dream Co., Ltd. is also listed in the sales segment, with no orders recorded.",
+   "Revenue was KRW 659.48bn in 제68기, compared with KRW 612.78bn in 제67기. Sales was the largest segment in 제68기 at 48.88%, while construction fell to 33.91% from 55.84% in 제67기. The report does not give a market share or industry rank for the company."
+  ],
+  "ko": [
+   "HS화성의 사업부문은 건축, 토목, 분양, 기타 네 가지이다. 건축부문은 관급시설물 공사, 민간상업용 건물, 아파트 공사이다. 토목부문은 도로, 교량, 터널, 지하철, 상하수도 공사이다. 분양부문은 아파트사업과 부동산업이며, 기타부문은 임대, 시설물유지관리, 제품공급이다.",
+   "건축과 토목은 수주산업을 주력으로 하는 사업부문이다. 수주상황표에 따르면 수주총액 합계는 3,190,763백만원, 계약잔액 합계는 2,237,073백만원이다. 분양은 화성파크드림 브랜드로 진행되며, 분양 실적의 공사지역은 경기도 평택시이다. 평택석정파크드림(주)도 분양부문에 포함되어 있으나 수주사항은 없다.",
+   "매출은 제68기 659,478,954천원이며, 제67기는 612,780,034천원이었다. 제68기에는 분양부문이 48.88%로 가장 큰 부문이었고, 건축부문 비중은 제67기 55.84%에서 제68기 33.91%이었다. 보고서에는 회사의 시장점유율이나 업계 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue share, 제68기 (current term)",
+   "ko": "제68기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Construction",
+    "ko": "건축",
+    "pct": 33.91
+   },
+   {
+    "en": "Civil works",
+    "ko": "토목",
+    "pct": 8.12
+   },
+   {
+    "en": "Sales (apartment projects and real estate)",
+    "ko": "분양",
+    "pct": 48.88
+   },
+   {
+    "en": "Other (leasing, facility maintenance, product supply)",
+    "ko": "기타",
+    "pct": 9.09
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Construction: public facility projects, private commercial buildings and apartments",
+   "ko": "건축: 관급시설물 공사, 민간상업용 건물, 아파트 공사"
+  },
+  {
+   "en": "Civil works: roads, bridges, tunnels, subways, and water and sewer systems",
+   "ko": "토목: 도로, 교량, 터널, 지하철, 상하수도 공사"
+  },
+  {
+   "en": "Sales: apartment projects sold under the 화성파크드림 brand, and real estate business",
+   "ko": "분양: 화성파크드림 브랜드 아파트사업과 부동산업"
+  },
+  {
+   "en": "Other: leasing, facility maintenance and product supply",
+   "ko": "기타: 임대, 시설물유지관리, 제품공급"
+  }
+ ],
+ "customers": {
+  "en": "Construction customers include the Public Procurement Service, LH and redevelopment associations. Civil works customers include Korea Expressway Corporation and the Ministry of Land, Transport and Maritime Affairs (국토해양부). Sales customers are apartment buyers. Other segment customers include private construction companies.",
+  "ko": "건축 고객은 조달청, LH공사, 재건축조합 등이다. 토목 고객은 한국도로공사, 국토해양부 등이다. 분양 고객은 수분양자 등이다. 기타 고객은 민간건설사 등이다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000781",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,147 @@
+{
+ "tagline": {
+  "en": "Image recognition and workflow automation software for Korean financial institutions",
+  "ko": "국내 금융권 대상 이미지 인식 및 업무 자동화 소프트웨어 공급"
+ },
+ "overview": {
+  "en": [
+   "Incheon Soft, listed on KOSDAQ under 100030, develops software for financial institutions. Its core technologies are image processing and image recognition with data conversion, built on deep learning and AI. Its main products include AI OCR for ID and document recognition, RPA, digital counter systems, and non-face-to-face identity verification. The company was founded in February 2000 and listed in May 2010 under the name 모바일리더. It changed its name to 인지소프트 in 2022 after absorbing its former subsidiary of the same name.",
+   "Revenue comes from three business units: the AI unit (AI OCR, AI OSP, iAuto), the QSVC unit (Q서비스, a cloud subscription solution), and the image unit (BPR and PPR). The main customers are domestic banks, with securities firms and insurers also named as clients. The company earns revenue from installing solutions, from annual paid maintenance that starts after a free first year, and from subscriptions. The report states that maintenance revenue is typically about 10% of the initial solution sales value.",
+   "The report describes the company as a financial digital computerization solution leader and states that its AI OCR and BPR products each hold a share of over 90% in the domestic financial sector. The report expects new solution orders from financial clients to decline in 2024 but expects paid maintenance demand to keep rising. It also expects public sector orders to partly offset the weaker financial sector orders."
+  ],
+  "ko": [
+   "인지소프트는 코스닥에 상장된 금융권 대상 소프트웨어 기업으로 종목코드는 100030이다. 핵심 기술은 딥러닝과 인공지능을 기반으로 한 이미지 프로세싱과 이미지 인식 및 데이터화이며, 주요 제품으로 신분증 등을 인식하는 AI OCR, RPA, 디지털 창구 시스템, 비대면 본인확인 솔루션 등이 있다. 2000년 2월 설립되었고 2010년 5월 모바일리더라는 사명으로 상장했다. 2022년 자회사였던 인지소프트를 흡수합병하며 현재 사명으로 변경했다.",
+   "매출은 AI 사업부(AI OCR, AI OSP, iAuto), QSVC 사업부(구독형 클라우드 솔루션인 Q서비스), 이미지 사업부(BPR, PPR)에서 발생한다. 주요 고객사는 시중 은행이며, 증권사와 보험사도 국내 1금융권 및 2금융권 고객으로 언급되었다. 솔루션 구축 매출과 함께 1년 무상 기간 이후 유상으로 전환되는 유지보수 매출, 구독형 매출로 수익을 얻는다. 보고서는 연간 유지보수 매출이 통상 초기 구축 솔루션 매출액의 10%에 달하는 것으로 추정했다.",
+   "보고서는 AI OCR과 BPR이 각각 국내 금융권 내 점유율 90% 이상을 차지한다고 밝혔으며, 회사를 금융 디지털 전산화 솔루션 1위 기업으로 소개했다. 보고서는 2024년 금융권 고객사의 신규 솔루션 투자가 축소될 것으로 전망했으나, 유상 유지보수 수요는 계속 증가할 것으로 예상했다. 공공기관 향 솔루션 수주가 금융권 부진을 일부 상쇄할 것으로도 전망했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2023 revenue by product type",
+   "ko": "2023년 제품별 매출액 비중"
+  },
+  "items": [
+   {
+    "en": "Installed solutions (구축형)",
+    "ko": "구축형",
+    "pct": 70.4
+   },
+   {
+    "en": "Maintenance (유지보수)",
+    "ko": "유지보수",
+    "pct": 25.7
+   },
+   {
+    "en": "Subscription (구독형)",
+    "ko": "구독형",
+    "pct": 3.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "AI OCR: recognizes IDs, passports, cards and other documents, classifies them and stores them as digital data. Used for remote account opening and ID authenticity checks at banks and securities firms.",
+   "ko": "AI OCR: 신분증, 여권, 카드 등 다양한 문서를 인식해 자동 분류하고 디지털 데이터로 저장하는 솔루션이며, 비대면 계좌개설 시 신분증 진위 확인에 쓰인다."
+  },
+  {
+   "en": "AI OSP: a digital business process automation platform built on AI OCR, launched as a new service at the end of 2023.",
+   "ko": "AI OSP: AI OCR을 기반으로 한 디지털 환경 업무 자동화 플랫폼으로 2023년 말부터 신규 서비스로 운영되고 있다."
+  },
+  {
+   "en": "iAuto: an RPA solution launched in 2018 to reach non-financial clients, covering finance, sales, purchasing, HR and SCM work.",
+   "ko": "iAuto: 금융권 외 고객 확보를 위해 2018년 출시한 RPA 솔루션으로, 재무회계, 영업마케팅, 구매, 인사총무, SCM 등에 적용된다."
+  },
+  {
+   "en": "Q서비스: a cloud subscription solution for outdoor sales and digital counter work, mainly for financial product sign-up.",
+   "ko": "Q서비스: 언제 어디서나 영업이 가능한 아웃도어 세일즈와 금융상품 가입에 특화된 디지털 창구 기능을 제공하는 구독형 클라우드 솔루션이다."
+  },
+  {
+   "en": "BPR: converts paper documents into digital images with compression, stored and searchable. Sold as a subscription solution and used by financial institutions and public bodies.",
+   "ko": "BPR: 종이 문서를 스캔해 압축 보관하고 검색하는 이미지 솔루션으로 구독형으로 제공되며, 금융권과 공공부문을 대상으로 한다."
+  },
+  {
+   "en": "PPR: a tablet-based electronic document solution. It performs a role similar to Q서비스 but is an installed solution rather than a subscription.",
+   "ko": "PPR: 태블릿 기반 전자문서 솔루션으로 Q서비스와 유사한 역할을 하나 구축형 솔루션이라는 점에서 차이가 있다."
+  }
+ ],
+ "customers": {
+  "en": "The main customers are domestic banks, and the company also serves most domestic securities firms and insurers across the first and second financial sectors. The report says the company is expanding into public sector clients.",
+  "ko": "주요 고객사는 국내 시중 은행이며, 증권사 대부분과 국내 1금융권 및 2금융권의 보험사 등을 고객으로 확보했다고 보고서는 밝혔다. 보고서는 공공 시장으로 고객사를 넓히는 것이 유리하다고 보았다."
+ },
+ "competition": {
+  "en": "The report states that AI OCR and BPR each hold a share of over 90% in the domestic financial sector, with BPR described as dominating the market. The report calls the company the leader in financial digital computerization solutions. No competitors are named in the source.",
+  "ko": "보고서는 AI OCR과 BPR이 각각 국내 금융권 내 점유율 90% 이상을 차지하며 시장을 과점하고 있다고 밝혔다. 회사를 금융 디지털 전산화 솔루션 1위 기업으로 소개했다. 보고서에는 경쟁사가 언급되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded in February as a software solutions company.",
+   "ko": "2월 소프트웨어 솔루션 기업으로 설립되었다."
+  },
+  {
+   "year": "2010",
+   "en": "Listed on KOSDAQ in May under the name 모바일리더.",
+   "ko": "5월 모바일리더라는 사명으로 코스닥에 상장했다."
+  },
+  {
+   "year": "2018",
+   "en": "Launched iAuto, an RPA solution aimed at non-financial clients.",
+   "ko": "금융권 외 고객 확보를 위한 RPA 솔루션 iAuto를 출시했다."
+  },
+  {
+   "year": "2022",
+   "en": "Absorbed its former subsidiary 인지소프트 by merger and changed its name to 인지소프트.",
+   "ko": "자회사였던 인지소프트를 흡수합병하고 사명을 인지소프트로 변경했다."
+  },
+  {
+   "year": "2023",
+   "en": "Completed a Woori Bank project in November and launched AI OSP as a new service at the end of the year.",
+   "ko": "11월 우리은행 프로젝트를 완료했고, 연말에 AI OSP를 신규 서비스로 운영하기 시작했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects new solution orders from financial clients to fall in 2024 because of conservative investment, while paid maintenance revenue keeps growing. It expects 2024 maintenance revenue to rise 20.4% YoY to KRW 7.5bn, partly offsetting the order decline.",
+   "ko": "보고서는 금융권 고객사의 보수적인 투자로 2024년 솔루션 신규 수주가 줄어들 것으로 보았다. 반면 2024년 연간 유지보수 매출액은 전년 대비 +20.4% 증가한 75억원에 이를 것으로 전망했다."
+  },
+  {
+   "en": "The report notes that cash, cash equivalents and liquid financial assets were about KRW 36bn at the end of 2Q24, against a market cap of about KRW 60bn. It also holds 1.6 million Kbank shares with an acquisition cost of KRW 8bn.",
+   "ko": "보고서에 따르면 2024년 2분기말 현금 및 현금성자산과 유동 금융자산은 약 360억원이며, 시가총액은 600억원 수준이다. 케이뱅크 주식 160만주를 보유하고 있으며 취득원가는 80억원이다."
+  },
+  {
+   "en": "The report expects the Kbank IPO sale to bring a gain of KRW 10bn to 20bn, based on an assumed post-IPO market cap of about KRW 5tn, a 0.43% stake and the KRW 8bn acquisition cost. It judges that downside pressure on company value is limited.",
+   "ko": "보고서는 케이뱅크 IPO 후 시가총액을 5조원 내외로 가정하고 지분율 0.43%, 취득원가 80억원을 반영해 매각 이익이 100~200억원에 달할 것으로 전망했다. 이를 근거로 기업가치 하방 압력은 제한적이라고 판단했다."
+  },
+  {
+   "en": "The report expects 2024 dividend per share to stay near KRW 700, similar to the prior year, and notes the possibility of a share buyback. It cites a debt ratio of 19.1% for 2023 and 11.7% for 2024F.",
+   "ko": "보고서는 2024년 주당 배당금이 700원 내외로 전년과 비슷하게 유지될 것으로 전망했으며, 자사주 매입 가능성도 언급했다. 부채비율은 2023년 19.1%, 2024F 11.7%로 제시되었다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report expects financial clients to keep investment in new AI solutions conservative, which could continue to weigh on solution orders and revenue.",
+   "ko": "보고서는 금융권 고객사의 AI 솔루션 투자가 보수적으로 유지되어 솔루션 수주와 매출을 계속 압박할 수 있다고 보았다."
+  },
+  {
+   "en": "The report expects 2024 earnings to decline sharply, with operating profit forecast at KRW 9bn and operating margin at 4.5%.",
+   "ko": "보고서는 2024년 실적이 크게 줄어들 것으로 전망했으며, 영업이익은 9억원, 영업이익률은 4.5%로 제시했다."
+  },
+  {
+   "en": "The report states that AI system performance depends heavily on data quality, and that data security, personal information protection and regulatory and ethical issues remain ongoing challenges for the industry.",
+   "ko": "보고서는 AI 시스템 성능이 데이터 품질에 크게 의존하며, 개인정보 보호 등 규제와 윤리적 이슈가 업계의 지속적인 개선 과제라고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "As of the end of 2Q24, the representative director Jeong Jeong-gi held 34.66%, the company held 16.34% in treasury shares, and minority shareholders held 49.0%. The company wholly owns the financial investment firm 루트벤처스. The report notes that the company paid dividends in 2022 and 2023 with payout ratios of 46.3% and 37.4% and that a buyback is possible as a shareholder return measure.",
+  "ko": "2024년 2분기말 기준 대표이사 정정기가 지분 34.66%, 자사주 지분율은 16.34%, 기타소액주주 지분율은 49.0%이다. 연결 자회사로 금융투자 기업인 루트벤처스를 100% 보유하고 있다. 배당성향은 2022년 46.3%, 2023년 37.4%였으며, 보고서는 추후 주주환원 일환으로 자사주 매입 가능성이 있다고 언급했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "76961",
+  "date": "2024-09-03",
+  "title": "금융 디지털 전산화 솔루션 1위 기업",
+  "page": "https://m.stock.naver.com/research/company/76961"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

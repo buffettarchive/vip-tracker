@@ -1,0 +1,125 @@
+{
+ "tagline": {
+  "en": "Telecom core network software for carriers, plus eSIM roaming and kids education content",
+  "ko": "통신사업자 대상 코어네트워크 소프트웨어, eSIM 로밍과 유아교육 콘텐츠 사업"
+ },
+ "overview": {
+  "en": [
+   "Uangel develops software for domestic and overseas wired and wireless telecom operators. Its core network solutions include intelligent network, real-time billing, messaging and message routing, and it also supplies IoT and value-added service solutions. The company runs ICT-based early childhood education content and solutions under its own brand, and operates Roaming Dokkaebi, which the report describes as the first eSIM data roaming service in Korea. The report groups the business into four areas (mobile network, IoT and wired-wireless convergence services, early childhood education solutions, and global data services). For disclosure purposes it reports three segments: intelligent network, smart learning and global data.",
+   "Carrier solution sales depend on the timing of telecom operators' investment budgets and are affected by seasonal factors, according to the report. The eSIM roaming service is sold to overseas travelers through a B2C app and platforms such as Naver Store, and the report notes that demand shifts between peak and off-peak periods with traveler trends. The source does not give a percentage revenue split by segment or product.",
+   "The report cites Ministry of Science and ICT data showing that mobile phone penetration rose from 147.12% in 2022 to 185.51% in August 2026, and that subscribers grew from 75.96 million to 95.74 million over the same period. IoT device subscribers, such as tablets and smartwatches, rose 6.09% year on year, while feature phone subscribers fell 19.88%. The report also expects domestic 5G investment to grow only modestly as the market matures, with growth tied more to 6G, and it expects the global roaming market to shift from physical USIM and carrier roaming toward eSIM."
+  ],
+  "ko": [
+   "유엔젤은 국내외 유무선 통신사업자를 대상으로 소프트웨어를 개발해 공급한다. 지능망, 실시간 과금, 메시징, 메시지 라우팅 등 코어네트워크 솔루션과 IoT 및 부가 서비스 솔루션을 제공한다. 또한 ICT 기술 기반의 유아교육 콘텐츠와 솔루션을 자사 브랜드로 운영하며, 국내 최초 eSIM 데이터 로밍 서비스인 '로밍도깨비'를 운영한다. 보고서는 사업을 모바일 네트워크, 사물인터넷과 유무선 컨버전스 서비스, 유아교육 솔루션, 글로벌 데이터 서비스의 4개 영역으로 나눈다. 공시상 영업부문은 지능망네트워크사업, 스마트러닝사업, 글로벌데이터사업의 3개로 구분된다.",
+   "보고서에 따르면 통신사업자 대상 솔루션 판매는 통신사업자의 투자예산 책정과 집행 시기에 좌우되며 계절적 요인이 작용한다. eSIM 로밍 서비스는 해외여행객을 대상으로 B2C앱과 네이버스토어 등 플랫폼을 통해 판매되며, 여행객 추이에 따라 성수기와 비성수기로 수요가 나뉜다. 원문에는 부문별 또는 제품별 매출 비중이 백분율로 제시되어 있지 않다.",
+   "보고서는 과학기술정보통신부 자료를 인용해 이동전화 보급률이 2022년 147.12%에서 2026년 8월 185.51%로 상승했고, 같은 기간 가입자수가 7,596만명에서 9,574만명으로 증가했다고 밝혔다. 태블릿PC, 스마트워치 등 사물인터넷 가입자수는 전년대비 6.09% 증가했고, 피처폰 가입자수는 19.88% 감소했다. 보고서는 국내 5G 시장이 성숙기에 들어 관련 CAPEX 성장은 제한적일 것으로 보고, 6G 관련 투자 확대에 따른 성장을 전망했다. 또한 데이터 로밍 시장이 물리적 USIM과 통신사 로밍에서 eSIM 로밍으로 전환되고 있다고 설명했다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Core network solutions for telecom operators, including intelligent network, real-time billing, messaging and message routing, being upgraded to a virtualized structure suited to 5G",
+   "ko": "통신사업자용 코어네트워크 솔루션으로 지능망, 실시간 과금, 메시징, 메시지 라우팅을 포함하며 5G 환경에 맞는 가상화 구조로 고도화하고 있다"
+  },
+  {
+   "en": "Roaming Dokkaebi eSIM, an LTE and 5G data service in about 150 countries that supports local data use and reception of a Korean number through the dual SIM function of eSIM devices",
+   "ko": "'로밍도깨비 eSIM'으로 전 세계 150여 개국에서 LTE 및 5G 데이터를 제공하며, eSIM 단말의 듀얼심 기능으로 현지 데이터 사용과 한국 번호 수신을 동시에 지원한다"
+  },
+  {
+   "en": "Tomonote, digital teaching content that organizes the Nuri early childhood curriculum for teachers",
+   "ko": "누리교육과정을 디지털 교수 활동용 콘텐츠로 체계화한 '토모노트'"
+  },
+  {
+   "en": "Kizle, an early childhood learning product using augmented reality and motion and position recognition, supplied to over 700 early childhood institutions nationwide",
+   "ko": "증강현실과 동작, 위치 인식 기술을 적용한 '키즐'로 전국 700개원 이상에 공급된다"
+  },
+  {
+   "en": "Carrier-side equipment for LTE-R special networks, including PS-LTE eMBMS, IMS and messaging servers, supplied with SK Telecom under a strategic alliance",
+   "ko": "SK텔레콤과의 전략적 제휴를 통해 LTE-R 사업에 공급하는 PS-LTE eMBMS, IMS, 메시징 서버 등 부가 장비"
+  },
+  {
+   "en": "AI call linking solution supplied to SK Telecom since 2017, with research on chatbot and callbot technologies for AICC",
+   "ko": "2017년부터 SK텔레콤에 공급해온 AI 통화 연동 솔루션과 AICC 관련 챗봇, 콜봇 원천 기술 개발"
+  }
+ ],
+ "customers": {
+  "en": "Domestic and overseas wired and wireless telecom operators, with SK Telecom named as a supplier of AI call linking and LTE-R related equipment. Overseas travelers buy the Roaming Dokkaebi eSIM through a B2C app and Naver Store. Early childhood education products are supplied to over 700 institutions nationwide and sold to kindergartens and similar institutions.",
+  "ko": "국내외 유무선 통신사업자가 주요 고객이며, SK텔레콤에는 AI 통화 연동 솔루션과 LTE-R 관련 장비를 공급한다. 해외여행객은 B2C앱과 네이버스토어를 통해 로밍도깨비 eSIM을 구매한다. 유아교육 제품은 전국 700개원 이상의 교육기관에 공급된다."
+ },
+ "competition": {
+  "en": "In smart learning, the report states that Uangel holds the number one domestic market share in early childhood education services that deliver the Nuri curriculum as digital content. The report says the carrier solutions industry has relatively high technical and marketing entry barriers, citing standard technology, carrier delivery records, rapid response to supply requests, maintenance continuity and compliance with international core network standards. It also notes that a large share of core research staff came from telecom operators or related companies. No competitors are named in the source.",
+  "ko": "스마트러닝 부문에서 보고서는 누리교육과정을 디지털 콘텐츠로 제공하는 유아 대상 교육 서비스 분야에서 국내 시장점유율 1위라고 밝혔다. 보고서는 통신 솔루션 산업이 기술적 진입장벽과 마케팅 장벽이 비교적 높다고 보았으며, 핵심 표준 기술 보유, 통신사업자 납품실적, 즉시 대응 능력, 유지보수 지속성, 국제 표준규격 준수 기술을 주요 경쟁요소로 꼽았다. 핵심 연구인력의 상당수가 통신사업자 또는 관련기업 출신이라고 설명했다. 원문에는 경쟁사가 언급되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Founded on July 14, 1999",
+   "ko": "1999년 7월 14일 설립"
+  },
+  {
+   "year": "2003",
+   "en": "Listed on the stock exchange main market on July 1, 2003",
+   "ko": "2003년 7월 1일 유가증권시장에 상장"
+  },
+  {
+   "year": "2007",
+   "en": "Established a local subsidiary in Jakarta, Indonesia in August 2007",
+   "ko": "2007년 8월 인도네시아 자카르타에 현지법인 신설"
+  },
+  {
+   "year": "2017",
+   "en": "Began supplying an AI call linking solution to SK Telecom",
+   "ko": "SK텔레콤에 AI 통화 연동 솔루션 공급 시작"
+  },
+  {
+   "year": "2026",
+   "en": "Cancelled 200,000 common shares through a retirement of treasury shares on April 15, 2026",
+   "ko": "2026년 4월 15일 보통주 20만주 이익소각"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report notes that FY2025 consolidated revenue was KRW 61.6bn, up 16.1% year on year, with operating profit of KRW 3.4bn and net income of KRW 4.4bn, both higher.",
+   "ko": "보고서는 2025년 연결기준 매출액이 616억원으로 전년 대비 16.1% 증가했고, 영업이익 34억원과 당기순이익 44억원을 기록하며 각각 증가했다고 밝혔다."
+  },
+  {
+   "en": "The report states that the cost of sales ratio fell from 61.0% to 60.2%.",
+   "ko": "보고서는 매출원가율이 61.0%에서 60.2%로 하락했다고 밝혔다."
+  },
+  {
+   "en": "The report states that cumulative revenue for the first three quarters of 2026 was KRW 49.4bn, up 6.1%, and that operating profit rose 31.5% to KRW 4.1bn, supported by growth in the eSIM-centered global data business. Net income for the same period was KRW 3.7bn, down 6.5%.",
+   "ko": "보고서는 2026년 3분기 누적 매출액이 494억원으로 6.1% 증가했으며, eSIM 서비스 중심의 글로벌데이터사업 매출 증가에 힘입어 영업이익은 41억원으로 31.5% 증가했다고 밝혔다. 같은 기간 당기순이익은 37억원으로 6.5% 감소했다."
+  },
+  {
+   "en": "The report describes a growing role in 6G, citing a national 6G project called eSBA that Uangel is developing jointly with ETRI, and says global big tech companies and governments have announced large 6G investment plans through 2030.",
+   "ko": "보고서는 유엔젤이 ETRI와 공동으로 6G 국책과제인 eSBA 개발과제에 참여하고 있다고 설명했으며, 글로벌 빅테크 기업과 각국 정부가 2030년까지 6G 상용화를 위한 대형 투자 계획을 발표했다고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report notes that carrier solution sales depend on the timing of telecom operators' investment budgets and are subject to seasonal factors.",
+   "ko": "보고서는 통신사업자 솔루션 판매가 통신사업자의 투자예산 책정과 집행 시기에 좌우되며 계절적 요인이 작용한다고 밝혔다."
+  },
+  {
+   "en": "The report notes that eSIM roaming demand is divided into peak and off-peak periods and depends on traveler trends.",
+   "ko": "보고서는 eSIM 로밍 수요가 여행객 추이에 따라 성수기와 비성수기로 나뉜다고 밝혔다."
+  },
+  {
+   "en": "The report states that the domestic 5G market has entered maturity, so related CAPEX growth is limited, with growth expected mainly from 6G.",
+   "ko": "보고서는 국내 5G 시장이 성숙기에 들어 관련 CAPEX 증가 폭이 제한적이며, 성장은 6G 시장 개화에 따라 기대된다고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "The report names Park Ji-hyang, vice chairman, as the largest shareholder with 4.81%. Shares held by the largest shareholder and related parties total 17.80%. Other holders of 5% or more are Deowon MTS Co., Ltd. (8.23%), the Uangel Employee Welfare Fund (7.80%) and Dongsim Co., Ltd. (5.62%). Treasury shares total 333,801 shares, or 2.63%. On April 15, 2026, the company cancelled 200,000 common shares through a retirement of treasury shares.",
+  "ko": "보고서는 최대주주로 박지향 부회장이 4.81%를 보유하고 있다고 밝혔다. 최대주주 및 특수관계자 지분율 합계는 17.80%이다. 5% 이상 주주는 더원엠티에스 8.23%, 유엔젤근로복지기금 7.80%, 동심 5.62%이다. 자기주식은 333,801주로 보유비율은 2.63%이다. 회사는 2026년 4월 15일 보통주 20만주를 이익소각했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "98785",
+  "date": "2026-12-16",
+  "title": "[AI] 통신 핵심망과 eSIM 로밍 서비스 기업",
+  "page": "https://m.stock.naver.com/research/company/98785"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

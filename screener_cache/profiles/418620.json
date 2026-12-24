@@ -1,0 +1,98 @@
+{
+ "tagline": {
+  "en": "Ontology-based AI digital twin and CFD simulation software for smart cities and industry",
+  "ko": "온톨로지 기반 AI 디지털 트윈과 CFD 시뮬레이션 소프트웨어를 스마트시티와 산업 현장에 공급"
+ },
+ "overview": {
+  "en": [
+   "E8 develops AI digital twin platforms built on ontology structures, which organise data from industrial sites, cities and facilities by meaning so that AI can analyse, predict and infer. The company says its aim is decision support rather than visualisation alone. Its main products are the NDX PRO AI platform, the NFLOW AI simulation engine and the NDX CLOUD service.",
+   "Revenue comes from platform development and construction services, simulation and analysis services, resale licences of the PIX4D drone mapping software, and NFLOW AI. Revenue for FY2025 was KRW 1.66bn (1,655,497 thousand won), down from KRW 2.29bn in FY2024 (2,285,498 thousand won). The FY2025 mix was platform development and construction services 38%, PIX4D licences 29%, simulation and analysis services 24%, NFLOW AI 6% and other 3%. Sales are project-based. The company sells directly to public agencies, large corporates and research institutes, and also through about 30 partner companies in Korea. Export sales are shown as a dash for both years.",
+   "The company describes NFLOW AI as the first domestically developed particle-based simulation software, but the source gives no market share or rank. Order intake as of 31 December 2025 was KRW 10.73bn, of which KRW 7.16bn remained as backlog. The company is running a technology demonstration in the Sejong 5-1 smart city project and is preparing to carry out the Busan Eco Delta smart city project through an equity stake in a special purpose company."
+  ],
+  "ko": [
+   "E8는 온톨로지 구조를 기반으로 한 AI 디지털 트윈 플랫폼을 개발하는 기업이다. 산업 현장, 도시, 시설에서 발생하는 데이터를 의미 단위로 정리해 AI가 분석, 예측, 추론할 수 있도록 하며, 단순 시각화보다 의사결정 지원에 목표를 두고 있다고 밝혔다. 주요 제품은 NDX PRO AI 플랫폼, NFLOW AI 시뮬레이션 엔진, NDX CLOUD 서비스이다.",
+   "매출은 플랫폼 개발 및 구축 용역, 시뮬레이션 및 해석 용역, 드론 3D 공간정보 소프트웨어 PIX4D의 라이선스 판매, NFLOW AI에서 발생한다. 2025년 매출은 1,655,497천원으로 2024년 2,285,498천원에서 감소했다. 2025년 매출 구성은 플랫폼 개발 및 구축 용역 38%, PIX4D 라이선스 29%, 시뮬레이션 및 해석 용역 24%, NFLOW AI 6%, 기타 3%이다. 판매는 프로젝트 단위로 이루어지며, 공공기관, 대기업, 연구기관을 중심으로 직접 판매하고 국내 파트너사 30여 개를 통한 간접 판매를 병행한다. 수출 실적은 두 해 모두 표에 대시(-)로 표시되었다.",
+   "회사는 NFLOW AI를 국내 최초의 자체 개발 입자 방식 시뮬레이션 소프트웨어라고 소개했다. 다만 시장 점유율이나 순위는 제시되지 않았다. 2025년 12월 31일 기준 수주총액은 10,730,828천원이며 수주잔고는 7,161,634천원이다. 세종 5-1 생활권 스마트시티 사업에서 기술 실증을 진행 중이며, 부산 에코델타 스마트시티 사업은 SPC 지분 참여를 통해 수행을 준비하고 있다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "NDX PRO AI: MSA-based ontology AI digital twin platform that integrates data and simulation systems, with real-time 3D visualisation. Used for smart cities, manufacturing, traffic, construction, energy and defence, including disaster response, predictive maintenance and energy efficiency. Can run on private cloud or on-premise.",
+   "ko": "NDX PRO AI: 시뮬레이션과 운영 시스템 등의 데이터를 통합하는 MSA 기반 온톨로지 AI 디지털 트윈 플랫폼이다. 실시간 3D 시각화를 지원하며, 스마트시티, 제조, 교통, 건설, 에너지, 국방 분야의 재난 대응, 설비 예지보전, 에너지 효율화에 활용된다. 프라이빗 클라우드와 온프레미스 환경 모두에서 운영할 수 있다."
+  },
+  {
+   "en": "NFLOW AI: particle-based CFD simulation software using SPH and LBM methods with GPU parallel computing. Used for electronics cooling, aerospace and defence flow analysis, flood and air pollution dispersion, chemical processes and marine resistance.",
+   "ko": "NFLOW AI: SPH 및 LBM 이론을 적용한 입자 방식 CFD 시뮬레이션 소프트웨어로, GPU 병렬 연산을 활용한다. 전자 제품 냉각 및 소음 해석, 항공과 국방 분야의 유동 해석, 침수 및 대기오염 확산 예측, 화학 공정 해석, 선박 저항 분석에 쓰인다."
+  },
+  {
+   "en": "PIX4D: drone and aerial imagery software for 3D spatial data, resold in Korea under a distribution agreement with Swiss company Pix4D SA signed in April 2024. Used for construction progress monitoring, earthwork volume calculation and urban planning.",
+   "ko": "PIX4D: 스위스 Pix4D SA가 개발한 드론 및 항공 영상 기반 3D 공간정보 구축 소프트웨어이다. 2024년 4월 Pix4D SA와 국내 총판 계약을 맺어 재판매하며, 건설 현장 진척도 모니터링, 토공량 산출, 도시계획에 활용된다."
+  },
+  {
+   "en": "Autodesk-linked design solutions: BIM and water infrastructure design solutions integrated with NDX PRO AI, including Autodesk Civil 3D, InfoWorks ICM and InfoDrainage.",
+   "ko": "오토데스크 연계 솔루션: NDX PRO AI와 연동되는 BIM 및 수자원 인프라 설계 솔루션이다. 오토데스크의 Civil 3D, InfoWorks ICM, InfoDrainage가 포함된다."
+  },
+  {
+   "en": "NDX CLOUD: SaaS digital twin service that analyses and predicts spatial data from drone and aerial imagery, targeting defence, construction, public infrastructure and smart cities.",
+   "ko": "NDX CLOUD: 드론 및 항공 영상 기반 공간정보를 분석하고 예측하는 SaaS 디지털 트윈 서비스이다. 국방, 건설, 공공 인프라, 스마트시티를 대상으로 한다."
+  },
+  {
+   "en": "Project services: simulation and analysis services and platform development and construction services, which are the two largest revenue lines in FY2025.",
+   "ko": "프로젝트 용역: 시뮬레이션 및 해석 용역과 플랫폼 개발 및 구축 용역이며, 2025년 매출에서 가장 큰 두 항목이다."
+  }
+ ],
+ "customers": {
+  "en": "Customer names are withheld as business confidential. Customer A accounted for KRW 411,905 thousand (25%) and customer B for KRW 277,340 thousand (17%) of FY2025 revenue. Other customers made up 58%. Direct sales focus on public agencies, large corporates and research institutes, and government-supported and public-private digital twin projects in Korea.",
+  "ko": "매출처명은 영업 대외비로 기재되지 않았다. 2025년 매출에서 A사는 411,905천원(25%), B사는 277,340천원(17%)을 차지했으며, 기타 매출처는 58%이다. 직접 판매는 공공기관, 대기업, 연구기관을 중심으로 하며, 국내에서는 정부 지원사업과 민관 협력 프로젝트에 공급한다."
+ },
+ "competition": {
+  "en": "The source gives no market share or rank and names no competitors. The company says NFLOW AI differs from existing foreign CFD solutions and describes it as the first domestically developed particle-based simulation software. The company also says it was selected as a Silver Partner for Water Infrastructure by Autodesk, a partner rather than a competitor.",
+  "ko": "원문은 시장 점유율이나 순위를 제시하지 않으며 경쟁사도 명시하지 않았다. 회사는 NFLOW AI가 기존 외산 CFD 솔루션과 차별화된다고 밝혔으며, 국내 최초의 자체 개발 입자 방식 시뮬레이션 소프트웨어라고 소개했다. 또한 오토데스크의 Water Infrastructure 분야 Silver Partner로 선정되었다고 밝혔다. 오토데스크는 경쟁사가 아니라 협력사로 언급되었다."
+ },
+ "milestones": [
+  {
+   "year": "2018",
+   "en": "NFLOW SPH, a particle-based simulation product, entered production in October.",
+   "ko": "입자 방식 시뮬레이션 제품 NFLOW SPH가 10월 생산을 개시했다."
+  },
+  {
+   "year": "2020",
+   "en": "NFLOW LBM, a lattice Boltzmann based product, entered production in October.",
+   "ko": "LBM 기반 제품 NFLOW LBM이 10월 생산을 개시했다."
+  },
+  {
+   "year": "2022",
+   "en": "The NDX PRO AI digital twin platform entered production in December.",
+   "ko": "디지털 트윈 플랫폼 NDX PRO AI가 12월 생산을 개시했다."
+  },
+  {
+   "year": "2024",
+   "en": "Signed a domestic distribution agreement with Swiss company Pix4D SA in April, and started selling the PIX4D image post-processing software.",
+   "ko": "4월 스위스 Pix4D SA와 국내 총판 계약을 체결하고 PIX4D 이미지 후처리 소프트웨어 판매를 시작했다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Revenue is project-based. The source says supply prices vary by project, and it omitted a price trend for that reason.",
+   "ko": "매출은 프로젝트 단위로 발생한다. 원문은 프로젝트별 특성에 따라 공급가격에 편차가 있다고 밝히며, 이를 이유로 가격 변동 추이를 기재하지 않았다."
+  },
+  {
+   "en": "The source notes short-term market volatility in the digital twin and simulation industry.",
+   "ko": "원문은 디지털 트윈 및 시뮬레이션 산업이 단기적인 시장 변동성에 직면해 있다고 언급했다."
+  },
+  {
+   "en": "Customer concentration: customer A made up 25% and customer B 17% of FY2025 revenue.",
+   "ko": "매출처 집중: 2025년 매출에서 A사가 25%, B사가 17%를 차지했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001647",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

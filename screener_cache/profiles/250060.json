@@ -1,0 +1,154 @@
+{
+ "tagline": {
+  "en": "Control systems and software for big science facilities, fusion and smart factories",
+  "ko": "가속기와 핵융합 등 대형 과학시설의 정밀 제어 시스템과 스마트팩토리 솔루션을 공급"
+ },
+ "overview": {
+  "en": [
+   "Mobiis was founded in 2000 by researchers from the network division and multimedia lab of Samsung Electronics. It develops application software and hardware. It began by supplying multimedia communication devices to large IT customers, then moved into precision control for big science facilities such as accelerators and fusion reactors. It also offers a machine learning engine (MoI) and an all-in-one smart factory MES package (QRP). Its main customers are government-affiliated research institutes and international organizations. Some items are ordered indirectly through machinery and equipment makers.",
+   "Most revenue comes from projects won through orders. Pricing is set for each project, covering license fees and development service fees, and revenue is recognized on a percentage-of-completion basis. FY2025 revenue was KRW 5.10bn (5,097,704 thousand). Smart factory services accounted for 70.96% and fusion and accelerator related services for 29.04%. Of the fusion related revenue of KRW 1.48bn (1,480,355 thousand), exports were KRW 1.46bn (1,464,719 thousand), and domestic sales were KRW 15.6mn (15,636 thousand).",
+   "The company states that it is the only domestic firm with EPICS based ultra-precision control and system design technology. It is taking part in five of the six control system sections of ITER. The report expects the company's position in accelerator and fusion control to continue for several years, because such facilities have long lifecycles and new suppliers need performance verification. The report notes that the smart factory business faces many competitors at home and abroad. No market share figure is given for any segment."
+  ],
+  "ko": [
+   "모비스는 2000년 삼성전자 네트워크사업부와 멀티미디어연구소 연구원들을 중심으로 설립된 응용 소프트웨어 및 하드웨어 개발 회사이다. 초기에는 대기업에 멀티미디어 통신단말기를 공급했으며, 이후 가속기와 핵융합로 등 빅사이언스 시설의 정밀 제어 분야로 사업을 확대했다. 머신러닝 엔진 MoI와 올인원 스마트팩토리 MES 패키지 QRP도 보유하고 있다. 주 고객은 정부 산하 연구기관과 국제기구이며, 일부 품목은 기계 장비 업체를 통한 간접 발주로 수주된다.",
+   "수익은 대부분 수주한 프로젝트에서 발생하며, 가격은 프로젝트별로 라이선스비와 용역개발비를 기준으로 정해진다. 매출은 진행기준으로 인식된다. 2025년 매출은 5,097,704천원이었으며, 스마트팩토리 용역이 70.96%, 핵융합 등 용역이 29.04%를 차지했다. 핵융합 등 매출 1,480,355천원 중 수출은 1,464,719천원, 내수는 15,636천원이었다.",
+   "회사는 EPICS 기반 초정밀 제어 및 시스템 설계기술을 국내에서 유일하게 보유했다고 밝혔다. ITER 제어시스템 6개 부문 중 5개 부문 구축에 참여하고 있다. 보고서는 빅사이언스 시설의 수명이 길다는 점을 들어 가속기와 핵융합 제어 부문의 지위가 향후 수년간 이어질 것으로 예상했다. 스마트팩토리 부문은 국내외 경쟁 기업이 많다고 밝혔다. 어느 부문에서도 구체적인 시장점유율은 제시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Smart factory (QRP solution, services)",
+    "ko": "스마트팩토리 (QRP 솔루션, 용역)",
+    "pct": 70.96
+   },
+   {
+    "en": "Fusion and accelerator related (control systems, services)",
+    "ko": "핵융합 등 (제어시스템, 용역)",
+    "pct": 29.04
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "LLRF (Low-Level Radio Frequency Controller): measures and corrects RF distortion in real time to keep particle acceleration stable in accelerators. Supplied to the Pohang 4th generation synchrotron accelerator.",
+   "ko": "LLRF (저준위 고주파 제어기): 가속기의 고주파 왜곡을 실시간으로 측정하고 보정해 입자 가속을 안정적으로 유지하는 장비이다. 포항 4세대 방사광가속기에 공급되었다."
+  },
+  {
+   "en": "Undulator control system: controls the beamline component that bends accelerated electron bunches with magnets to produce synchrotron radiation. Undulator hardware is produced by other makers under indirect orders.",
+   "ko": "언듈레이터 제어시스템: 가속된 전자뭉치를 자석으로 굴절시켜 방사광을 만드는 빔라인 장비를 제어한다. 언듈레이터 본체는 간접 발주를 통해 다른 업체가 생산했다."
+  },
+  {
+   "en": "SSA (Solid State Amp Controller): precision amplifier that raises RF voltage from a few watts to hundreds of watts inside an accelerator. Source describes the product as a 900 W class amplifier.",
+   "ko": "SSA (고체 증폭기 제어장치): 가속기 내에서 LLRF가 만든 수 와트 수준의 고주파 전압을 수백 와트로 증폭하는 정밀 증폭기이다. 원문은 900와트급 증폭기로 설명했다."
+  },
+  {
+   "en": "SMC (Stepping Motor Controller): controls all motors in an accelerator, up to eight stepping motors per unit, with Ethernet communication.",
+   "ko": "SMC (스테핑 모터 제어기): 가속기를 구성하는 모든 모터를 제어하는 장비이며, 이더넷 통신 방식으로 모터 최대 8개를 한 대로 제어한다."
+  },
+  {
+   "en": "CFS (CODAC Framework Service): central control system that manages ITER steady state operation from the top level. Source says about 170 plant control systems are designed to fit CODAC, and the company developed its high speed synchronous data network software.",
+   "ko": "CFS (CODAC 프레임워크 서비스): ITER의 정상상태 운전을 상위에서 관리하는 중앙제어시스템이다. 원문은 ITER에 공급되는 플랜트 제어시스템 약 170여 개가 CODAC에 맞춰 설계된다고 설명했으며, 회사가 고속 동기 데이터 네트워크 소프트웨어를 개발했다고 밝혔다."
+  },
+  {
+   "en": "CIS (Central Interlock System): protects ITER plant equipment, including superconducting coils and the tokamak, by taking control in emergencies separately from CFS.",
+   "ko": "CIS (중앙 인터록 제어시스템): 비상시 CFS와 별도로 제어권을 가지고 초전도 코일과 토카막 등 주요 설비를 보호하는 시스템이다."
+  },
+  {
+   "en": "CPSS (Coil Power Supply System): master control system for power supplies that generate the real time magnetic fields needed to control plasma in a fusion reactor. Source says Chinese and Russian suppliers also provide power supplies in the same system.",
+   "ko": "CPSS (코일 전원장치 마스터 제어시스템): 핵융합 실험로에서 플라즈마 제어에 필요한 실시간 자기장을 만드는 전원장치를 제어하는 설비 제어 시스템이다. 원문은 같은 시스템에 중국과 러시아 업체의 전원장치도 포함된다고 설명했다."
+  },
+  {
+   "en": "QRP (All-in-one MES package): a single smart factory package covering POP, MES, QMS, SPC, equipment management and mold management, based on ISO/TS16949/IATF.",
+   "ko": "QRP (올인원 MES 패키지): ISO/TS16949/IATF 기반으로 POP, MES, QMS, SPC, 설비관리, 금형관리를 하나의 솔루션으로 제공하는 스마트팩토리 패키지이다."
+  },
+  {
+   "en": "MoI (AI engine): reinforcement learning based machine learning engine, applied to control of big science facilities and to smart factory equipment anomaly detection.",
+   "ko": "MoI (인공지능 엔진): 강화학습 기반 머신러닝 엔진으로, 빅사이언스 시설 제어와 스마트팩토리 설비의 이상징후 파악에 적용되고 있다."
+  }
+ ],
+ "customers": {
+  "en": "Customers are limited to government or international organization funded research institutes, a business model the source describes as B2G. Direct orders come from research institutes such as ITER and the Pohang Accelerator Laboratory. The Institute for Basic Science (RAON) has been supplied since 2014. Indirect orders come through machinery and equipment makers, and the company then deals with the original customer under consortium contracts. Smart factory customers named in the source include BorgWarner, Wonik Cube, Soulbrain, Hansol Chemical, Pyeonghwa Holdings, Ssangyong Motor, Yulchon Chemical and BorgWarner PDS.",
+  "ko": "고객은 국가 또는 국제기구의 출연을 받는 연구기관으로 한정되며, 원문은 이를 B2G 시장으로 설명했다. ITER와 포항가속기연구소 등 연구기관에서 직접 수주한다. 기초과학연구원에는 2014년부터 제품을 공급하고 있다. 기계 장비 업체를 통한 간접 발주도 있으며, 이 경우에도 영업은 원 발주처를 대상으로 하고 컨소시엄 형태로 계약이 진행된다. 원문이 밝힌 스마트팩토리 고객은 보그워너, 원익큐브, 솔브레인, 한솔케미칼, 평화홀딩스, 쌍용자동차, 율촌화학, 보그워너PDS이다."
+ },
+ "competition": {
+  "en": "No market share or rank is given in the source. The company states that it is the only domestic firm with EPICS based ultra-precision control and system design technology. The source also says that as of the report no domestic company supplied small accelerators for medical or industrial use. For smart factory, the report says there are many competitors at home and abroad. The company believes its package covers nearly all MES functions and is more complete than other solutions, and says customers recognize this. No competitor is named in the source for the fusion or accelerator business. SFA and Sungho Hitech are named as undulator makers that work with the company as partners.",
+  "ko": "원문에는 시장점유율이나 순위가 제시되지 않았다. 회사는 EPICS 기반 초정밀 제어 및 시스템 설계기술을 국내에서 유일하게 보유했다고 밝혔다. 원문은 보고서 작성 시점에 국내에 의료용과 산업용 소형 가속기를 공급하는 업체가 없다고 설명했다. 스마트팩토리 부문은 국내외 경쟁 기업이 많다고 밝혔으며, 회사는 자사 패키지가 거의 모든 MES 기능을 포괄하고 완성도가 높다고 밝혔다. 가속기와 핵융합 부문에서 원문이 명시한 경쟁사는 없다. 원문에서 언급된 SFA와 성호하이텍은 언듈레이터 생산을 맡은 업체로 협력 관계에 있다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded on April 11 by researchers from the Samsung Electronics network division and multimedia lab, initially supplying multimedia communication devices.",
+   "ko": "4월 11일 삼성전자 네트워크사업부와 멀티미디어연구소 연구원들을 중심으로 설립되었으며, 초기에는 멀티미디어 통신단말기를 공급했다."
+  },
+  {
+   "year": "2011",
+   "en": "Succeeded in developing an LLRF control system for accelerators, the first project in big science control.",
+   "ko": "가속기용 LLRF 제어시스템 개발에 처음 성공했다."
+  },
+  {
+   "year": "2012",
+   "en": "Joined the consortium with Dawonsys and Hyosung to perform the ITER power supply master control system project.",
+   "ko": "다원시스, 효성 컨소시엄과 함께 ITER 전원장치 마스터제어시스템 프로젝트를 수행하게 되었다."
+  },
+  {
+   "year": "2013",
+   "en": "Won the ITER central control system project as the sole awardee through an international bid.",
+   "ko": "국제입찰을 통해 ITER 중앙제어시스템 프로젝트를 단독 수주했다."
+  },
+  {
+   "year": "2014",
+   "en": "Won the ITER interlock control system project together with KEPCO Engineering and the National Fusion Research Institute.",
+   "ko": "한국전력기술 및 국가핵융합연구소와 함께 ITER 인터락 제어시스템 프로젝트를 수주했다."
+  },
+  {
+   "year": "2016",
+   "en": "The Pohang 4th generation synchrotron accelerator completed trial operation on June 29, and the facility held its completion ceremony on September 29.",
+   "ko": "6월 29일 포항 4세대 방사광가속기의 시험운전에 성공했고, 9월 29일 준공식이 열렸다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The company reports FY2025 revenue of KRW 5.10bn, up from the FY2024 level of KRW 5.03bn (5,026,431 thousand), as stated in the sales section.",
+   "ko": "회사 원문에 따르면 2025년 매출은 5,097,704천원으로, 2024년 5,026,431천원에서 늘었다."
+  },
+  {
+   "en": "As of December 31, 2025, the company reports total order value of KRW 7.37bn (7,366,611 thousand) and an order backlog of KRW 4.36bn (4,357,048 thousand) for projects still in progress.",
+   "ko": "2025년 12월 31일 기준 진행 중인 프로젝트의 수주총액은 7,366,611천원, 수주잔고는 4,357,048천원이라고 원문이 밝혔다."
+  },
+  {
+   "en": "The report expects fusion business to widen after the ITER project, with DEMO system construction from 2030 and full scale fusion power plants from 2040 as possible future markets.",
+   "ko": "보고서는 ITER 이후 2030년부터 DEMO 시스템 건설, 2040년부터 본격적인 핵융합발전소 구축으로 사업이 확대될 것으로 예상했다."
+  },
+  {
+   "en": "The report expects the smart factory business, entered through the JAR Systems merger, to grow into one of the company's main businesses because of its strong synergy with other divisions.",
+   "ko": "보고서는 JAR시스템즈 합병으로 진입한 스마트팩토리 사업이 다른 사업부와의 시너지가 커 향후 주요 사업으로 성장할 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report says accelerator demand may shift if national budgets change, site selection is delayed or construction periods are extended.",
+   "ko": "보고서는 국가 예산 변동, 부지선정 지연, 구축기간 연장으로 가속기 수요가 변동될 수 있다고 밝혔다."
+  },
+  {
+   "en": "Most revenue is project based and recognized on a percentage-of-completion basis, so monthly and quarterly revenue can swing with project completion timing and year end estimated costs.",
+   "ko": "매출은 프로젝트 단위로 진행기준에 따라 인식되어, 프로젝트 완성 시점과 결산 기준일의 예정원가에 따라 월별, 분기별 매출이 변동될 수 있다고 원문이 밝혔다."
+  },
+  {
+   "en": "Future fusion demand depends on ITER operating successfully and on the timing of DEMO and commercial fusion plants, which the report presents as expectations rather than certainties.",
+   "ko": "향후 핵융합 수요는 ITER의 성공적인 운영과 DEMO 및 상용 핵융합발전소 일정에 달려 있으며, 이는 보고서의 예상이라고 원문이 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260312000944",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,116 @@
+{
+ "tagline": {
+  "en": "Licenses high-speed interface IP and offers design services to chip developers",
+  "ko": "초고속 인터페이스 IP 라이센싱과 Design Service를 제공하는 반도체 IP 기업"
+ },
+ "overview": {
+  "en": [
+   "Qualitas Semiconductor, founded in 2017 and listed on KOSDAQ in October 2023, licenses high-speed interface IP and provides design services. Its core technology is SERDES, which converts low-speed parallel data inside an SoC into a serial stream sent at high speed over a single channel. The source says this applies to most high-speed interconnect standards, including USB, HDMI, DisplayPort, MIPI, PCIe and Ethernet. Its customers are SoC developers and design houses that use foundry manufacturing.",
+   "The company earns revenue from IP licensing and design services. The source divides its business into three segments: IP Design Service, IP Licensing and IP Sub-Licensing. Revenue was KRW 6.075bn in 2024, down from KRW 10.775bn in 2023, and the operating loss widened to KRW 22.694bn. Cumulative revenue for 3Q25 was KRW 3.637bn, up 54.2% year on year, but the cumulative operating loss for 3Q25 was KRW 17.985bn.",
+   "The source estimates the interface IP market recorded about USD 2.4bn in 2024, growing 23.5% from 2023, and expects it to reach about USD 5.4bn by 2029. No market share or rank for the company is given. The source names Chips and Media and Openedges Technology as its peer group."
+  ],
+  "ko": [
+   "퀄리타스반도체는 2017년에 설립되어 2023년 10월 코스닥에 상장한 반도체 IP 기업이다. 초고속 인터페이스 IP를 라이센싱하고 Design Service를 제공한다. 핵심 기술인 SERDES는 SoC 내부의 저속 병렬 데이터를 직렬화하여 하나의 채널로 초고속 전송하는 기술이며, 자료는 USB, HDMI, DisplayPort, MIPI, PCIe, Ethernet 등 대부분의 초고속 인터커넥트 규격에 적용된다고 설명했다. 주요 고객은 파운드리를 이용하는 SoC 개발사와 디자인하우스이다.",
+   "수익은 IP 라이센싱과 Design Service에서 발생한다. 자료는 사업부문을 IP Design Service, IP Licensing, IP Sub-Licensing 3개로 구분했다. 2024년 매출은 60억 7,500만원으로 2023년 107억 7,500만원에서 감소했고, 영업손실은 226억 9,400만원으로 확대됐다. 2025년 3분기 누적 매출은 36억 3,700만원으로 전년동기 대비 54.2% 증가했으나, 같은 기간 누적 영업손실은 179억 8,500만원이었다.",
+   "시장 측면에서 자료는 2024년 인터페이스 IP 시장이 약 24억 달러를 기록해 2023년 대비 23.5% 성장했다고 밝혔다. 2029년에는 약 54억 달러로 확대될 것으로 전망했다. 기업의 시장점유율이나 순위는 제시되지 않았으며, 피어그룹으로 칩스앤미디어와 오픈엣지테크놀로지가 언급됐다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "MIPI IP, a mobile processor interface IP",
+   "ko": "MIPI IP, 모바일 프로세서 인터페이스 IP"
+  },
+  {
+   "en": "Display Chipset IP, used in display-related chip designs",
+   "ko": "Display Chipset IP, 디스플레이 관련 칩 설계에 쓰이는 IP"
+  },
+  {
+   "en": "PCIe IP and Multi-level Signaling SERDES IP for high-speed interconnect",
+   "ko": "PCIe IP 및 Multi-level Signaling SERDES IP, 초고속 인터커넥트용 IP"
+  },
+  {
+   "en": "UCIe IP, a chiplet interconnect PHY for short-reach box-to-box, onboard and die-to-die applications",
+   "ko": "UCIe IP, 칩렛 연결용 PHY로 Box-to-box, Onboard, Die-to-die 단거리 응용에 쓰이는 IP"
+  },
+  {
+   "en": "Design Service, including SoC design support, IP integration, verification and test chip development",
+   "ko": "Design Service, SoC 설계 지원, IP 통합 및 검증, Test Chip 개발을 포함하는 서비스"
+  }
+ ],
+ "customers": {
+  "en": "The source names SoC developers and design houses that use foundry manufacturing as its main customers. It also lists an export share of 30.6% in its company data box, without a stated period. The source mentions a contract with a US company referred to as A and a first customer contract for PCIe 6.x PHY IP, without giving dates or values.",
+  "ko": "자료는 주요 고객으로 파운드리를 이용하는 SoC 개발사와 디자인하우스를 제시했다. 기업 정보 항목에는 수출 비중 30.6%가 기재되어 있으나 기준 기간은 명시되지 않았다. 자료는 미국 A사와의 계약과 PCIe 6.x PHY IP 최초 고객과의 계약 완료를 언급했으나, 일자와 계약 규모는 제시하지 않았다."
+ },
+ "competition": {
+  "en": "The source does not give a market share or rank for the company. It names Chips and Media and Openedges Technology as its peer group. In the 2024 valuation comparison, the source puts the company's P/S at 19.4x against 12.1x for Chips and Media, and attributes the higher multiple mainly to falling revenue and continued operating losses. Chips and Media reported 2024 operating profit of KRW 5.3bn, while Openedges Technology reported an operating loss of KRW 24.6bn.",
+  "ko": "자료는 기업의 시장점유율이나 순위를 제시하지 않았다. 피어그룹으로 칩스앤미디어와 오픈엣지테크놀로지를 언급했다. 2024년 밸류에이션 비교에서 자료는 퀄리타스반도체의 P/S가 19.4배로 칩스앤미디어의 12.1배보다 높다고 밝혔으며, 이를 매출 감소와 지속적인 영업손실이 주된 원인으로 분석했다. 같은 자료에 따르면 칩스앤미디어는 2024년 영업이익 53억원, 오픈엣지테크놀로지는 영업손실 246억원을 기록했다."
+ },
+ "milestones": [
+  {
+   "year": "2017",
+   "en": "Company founded on 1 February 2017",
+   "ko": "2017년 2월 1일 설립"
+  },
+  {
+   "year": "2020",
+   "en": "Began continuous mass production of multiple IP products",
+   "ko": "다수의 IP를 지속적으로 양산하기 시작"
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ on 27 October 2023 under the technology growth company listing route",
+   "ko": "2023년 10월 27일 기술성장기업 특례로 코스닥 상장"
+  },
+  {
+   "year": "2025",
+   "en": "Disclosed the decision to issue its first convertible bond on 2 September 2025, with the issue result disclosed on 10 September 2025",
+   "ko": "2025년 9월 2일 제1회차 전환사채 발행을 결정했다고 공시했고, 9월 10일 발행 결과를 공시했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source highlights the company's high-speed interconnect design technology and its FinFET process design and verification experience, and expects expansion into next-generation processes such as GAAFET.",
+   "ko": "자료는 초고속 인터커넥트 설계 기술과 FinFET 공정의 설계 및 검증 경험을 강점으로 꼽았고, GAAFET 등 차세대 공정으로의 사업 확장을 기대했다."
+  },
+  {
+   "en": "The source expects demand for high-end interface IP such as DDR5, HBM memory controllers, PCIe, CXL and Ethernet to grow with AI, and sees the rise in hardmacro IP prices at advanced nodes as an opportunity.",
+   "ko": "자료는 AI 시장 성장에 따라 DDR5, HBM 메모리 컨트롤러, PCIe, CXL, Ethernet 등 고성능 인터페이스 IP 수요가 늘어날 것으로 전망했고, 초미세 공정 Hardmacro IP 가격 상승을 기회 요인으로 봤다."
+  },
+  {
+   "en": "The source notes that revenue grew in 3Q25 cumulative terms but profitability did not improve because of a heavy selling, general and administrative expense burden.",
+   "ko": "자료는 3분기 누적 매출이 늘었지만 판매관리비 부담으로 수익성 개선이 이루어지지 않았다고 평가했다."
+  },
+  {
+   "en": "The source states that recovery in the market and new project wins are key variables for the company's results.",
+   "ko": "자료는 시장 회복과 신규 프로젝트 수주가 실적의 중요한 변수가 될 것으로 판단했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Continued operating losses: the 2024 operating loss widened to KRW 22.694bn, and the cumulative 3Q25 operating loss was KRW 17.985bn.",
+   "ko": "지속적인 영업손실: 2024년 영업손실은 226억 9,400만원으로 확대됐고, 2025년 3분기 누적 영업손실은 179억 8,500만원이다."
+  },
+  {
+   "en": "High selling, general and administrative expenses: the source says SG&A rose 30.9% to KRW 28.8bn in 2024, and the 3Q25 single-quarter revenue fell 28.5% year on year.",
+   "ko": "높은 판매관리비 부담: 자료에 따르면 2024년 판관비는 288억원으로 30.9% 증가했고, 2025년 3분기 단독 매출은 전년동기 대비 28.5% 감소했다."
+  },
+  {
+   "en": "Dependence on market recovery and new project wins, which the source identifies as key variables.",
+   "ko": "시장 회복과 신규 프로젝트 수주에 대한 의존: 자료는 이를 실적의 핵심 변수로 꼽았다."
+  }
+ ],
+ "governance": {
+  "en": "According to the source, the largest shareholder Kim Du-ho holds 2,954,029 shares (20.96%), which the source says gives him management control. The second-largest shareholder is Choi Gwang-cheon with 1,430,945 shares (10.15%), and the third is Han Pyeong-su with 269,920 shares (1.93%). Together with related parties, the total stake is 33.03%, a figure that also includes employees and other related persons. The source says Kim and Choi together hold about 31%, and the rest is spread among minority shareholders.",
+  "ko": "자료에 따르면 최대주주 김두호는 2,954,029주(20.96%)를 보유해 경영권을 확보하고 있다. 2대 주주 최광천은 1,430,945주(10.15%), 3대 주주 한평수는 269,920주(1.93%)를 보유하고 있다. 임직원 등을 포함한 특수관계인 전체 지분율은 33.03%이며, 김두호와 최광천의 합산 지분은 약 31%이다. 나머지 지분은 소액주주에게 분산되어 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "88616",
+  "date": "2025-12-05",
+  "title": "[AI] 초고속 인터커넥트 IP 기술 선도 기업",
+  "page": "https://m.stock.naver.com/research/company/88616"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

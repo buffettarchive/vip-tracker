@@ -1,0 +1,143 @@
+{
+ "tagline": {
+  "en": "Builds ultra-small SAR satellites and satellite electronics, and makes marine fuel solenoid valves",
+  "ko": "초소형 SAR 위성과 위성 탑재 전자장치를 개발하고, 선박 연료용 솔레노이드를 생산하는 기업"
+ },
+ "overview": {
+  "en": [
+   "Lumir develops ultra-small SAR (synthetic aperture radar) satellites, makes electronics for satellites, and produces active solenoids for ships. Its space business centers on the LumirX satellite, which carries the in-house CATIS sensor and can capture 0.3m imagery, and on the SARDIP web platform, where customers search, buy and analyze satellite images. Its marine business makes explosion-proof certified solenoids used in engine fuel control and sells them to the global shipbuilding and marine market.",
+   "Revenue comes from two segments. Satellite system development and manufacturing is order-based and recognized by progress, and the company also sells satellite imagery and data services. The report gives the FY2025 revenue split as 61% space and 39% shipbuilding. Customers named in the report are KARI and KAI, which are government and public institutions. Satellite manufacturing backlog was approximately KRW 7.471bn as of 31 December 2025. The report says the company plans to launch LumirX satellites from 2026 and to expand into satellite data sales.",
+   "The report states that the domestic satellite market is at an early stage and that no reliable market size or growth statistics have been established. In the solenoid business, the company began exports to the UAE in 2025 and plans to expand supply to Japan in 2026, with China and the global shipbuilding market named as main targets. FY2025 revenue was KRW 10.6bn, down 26.0% year on year, and operating loss narrowed to KRW -0.6bn."
+  ],
+  "ko": [
+   "루미르는 초소형 SAR(합성개구레이더) 위성을 개발하고, 위성 탑재 전자장치를 제조하며, 선박용 능동형 솔레노이드를 생산한다. 우주 사업의 중심은 자체 개발한 CATIS 탑재 SAR 장치로 0.3m급 영상을 획득하는 LumirX 위성과, 고객이 영상을 검색, 구매, 분석하는 SARDIP 웹플랫폼이다. 선박 사업은 방폭인증을 받은 솔레노이드를 엔진 연료 제어에 쓰도록 만들어 글로벌 조선 및 해양 시장에 판매한다.",
+   "매출은 두 사업 부문에서 발생한다. 위성 시스템 개발 및 제조는 수주 기반이며 진행률에 따라 수익을 인식하고, 회사는 위성 영상 및 데이터 서비스 판매도 운영한다. 보고서는 2025년 매출 비중을 우주 61%, 조선 39%로 제시했다. 보고서가 명시한 주요 고객은 한국항공우주연구원과 한국항공우주산업 등 정부 및 공공기관이다. 2025년 12월 31일 기준 위성제조 수주잔고는 약 7.471bn원이다. 보고서는 2026년부터 LumirX 위성을 발사하고 위성 데이터 판매 사업으로 확장할 계획이라고 밝혔다.",
+   "보고서는 국내 위성 시장이 초기 형성 단계이며 신뢰할 수 있는 시장 규모 및 성장률 통계가 아직 확립되지 않았다고 밝혔다. 솔레노이드 사업은 2025년 UAE 수출을 시작했고, 2026년 일본으로 공급을 확대할 계획이다. 중국과 글로벌 조선 및 해양 시장이 주요 타깃으로 제시되었다. 2025년 매출은 106억원으로 전년 대비 26.0% 감소했으며, 영업손실은 -6억원으로 축소되었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue share",
+   "ko": "2025년 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Space segment (satellite systems, satellite electronics, satellite data services)",
+    "ko": "우주 부문 (위성 시스템, 위성 탑재 전자장치, 위성 데이터 서비스)",
+    "pct": 61
+   },
+   {
+    "en": "Shipbuilding segment (marine solenoids)",
+    "ko": "조선 부문 (선박용 솔레노이드)",
+    "pct": 39
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "LumirX SAR satellite, a ultra-small X-band SAR satellite of about 150kg carrying the in-house CATIS sensor, used for high-resolution Earth observation at 0.3m class",
+   "ko": "LumirX SAR 위성, 자체 개발 CATIS 장치를 탑재한 약 150kg급 초소형 X-Band SAR 위성으로 0.3m급 고해상도 지구 관측에 쓰인다"
+  },
+  {
+   "en": "Satellite onboard electronics, including image data processing units and control moment gyro controllers, which the company localized to replace imported parts",
+   "ko": "위성 탑재 전자장치, 영상자료처리장치와 제어모멘트자이로 제어장치로 기존 수입품을 대체하기 위해 국산화했다"
+  },
+  {
+   "en": "SARDIP web platform and SAR signal and image processing software for image search, purchase and analysis, with AI-based object detection and InSAR terrain analysis",
+   "ko": "SARDIP 웹플랫폼과 SAR 신호 및 영상처리 소프트웨어로, 영상 검색, 구매, 분석에 쓰이며 AI 기반 객체 탐지와 InSAR 지형정보 분석을 제공한다"
+  },
+  {
+   "en": "Drone SAR system, combined with satellite data for wide-area and precision observation in disaster response, military surveillance and infrastructure inspection",
+   "ko": "드론 SAR 시스템, 위성 데이터와 결합해 재난 대응, 군사 감시, 인프라 점검용 광역 및 정밀 관측에 쓰인다"
+  },
+  {
+   "en": "GAVS high-capacity active solenoid for marine engine fuel injection and valve control, with IECEx explosion-proof certification",
+   "ko": "GAVS 대용량 능동형 솔레노이드로, 선박 엔진의 연료 분사 및 밸브 개폐 제어에 쓰이며 IECEx 방폭인증을 보유한다"
+  }
+ ],
+ "customers": {
+  "en": "The report names Korea Aerospace Research Institute (KARI) and Korea Aerospace Industries (KAI) as main satellite customers, described as government and public institutions. For solenoids, the company began exports to the UAE in 2025 and plans to expand to Japan in 2026, targeting China and the global shipbuilding and marine market.",
+  "ko": "보고서가 명시한 주요 위성 고객은 한국항공우주연구원과 한국항공우주산업이며, 정부 및 공공기관으로 설명되었다. 솔레노이드는 2025년 UAE 수출을 시작했고 2026년 일본으로 공급을 확대할 계획이며, 중국과 글로벌 조선 및 해양 시장을 주요 타깃으로 제시했다."
+ },
+ "competition": {
+  "en": "The report does not state a market share or rank for Lumir. In satellites, it names Planet Labs, ICEYE and Capella Space as private companies leading small SAR constellations, and lists Satrec Initiative (099320) and AP Satellite (211270) as domestic peers. In marine components, the report says European and Japanese companies are the main suppliers, with competition for local supply chains in China rising. The report cites Lumir's world-first explosion-proof certification as a technical entry barrier.",
+  "ko": "보고서는 루미르의 시장 점유율이나 순위를 제시하지 않았다. 위성 부문에서는 Planet Labs, ICEYE, Capella Space를 소형 SAR 군집 운용을 주도하는 민간 기업으로 명시했고, 국내 피어로 쎄트렉아이(099320)와 AP위성(211270)을 들었다. 선박 기자재 부문에서는 유럽 및 일본 기업이 주요 공급자이며 중국 현지 공급망 확보 경쟁이 심화되고 있다고 밝혔다. 보고서는 세계 최초 방폭인증을 기술적 진입장벽으로 제시했다."
+ },
+ "milestones": [
+  {
+   "year": "2009",
+   "en": "Company founded on 2 November 2009, with Nam Myung-yong as representative director since founding",
+   "ko": "2009년 11월 2일 설립되었으며, 남명용 대표이사가 설립 이후 대표이사직을 유지하고 있다"
+  },
+  {
+   "year": "2015",
+   "en": "Began SAR-related business, accumulating technology from signal generation to controller integration testing",
+   "ko": "SAR 관련 사업을 시작해 신호 발생부터 제어기 통합 시험까지 기술을 축적했다"
+  },
+  {
+   "year": "2023",
+   "en": "Won both SAR payload work packages for the Next-Generation Medium Satellite 5",
+   "ko": "차세대중형위성 5호 SAR 탑재체 사업 2개 부문을 모두 수주했다"
+  },
+  {
+   "year": "2024",
+   "en": "Listed on KOSDAQ on 21 October 2024 under the technology growth company special listing route",
+   "ko": "2024년 10월 21일 기술성장기업 특례 상장 방식으로 코스닥에 상장했다"
+  },
+  {
+   "year": "2025",
+   "en": "Began solenoid exports to the UAE",
+   "ko": "솔레노이드 제품의 UAE 수출을 시작했다"
+  },
+  {
+   "year": "2025",
+   "en": "Signed a letter of intent (LOI) with Australia's ANT61 in October 2025",
+   "ko": "2025년 10월 호주 ANT61과 양해각서(LOI)를 체결했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report highlights vertical integration, with the company developing satellite hardware, the data processing software and drone SAR systems in-house.",
+   "ko": "보고서는 위성 하드웨어, 데이터 처리 소프트웨어, 드론 SAR 시스템을 자체 개발하는 수직 통합 구조를 강점으로 제시했다."
+  },
+  {
+   "en": "The report notes that the cost of sales ratio fell from 88.6% in 2024 to 78.7% in 2025, lifting gross margin from 11.4% to 21.3%.",
+   "ko": "보고서는 매출원가율이 2024년 88.6%에서 2025년 78.7%로 하락해 매출총이익률이 11.4%에서 21.3%로 상승했다고 밝혔다."
+  },
+  {
+   "en": "The report expects satellite data sales to start after the LumirX-1 launch in the second half of 2026, and states a target of an 18-satellite constellation by 2030.",
+   "ko": "보고서는 LumirX-1호기의 2026년 하반기 발사를 계기로 위성 데이터 서비스가 본격화될 것으로 보았으며, 2030년까지 18기 군집위성시스템 구축을 목표로 한다고 밝혔다."
+  },
+  {
+   "en": "The report notes a difference in the FY2025 net profit figure, citing 0.5억원 in the performance section and 46백만원 in the valuation section.",
+   "ko": "보고서는 2025년 순이익을 실적 부분에서는 0.5억원, 밸류에이션 부분에서는 46백만원으로 각각 제시해 수치가 일치하지 않는다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Satellite development takes a long time from order to revenue recognition, and changes in government budgets and policy can create order uncertainty that drives earnings volatility, according to the report.",
+   "ko": "보고서에 따르면 위성 개발 사업은 수주에서 매출 인식까지 장기간이 소요되며, 정부 예산과 정책 변화에 따른 수주 불확실성이 실적 변동 요인이 될 수 있다."
+  },
+  {
+   "en": "The report cites rising competition from global satellite manufacturers and startups.",
+   "ko": "보고서는 글로벌 위성 제조업체 및 스타트업과의 경쟁 심화를 위험 요인으로 제시했다."
+  },
+  {
+   "en": "The report cites supply chain risk from dependence on overseas suppliers for core components.",
+   "ko": "보고서는 핵심 부품의 해외 의존도에 따른 공급망 리스크를 위험 요인으로 제시했다."
+  }
+ ],
+ "governance": {
+  "en": "Nam Myung-yong, the representative director, is the largest shareholder with 46.4% (8,224,254 shares). Lee Bong-eun, the second largest shareholder, holds 3.1% (555,000 shares) and is a related party of the largest shareholder. Total related-party ownership is 49.5%, and the remaining 50.5% is held by minority and other shareholders. Nam Myung-yong is the only shareholder holding 5% or more.",
+  "ko": "대표이사인 남명용이 8,224,254주(46.4%)를 보유한 최대주주이다. 2대 주주인 이봉은은 555,000주(3.1%)를 보유하며 최대주주와 특별관계인이다. 특수관계인 전체 지분율은 49.5%이며, 나머지 50.5%는 소액주주 및 기타 주주가 보유하고 있다. 5% 이상 보유 주주는 남명용 대표가 유일하다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91501",
+  "date": "2026-04-14",
+  "title": "[AI] 초소형 SAR 위성 시스템 및 선박용 솔레노이드 전문기업",
+  "page": "https://m.stock.naver.com/research/company/91501"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

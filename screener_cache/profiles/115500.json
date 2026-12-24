@@ -1,0 +1,114 @@
+{
+ "tagline": {
+  "en": "NonStop IT systems, enterprise software and KIOSKs for Korean finance and public sectors",
+  "ko": "무정지형 IT 시스템, 엔터프라이즈 솔루션, KIOSK 단말을 금융과 공공 분야에 공급"
+ },
+ "overview": {
+  "en": [
+   "Korea Computer & Systems Inc. (케이씨에스) was established in December 2002 through a physical split from 한국지주(주). It provides fault-tolerant NonStop IT systems and real-time business software. Its four core businesses are NonStop SI, which covers HP NonStop systems with related solutions and services, Enterprise Solution, which covers BI, virtualization, green IT and data security, transport infrastructure built on smart station technology developed through national research projects, and KIOSK terminals built on the company's financial terminal experience.",
+   "Revenue comes mainly from selling hardware and software products and from maintenance and services. FY2025 revenue was KRW 24.86bn, compared with KRW 29.54bn in 2024 and KRW 47.73bn in 2023. In FY2025, maintenance and services accounted for KRW 14.74bn, NSK and other hardware for KRW 6.87bn and solutions and other software for KRW 3.12bn. The main customers are financial institutions, government-invested agencies and general corporations. As of 31 December 2025, the order backlog was KRW 1.04bn, from a KRW 4.33bn NSK order received in November 2025 for delivery in December 2025, of which KRW 3.28bn had been delivered.",
+   "According to the report, the company pioneered computerization in Korea's financial sector, beginning with a 1980 exclusive dealership for Tandem servers and the 1986 supply of a NonStop system to 금융결제원. The report says the company holds the highest market share in credit card authorization, but it does not give a figure. Its transport business expanded after the 2007 merger with 한컴기술연구소, and its KIOSK line covers ticketing, guidance and other public and corporate uses.",
+   "The report describes a device encryption business based on hardware encryption modules for power distribution equipment. It says the encryption module was completed in 2014 under a national research project and that a second project on SG cross-protocol security was also completed. The report estimates the terminal encryption market in the power distribution system at KRW 20bn. Its plans refer to 2015 for technology transfer and 2018 for commercialization, and the report does not state the current status of these plans."
+  ],
+  "ko": [
+   "케이씨에스는 2002년 12월 한국지주(주)의 물적분할로 설립되었으며, 무정지형 IT 시스템과 실시간 비즈니스 솔루션을 제공한다. 핵심 사업은 HP NonStop 시스템과 관련 솔루션, 서비스를 제공하는 NonStop SI, BI, 가상화, 그린 IT, 정보보호 등을 다루는 Enterprise Solution, 국책연구과제를 통해 개발한 스마트 정거장 기술 기반의 교통인프라, 금융단말 사업 경험을 바탕으로 한 KIOSK 단말 사업이다.",
+   "매출은 주로 하드웨어와 소프트웨어 제품 판매와 유지보수 및 용역에서 발생한다. 2025년 매출은 248.63억원이며, 2024년은 295.39억원, 2023년은 477.26억원이다. 2025년 기준 유지보수 및 용역 매출은 147.35억원, NSK 등 하드웨어는 68.74억원, 솔루션 등 소프트웨어는 31.23억원이다. 주요 고객은 금융기관, 정부투자기관, 일반기업체이다. 2025년 12월말 수주잔고는 10.45억원이며, 2025년 11월에 수주한 NSK 43.27억원 규모 건이 2025년 12월 납기 예정으로 있었고 그중 32.82억원이 기납품되었다.",
+   "보고서에 따르면 케이씨에스는 1980년 탠덤 서버 독점대리점 계약과 1986년 금융결제원에 대한 NonStop 시스템 공급을 시작으로 국내 금융 전산화를 선도해 왔다. 보고서는 신용카드 승인 시장에서 가장 높은 시장점유율을 보유하고 있다고 밝히고 있으나 수치는 제시하지 않았다. 교통인프라 사업은 2007년 한컴기술연구소 합병 이후 확대되었고, KIOSK 사업은 티켓 발매, 무인 안내 등 공공과 기업 수요를 대상으로 한다.",
+   "보고서는 배전 설비용 하드웨어 암호화 모듈 기반의 디바이스 암호화 사업을 소개한다. 암호화 모듈은 2014년 국가연구과제를 통해 개발을 완료했으며, 이기종 간 프로토콜 보안을 위한 2차 연구과제 개발도 완료했다고 밝혔다. 보고서는 배전 지능화 시스템의 단말 암호화 사업 규모를 200억원으로 추정했다. 이 사업의 계획은 2015년 기술 이전과 2018년 상용화를 기준으로 하고 있으나, 보고서는 현재 진행 상황을 명시하지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "NonStop hardware (NSK series, NS16000 series) and middleware for fault-tolerant IT environments, mainly in financial institutions",
+   "ko": "금융기관 중심의 무정지 IT 환경을 위한 NonStop 하드웨어(NSK, NS16000 시리즈) 및 미들웨어"
+  },
+  {
+   "en": "Enterprise software, including OGG real-time data replication developed with Oracle and OEID for search and analysis of structured and unstructured data",
+   "ko": "Oracle과 협력하는 실시간 데이터 복제 솔루션 OGG와 정형, 비정형 데이터를 검색, 분석하는 OEID 등 엔터프라이즈 소프트웨어"
+  },
+  {
+   "en": "Hardware security module (HSM) encryption solutions from a partner security company, for card payments, certificate issuing and mobile payments",
+   "ko": "카드 결제, 인증 발급, 모바일 결제 보안에 쓰이는 파트너사의 하드웨어 보안 모듈(HSM) 암호화 솔루션"
+  },
+  {
+   "en": "Messaging middleware appliance built with partner 솔라스사, initially targeting financial institutions",
+   "ko": "솔라스사와의 파트너십으로 추진하는 메시징 미들웨어 어플라이언스로, 금융권을 1차 대상으로 한다"
+  },
+  {
+   "en": "Maintenance and services, delivered through a nationwide maintenance network of partner companies",
+   "ko": "전국 유지보수 네트워크를 갖춘 협력업체를 통해 제공하는 유지보수 및 용역"
+  },
+  {
+   "en": "Transport infrastructure, including smart stations developed through national research projects for advanced transport systems",
+   "ko": "국책연구과제로 개발한 스마트 정거장 등 선진형 교통시스템 구축용 교통인프라"
+  },
+  {
+   "en": "KIOSK terminals, including ticket machines for rail, theatres, resorts and express bus, unmanned guidance units, FIS and fuel dispenser self units, and a smart photo kiosk offering free photo printing, with partial deliveries started",
+   "ko": "철도, 극장, 리조트, 고속버스용 티켓 발매기, 무인 안내기, FIS, 주유기 셀프 유닛과 무료 사진 인화 기능의 스마트 포토 키오스크(일부 납품 개시)"
+  },
+  {
+   "en": "Device encryption module for power distribution equipment, under development and planned for distribution systems first",
+   "ko": "배전망 설비를 1차 대상으로 개발 중인 디바이스 암호화 모듈"
+  }
+ ],
+ "customers": {
+  "en": "Main customers are financial institutions, government-invested agencies and general corporations. The report says payment collection terms differ by customer type, and lists cash for these main customer groups. The report also names 금융결제원 as a customer that received a NonStop TXP system in 1986.",
+  "ko": "주요 고객은 금융기관, 정부투자기관, 일반기업체이다. 대금 회수 조건은 고객 형태에 따라 다르며, 주고객군은 현금으로 기재되어 있다. 보고서는 1986년 NonStop TXP 시스템을 공급받은 고객으로 금융결제원을 언급했다."
+ },
+ "competition": {
+  "en": "The report says the company holds the highest market share in the credit card authorization market, but gives no figure. The report describes ACI as the global leader in payment solutions and names Oracle, ACI and partner 솔라스사 as partners rather than competitors. The source does not name any competitors.",
+  "ko": "보고서는 신용카드 승인 시장에서 가장 높은 시장점유율을 보유하고 있다고 밝히고 있으나 수치는 제시하지 않았다. 보고서는 ACI를 글로벌 결제 시장 점유율 1위 기업으로 소개하며, Oracle, ACI, 솔라스사를 경쟁사가 아닌 협력사로 언급했다. 보고서는 경쟁사를 명시하지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "1980",
+   "en": "Began the mid-to-large server business through an exclusive Tandem dealership in Korea, according to the report.",
+   "ko": "보고서에 따르면 미국 탠덤컴퓨터사와 국내 독점대리점 계약을 체결하며 중대형 서버 사업을 시작했다."
+  },
+  {
+   "year": "1986",
+   "en": "Supplied a NonStop TXP system to 금융결제원, starting full-scale work in the financial sector.",
+   "ko": "금융결제원에 NonStop TXP 시스템을 공급하며 금융권 사업을 본격화했다."
+  },
+  {
+   "year": "1997",
+   "en": "Spun off the VAN business as 한네트, which the report describes as the first such spin-off in the industry.",
+   "ko": "업계 최초로 운영하던 VAN 사업부문을 독립시켜 한네트를 설립했다고 보고서는 밝혔다."
+  },
+  {
+   "year": "2002",
+   "en": "Established through a physical split from the 한국지주 group as a specialist NonStop SI and real-time solutions company.",
+   "ko": "2002년 12월 한국지주 그룹의 물적분할로 설립되어 NonStop SI 및 실시간 솔루션 전문기업으로 출범했다."
+  },
+  {
+   "year": "2007",
+   "en": "Merged 한컴기술연구소, a group affiliate, to advance the transport infrastructure business.",
+   "ko": "계열회사인 한컴기술연구소를 합병하며 교통인프라 사업을 본격 추진했다."
+  },
+  {
+   "year": "2014",
+   "en": "Completed development of the encryption module and carried out a national research project on device security for power distribution.",
+   "ko": "암호화 모듈 개발을 완료하고 배전 지능화 시스템의 디바이스 보안 국가연구과제를 수행했다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The report notes that KIOSK demand requires timely launches of new products in small batches with many variants, which the company must meet to serve customer needs.",
+   "ko": "보고서에 따르면 KIOSK 사업은 고객 요구에 맞춘 다양한 기능의 소량 다품종 신제품을 적시에 출시해야 한다."
+  },
+  {
+   "en": "The report notes that unit prices of NSK systems change depending on system scale.",
+   "ko": "보고서에 따르면 NSK 시스템의 판매단가는 규모에 따라 변동이 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001267",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

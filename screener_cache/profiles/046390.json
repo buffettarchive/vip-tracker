@@ -1,0 +1,46 @@
+{
+ "tagline": {
+  "en": "Drama production sector peer in a KIRS report, business details not in the source text",
+  "ko": "KIRS 드라마 제작산업 보고서의 비교 기업, 사업 세부 내용은 원문에 없음"
+ },
+ "overview": {
+  "en": [
+   "The text provided is the industry section of a KIRS research report on the Korean drama production sector, dated 2026.03.31. The company section on 삼화네트웍스 is not included, so this profile cannot state what the company sells, its customers, its revenue mix or its market position.",
+   "In the report's valuation table, 삼화네트웍스 is compared with 에이스토리, another drama producer. The company section carries the heading: earnings gap, cash holds while scheduling awaits. This is the report's view, not a verified fact. The business description should be confirmed against the full report or the company's own disclosures before relying on this profile."
+  ],
+  "ko": [
+   "제공된 원문은 2026년 3월 31일자 KIRS 드라마 제작산업 보고서의 산업 분석 부분이다. 삼화네트웍스의 기업분석 부분은 원문에 포함되지 않아, 이 프로필은 회사가 판매하는 제품, 고객, 매출 구성, 시장 내 위치를 제시할 수 없다.",
+   "보고서의 밸류에이션 표에서 삼화네트웍스는 드라마 제작사인 에이스토리와 함께 비교된다. 기업분석의 제목은 실적 공백기, 현금이 버티고 편성이 기다린다는 문장이며, 이는 보고서의 판단이지 확인된 사실이 아니다. 사업 내용은 전체 보고서 또는 회사의 공시 자료로 따로 확인이 필요하다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [
+  {
+   "en": "The report's valuation table lists 삼화네트웍스 at PER 30.4 and PBR 1.9, against 에이스토리 at PER 7.6 and PBR 1.2. The excerpt does not state the period these multiples refer to.",
+   "ko": "보고서 밸류에이션 표에서 삼화네트웍스의 PER은 30.4배, PBR은 1.9배이며, 에이스토리는 PER 7.6배, PBR 1.2배로 표시되었다. 배수의 기준 기간은 원문에 명시되지 않았다."
+  },
+  {
+   "en": "The report's first-page table shows 삼화네트웍스 with market cap 427 and current share price KRW 988. The unit of the market cap figure is not stated in the excerpt.",
+   "ko": "보고서 첫 페이지 표에서 삼화네트웍스의 시가총액은 427, 현재가는 988원으로 표시되었다. 시가총액의 단위는 원문에 표기되지 않았다."
+  },
+  {
+   "en": "The report says the sector should be approached through individual company fundamentals and recovery visibility rather than sector beta.",
+   "ko": "보고서는 업종 베타보다 개별 종목의 펀더멘털과 회복 가시성을 중심으로 접근하는 것이 더 유효해 보인다는 입장이다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "kirs",
+  "id": "91135",
+  "date": "2026-03-31",
+  "title": "실적 공백기, 현금이 버티고 편성이 기다린다",
+  "page": "https://m.stock.naver.com/research/company/91135"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

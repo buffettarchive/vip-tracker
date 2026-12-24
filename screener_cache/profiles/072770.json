@@ -1,0 +1,65 @@
+{
+ "tagline": {
+  "en": "Supplies storage, server, backup and management solutions plus related maintenance support",
+  "ko": "스토리지, 서버, 백업 및 관리 솔루션 공급과 관련 유지보수를 주력으로 하는 기업이다."
+ },
+ "overview": {
+  "en": [
+   "MemRAY BT was founded on March 3, 1998 and listed on KOSDAQ on July 25, 2007. Its main business is supplying storage, server, backup and management solutions along with the maintenance support that follows. The company says it uses solutions it describes as No.1 in each field recognized worldwide, but the source gives no market share or rank to support that claim.",
+   "Revenue comes from two types, services and goods. Goods are storage equipment and software that the company does not manufacture itself. In FY2025 goods made up 64.54% of revenue (KRW 45.164bn) and services made up 35.46% (KRW 24.810bn). Total revenue was KRW 69.974bn in FY2025, KRW 109.750bn in FY2024 and KRW 67.433bn in FY2023. All sales in the source tables are domestic, with no exports reported.",
+   "The company sells directly to end users and also through partner firms with expertise in its technology, which supply its products and services to end users. Direct sales include long-term licenses, usually for 3 years, with continuing maintenance and upgrades. The order table shows a DELL solutions and software order total of KRW 48.52bn, of which KRW 41.916bn had been delivered, leaving a backlog of KRW 6.604bn. The source does not state the date of this order table."
+  ],
+  "ko": [
+   "멤레이비티는 1998년 3월 3일에 설립되어 2007년 7월 25일 코스닥시장에 상장된 기업이다. 스토리지, 서버, 백업 및 관리 솔루션을 공급하고 이에 따른 유지보수를 지원하는 것을 주력사업으로 한다. 전세계에서 분야별 No.1로 인정받은 솔루션을 활용한다고 밝히고 있으나, 이를 뒷받침하는 시장 점유율이나 순위는 원문에 제시되지 않았다.",
+   "매출은 용역과 상품 두 가지 유형으로 나뉜다. 상품은 회사가 직접 제조하지 않는 스토리지 장비와 소프트웨어이다. 2025년 매출 중 상품은 64.54%(45,164백만원)였고 용역은 35.46%(24,810백만원)였다. 전체 매출은 2025년 69,974백만원, 2024년 109,750백만원, 2023년 67,433백만원이었다. 원문 표의 판매 실적은 모두 내수였으며 수출은 보고되지 않았다.",
+   "고객(최종 사용자)에게 직접 제품과 용역을 공급하는 직접판매와, 기술 전문 협력업체를 통해 공급하는 간접판매를 병행한다. 직접판매에서는 통상 3년 기간의 장기 사용권을 판매하고 유지보수와 업그레이드를 지속 공급한다. 수주잔고 표에서 DELL 솔루션과 Software 품목의 수주총액은 48,519,703천원, 기납품액은 41,915,909천원, 수주잔고는 6,603,794천원이었으나 집계 시점은 원문에 명시되지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "DELL solutions and software: items sold for storage solution builds and software sales",
+   "ko": "DELL 솔루션과 Software: 스토리지 솔루션 구축 및 소프트웨어 판매에 쓰이는 품목이다."
+  },
+  {
+   "en": "Storage equipment and various software (S/W): supplied with services as goods, not manufactured by the company",
+   "ko": "스토리지 장비와 각종 소프트웨어(S/W): 용역과 함께 공급되는 상품이며 회사가 직접 제조하지 않는다."
+  },
+  {
+   "en": "Service and support: maintenance and support services that accompany the supplied equipment",
+   "ko": "서비스 및 지원(SERVICE & SUPPORT): 공급된 장비에 수반되는 유지보수 및 지원 용역이다."
+  }
+ ],
+ "customers": {
+  "en": "Sales go directly to end users or through partner firms that supply end users. The source does not name specific customers. All reported sales are domestic.",
+  "ko": "판매는 최종 사용자에게 직접 이루어지거나 최종 사용자에게 공급하는 협력업체를 통해 이루어진다. 원문은 구체적인 고객사를 명시하지 않았다. 보고된 판매는 모두 내수이다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1998",
+   "en": "Founded on March 3 to develop and supply embedded software.",
+   "ko": "임베디드 소프트웨어의 개발 및 공급을 위해 3월 3일에 설립되었다."
+  },
+  {
+   "year": "2007",
+   "en": "KOSDAQ listing approved on July 23, with trading starting on July 25.",
+   "ko": "7월 23일 코스닥증권시장 상장 승인을 받았으며 7월 25일부터 매매가 개시되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Prices for some service, communication and maintenance revenue in the computer peripheral sales segment are affected by unit prices set by the Ministry of Science and ICT.",
+   "ko": "컴퓨터주변기기판매 부문의 일부 용역, 통신 및 정비 서비스 매출 가격은 과학기술정보통신부 단가에 의해 영향을 받는 구조이다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260714000388",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

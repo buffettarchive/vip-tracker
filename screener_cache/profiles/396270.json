@@ -1,0 +1,130 @@
+{
+ "tagline": {
+  "en": "Fabless maker of in-car camera chips, led by ISP image processors",
+  "ko": "차량용 카메라 영상처리 반도체 팹리스 기업, ISP 칩이 주력이다"
+ },
+ "overview": {
+  "en": [
+   "Nextchip was established on 2 January 2019 as a spin-off of the automotive division of KOSDAQ-listed ㈜앤씨앤. It is a fabless company that designs semiconductors for vehicle cameras, covering image processing and recognition. It sells chips to car makers and parts suppliers and does not manufacture them in-house. The source says it relies on Samsung Electronics Foundry for wafer fabrication, Gaon Chips as its design house, and Amkor and other firms for back-end packaging and testing.",
+   "Revenue comes mainly from the ISP (Image Signal Processor), which handles image quality and specific functions for in-car cameras. The AHD product line, a transmission chip for high-definition analog video, is the second source of revenue. The ADAS SoC, a recognition chip that combines ISP, CPU, NPU and AI functions, is still in development and is the product the source sees as the key driver of future growth. In 1H23 the company reported revenue of KRW 6.7bn and an operating loss of KRW 11.7bn, with losses driven by heavy R&D spending and fixed costs.",
+   "The source does not state a market share or rank for Nextchip. It lists potential competitors in each product area, including Indie Semiconductor in ISP, Renesas and Analog Devices in AHD, and Mobileye, NVIDIA, Qualcomm, Ambarella and TI in ADAS SoC. The source states that the company was listed on KOSDAQ in July 2022 through the technology growth company special listing route."
+  ],
+  "ko": [
+   "넥스트칩은 2019년 1월 2일 코스닥 상장사인 ㈜앤씨앤의 오토모티브 사업부가 물적분할되어 설립되었다. 차량용 카메라 영상처리 및 인식용 반도체를 설계하는 팹리스 기업으로, 완성차 업체와 부품사에 칩을 공급한다. 자료에 따르면 웨이퍼 생산은 삼성전자 파운드리를 이용하고, 디자인하우스는 가온칩스와 협력하며, 후공정 패키지와 테스트는 Amkor 등과 협업한다.",
+   "매출은 주로 차량용 카메라 내 화질 개선과 특정 기능 수행을 담당하는 ISP 제품에서 발생한다. 아날로그 방식의 고화질 영상을 전송하는 AHD 제품이 두 번째 매출원이다. ISP, CPU, NPU와 AI 기능을 하나로 구현한 ADAS SoC는 아직 개발 단계에 있으며, 자료는 향후 성장의 관건으로 보고 있다. 2023년 상반기 매출액은 67억원, 영업손실은 -117억원으로, 높은 연구개발비 지출과 고정비 부담이 적자의 배경이다.",
+   "자료에는 넥스트칩의 시장점유율이나 순위가 제시되어 있지 않다. 제품별 잠재 경쟁사로 ISP 분야의 Indie 세미컨덕터, AHD 분야의 르네사스와 아날로그디바이스, ADAS SoC 분야의 모빌아이, 엔비디아, 퀄컴, 암바렐라, TI 등이 언급되었다. 2022년 7월 기술성장기업 특례상장으로 코스닥 시장에 상장했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H23 revenue mix",
+   "ko": "2023년 상반기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "ISP (Image Signal Processor)",
+    "ko": "ISP",
+    "pct": 78.1
+   },
+   {
+    "en": "AHD (Analog High Definition)",
+    "ko": "AHD",
+    "pct": 17.4
+   },
+   {
+    "en": "Merchandise, services and other",
+    "ko": "상품, 용역 및 기타",
+    "pct": 4.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "ISP (Image Signal Processor): chip that receives signals from the camera image sensor and handles image quality and functions such as view mode control and auto calibration. The source also says it is developing ISPs for night vision and in-cabin cameras.",
+   "ko": "ISP: 차량용 카메라의 이미지 센서 신호를 받아 화질 개선과 뷰 모드 제어, 자동교정 등 영상 처리를 담당하는 반도체이다. 야간 시야 시스템과 인캐빈 카메라용 ISP도 개발 중이라고 자료는 밝혔다."
+  },
+  {
+   "en": "AHD (Analog High Definition): transmission chip for high-definition video that sends uncompressed real-time video over long distances with minimal loss using analog signals.",
+   "ko": "AHD: 아날로그 방식으로 고화질 영상을 비압축 실시간으로 장거리 전송하는 반도체 기술과 제품이다."
+  },
+  {
+   "en": "ADAS SoC: single system chip combining ISP, CPU, NPU and AI functions to detect objects in camera video. Listed applications include rear AEB, DMS, BSD, front AEB and AVP. The source says it is still in development.",
+   "ko": "ADAS SoC: ISP, CPU, NPU와 AI 기능을 하나로 구현해 카메라 영상 내 객체를 검출하는 시스템반도체이다. 후방 AEB, DMS, BSD, 전방 AEB, AVP 등에 쓰인다고 자료는 밝혔다. 자료 기준 아직 개발 단계이다."
+  }
+ ],
+ "customers": {
+  "en": "Large domestic automakers and related parts suppliers, which Nextchip has supplied ISP products to since 2019. The source states that about 80% of 2022 sales came from large domestic automakers. Since the second half of 2023, one or more of the company's products have been installed in every vehicle model of its main customer group. The source says the company's partnerships with global image sensor makers raise the likelihood of future supply to customers in Europe and the Americas.",
+  "ko": "국내 대형 완성차 업체와 관련 부품사이다. 2019년부터 ISP 제품을 납품해 왔으며, 자료에 따르면 2022년 기준 고객 비중에서 국내 대형 완성차 기업향 매출은 약 80% 수준이다. 2023년 하반기부터는 주요 고객의 전 차종에 제품이 1개 이상 탑재되고 있다. 자료는 글로벌 이미지 센서 기업들과의 파트너십으로 유럽과 미주 고객 납품 가능성이 높아지고 있다고 보았다."
+ },
+ "competition": {
+  "en": "The source does not give a market share or rank for Nextchip. It names potential competitors by product: Indie Semiconductor in ISP, Renesas and Analog Devices in AHD, and Mobileye, NVIDIA, Qualcomm, Renesas, Ambarella and TI in ADAS SoC. The source expects competition across various products and specifications in ADAS SoC.",
+  "ko": "자료에는 넥스트칩의 시장점유율이나 순위가 제시되지 않았다. 제품별 잠재 경쟁사는 ISP의 Indie 세미컨덕터, AHD의 르네사스와 아날로그디바이스, ADAS SoC의 모빌아이, 엔비디아, 퀄컴, 르네사스, 암바렐라, TI이다. 자료는 ADAS SoC 분야에서 다양한 제품과 사양으로 경쟁이 이뤄질 것으로 전망했다."
+ },
+ "milestones": [
+  {
+   "year": "2019",
+   "en": "Established on 2 January 2019 as a spin-off of the automotive division of KOSDAQ-listed ㈜앤씨앤. Began supplying ISP products to large domestic automakers and parts suppliers in the same year.",
+   "ko": "2019년 1월 2일 코스닥 상장사 ㈜앤씨앤의 오토모티브 사업부가 물적분할되어 설립되었다. 같은 해 국내 대형 완성차 및 부품사에 ISP 제품 납품을 시작했다."
+  },
+  {
+   "year": "2020",
+   "en": "Began to be selected as lead organization for multiple national R&D projects on next-generation intelligent semiconductors.",
+   "ko": "차세대 지능형 반도체 기술개발 관련 다수 국책과제 주관기관으로 선정되기 시작했다."
+  },
+  {
+   "year": "2021",
+   "en": "Obtained the materials, parts and equipment specialist company certificate from the Korea Evaluation Institute of Industrial Technology.",
+   "ko": "한국산업기술평가관리원으로부터 소재부품장비 전문기업 확인서를 취득했다."
+  },
+  {
+   "year": "2022",
+   "en": "Listed on KOSDAQ in July 2022 through the technology growth company special listing route.",
+   "ko": "2022년 7월 기술성장기업 특례상장으로 코스닥 시장에 상장했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2023 revenue of KRW 15.5bn, up 20.4% YoY, driven by higher ISP deliveries to the main customer and higher unit prices.",
+   "ko": "보고서는 2023년 연간 매출액을 155억원, 전년 대비 +20.4%로 전망했다. 주고객향 ISP 납품 확대와 단가 상승이 증가 요인으로 제시되었다."
+  },
+  {
+   "en": "The report expects a 2023 operating loss of KRW 20.9bn, with the loss continuing, due to high R&D spending and fixed cost burden.",
+   "ko": "보고서는 2023년 영업손실을 -209억원으로 전망했다. 높은 연구개발비 지출과 고정비 부담으로 적자가 지속될 것으로 보았다."
+  },
+  {
+   "en": "In 1H23, revenue was KRW 6.7bn (up 21.3% YoY) and operating loss was KRW 11.7bn. The source says the loss narrowed compared with the same half of the prior year.",
+   "ko": "2023년 상반기 매출액은 67억원(전년 대비 +21.3%), 영업손실은 -117억원이었다. 자료는 전년 동기 대비 영업적자가 축소되었다고 밝혔다."
+  },
+  {
+   "en": "The report says the key conditions for medium to long-term earnings improvement are ISP order growth from the main customer, new AHD customers, and high growth in ADAS SoC. It sees ADAS SoC growth as the most critical factor in the near to medium term.",
+   "ko": "보고서는 중장기 실적 개선의 전제 조건으로 주고객의 ISP 주문 성장, AHD 신규 고객 확대, ADAS SoC의 고성장 여부를 꼽았다. 중단기적으로는 ADAS SoC 성장 여부가 가장 관건이라고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Earnings depend heavily on the ISP order flow from the main customer, and the source identifies that order growth as a condition for future improvement.",
+   "ko": "실적이 주고객의 ISP 주문에 크게 의존하며, 자료는 향후 실적 개선의 전제 조건으로 주문 성장을 꼽았다."
+  },
+  {
+   "en": "Operating losses are expected to continue because of high R&D spending, fixed cost burden and insufficient economies of scale, according to the source.",
+   "ko": "자료에 따르면 높은 연구개발비, 고정비 부담, 규모의 경제 미비로 영업적자가 지속될 전망이다."
+  },
+  {
+   "en": "The source says ADAS SoC growth is uncertain and is the most critical factor for performance in the near to medium term.",
+   "ko": "자료는 ADAS SoC의 성장 여부가 불확실하며 중단기 실적의 가장 중요한 변수라고 보았다."
+  }
+ ],
+ "governance": {
+  "en": "According to the 1H23 business report cited in the source, the largest shareholder ㈜앤씨앤 and two other related parties held 45.4% as of 30 June 2023. The cover page lists 45.50% for ㈜앤씨앤 and three other parties. SK시스넷, an EV charger company in the SK Group, held 7.0%. CEO 김경수 co-founded ㈜앤씨앤 in 1997, and the source describes Nextchip as a spin-off created to attract investment for the automotive business.",
+  "ko": "자료가 인용한 2023년 상반기 사업보고서 기준으로 최대주주인 ㈜앤씨앤 외 2인이 2023년 6월 30일 기준 45.4%를 보유했다. 표지에는 ㈜앤씨앤 외 3인이 45.50%로 표시되어 있다. SK그룹의 전기차 충전기 업체 SK시스넷이 7.0%를 보유하고 있다. 김경수 대표이사는 1997년 ㈜앤씨앤을 공동 창업했으며, 자료는 넥스트칩이 투자 유치를 위해 오토모티브 사업부를 분할해 신설된 회사라고 설명했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "68453",
+  "date": "2023-10-25",
+  "title": "넥스트 레벨을 준비한다",
+  "page": "https://m.stock.naver.com/research/company/68453"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

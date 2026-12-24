@@ -1,0 +1,124 @@
+{
+ "tagline": {
+  "en": "Fabless designer of microdisplay driver ICs for AR, VR and other wearable display devices",
+  "ko": "AR, VR 등 착용형 디스플레이용 마이크로디스플레이 구동 IC를 설계하는 팹리스 기업"
+ },
+ "overview": {
+  "en": [
+   "The company is a fabless designer of display driver chips, meaning it designs chips and outsources production to external foundries. Its core product is an OLED microdisplay driver IC built on a silicon substrate, used in AR and VR headsets, electronic viewfinders and head-mounted displays (HMD). It also offers LCD and OLED panel source driver ICs, timing controllers (T-CON) and image processing SoCs.",
+   "The company sells chips to global display and electronics makers and to XR device set makers. Revenue in 2025 was KRW 8.7bn, down 1.8% from the prior year, and the source says microdisplay products account for about 70% of sales. Gross margin rose to 64.9% in 2025 from 55.0% in 2024, but operating loss was KRW -5.8bn and net loss attributable to controlling shareholders was KRW -6.6bn in 2025.",
+   "The report puts the global microdisplay market at about USD 0.5bn in 2023 and says it has continued to grow at a double-digit annual rate on XR device demand. The source does not state the company's market share or ranking. In 2025 the company issued KRW 15.0bn of bonds, its debt ratio rose to 150.8% from 74.5%, and operating cash flow remained negative."
+  ],
+  "ko": [
+   "라온텍은 디스플레이 구동 반도체를 설계하는 팹리스 기업이다. 생산은 외부 파운드리를 활용한다. 주력 제품은 실리콘 기판 위에 OLED를 구현한 마이크로디스플레이 구동 IC로, AR, VR 기기, 전자 뷰파인더, HMD 등 착용형 디스플레이 기기에 쓰이는 칩이다. LCD 및 OLED 패널용 소스 드라이버 IC, 타이밍 컨트롤러, 영상처리 SoC 제품군도 갖추고 있다.",
+   "글로벌 디스플레이 및 전자기기 제조사와 XR 기기 세트 업체에 칩을 공급하는 방식의 사업이다. 2025년 매출액은 87억원으로 전년 대비 1.8% 감소했으며, 자료에 따르면 마이크로디스플레이 제품이 약 70% 비중을 차지한다. 매출총이익률은 2024년 55.0%에서 2025년 64.9%로 상승했으나, 2025년 영업손익은 -58억원, 지배주주 당기순손익은 -66억원으로 적자가 이어졌다.",
+   "보고서는 글로벌 마이크로디스플레이 시장을 2023년 기준 약 5억 달러로 추산하며, XR 기기 수요 증가에 따라 연평균 두 자릿수 성장세가 이어졌다고 설명했다. 자료에는 라온텍의 시장 점유율이나 순위가 제시되지 않았다. 2025년에는 사채 발행으로 150억원을 확보했으며, 부채비율은 74.5%에서 150.8%로 상승했고 영업활동 현금흐름은 마이너스 상태가 이어졌다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "OLED microdisplay driver IC on silicon (SiOLED), used in AR and VR devices, electronic viewfinders and HMDs",
+   "ko": "실리콘 기반 OLED 마이크로디스플레이 구동 IC (SiOLED), AR, VR 기기, 전자 뷰파인더, HMD에 사용"
+  },
+  {
+   "en": "LCD and OLED panel source driver ICs for display panels",
+   "ko": "LCD 및 OLED 패널 구동용 소스 드라이버 IC"
+  },
+  {
+   "en": "Timing controllers (T-CON) for display panels",
+   "ko": "디스플레이 패널용 타이밍 컨트롤러 (T-CON)"
+  },
+  {
+   "en": "Image processing SoC, including a self-designed controller SoC for XR devices with low-latency processing and optical distortion correction",
+   "ko": "영상처리 SoC, 저지연 영상처리와 광학 왜곡 보정 기능을 갖춘 자체 설계 XR 기기용 컨트롤러 SoC 포함"
+  },
+  {
+   "en": "Mobile TV SoC supplied for the European automotive DAB market over a long period",
+   "ko": "유럽 차량용 DAB 시장향 모바일TV SoC, 장기간 공급이 이어지는 제품"
+  },
+  {
+   "en": "Vehicle and home appliance SoC, supplied to a customer base the source describes as over 10 years old",
+   "ko": "차량 및 가전용 SoC, 자료에 따르면 10년 이상 이어진 고객 기반을 보유"
+  },
+  {
+   "en": "LCoS-based optical switch modules for optical communication, in mass supply to a global customer according to the source",
+   "ko": "광통신용 LCoS 기반 스위치 모듈, 자료에 따르면 글로벌 고객사에 양산 공급 중"
+  }
+ ],
+ "customers": {
+  "en": "The source does not name customers. It describes global display and electronics makers and XR device set makers as customers. It says the company's technology has been adopted in a smart glasses development project by a global big tech company, and that a global customer is in mass supply of its LCoS-based optical switch modules. The source also says vehicle and appliance SoC sales are supported by a customer base of over 10 years.",
+  "ko": "자료는 고객사를 이름으로 제시하지 않았다. 고객군으로는 글로벌 디스플레이 및 전자기기 제조사와 XR 기기 세트 업체가 언급되었다. 자료에 따르면 글로벌 빅테크 기업의 스마트안경 개발 프로젝트에 기술이 채택되었으며, 글로벌 고객사에 LCoS 기반 스위치 모듈을 양산 공급 중이다. 차량 및 가전용 SoC는 10년 이상 이어진 고객 기반이 반복 매출을 뒷받침한다고 설명되었다."
+ },
+ "competition": {
+  "en": "The source does not give the company's market share or rank. It names Lumens and Sapien Semiconductor as peer companies. The source says global fabless firms compete in OLED microdisplay driving, that US, Japanese and European firms lead in microdisplay panels and optics, and that Korea has built a position in driver ICs and image chips through fabless design. For Sapien Semiconductor, the source gives revenue of KRW 7.992bn in 2024 and KRW 17.312bn in 2025.",
+  "ko": "자료는 라온텍의 시장 점유율이나 순위를 제시하지 않았다. 피어그룹으로 루멘스와 사피엔반도체가 언급되었다. 자료에 따르면 OLED 마이크로디스플레이 구동 분야에서 글로벌 팹리스 기업들과 경쟁하며, 마이크로디스플레이 패널 및 광학계는 미국, 일본, 유럽 기업이 선도하고 있다. 사피엔반도체의 매출액은 2024년 7.992bn원, 2025년 17.312bn원으로 자료에 제시되었다."
+ },
+ "milestones": [
+  {
+   "year": "2009",
+   "en": "Founded on 13 October 2009, focusing on microdisplay driver technology from the start.",
+   "ko": "2009년 10월 13일 설립, 설립 초기부터 마이크로디스플레이 구동 기술에 집중했다."
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ on 9 March 2023 under the technology growth company special listing route.",
+   "ko": "2023년 3월 9일 기술성장기업 특례로 코스닥에 상장했다."
+  },
+  {
+   "year": "2025",
+   "en": "Disclosed selection for a national project to develop the backplane design for 4K-class LEDoS panels, with built-in CMOS and driver circuits (disclosed 10 September 2025).",
+   "ko": "2025년 9월 10일 공시를 통해 4K급 LEDoS 패널용 CMOS 및 구동 회로 내장 백플레인 설계 기술 개발 국책과제 선정을 밝혔다."
+  },
+  {
+   "year": "2026",
+   "en": "Disclosed, in a corrected filing dated 6 March 2026, selection for a national project to develop a 0.2-inch LCoS microdisplay with a built-in frame rate control unit for ultra-small XR glasses.",
+   "ko": "2026년 3월 6일 정정 공시를 통해 초소형 XR글래스용 프레임 레이트 제어부 내장형 0.2인치 LCoS 마이크로디스플레이 기술 개발 국책과제 선정을 밝혔다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report highlights the combination of microdisplay technology with an image processing controller SoC. It says the company holds LCoS, OLEDoS and LEDoS technologies, which it views as creating a technical barrier to entry.",
+   "ko": "보고서는 마이크로디스플레이 기술과 영상처리 컨트롤러 SoC를 결합한 통합 솔루션 역량을 강점으로 꼽았다. 보유한 LCoS, OLEDoS, LEDoS 3가지 기술이 기술적 진입장벽을 형성한다고 평가했다."
+  },
+  {
+   "en": "The report says a global big tech company has adopted the company's technology in a smart glasses development project, and that a global customer is in mass supply of LCoS-based optical switch modules.",
+   "ko": "보고서에 따르면 글로벌 빅테크 기업의 스마트안경 개발 프로젝트에 기술이 채택되었으며, 글로벌 고객사에 LCoS 기반 스위치 모듈을 양산 공급 중이다."
+  },
+  {
+   "en": "The report attributes the rise in gross margin from 55.0% in 2024 to 64.9% in 2025 to a product mix weighted toward higher value-added products.",
+   "ko": "보고서는 매출총이익률이 2024년 55.0%에서 2025년 64.9%로 상승한 이유를 고부가가치 제품 중심의 포트폴리오 구성으로 설명했다."
+  },
+  {
+   "en": "The report says operating cash flow has remained negative, and that resolving this requires a larger revenue base and cost structure optimization.",
+   "ko": "보고서는 영업활동 현금흐름이 지속적으로 마이너스 상태라고 지적했으며, 이를 해소하려면 매출 규모 확대와 비용 구조 최적화가 선결 조건이라고 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Demand volatility tied to the pace of XR commercialization and the product launch schedules of global IT companies.",
+   "ko": "XR 시장의 상용화 속도와 글로벌 IT 기업의 제품 출시 일정에 따른 수요 변동성."
+  },
+  {
+   "en": "Greater dependence on specific customers or new application markets could increase earnings volatility, according to the source.",
+   "ko": "자료에 따르면 특정 고객 또는 신규 응용시장에 대한 의존도가 높아지면 실적 변동 가능성이 커진다."
+  },
+  {
+   "en": "Immature manufacturing infrastructure for next-generation display processes and the speed of competing technology development are cited as uncertainties.",
+   "ko": "차세대 디스플레이 공정의 제조 인프라 미성숙과 경쟁 기술의 발전 속도가 사업 전개의 불확실성 요인으로 제시되었다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is Kim Bo-eun, the representative director, holding 6,041,557 shares (19.82%). Including related parties, major shareholders hold 9,655,598 shares (31.67%). Dadsan SBA Investment Partnership holds 1,695,555 shares (5.56%). The company holds 638,969 treasury shares. Small shareholders (17,050 holders) hold 19,038,316 shares (62.46%). The source reports dividend per share of 0 for 2021 to 2025 and a dividend yield of 0.0%.",
+  "ko": "최대주주는 대표이사 김보은으로 6,041,557주(19.82%)를 보유한다. 특수관계인을 포함한 주요 주주 지분은 9,655,598주(31.67%)다. 다산에스비에이재기투자조합이 1,695,555주(5.56%)를 보유하며, 회사는 자기주식 638,969주를 보유한다. 2021년부터 2025년까지 주당배당금(DPS)은 0원이었으며 배당수익률은 0.0%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91926",
+  "date": "2026-04-27",
+  "title": "[AI] 마이크로디스플레이 구동 반도체 설계 전문 팹리스 기업",
+  "page": "https://m.stock.naver.com/research/company/91926"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

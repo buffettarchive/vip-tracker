@@ -1,0 +1,148 @@
+{
+ "tagline": {
+  "en": "Domestic No.1 HMI maker for smart factories, adding semiconductor logistics automation",
+  "ko": "국내 HMI 점유율 1위 스마트팩토리 OT 솔루션 기업이며, 반도체 물류 자동화 설비로 사업을 넓히고 있다."
+ },
+ "overview": {
+  "en": [
+   "엠엑스온 was founded in 1999 to localize industrial HMI (Human Machine Interface), which are operator terminals that monitor and control factory equipment in real time. Its products now include smart HMI, smart SCADA and smart factory solutions focused on the OT (operational technology) layer. In April 2026 the company changed its name from 엠투아이 to 엠엑스온.",
+   "Revenue comes from HMI sales and from 엠엑스로보틱스, a logistics automation company it acquired in September 2025. HMI is sold through distributors such as 원익IPS, 제너셈, GST and 한양ENG, and the report says the units reach Samsung Electronics and SK hynix through them. FY2025 revenue was KRW 62.3bn (YoY +69.2%) and operating profit was -56억원 (YoY turn to loss) according to the report text. The report's financial table shows the same item as -58억원, and attributes the loss to one-off acquisition costs and the first full quarter of 엠엑스로보틱스 consolidation in 4Q25.",
+   "The report describes 엠엑스온 as the No.1 domestic HMI company by market share, a position it says was reached in 2022 and still holds. The report does not give a share percentage."
+  ],
+  "ko": [
+   "엠엑스온은 1999년 산업용 HMI(Human Machine Interface)의 국산화를 목표로 설립되었다. HMI는 현장 설비의 상태를 실시간으로 모니터링하고 제어하는 OT 단말기이다. 현재는 스마트 HMI, 스마트 SCADA, 스마트팩토리 솔루션 등 OT 영역 중심의 제품과 서비스를 판매한다. 2026년 4월 사명을 엠투아이에서 엠엑스온으로 변경했다.",
+   "수익은 HMI 판매와 2025년 9월 인수한 자회사 엠엑스로보틱스의 물류 자동화 설비 매출에서 나온다. HMI는 원익IPS, 제너셈, GST, 한양ENG 등 대리점을 통해 납품되며, 보고서는 이를 통해 삼성전자와 SK하이닉스로 공급된다고 설명한다. 2025년 매출액은 623억원(YoY +69.2%)이며, 본문 기준 영업이익은 -56억원(YoY 적자전환)이다. 재무 표에는 같은 항목이 -58억원으로 표시되어 있다. 보고서는 적자 전환의 이유로 인수 관련 1회성 비용과 엠엑스로보틱스 4분기 실적의 온기 반영을 들었다.",
+   "보고서는 엠엑스온을 국내 HMI 시장 점유율 1위 기업으로 평가하며, 2022년에 1위를 달성한 이후 현재도 1위라고 기재했다. 점유율 수치는 제시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Smart HMI",
+    "ko": "스마트 HMI",
+    "pct": 45.0
+   },
+   {
+    "en": "Logistics robots (MX Robotics)",
+    "ko": "물류 로봇",
+    "pct": 47.7
+   },
+   {
+    "en": "Other smart factory solutions",
+    "ko": "기타 스마트팩토리 솔루션",
+    "pct": 5.7
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Smart HMI: operator terminals that monitor and control equipment in factories. In semiconductor fabs they are used on gas and chemical equipment such as chillers, scrubbers, deposition tools and gas cabinets. The report says about half of HMI revenue comes from semiconductors.",
+   "ko": "스마트 HMI: 공장 설비를 모니터링하고 제어하는 조작 단말기이다. 반도체 팹에서는 칠러, 스크러버, 증착기, 가스캐비넷 등 가스와 화학 소재 관련 장비에 쓰인다. 보고서는 HMI 매출의 약 50%가 반도체 산업에서 나온다고 설명한다."
+  },
+  {
+   "en": "Logistics automation equipment through MX Robotics: Stockers, AGVs, TIO systems and gantry robots for semiconductor back-end lines and warehouses, plus rack systems, stacker cranes, conveyors and sorters for tire, petrochemical, pharmaceutical and solar customers.",
+   "ko": "엠엑스로보틱스를 통한 물류 자동화 설비: 반도체 후공정 라인과 창고용 스토커, AGV, TIO 시스템, 갠트리 로봇과, 타이어, 석유화학, 제약, 태양광 고객용 랙 시스템, 스태커 크레인, 컨베이어, 소터 등이다."
+  },
+  {
+   "en": "Smart SCADA and smart devices: software that monitors and collects data from plants and links OT with IT systems such as MES and ERP, plus explosion-proof PCs, touch monitors and IoT gateways.",
+   "ko": "스마트 SCADA 및 스마트 디바이스: 현장을 원격으로 감시하고 데이터를 수집해 MES, ERP 등 IT 시스템과 연결하는 소프트웨어이며, 방폭 PC, 방폭 터치 모니터, IoT 게이트웨이 등의 제품을 포함한다."
+  },
+  {
+   "en": "Smart factory solutions: project-based engineering services that connect HMI and SCADA products with control devices and upper systems such as MES and ERP, supporting stages from data digitization to intelligent factories.",
+   "ko": "스마트팩토리 솔루션: HMI와 SCADA 제품을 기반으로 제어기기와 MES, ERP 등 상위 시스템을 연결하는 프로젝트 단위 용역 서비스이다."
+  },
+  {
+   "en": "Soft PLC (in development): a software version of the hardware PLC controller used on factory equipment, intended to run on the company's HMI or industrial PCs. The report presumes higher margins for SCADA, smart factory solutions and Soft PLC than for HMI.",
+   "ko": "소프트 PLC(개발 중): 장비마다 별도로 장착하는 하드웨어 PLC 제어기기를 소프트웨어로 대체하는 제품이며, 자사 HMI나 산업용 PC에 탑재하는 형태로 개발되고 있다. 보고서는 SCADA, 스마트팩토리 솔루션, 소프트 PLC의 이익률이 HMI보다 높은 것으로 추정했다."
+  }
+ ],
+ "customers": {
+  "en": "HMI is sold through distributors including 원익IPS, 제너셈, GST and 한양ENG, which supply Samsung Electronics and SK hynix. Beyond semiconductors (about half of HMI revenue), the report lists display, secondary battery, pharmaceutical and bio, and automotive customers. For MX Robotics, the report names SK hynix as a main semiconductor customer and tire industry customers, and says it has multinational customers in Korea, China and India. The report also notes that new orders from its tire customers and SK hynix were weak in 2025.",
+  "ko": "HMI는 원익IPS, 제너셈, GST, 한양ENG 등 대리점을 통해 납품되며, 이들을 거쳐 삼성전자와 SK하이닉스에 공급된다. HMI 매출의 절반가량은 반도체에서 나오고, 나머지는 디스플레이, 2차전지, 제약 바이오, 자동차 산업이다. 엠엑스로보틱스는 SK하이닉스를 주요 반도체 고객으로, 타이어 산업 고객을 주요 고객으로 두고 있으며, 국내, 중국, 인도 등 다국적 기업을 주요 고객사로 두고 있다고 보고서는 설명한다. 보고서는 2025년에 타이어 고객사와 SK하이닉스로부터의 신규 수주가 부진했다고 기재했다."
+ },
+ "competition": {
+  "en": "The report states that the company has held the No.1 domestic HMI market share since 2022, but gives no percentage. No competitors are named. The report expects foreign HMI makers to benefit less directly from the government smart manufacturing policy, and judges that 엠엑스온 holds an advantage in the competitive landscape.",
+  "ko": "보고서는 2022년 이후 국내 HMI 시장 점유율 1위라고 기재했으나 수치는 제시하지 않았다. 경쟁사는 명시되지 않았다. 보고서는 외산 HMI 업체가 정부의 스마트제조혁신 정책에서 직접적인 수혜를 받기 어려울 것으로 보며, 이에 따라 엠엑스온이 경쟁 구도에서 우위를 확보하고 있다고 판단했다."
+ },
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Founded to localize industrial HMI, and launched the first domestic industrial HMI.",
+   "ko": "산업용 HMI 국산화를 목표로 설립되었고, 국내 기업 최초로 산업용 HMI를 출시했다."
+  },
+  {
+   "year": "2004",
+   "en": "Began supplying the United States company Honeywell as an ODM.",
+   "ko": "미국 허니웰에 ODM 방식으로 납품을 시작했다."
+  },
+  {
+   "year": "2020",
+   "en": "Listed on KOSDAQ in July.",
+   "ko": "7월 코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2022",
+   "en": "Reached the No.1 position in the domestic HMI market by share.",
+   "ko": "국내 HMI 시장 점유율 1위를 달성했다."
+  },
+  {
+   "year": "2025",
+   "en": "In September acquired 4,230,000 shares of MX Robotics, raising its stake from 0.00% to 21.11%.",
+   "ko": "9월 엠엑스로보틱스 주식 4,230,000주를 인수해 지분율을 0.00%에서 21.11%로 높였다."
+  },
+  {
+   "year": "2026",
+   "en": "Changed the company name from 엠투아이 to 엠엑스온 in April, after approval at the March 2026 shareholder meeting.",
+   "ko": "2026년 3월 주주총회 승인을 거쳐 4월 사명을 엠투아이에서 엠엑스온으로 변경했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 219.3bn (YoY +252.3%) and operating profit of KRW 13.7bn (YoY turn to profit). It attributes the revenue jump partly to the acquisition and partly to organic growth at both companies.",
+   "ko": "보고서는 2026년 예상 매출액을 2,193억원(YoY +252.3%), 영업이익을 137억원(YoY 흑자전환)으로 전망했다. 매출 급증은 자회사 인수 효과와 두 회사 각각의 질적 성장이 함께 작용한 결과라고 설명한다."
+  },
+  {
+   "en": "The report expects standalone 엠엑스온 2026 revenue of KRW 42.0bn (YoY +29.2%) and operating profit of KRW 6.3bn (YoY +230.0%).",
+   "ko": "보고서는 엠엑스온 별도 기준 2026년 매출액을 420억원(YoY +29.2%), 영업이익을 63억원(YoY +230.0%)으로 전망했다."
+  },
+  {
+   "en": "The report expects 엠엑스로보틱스 2026 revenue of KRW 177.3bn (YoY +18.9%) and operating profit of KRW 7.4bn (YoY turn to profit).",
+   "ko": "보고서는 엠엑스로보틱스의 2026년 매출액을 1,773억원(YoY +18.9%), 영업이익을 74억원(YoY 흑자전환)으로 전망했다."
+  },
+  {
+   "en": "The report links Samsung Electronics and SK hynix fab expansion over 2026 to 2028 to higher orders for gas and chemical equipment makers, and expects 엠엑스온 to benefit as an HMI supplier to those makers.",
+   "ko": "보고서는 삼성전자와 SK하이닉스의 2026~2028년 팹 증설 일정이 가스 및 케미컬 장비 발주 확대로 이어지고, 이들 장비사에 HMI를 납품하는 엠엑스온이 수혜를 받을 것으로 기대했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "In FY2025, new orders at MX Robotics were weak from its tire industry customers and SK hynix, and annual revenue fell 8.7 percent YoY to KRW 149.1bn.",
+   "ko": "2025년 엠엑스로보틱스는 타이어 산업 고객과 SK하이닉스로부터의 신규 수주가 부진했고, 연간 매출액은 1,491억원(YoY -8.7%)으로 감소했다."
+  },
+  {
+   "en": "The 4Q25 operating loss at MX Robotics reflected falling revenue, one-off costs related to the acquisition of 엠엑스온, and preemptive provisions made at the same time.",
+   "ko": "엠엑스로보틱스의 2025년 4분기 영업손실은 매출 감소, 엠엑스온 피인수 관련 1회성 비용, 선제적 충당금 반영이 동시에 이뤄진 결과였다."
+  },
+  {
+   "en": "The report notes that the sharp 2026 revenue increase partly reflects the acquisition effect, so organic growth should be judged from the standalone and subsidiary forecasts.",
+   "ko": "보고서는 2026년 매출액의 급격한 증가에 자회사 인수 효과가 포함되어 있으므로, 실질 성장은 별도 기준과 자회사 전망을 나누어 봐야 한다고 언급했다."
+  }
+ ],
+ "governance": {
+  "en": "As of end-2025 the company had 16,913,204 shares outstanding. The largest shareholder, 스마트이노베이션홀딩스 (유), holds 9,666,668 shares, or 57.15 percent. The report says it is a special purpose company set up to acquire the company, and its actual owners are a consortium of the PE firm 노틱인베스트먼트 and co-investor PTA에쿼티파트너스. Treasury shares account for 4.33 percent, the employee stock ownership association holds 0.44 percent, and other shareholders hold 38.07 percent.",
+  "ko": "2025년 12월 말 기준 총 발행주식수는 16,913,204주이다. 최대주주 스마트이노베이션홀딩스(유)는 9,666,668주, 57.15%를 보유한다. 보고서는 이 회사가 엠엑스온 인수를 위해 설립된 SPC이며, 실질적으로는 PE인 노틱인베스트먼트와 공동투자자 PTA에쿼티파트너스가 구성한 컨소시엄이 소유한다고 설명한다. 자기주식은 4.33%, 우리사주조합은 0.44%이며, 기타 주주는 38.07%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91760",
+  "date": "2026-04-22",
+  "title": "반도체 팹 증설 사이클의 수혜주",
+  "page": "https://m.stock.naver.com/research/company/91760"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

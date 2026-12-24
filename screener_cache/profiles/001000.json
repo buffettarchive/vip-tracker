@@ -1,0 +1,71 @@
+{
+ "tagline": {
+  "en": "Land and building rental plus mobile phone sales in Korea, with a polyester fabric business",
+  "ko": "토지와 건물 임대 및 SK텔레콤 이용고객 대상 휴대폰 판매를 하는 사업, 폴리에스터 직물 사업 병행"
+ },
+ "overview": {
+  "en": [
+   "Sinra Textile reports three business lines: property rental, mobile phone sales, and an other business covering the manufacturing, processing and sales of 100% polyester fabric. Rental income comes from factory buildings the company leases to tenants and a used car trading lot it leases. Mobile phone sales go through SK Telecom subscribers, and the other business takes orders from domestic companies and delivers products to domestic buyers and end users. Customers pay in cash in all three lines.",
+   "In FY2025, total revenue was KRW 3,590mn, of which property rental was KRW 2,023mn (56.4%) and mobile phone sales were KRW 1,567mn (43.6%). Total revenue was KRW 3,669mn in FY2024 and KRW 3,777mn in FY2023. The sales tables show only the rental and mobile phone lines, so the report does not show a separate revenue figure for the polyester fabric business. The business overview text gives the FY2025 split as 56.7% and 43.3%, which differs from the table figures used here.",
+   "The source does not state the company's market share or industry rank, and it does not name competitors. The source also reports no order backlog for the period."
+  ],
+  "ko": [
+   "신라섬유는 부동산 임대업, 휴대폰 판매업, 그리고 100% 폴리에스터 직물의 제조, 가공 및 판매업을 영위하는 것으로 보고서에 기재되어 있다. 임대 수입은 사내 공장건물 임대와 중고자동차 매매장 임대에서 발생한다. 휴대폰 판매는 SK텔레콤 이용고객을 통해 이루어지며, 직물 사업은 국내 타업체와의 거래를 통해 오더를 수주하여 국내 BUYER 및 실수요자에게 제품을 납품한다. 세 사업 모두 대금은 현금으로 받는다.",
+   "2025년 매출은 총 3,590백만원이었으며, 임대 2,023백만원(56.4%), 휴대폰판매 1,567백만원(43.6%)이었다. 전기인 2024년 총매출은 3,669백만원, 전전기인 2023년은 3,777백만원이었다. 매출표에는 임대와 휴대폰판매 두 부문만 나타나므로, 직물 사업의 별도 매출액은 보고서에 표시되지 않았다. 사업의 개요 본문은 2025년 비율을 56.7%와 43.3%로 기재하고 있어 표의 수치와 차이가 있다.",
+   "보고서는 시장점유율이나 업계 순위를 제시하지 않으며, 경쟁사도 명시하지 않았다. 해당 기간 수주잔고도 해당사항 없음으로 기재되었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Property rental (lease income from land and buildings)",
+    "ko": "부동산 임대업",
+    "pct": 56.4
+   },
+   {
+    "en": "Mobile phone sales (merchandise sales via SK Telecom subscribers)",
+    "ko": "휴대폰 판매업",
+    "pct": 43.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Rental income from land and buildings, including a factory building and a used car trading lot leased to tenants",
+   "ko": "토지와 건물 임대수입, 사내 공장건물 및 중고자동차 매매장 임대"
+  },
+  {
+   "en": "Mobile phones and other merchandise (상품매출), sold to SK Telecom subscribers",
+   "ko": "휴대폰 외 상품, SK텔레콤 이용고객 대상 판매"
+  },
+  {
+   "en": "100% polyester fabric manufacturing, processing and sales, sold to domestic buyers after order intake; no separate revenue shown in the sales tables",
+   "ko": "100% 폴리에스터 직물의 제조, 가공 및 판매, 국내 오더 수주 후 납품, 매출표에 별도 금액 없음"
+  }
+ ],
+ "customers": {
+  "en": "Rental tenants are end users. Mobile phones are sold to SK Telecom subscribers. The fabric business takes orders from domestic companies and delivers to domestic buyers and end users. Sales staff are 1 in rental, 2 in mobile phone sales, and 2 in the other business.",
+  "ko": "임대 고객은 실수요자이다. 휴대폰은 SK텔레콤 이용고객에게 판매된다. 직물 사업은 국내 타업체로부터 오더를 수주하여 국내 BUYER 및 실수요자에게 납품한다. 영업 인원은 임대 1명, 휴대폰판매 2명, 기타 사업 2명이다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Mobile phone selling prices vary with carrier policy relative to cost, according to the report.",
+   "ko": "보고서에 따르면 휴대폰 판매가격은 원가 대비 통신사 정책에 따라 변동이 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260306000948",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

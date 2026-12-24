@@ -1,0 +1,151 @@
+{
+ "tagline": {
+  "en": "Logistics and robot automation solutions, Eugene Group affiliate listed on KOSDAQ in 2025",
+  "ko": "물류 및 로봇자동화 솔루션 전문기업, 유진그룹 계열, 2025년 코스닥 상장"
+ },
+ "overview": {
+  "en": [
+   "TXR Robotics (티엑스알로보틱스) was formed in 2017 through the merger of Taesung Systems (founded 2016) and Rotal (founded 2011). It is part of the Eugene Group and listed on KOSDAQ on 20 March 2025. The logistics automation unit, which the report calls the cash cow, makes wheel sorters, flap sorters and tilt tray sorters and supplies them as turnkey systems. The robot automation unit offers AGV/AMR units, a mobile manipulator and control software for factory automation.",
+   "The company earns mainly from equipment and turnkey project sales. Revenue is recognized after installation and two inspections: a first test run with simulated cargo (Go-Live), then stabilization work until the UAT date written in the contract. Through 3Q25 cumulative, logistics automation made up 85.6% of revenue and robot automation 14.4%. The company is also preparing service robots for fire fighting, disaster response and cleaning, starting with public pilot projects before moving to private customers.",
+   "The source does not state a market share or market rank for the company. It names competitors in each unit and says the company is competitive in sorters, while the two named logistics rivals mainly earn revenue from conveyors."
+  ],
+  "ko": [
+   "티엑스알로보틱스는 2017년 태성시스템(2016년 설립)과 로탈(2011년 설립)의 합병으로 설립된 물류 및 로봇자동화 솔루션 전문기업이다. 유진그룹 계열이며 2025년 3월 20일 코스닥 시장에 상장했다. 보고서가 캐시카우로 설명한 물류자동화 사업부는 휠소터, 플랩소터, 틸트 트레이 소터 등 자동분류 장비를 자체 개발해 턴키 시스템으로 공급한다. 로봇자동화 사업부는 AGV/AMR, 모바일 매니퓰레이터, 제어 시스템을 통해 공장자동화 솔루션을 제공한다.",
+   "주된 수익원은 장비 및 턴키 프로젝트 납품이다. 매출은 설치 이후 두 차례 검수를 거친 뒤 인식하며, 첫 번째는 모의 화물을 이용한 Go-Live 검수이고 두 번째는 계약서에 명시된 UAT 예정일까지 안정화 작업을 마친 뒤 이루어진다. 3Q25 누적 기준 매출 비중은 물류자동화 85.6%, 로봇자동화 14.4%이다. 소방, 재난 대응, 청소 등 서비스 로봇도 신사업으로 준비 중이며, 공공 시범사업으로 기술을 검증한 뒤 민간 시장으로 확대할 계획이다.",
+   "보고서는 회사의 시장점유율이나 시장 순위를 제시하지 않았다. 물류자동화 경쟁사로 보우시스템(비상장)과 우양정공을, 로봇자동화 경쟁사로 티로보틱스와 씨메스를 꼽았다. 보고서는 동사가 소터 분야에 경쟁력을 갖췄다고 평가했으며, 두 물류 경쟁사의 매출은 대부분 컨베이어에서 발생하는 것으로 파악했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q25 cumulative revenue mix",
+   "ko": "3Q25 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Logistics automation",
+    "ko": "물류자동화",
+    "pct": 85.6
+   },
+   {
+    "en": "Robot automation",
+    "ko": "로봇자동화",
+    "pct": 14.4
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Wheel sorter (called 피보틀 in the report), used to sort parcels and e-commerce goods across industries. The report cites a speed of 120m per minute, read accuracy above 99%, and about 6,000 to 8,000 items per hour.",
+   "ko": "휠소터(보고서상 제품명 피보틀). 이커머스, 택배 화물과 의류, 식품, 공장제품, 의약품 등을 자동 분류하는 데 쓰이며, 분당 120m 분류 속도, 99% 이상 판독 정확도, 시간당 약 6,000~8,000개 처리 능력을 보고서가 제시했다."
+  },
+  {
+   "en": "Flap sorter for secondary sorting of small cargo into finer destinations, and tilt tray sorter for irregular or uneven goods.",
+   "ko": "플랩소터는 1차 분류된 소형 화물을 세분화된 목적지로 2차 분류하는 장비이며, 틸트 트레이 소터는 형태가 일정하지 않은 상품도 분류하는 장비이다."
+  },
+  {
+   "en": "Turnkey logistics systems that combine sorters and conveyors, covering design, procurement, fabrication, installation and maintenance.",
+   "ko": "분류기와 컨베이어를 통합한 턴키 물류 시스템으로, 설계, 조달, 제작, 시공, 유지보수까지 포함한다."
+  },
+  {
+   "en": "Gong Jang Jang mobile manipulator, combining an AMR with a collaborative robot for factory and workplace tasks, with safety sensors aimed at workplace safety certification.",
+   "ko": "공장장 모바일 매니퓰레이터는 AMR과 협동로봇을 결합한 제품으로, 작업장 안전 인증에 맞춘 안전센서와 전장부품을 적용했다."
+  },
+  {
+   "en": "Descartes AMR and conveyor combined solution for multi-product, small-lot production lines, with repeat precision within 5mm and group control of more than 100 units at the same time, according to the report.",
+   "ko": "데카르트는 AMR과 컨베이어를 결합한 솔루션으로 다품종 소량 생산 라인에 적합하다. 보고서에 따르면 반복 정밀도 5mm 이내, 100대 이상 동시 군집 제어가 가능하다."
+  },
+  {
+   "en": "ACS, a web-based integrated control system for managing AGV and AMR fleets.",
+   "ko": "ACS는 AGV와 AMR을 관리하고 제어하는 웹 서버 기반 통합 관리 시스템이다."
+  },
+  {
+   "en": "Service robots under preparation for fire fighting, smoke removal, wildfire prevention, electric vehicle fire response and drainage, with public pilot projects planned first.",
+   "ko": "소화, 배연, 산불 방재, 전기차 화재 대응, 배수 로봇 등 서비스 로봇을 준비 중이며, 공공 시범사업을 먼저 진행할 계획이다."
+  }
+ ],
+ "customers": {
+  "en": "Logistics automation customers named in the report are Coupang, CJ Logistics (CJ대한통운), Lotte Global Logistics, Logen (로젠택배) and the Korea Post parcel service. Robot automation customers named are Ecopro HN, Persis (퍼시스) and Chosun Refractories (조선내화). The report includes a customer revenue mix chart but the chart does not give customer names that can be matched to percentages, so no customer share is stated here.",
+  "ko": "물류자동화 주요 고객사는 쿠팡, CJ대한통운, 롯데글로벌로지스, 로젠택배, 우체국택배이다. 로봇자동화 주요 고객사는 에코프로HN, 퍼시스, 조선내화이다. 보고서에 고객사별 매출 비중 차트가 있으나 고객명과 비율을 명확히 대응시킬 수 없어 고객별 비중은 제시하지 않았다."
+ },
+ "competition": {
+  "en": "The report does not state a market share or rank for the company. Logistics automation rivals named are Bowsystem (보우시스템, unlisted) and Woo Yang Jeongong (우양정공). For projects above KRW 5bn, the report says the company also competes with large system integrators such as LG CNS and Hyundai Mobex (현대무벡스). Robot automation rivals named are T-Robotics (티로보틱스) and CMES (씨메스), listed companies in AGV/AMR and logistics automation in Korea and abroad. The report says the company has competitiveness in sorters, while the two named logistics rivals mainly earn revenue from conveyors.",
+  "ko": "보고서는 회사의 시장점유율이나 순위를 제시하지 않았다. 물류자동화 경쟁사는 비상장사 보우시스템과 우양정공이다. 프로젝트 규모가 50억원 이상이면 LG CNS, 현대무벡스 등 대형 SI 기업과도 경쟁한다고 밝혔다. 로봇자동화 경쟁사는 티로보틱스와 씨메스이며, 보고서는 두 기업을 국내외에서 AGV/AMR 및 물류자동화 사업을 영위하는 상장사로 설명했다. 보고서는 동사가 소터 분야에 경쟁력을 갖췄으나 두 물류 경쟁사의 매출은 대부분 컨베이어에서 발생하는 것으로 파악했다."
+ },
+ "milestones": [
+  {
+   "year": "2011",
+   "en": "Rotal founded by alumni of the vision lab at Busan National University, as a smart factory total solution company based on AGV/AMR and MES.",
+   "ko": "부산대학교 기계과 비전연구실 출신들이 로탈을 설립했다. 로탈은 AGV/AMR과 MES를 기반으로 한 스마트팩토리 토탈 솔루션 기업이다."
+  },
+  {
+   "year": "2017",
+   "en": "Taesung Systems (founded 2016) and Rotal merged, and the combined company was established.",
+   "ko": "태성시스템(2016년 설립)과 로탈이 합병되어 회사가 설립되었다."
+  },
+  {
+   "year": "2021",
+   "en": "In August, Eugene Logistics, a logistics affiliate of the Eugene Group, acquired Taesung Systems.",
+   "ko": "8월 유진그룹 물류 계열사 유진로지스틱스가 태성시스템을 인수했다."
+  },
+  {
+   "year": "2022",
+   "en": "In May, Taesung Systems acquired Rotal, a 100.0% stake.",
+   "ko": "5월 태성시스템이 로탈 지분 100.0%를 인수했다."
+  },
+  {
+   "year": "2024",
+   "en": "In June, Rotal was absorbed by merger and became a business division. The company was renamed TXR Robotics, and a robot-only factory in Busan was set up.",
+   "ko": "6월 로탈이 흡수합병되어 사업부가 되었고, 사명을 티엑스알로보틱스로 변경했다. 같은 해 부산에 로봇 전용 공장이 신설되었다."
+  },
+  {
+   "year": "2025",
+   "en": "Listed on the KOSDAQ market on 20 March.",
+   "ko": "3월 20일 코스닥 시장에 상장했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects FY2025 revenue of KRW 46.8bn (down 18.3% YoY) and an operating profit of KRW -1.2bn, a swing from profit to loss YoY.",
+   "ko": "보고서는 2025년 매출액을 468억원(전년 대비 -18.3%), 영업이익을 -12억원으로 예상했으며, 전년 대비 흑자에서 적자로 전환될 것으로 보았다."
+  },
+  {
+   "en": "The report forecasts FY2026 revenue of KRW 54.7bn (up 17.0%) and an operating profit of KRW -0.9bn.",
+   "ko": "보고서는 2026년 매출액을 547억원(전년 대비 17.0% 증가), 영업이익을 -9억원으로 전망했다."
+  },
+  {
+   "en": "For logistics automation, the report expects gradual revenue growth from fulfillment capex at major e-commerce customers. It also says revenue from a Taiwan site for a major e-commerce customer, deferred from early 2025, is expected to be reflected in 4Q25.",
+   "ko": "물류자동화 사업부는 주요 이커머스 고객사의 풀필먼트 CAPEX 확대에 따라 완만한 매출 성장이 기대된다고 보고서는 밝혔다. 연초 이연되었던 주요 이커머스 고객사향 대만 사이트 매출은 4분기에 반영될 것으로 예상했다."
+  },
+  {
+   "en": "For robot automation, the report expects a short-term impact from weaker investment in end industries, while it expects medium to long-term revenue growth from applying AMR in manufacturing, using synergies with the logistics unit.",
+   "ko": "로봇자동화 사업부는 전방 산업 투자 위축의 영향이 단기적으로 불가피할 것으로 보고서는 전망했다. 다만 물류자동화 사업부와의 시너지를 바탕으로 제조업 등에서 AMR 적용 기회를 모색하며, 중장기적으로 매출 증가를 기대했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Robot automation: the report says weaker investment in end industries is unavoidable in the short term.",
+   "ko": "로봇자동화: 보고서는 전방 산업의 투자 위축 영향이 단기적으로 불가피하다고 밝혔다."
+  },
+  {
+   "en": "Revenue timing in logistics: the report says Taiwan site revenue for a major e-commerce customer was deferred from early 2025 and is expected in 4Q, so reported revenue depends on that timing.",
+   "ko": "물류 매출 시점: 보고서는 주요 이커머스 고객사의 대만 사이트 매출이 2025년 초에 이연되었고 4분기에 반영될 것으로 예상했다고 밝혔다. 실적은 이 매출 인식 시점에 좌우될 수 있다."
+  },
+  {
+   "en": "Post-IPO growth pains: the report says both revenue and profit are going through growing pains after the 2025 listing.",
+   "ko": "상장 이후 성장통: 보고서는 2025년 상장 이후 외형과 수익성 모두 성장통을 겪고 있다고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "As of end-3Q25, the largest shareholder was Eugene Logistics (㈜유진로지스틱스) with a 40.10% stake. Eugene Logistics is a wholly owned subsidiary of Eugene Corp (㈜유진기업). A related party, 로지테크홀딩스 (유), held 17.5% as of end-1H25. Director Park Jong-hyun (박종현), former CEO of Rotal, holds 9.90%. He received part of the consideration for his Rotal stake in shares of the company during the sale and merger. The cover shows the major shareholder group at 57.60%. The report forecasts a dividend yield of 0.0% for 2025F and 2026F.",
+  "ko": "3Q25말 기준 최대주주는 ㈜유진로지스틱스로 지분 40.10%를 보유했다. ㈜유진로지스틱스는 ㈜유진기업의 완전 자회사이다. 특수관계인 로지테크홀딩스(유)는 1H25말 기준 17.5%를 보유했다. 로탈의 대표이사 출신인 박종현 전무는 9.90%를 보유하고 있으며, 로탈 매각과 합병 과정에서 로탈 지분 일부의 양도 대가를 회사 지분으로 받았다. 표지 기준 주요주주 지분율 합계는 57.60%이다. 보고서는 2025F와 2026F 배당수익률을 0.0%로 추정했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "88636",
+  "date": "2025-12-08",
+  "title": "검증된 물류자동화, 성장할 로봇자동화",
+  "page": "https://m.stock.naver.com/research/company/88636"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

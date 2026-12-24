@@ -1,0 +1,151 @@
+{
+ "tagline": {
+  "en": "AI social listening and consumer insight analytics, mainly for large Korean companies",
+  "ko": "대기업 중심 AI 소셜 리스닝과 소비자 인사이트 분석 서비스 기업"
+ },
+ "overview": {
+  "en": [
+   "NewN AI (KOSDAQ: 463020) was founded in 2004 as RSN and changed its name to NewN AI in August 2024. It listed on KOSDAQ in July 2025. The company collects unstructured text from social media, news, communities, blogs and review sites, then analyzes sentiment, topics and trends so that corporate clients can see consumer opinion on their brands, products and markets.",
+   "The company earns revenue from five categories. Quetta_Enterprise, a custom AI big data platform for each client, is the largest at 37 percent of 2025 revenue and carries the highest unit price among its services. Quetta_Data, which sells collected and processed data through APIs for clients that analyze data in-house, contributes 35 percent. Quetta_Service, a standardized subscription product for small and mid-sized firms, contributes 13 percent. Insight Report, which sells one-off consumer and trend reports, contributes 10 percent, and other services such as digital marketing support contribute 5 percent. The source notes that Insight Report demand is irregular and mostly one-off.",
+   "The source describes social listening as a four-stage process of data collection, preprocessing and accumulation, analysis and visualization, where each stage depends on the quality of the previous one. The source says SaaS social listening is priced at several million to tens of millions of won per month, so the market has formed around large companies. The source does not give NewN AI market share or ranking."
+  ],
+  "ko": [
+   "뉴엔AI(코스닥 463020)는 2004년 RSN으로 설립되었으며, 2024년 8월 사명을 뉴엔AI로 변경했다. 2025년 7월 코스닥에 상장했다. 소셜 미디어, 뉴스, 커뮤니티, 블로그, 리뷰 사이트의 비정형 텍스트를 수집하고 감성, 주제, 트렌드를 분석해 기업 고객에게 브랜드, 제품, 시장에 대한 소비자 반응을 제공한다.",
+   "매출은 다섯 개 항목에서 발생한다. 고객사별 산업과 직무 환경에 맞춘 AI 빅데이터 플랫폼인 Quetta_Enterprise가 2025년 매출의 37%로 가장 크며, 동사 서비스 중 단가가 가장 높다. API로 가공 데이터를 제공하는 Quetta_Data가 35%, 중소, 중견기업용 표준화 구독 서비스인 Quetta_Service가 13%, 단발성 소비자 및 트렌드 보고서인 Insight Report가 10%, 디지털 마케팅 지원 등 기타서비스가 5%를 차지했다. 출처는 Insight Report 수요가 비정기적이고 단발성 의뢰가 많다고 설명했다.",
+   "출처는 소셜 리스닝을 데이터 수집, 전처리 및 누적, 분석, 시각화의 네 단계로 설명하며, 앞 단계의 완성도가 뒤 단계의 결과를 제약한다고 보았다. SaaS 형태의 소셜 리스닝은 월 수백만 원에서 수천만 원에 달해 대기업 위주로 시장이 형성되었다고 설명했다. 출처에는 뉴엔AI의 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2025 revenue mix by service",
+   "ko": "2025년 서비스별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Quetta_Enterprise, custom AI big data platform",
+    "ko": "Quetta_Enterprise, 맞춤형 AI 빅데이터 플랫폼",
+    "pct": 37
+   },
+   {
+    "en": "Quetta_Data, data collection and API supply",
+    "ko": "Quetta_Data, 데이터 수집 및 API 공급",
+    "pct": 35
+   },
+   {
+    "en": "Quetta_Service, standardized subscription service",
+    "ko": "Quetta_Service, 표준화 구독 서비스",
+    "pct": 13
+   },
+   {
+    "en": "Insight Report, consumer and trend reports",
+    "ko": "Insight Report, 소비자 및 트렌드 보고서",
+    "pct": 10
+   },
+   {
+    "en": "Other services, including digital marketing support",
+    "ko": "기타서비스, 디지털 마케팅 지원 등",
+    "pct": 5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Quetta_Enterprise: custom AI big data platform for reputation management, marketing and product development, with modules such as Quetta_TrendGPT, Quetta_SentimentAnalysis and Quetta_Topic, plus Global MI and Audience",
+   "ko": "Quetta_Enterprise, 평판 관리, 마케팅, 제품 개발용 맞춤형 AI 빅데이터 플랫폼이며 Quetta_TrendGPT, Quetta_SentimentAnalysis, Quetta_Topic 모듈과 Global MI, Audience 서비스를 포함한다"
+  },
+  {
+   "en": "Quetta_Data: collected, cleaned and labeled data delivered by API for clients that analyze data themselves, with Crawler, NLP and Summary modules",
+   "ko": "Quetta_Data, 고객이 직접 분석하도록 수집, 정제, 라벨링한 데이터를 API로 제공하며 Crawler, NLP, Summary 모듈로 구성된다"
+  },
+  {
+   "en": "Quetta_Service: subscription social data analysis for small and mid-sized firms, including Quettai for keyword-based monitoring across 12 channels and Quetta K-Beauty Insight for beauty trends",
+   "ko": "Quetta_Service, 중소, 중견기업용 구독형 소셜 데이터 분석이며 12개 채널 키워드 모니터링의 Quettai와 뷰티 트렌드의 Quetta K-Beauty Insight를 포함한다"
+  },
+  {
+   "en": "Insight Report: consumer analysis, trend analysis, issue management, marketing effect analysis and new product idea reports, sold on an irregular, mostly one-off basis",
+   "ko": "Insight Report, 소비자 분석, 트렌드 분석, 이슈 관리, 마케팅 효과 분석, 신제품 아이디어 보고서이며 비정기적으로 단발성 의뢰가 많다"
+  }
+ ],
+ "customers": {
+  "en": "The source names large Korean and global corporates such as Samsung Electronics, LG Electronics, KT and Amorepacific. Quetta_Enterprise clients include Samsung Electronics, LG and L'Oreal. Quetta_Data clients include the Financial Supervisory Service, KB Kookmin Bank, Hana Bank and Samsung Fire & Marine Insurance. Quetta_Service customers for Quettai include CJ E&M, MBC, Showbox and Yogiyo. Quetta K-Beauty Insight customers include L'Oreal, Amorepacific, AHC, Olive Young and LG Household & Health Care.",
+  "ko": "출처는 삼성전자, LG전자, KT, 아모레퍼시픽 등 국내 대기업을 주요 고객으로 꼽았다. Quetta_Enterprise 고객은 삼성전자, LG, 로레알 등이며, Quetta_Data 고객은 금융감독원, KB국민은행, 하나은행, 삼성화재 등이다. Quettai 고객은 CJ E&M, MBC, Showbox, 요기요이며, Quetta K-Beauty Insight 고객은 로레알, 아모레퍼시픽, AHC, 올리브영, LG생활건강이다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2004",
+   "en": "Founded as RSN and developed the Quetta_Enterprise external big data analysis platform",
+   "ko": "RSN으로 설립되고 외부 빅데이터 분석 플랫폼 Quetta_Enterprise를 개발했다"
+  },
+  {
+   "year": "2006",
+   "en": "Selected as an external big data analysis operator for the Samsung Group, its first large-enterprise reference",
+   "ko": "삼성그룹 외부 빅데이터 분석 사업자로 선정되었다"
+  },
+  {
+   "year": "2013",
+   "en": "Selected as Samsung Electronics social big data standard operator, marking full entry into the social listening market",
+   "ko": "삼성전자 소셜 빅데이터 표준 사업자로 선정되어 소셜 리스닝 시장에 본격 진입했다"
+  },
+  {
+   "year": "2024",
+   "en": "Launched the Quetta GlobeMind AI generative AI analysis platform in June and changed the name from RSN to NewN AI in August",
+   "ko": "6월 생성형 AI 분석 플랫폼 Quetta GlobeMind AI를 출시하고, 8월 사명을 RSN에서 뉴엔AI로 변경했다"
+  },
+  {
+   "year": "2025",
+   "en": "Selected for an export voucher program in February to build a base for entry into the US market",
+   "ko": "2월 수출바우처 사업에 선정되어 미국 현지 진출 기반을 다지고 있다"
+  },
+  {
+   "year": "2025",
+   "en": "Listed on KOSDAQ in July",
+   "ko": "7월 코스닥에 상장했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source highlights the shift of social listening from a monitoring tool to an integrated AI analysis system used as a company-wide customer analysis system.",
+   "ko": "출처는 소셜 리스닝이 모니터링 도구에서 AI 기반 통합 분석 시스템으로 진화했다고 강조했다."
+  },
+  {
+   "en": "The source expects AI to widen social listening from large companies to small and mid-sized firms and forecasts 2026 revenue of KRW 21.1bn, up 12.1 percent, and operating profit of KRW 0.7bn, a turn to profit.",
+   "ko": "출처는 AI가 소셜 리스닝 수요를 중소, 중견기업으로 넓힐 것으로 보고, 2026F 매출 211억원(전년대비 12.1% 증가)과 영업이익 7억원(흑자 전환)을 전망했다."
+  },
+  {
+   "en": "The source sees K-beauty overseas expansion as a chance to test global competitiveness, with the Quetta_Viewsense product aimed at the US market in 2H26.",
+   "ko": "출처는 K-뷰티 해외 진출을 글로벌 경쟁력을 확인할 기회로 보았으며, 2026년 하반기 미국 시장을 겨냥한 퀘타_뷰센스를 언급했다."
+  },
+  {
+   "en": "The source notes that social listening peers with higher past growth trade at higher PSR, and says 2026F growth above 10 percent is expected to justify the current PSR of 4.9x at a 2026F PER of 63.1x.",
+   "ko": "출처는 과거 성장률이 높은 소셜 리스닝 업체일수록 높은 PSR에 거래된다고 설명하며, 2026F 매출 10% 이상 성장이 현재 PSR 4.9배를 정당화할 것으로 보았다. 2026F PER은 63.1배다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source says Insight Report demand is irregular and mostly one-off, so part of revenue is not recurring.",
+   "ko": "출처는 Insight Report 수요가 비정기적이고 단발성 의뢰가 많다고 밝혔으며, 일부 매출이 반복 수익이 아니다."
+  },
+  {
+   "en": "The source notes that conversational AI tools are weakening the lock-in effect of familiarity with dashboards, which reduces the switching cost for clients.",
+   "ko": "출처는 일상 언어로 질문하는 대화형 AI 확산으로 대시보드 익숙도가 서비스 선택을 좌우하는 힘이 약화되고 있다고 밝혔다."
+  },
+  {
+   "en": "The source notes that 1.06 percent of shares under a 12-month lock-up expire in July 2026, creating a small selling pressure at that time.",
+   "ko": "출처는 12개월 보호예수 지분 1.06%가 2026년 7월 만료 예정이어서 해당 시점에 소규모 매도 부담이 있다고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "As of 1Q26, the largest shareholder and related parties together held 49.3 percent. CEO Bae Sung-hwan held 24.4 percent and executive director Park Jung-ho held 11.2 percent, both founding members. Director Choi Gil-won held 7.2 percent. The source says there are no other holders of 5 percent or more, and no treasury or employee stock. Before the IPO, pre-listing holders had 21.96 percent under lock-up; the source says stakes were released after the lock-up periods expired, and the source notes that KB Investment reduced its stake by 1.02 percent in September 2025 and an employee reduced to 4.93 percent in November 2025.",
+  "ko": "2026년 1분기 기준 최대주주 및 특수관계인 합산 지분율은 49.3%다. 배성환 대표이사가 24.4%, 박정호 전무이사가 11.2%를 보유하며 두 사람은 2004년 설립 시부터 함께한 창업 멤버다. 최길원 이사는 7.2%를 보유했다. 출처에 따르면 5% 이상 주주, 자사주, 우리사주는 없다. 상장 전 기존 주주 지분 21.96%가 보호예수 대상이었으며, 이후 보호예수 만료와 함께 시장에 출회되었다. 케이비인베스트먼트는 2025년 9월 1.02%를 매도했고, 이재희 직원은 2025년 11월 지분을 4.93%로 줄였다고 공시했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "93156",
+  "date": "2026-05-20",
+  "title": "소셜 리스닝 서비스 기업",
+  "page": "https://m.stock.naver.com/research/company/93156"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,151 @@
+{
+ "tagline": {
+  "en": "3D vision inspection tools for SMT lines, now expanding into HBM and memory module testing",
+  "ko": "SMT 검사장비에서 HBM과 메모리 모듈 등 반도체 후공정 검사장비로 사업을 확장 중인 3D 비전 검사장비 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Pemtron makes precision inspection equipment based on 3D vision and high-speed camera machine vision. Founded in 2002, it first grew on SMT inspection tools used in electronics assembly, including SPI, AOI and MOI equipment. From 2016 it began developing semiconductor inspection tools, and the report says it entered the semiconductor inspection market after wafer inspection orders in 2020, memory module inspection orders in 2024 and HBM inspection orders in 2025.",
+   "Revenue comes from selling inspection equipment to two groups: EMS makers that use SMT lines, and semiconductor back-end companies. In FY2025 revenue was KRW 69.9bn (699억원, +22.6% YoY) and operating profit was KRW 3.2bn (32억원, turned to profit). SMT equipment brought KRW 46.6bn (466억원) and semiconductor equipment brought KRW 23.2bn (232억원). The company runs overseas subsidiaries in Hong Kong, the US, Vietnam and Malaysia to sell its equipment locally. Their combined FY2025 revenue was KRW 2.94bn (29.4억원), which the report describes as small relative to consolidated revenue of KRW 69.9bn.",
+   "The report does not state Pemtron's market share or ranking in semiconductor inspection equipment. It describes Camtek of Israel as the most direct benchmark in the back-end inspection market targeted by the 8800WI, and says the 8800WI localized a market where Camtek previously held a high share. For APOLLON and MARS, the report says the products localize KLA ICOS and CyberOptics equipment respectively."
+  ],
+  "ko": [
+   "펨트론은 3D 비전과 고속 카메라 기반 머신비전 정밀 검사장비를 생산하는 기업이다. 2002년 설립 이후 전자제품 조립 공정의 SMT 검사장비, 즉 SPI, AOI, MOI 장비를 중심으로 성장했다. 2016년부터 반도체 코팅 검사장비를 개발하기 시작했으며, 2020년 웨이퍼 검사장비 수주, 2024년 메모리 모듈 검사장비 수주, 2025년 HBM 검사장비 수주를 거쳐 반도체 검사장비 시장에 진입했다고 보고서는 설명했다.",
+   "매출은 SMT 라인을 쓰는 EMS 업체와 반도체 후공정 업체에 검사장비를 판매하는 데서 발생한다. 2025년 연간 매출은 699억원(YoY +22.6%), 영업이익은 32억원(흑자전환)이었다. SMT 검사장비 매출은 466억원, 반도체 검사장비 매출은 232억원이었다. 해외에서는 홍콩, 미국, 베트남, 말레이시아 현지 법인을 통해 자사 장비를 판매하고 있다. 2025년 종속기업 합산 매출은 29.4억원으로, 연결 매출 699억원에 비해 크지 않았다.",
+   "보고서는 펨트론의 반도체 검사장비 시장 점유율이나 순위를 제시하지 않았다. 8800WI가 목표로 하는 후공정 검사 시장에서는 이스라엘 Camtek이 가장 직접적인 벤치마크라고 설명했으며, 8800WI가 기존에 Camtek이 높은 점유율을 차지하던 시장을 국산화한 장비라고 밝혔다. APOLLON과 MARS는 각각 미국 KLA의 ICOS, 미국 CyberOptics의 장비를 국산화한 제품이라고 보고서는 설명했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "SMT inspection equipment",
+    "ko": "SMT 검사 장비",
+    "pct": 66.7
+   },
+   {
+    "en": "Semiconductor inspection equipment",
+    "ko": "반도체 검사 장비",
+    "pct": 33.3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "SPI, MOI and AOI inspection equipment for SMT lines, checking solder paste, component placement and finished board appearance",
+   "ko": "SMT 라인용 SPI, MOI, AOI 검사장비이며 납 도포 상태, 부품 실장 상태, 기판 외관을 검사하는 데 쓰인다"
+  },
+  {
+   "en": "8800WI for inspection before and after wafer sawing",
+   "ko": "웨이퍼 소잉 공정 전후 상태를 검사하는 8800WI이다"
+  },
+  {
+   "en": "8800WIR HBM, which performs real-time inspection during HBM stacking",
+   "ko": "HBM 적층 과정 중 실시간 검사를 수행하는 8800WIR HBM이다"
+  },
+  {
+   "en": "ZEUS for wire bonding and MEMS inspection in packaging",
+   "ko": "와이어 본딩과 MEMS 등을 검사하는 패키지 검사장비 ZEUS이다"
+  },
+  {
+   "en": "APOLLON for back-end packaging optical inspection and metrology",
+   "ko": "후공정 패키징 단계의 광학 검사와 계측을 수행하는 APOLLON이다"
+  },
+  {
+   "en": "MARS for automatic inspection of memory modules, including SOCAMM and DIMM",
+   "ko": "SOCAMM과 DIMM 등 메모리 모듈을 자동 검사하는 MARS이다"
+  },
+  {
+   "en": "POSEIDONS, 8800FI and 8800TWIN MI for inspecting package substrates such as FC-BGA",
+   "ko": "FC-BGA 등 패키지 기판을 검사하는 POSEIDONS, 8800FI, 8800TWIN MI이다"
+  }
+ ],
+ "customers": {
+  "en": "SMT customers named in the report include Huawei (China), Kimball (US), Sumida (Japan) and Flex (Singapore). Semiconductor customers include SK hynix, for which the report says Pemtron secured a mass production order, and the 2025 SK hynix contract is understood to relate to the 8800WI. The report says Samsung Electronics and Micron are possible HBM customer expansions. Micron passed qualification for MARS and confirmed an initial order of KRW 3.1bn (31억원). ZEUS customers named include Amkor (US), SFA Semicon and Nepes.",
+  "ko": "보고서가 제시한 SMT 고객사는 화웨이(중국), 킴볼(미국), 스미다(일본), 플렉스(싱가포르)이다. 반도체 고객사로는 SK하이닉스가 있으며 양산 수주를 확보했다고 보고서는 밝혔다. 2025년 9월 SK하이닉스와 체결한 계약은 8800WI와 관련된 것으로 파악된다고 보고서는 설명했다. 삼성전자와 마이크론으로 HBM 고객이 확대될 가능성이 있다고 보고서는 밝혔다. 마이크론은 MARS 퀄 통과 후 초도 31억원 수주를 확정했다. ZEUS 고객사로는 앰코(미국), SFA반도체, 네패스가 제시되었다."
+ },
+ "competition": {
+  "en": "The report does not give Pemtron's market share or rank. It names Camtek of Israel as the most direct benchmark for the 8800WI in back-end wafer inspection, and ONTO Innovation (US) as a leading peer in advanced packaging inspection and metrology. The report also notes that OSAT buyers weigh price competitiveness and customization flexibility, and that domestic equipment has relatively higher adoption among OSATs than foreign equipment.",
+  "ko": "보고서는 펨트론의 시장 점유율이나 순위를 제시하지 않았다. 웨이퍼 후공정 검사에서 8800WI의 가장 직접적인 벤치마크로 이스라엘 Camtek을, 첨단 패키징 검사와 계측 분야의 선두 기업으로 미국 ONTO Innovation을 제시했다. 보고서는 OSAT 업체가 장비를 고를 때 가격 경쟁력과 커스터마이징 유연성을 중요하게 보며, OSAT 부문에서는 국산 장비의 채택률이 외산보다 상대적으로 높게 나타났다고 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2002",
+   "en": "Founded, starting with SMT inspection equipment for electronics assembly",
+   "ko": "설립되었으며 전자제품 조립용 SMT 검사장비를 중심으로 사업을 시작했다"
+  },
+  {
+   "year": "2015",
+   "en": "Duk-in invested KRW 2.0bn during workout and became the largest shareholder",
+   "ko": "워크아웃 중이던 시기에 ㈜덕인이 20억원을 투자하며 최대주주가 되었다"
+  },
+  {
+   "year": "2020",
+   "en": "Received a wafer inspection equipment order, the starting point for semiconductor inspection",
+   "ko": "웨이퍼 검사장비 수주를 기점으로 반도체 검사장비 사업에 본격 진입했다"
+  },
+  {
+   "year": "2022",
+   "en": "Listed on KOSDAQ in November",
+   "ko": "2022년 11월 코스닥 시장에 상장했다"
+  },
+  {
+   "year": "2024",
+   "en": "Received a memory module inspection equipment order",
+   "ko": "메모리 모듈 검사장비 수주 성과를 달성했다"
+  },
+  {
+   "year": "2025",
+   "en": "Received an HBM inspection equipment order",
+   "ko": "HBM 검사장비 수주 성과를 달성했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects semiconductor equipment to reach 55% of 2026 revenue, the first time it exceeds SMT, with 2026F revenue of KRW 109.9bn (+57.3% YoY) and operating profit of KRW 25.5bn.",
+   "ko": "보고서는 2026년 반도체 장비 매출 비중이 55%로 SMT를 처음 넘어설 것으로 전망했다. 2026F 매출은 1,099억원(YoY +57.3%), 영업이익은 255억원으로 제시했다."
+  },
+  {
+   "en": "The report says semiconductor equipment ASP is 7 to 10 times higher than SMT equipment, and expects OPM to rise from 4.6% in 2025 to 23.2% in 2026E as the mix shifts.",
+   "ko": "보고서는 반도체 장비 ASP가 SMT 대비 7~10배 높다고 설명했으며, 비중 확대에 따라 영업이익률이 2025년 4.6%에서 2026E 23.2%로 높아질 것으로 전망했다."
+  },
+  {
+   "en": "The report estimates the PER at 21.8x, a 43% discount to the semiconductor inspection equipment peer average of 41.8x, and views 2026 as the year the business shift could be confirmed in earnings.",
+   "ko": "보고서는 PER 21.8배(당사 추정)가 반도체 검사장비 피어 평균 41.8배 대비 43% 할인된 수준이라고 제시했다. 사업 전환이 실적으로 확인되는 2026년이 멀티플 재평가 시점이 될 수 있다고 보았다."
+  },
+  {
+   "en": "The report advises watching quarterly earnings volatility, because order timing depends on customer decisions.",
+   "ko": "보고서는 수주 일정이 고객사 변수에 따라 정해지므로 분기 실적 변동성에 유의해야 한다고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Order timing depends on customers, so quarterly results can be volatile, according to the report.",
+   "ko": "보고서에 따르면 수주 일정이 고객사 변수에 좌우되어 분기 실적 변동성이 크다."
+  },
+  {
+   "en": "The report says 2026 OSAT capex is mainly for facility construction, and expects equipment demand from new lines to expand mainly from 2027, so OSAT-related orders may come later than the 2026 forecast implies.",
+   "ko": "보고서는 2026년 OSAT 투자가 주로 시설 건설에 집중되고 검사장비 수요의 본격 확대는 2027년 이후가 될 것으로 전망했다."
+  },
+  {
+   "en": "The report's data show an operating loss in 2024 (OPM -6.4%) and a net loss attributable to controlling shareholders of KRW -3.8bn (-38억원) in 2025.",
+   "ko": "보고서 자료에 따르면 2024년에는 영업손실(영업이익률 -6.4%)을 기록했고, 2025년에는 지배주주순이익이 -38억원이었다."
+  }
+ ],
+ "governance": {
+  "en": "Duk-in Co., Ltd. (㈜덕인) is the largest shareholder with 31.64% as of end-2025, and the largest shareholder plus related parties hold 44.46%. Duk-in makes 3D measuring machines and laser equipment and became the largest shareholder in 2015 by investing KRW 2.0bn while Pemtron was under workout. Founder Yoo Young-woong, who holds 9.15%, has continued to lead the company as representative director since then. Treasury shares were 1.22%. The report's table shows a dividend yield of 0.0% for each year from 2022 to 2026F.",
+  "ko": "㈜덕인이 2025년 12월 말 기준 31.64%를 보유한 최대주주이며, 최대주주 및 특수관계인 합산 지분율은 44.46%이다. ㈜덕인은 3차원 측정기와 레이저 장비를 제조하는 기업으로, 2015년 워크아웃 중이던 펨트론에 20억원을 투자하며 최대주주가 되었다. 창업자인 유영웅 대표이사는 9.15%를 보유하며 이후에도 경영을 계속 이끌었다. 자기주식은 1.22%이다. 보고서 표에 따르면 2022년부터 2026F까지 배당수익률은 매년 0.0%였다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91188",
+  "date": "2026-04-02",
+  "title": "SMT에서 반도체로, 체질 개선 본격화",
+  "page": "https://m.stock.naver.com/research/company/91188"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

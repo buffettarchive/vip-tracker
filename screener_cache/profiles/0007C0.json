@@ -1,0 +1,149 @@
+{
+ "tagline": {
+  "en": "AI infrastructure firm selling the Jonathan LLM platform and Nadia medical AI software",
+  "ko": "LLM 학습, 배포, 관리 플랫폼 조나단과 의료 AI 솔루션 나디아를 제공하는 AI 인프라 기업"
+ },
+ "overview": {
+  "en": [
+   "Founded in 2011, Ahcryl is an AI infrastructure company listed on KOSDAQ in December 2025. Its main product is Jonathan, an integrated AI platform that covers data preparation through AI model operation. Jonathan includes GPUBASE for GPU resource optimization, modelbase for MLOps and agentbase for LLMOps, which is used to build and run private LLMs and industry-specific AI agents. Its second product line is Nadia, a medical solution made up of the Core hospital information system and the Esther digital medical device (SaMD) for AI-based diagnostic support and prognosis.",
+   "Revenue comes from four sources according to the source: the AI platform (Jonathan) at 52% of 2025 sales, the medical solution (Nadia) at 6%, services at 13% and government subsidy revenue at 28%. Products are sold through direct installation (on-premise) and through cloud service providers on a subscription basis, with a separate supply channel through intelligent semiconductor partners. Services revenue comes from developing and operating AI systems for partners. Government R&D projects generate the government subsidy revenue. The source notes that the medical solution share was higher in 2023, when the Uzbekistan digital healthcare platform was being built.",
+   "The source says Ahcryl does not operate in the cloud hardware layer (Layer 0) or the foundation model layer (Layer 1), and focuses on domain models (Layer 2) and applications (Layer 3). Revenue was KRW 13.3bn in 2025, down 0.8% from 2024, with an operating loss of KRW -2.3bn. The source forecasts 2026 revenue of KRW 20.8bn and an operating loss of KRW -1.7bn, driven by growth in the medical solution and government subsidy revenue."
+  ],
+  "ko": [
+   "아크릴은 2011년에 설립된 AI 인프라 기업으로 2025년 12월 코스닥시장에 상장했다. 주력 제품은 통합 인공지능 플랫폼 조나단이며, 데이터 수집과 정제부터 AI 모델 적용까지 AI 도입 전 주기를 지원한다. 조나단은 GPU 자원 최적화를 담당하는 GPU베이스, MLOps 솔루션인 모델베이스, LLMOps 솔루션인 에이전트베이스의 3개 세부 제품으로 구성되며, 기업이 자체 LLM과 산업별 AI 에이전트를 구축하고 운영하는 데 쓰인다. 두 번째 사업부는 의료 솔루션 나디아로, 의료정보시스템 코어와 AI 기반 진단보조와 예후예측을 제공하는 디지털의료기기 에스더로 구성된다.",
+   "출처에 따르면 2025년 매출은 AI 플랫폼(조나단) 52%, 의료솔루션(나디아) 6%, 용역 13%, 정부보조금수익 28%로 구성된다. 제품은 직접판매(구축형)와 클라우드서비스사업자 경유(구독형) 방식으로 판매되며, 지능형 반도체 파트너를 통한 공급 채널도 별도로 운영된다. 용역 매출은 파트너의 AI 시스템을 개발하고 운영하는 과정에서 발생하며, 정부연구개발 과제에서는 정부보조금 수익이 발생한다. 출처는 우즈베키스탄 디지털 헬스케어 플랫폼이 구축된 2023년에 의료솔루션의 매출 비중이 높았다고 언급했다.",
+   "출처는 아크릴이 클라우드 하드웨어 계층(Layer 0)과 기초 모델 계층(Layer 1)에는 직접적인 연관을 두지 않고, 도메인 모델(Layer 2)과 애플리케이션(Layer 3)에 사업의 초점을 두고 있다고 설명했다. 2025년 매출은 133억원으로 전년 대비 0.8% 감소했고, 영업손실은 23억원이었다. 출처는 의료솔루션과 정부보조금 수익의 증가를 근거로 2026년 매출액을 208억원, 영업손실을 17억원으로 전망했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "AI platform (Jonathan)",
+    "ko": "AI 플랫폼(조나단)",
+    "pct": 52
+   },
+   {
+    "en": "Medical solution (Nadia)",
+    "ko": "의료솔루션(나디아)",
+    "pct": 6
+   },
+   {
+    "en": "Services",
+    "ko": "용역",
+    "pct": 13
+   },
+   {
+    "en": "Government subsidy revenue",
+    "ko": "정부보조금수익",
+    "pct": 28
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Jonathan AI platform: GPUBASE for GPU resource optimization and RDMA-based fast transfer, modelbase for MLOps, and agentbase for LLMOps, used to build and run private LLMs and industry-specific AI agents",
+   "ko": "AI 플랫폼 조나단: GPU 자원 최적화와 RDMA 기반 고속 전송을 담당하는 GPU베이스, MLOps 솔루션 모델베이스, LLMOps 솔루션 에이전트베이스로 구성되며 자체 LLM과 산업별 AI 에이전트를 구축하고 운영하는 데 쓰인다"
+  },
+  {
+   "en": "Core: next-generation intelligent hospital information system linked to Jonathan, covering EMR, prescription and treatment management, billing, clinical support and statistics, with CDSS and Agentic AI support",
+   "ko": "코어: 조나단과 연계된 차세대 지능형 의료정보시스템으로 EMR, 처방과 진료 관리, 원무와 청구, 진료지원, 통계 모듈을 포함하며 임상의사결정지원과 Agentic AI 서비스를 지원한다"
+  },
+  {
+   "en": "Esther: digital medical device (SaMD) using AI for diagnostic support, prognosis and management, with products for depression psychological assessment, BPH differential diagnosis and BPH prognosis that have obtained Ministry of Food and Drug Safety approval",
+   "ko": "에스더: AI 기반 진단보조, 예후예측, 관리를 제공하는 디지털의료기기로, 우울증 심리 평가, 전립선증식증 감별진단, 전립선증식증 예후예측 제품이 식약처 인허가를 획득했다"
+  },
+  {
+   "en": "System development and operation services for AI partners, including on-site staff and dedicated project managers",
+   "ko": "AI 파트너의 시스템 개발과 운영 용역으로, 상주 인력과 전담 PM을 두고 있다"
+  }
+ ],
+ "customers": {
+  "en": "The source names public institutions and companies in medical, pharmaceutical and bio, and F&B sectors that need industry-specific AI agents as the main Jonathan customers. Named medical customers include Samsung Seoul Hospital, which received Jonathan supply after the listing, and Kangwon National University Hospital, with which a medical AI MOU was signed. Other named clients include Pusan National University Dental Hospital for an information system upgrade, and public projects from the Ministry of Unification and the Ministry of Patriots and Veterans Affairs. Overseas, Nadia was opened at Tashkent City Hospital No. 4 in Uzbekistan in December 2023. The source also names LG Electronics as a strategic investor since 2018.",
+  "ko": "출처는 공공기관과 의료, 제약바이오, F&B 등 산업 특화 AI 에이전트 수요처를 조나단의 주요 고객군으로 꼽았다. 구체적으로는 상장 직후 조나단을 공급한 삼성서울병원과 의료AI MOU를 체결한 강원대학교병원이 언급됐다. 그 밖에 부산대학교치과병원의 의료정보시스템 고도화 사업, 통일부와 국가보훈부의 공공 사업이 언급됐다. 해외에서는 2023년 12월 우즈베키스탄 타슈켄트 시립 제4병원에 나디아를 열었다. 출처는 2018년 LG전자가 전략적 투자자로 참여했다고 밝혔다."
+ },
+ "competition": {
+  "en": "The source does not state Ahcryl's market share or rank and does not name direct competitors. It compares the company with alternative approaches to the GPU network problem. NVIDIA's Spectrum-X Ethernet platform, which combines dedicated switches and NICs, is described as proven in performance but more costly because it must be bought as a set from one vendor. The UEC consortium is developing a similar hardware standard. Ahcryl's approach is a host software layer that runs on ordinary commercial NICs without hardware changes, which the source views as suited to Korean public and private AI infrastructure procurement that favors open configurations. Separately, the source mentions that the company's own LLM A-LLM ranked first in the open source division of the Tiger Leaderboard in 2024, without stating a company-level rank.",
+  "ko": "출처는 아크릴의 시장 점유율이나 순위를 밝히지 않았고, 직접 경쟁사도 명시하지 않았다. 대신 GPU 네트워크 문제에 대한 다른 해법과 비교했다. 엔비디아의 이더넷 플랫폼 Spectrum-X는 전용 스위치와 전용 NIC를 결합한 방식으로, 성능은 검증되었으나 특정 제조사의 장비를 세트로 구매해야 해 도입 비용이 크게 늘어난다고 설명됐다. 글로벌 컨소시엄 UEC도 유사한 방향의 표준을 만들고 있다. 아크릴의 방식은 별도 장비 수정 없이 일반 상용 랜카드 위에서 작동하는 호스트 소프트웨어 방식이며, 출처는 다양한 제조사 장비를 조합하는 국내 공공과 민간 AI 인프라 조달 환경에 맞는 해법으로 판단했다. 한편 자체 LLM 아름은 2024년 호랑이 리더보드 오픈소스 부문 1위에 올랐다고 언급됐으나 회사 전체의 순위는 나와 있지 않다."
+ },
+ "milestones": [
+  {
+   "year": "2011",
+   "en": "Founded as an AI company focused on affective computing, with the AIE 1.0 emotion recognition engine developed in 2013",
+   "ko": "감성 컴퓨팅 중심의 AI 기업으로 설립됐으며 2013년 감성인식엔진 AIE 1.0을 개발했다"
+  },
+  {
+   "year": "2019",
+   "en": "Launched the integrated AI platform Jonathan 1.0 and began the AI infrastructure business",
+   "ko": "통합 인공지능 플랫폼 조나단 1.0을 출시하고 AI 인프라 사업을 본격화했다"
+  },
+  {
+   "year": "2022",
+   "en": "Won the Uzbekistan digital healthcare platform (HIS) project and started overseas expansion of the Nadia medical platform",
+   "ko": "우즈베키스탄 디지털 헬스케어 플랫폼 구축 사업을 수주하며 나디아의 해외 진출을 시작했다"
+  },
+  {
+   "year": "2024",
+   "en": "Acquired 100% of Fine Healthcare through a comprehensive share exchange in December, adding its SaMD pipeline to Nadia",
+   "ko": "12월 파인헬스케어와 포괄적 주식교환으로 지분 100%를 취득해 완전자회사로 편입하고 나디아의 SaMD 파이프라인을 확장했다"
+  },
+  {
+   "year": "2025",
+   "en": "Listed on KOSDAQ in December, after Esther products received approvals and the company was selected for national medical AI projects in August",
+   "ko": "8월 보건복지부 한국형 ARPA-H 사업과 닥터앤서 3.0 사업에 선정된 뒤 12월 코스닥시장에 상장했다"
+  },
+  {
+   "year": "2026",
+   "en": "Started the GPUBASE K-Scale Project in March, and medical LLM ALLM.H reached SOTA on a medical licensing exam benchmark in April",
+   "ko": "3월 GPUBASE K-Scale Project에 착수했고, 4월 의료 LLM ALLM.H가 의사국가시험 벤치마크에서 SOTA를 달성했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source presents the GPU network bottleneck as the investment thesis, with software that applies RDMA over standard Ethernet to reduce idle GPU time and traffic interference",
+   "ko": "출처는 GPU 네트워크 병목을 투자 포인트로 제시했으며, 일반 이더넷 환경에서 RDMA를 적용하는 소프트웨어로 유휴 GPU와 트래픽 간섭을 줄인다고 설명했다"
+  },
+  {
+   "en": "The source expects 2026 revenue of KRW 20.8bn, up 57% in the text, with the operating loss narrowing to KRW -1.7bn as medical solution and government subsidy revenue grow",
+   "ko": "출처는 의료솔루션과 정부보조금 수익 증가에 힘입어 2026년 매출액 208억원, 영업손실 17억원을 전망했다"
+  },
+  {
+   "en": "The source says revenue has been flat for two years and cannot explain the company's high PBR versus peers, so new orders from the Uzbekistan follow-on for medical solutions and GPUBASE-based AI infrastructure projects are needed",
+   "ko": "출처는 지난 2년간 정체된 매출이 동종업체 대비 높은 PBR을 설명하기에 부족하다고 보았으며, 의료솔루션의 중앙아시아 후속 사업과 GPUBASE 기반 AI 인프라 사업의 수주가 필요하다고 판단했다"
+  },
+  {
+   "en": "The source views the company as being in a phase where its GPU network solution still needs to prove itself",
+   "ko": "출처는 아크릴이 GPU 네트워크 솔루션의 성과를 증명해야 하는 구간에 있다고 판단했다"
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source states that revenue has been stagnant for two years and that the company needs to win new orders to support its valuation",
+   "ko": "출처는 매출이 2년간 정체되어 있어 밸류에이션을 뒷받침하려면 신규 수주가 필요하다고 언급했다"
+  },
+  {
+   "en": "The source states that the GPU network solution still needs to prove its value in the field",
+   "ko": "출처는 GPU 네트워크 솔루션이 현장에서 가치를 증명해야 하는 단계라고 언급했다"
+  },
+  {
+   "en": "The source forecasts an operating loss for 2026 (KRW -1.7bn) after a loss in 2025 (KRW -2.3bn)",
+   "ko": "출처는 2025년 영업손실 23억원에 이어 2026년에도 17억원의 영업손실을 전망했다"
+  }
+ ],
+ "governance": {
+  "en": "As of end-March 2026, the largest shareholder is founder and CEO Park Oe-jin with 15.6%. Related parties, including CFO Shin Hyeon-kyeong (6.36%) and registered director Yeom Ik-jun (0.69%), bring the largest shareholder group to 22.65%. LG Electronics holds 7.96%, having joined as a strategic investor in 2018. The company has no treasury shares and no employee stock ownership. The dividend yield is 0.0% for 2025 and the 2026 forecast.",
+  "ko": "2026년 3월 말 기준 최대주주는 창업주 박외진 대표이사로 지분 15.6%다. 특수관계인인 신현경 CFO(6.36%)와 염익준 등기임원(0.69%)을 포함한 최대주주 등 지분율은 22.65%다. LG전자가 7.96%를 보유하며 2018년 전략적 투자자로 참여했다. 자사주와 우리사주는 없다. 배당수익률은 2025년과 2026년 전망 모두 0.0%다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "94257",
+  "date": "2026-07-20",
+  "title": "AI 인프라 기업",
+  "page": "https://m.stock.naver.com/research/company/94257"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

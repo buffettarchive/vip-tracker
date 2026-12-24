@@ -1,0 +1,126 @@
+{
+ "tagline": {
+  "en": "Public e-certificates, global SSL and code signing, and authentication solutions",
+  "ko": "공동인증서, 글로벌 SSL과 코드서명 인증서, 인증솔루션을 제공하는 전자인증 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Korea Electronic Certification Authority was founded on 17 March 1999, which the source describes as the first electronic certification authority in Korea. It operates three businesses: public e-certificates (formerly public certificates), global certification services such as SSL and code signing certificates, and certification solutions for electronic signature, authentication and identity verification. The source says the company is expanding from public certificates into FIDO-based simple authentication, cloud e-signature and AI-linked digital identity services, and is pursuing a shift toward a global authentication platform business.",
+   "The company earns most of its revenue from certificate issuance and service fees. Certificates are recognized as revenue evenly over the service period, and solution revenue is recognized on a percentage-of-completion basis. FY2025 consolidated revenue was KRW 36.7bn, of which public e-certificates contributed KRW 23.0bn (62.63%), global certification KRW 6.2bn (16.97%), certification solutions KRW 3.8bn (10.42%) and other KRW 3.7bn (9.98%). Total revenue was KRW 38.5bn in 2022, KRW 38.3bn in 2023, KRW 37.1bn in 2024 and KRW 36.7bn in 2025. By channel, public certificates are mostly sold indirectly through banks and chambers of commerce, with indirect sales at 60.54% of public certificate revenue. Across all products, direct sales were 64.29% and indirect sales 35.71% of year-end 2025 revenue, with indirect sales covering RA and agency contracts. The company manufactures all products in-house.",
+   "In global certification, the company supplies products from DigiCert, a global brand, and sells its own TurinSign SSL brand, supported by a strategic partnership with Swiss security firm WISeKey. The source states that the average selling price of global SSL certificates has gradually declined due to intensifying competition. The source does not give the company's market share or rank in any of its markets."
+  ],
+  "ko": [
+   "한국전자인증은 1999년 3월 17일 설립되었으며, 원문은 국내 최초의 전자인증기관으로 소개하고 있다. 사업은 공동인증서(구 공인인증서) 서비스, SSL과 코드서명 인증서 등 글로벌 인증서비스, 전자서명과 본인확인 등을 다루는 인증솔루션의 세 부문으로 이루어져 있다. 원문은 공동인증서 중심에서 FIDO 기반 간편인증, 클라우드 전자서명, AI를 결합한 디지털 신원확인 서비스로 사업을 넓히고 있으며, 글로벌 인증 플랫폼 사업으로의 전환을 추진하고 있다고 설명한다.",
+   "주된 수익은 인증서 발급과 서비스 이용료에서 나온다. 인증서 수익은 서비스 제공 기간에 걸쳐 균등하게 인식되고, 인증솔루션 수익은 진행기준에 따라 인식된다. 2025년 매출은 367억원이며, 공동인증서비스 230억원(62.63%), 글로벌 인증서비스 62억원(16.97%), 인증솔루션 38억원(10.42%), 기타 37억원(9.98%)으로 구성된다. 총 매출은 2022년 385억원, 2023년 383억원, 2024년 371억원, 2025년 367억원이다. 판매 경로는 공동인증서의 경우 은행과 상공회의소 등을 통한 간접판매가 주를 이루며, 공동인증서 매출의 60.54%가 간접판매이다. 전 제품 기준으로 2025년 말 매출의 64.29%가 직접판매, 35.71%가 간접판매이며, 간접판매는 RA계약과 대리점계약 형태이다. 회사는 전 제품을 본사에서 직접 생산한다.",
+   "글로벌 인증사업에서는 글로벌 브랜드 DigiCert의 제품을 공급하는 한편, 자체 브랜드 TurinSign SSL을 판매하고 있다. 스위스 보안기업 WISeKey와 전략적 제휴를 맺고 있다. 원문은 글로벌 SSL 인증서의 평균 판매 단가가 경쟁 심화로 점진적으로 하락하는 추세라고 설명한다. 원문에는 회사의 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 consolidated revenue, KRW 36.7bn total",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Public e-certificate service",
+    "ko": "공동인증서비스",
+    "pct": 62.63
+   },
+   {
+    "en": "Global certification service",
+    "ko": "글로벌 인증서비스",
+    "pct": 16.97
+   },
+   {
+    "en": "Certification solutions",
+    "ko": "인증솔루션",
+    "pct": 10.42
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 9.98
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Public e-certificates for individuals and businesses, used for public services, financial transactions, corporate bidding and contracts, and e-tax invoices, with add-on services including identity check (UCPID), real-time certificate verification (OCSP) and time stamping (TSA)",
+   "ko": "개인용 및 사업자용 공동인증서로, 공공 민원과 조달, 금융거래, 기업 입찰과 계약, 전자세금계산서 등에 쓰이며, 본인확인(UCPID), 실시간 인증서 검증(OCSP), 시점확인(TSA) 부가 서비스를 함께 제공한다"
+  },
+  {
+   "en": "Ultra-simple non-face-to-face public certificate issuance",
+   "ko": "초간편 비대면 공동인증서 발급 서비스"
+  },
+  {
+   "en": "Website SSL certificates, code signing certificates supplied with security tokens, and device certificates for IoT environments",
+   "ko": "웹사이트 보안용 SSL 인증서, 보안토큰과 결합된 코드서명 인증서, IoT 환경용 기기 인증서"
+  },
+  {
+   "en": "FIDO-based biometric authentication and integrated authentication platform",
+   "ko": "FIDO 기반 생체인증과 통합인증 플랫폼"
+  },
+  {
+   "en": "HTML5-based e-signature solution for PKI, web and mobile environments",
+   "ko": "웹표준 HTML5 기반 전자서명 솔루션(PKI, 웹, 모바일)"
+  },
+  {
+   "en": "V2X authentication management for autonomous cooperative driving",
+   "ko": "V2X 인증관리 솔루션(자율협력주행용)"
+  },
+  {
+   "en": "Lightweight IoT authentication, including for EV charging infrastructure and KCMVP",
+   "ko": "경량 IoT 인증 솔루션(전기차 충전 인프라, KCMVP 등)"
+  },
+  {
+   "en": "E-contract and e-bidding solution based on simple authentication, including a DocuSign partnership",
+   "ko": "간편인증 기반 전자계약과 전자입찰 솔루션(DocuSign 파트너십 포함)"
+  },
+  {
+   "en": "Non-face-to-face identity verification (KYC) solution",
+   "ko": "비대면 본인확인(KYC) 솔루션"
+  },
+  {
+   "en": "Cloud-based digital signature service",
+   "ko": "클라우드 기반 전자서명 서비스"
+  },
+  {
+   "en": "Electronic signature certification infrastructure (Root CA, CA and RA systems)",
+   "ko": "전자서명 인증 인프라(Root CA, CA, RA 시스템)"
+  }
+ ],
+ "customers": {
+  "en": "The source names these uses without identifying individual customers. Public e-certificates serve public civil complaints and procurement, financial transactions, corporate bidding and contracts, and e-tax invoices. Global certificates are used for websites, software code signing and IoT devices. Solutions are supplied on a contract basis to individual customers, with pricing varying by requirements and build scope, and the source cites EV charging infrastructure as an application.",
+  "ko": "원문은 개별 고객사를 밝히지 않고 이용 분야만 제시한다. 공동인증서는 공공 민원과 조달, 금융거래, 기업 입찰과 계약, 전자세금계산서에 쓰인다. 글로벌 인증서는 웹사이트, 소프트웨어 코드서명, IoT 기기에 쓰인다. 솔루션은 고객별 요구사항과 구축 범위에 따라 개별 계약으로 공급되며, 원문은 적용 사례로 전기차 충전 인프라를 든다."
+ },
+ "competition": {
+  "en": "The source describes the company as a leading domestic e-certification firm with a stable market position, but gives no market share or rank and names no competitors. It describes the global SSL market as competitive and the PKI solution market as facing continued price pressure. DigiCert is named as a global brand the company supplies, not as a competitor.",
+  "ko": "원문은 한국전자인증을 국내 대표 전자인증 전문기업이며 안정적인 시장 지위를 확보했다고 설명하나, 시장점유율이나 순위와 경쟁사는 제시하지 않는다. 원문은 글로벌 SSL 시장과 PKI 기반 인증솔루션 시장을 경쟁이 심화되는 시장으로 설명한다. DigiCert는 회사가 공급하는 글로벌 브랜드로 언급되며 경쟁사로 언급되지 않는다."
+ },
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Founded on 17 March 1999, which the source describes as the first electronic certification authority in Korea.",
+   "ko": "1999년 3월 17일 설립되었으며, 원문은 국내 최초의 전자인증기관으로 소개하고 있다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source states that the average selling price of global SSL certificates is gradually declining due to intensifying competition, and that royalty changes from certificate suppliers and exchange rate movements can affect the cost structure.",
+   "ko": "원문은 경쟁 심화로 글로벌 SSL 인증서의 평균 판매 단가가 점진적으로 하락하는 추세라고 설명한다. 공급사의 로열티 변동과 환율 변화도 원가 구조에 영향을 줄 수 있다고 밝힌다."
+  },
+  {
+   "en": "The source states that price pressure on PKI-based certification solutions continues because of intensifying competition.",
+   "ko": "원문은 경쟁 심화로 PKI 기반 인증솔루션 시장에서 가격 하락 압력이 지속되고 있다고 밝힌다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260326000238",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

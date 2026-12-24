@@ -1,0 +1,148 @@
+{
+ "tagline": {
+  "en": "Korea's only TSMC VCA partner, offering turnkey chip design from spec definition to mass production",
+  "ko": "국내 유일의 TSMC VCA 파트너로 사양 정의부터 양산까지 맡는 디자인하우스"
+ },
+ "overview": {
+  "en": [
+   "Ezaiclan was founded in April 2016 as a system semiconductor design house and listed on KOSDAQ in November 2023. It supports customers across the full chain, from chip specification and IP sourcing through front-end logic design and back-end physical design to TSMC production and back-end packaging and testing, offered as a turnkey solution with service levels 0 to 3 depending on the stage the customer hands over.",
+   "Revenue comes from two streams. Development (NRE) revenue comes from design services and prototype production and is recognized by project progress. Product (mass production) revenue comes from producing chips that have finished development, according to customer orders, and is recognized on delivery under contract terms. In FY2025, development made up 92.0% of revenue, product 7.4% and other 0.6%. The report notes that mass production revenue rose from KRW 1.2bn in 9M25 to KRW 33.9bn in 9M26, and that memory customers accounted for 65.3% of revenue in 9M26.",
+   "The company is the only TSMC VCA partner in Korea, and the report says no other Korean company holds a TSMC VCA or DCA role. Most Korean design houses work within Samsung Foundry's DSP ecosystem. By end market in FY2025, memory accounted for 32.1% of revenue, AI for 26.7% and automotive for 11.3%. Its memory business covers eSSD and CXL controllers for SK hynix and Fadu."
+  ],
+  "ko": [
+   "에이직랜드는 2016년 4월 설립된 시스템반도체 디자인하우스이며, 2023년 11월 코스닥에 상장했다. 칩 사양 협의와 IP 소싱부터 논리설계, 물리설계, TSMC 생산, 후공정 연계까지 전 단계를 턴키 방식으로 지원하며, 고객사가 맡기는 단계에 따라 Level 0에서 3까지 구분한다.",
+   "매출은 설계 용역과 시제품 제작에서 발생하는 개발(NRE) 매출과, 개발이 끝난 반도체를 고객 발주에 따라 생산해 인도하는 제품(양산) 매출로 나뉜다. 개발 매출은 프로젝트 진행률에 따라 인식되고, 제품 매출은 계약조건에 따른 인도 시점에 인식된다. 2025년 매출은 개발 92.0%, 제품 7.4%, 기타 0.6%로 구성되었다. 양산 매출은 2025년 3분기 누적 12억원에서 2026년 3분기 누적 339억원으로 증가했으며, 2026년 3분기 누적 메모리향 매출 비중은 65.3%였다.",
+   "동사는 국내 유일의 TSMC VCA이며, 국내에는 동사 외에 TSMC의 VCA나 DCA 파트너가 없다고 보고서는 설명한다. 국내 주요 디자인하우스 대부분은 삼성 파운드리 DSP로 사업을 전개한다. 2025년 응용시장별 매출 비중은 메모리 32.1%, AI 26.7%, 자동차 11.3%였으며, 메모리 사업은 2024년 파두 eSSD 컨트롤러와 SK하이닉스 CXL 컨트롤러 개발 수주로 확대되었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue by business unit",
+   "ko": "2025년 사업부문별 매출"
+  },
+  "items": [
+   {
+    "en": "Development (NRE) design services and prototypes",
+    "ko": "개발(NRE) 설계 용역 및 시제품",
+    "pct": 92.0
+   },
+   {
+    "en": "Product (mass production)",
+    "ko": "제품(양산)",
+    "pct": 7.4
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 0.6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Turnkey system chip design solution (Spec-in, front-end logic design, back-end physical design, TSMC production and back-end linkage), used by fabless and system companies that outsource design",
+   "ko": "사양 협의, 논리설계, 물리설계, TSMC 생산 및 후공정 연계를 포함하는 턴키 디자인 솔루션으로, 설계를 외부에 맡기는 팹리스 및 시스템 기업이 이용한다"
+  },
+  {
+   "en": "Memory controllers for SSD (eSSD) and CXL, handling address translation, error correction, parallel data processing and NAND lifetime management",
+   "ko": "eSSD 및 CXL용 메모리 컨트롤러로, 데이터 주소 변환, 오류 정정, 병렬 데이터 처리, NAND 수명 관리를 담당한다"
+  },
+  {
+   "en": "AI ASIC design for computation, based on customer specifications",
+   "ko": "고객 요구 사양에 기반한 연산처리용 AI 주문형 반도체 설계"
+  },
+  {
+   "en": "Edge AI chip design platform AxHub, plus high-performance SoC design platform and chiplet technology, used to respond to customer requirements",
+   "ko": "엣지 AI 반도체 설계 플랫폼 AxHub, 고성능 SoC 설계 플랫폼, 칩렛 관련 기술로 고객 요구에 대응한다"
+  },
+  {
+   "en": "Design solutions for automotive, display driver and communication chips",
+   "ko": "차량용, 디스플레이 구동, 통신용 반도체 디자인 솔루션"
+  }
+ ],
+ "customers": {
+  "en": "Named customers include SK hynix (eSSD controller design and a supply contract) and Fadu (eSSD controller development), as well as Dinotitia, Mobilint and Supergate for AI chips, and PRIMEMAS of the US for chiplet SoC development. The report lists seven major disclosed contracts totaling KRW 143.6bn as of December 2026, of which five development contracts total KRW 104.0bn and two mass production supply contracts total KRW 39.6bn. Two of the seven counterparties are undisclosed. The report notes that contract amounts cover the full contract period and differ from unrecognized backlog.",
+  "ko": "공시된 주요 고객사는 SK하이닉스(eSSD 컨트롤러 설계 및 양산 공급), 파두(eSSD 컨트롤러 개발), AI 반도체 분야의 디노티시아, 모빌린트, 수퍼게이트, 그리고 해외 고객인 미국 PRIMEMAS(칩렛 SoC 개발)이다. 2026년 12월 기준 주요 진행 계약은 7건, 총계약금액 143.6억원이며 개발 계약 5건 104.0억원, 양산 공급계약 2건 39.6억원으로 구성된다고 보고서는 설명한다. 계약 상대방 2건은 비공개이다. 계약금액은 계약기간 전체의 총액으로 미인식 수주잔고와 다르다는 점이 주석으로 명시되었다."
+ },
+ "competition": {
+  "en": "The report describes the company as the only TSMC VCA in Korea, with no other Korean TSMC VCA or DCA partner. The VCA program has eight members worldwide, six of which offer design services. Domestic peers named in the report are Gaonchips, ADTechnology, Semifive, Coasia Semi and Alphachips, mostly under Samsung's DSP program. Overseas TSMC-ecosystem peers named are GUC, Alchip and GSME. The report says that in 9M26 the company's mass production revenue growth was the highest among the domestic peers it compared. In 9M26, development and service revenue of KRW 128.1bn was 79.1% of the company's total, against 59.3% at Semifive and 89.0% at ADTechnology. TSMC held 74.0% of global foundry revenue share in 3Q26.",
+  "ko": "보고서는 동사를 국내 유일의 TSMC VCA로 설명하며, 국내에 다른 TSMC VCA나 DCA 파트너가 없다고 밝혔다. TSMC VCA는 전 세계 8개사이며 이 중 6곳이 디자인 서비스를 제공한다. 보고서가 명시한 국내 경쟁사는 가온칩스, 에이디테크놀로지, 세미파이브, 코아시아세미, 알파칩스이며 대부분 삼성 파운드리 DSP이다. 해외 TSMC 생태계 기업으로는 GUC, Alchip, GSME가 언급되었다. 보고서는 2026년 3분기 누적 양산 매출 성장률이 비교기업 중 가장 높았다고 설명한다. 같은 기간 동사의 개발, 용역 매출은 1,281억원으로 전체의 79.1%였으며, 세미파이브 59.3%, 에이디테크놀로지 89.0%와 비교되었다. TSMC의 2026년 3분기 글로벌 파운드리 시장점유율은 74.0%이다."
+ },
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "Founded in April 2016 as a system semiconductor design solution company",
+   "ko": "2016년 4월 시스템반도체 디자인 솔루션 기업으로 설립"
+  },
+  {
+   "year": "2019",
+   "en": "Signed a VCA agreement with TSMC in June 2019",
+   "ko": "2019년 6월 TSMC와 VCA 계약 체결"
+  },
+  {
+   "year": "2023",
+   "en": "Listed on the KOSDAQ market in November 2023",
+   "ko": "2023년 11월 코스닥 시장 상장"
+  },
+  {
+   "year": "2024",
+   "en": "Established a Taiwan R&D center in August 2024 and won an eSSD controller development project from Fadu and a CXL controller project from SK hynix",
+   "ko": "2024년 8월 대만 R&D센터 설립, 파두 eSSD 컨트롤러 및 SK하이닉스 CXL 컨트롤러 개발 계약 수주"
+  },
+  {
+   "year": "2025",
+   "en": "Set up N3 and below and CoWoS process capabilities and developed AxHub, according to the report",
+   "ko": "N3 이하 및 CoWoS 공정 셋업과 AxHub 개발(보고서 기준)"
+  },
+  {
+   "year": "2026",
+   "en": "Signed a storage controller mass production contract worth KRW 25.7bn in January 2026 and a memory controller mass production contract worth KRW 13.9bn in November 2026",
+   "ko": "2026년 1월 스토리지 컨트롤러 양산 계약 257억원, 2026년 11월 메모리 컨트롤러 양산 계약 139억원 체결"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2027 consolidated revenue of KRW 255.3bn (YoY +29.5%) and operating profit of KRW 14.0bn (YoY +136.1%, OPM 5.5%).",
+   "ko": "보고서는 2027년 연결 매출액 2,553억원(YoY +29.5%), 영업이익 140억원(YoY +136.1%, OPM 5.5%)을 전망한다."
+  },
+  {
+   "en": "The report expects mass production revenue to reach KRW 120.1bn in 2027 (YoY +126.6%), raising its share of total revenue from 26.9% in 2026 to 47.0% in 2027.",
+   "ko": "보고서는 2027년 양산 매출액이 1,201억원(YoY +126.6%)으로 증가해 전사 매출 내 비중이 2026년 26.9%에서 2027년 47.0%로 확대될 것으로 본다."
+  },
+  {
+   "en": "The report states a 2027F P/E of 20.3x, similar to the 21.4x average of domestic and overseas peers, and says that continued growth in mass production revenue, better earnings and overseas customer wins could drive a revaluation.",
+   "ko": "보고서는 2027F P/E 20.3배가 국내외 비교기업 평균 21.4배와 비슷하다고 밝혔으며, 양산 매출 확대, 이익 창출 능력 개선, 해외 고객 확보가 밸류에이션 재평가 요인이 될 것으로 전망한다."
+  },
+  {
+   "en": "Consolidated overseas revenue share rose from 7.1% in FY2025 to 21.1% in 9M26, and the report expects the company to pursue North American fabless and startup customers using its design references and AxHub.",
+   "ko": "연결 해외 매출 비중은 2025년 7.1%에서 2026년 3분기 누적 21.1%로 상승했으며, 보고서는 축적한 설계 레퍼런스와 AxHub를 활용해 북미 중소형 팹리스 및 스타트업 고객 확보를 추진할 것으로 전망한다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report notes possible tighter US export controls on advanced semiconductors and possible delays in data center construction, although it expects global CSP AI infrastructure investment to keep expanding.",
+   "ko": "보고서는 미국의 첨단 반도체 수출 규제 강화와 데이터센터 구축 일정 지연 가능성을 언급했으며, 글로벌 CSP의 AI 인프라 투자는 확대될 것으로 전망했다."
+  },
+  {
+   "en": "The report says Chinese CSPs are reducing order volumes due to GPU supply constraints and inventory burdens.",
+   "ko": "보고서는 중국 CSP가 GPU 공급 제약과 재고 부담으로 주문량을 줄이고 있다고 설명했다."
+  },
+  {
+   "en": "The report notes the possibility of NAND price declines in 2027 as NAND bit supply is expected to grow 25 to 30%.",
+   "ko": "보고서는 2027년 NAND 비트 공급이 25~30% 증가할 것으로 전망되어 NAND 가격 하락 가능성을 제시했다."
+  }
+ ],
+ "governance": {
+  "en": "The report lists Lee Jong-min, the founder and CEO, as largest shareholder with 2,573,631 shares (23.56%). Largest shareholder and related-party ownership was 30.49% at end-September 2026, down from 40.32% at the base point, mainly after a related party was removed following a director's resignation in April 2026 and a stake reduction by director Lee Seok-ju. The cover table shows 28.02% for Lee Jong-min and two others. Shares outstanding were 10,925,658 at end-September 2026, and the company held no treasury shares. The report shows a dividend yield of 0.0% for FY2023 through FY2027F.",
+  "ko": "보고서는 창업자이자 대표이사인 이종민이 2,573,631주(23.56%)를 보유한 최대주주라고 밝혔다. 최대주주 및 특수관계인 지분율은 2026년 9월 말 30.49%로, 기초 40.32%에서 하락했다. 2026년 4월 장성식 사내이사 사임에 따른 특수관계인 제외와 이석주 등기이사의 지분 축소가 주요 원인이다. 표지의 주요주주 항목에는 이종민 외 2인 28.02%로 표시되어 있다. 2026년 9월 말 발행주식수는 10,925,658주이며 자기주식은 보유하지 않았다. 배당수익률은 2023년부터 2027년 예상치까지 0.0%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "98903",
+  "date": "2026-12-24",
+  "title": "메모리향 양산 확대, 본격적인 실적 성장",
+  "page": "https://m.stock.naver.com/research/company/98903"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

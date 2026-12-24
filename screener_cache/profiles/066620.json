@@ -1,0 +1,79 @@
+{
+ "tagline": {
+  "en": "Korean interior design and construction contractor for commercial and special facilities",
+  "ko": "오피스, 호텔, 리조트 등 상업 및 특수시설의 인테리어 디자인과 도급 시공을 수행하는 업체이다"
+ },
+ "overview": {
+  "en": [
+   "KUKBO DESIGN is an interior design and building contractor. The report divides the interior market into residential, commercial, office, hotel, leisure and national infrastructure, special facilities such as hospitals and silver towns, and remodeling. It expects demand to grow in several of these areas, and it presents remodeling as an alternative to the limits of new construction growth.",
+   "The company earns revenue mainly through construction contracts. On a separate basis, domestic building construction contracts made up 99.5% of 38th term revenue of KRW 377.4bn, and overseas building construction contracts made up 0.5%. Revenue was KRW 342.6bn in the 37th term and KRW 373.1bn in the 36th term.",
+   "The report includes a list of ongoing projects with contract dates, completion deadlines and progress rates. The projects are described as hotel, resort, office and casino projects. Client names are withheld as trade secrets. The report does not state the company's market share or name its competitors."
+  ],
+  "ko": [
+   "국보디자인은 인테리어 디자인과 건축 도급공사를 수행하는 업체이다. 사업보고서는 인테리어 시장을 주거공간, 상업, 업무시설, 호텔, 레저 및 국가기간산업, 병원과 실버타운 등 기타 특수시설, 리모델링으로 구분하고 있다. 보고서는 이 중 여러 시장의 수요가 늘어날 것으로 전망하며, 신축 건설 시장의 성장 한계를 보완할 대안으로 리모델링을 제시하고 있다.",
+   "회사는 주로 도급공사 계약을 통해 매출을 올린다. 별도 기준으로 제38기 매출 377,431백만원 가운데 국내 도급공사 건축이 99.5%, 해외 도급공사 건축이 0.5%를 차지했다. 매출은 제37기 342,618백만원, 제36기 373,078백만원이었다.",
+   "보고서에는 계약일, 공사기한, 진행률이 포함된 진행 중인 현장 목록이 실려 있다. 현장은 숙박시설, 리조트, 오피스, 카지노로 기재되어 있다. 발주처와 공사명은 영업기밀이라는 이유로 공시되지 않았다. 보고서는 회사의 시장점유율과 경쟁사를 언급하지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "38th term revenue, separate basis",
+   "ko": "제38기 매출 (별도기준)"
+  },
+  "items": [
+   {
+    "en": "Domestic building construction contracts",
+    "ko": "국내 도급공사 건축",
+    "pct": 99.5
+   },
+   {
+    "en": "Overseas building construction contracts",
+    "ko": "해외 도급공사 건축",
+    "pct": 0.5
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Domestic building interior and construction contracts, the main source of revenue",
+   "ko": "국내 건축 도급공사로, 매출의 대부분을 차지하는 주요 사업이다"
+  },
+  {
+   "en": "Overseas building construction contracts, a small share of revenue in the 38th term",
+   "ko": "해외 건축 도급공사로, 제38기 매출에서 차지하는 비중이 작다"
+  },
+  {
+   "en": "Office interior projects covering offices, bank halls and building lobbies, as described in the report's market section",
+   "ko": "사무실, 금융기관 객장, 빌딩 로비 등 업무시설 인테리어 사업으로, 보고서의 시장 설명에 포함되어 있다"
+  },
+  {
+   "en": "Hotel, resort and casino projects listed in the order table",
+   "ko": "수주 현황표에 숙박시설, 리조트, 카지노로 기재된 호텔 및 리조트 사업이다"
+  }
+ ],
+ "customers": {
+  "en": "Client names and project names are not disclosed. The report says that disclosing them could cause significant harm to the business, so only brief descriptions are given.",
+  "ko": "발주처와 공사명은 공시되지 않았다. 보고서는 이를 공시할 경우 영업에 현저한 손실이 발생할 수 있다고 판단하여 간략히 기재했다고 밝혔다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "For resort project J, the receivable of KRW 1,075mn is fully matched by a loss allowance of the same amount, with a contract completion deadline of 30 June 2021 and progress of 99.6%.",
+   "ko": "리조트 J 현장은 공사미수금 1,075,000천원이 같은 금액의 손실충당금으로 전액 대응되어 있으며, 공사기한은 2021-06-30, 진행률은 99.6%로 기재되었다."
+  },
+  {
+   "en": "For office project G, the report shows a receivable of KRW 832mn and a loss allowance of KRW 1.3mn, with progress at 63.3% and a deadline of 31 March 2026.",
+   "ko": "오피스 G 현장은 공사미수금 832,159천원과 손실충당금 1,279천원이 기재되어 있으며, 진행률은 63.3%, 공사기한은 2026-03-31이다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260814002240",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

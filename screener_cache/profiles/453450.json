@@ -1,0 +1,157 @@
+{
+ "tagline": {
+  "en": "Korean demand response operator with EV charging modems, ESS and solar EPC services",
+  "ko": "전력 수요관리, 전기차 충전 모뎀, ESS 및 태양광 사업을 영위하는 기업"
+ },
+ "overview": {
+  "en": [
+   "Gridwiz runs demand response (DR) services, makes EV charging modems and chargers, and builds and operates ESS and solar power facilities. Its main business is DR, in which it gathers electricity saved by power users and sells it to the power market through KPX, the Korea Power Exchange. Its in-house platform PINE is linked to KPX in real time and executes reduction and increase instructions automatically.",
+   "Most revenue comes from DR. In 1H26, consolidated revenue was KRW 41.5bn, of which DR resource trading sales were KRW 35.3bn (85.2%), product sales KRW 3.4bn (8.2%), solar construction sales KRW 0.9bn (2.1%) and renewable energy sales KRW 1.0bn (2.4%). Domestic sales were 97.1% of revenue. The company posted an operating loss of KRW 3.8bn in the same period.",
+   "The report puts Gridwiz's position in domestic DR on its 69% share of market registered capacity in the 2025 holiday DR program. In 2020, the company acquired IDR Service, which the report describes as the top firm by registered capacity and settlement amount that year. Overseas activity is newer, including an Australian subsidiary set up in December 2025 and a May 2026 MOU with LKAD on a 100MWh BESS project."
+  ],
+  "ko": [
+   "그리드위즈는 전력 수요관리(DR) 서비스, 전기차 충전 모뎀 및 충전기 제조, 판매, 에너지저장장치(ESS)와 태양광 발전설비의 구축, 운영 사업을 하고 있다. 주력인 DR 사업은 전기 사용자가 절감한 전력을 모아 한국전력거래소(KPX)를 통해 전력시장에 판매하는 방식이다. 자체 개발 수요관리시스템 PINE은 KPX와 실시간으로 연동되어 감축과 증대 지시를 자동으로 수행한다.",
+   "매출의 대부분은 DR 사업에서 나온다. 2026년 반기 연결 매출은 415억원이며, 이 중 수요자원거래매출이 353억원(85.2%), 제품매출이 34억원(8.2%), 공사매출이 9억원(2.1%), 신재생에너지매출이 10억원(2.4%)이다. 국내 매출 비중은 97.1%이며, 같은 기간 영업손실은 38억원이다.",
+   "보고서는 국내 DR 시장에서 그리드위즈의 위치를 2025년 휴일DR에서 시장 등록 용량의 69% 점유율을 기록한 점으로 설명한다. 2020년에는 등록 용량과 정산금 기준 1위 업체였던 아이디알서비스를 인수했다. 해외 사업은 2025년 12월 설립한 호주법인과 2026년 5월 호주 LKAD와 체결한 BESS 100MWh 공동개발 MOU를 중심으로 최근 시작된 단계이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 consolidated revenue",
+   "ko": "2026년 반기 연결 매출"
+  },
+  "items": [
+   {
+    "en": "DR resource trading sales (수요자원거래매출)",
+    "ko": "수요자원거래매출",
+    "pct": 85.2
+   },
+   {
+    "en": "Product sales (modems, chargers, test equipment)",
+    "ko": "제품매출",
+    "pct": 8.2
+   },
+   {
+    "en": "Renewable energy sales (solar power generation)",
+    "ko": "신재생에너지매출",
+    "pct": 2.4
+   },
+   {
+    "en": "Construction sales (solar EPC)",
+    "ko": "공사매출",
+    "pct": 2.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "PINE: in-house DR energy management platform linked to KPX in real time, used for automated reduction and increase instructions",
+   "ko": "PINE: KPX와 실시간 연동되어 감축과 증대 지시를 자동 수행하는 자체 개발 수요관리시스템"
+  },
+  {
+   "en": "PLC modems (SECC/EVCC): ISO 15118 compliant communication modules for DC and AC EV chargers, using power lines as the communication medium",
+   "ko": "PLC 모뎀(SECC/EVCC): 전력선을 통신 매체로 쓰는 ISO 15118 준수 통신 모듈로, 급속 및 완속 충전기에 적용된다"
+  },
+  {
+   "en": "Skyblue: EV charging service that uses vehicles for demand management, launched in December 2020, together with chargers including bidirectional DC chargers",
+   "ko": "스카이블루: 전기차를 활용한 수요관리 충전서비스로 2020년 12월 출시되었으며, 양방향 DC 충전기 등을 포함한다"
+  },
+  {
+   "en": "VPP integrated solution and DER Gateway: platforms that integrate distributed energy resources such as DR, ESS, EVs and renewables, announced in February 2025 and launched in June 2025",
+   "ko": "VPP 통합 솔루션 및 DER Gateway: DR, ESS, 전기차, 재생에너지 등 분산자원을 통합 운영하는 플랫폼으로 2025년 2월 공개와 6월 출시가 있었다"
+  },
+  {
+   "en": "ESS and EMS offerings (PMS, PCS, ESS-EMS, LIME): energy storage management, power conversion and platform products, with PCS launched in October 2024",
+   "ko": "ESS 및 EMS 제품(PMS, PCS, ESS-EMS, LIME): 에너지저장장치 관리, 전력변환 및 플랫폼 제품이며, PCS는 2024년 10월에 출시되었다"
+  },
+  {
+   "en": "Solar EPC and O&M: design, procurement and construction of PV plants, plus operation of about 10MW of domestic solar generation through subsidiaries",
+   "ko": "태양광 EPC 및 O&M: 태양광 발전설비의 설계, 조달, 시공과 종속회사를 통한 국내 약 10MW 발전소 운영"
+  }
+ ],
+ "customers": {
+  "en": "The main customer is KPX (Korea Power Exchange), which accounted for 86.7% of 2026 half-year revenue according to the report. The report also lists commercial electricity users and EV charging operators in its customer column. Overseas sales were 2.9% of 1H26 revenue (KRW 1.2bn).",
+  "ko": "주요 매출처는 한국전력거래소(KPX)로, 보고서에 따르면 2026년 반기 매출 비중은 86.7%이다. 보고서는 고객 항목에 상업용 전기 사용자와 충전사업자도 함께 적시했다. 2026년 반기 해외 매출은 12억원으로 전체의 2.9%이다."
+ },
+ "competition": {
+  "en": "The report gives a 69% share of market registered capacity in the 2025 holiday DR program. In 2020, IDR Service ranked first by registered capacity and settlement amount and was later acquired by Gridwiz. The report does not name other current competitors in DR. Its valuation peer is KT (030200), used only for valuation comparison.",
+  "ko": "보고서는 2025년 휴일DR에서 시장 등록 용량의 69% 점유율을 기록했다고 밝혔다. 2020년 등록 용량과 정산금 기준 1위였던 아이디알서비스는 이후 그리드위즈에 인수되었다. 보고서는 현재 DR 분야의 다른 경쟁사를 명시하지 않았다. 밸류에이션 피어그룹인 케이티(030200)는 가치 비교용으로만 언급되었다."
+ },
+ "milestones": [
+  {
+   "year": "2013",
+   "en": "Founded on March 5, 2013. The CEO has led the company since March 2013.",
+   "ko": "2013년 3월 5일 설립되었으며, 대표이사는 2013년 3월부터 재임 중이다."
+  },
+  {
+   "year": "2016",
+   "en": "Changed corporate name to add an English name, and set up GridWiz Energy and CROCUS ENERGY (US) as subsidiaries.",
+   "ko": "영문 명칭을 병기하는 방식으로 법인명을 변경했고, 그리드위즈에너지와 미국 CROCUS ENERGY를 자회사로 설립했다."
+  },
+  {
+   "year": "2020",
+   "en": "Obtained OCPP certification for bidirectional DC chargers, launched the Skyblue EV charging service, and acquired DR firm IDR Service.",
+   "ko": "양방향 DC충전기 OCPP 인증을 취득했고, 전기차 충전서비스 스카이블루를 출시했으며, 수요관리사업자 아이디알서비스를 인수했다."
+  },
+  {
+   "year": "2024",
+   "en": "Listed on KOSDAQ on June 14, 2024. Launched the PCS for ESS-linked power conversion in October.",
+   "ko": "2024년 6월 14일 코스닥시장에 상장했고, 10월에는 다기능 ESS 연계 전력변환장치(PCS)를 출시했다."
+  },
+  {
+   "year": "2025",
+   "en": "Announced the VPP integrated solution in February and launched the DER Gateway in June. Set up an Australian subsidiary in December.",
+   "ko": "2월 가상발전소(VPP) 통합 솔루션을 공개했고, 6월 DER Gateway를 출시했으며, 12월 호주법인 Gridwiz Australia Pty Ltd를 설립했다."
+  },
+  {
+   "year": "2026",
+   "en": "Signed an MOU with LKAD of Australia in May on joint development of a 100MWh BESS project. Moved the head office on March 31.",
+   "ko": "5월 호주 LKAD와 BESS 100MWh 공동개발 추진을 위한 MOU를 체결했고, 3월 31일 본점을 이전했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says Gridwiz recorded an average delivery rate of 105% in the 2026 winter DR reliability test, above the market average of 94%.",
+   "ko": "보고서는 그리드위즈가 2026년 동계 DR 감축신뢰성 시험에서 평균 이행률 105%를 기록해 시장 평균 94%를 상회했다고 밝혔다."
+  },
+  {
+   "en": "The report cites a 69% share of market registered capacity in the 2025 holiday DR program.",
+   "ko": "보고서는 2025년 휴일DR에서 시장 등록 용량의 69% 점유율을 기록했다고 밝혔다."
+  },
+  {
+   "en": "The report notes that the 11th Basic Plan sets a 2038 demand management target of 16.3GW, more than 3.6 times the current DR market of about 4.5GW.",
+   "ko": "보고서는 제11차 전력수급기본계획의 2038년 수요 관리 목표량 16.3GW가 현재 약 4.5GW인 DR 시장 규모의 3.6배가 넘는다고 밝혔다."
+  },
+  {
+   "en": "The report expects growth from the Australian subsidiary and BESS MOU, and from expanded PLC modem supply focused on India and China.",
+   "ko": "보고서는 호주법인과 BESS MOU, 인도 및 중국 시장을 중심으로 한 PLC 모뎀 공급 확대가 성장 동력이 될 것으로 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue concentration: domestic sales were 97.1% of 1H26 consolidated revenue, and KPX accounted for 86.7% of revenue, according to the report.",
+   "ko": "매출 편중: 보고서에 따르면 2026년 반기 연결 매출의 국내 비중은 97.1%이며, KPX 매출 비중은 86.7%이다."
+  },
+  {
+   "en": "Policy dependence: the report says DR market size is set by government plans and market operating rules. It notes DR settlement grew at an average 8.7% per year through 2024 and that the market has entered a stable or stagnant phase, and rule changes could affect results.",
+   "ko": "정책 의존성: 보고서는 DR 시장 규모가 정부 계획과 전력시장 운영규칙에 따라 정해진다고 밝혔다. 2024년까지 정산금은 연평균 8.7% 증가했으며 시장이 안정 혹은 정체기에 들어섰다고 보았고, 제도 변화가 실적 변동 요인이 될 수 있다고 보았다."
+  },
+  {
+   "en": "Earnings: 1H26 consolidated revenue fell 14.1% year on year to KRW 41.5bn, and the operating loss widened to KRW 3.8bn from KRW 1.9bn in 1H25.",
+   "ko": "실적 악화: 2026년 반기 연결 매출은 전년 동기 대비 14.1% 감소한 415억원이며, 영업손실은 전년 동기 19억원에서 38억원으로 확대되었다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder Kim Gu-hwan held 1,726,500 shares (21.74%) as of June 30, 2026, and has been CEO since March 2013. The largest shareholder has not changed since incorporation. The second largest shareholder is SK Gas with 20.83%. Related parties, including Kim Gu-hwan, hold 28.88% in total. The company holds no treasury shares. The company paid no dividend, with DPS of 0 in each year from 2021 to 2025.",
+  "ko": "최대주주 김구환은 2026년 6월 30일 기준 1,726,500주(21.74%)를 보유하고 있으며, 2013년 3월부터 대표이사를 맡고 있다. 최대주주는 설립 이후 변동되지 않았다. 2대 주주는 에스케이가스 주식회사로 20.83%를 보유하고 있다. 김구환을 포함한 특수관계인 전체 지분율은 28.88%이다. 자기주식은 보유하고 있지 않다. 2021년부터 2025년까지 연도별 주당배당금(DPS)은 모두 0원이었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96066",
+  "date": "2026-09-10",
+  "title": "[AI] 전력 수요관리와 전기차 충전 모뎀 기업",
+  "page": "https://m.stock.naver.com/research/company/96066"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

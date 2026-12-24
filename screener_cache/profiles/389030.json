@@ -1,0 +1,130 @@
+{
+ "tagline": {
+  "en": "Single-cell, spatial omics and AI drug discovery platforms built on patient data",
+  "ko": "환자 유래 데이터 기반 싱글셀, 공간오믹스 분석과 AI 신약개발 플랫폼을 운영하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Genius was spun off in 2018 from the Samsung Genome Institute at Samsung Seoul Hospital and is listed on KOSDAQ, with Park Woong-yang as CEO. It started with NGS-based genetic diagnosis and analysis services, including the CancerSCAN cancer test, and is now moving toward a data and AI platform business for drug developers. Most of its revenue still comes from genetic diagnosis and analysis services.",
+   "The company sells services and software mainly to global pharmaceutical companies, biotech firms, university hospitals and research institutes. The report says single-cell and spatial omics analysis generates revenue project by project, with repeat demand across the drug development process. IntelliMed began recognising revenue from commercial contracts in 2025. Its wholly owned Japanese subsidiary GxD Inc. serves as the base for Japanese pharma and hospital business. For the first three quarters of 2025, domestic sales were 59.0% and export sales 41.0% of revenue. The report also includes a 2025 Q3 cumulative revenue split by business unit, but the source text does not clearly link each percentage to its category, so those figures are not given here.",
+   "The company has posted operating losses in each year from 2022 to 2024. The report forecasts 2025 revenue of KRW 9.4bn (up 45.1%) and 2026 revenue of KRW 13.7bn (up 46.2%), with operating losses of KRW 12.4bn in 2025F and KRW 12.8bn in 2026F. The report also cites GVR estimates that the global single-cell analysis market was about USD 4.9bn in 2024 and could reach about USD 13.7bn by 2030, a compound annual growth rate of about 18.7%."
+  ],
+  "ko": [
+   "지니너스는 2018년 삼성서울병원 삼성유전체연구소에서 스핀오프되어 설립된 코스닥 상장 바이오 기업이다. 대표이사는 박웅양이다. CancerSCAN 등 NGS 기반 유전체 진단 및 분석 용역으로 출발했으며, 현재는 데이터와 AI 기반 신약개발 플랫폼 기업으로 사업을 전환하는 중이다. 매출액은 대부분 유전체 진단 및 분석 용역에서 발생했다.",
+   "고객은 글로벌 제약사, 바이오테크, 국내외 대학병원과 연구기관이다. 싱글셀 및 공간오믹스 분석은 프로젝트 단위로 매출이 발생하며, 신약개발 단계 전반에서 반복 수요가 나타난다고 보고서는 설명한다. IntelliMed는 2025년부터 상용 계약을 통해 매출 인식이 시작되었다. 일본 자회사 GxD Inc.는 지분 100%를 보유한 완전 자회사로, 일본 제약사와 병원 사업의 거점 역할을 한다. 2025년 3분기 누적 기준 내수 매출 비중은 59.0%, 수출 매출 비중은 41.0%였다. 사업부별 매출 비중 차트도 포함되어 있으나 원문에서 각 비중과 항목의 연결이 명확하지 않아 이 글에서는 수치를 제시하지 않았다.",
+   "지니너스는 2022년부터 2024년까지 매년 영업적자를 기록했다. 보고서는 2025년 매출액을 94억원(+45.1%), 2026년 매출액을 137억원(+46.2%)으로 추정했으며, 영업이익은 2025년 -124억원, 2026년 -128억원으로 예상했다. 보고서는 또한 GVR 자료를 인용해 글로벌 싱글셀 분석 시장이 2024년 약 49억 달러에서 2030년 약 137억 달러로 연평균 약 18.7% 성장할 것으로 전망했다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "CancerSCAN: NGS-based cancer diagnosis solution, first launched in 2014",
+   "ko": "CancerSCAN: 2014년 출시된 NGS 기반 암 진단 솔루션이다"
+  },
+  {
+   "en": "HealthSCAN: genetic test that predicts disease risk",
+   "ko": "HealthSCAN: 질병 위험도를 예측하는 유전자 검사 서비스이다"
+  },
+  {
+   "en": "LiquidSCAN: liquid biopsy that detects cancer-related gene mutations from blood",
+   "ko": "LiquidSCAN: 혈액으로 암 관련 유전자 변이를 진단하는 액체생검이다"
+  },
+  {
+   "en": "Celinus: single-cell transcriptome analysis platform",
+   "ko": "Celinus: 싱글셀 전사체 분석 플랫폼이다"
+  },
+  {
+   "en": "SpaceInsight: cloud-based spatial omics analysis platform for mapping cells and their interactions in tumour tissue, used for target validation and resistance mechanism studies",
+   "ko": "SpaceInsight: 종양 조직 내 세포 위치와 상호작용을 분석하는 클라우드 기반 공간오믹스 플랫폼으로, 타깃 검증과 내성 기전 분석에 활용된다"
+  },
+  {
+   "en": "IntelliMed: AI platform that integrates multimodal data to support drug target discovery, patient selection and trial design",
+   "ko": "IntelliMed: 멀티모달 데이터를 AI로 통합 분석해 신약 타깃 발굴, 환자군 세분화와 임상시험 설계를 지원하는 플랫폼이다"
+  },
+  {
+   "en": "MedInsight: AI digital pathology platform combining genetic test results, clinical information and treatment response data for clinicians and pharma",
+   "ko": "MedInsight: 유전체 검사 결과, 임상 정보와 치료 반응 데이터를 통합한 AI 디지털 병리 플랫폼으로, 의료진과 제약사가 함께 활용한다"
+  }
+ ],
+ "customers": {
+  "en": "For the AI platform business, the report names global pharmaceutical companies, biotech firms and clinical trial institutions. For single-cell and spatial omics services, customers are domestic and overseas university hospitals, research institutes, biotech firms and global pharma companies, especially institutions without their own single-cell or spatial omics infrastructure. In Japan, the company has five hospital customers, including the National Cancer Center, and is in talks with three to four major Japanese pharma companies. A three-year joint research contract with Keio University on a cancer treatment response AI model runs to August 2028. A spatial omics analysis contract was also signed with Siriraj Hospital, a national university hospital in Thailand.",
+  "ko": "AI 플랫폼 사업의 고객은 글로벌 제약사, 바이오테크 기업과 임상시험 수행 기관이다. 싱글셀 및 공간오믹스 분석 서비스의 고객은 국내외 대학병원, 연구기관, 바이오테크 기업과 글로벌 제약사이며, 자체 분석 인프라를 갖추기 어려운 기관이 주요 수요처이다. 일본에서는 국립암센터를 포함한 5개 병원을 고객으로 확보했으며, 일본 주요 제약사 3~4곳과 계약을 논의 중이다. 게이오대학과는 암 치료 반응 예측 AI 모델에 관한 3년 공동연구 계약을 체결해 2028년 8월까지 진행한다. 태국의 국립 대학병원인 시리라즈 병원과도 공간오믹스 분석 계약을 체결했다."
+ },
+ "competition": {
+  "en": "The source gives no market share or industry rank for the company. It names upstream instrument and reagent suppliers 10x Genomics, Illumina, Thermo Fisher Scientific, Becton Dickinson and Merck KGaA, and downstream spatial and AI players NanoString Technologies, Vizgen, Akoya Biosciences, Owkin and Tempus. The report says Genius is one of the domestic companies building a position in the downstream data analysis segment.",
+  "ko": "원문에는 회사의 시장점유율이나 업계 순위가 제시되어 있지 않다. 상류의 장비 및 시약 기업으로 10x Genomics, Illumina, Thermo Fisher Scientific, Becton Dickinson, Merck KGaA가 언급되었고, 공간오믹스와 AI 플랫폼 분야의 중하류 기업으로 NanoString Technologies, Vizgen, Akoya Biosciences, Owkin, Tempus가 언급되었다. 보고서는 지니너스가 국내에서 중하류 영역에 입지를 구축하고 있는 기업으로 소개했다."
+ },
+ "milestones": [
+  {
+   "year": "2014",
+   "en": "CancerSCAN launched in August 2014",
+   "ko": "2014년 8월 CancerSCAN 출시 및 서비스가 개시되었다"
+  },
+  {
+   "year": "2018",
+   "en": "Spun off from the Samsung Genome Institute and incorporated in April 2018 with Park Woong-yang as CEO",
+   "ko": "삼성유전체연구소에서 스핀오프되어 2018년 4월 법인이 설립되었으며 박웅양이 대표이사를 맡았다"
+  },
+  {
+   "year": "2021",
+   "en": "Listed on KOSDAQ through the technology special listing route in November 2021",
+   "ko": "2021년 11월 코스닥 기술특례상장에 성공했다"
+  },
+  {
+   "year": "2023",
+   "en": "Japanese subsidiary GxD was established in July 2023",
+   "ko": "2023년 7월 일본 자회사 GxD가 설립되었다"
+  },
+  {
+   "year": "2024",
+   "en": "GxD signed a three-year supply contract for the SCRUM-Japan MONSTAR-Screen-3 project in September 2024, valued at about KRW 10.0bn",
+   "ko": "2024년 9월 GxD가 SCRUM-Japan MONSTAR-Screen-3 프로젝트와 약 100억원 규모의 3년 공급 계약을 체결했다"
+  },
+  {
+   "year": "2025",
+   "en": "SpaceInsight launched in January 2025",
+   "ko": "2025년 1월 SpaceInsight가 출시되었다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 to be the year the business shift shows up in full-year results, with revenue forecast at KRW 13.7bn (up 46.2%).",
+   "ko": "보고서는 2026년을 사업 전환 효과가 연간 실적에 나타나는 해로 보고, 매출액을 137억원(+46.2%)으로 추정했다."
+  },
+  {
+   "en": "The report expects GxD in Japan to raise the overseas revenue share and to serve as a base for winning contracts with global pharma companies.",
+   "ko": "보고서는 일본 자회사 GxD를 통한 해외 매출 확대가 해외 비중을 끌어올리고 글로벌 제약사 수주의 발판이 될 것으로 기대했다."
+  },
+  {
+   "en": "The report highlights the SCRUM-Japan MONSTAR-Screen-3 contract, which it says gives a network of about 60 hospitals and about 20 global pharma companies.",
+   "ko": "보고서는 SCRUM-Japan MONSTAR-Screen-3 계약으로 병원 60여개, 글로벌 제약사 20여개 규모의 네트워크를 확보했다고 강조했다."
+  },
+  {
+   "en": "The report says the company is in talks with three to four major Japanese pharma companies and has a joint research contract with Keio University.",
+   "ko": "보고서는 일본 주요 제약사 3~4곳과 계약을 논의 중이며 게이오대학과 공동연구 계약을 체결했다고 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report forecasts operating losses of KRW 12.8bn in 2026F and a net loss attributable to controlling shareholders widening from KRW 13.2bn in 2025F to KRW 14.1bn in 2026F.",
+   "ko": "보고서는 2026년 영업이익 -128억원, 지배주주순이익 -141억원으로 적자가 이어질 것으로 추정했다."
+  },
+  {
+   "en": "GxD recorded revenue of KRW 2.89bn and a net loss of KRW 2.81bn for the first three quarters of 2025, and the company describes Japan as the starting point for initial revenue.",
+   "ko": "GxD는 2025년 3분기 누적 기준 매출액 28.9억원, 당기순손실 28.1억원을 기록했으며, 회사는 일본을 초기 매출 확보 지역으로 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "As of 30 September 2025, Park Woong-yang, CEO, was the largest shareholder with 10,439,450 common shares (31.3%). Related party Im Hye-yeong held 300 shares, bringing the total to 31.3%. The company has no treasury shares or employee stock ownership association shares. KB-Solidus Global Healthcare Fund held 2,620,280 shares (7.9%) as of 30 September 2025, but after open-market sales for disposal, its holding stood at 505,071 shares (1.5%) according to a disclosure dated 10 December 2025.",
+  "ko": "2025년 9월 30일 기준 최대주주는 박웅양 대표이사로 보통주 10,439,450주(지분율 31.3%)를 보유했다. 특수관계인 임혜영은 300주를 보유해 합계 지분율은 31.3%이다. 자사주와 우리사주조합 지분은 없다. KB-솔리더스 글로벌 헬스케어 펀드는 2025년 9월 30일 기준 2,620,280주(지분율 7.9%)를 보유했으나, 이후 단순 처분 목적의 장내매도가 이루어져 2025년 12월 10일 공시 기준 505,071주(지분율 1.5%)로 변동되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "89163",
+  "date": "2026-01-15",
+  "title": "Genius Platform, Geninus Way: 데이터가 신약이 되는 시대",
+  "page": "https://m.stock.naver.com/research/company/89163"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,147 @@
+{
+ "tagline": {
+  "en": "Road toll, rail signaling and fare collection systems integrator with US AFC projects",
+  "ko": "도로 요금징수, 철도 신호, 자동요금징수 시스템을 공급하는 교통 SI 업체"
+ },
+ "overview": {
+  "en": [
+   "The company is a transport systems integrator spun off from the transport solutions unit of Samsung SDS in 2013. It runs two divisions. The road division supplies toll collection systems (TCS, ETCS and Smart Tolling) and intelligent transport systems (ITS). The rail division supplies train control, rail communication and automatic fare collection (AFC) systems. Its main revenue source is system integration projects ordered by public agencies and transit operators. The company listed on KOSDAQ in December 2017.",
+   "Rail has become the larger part of the business. Rail accounted for 78.8 percent of FY2025 consolidated revenue, up from 28.8 percent in 2020, and the growth came mainly from North American AFC projects. The company completed a Washington D.C. AFC project in 2019 and signed a contract in 2023 to build 55 stations and about 750 gates for San Francisco BART. Road revenue peaked at KRW 82.6bn in 2021 and fell to KRW 45.0bn in 2024 and KRW 35.6bn in 2025 as domestic toll road infrastructure matured. Total consolidated revenue was KRW 189.0bn in 2024 and KRW 168.2bn in 2025.",
+   "The report describes the company as one of the leading domestic players in road transport systems, competing in a market dominated by a small number of large integrators, namely Daebo Information & Communication (unlisted), POSCO DX and Hyundai AutoEver. In rail, the company took over KTCS-M localization work and secured its first public-agency KTCS-M order in 2023. Its ground system received SIL4 certification in October 2022 and its onboard system in January 2024. In North America it competes with global transit systems integrators Cubic and Conduent."
+  ],
+  "ko": [
+   "에스트래픽은 2013년 삼성SDS 교통솔루션 부문에서 분사한 교통 시스템 통합(SI) 업체이다. 사업은 도로와 철도 두 부문으로 나뉜다. 도로 부문은 요금징수시스템(TCS), 하이패스 기반 ETCS, 스마트 톨링과 지능형교통시스템(ITS)을 공급하고, 철도 부문은 열차제어, 철도통신과 자동요금징수(AFC) 시스템을 공급한다. 주요 수익원은 공공기관과 교통 운영사가 발주하는 시스템 구축 사업이다. 2017년 12월 코스닥에 상장했다.",
+   "매출 구성은 철도 쪽으로 옮겨갔다. 2025년 연결 매출 비중은 철도 78.8%, 도로 21.2%였으며, 철도 비중은 2020년 28.8%에서 상승했다. 철도 성장은 북미 AFC 사업이 주도했다. 워싱턴 D.C. AFC 사업을 2019년에 수행했고, 2023년에는 샌프란시스코 BART와 55개 역사, 750여 개 게이트 구축 계약을 체결했다. 도로 부문 연결 매출액은 2021년 826억 원으로 정점을 찍은 뒤 2024년 450억 원, 2025년 356억 원으로 줄었다. 전체 연결 매출액은 2024년 1,890억 원, 2025년 1,682억 원이었다.",
+   "보고서는 에스트래픽을 국내 도로 교통 부문의 선도업체로 판단했으며, 대보정보통신, 포스코DX, 현대오토에버 등 소수 대형 업체 중심의 과점 구도에서 경쟁한다고 보았다. 철도 부문에서는 KTCS-M 국산화 작업을 맡았고, 2023년 공공기관 발주 첫 KTCS-M 사업을 수주했다. 지상 시스템은 2022년 10월, 차상 시스템은 2024년 1월 SIL4 인증을 취득했다. 북미에서는 글로벌 교통 SI 기업인 Cubic, Conduent와 경쟁한다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 consolidated revenue mix",
+   "ko": "2025년 연결 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Railway (signaling, communication and AFC, including US AFC)",
+    "ko": "철도 (신호, 통신, 미주 AFC 포함)",
+    "pct": 78.8
+   },
+   {
+    "en": "Road (TCS, ETCS, Smart Tolling and ITS)",
+    "ko": "도로 (TCS, ETCS, 스마트 톨링, ITS)",
+    "pct": 21.2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Toll collection systems (TCS, ETCS, Smart Tolling): roadside systems that charge tolls on expressways, including camera-based tolling without a hi-pass device",
+   "ko": "요금징수시스템(TCS, ETCS, 스마트 톨링): 고속도로에서 차량을 세우지 않고 통행료를 부과하는 노변 시스템으로, 하이패스 단말기 없이 영상 인식으로 요금을 부과하는 방식도 포함한다"
+  },
+  {
+   "en": "Intelligent transport systems (FTMS, UTMS/ATMS): highway traffic data collection and city traffic control used to ease congestion",
+   "ko": "지능형교통시스템(FTMS, UTMS/ATMS): 고속도로 교통정보 수집과 도시 교통흐름 통합 관리에 쓰이며 교통혼잡 완화를 목적으로 한다"
+  },
+  {
+   "en": "Railway train control (KTCS-M): next-generation urban rail signaling system using LTE-R wireless communication for train-to-train safety control",
+   "ko": "철도 열차제어(KTCS-M): LTE-R 무선통신을 활용해 열차 간 안전거리를 제어하는 차세대 도시철도 신호시스템이다"
+  },
+  {
+   "en": "Railway communication (LTE-R): rail-dedicated wireless network for voice, video and data",
+   "ko": "철도통신(LTE-R): 음성, 영상, 데이터를 통합 제공하는 철도 전용 LTE 무선통신 인프라이다"
+  },
+  {
+   "en": "AFC fare collection: fare payment and settlement with ticket machines, gates and chargers, mainly for US metro systems",
+   "ko": "AFC 자동요금징수: 자동발매기, 개집표기, 충전기 등을 포함한 요금 결제와 정산 시스템으로, 주로 미국 대도시 철도에 공급한다"
+  },
+  {
+   "en": "New business: transport card infrastructure, VPSD (vertical platform screen doors) and airport total ICT systems",
+   "ko": "신규 사업: 교통카드 인프라, 수직형 승강장 안전문(VPSD), 공항 토탈 ICT 시스템 구축이다"
+  }
+ ],
+ "customers": {
+  "en": "Public agencies and transit operators. The source names the Korea Expressway Corporation as the orderer of toll and ITS projects, Busan urban rail for the Yangsan Line KTCS-M order, and US transit agencies including Washington D.C., San Francisco BART, LA Metro and NYC MTA. The source also mentions local governments and toll road operators as buyers of road upgrades.",
+  "ko": "공공기관과 교통 운영사이다. 보고서는 도로 요금징수와 ITS 사업의 발주처로 한국도로공사를, 양산선 KTCS-M 사업의 발주처로 부산도시철도를, 미국에서는 워싱턴 D.C., 샌프란시스코 BART, LA 메트로, 뉴욕 MTA를 언급했다. 지자체와 유료도로 운영사도 도로 개량의 수요처로 언급했다."
+ },
+ "competition": {
+  "en": "The report describes the company as one of the leading domestic road players, in an oligopoly with Daebo Information & Communication (unlisted), POSCO DX (KOSPI) and Hyundai AutoEver (KOSPI). The report says Daebo's FY2025 revenue was KRW 116.5bn with an operating loss of KRW 4.5bn, and that Daebo's road business alone is more than three times the company's road business. In North America the company competes with Cubic and Conduent in fare collection bids. In domestic rail, the report names Siemens, Alstom and Ansaldo as suppliers of foreign CBTC systems that dominate existing urban rail lines.",
+  "ko": "보고서는 에스트래픽을 국내 도로 부문의 선도업체로 보았으며, 대보정보통신(비상장), 포스코DX(코스피), 현대오토에버(코스피)와 과점 구도를 이룬다고 판단했다. 보고서에 따르면 대보정보통신의 2025년 매출액은 1,165억 원, 영업이익은 -45억 원이며, 도로 부문만 비교하면 에스트래픽보다 3배 이상 크다. 북미에서는 Cubic, Conduent와 자동요금징수 입찰에서 경쟁한다. 국내 철도에서는 지멘스, 알스톰, 안살도의 외산 무선통신 기반 열차제어시스템(CBTC)이 기존 노선에 많이 채택되어 있다고 언급했다."
+ },
+ "milestones": [
+  {
+   "year": "1994",
+   "en": "Nationwide TCS installation for the Korea Expressway Corporation, the first domestic localization of a TCS previously imported from Japan",
+   "ko": "한국도로공사 요금징수시스템(TCS)을 전국에 구축하며 일본에서 수입하던 TCS를 국내 최초로 국산화했다"
+  },
+  {
+   "year": "2013",
+   "en": "Spun off from the transport solutions unit of Samsung SDS and established as an independent company",
+   "ko": "삼성SDS 교통솔루션 부문에서 분사하여 독립 법인으로 설립되었다"
+  },
+  {
+   "year": "2017",
+   "en": "Listed on KOSDAQ in December 2017, and Seoul Shin Transportation Card was established the same year",
+   "ko": "2017년 12월 코스닥에 상장했으며, 같은 해 서울신교통카드를 설립했다"
+  },
+  {
+   "year": "2019",
+   "en": "Completed an AFC project in Washington D.C., United States",
+   "ko": "미국 워싱턴 D.C. AFC 사업을 수행했다"
+  },
+  {
+   "year": "2023",
+   "en": "Signed a contract with San Francisco BART for 55 stations and about 750 gates, and won the Busan urban rail Yangsan Line train control order for KRW 15.3bn",
+   "ko": "샌프란시스코 BART와 55개 역사, 750여 개 게이트 구축 계약을 체결했고, 부산도시철도 양산선 열차제어시스템을 153억 원에 수주했다"
+  },
+  {
+   "year": "2024",
+   "en": "Announced a value-up plan in September 2024 targeting PBR of 2.0x by 2026, and obtained SIL4 certification for the onboard KTCS-M system in January 2024",
+   "ko": "2024년 9월 2026년 PBR 2.0배 목표의 기업가치 제고 계획을 발표했으며, 같은 해 1월 차상 KTCS-M 시스템의 SIL4 인증을 취득했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says the share price has fallen to a PBR of 0.8x against the 2026 target of 2.0x, which it attributes to a gap in orders after domestic road and rail projects slowed and North American AFC projects in Washington and San Francisco were completed.",
+   "ko": "보고서는 주가가 PBR 0.8배까지 떨어져 2026년 목표 PBR 2.0배와 격차가 커졌다고 보았다. 국내 도로와 철도 수주 감소, 워싱턴과 샌프란시스코 AFC 프로젝트 준공에 따른 수주 공백을 원인으로 꼽았다."
+  },
+  {
+   "en": "The report says value-up execution is progressing. Buybacks completed in 2024 were KRW 3.0bn of the KRW 15.0bn target (20%), and KRW 4.1bn of the KRW 5.0bn cancellation target was completed through 2025 (82%). A FY2025 dividend of KRW 140 per share was completed, and a FY2026 dividend of KRW 160 per share is planned.",
+   "ko": "보고서에 따르면 밸류업 이행은 계획대로 진행 중이다. 2024년 자사주 매입은 목표 150억 원 중 30억 원(20%)이 완료되었고, 소각은 목표 50억 원 중 41억 원(82%)이 완료되었다. 2025 사업연도 결산배당 주당 140원이 이행되었으며, 2026 사업연도 주당 160원 배당이 예정되어 있다."
+  },
+  {
+   "en": "The report says the NYC MTA plans to replace Faregates at 150 stations in 2025 to 2029 with a USD 1.1bn budget. The company is on the shortlist with Cubic and Conduent, and a 6-month pilot at 20 stations is underway, with final vendor selection expected in the second half of 2026. The report says multi-vendor awards are possible, and it views the award as likely given the company's references in Washington D.C. and San Francisco.",
+   "ko": "보고서에 따르면 뉴욕 MTA는 2025년부터 2029년까지 150개 역사의 노후 Faregate를 11억 달러 규모로 교체할 계획이다. 에스트래픽은 Cubic, Conduent와 함께 우선협상대상자에 포함되었으며, 20개 역사에서 6개월간 파일럿 테스트가 진행 중이다. 최종 벤더 선정은 2026년 하반기로 예상된다. 보고서는 복수 업체 분할 수주 가능성을 언급했고, 워싱턴 D.C.와 샌프란시스코 레퍼런스를 감안할 때 수주 가능성이 높다고 판단했다."
+  },
+  {
+   "en": "The report expects FY2026 revenue of KRW 115.7bn and an operating loss of KRW 8.4bn, reflecting the short-term order gap after major North American AFC projects were completed. It says the investment case depends on follow-on LA Metro orders and the NYC MTA award in the second half of 2026.",
+   "ko": "보고서는 2026년 매출액을 1,157억 원, 영업이익을 -84억 원으로 전망했으며, 북미 AFC 주요 프로젝트 준공에 따른 단기 수주 공백을 반영한 수치라고 설명했다. 보고서는 기업가치 전망이 2026년 하반기 LA 메트로 후속 발주와 뉴욕 MTA 수주 여부에 달려 있다고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The domestic road market is maturing. The report says the government road SOC budget was KRW 8.0tn in 2024, KRW 7.2tn in 2025 and is expected to fall to KRW 6.3tn in 2026, the lowest level since 2019 in the report's words. Domestic toll revenue has been flat at about KRW 4.0tn to 4.4tn over the past decade.",
+   "ko": "국내 도로 시장이 성숙 단계에 들어섰다. 보고서에 따르면 도로 부문 SOC 투자 예산은 2024년 8.0조 원, 2025년 7.2조 원이었으며, 2026년에는 6.3조 원으로 줄어들 전망이다. 국내 도로 통행료 매출은 지난 10년간 약 4.0조에서 4.4조 원 범위에서 정체되었다."
+  },
+  {
+   "en": "The report says the nationwide shift to KTCS-M urban rail re-signaling has been delayed since the 2023 Busan order. Causes cited include local transit finances, long maintenance contracts for existing foreign CBTC systems, and the timing of SIL4 certification for ground and onboard systems.",
+   "ko": "보고서는 2023년 부산 양산선 발주 이후 전국 도시철도의 KTCS-M 리시그널링 전환이 지연되고 있다고 밝혔다. 지자체 재정 악화, 기존 외산 CBTC의 장기 유지보수 계약, 지상과 차상 시스템의 SIL4 인증 시차를 원인으로 꼽았다."
+  },
+  {
+   "en": "The report expects an operating loss in FY2026 and says results depend on the timing of US awards. The NYC MTA and LA Metro decisions are key near-term events, and a delay or loss in either would extend the order gap the report describes.",
+   "ko": "보고서는 2026년 영업적자를 전망했으며, 실적이 미국 수주 시점에 크게 좌우된다고 보았다. 뉴욕 MTA와 LA 메트로 결과가 단기 핵심 변수이며, 어느 쪽이든 지연되거나 무산되면 보고서가 언급한 수주 공백이 길어질 수 있다."
+  }
+ ],
+ "governance": {
+  "en": "As of end 1Q26, CEO Moon Chan-jong held 8.65 percent of the shares, and the total stake held by the largest shareholder and related parties was 19.4 percent. The report notes that the company completed KRW 3.0bn of buybacks in 2024 against a KRW 15.0bn target, cancelled KRW 4.1bn of treasury shares against a KRW 5.0bn target through 2025, paid a FY2025 dividend of KRW 140 per share, and plans a further buyback in 2026 and a FY2026 dividend of KRW 160 per share.",
+  "ko": "2026년 1분기말 기준 문찬종 대표이사의 지분율은 8.65%이며, 최대주주와 특수관계인을 합친 지분율은 19.4%이다. 보고서에 따르면 2024년 자사주 매입은 목표 150억 원 중 30억 원이 완료되었고, 2025년까지 자사주 소각은 목표 50억 원 중 41억 원이 완료되었다. 2025 사업연도 결산배당은 주당 140원이었으며, 2026년에는 추가 자사주 매입과 주당 160원 배당이 계획되어 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "94219",
+  "date": "2026-07-16",
+  "title": "미국에서 증명한 기술력, 뉴욕 MTA 발주 임박",
+  "page": "https://m.stock.naver.com/research/company/94219"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

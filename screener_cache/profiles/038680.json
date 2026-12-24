@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Network integrator building and maintaining enterprise and data center IT infrastructure",
+  "ko": "기업과 데이터센터 IT 인프라를 설계, 구축하고 유지보수하는 네트워크 통합 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Snet (에스넷) is a network integration company. It was spun off from the enterprise network division of Samsung Electronics in 1999, and the division's network business dates back to 1983. The company listed on KOSDAQ in April 2000. It designs and builds IT infrastructure for enterprises and institutions, takes on operation and maintenance, and integrates equipment from several global vendors, including Cisco, NVIDIA and Dell. The source says this separates it from distributors that only supply network equipment.",
+   "Revenue comes from two segments. Construction earns the sum of equipment procurement margin and engineering service margin. Its revenue is concentrated in Q4 because customers execute their budgets late in the year. Q4 2025 construction revenue of KRW 138.6bn accounted for 54% of annual construction revenue. Maintenance runs on annual contracts for installed systems, and the source says its share rose from 37% in 2023 to 43% in 2025. The source describes maintenance as having a lower cost ratio than construction and as a stable base for profitability. FY2025 revenue was KRW 457.4bn and operating profit was KRW 10.7bn.",
+   "The source does not state Snet's market share or rank in Korean network integration. The report says the digestion of over-ordered network equipment, shipped from 2023, reached its final stage from late 2024 into 2025, and AI-related replacement demand began to fill that gap. It expects the network market to grow in earnest from 2026."
+  ],
+  "ko": [
+   "에스넷은 네트워크 통합 기업이다. 1999년 삼성전자 기업네트워크사업부에서 분사해 설립되었으며, 해당 사업의 뿌리는 1983년 삼성전자 네트워크 사업이다. 2000년 4월 코스닥에 상장했다. 기업과 기관의 IT 인프라를 설계하고 구축한 뒤 운영 및 유지보수까지 일괄 담당하며, Cisco, NVIDIA, Dell 등 복수의 글로벌 벤더 장비를 통합한다. 보고서는 이 점이 네트워크 장비만 납품하는 유통업과 구분되는 지점이라고 설명했다.",
+   "수익은 구축과 유지보수 두 부문에서 발생한다. 구축 부문은 장비 조달 마진과 엔지니어링 서비스 마진의 합으로 이루어지며, 고객의 예산 집행 시점에 따라 매출이 4분기에 집중된다. 2025년 4분기 구축 매출 1,386억원은 연간 구축 매출의 54%에 해당했다. 유지보수 부문은 구축된 시스템을 연간 단위 계약으로 운영하며, 비중이 2023년 37%에서 2025년 43%로 확대되었다. 보고서는 유지보수 부문의 원가율이 구축 부문보다 낮아 수익성의 기반 역할을 한다고 보았다. 2025년 매출은 4,574억원, 영업이익은 107억원이었다.",
+   "시장 점유율이나 순위는 보고서에 제시되지 않았다. 보고서는 2023년부터 대거 출하된 과잉 주문분의 소화 과정이 2024년 하반기부터 2025년에 걸쳐 마무리되었고, AI 전환에 따른 교체 수요가 그 자리를 채우기 시작했다고 설명했다. 2026년부터 네트워크 시장이 본격적인 성장세에 접어들 것으로 기대했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Construction (consulting, design and build of ICT infrastructure, data centers and cloud), KRW 258.4bn",
+    "ko": "구축 부문 (ICT 인프라, 데이터센터, 클라우드 컨설팅, 설계 및 구축), 2,584억원",
+    "pct": 57
+   },
+   {
+    "en": "Maintenance (annual operation and support of built network systems), KRW 199.0bn",
+    "ko": "유지보수 부문 (구축된 네트워크 시스템 운영 및 지원), 1,990억원",
+    "pct": 43
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Network integration construction service: designs and builds ICT infrastructure, data centers and cloud environments, integrating network, server, storage and security equipment from multiple vendors",
+   "ko": "네트워크 통합 구축 서비스. ICT 인프라, 데이터센터, 클라우드 환경을 설계하고 구축하며 복수 벤더의 네트워크, 서버, 스토리지, 보안 장비를 통합 공급한다"
+  },
+  {
+   "en": "Maintenance service: annual contracts covering fault response, regular inspection and system monitoring, delivered through nationwide AS centers",
+   "ko": "유지보수 서비스. 연간 계약 기준으로 장애 대응, 정기 점검, 시스템 모니터링을 제공하며 전국 AS 센터를 운영한다"
+  },
+  {
+   "en": "CloudHub: AI-based cloud integrated monitoring platform, bundled with construction projects",
+   "ko": "CloudHub. AI 기반 클라우드 통합 모니터링 플랫폼으로 구축 프로젝트에 번들로 함께 공급된다"
+  },
+  {
+   "en": "OCEAN: private cloud management portal, bundled with construction projects",
+   "ko": "OCEAN. 프라이빗 클라우드 관리 포털로 구축 프로젝트에 번들로 함께 공급된다"
+  },
+  {
+   "en": "AI anomaly detection solution, provided in the operation and monitoring stage after construction",
+   "ko": "AI 이상 탐지 솔루션. 구축 완료 후 운영 및 관제 단계에서 제공된다"
+  },
+  {
+   "en": "XpertViewer: network visibility monitoring solution, provided in the operation and monitoring stage after construction",
+   "ko": "XpertViewer. 네트워크 가시성 관제 솔루션으로 구축 완료 후 운영 및 관제 단계에서 제공된다"
+  }
+ ],
+ "customers": {
+  "en": "Customers include Samsung Electronics and Samsung SDS in the Samsung group, financial institutions such as Nonghyup, Shinhan and BNK, and government ministries and public institutions. Large 2025 projects named in the source include a Judiciary data center operation contract of KRW 30.7bn and Kangwon Land IT integrated maintenance of KRW 18.1bn.",
+  "ko": "주요 고객은 삼성전자와 삼성SDS 등 삼성 계열사, 농협, 신한, BNK 등 금융권, 정부 부처 및 공공기관이다. 보고서가 언급한 대형 사업으로는 2025년 수주한 사법부 데이터센터 유지관리운영 307억원과 강원랜드 IT 통합유지관리 181억원이 있다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "1999",
+   "en": "Spun off from the enterprise network division of Samsung Electronics as Snet Systems, a business that began at Samsung in 1983",
+   "ko": "삼성전자 기업네트워크사업부에서 분사해 에스넷시스템 설립. 해당 사업은 1983년 삼성전자에서 시작되었다"
+  },
+  {
+   "year": "2000",
+   "en": "Listed on KOSDAQ in April 2000",
+   "ko": "2000년 4월 코스닥 시장 상장"
+  },
+  {
+   "year": "2002",
+   "en": "Obtained Cisco Gold Partner status",
+   "ko": "Cisco 골드 파트너 자격 취득"
+  },
+  {
+   "year": "2020",
+   "en": "Acquired management control of Inseong Information, an NI and SI company, as largest shareholder with a 19.24% stake",
+   "ko": "NI 및 SI 업체 인성정보의 경영권을 인수해 19.24% 지분으로 최대주주가 되었다"
+  },
+  {
+   "year": "2024",
+   "en": "Entered a partnership with NVIDIA and opened an AI center, starting full-scale entry into AI infrastructure",
+   "ko": "NVIDIA와 파트너십을 체결하고 AI센터를 개소해 AI 인프라 사업에 본격 진출했다"
+  },
+  {
+   "year": "2025",
+   "en": "Recorded first revenue from the NVIDIA Omniverse digital twin platform, won the Judiciary data center operation contract, and was named the only Korean Korea Partner of the Year at the Cisco Partner Summit",
+   "ko": "NVIDIA 옴니버스 기반 첫 매출을 발생시키고 사법부 데이터센터 유지관리운영 사업을 수주했으며, Cisco 파트너 서밋에서 국내 유일 Korea Partner of the Year로 수상했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says the AI-driven change in network architecture, which began in data centers, is spreading to enterprises.",
+   "ko": "보고서는 AI 서비스 확산으로 데이터센터에서 시작된 네트워크 아키텍처 교체가 기업으로 확산되는 추세라고 보고 있다."
+  },
+  {
+   "en": "The report says Snet's own solutions become part of customers' operating systems, which raises switching costs and acts as an entry barrier in re-bidding.",
+   "ko": "보고서는 자체 개발 솔루션이 고객의 운영 체계에 편입되어 타사 전환 시 전환 비용을 발생시키고, 재수주 경쟁에서 진입장벽으로 작용한다고 보고 있다."
+  },
+  {
+   "en": "The report expects 2026 revenue of KRW 485.5bn (up 6% yoy) and operating profit of KRW 15.2bn (up 43% yoy).",
+   "ko": "보고서는 2026년 매출액 4,855억원(yoy +6%), 영업이익 152억원(yoy +43%)을 기대하고 있다."
+  },
+  {
+   "en": "The report says the current PBR of 0.6x, traded at a historical low since 2022, does not reflect the expected 2026 recovery in the network market.",
+   "ko": "보고서는 2022년 이후 역사적 저점에서 거래되는 현재 PBR 0.6배가 2026년 네트워크 시장 회복을 반영하지 않은 것으로 보고 있다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Construction revenue is concentrated in Q4. Q4 2025 construction revenue of KRW 138.6bn was 54% of the annual figure, and the source notes that this seasonality leads to recurring operating losses early in each year.",
+   "ko": "구축 매출이 4분기에 집중된다. 2025년 4분기 구축 매출 1,386억원은 연간 구축 매출의 54%였으며, 보고서는 이로 인해 연초 영업손실이 반복된다고 설명했다."
+  },
+  {
+   "en": "According to the source, the company's own solutions are both a competitive strength and a cost burden, and are a major driver of rising fixed costs.",
+   "ko": "보고서에 따르면 자체 개발 솔루션은 영업 경쟁력이자 비용 부담이며, 고정비 증가의 주요 요인이다."
+  },
+  {
+   "en": "According to the source, the loss of a large maintenance customer or a price cut at contract renewal could directly affect profitability.",
+   "ko": "보고서에 따르면 대형 고객사의 유지보수 계약 종료나 갱신 단가 인하가 발생하면 수익성에 직접적인 영향을 줄 수 있다."
+  }
+ ],
+ "governance": {
+  "en": "As of end 2025, the largest shareholder is Blue Lotus with a 14.76% stake, and the largest shareholder and related parties together hold 26.01%. Blue Lotus is a related company engaged in computer system consulting and construction and IT equipment rental. Its founder and chairman Park Hyo-dae holds 42.9% of Blue Lotus, and his spouse and Blue Lotus CEO Heo In-sook holds 45.3%. The source says actual control rests with the founding family. Park Hyo-dae directly holds 5.35% of Snet and Heo In-sook holds 5.9%. Treasury shares were 7.17% at end 2025, and there is no employee stock ownership. In February 2026, the board resolved to dispose of 266,192 treasury shares (1.34%) as employee bonuses.",
+  "ko": "2025년 말 기준 최대주주는 블루로터스로 14.76%를 보유하고 있으며, 최대주주 및 특수관계인 지분율은 26.01%이다. 블루로터스는 컴퓨터시스템 자문 및 구축과 전산장비 렌탈업을 영위하는 관련 회사이다. 창업주인 박효대 회장이 블루로터스 지분 42.9%, 배우자인 허인숙 대표가 45.3%를 보유하고 있어 보고서는 실질적인 지배력이 창업 가족에 집중되어 있다고 설명했다. 박효대 회장은 에스넷 지분 5.35%, 허인숙 대표는 5.9%를 직접 보유하고 있다. 2025년 말 자사주 보유 비율은 7.17%이며 우리사주는 없다. 2026년 2월 이사회 결의에 따라 자기주식 266,192주(1.34%)를 임직원 상여 목적으로 처분했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91212",
+  "date": "2026-04-03",
+  "title": "자체 솔루션을 보유한 네트워크 통합 기업",
+  "page": "https://m.stock.naver.com/research/company/91212"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

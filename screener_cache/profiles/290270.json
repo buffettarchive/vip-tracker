@@ -1,0 +1,148 @@
+{
+ "tagline": {
+  "en": "Cross-network data transfer security software for Korean public and financial clients",
+  "ko": "공공과 금융 망분리 환경에 파일 연계 보안 솔루션을 공급하는 업체이다."
+ },
+ "overview": {
+  "en": [
+   "Huenesion (KOSDAQ: 290270) develops cross-network (망연계) security software that moves files and data safely between separated work networks and internet networks. Its main product is i-oneNet, which analyzes and cleanses content before it is transferred. The company was founded in 2003 and listed on KOSDAQ in 2018.",
+   "Revenue is split into software licences (solutions), maintenance and technical support services, and goods. In 2025, solutions made up 71.8% of KRW 37.7bn revenue, services 27.5% and goods 0.7%. Licence revenue is recognised at the initial installation, and later maintenance contracts generate service revenue. Operating profit in 2025 was KRW 4.8bn. Customers are 65% public sector, 17% financial, 4% defence and 14% private and other.",
+   "According to the report, Huenesion has ranked first in cross-network sales for 11 consecutive years (2015 to 2025), with a 47% share of the 2025 public procurement market. It has also expanded into system access control (NGS), network access control (NAC), OT security and AI security monitoring, the last two through subsidiaries."
+  ],
+  "ko": [
+   "휴네시온은 망분리된 업무망과 인터넷망 사이에서 파일과 자료를 안전하게 연계하는 망연계 솔루션을 개발하는 코스닥 상장 보안 업체이다. 주력 제품은 아이원넷(i-oneNet)이며, 전송 전에 콘텐츠를 분석하고 정제하는 역할이다. 2003년에 설립됐고, 2018년에 코스닥에 상장했다.",
+   "매출은 소프트웨어 라이선스(솔루션), 유지보수 및 기술지원 용역, 상품의 세 가지 항목으로 분류됐다. 2025년 매출 377억원 중 솔루션이 71.8%, 용역이 27.5%, 상품이 0.7%를 차지했다. 초기 구축 시 라이선스 매출이 인식되고, 이후에는 유지보수 계약에 따라 용역 매출이 발생하는 방식이다. 2025년 영업이익은 48억원을 기록했다. 고객은 공공 65%, 금융 17%, 방산 4%, 민간 및 기타 14%로 구성됐다.",
+   "보고서에 따르면 휴네시온은 2015년부터 2025년까지 11년 연속 망연계 판매 1위를 기록했으며, 2025년 공공조달 기준 시장 점유율은 47%를 기록했다. 이후 시스템 접근제어(NGS), 네트워크 접근제어(NAC), OT 보안, AI 보안관제로 사업 영역을 넓혔고, OT 보안과 AI 보안관제는 자회사를 통해 운영됐다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2025 revenue by product",
+   "ko": "2025년 제품별 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Cross-network solution (i-oneNet)",
+    "ko": "망연계 솔루션 (i-oneNet)",
+    "pct": 74
+   },
+   {
+    "en": "System access control (NGS)",
+    "ko": "시스템 접근제어 (NGS)",
+    "pct": 14
+   },
+   {
+    "en": "Other, including NAC, OT security and AI security monitoring",
+    "ko": "기타 (NAC, OT 보안, AI 보안관제)",
+    "pct": 12
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "i-oneNet cross-network solution: seven product lines (bidirectional, cloud, one-way, two-way one-way, CDS indirect link, integrated management and separation check) used to transfer files between work and internet networks and into control networks",
+   "ko": "아이원넷(i-oneNet) 망연계 솔루션: 양방향, 클라우드, 일방향, 양일방향, CDS(간접연동), 망연계 통합관리, 망분리 점검의 7개 라인업으로 구성되어 업무망과 인터넷망, 제어망 사이의 파일 전송에 사용되는 제품군이다."
+  },
+  {
+   "en": "i-oneNGS: a single platform for system access control, account management and password management, covering the identity and access management area that zero trust architecture emphasises",
+   "ko": "i-oneNGS: 시스템 접근제어, 계정관리, 패스워드 관리를 하나의 플랫폼으로 통합 제공하는 제품으로, 제로트러스트 아키텍처의 신원 및 접근 관리 영역에 해당하는 제품이다."
+  },
+  {
+   "en": "i-oneNAC: checks the security status of devices connecting to a network and isolates unauthorised devices. Acquired in 2021, with 2025 sales of KRW 2.0bn",
+   "ko": "i-oneNAC: 네트워크에 접속하는 기기의 보안 상태를 검증하고 비인가 단말을 차단하는 제품이며, 2021년 인수를 통해 라인업에 편입됐다. 2025년 매출은 2.0억원이다."
+  },
+  {
+   "en": "OT security through OTwins (57.76% owned): security consulting and deployment for manufacturing, energy and infrastructure sites, using Huenesion's one-way cross-network products. 2025 sales of KRW 1.4bn and an operating loss of KRW 0.3bn",
+   "ko": "오투원즈(지분율 57.76%)의 OT 보안: 제조, 에너지, 기반시설 현장을 대상으로 보안 컨설팅과 구축을 담당하며, 휴네시온의 일방향 망연계 제품을 연계해 공급하는 방식이다. 2025년 매출은 1.4억원, 영업손실은 0.3억원이다."
+  },
+  {
+   "en": "AI security monitoring through Secure Systems (60.04% owned): AI analyses logs around the clock to detect anomalies and automate responses. 2025 sales of KRW 1.8bn and operating profit of KRW 0.4bn",
+   "ko": "시큐어시스템즈(지분율 60.04%)의 AI 보안관제: AI가 24시간 로그를 분석해 이상 징후를 탐지하고 대응 조치를 자동화하는 서비스이다. 2025년 매출은 1.8억원, 영업이익은 0.4억원이었다."
+  }
+ ],
+ "customers": {
+  "en": "The report gives the customer mix as public sector 65%, financial 17%, defence 4% and private and other 14%. Public procurement is the main channel for cross-network products.",
+  "ko": "보고서는 고객군이 공공 65%, 금융 17%, 방산 4%, 민간 및 기타 14%로 구성됐다고 밝혔다. 망연계 제품의 주요 판매 경로는 공공조달이다."
+ },
+ "competition": {
+  "en": "Ranked first in cross-network sales for 11 consecutive years (2015 to 2025) and held a 47% share of the 2025 public procurement market. The report notes that this share covers public procurement only, since finance, defence and private markets are not tracked. The 2025 public procurement cross-network market is about KRW 24.0bn. The report says Huenesion is the only vendor in Korea with all seven product lines, while major rivals have only some lines or are preparing them. Rivals appear only as A and B in the report's comparison table.",
+  "ko": "2015년부터 2025년까지 11년 연속 망연계 판매 1위이며, 2025년 공공조달 기준 시장 점유율은 47%이다. 보고서는 이 점유율이 공공조달 시장만을 기준으로 하며, 금융, 국방, 민간 시장은 집계되지 않는다고 밝혔다. 2025년 공공조달 망연계 시장은 약 240억원 규모이다. 보고서는 국내에서 7개 라인업을 모두 보유한 유일한 업체라고 밝혔으며, 주요 경쟁사는 일부 라인업만 갖추고 있거나 출시를 준비 중이다. 경쟁사는 보고서 비교표에 A사, B사로만 표기됐다."
+ },
+ "milestones": [
+  {
+   "year": "2003",
+   "en": "Founded and began developing network security solutions",
+   "ko": "2003년 설립되어 네트워크 보안 솔루션 개발에 집중했다."
+  },
+  {
+   "year": "2012",
+   "en": "Launched i-oneNet and entered the cross-network market as a later entrant",
+   "ko": "2012년 아이원넷을 정식 출시하며 망연계 시장에 후발 주자로 진입했다."
+  },
+  {
+   "year": "2015",
+   "en": "Ranked first in cross-network sales for the first time",
+   "ko": "2015년 처음으로 망연계 판매 1위를 달성했다."
+  },
+  {
+   "year": "2018",
+   "en": "Listed on KOSDAQ to secure growth capital",
+   "ko": "2018년 코스닥에 상장해 성장 자본을 확보했다."
+  },
+  {
+   "year": "2021",
+   "en": "Acquired the NAC solution to strengthen its network security line-up",
+   "ko": "2021년 NAC 솔루션을 인수해 네트워크 보안 라인업을 보강했다."
+  },
+  {
+   "year": "2025",
+   "en": "Ranked first in cross-network sales for 11 consecutive years and was selected as a KOSDAQ Rising Star for the fourth year in a row",
+   "ko": "2025년까지 망연계 판매 11년 연속 1위를 달성했고, 코스닥 라이징스타에 4년 연속 선정됐다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report treats the cross-network business as a stable cash cow, citing 11 consecutive years at No. 1, about 140 partners and about 2,100 deployment references, which it describes as hard for latecomers to copy.",
+   "ko": "보고서는 11년 연속 1위, 약 140개 파트너사, 약 2,100개 구축 레퍼런스를 근거로 망연계 사업을 안정적인 캐시카우로 평가했다."
+  },
+  {
+   "en": "The report expects 2026 revenue of KRW 40.0bn (up 6% yoy) and operating profit of KRW 5.4bn (up 12% yoy), as public IT budget execution returns to normal after two weak years.",
+   "ko": "보고서는 2년간 부진했던 공공 IT 예산 집행이 정상화될 것으로 보고 2026년 매출액 400억원(전년 대비 6% 증가), 영업이익 54억원(12% 증가)을 기대했다."
+  },
+  {
+   "en": "According to the report, combined sales of NGS, NAC and OT security rose from KRW 5.5bn (21% of revenue) in 2021 to KRW 8.9bn (24%) in 2025.",
+   "ko": "보고서에 따르면 NGS, NAC, OT 보안 솔루션의 합산 매출은 2021년 55억원(비중 21%)에서 2025년 89억원(비중 24%)으로 늘었다."
+  },
+  {
+   "en": "The report sees the N2SF framework announced by the National Intelligence Service in September 2025 as an added demand driver, since it splits the network into three grades. It notes that Transfer CDS is a mandatory control in the N2SF guideline and that the company is developing product upgrades to meet CDS requirements.",
+   "ko": "보고서는 2025년 9월 국가정보원이 발표한 N2SF가 기관별 연계 구간을 늘리는 추가 수요 요인이라고 판단했다. 또한 N2SF 가이드라인에 Transfer CDS가 필수 보안 통제 항목으로 명시됐으며, 휴네시온이 CDS 요건에 맞춘 제품 보완 개발을 진행 중이라고 밝혔다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "According to the report, the 2024 martial law incident and the September 2025 National Information Resources Service fire temporarily stalled the cross-network market, and government information protection budgets shifted toward disaster recovery, which affected cross-network budget execution.",
+   "ko": "보고서에 따르면 2024년 계엄 사태와 2025년 9월 국가정보자원관리원 화재로 망연계 시장이 일시적으로 정체됐고, 정보보호 예산이 재해복구 강화 쪽으로 집중되면서 예산 집행의 변수로 작용했다."
+  },
+  {
+   "en": "The report's 2026 forecast depends on public IT budget execution normalising after two weak years, so a delay in that recovery could lower the earnings outlook.",
+   "ko": "보고서의 2026년 전망은 2년간 부진했던 공공 IT 예산 집행이 정상화된다는 전제에 기대고 있어, 집행이 지연되면 실적 전망이 낮아질 수 있다."
+  },
+  {
+   "en": "Subsidiary OTwins posted an operating loss of KRW 0.3bn in 2025.",
+   "ko": "자회사 오투원즈는 2025년 영업손실 3억원을 기록했다."
+  }
+ ],
+ "governance": {
+  "en": "At end-2025 the largest shareholder was Representative Director Jeong Dong-seop with 30.8%, and the largest shareholder and related parties together held 46.8%. He has held the largest shareholder position since March 2009. The second-largest shareholder, research head Kim Young-hwan, holds 8.6%, and executive Choi Jin-seok, head of management support, holds 3.44%. Mobis, a KOSDAQ-listed company, holds 6.1%. Treasury shares account for 4.0% and the employee stock ownership association for 0.3%.",
+  "ko": "2025년 말 기준 최대주주는 정동섭 대표이사로 지분율 30.8%이며, 최대주주 및 특수관계인의 합산 지분율은 46.8%이다. 정동섭 대표이사는 2009년 3월 이래 최대주주 지위를 유지하고 있다. 2대주주인 김영환 연구소장은 8.6%, 임원 주주인 최진석 경영지원본부장은 3.44%를 보유하고 있으며, 두 사람은 각각 2010년과 2014년부터 재직 중이다. 5% 이상 주주인 코스닥 상장사 모비스는 6.1%를 보유하고 있다. 자기주식은 4.0%, 우리사주조합은 0.3%이다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "91975",
+  "date": "2026-04-27",
+  "title": "망연계 보안 솔루션 1위",
+  "page": "https://m.stock.naver.com/research/company/91975"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

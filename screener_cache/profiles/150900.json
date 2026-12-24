@@ -1,0 +1,165 @@
+{
+ "tagline": {
+  "en": "Korean data security software maker, ranked first by revenue among domestic DRM vendors",
+  "ko": "국내 DRM 업체 중 매출 1위인 데이터 보안 소프트웨어 기업"
+ },
+ "overview": {
+  "en": [
+   "The company was founded in 2000 and commercialised DRM (digital rights management) technology in Korea for the first time. Its core product, Fasoo Enterprise DRM, encrypts documents, drawings and images so that access controls remain with the file when it is moved or sent outside the organisation. The company changed its name from 파수 to 파수AI at its March 2026 annual general meeting.",
+   "Revenue is split into data security (44% of FY2025), application security (18%), information security consulting (3%) and maintenance (35%). Maintenance revenue comes from servicing previously delivered security solutions, with paid maintenance contract renewal above 90% and an average rate of 14%, according to the report. The report says this revenue accumulates as the customer base grows. Application security is run through Sparrow, an 89%-owned subsidiary that offers a DevSecOps platform. The company also sells Ellm, an on-premise enterprise small language model, which received GS certification in November 2025.",
+   "The report ranks the company first by revenue among Korean DRM vendors and describes the domestic DRM market as a three-firm field with Softcamp and MarkAny. Its US subsidiary Fasoo, Inc. recorded KRW 1.9bn of revenue in FY2025. On 1 June 2026 it merged with Konsilix, a US AI platform and consulting firm, to form Symbologic. The ownership structure of the new entity has not yet been disclosed."
+  ],
+  "ko": [
+   "파수AI는 2000년에 설립되어 국내 최초로 DRM(디지털 저작권 관리) 기술을 상용화한 문서 및 데이터 보안 소프트웨어 기업이다. 대표 제품인 Fasoo Enterprise DRM은 문서, 도면, 이미지 파일에 암호화를 적용하여 파일이 조직 밖으로 이동하거나 전송되어도 접근 권한이 유지되도록 한다. 2026년 3월 정기주주총회에서 사명을 파수에서 파수AI로 변경했다.",
+   "매출은 데이터 보안(2025년 매출 비중 44%), 애플리케이션 보안(18%), 정보보호컨설팅(3%), 유지관리(35%)로 나뉜다. 유지관리 매출은 기존에 납품한 보안 솔루션의 유지보수에서 발생하며, 보고서에 따르면 유상유지관리 계약율은 90%를 상회하고 평균 요율은 14%다. 고객사가 늘어날수록 이 매출이 누적으로 증가한다고 보고서는 설명한다. 애플리케이션 보안은 지분 89%를 보유한 자회사 스패로우가 DevSecOps 사업으로 담당한다. 온프레미스 방식의 기업형 소규모 언어모델 Ellm도 판매하며, Ellm은 2025년 11월 GS인증을 취득했다.",
+   "보고서는 국내 DRM 기업 중 파수AI의 매출이 1위라고 밝히며, 국내 DRM 시장을 파수AI, 소프트캠프, 마크애니 3사 구도로 설명한다. 미국 법인 Fasoo, Inc.는 2025년에 19억원의 매출을 냈으며, 2026년 6월 1일 미국 현지 AI 플랫폼 및 컨설팅 업체 컨실릭스와 합병해 심볼로직으로 출범했다. 신규 법인의 지분 구조는 아직 공시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue split",
+   "ko": "2025년 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Data security",
+    "ko": "데이터 보안",
+    "pct": 44
+   },
+   {
+    "en": "Maintenance",
+    "ko": "유지관리",
+    "pct": 35
+   },
+   {
+    "en": "Application security",
+    "ko": "애플리케이션 보안",
+    "pct": 18
+   },
+   {
+    "en": "Information security consulting",
+    "ko": "정보보호컨설팅",
+    "pct": 3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Fasoo Enterprise DRM (FED): encrypts unstructured data as it is created and keeps access controls when files move or leave the organisation, with channel-level policies for printing, screen capture and email",
+   "ko": "Fasoo Enterprise DRM(FED): 비정형 데이터 생성 시 자동 암호화를 적용하고, 파일이 이동하거나 외부로 나가도 접근 통제를 유지하며, 출력, 화면 캡처, 메일 전송 등 채널별 보안 정책을 적용"
+  },
+  {
+   "en": "Wrapsody data governance platform, with Wrapsody Drive (2023) and Wrapsody Cloud (2024): manages documents, files and data across detection, classification, encryption and monitoring",
+   "ko": "데이터 거버넌스 플랫폼 Wrapsody(Wrapsody Drive 2023년, Wrapsody Cloud 2024년 추가): 문서, 파일, 데이터의 탐지, 분류, 암호화, 모니터링을 포괄"
+  },
+  {
+   "en": "Fasoo DSP Cloud: cloud data security platform that covers the security gap between on-premise and cloud environments",
+   "ko": "Fasoo DSP Cloud: 온프레미스와 클라우드 경계의 보안 공백을 메우는 클라우드 데이터 보안 플랫폼"
+  },
+  {
+   "en": "DSPM product (launched 2025): identifies data location, access rights and security status in cloud environments",
+   "ko": "DSPM 제품(2025년 출시): 클라우드 환경에서 데이터의 위치, 접근 권한, 보안 상태를 파악"
+  },
+  {
+   "en": "Ellm: enterprise small language model built on-premise, using only internal company data with no external transfer",
+   "ko": "Ellm: 자체 서버에 구축하는 기업형 소규모 언어모델, 외부 데이터 전송 없이 기업 내부 데이터만 사용"
+  },
+  {
+   "en": "Sparrow Enterprise (application security, through subsidiary Sparrow): SAST, DAST, RASP and SCA in one platform for software security",
+   "ko": "스패로우 엔터프라이즈(자회사 스패로우): 정적분석(SAST), 동적분석(DAST), 자기방어(RASP), 오픈소스 관리(SCA)를 통합한 소프트웨어 보안 플랫폼"
+  },
+  {
+   "en": "FDR (data identification and classification) and FRV (user behaviour-based risk management) solutions, named in the report",
+   "ko": "FDR(데이터 식별 및 분류) 및 FRV(사용자 행동 기반 리스크 관리) 솔루션, 보고서에서 언급"
+  },
+  {
+   "en": "Information security consulting: ISO 27001 and ISMS certification audits, critical infrastructure vulnerability assessment, penetration testing and privacy consulting",
+   "ko": "정보보호컨설팅: ISO27001 및 ISMS 인증심사, 주요정보통신기반시설 취약점 분석평가, 모의해킹, 개인정보보호 컨설팅"
+  }
+ ],
+ "customers": {
+  "en": "Large Korean groups including Samsung, POSCO, CJ and Lotte have adopted the company's DRM, and it has delivery records with central government ministries and public agencies. The company states it has more than 1,500 customers, including public institutions, financial firms and large companies. Overseas, the report names GE and TRW as customers for CAD drawing security, and it notes an annual renewal contract with GE.",
+  "ko": "삼성, 포스코, CJ, 롯데 등 주요 대기업이 파수AI의 DRM을 채택했으며, 중앙부처와 공공기관에도 납품 실적이 있다. 회사는 공공기관, 금융, 대기업을 포함해 1,500개 이상의 고객사를 보유하고 있다고 밝혔다. 해외에서는 보고서가 GE와 TRW를 CAD 도면 보안 고객으로 언급했으며, GE와는 연간 리뉴얼 계약이 있다고 설명했다."
+ },
+ "competition": {
+  "en": "According to the report, the company ranks first by revenue among Korean DRM vendors. The report describes the domestic DRM market as a three-firm field with Softcamp and MarkAny. The report notes that the company's DRM has an advantage in compatibility with existing encrypted files, which limited the competitiveness of later entrants. For CAD drawing security, the report says Mac OS and CAD file format support differentiate it from foreign vendors.",
+  "ko": "보고서 기준 파수AI는 국내 DRM 기업 중 매출 1위다. 보고서는 국내 DRM 시장을 파수AI, 소프트캠프, 마크애니 3사 구도로 설명한다. 보고서는 기존 암호화 파일과의 호환성 때문에 후발 진입자의 경쟁력이 제한되었다고 밝혔다. CAD 도면 보안에서는 Mac OS와 CAD 파일 형식 지원이 외산 업체와의 차별점이라고 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Commercialised DRM technology in Korea for the first time, founded by CEO Cho Gyu-gon",
+   "ko": "국내 최초로 DRM 기술을 상용화, 조규곤 대표가 주도"
+  },
+  {
+   "year": "2013",
+   "en": "Listed on KOSDAQ in October and expanded its business scope",
+   "ko": "10월 코스닥 상장 후 사업 영역을 본격적으로 확대"
+  },
+  {
+   "year": "2018",
+   "en": "Spun off its application security business into Sparrow in May",
+   "ko": "5월 애플리케이션 보안 사업을 스패로우로 물적분할"
+  },
+  {
+   "year": "2024",
+   "en": "Launched the Ellm sLLM solution in March and acquired the CPS business unit of Parosnetworks",
+   "ko": "3월 sLLM 솔루션 Ellm 출시, 파로스네트웍스의 CPS 사업부문 영업양수"
+  },
+  {
+   "year": "2025",
+   "en": "Launched a DSPM product for cloud data security posture management",
+   "ko": "클라우드 데이터 보안 상태 관리 DSPM 제품 출시"
+  },
+  {
+   "year": "2026",
+   "en": "Changed its name from 파수 to 파수AI at the March annual general meeting, and its US subsidiary merged with Konsilix to form Symbologic in June",
+   "ko": "3월 정기주주총회에서 사명을 파수AI로 변경, 6월 미국 법인이 컨실릭스와 합병해 심볼로직 출범"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report says the 2030 value-up plan targets 20% annual revenue growth, a 25% operating margin and a 30% shareholder return ratio. In FY2025 the company recorded 1.2% revenue growth, a 5.4% operating margin and a 42.5% shareholder return ratio, and the report notes large gaps to target in every metric except shareholder return.",
+   "ko": "보고서에 따르면 2025년 6월 발표된 기업가치 제고 계획의 2030년 목표는 연평균 매출성장률 20%, 영업이익률 25%, 주주환원율 30%다. 2025년 실적은 매출성장률 1.2%, 영업이익률 5.4%, 주주환원율 42.5%였으며, 보고서는 주주환원율을 제외하고는 목표치와 차이가 크다고 설명했다."
+  },
+  {
+   "en": "The report says reaching the targets depends mainly on a successful entry into the US market and on diversifying domestic revenue, with new enterprise AI and DSPM solutions needing to make a real revenue contribution in the domestic security market.",
+   "ko": "보고서는 목표 달성의 핵심이 미국 시장 진입의 성공과 국내 매출 다각화이며, 국내에서는 기업용 AI와 DSPM 등 신규 솔루션의 실질적인 매출 기여가 필수적이라고 설명했다."
+  },
+  {
+   "en": "The report expects FY2026 revenue of KRW 49.2bn, up 5.4%, supported by rising demand for solutions that identify and classify data, the first step in data security. It also expects the FDR and FRV solutions to spread as the government's multi-layer security framework is introduced.",
+   "ko": "보고서는 2026년 매출이 492억원으로 전년 대비 5.4% 증가할 것으로 기대했다. 데이터 보안의 첫 단계인 식별 및 분류 솔루션 수요 확대가 근거로 제시되었으며, 다층보안체계 도입에 따라 FDR과 FRV 솔루션이 확산될 것으로 보았다."
+  },
+  {
+   "en": "The report notes that the share price stays near the bottom of its PBR band, even though the importance of data security is rising and the company's business opportunities are expanding.",
+   "ko": "보고서는 데이터 보안의 중요성이 높아지며 파수AI의 사업 기회가 확대되고 있음에도 주가는 PBR 밴드 하단에 머무른다고 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Results are well behind the 2030 value-up targets for revenue growth and operating margin, and the report says the targets depend on the US entry and new domestic products succeeding.",
+   "ko": "매출성장률과 영업이익률이 2030년 기업가치 제고 목표와 큰 차이를 보이고 있으며, 목표 달성은 미국 시장 진입과 신규 국내 솔루션의 성과에 달려 있다고 보고서는 설명했다."
+  },
+  {
+   "en": "Operating profit fell to KRW 2.5bn in FY2025 from KRW 3.9bn in FY2024, and EPS fell 40.8% year on year. The US subsidiary Fasoo, Inc. posted a net loss of KRW 2.1bn in FY2025 on revenue of KRW 1.9bn.",
+   "ko": "영업이익은 2024년 39억원에서 2025년 25억원으로 감소했으며, EPS는 전년 대비 40.8% 감소했다. 미국 법인 Fasoo, Inc.는 2025년 매출 19억원에 순손실 21억원을 기록했다."
+  },
+  {
+   "en": "The ownership structure of the new US entity Symbologic, formed through the merger with Konsilix, has not been disclosed.",
+   "ko": "컨실릭스와의 합병으로 출범한 미국 신규 법인 심볼로직의 지분 구조는 아직 공시되지 않았다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder group, Cho Gyu-gon and five others, holds 19.50%. The company's shareholder return ratio was 42.5% in FY2025, against a 30% target for 2030 set in the June 2025 value-up plan. Dividend yield was 2.3% in FY2025, and the report forecasts 2.8% for 2026F. The report does not discuss treasury shares.",
+  "ko": "최대주주 조규곤 외 5인이 19.50%를 보유하고 있다. 주주환원율은 2025년 42.5%였으며, 2025년 6월 발표된 기업가치 제고 계획의 2030년 목표는 30%다. 배당수익률은 2025년 2.3%였고, 보고서는 2026년 2.8%를 예상했다. 보고서는 자기주식에 대해서는 다루지 않았다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "93568",
+  "date": "2026-06-17",
+  "title": "국내 매출 1위의 문서 보안 전문 기업",
+  "page": "https://m.stock.naver.com/research/company/93568"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

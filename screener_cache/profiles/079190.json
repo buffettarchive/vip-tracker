@@ -1,0 +1,80 @@
+{
+ "tagline": {
+  "en": "Wireless antenna and communication device maker, mainly for mobile phones",
+  "ko": "휴대폰 중심의 무선통신 안테나와 통신기기를 개발 제조하는 업체"
+ },
+ "overview": {
+  "en": [
+   "KESPION was founded in June 1998 and listed on the KOSDAQ market in November 2005. It describes itself as an R&D-focused developer and manufacturer of wireless communication devices. According to the company, it moved early to secure the market for LDS antennas used in mobile communication.",
+   "The company sells antennas and wireless communication solutions to industrial customers. Its product range covers short-range antennas for NFC, MST and WPC, wireless access point (AP) routers, vehicle antennas, and outdoor wireless communication solutions. It also runs a defense business that supplies military communication electronics. In FY2025, the communication segment accounted for 94.00% of revenue and the defense segment for 6.00%.",
+   "The communication segment is delivered directly to customers through a local subsidiary in Vietnam, where the company has set up a production subsidiary to respond quickly to the needs of its major affiliated overseas subsidiaries. The defense segment is delivered directly to customers through a main subsidiary. Total revenue was KRW 44.15bn in FY2025, KRW 32.60bn in FY2024 and KRW 62.64bn in FY2023, based on the company's sales table."
+  ],
+  "ko": [
+   "케스피온은 1998년 6월 설립되어 2005년 11월 코스닥 시장에 상장했다. 회사는 R&D 중심의 무선통신기기 개발 및 제조업체라고 밝히고 있으며, 이동통신용 LDS 안테나 시장을 앞서 선점했다고 설명하고 있다.",
+   "회사는 산업 고객에게 안테나와 무선통신 솔루션을 판매한다. 제품군은 NFC, MST, WPC 등 근거리통신 안테나, 무선 공유기(AP), 차상안테나, 옥외 무선 통신 솔루션으로 구성되어 있다. 국방 분야에서는 군통신전자기기 사업도 영위하고 있다. 2025년 기준 통신 외 부문이 매출의 94.00%, 국방 부문이 6.00%를 차지했다.",
+   "통신 부문은 베트남 현지 법인이 납품처에 직접 납품하는 방식이다. 회사는 주요 관계회사 현지법인의 요구에 신속히 대응하기 위해 베트남에 현지 생산법인을 설립해 운영하고 있다. 국방 부문은 주요 종속회사가 납품처에 직접 납품한다. 판매실적 표 기준 매출액은 제28기 44,150백만원, 제27기 32,599백만원, 제26기 62,638백만원이다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Mobile phone antennas, including LDS antennas, used in mobile communication devices",
+   "ko": "이동통신용 LDS 안테나 등 휴대폰용 안테나"
+  },
+  {
+   "en": "Short-range communication antennas for NFC, MST and WPC",
+   "ko": "NFC, MST, WPC 등 근거리통신 안테나"
+  },
+  {
+   "en": "Wireless access point (AP) routers",
+   "ko": "무선 공유기(AP)"
+  },
+  {
+   "en": "Vehicle antennas (차상안테나)",
+   "ko": "차상안테나"
+  },
+  {
+   "en": "Outdoor wireless communication solutions for various industries",
+   "ko": "다양한 산업의 요구에 맞춘 옥외 무선 통신 솔루션"
+  },
+  {
+   "en": "Defense products for remote operation control (원격운용통제탄), used in remote control wireless devices and others",
+   "ko": "원격운용통제탄 등 국방용 제품, 원격제어무선장치 등에 사용"
+  }
+ ],
+ "customers": {
+  "en": "The source does not name individual customers. Communication products are delivered directly to customers through the Vietnam subsidiary, and defense products are delivered directly through a main subsidiary. The company also says it discloses contracts that exceed 10% of prior-year revenue or are otherwise material.",
+  "ko": "사업보고서에는 개별 고객명이 기재되어 있지 않다. 통신 제품은 베트남 현지 법인이, 국방 제품은 주요 종속회사가 납품처에 직접 납품한다. 회사는 전기 매출 대비 10% 이상의 대규모 계약이나 중요한 계약은 공시를 통해 알린다고 밝혔다."
+ },
+ "competition": {
+  "en": "The source does not state a market share or rank. It says competition in the mobile phone antenna and other parts business is intensifying. To maintain profitability, the company cites in-house sourcing of key parts, higher volumes, cost reduction and yield improvement. No competitors are named.",
+  "ko": "사업보고서에 시장점유율이나 순위는 기재되어 있지 않다. 휴대폰 안테나 및 기타 부품 사업의 경쟁이 심화되고 있다고 밝혔다. 수익성 유지를 위해 주요 부품 내재화, 수량 증대, 원가절감, 수율 개선을 추진하고 있다고 설명했다. 경쟁사명은 언급되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "1998",
+   "en": "Company founded in June 1998",
+   "ko": "1998년 6월 설립"
+  },
+  {
+   "year": "2005",
+   "en": "Listed on the KOSDAQ market in November 2005",
+   "ko": "2005년 11월 코스닥 시장 상장"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The company states that competition in the mobile phone antenna and other parts business is intensifying.",
+   "ko": "회사는 휴대폰 안테나 및 기타 부품 사업의 경쟁이 심화되고 있다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000021",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

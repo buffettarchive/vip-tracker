@@ -1,0 +1,110 @@
+{
+ "tagline": {
+  "en": "Telecom core network solutions for Korean mobile carriers, from voice core to IMS and 5G SA",
+  "ko": "국내 이동통신사에 코어망 통신 솔루션을 공급하는 회사이다."
+ },
+ "overview": {
+  "en": [
+   "The company develops and supplies telecom solutions for the core network of mobile carriers, and it operates as a single business unit. Core network solutions are generally built to international standards and then customized technically for each carrier's service environment. Its main customers are SKT, SKB and LGU+, and most revenue is generated in Korea. The company groups its products into voice core network solutions, wireless data solutions and element technologies. Voice core products include HLR/UDM and GLR, while wireless data centers on IMS, including VoLTE. Element technologies, such as an in-memory database, a development platform and protocol stacks, are developed in-house and used in its solutions.",
+   "Carriers set a solution investment budget each year based on system aging, network evolution and new service launches, then select vendors through competitive bidding. The winning vendor runs a project lasting from six months to as long as two years. In wireless data, projects can also start when the company proposes new service ideas, gathered internally and externally, to carriers. The company says it needs no production facilities, and server and other raw material costs are priced separately when a product is supplied.",
+   "Total revenue for the 26th fiscal year (제 26 기) was KRW 38.35bn, compared with KRW 44.85bn in the 25th fiscal year (제 25 기). The order table in the same report shows total orders of KRW 61.20bn, of which KRW 38.35bn had been delivered and KRW 22.85bn remained as backlog. The report also states that new products supplied since 2019 include MEC and the 5G SA core functions NRF and NSSF."
+  ],
+  "ko": [
+   "텔코웨어는 이동통신사의 코어망(Core Network)에 들어가는 통신 솔루션을 개발해 공급한다. 단일 사업부로 운영되며, 핵심망 솔루션은 대체로 국제 규격에 따라 제작된 뒤 이동통신 사업자의 서비스 환경에 맞게 기술적으로 커스터마이징된다. 주요 매출처는 SKT, SKB, LGU+이며 매출 대부분은 국내에서 발생한다. 제품은 음성핵심망 솔루션, 무선데이터 솔루션, 요소기술로 구분된다. 음성핵심망에는 HLR/UDM, GLR 등이 있고 무선데이터에는 VoLTE를 포함한 IMS가 있다. 요소기술인 메인 메모리 데이터베이스, 솔루션 개발 플랫폼, 프로토콜 스택은 자체 개발해 사용하고 있다.",
+   "이동통신 사업자는 매년 시스템 노후화에 따른 교체, 망의 진화, 신규 서비스 출시 등을 고려해 솔루션 투자예산을 정하고 경쟁입찰로 공급 업체를 선정한다. 낙찰 업체는 6개월에서 길게는 2년 동안 프로젝트를 수행한다. 무선데이터 분야에서는 사내외에서 수집한 신규 서비스 아이디어를 통신사에 제안해 프로젝트가 만들어지기도 한다. 회사는 제조업과 같은 생산 설비가 따로 필요하지 않으며, 서버 등 원재료 가격은 제품 공급 시 별도 산정된다고 설명했다.",
+   "제 26 기 매출은 38,351,280천원으로, 제 25 기 44,852,926천원에서 감소했다. 같은 보고서의 수주 표에 따르면 수주총액은 61,203,956천원이며 기납품액은 38,351,280천원, 수주잔고는 22,852,676천원이다. 보고서는 2019년 이후 신규로 공급한 제품으로 MEC와 5G SA 코어망의 NRF, NSSF를 제시했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "Revenue by product group, fiscal 26 (제 26 기)",
+   "ko": "제 26 기 매출"
+  },
+  "items": [
+   {
+    "en": "Voice core network solutions (KRW 7.48bn)",
+    "ko": "음성핵심망 솔루션 (7,482,015천원)",
+    "pct": 19.5
+   },
+   {
+    "en": "Wireless data solutions (KRW 30.46bn)",
+    "ko": "무선데이터 솔루션 (30,464,865천원)",
+    "pct": 79.4
+   },
+   {
+    "en": "Other, including Telcobase (KRW 0.40bn)",
+    "ko": "기타, 텔코베이스 등 (404,400천원)",
+    "pct": 1.1
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "HLR/UDM: manages subscriber location and service data in mobile networks, enabling incoming calls and controlling call setup and supplementary services",
+   "ko": "HLR/UDM: 이동통신망에서 가입자의 위치정보와 서비스정보를 관리하며, 착신 연결과 발신 및 부가서비스 제어를 담당한다."
+  },
+  {
+   "en": "GLR: enables international roaming between carriers by controlling subscriber location and profile data across different network types",
+   "ko": "GLR: 이동통신 사업자 간 국제 로밍 서비스를 가능하게 하며, 규격이 다른 네트워크 간 가입자 위치정보와 프로파일을 제어한다."
+  },
+  {
+   "en": "NPDB: database solution that supports number portability, letting subscribers keep their number when changing carriers",
+   "ko": "NPDB: 번호이동성 서비스를 가능하게 하는 데이터베이스 솔루션이다."
+  },
+  {
+   "en": "IMS: IP-based platform for multimedia services, including VoLTE for HD voice over LTE, and a CNF-based IMS offering for core network cloud evolution",
+   "ko": "IMS: 영상과 대용량 데이터 등 멀티미디어 통신을 IP 기반으로 제공하는 플랫폼이며, VoLTE를 포함한다. 최근에는 CNF 기반 IMS도 공급하고 있다."
+  },
+  {
+   "en": "NRF: manages network function profile information and performs device authentication for the 5G core",
+   "ko": "NRF: 5G 코어망에서 NF 프로파일 정보를 관리하고 장비 인증을 수행하는 시스템이다."
+  },
+  {
+   "en": "NSSF: selects the optimal network slice for the service a user requests in a 5G network",
+   "ko": "NSSF: 5G망에서 사용자가 요청한 서비스에 맞는 최적의 네트워크 슬라이스를 제공하는 솔루션이다."
+  },
+  {
+   "en": "MEC: small data centers at base stations and exchanges that shorten transmission distance for low latency and high bandwidth, used for AR/VR, cloud gaming and smart factories",
+   "ko": "MEC: 기지국과 교환기에 소규모 데이터 센터를 두어 전송 구간을 줄이는 기술이며, 초저지연과 광대역 특성을 구현한다."
+  }
+ ],
+ "customers": {
+  "en": "SK Telecom is the largest customer and has maintained a cooperative relationship since the company was founded. LG U+ has been supplied since its first sales in 2002. Other domestic customers named in the source are SKB and LGU+. The source states that domestic sales account for 100% of revenue, and products are sold to a limited number of mobile carriers.",
+  "ko": "SK텔레콤은 최대 고객이며 설립 이후 협력관계를 유지하고 있다. LG유플러스는 2002년 첫 매출 발생 이후 꾸준히 솔루션을 공급하고 있다. 국내 매출처로는 SKT, SKB, LGU+가 있으며 국내 매출 비중은 100%이다. 제품은 제한된 통신 사업자를 대상으로 판매된다."
+ },
+ "competition": {
+  "en": "The source does not state a market share or rank, and it names no competitors. Every supply contract is awarded through competitive bidding with benchmark tests, and the report says commercial experience is important, making entry very difficult for vendors without proven technology and experienced staff. The source also describes its R&D staff as coming from SK Telecom, LG Electronics and Motorola. The server supply market is described as stable, without monopoly.",
+  "ko": "보고서에는 시장점유율이나 순위가 기재되어 있지 않으며 경쟁사도 언급되지 않았다. 모든 공급은 벤치마크 테스트를 포함한 경쟁입찰로 이루어지며, 상용화 경험이 중요한 요소로 작용해 검증된 기술력과 숙련 인력이 없는 업체의 진입은 매우 어렵다. 주요 연구개발 인력은 SK텔레콤, LG전자, 모토로라 출신이다. 서버 공급 시장은 독과점 없이 안정적이다고 설명되었다."
+ },
+ "milestones": [
+  {
+   "year": "2002",
+   "en": "First sales to LG U+, after which the company has continuously supplied solutions to the carrier",
+   "ko": "LG유플러스에 첫 매출이 발생했으며, 이후 꾸준히 솔루션을 공급하고 있다."
+  },
+  {
+   "year": "2019",
+   "en": "Began supplying new products, including MEC and the 5G SA core functions NRF and NSSF",
+   "ko": "MEC 및 5G SA 코어망의 NRF, NSSF 등 신규 제품 공급을 시작했다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Products are sold to a limited number of mobile carriers, and the report states that domestic sales account for 100% of revenue",
+   "ko": "제품은 제한된 통신 사업자에게 판매되며 국내 매출 비중은 100%이다."
+  },
+  {
+   "en": "Every supply contract is awarded through competitive bidding, and carriers set solution budgets each year, so awards depend on each year's bids",
+   "ko": "모든 공급은 경쟁입찰로 이루어지며 통신 사업자가 매년 투자예산을 정하므로 수주는 해마다 입찰 결과에 좌우된다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000726",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

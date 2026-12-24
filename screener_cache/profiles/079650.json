@@ -1,0 +1,77 @@
+{
+ "tagline": {
+  "en": "Korean maker of ready-mixed concrete, utility poles and piles for construction projects",
+  "ko": "건설 현장에 레미콘, 전주, 파일 등 콘크리트제품을 공급하는 국내 업체"
+ },
+ "overview": {
+  "en": [
+   "The group reports in two business divisions, concrete product manufacturing and energy solutions. Concrete products account for all reported sales. The main items are ready-mixed concrete, utility poles, high-strength piles and hume pipes, along with some resold goods such as joint bands. The energy solutions division, which covers electric vehicle chargers, had no sales in the reporting period.",
+   "Sales are made to order from builders and other buyers, and payment follows each customer's terms. Public agencies buy only after winning a bid through the Public Procurement Service. All sales are domestic. Current-term revenue was KRW 45.1bn, up from KRW 35.7bn in the prior term.",
+   "The source describes competition as intense in both main product lines. Ready-mixed concrete is a time-limited product, and several ready-mixed concrete firms operate in the Gwangju area. Secondary products also faced two to three additional local competitors. The source gives no market share or rank for the company."
+  ],
+  "ko": [
+   "연결회사는 콘크리트제품 제조와 에너지솔루션 2개 사업부문으로 운영된다. 보고 기간 매출은 모두 콘크리트제품 부문에서 발생했다. 주요 품목은 레미콘, 전주, 고강도파일, 흄관이며 조인트밴드 등 상품 매출도 일부 있다. 전기자동차 충전기를 다루는 에너지솔루션 부문은 보고 기간에 매출이 없었다.",
+   "판매는 건설업체 등 수요자의 주문에 따라 이루어지며 대금은 업체별 결제조건에 따라 받는다. 공공기관은 조달청 입찰에 낙찰되어야 납품할 수 있다. 매출은 전량 내수이다. 제52기 당기 매출액은 451.0억원으로 제51기 357.0억원보다 증가했다.",
+   "원문은 주력 두 품목 모두 경쟁이 치열하다고 설명한다. 레미콘은 시간적 제한이 있는 제품으로 광주지역에 레미콘 업체가 여럿 난립해 있다. 2차제품 역시 같은 지역에 법인 2~3개가 새로 생겨 영업 경쟁이 심해졌다. 원문에는 회사의 시장점유율이나 순위가 나와 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Ready-mixed concrete, a time-limited product delivered to construction sites on order",
+   "ko": "레미콘, 시간적 제한이 있어 현장 주문에 따라 공급되는 제품"
+  },
+  {
+   "en": "Utility poles, including electric poles (한전주) and telecom poles (통신주), used in power and telecom networks",
+   "ko": "한전주와 통신주 등 전주, 전력 및 통신망에 사용된다"
+  },
+  {
+   "en": "High-strength piles, used as construction foundation materials",
+   "ko": "고강도파일, 건설 기초 자재로 사용된다"
+  },
+  {
+   "en": "Hume pipes, concrete pipes used in construction",
+   "ko": "흄관, 건설에 쓰이는 콘크리트 관이다"
+  },
+  {
+   "en": "Resold goods such as joint bands",
+   "ko": "조인트밴드 등 상품, 외부에서 구입해 판매하는 품목이다"
+  },
+  {
+   "en": "Electric vehicle chargers, energy solutions division with no sales in the reporting period",
+   "ko": "전기자동차 충전기, 에너지솔루션 부문 제품으로 보고 기간 매출이 없었다"
+  }
+ ],
+ "customers": {
+  "en": "Customers include public agencies, large construction companies and individual customers. Ready-mixed concrete buyers are not specified as one group, and multiple suppliers often deliver to the same large site. Public agencies buy only after winning a Public Procurement Service bid.",
+  "ko": "고객은 관공서, 대형 건설사, 개인고객까지 다양하다. 레미콘 수요처는 특정되어 있지 않으며 큰 현장은 여러 업체가 동시에 납품한다. 공공기관은 조달청 입찰에 낙찰되어야 판매할 수 있다."
+ },
+ "competition": {
+  "en": "The source gives no market share or rank for the company and names no competitors. It describes competition as intense in ready-mixed concrete, where several firms operate in the Gwangju area, and in secondary products, where two to three additional local firms entered.",
+  "ko": "원문은 회사의 시장점유율이나 순위를 제시하지 않으며 경쟁사를 명시하지 않는다. 광주지역 레미콘 업체 난립과 2차제품 분야 법인 2~3개 증가로 경쟁이 치열하다고 설명한다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Competition in ready-mixed concrete is intense, with several firms in the Gwangju area, and the company's sales volume depends on local demand for the product.",
+   "ko": "레미콘은 광주지역 업체가 여럿 난립해 경쟁이 치열하다."
+  },
+  {
+   "en": "Competition in secondary products increased after two to three additional local firms entered the area.",
+   "ko": "2차제품은 같은 지역에 법인 2~3개가 새로 생겨 영업 경쟁이 심해졌다."
+  },
+  {
+   "en": "The energy solutions division has shown no clear results so far, and the source notes that EV charger technology is changing quickly.",
+   "ko": "에너지솔루션 부문은 현재까지 뚜렷한 성과가 없으며 전기차 충전기 기술이 빠르게 변하고 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260316000539",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

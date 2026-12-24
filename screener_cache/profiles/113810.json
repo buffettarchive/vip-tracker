@@ -1,0 +1,53 @@
+{
+ "tagline": {
+  "en": "Automotive muffler maker supplying exhaust system parts, mainly to GM Korea",
+  "ko": "자동차 배기계 소음기 제조, 주요 고객은 한국지엠"
+ },
+ "overview": {
+  "en": [
+   "Dgenx develops and manufactures mufflers, a core component of automotive exhaust systems that reduces exhaust emissions, noise and vibration. The company reports one business segment, muffler manufacturing, so its end market is the automotive and auto parts industry.",
+   "Dgenx develops products at the request of automakers and then produces and delivers them according to each automaker's production plan. Volumes are not fixed in advance, so the company does not disclose order volume or order backlog. Revenue fell from KRW 89,539,245 thousand in FY2024 to KRW 80,356,641 thousand in FY2025, and the reported figures include revenue classified as discontinued operations.",
+   "Domestic sales, including exports, go directly from Dgenx to automakers. Where Dgenx has an overseas subsidiary, sales pass through that subsidiary to the automaker. The company states that its sales strategy rests on its position as a major supplier to GM and on pursuing new models through quality and price competitiveness."
+  ],
+  "ko": [
+   "디젠스는 자동차 배기계의 핵심 부품인 소음기를 개발하고 제조한다. 소음기는 배기가스의 유해물질과 소음 및 진동을 줄이는 역할을 한다. 회사는 머플러 제조라는 단일 사업부문으로 운영되며, 전방산업은 자동차 및 자동차부품 산업이다.",
+   "디젠스는 완성차 업체의 의뢰를 받아 제품을 개발한 뒤 업체의 생산계획에 따라 생산하여 납품한다. 물량이 사전에 확정되지 않아 수주물량과 수주잔고는 공시하지 않는다. 매출은 2024년도 89,539,245천원에서 2025년도 80,356,641천원으로 감소했으며, 이 금액에는 중단영업으로 분류된 매출이 포함되어 있다.",
+   "국내 판매와 수출은 디젠스가 완성차 업체에 직접 판매하는 방식이다. 해외에 현지법인이 있는 경우에는 현지법인을 거쳐 완성차 업체에 판매한다. 회사는 주요 고객인 GM의 주요 공급업체 위치를 공고히 하고, 품질과 가격 경쟁력을 바탕으로 신규 차종 수주를 강화하는 것을 판매전략으로 제시하고 있다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Exhaust manifold: carries combustion gas from the engine to the catalytic converter and muffler, in cast or fabricated form, and is now integrated with the converter to shorten light-off time for emission rules",
+   "ko": "배기 매니폴드: 엔진의 연소 배기가스를 촉매 컨버터와 소음기로 전달하며, 주물형과 가공형으로 구분된다. 현재는 컨버터와 일체형으로 만들어 배기가스 정화 시간을 줄이고 있다"
+  },
+  {
+   "en": "Catalytic converter: uses a catalyst-coated substrate to convert harmful gases such as HC, CO, NOx and particulates into less harmful compounds",
+   "ko": "카탈리틱 컨버터: 촉매가 코팅된 담체를 통과시켜 탄화수소, 일산화탄소, 질소산화물, 매연 입자 등 유해가스를 저감하는 장치이다"
+  },
+  {
+   "en": "Bellows tube: absorbs thermal expansion and engine vibration in the exhaust system to improve noise, vibration and durability",
+   "ko": "벨로우즈 튜브: 배기계의 열팽창과 엔진 진동을 흡수하여 소음, 진동 및 내구성을 높인다"
+  },
+  {
+   "en": "Muffler: attenuates exhaust noise and back pressure through perforated tubes, baffles and absorption material, and is the company's main product",
+   "ko": "소음기: 다공형 튜브, 격벽, 흡음재를 통해 배기소음과 배압을 줄이는 부품이며, 회사의 주력 제품이다"
+  }
+ ],
+ "customers": {
+  "en": "In FY2025, GM Korea was the largest customer at KRW 57,427,957 thousand, followed by Renault Korea at KRW 12,206,039 thousand, Nissan Trading at KRW 6,107,229 thousand, and Shanghai GM at KRW 457,955 thousand. Other customers totaled KRW 4,157,461 thousand. The same table covers FY2024 and FY2023. The figures include discontinued operations revenue.",
+  "ko": "2025년도 주요 매출처는 한국지엠이 57,427,957천원으로 가장 많았고, 르노코리아 12,206,039천원, 닛산트레이딩 6,107,229천원, 상하이지엠(유) 457,955천원이었다. 기타 매출처는 4,157,461천원이었다. 같은 표에 2024년도와 2023년도 실적도 실려 있으며, 금액에는 중단영업 매출이 포함되어 있다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318001189",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

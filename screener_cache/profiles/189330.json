@@ -1,0 +1,152 @@
+{
+ "tagline": {
+  "en": "NVIDIA GPU AI infrastructure software, plus vision AI and digital twin solutions",
+  "ko": "엔비디아 GPU 기반 AI 인프라 소프트웨어와 비전 AI, 디지털 트윈 솔루션 제공"
+ },
+ "overview": {
+  "en": [
+   "SeeLab (씨이랩) is a Korean AI software company founded in July 2010 and listed on KOSDAQ since February 2021. It runs three business divisions. AI Infra sells AstraGo, a GPU orchestration software that splits one physical GPU among several users and allocates GPUs automatically by job priority, bundled with NVIDIA DGX and GPU infrastructure that the company supplies under its NVIDIA sales rights. Vision AI sells XAIVA, which detects dangerous behaviour, protective gear use, fire and intrusion in CCTV or camera footage, and VidiGo, a subscription video summary and search service. Digital Twin builds simulation environments in which processes and equipment are modelled in a virtual space, mainly for large manufacturing customers and global semiconductor companies.",
+   "Revenue comes from software licence fees, NVIDIA product supply, and maintenance for AI Infra. Vision AI earns licence fees, development fees and technology fees. Digital Twin earns project-based development fees and technology fees. GPU and other hardware are purchased through domestic distributors. In 1H26 AI Infra made up 65 percent of revenue, Digital Twin 24 percent and Vision AI 11 percent. The company has two consolidated subsidiaries, XIILAB US INC. and Pento Co., Ltd., both 100 percent owned.",
+   "In the report's view, the company was upgraded to NVIDIA's highest partner tier, Elite, in April 2026, and it is positioned as a partner that builds complete GPU systems rather than only reselling software. The report notes that the company is one of 18 registered NVIDIA solution providers in Korea. Its 2025 revenue was KRW 10.3bn, and the report describes the company as one of two representative domestic suppliers of GPU orchestration software alongside Backend.AI by Lablup."
+  ],
+  "ko": [
+   "씨이랩은 2010년 7월 설립된 국내 AI 소프트웨어 기업으로, 2021년 2월 코스닥에 이전 상장했다. 사업부는 세 갈래다. AI 인프라 부문은 물리적 GPU를 여러 사용자가 나눠 쓰도록 하고 작업 우선순위에 따라 GPU를 자동 배분하는 오케스트레이션 솔루션 AstraGo를 판매하며, 엔비디아 제품 판매권을 바탕으로 DGX 등 GPU 인프라와 AstraGo를 함께 공급한다. 비전 AI 부문은 CCTV나 카메라 영상에서 위험행동, 보호구 착용 여부, 화재, 침입을 감지하는 XAIVA와 영상 요약, 검색을 구독형으로 제공하는 VidiGo를 판매한다. 디지털 트윈 부문은 공정과 설비를 가상 공간에서 시뮬레이션하는 환경을 구축하며, 주로 대기업 제조 고객과 글로벌 반도체 기업을 대상으로 한다.",
+   "수익은 AI 인프라의 경우 소프트웨어 라이선스 사용료, 엔비디아 제품 공급 수익, 유지보수 수익으로 구성된다. 비전 AI는 라이선스 사용료, 개발비, 기술료가 수익이며, 디지털 트윈은 프로젝트 단위 개발비와 기술료가 주된 수익이다. GPU 등 하드웨어는 국내 총판을 통해 매입한다. 2026년 상반기 매출 31억 원 가운데 AI 인프라가 65%, 디지털 트윈이 24%, 비전 AI가 11%를 차지했다. 연결 대상 종속기업은 미국의 XIILAB US INC.와 국내 펜토주식회사이며, 모두 지분 100%를 보유한다.",
+   "보고서에 따르면 씨이랩은 2026년 4월 엔비디아 파트너 등급 가운데 최고 단계인 엘리트로 승격했다. 국내 엔비디아 솔루션 공급업체는 씨이랩을 포함해 18개 업체가 등록되어 있다. 2025년 매출액은 103억 원이며, 보고서는 씨이랩을 래블업의 Backend.AI와 함께 국내 GPU 오케스트레이션 소프트웨어의 대표 공급사 중 하나로 소개했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H26 revenue share",
+   "ko": "2026년 상반기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "AI Infra",
+    "ko": "AI 인프라",
+    "pct": 65
+   },
+   {
+    "en": "Digital Twin",
+    "ko": "디지털 트윈",
+    "pct": 24
+   },
+   {
+    "en": "Vision AI",
+    "ko": "비전 AI",
+    "pct": 11
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "AstraGo: GPU orchestration software that partitions and schedules shared GPU resources, sold with NVIDIA DGX and GPU infrastructure",
+   "ko": "AstraGo: GPU 자원을 나눠 쓰고 작업별로 자동 배분하는 오케스트레이션 소프트웨어로, 엔비디아 DGX 등 GPU 인프라와 함께 공급"
+  },
+  {
+   "en": "NVIDIA DGX AI compute systems and enterprise software supplied by the company as an NVIDIA solution provider",
+   "ko": "엔비디아 DGX AI 컴퓨트 시스템과 엔터프라이즈 소프트웨어를 엔비디아 솔루션 공급업체로서 공급"
+  },
+  {
+   "en": "XAIVA: real-time video AI that detects dangerous behaviour, protective gear, fire and intrusion, offered server-based, on-device and as the XAIVA Safety industrial safety package",
+   "ko": "XAIVA: 위험행동, 보호구 착용, 화재, 침입을 실시간으로 감지하는 영상 AI로, 서버 구축형, 온디바이스, 산업안전 패키지 XAIVA Safety 형태로 공급"
+  },
+  {
+   "en": "VidiGo: subscription video summary and search service",
+   "ko": "VidiGo: 영상 요약과 검색을 제공하는 구독형 서비스"
+  },
+  {
+   "en": "Digital Twin platform: converts CAD design data to USD format and builds simulation of processes and equipment in virtual space",
+   "ko": "디지털 트윈 플랫폼: CAD 설계 데이터를 USD 형식으로 변환하고 공정과 설비를 가상 공간에서 시뮬레이션"
+  },
+  {
+   "en": "X-GEN: synthetic data generation solution used to create AI training data in virtual environments",
+   "ko": "X-GEN: 가상 환경에서 AI 학습 데이터를 만드는 합성데이터 생성 솔루션"
+  }
+ ],
+ "customers": {
+  "en": "AI Infra customers are research institutions, large companies, public institutions and data centre operators. Vision AI customers are in manufacturing, construction, defence and the public sector, and the company has started exports to Japan's transport sector. Digital Twin customers are mainly large manufacturing companies, and the company has carried out projects continuously for global semiconductor companies.",
+  "ko": "AI 인프라의 주요 고객은 연구기관, 대기업, 공공기관, 데이터센터 운영사다. 비전 AI 고객은 제조, 건설, 국방, 공공 분야이며 일본 교통 분야로 수출을 시작했다. 디지털 트윈은 대기업 제조 고객이 중심이며, 글로벌 반도체 기업을 대상으로 프로젝트를 연속 수행하고 있다."
+ },
+ "competition": {
+  "en": "The report does not state a market share for the company. It names NVIDIA, which acquired Run:ai at the end of 2024, as a competitor in operating software, and Lablup with Backend.AI as the other representative domestic GPU orchestration supplier. Competition is said to extend beyond basic functions to system integration, air-gapped deployment, fault response and on-site technical support. The company is one of 18 registered NVIDIA solution providers in Korea, and the report lists MDS Tech, Leaders Systems, MKScore and UCLICK as peers in that group. The report also notes that 2025 revenue of the NVIDIA distributors Ezwell AI, Benex and Megazone Cloud was measured on a 2025 basis.",
+  "ko": "보고서는 씨이랩의 시장 점유율을 제시하지 않았다. 경쟁사로는 2024년 말 Run:ai를 인수한 엔비디아와 국내에서 Backend.AI를 공급하는 래블업을 언급했다. 경쟁은 기본 기능을 넘어 기존 시스템 통합, 폐쇄망 구축, 장애 대응, 현장 기술지원까지 포함해 이뤄진다고 보고서는 설명했다. 국내 등록 솔루션 공급업체 가운데 엠키스코어, 리더스시스템, MDS테크, 유클릭 등이 같은 부류의 업체로 언급됐다."
+ },
+ "milestones": [
+  {
+   "year": "2010",
+   "en": "Founded in July 2010 as an AI software company by a former KT executive, starting with big data on Hadoop",
+   "ko": "2010년 7월 KT 출신 창업자가 하둡 기반 빅데이터 사업으로 설립"
+  },
+  {
+   "year": "2018",
+   "en": "Released the Uyuni deep learning middleware, laying the base for the AI Infra business",
+   "ko": "딥러닝 개발 미들웨어 우유니 출시로 AI 인프라 사업 기반 마련"
+  },
+  {
+   "year": "2020",
+   "en": "Joined the NVIDIA Partner Network in June 2020 and began selling software bundled with GPU hardware",
+   "ko": "2020년 6월 엔비디아 파트너 네트워크에 편입되어 소프트웨어와 GPU 하드웨어 패키지 사업 시작"
+  },
+  {
+   "year": "2021",
+   "en": "Transferred listing from KONEX to KOSDAQ in February 2021",
+   "ko": "2021년 2월 코넥스에서 코스닥으로 상장 이전"
+  },
+  {
+   "year": "2025",
+   "en": "Signed an OEM agreement with Lenovo in July 2025, and rights offering raised shares outstanding from 6.09 million to 9.38 million",
+   "ko": "2025년 7월 레노버와 OEM 계약 체결, 같은 해 유상증자로 발행주식이 609만 주에서 938만 주로 증가"
+  },
+  {
+   "year": "2026",
+   "en": "Upgraded to NVIDIA Elite partner tier in April 2026",
+   "ko": "2026년 4월 엔비디아 엘리트 파트너로 승격"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 revenue of KRW 12.5bn (YoY +22%) and an operating loss of KRW -7.0bn, as hiring costs are recognised before the revenue from large orders.",
+   "ko": "보고서는 인력 충원 비용이 먼저 반영되면서 2026년 매출액 125억 원(YoY +22%), 영업이익 -70억 원을 예상했다."
+  },
+  {
+   "en": "The company disclosed KRW 364.7bn of supply contracts through October 2026, which the report says is about 35 times 2025 annual revenue. The company expects most of the value of large IT services contracts to be recognised as revenue by 2H27.",
+   "ko": "회사는 2026년 10월 말까지 3,647억 원을 수주했으며, 보고서는 이 금액이 2025년 연간 매출의 약 35배라고 밝혔다. 회사에 따르면 대형 IT서비스사 계약 금액의 대부분은 2027년 하반기까지 매출로 인식될 전망이다."
+  },
+  {
+   "en": "According to the company, customers adopting AstraGo improved their average GPU utilisation by 30%p. The company also obtained GS certification grade 1 and listed on the Public Procurement Service Digital Service Mall.",
+   "ko": "회사에 따르면 AstraGo 도입 고객의 GPU 활용률은 평균 30%p 개선됐으며, GS인증 1등급을 획득하고 조달청 디지털서비스몰에 등록했다."
+  },
+  {
+   "en": "The report puts the 2026E PBR at 3.5x, which it says is in the lower-middle part of the historical band. It notes the share price has fallen after a surge on large orders, and that the next move depends on whether large contracts convert to 2027 revenue and follow-on orders follow.",
+   "ko": "보고서는 2026년 예상 PBR 3.5배가 역사적 밴드 중하단에 위치한다고 평가했다. 대형 수주로 급등했던 주가는 조정 중이며, 향후 배수 상승은 대형 계약의 2027년 매출 전환과 후속 수주 여부에 달려 있다고 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue timing: large contracts depend on domestic introduction of Vera Rubin systems planned for 2027, and follow-on orders must continue.",
+   "ko": "매출 시점: 대형 계약은 2027년 예정된 베라 루빈의 국내 본격 도입에 달려 있으며 후속 수주가 이어져야 한다."
+  },
+  {
+   "en": "Losses may widen in the near term, since hiring costs are recognised before the related revenue.",
+   "ko": "단기 적자 확대: 인력 충원 비용이 관련 매출보다 먼저 반영되어 적자가 커질 수 있다."
+  },
+  {
+   "en": "Competition: NVIDIA bought Run:ai at the end of 2024 to extend into operating software, and Backend.AI is a direct domestic rival.",
+   "ko": "경쟁 심화: 엔비디아가 2024년 말 Run:ai를 인수해 운영 소프트웨어로 공급 범위를 넓혔고, 국내에서는 Backend.AI가 직접 경쟁 제품이다."
+  }
+ ],
+ "governance": {
+  "en": "As of end-June 2026, the largest shareholder is Lee Woo-young, chairman of the board, with 29.9 percent. Including related parties, the stake is 31.53 percent. He was CEO until March 2025. Co-CEOs Yoon Se-hyeok and Chae Jeong-hwan hold 0.18 percent and 0.12 percent. Apart from the largest shareholder, no other holder owns 5 percent or more.",
+  "ko": "2026년 6월 말 기준 최대주주는 이우영 이사회 의장으로 지분율 29.9%이며, 특수관계인을 포함하면 31.53%다. 이 의장은 2025년 3월까지 대표이사를 맡았다. 윤세혁, 채정환 각자대표는 각각 0.18%, 0.12%를 보유하고 있다. 최대주주 외에 5% 이상 주주는 없다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "97923",
+  "date": "2026-11-10",
+  "title": "AI 인프라 구축과 운영 솔루션 제공 기업",
+  "page": "https://m.stock.naver.com/research/company/97923"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

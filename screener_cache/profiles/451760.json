@@ -1,0 +1,161 @@
+{
+ "tagline": {
+  "en": "Builds and runs satellite ground stations and sells ground station rental services",
+  "ko": "위성 지상국을 설계, 구축, 운용하며 지상국 임대 서비스와 위성영상 처리를 제공"
+ },
+ "overview": {
+  "en": [
+   "Contec designs, builds and operates satellite ground stations, which send commands to satellites and receive their data, and processes and analyzes the satellite data it receives. Its main lines are turnkey ground station system engineering for customers, GSaaS (Ground Station as a Service) where customers book time on Contec's own ground stations and pay per contact, and satellite imagery processing with AI-based analysis. Through the 2024 acquisition of AP위성 and the establishment of TXSpace in Texas, it added satellite manufacturing and ground station antenna manufacturing to the group.",
+   "Revenue comes from ground station system projects, GSaaS usage fees, satellite imagery sales and processing, and AP위성's satellite communication terminals and satellite development work. FY2025 consolidated revenue was KRW 86.9bn, up 26.0% year on year, but the company still posted an operating loss of KRW 16.2bn. The report explains that GSaaS uses infrastructure already built, so higher usage spreads fixed costs over more revenue.",
+   "The source gives no market share or industry rank. It does state that the company has 16 self-owned ground stations in 11 countries, has secured more than 100 customer satellites, and has carried out more than 120 ground station projects. Its order backlog for ground station system engineering was KRW 50bn or more as of end-August 2026. The source describes the Jeju Asian Space Park as one of the largest private satellite ground station complexes in Asia."
+  ],
+  "ko": [
+   "컨텍은 위성과 지상 사이에서 데이터를 주고받는 지상국을 설계, 구축, 운용하고, 수신한 위성 데이터를 처리하고 분석하는 우주 다운스트림 전문 기업이다. 주요 사업은 고객이 요구하는 지상국을 턴키로 구축하는 지상국 시스템 엔지니어링, 자체 지상국을 필요한 만큼 빌려 쓰고 교신 횟수에 따라 요금을 내는 GSaaS, 그리고 AI 기반 위성영상 처리와 분석 솔루션이다. 2024년 AP위성 인수와 미국 TXSpace 설립을 통해 위성 제조와 지상국 안테나 제조까지 그룹 사업 범위에 더했다.",
+   "수익은 지상국 구축 프로젝트 매출, GSaaS 이용료, 위성영상 판매와 처리 매출, 그리고 AP위성의 위성통신단말기와 위성 개발 매출로 구성된다. 2025년 연결 매출은 869억원으로 전년 대비 26.0% 증가했으나 영업손실 162억원으로 적자가 이어졌다. 보고서는 GSaaS가 기존 인프라를 활용하므로 이용률이 높아질수록 고정비 부담이 희석되는 구조라고 설명했다.",
+   "출처에는 시장 점유율이나 업계 순위가 나와 있지 않다. 다만 글로벌 11개국에서 자체 지상국 16기를 운영하고, 100기 이상의 고객 위성을 확보했으며, 120건 이상의 지상국 구축 사업을 수행했다고 제시되어 있다. 2026년 8월 말 기준 지상국 시스템 엔지니어링 수주잔고는 500억원 이상이다. 출처는 제주 아시안스페이스파크를 아시아 최대 규모의 민간 위성 지상국 단지로 소개했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 consolidated revenue",
+   "ko": "2025년 연결 매출"
+  },
+  "items": [
+   {
+    "en": "Satellite communication terminals",
+    "ko": "위성통신단말기",
+    "pct": 32.1
+   },
+   {
+    "en": "Ground station systems",
+    "ko": "지상국 시스템",
+    "pct": 31.4
+   },
+   {
+    "en": "Satellite and parts development",
+    "ko": "인공위성 및 부분품 개발",
+    "pct": 22.9
+   },
+   {
+    "en": "Satellite imagery systems",
+    "ko": "위성영상 시스템",
+    "pct": 13.3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Ground station systems: turnkey design, construction and control software for customers' ground stations, plus MRO (operation and maintenance) revenue over the 10-plus year life of each station",
+   "ko": "지상국 시스템: 고객 지상국의 턴키 설계, 구축, 통합 제어 소프트웨어 제공과 10년 이상 이어지는 운영, 유지보수 매출"
+  },
+  {
+   "en": "GSaaS: customers book passes on the company's global ground station network and pay per contact, with hosting and maintenance revenue at the Jeju ASP",
+   "ko": "GSaaS: 고객이 글로벌 지상국 네트워크의 교신 시간을 예약하고 교신 횟수에 따라 요금을 내며, 제주 ASP에서는 호스팅과 유지보수 매출이 발생"
+  },
+  {
+   "en": "Satellite imagery processing and AI analysis: raw data correction into standard imagery, plus deep learning change and object detection for smart cities, maritime, agriculture and disaster use",
+   "ko": "위성영상 처리 및 AI 분석: 원시데이터를 표준영상으로 보정하고, 스마트시티, 해양, 농림, 재난 분야에 딥러닝 기반 변화와 객체 탐지 제공"
+  },
+  {
+   "en": "Satellite imagery sales: resale of KOMPSAT imagery and the company's own Oreumsat imagery as an appointed reseller since 2023",
+   "ko": "위성영상 판매: 2023년 항우연 다목적실용위성 영상 판매대행업체로 선정되어 KOMPSAT 영상과 자체 위성 오름샛 영상을 판매"
+  },
+  {
+   "en": "Satellite communication terminals (AP위성): satellite phones and fixed and marine terminals for areas without terrestrial networks",
+   "ko": "위성통신단말기 (AP위성): 지상 통신망이 닿지 않는 지역에서 쓰는 위성휴대폰과 고정형, 선박용 단말기"
+  },
+  {
+   "en": "Satellite and parts development (AP위성): satellite bodies and onboard computers and data processors for government space programs",
+   "ko": "인공위성 및 부분품 개발 (AP위성): 정부 우주개발사업용 위성 본체와 탑재컴퓨터, 자료처리장치 등 핵심 부품"
+  },
+  {
+   "en": "Ground station antennas (TXSpace): RF antennas sold to external customers and used in the company's own ground station projects",
+   "ko": "지상국 안테나 (TXSpace): 외부 고객에 판매하고 컨텍의 지상국 구축 프로젝트에도 적용하는 RF 안테나"
+  }
+ ],
+ "customers": {
+  "en": "Ground station projects have been delivered to KARI (항우연), the Antarctic Sejong Station, the Agency for Defense Development (국방과학연구소), Hanwha Systems, SK Telink and Ghalam LLP of Kazakhstan. TXSpace antennas are supplied to Planet Labs, KSAT and Blue Origin. AP위성 terminals have been supplied to Thuraya of the UAE since 2003, and in October 2025 AP위성 signed an initial supply contract worth KRW 14.6bn with Inmarsat of the UK. AP위성 satellite development revenue is mainly from Korean government agencies.",
+  "ko": "지상국 프로젝트는 항우연, 남극 세종기지, 국방과학연구소, 한화시스템, SK텔링크, 카자흐스탄 Ghalam LLP 등에 납품되었다. TXSpace 안테나는 Planet Labs, KSAT, Blue Origin에 공급되고 있다. AP위성 단말기는 2003년부터 UAE 위성통신사업자 Thuraya에 공급되었으며, 2025년 10월에는 영국 Inmarsat과 146억원 규모의 초도 공급계약을 체결했다. AP위성의 위성 개발 매출은 대부분 국내 정부기관에서 발생한다."
+ },
+ "competition": {
+  "en": "The source gives no market share and does not name competitors. It states that Contec launched Asia's first commercial GSaaS service in 2020 and describes the Jeju ASP as Asia's largest private satellite ground station complex. The report also says that the company's valuation multiples (PSR 1.1x, PBR 0.9x, TTM EV/Sales 1.5x) are low compared with domestic peers.",
+  "ko": "출처에는 시장 점유율이 없고 경쟁사도 언급되지 않았다. 컨텍은 2020년 아시아 최초로 민간 상용 지상국 서비스인 GSaaS를 시작했다고 출처에 나와 있으며, 제주 ASP는 아시아 최대 민간 위성 지상국 단지로 소개되었다. 보고서는 PSR 1.1배, PBR 0.9배, TTM EV/Sales 1.5배의 평가배수가 국내 비교기업 대비 낮다고 기록했다."
+ },
+ "milestones": [
+  {
+   "year": "2015",
+   "en": "Founded in January by a former KARI researcher as a spin-off from KARI's research program",
+   "ko": "2015년 1월 항우연 연구원 창업 프로그램을 통해 설립"
+  },
+  {
+   "year": "2020",
+   "en": "Built a self-owned ground station in Jeju and started GSaaS, described as the first commercial ground station service in Asia",
+   "ko": "제주에 자체 지상국을 구축하고 아시아 최초 민간 상용 지상국 서비스 GSaaS 개시"
+  },
+  {
+   "year": "2023",
+   "en": "Listed on KOSDAQ in November through the technology-special listing route",
+   "ko": "11월 기술특례로 코스닥 시장 상장"
+  },
+  {
+   "year": "2024",
+   "en": "Established TXSpace in Texas in April to make ground station antennas",
+   "ko": "4월 미국 텍사스에 지상국 안테나 제조 자회사 TXSpace 설립"
+  },
+  {
+   "year": "2024",
+   "en": "Acquired a 24.72% stake in AP위성 in June and consolidated it from July",
+   "ko": "6월 AP위성 지분 24.72% 인수, 7월 종속회사 편입"
+  },
+  {
+   "year": "2026",
+   "en": "Opened the Jeju Asian Space Park in April with 12 antennas in operation",
+   "ko": "4월 제주 아시안스페이스파크 개장, 안테나 12기 운용"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects FY2026 consolidated revenue of KRW 93.9bn (up 8.1%) and an operating loss of KRW 13.2bn, narrowing from KRW 16.2bn in FY2025.",
+   "ko": "보고서는 2026년 연결 매출을 939억원(전년 대비 8.1% 증가), 영업손실을 132억원으로 전망했으며, 2025년 영업손실 162억원에서 축소될 것으로 예상했다."
+  },
+  {
+   "en": "The report expects ground station system revenue to expand to KRW 46.8bn (up 71.7%) in 2026, driving overall growth.",
+   "ko": "보고서는 2026년 지상국 시스템 매출이 468억원(전년 대비 71.7% 증가)으로 확대되어 외형 성장을 이끌 것으로 전망했다."
+  },
+  {
+   "en": "The report says higher GSaaS usage, recurring hosting revenue and in-house TXSpace antennas could support profitability, and cites a possible cost saving of about 20% versus external antenna procurement.",
+   "ko": "보고서는 GSaaS 이용률 상승, 호스팅 반복매출 확대, TXSpace 안테나 내재화가 수익성을 뒷받침할 수 있다고 보았으며, 외부 조달 대비 안테나 조달원가를 약 20% 절감할 여지가 있다고 제시했다."
+  },
+  {
+   "en": "The report says the low valuation multiples are not a sufficient basis for undervaluation while consolidated losses continue, and that stabilizing AP위성 manufacturing costs is key to a re-rating.",
+   "ko": "보고서는 연결 영업적자가 지속되는 한 낮은 평가배수만으로는 저평가 근거가 되기 어렵다고 보았으며, AP위성의 위성 제조원가 안정화가 기업가치 재평가의 핵심 조건이라고 판단했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Consolidated operating losses have continued, and the source says this limits the argument that the stock is undervalued.",
+   "ko": "연결 영업적자가 이어지고 있으며, 출처는 이것이 저평가 주장의 근거를 제한한다고 보았다."
+  },
+  {
+   "en": "The turnaround depends on AP위성 stabilizing satellite manufacturing costs and recovering terminal deliveries in the second half of 2026, as the report expects.",
+   "ko": "보고서는 턴어라운드가 AP위성의 위성 제조원가 안정화와 2026년 하반기 단말기 납품 회복에 달려 있다고 보았다."
+  },
+  {
+   "en": "TXSpace revenue pace depends on delivery timing, shipments and capacity expansion. The source estimates annual capacity at about 10 to 15 antennas against a backlog of 27 units, and the company plans to expand its US production facility.",
+   "ko": "TXSpace 매출 속도는 계약별 납기, 출하량, 생산능력 확대 시점에 따라 달라진다. 출처는 연간 생산능력을 약 10~15기로 추정했으며, 수주잔고는 27기이고 미국 현지 생산시설 증설을 추진 중이라고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder Lee Seong-hee holds 21.81%. Including seven related parties, the combined stake is 28.19% as of end-June 2026. The source says the largest shareholder has not changed since the company was founded in 2015. Treasury shares are 1.50%, and the source's table shows a 0.0% dividend yield for each year from 2023 to 2026F.",
+  "ko": "최대주주 이성희 대표이사는 21.81%를 보유하고 있으며, 특수관계인 7인을 포함한 합산 지분율은 2026년 6월 말 기준 28.19%이다. 출처는 2015년 설립 이후 최대주주가 변동된 적이 없다고 밝혔다. 자기주식은 1.50%이며, 출처의 표에는 2023년부터 2026F까지 배당수익률이 0.0%로 나와 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "96907",
+  "date": "2026-10-21",
+  "title": "업스트림부터 다운스트림까지 아우르는 우주 인프라 기업",
+  "page": "https://m.stock.naver.com/research/company/96907"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

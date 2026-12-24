@@ -1,0 +1,147 @@
+{
+ "tagline": {
+  "en": "Makes SAW filters, duplexers and RF modules for smartphones, mainly for Samsung Electronics",
+  "ko": "스마트폰용 SAW 필터, 듀플렉서, RF 모듈을 만드는 업체이며 주요 고객은 삼성전자이다"
+ },
+ "overview": {
+  "en": [
+   "Wisol makes RF (radio frequency) components and modules for mobile devices. It was spun off from Samsung Electro-Mechanics in June 2008 and listed on the KOSDAQ market in September 2010. Its main products are SAW filters, duplexers and RF modules, which are mounted on mobile circuit boards to help phones handle multiple communication networks.",
+   "Revenue comes from the SAW product group and the Filter Module segment. In FY2023, the SAW product group accounted for 53.7% of revenue and Filter Module for 46.3%. The report estimates that Samsung Electronics made up 56% of 2023 revenue, Chinese mobile customers 41% and automotive 2%, so most sales are to mobile customers. Sales are seasonal and follow customer smartphone launch timing, with the first and third quarters as the main busy periods and the second and fourth quarters as slower periods.",
+   "The report does not state Wisol's market share or rank. It names Murata, Taiyo Yuden, Broadcom, Skyworks and Qorvo as global peers. It states that Chinese local makers of duplexers and filters focus on discrete parts rather than modules because of technical limits. The report notes that the company recorded operating margins above 10% in 2015 to 2019, but profitability fell sharply from 2020 as smartphone spec gains stalled, customer shipments weakened and Chinese local competition intensified."
+  ],
+  "ko": [
+   "와이솔은 모바일 기기용 RF(무선 주파수) 부품과 모듈을 만드는 업체이다. 2008년 6월 삼성전기에서 분사했고 2010년 9월 코스닥 시장에 상장했다. 주요 제품은 SAW 필터, 듀플렉서, RF 모듈이며 모바일 회로기판에 실장되어 스마트폰이 여러 통신 네트워크와 효율적으로 상호작용하도록 지원한다.",
+   "매출은 SAW 제품군과 필터 모듈 사업부에서 발생한다. 2023년 매출 비중은 SAW 제품군 53.7%, 필터 모듈 46.3%였다. 보고서는 2023년 고객사별 매출 비중을 삼성전자 56%, 중화권 모바일 41%, 전장 2%로 추정했으며 매출 대부분이 모바일 고객향이다. 계절성은 고객사의 스마트폰 출시 시기와 맞물려 있으며 1분기와 3분기가 성수기, 2분기와 4분기가 비수기이다.",
+   "보고서는 와이솔의 시장 점유율이나 순위를 제시하지 않았다. 글로벌 유사업체로 일본의 무라타, 다이요유덴과 미국의 브로드컴, 스카이웍스, 커보를 꼽았다. 보고서는 중국 로컬업체들이 듀플렉서와 필터 시장에서 기술적 한계로 모듈보다 단품 부품 시장을 중심으로 형성되어 있다고 설명했다. 2015년부터 2019년까지는 10% 이상의 영업이익률을 기록했으나 5G 이후 스마트폰 스펙 개선 정체, 고객사 출하량 부진, 중국 로컬업체와의 경쟁 심화로 2020년부터 수익성이 대폭 하락했다고 보고서는 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2023 revenue split",
+   "ko": "2023년 매출 비중"
+  },
+  "items": [
+   {
+    "en": "SAW product group (SAW Filter, Duplexer, Multiplexer)",
+    "ko": "SAW 제품군(SAW 필터, 듀플렉서, 멀티플렉서)",
+    "pct": 53.7
+   },
+   {
+    "en": "Filter Module (RF module)",
+    "ko": "필터 모듈(RF 모듈)",
+    "pct": 46.3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "SAW Filter: passes only a specific frequency band needed for phone communication. Sold as Single and Dual types.",
+   "ko": "SAW 필터: 휴대폰 통신에 필요한 특정 주파수만 선택적으로 통과시키는 RF 부품이다. 단일형과 듀얼형으로 구성된다."
+  },
+  {
+   "en": "Duplexer: separates transmit and receive signals so that one antenna can both send and receive.",
+   "ko": "듀플렉서: 송신 신호와 수신 신호를 분리해 하나의 안테나로 송수신이 가능하도록 하는 부품이다."
+  },
+  {
+   "en": "Multiplexer: a part that integrates several duplexers.",
+   "ko": "멀티플렉서: 복수의 듀플렉서를 집적한 RF 부품이다."
+  },
+  {
+   "en": "RF Module: combines SAW filters, duplexers and active parts such as switches and PA into one high-value module used in premium smartphones.",
+   "ko": "RF 모듈: SAW 필터, 듀플렉서와 스위치, PA 같은 능동소자를 하나로 모듈화한 고부가 제품으로 프리미엄 스마트폰에 적극 사용된다."
+  },
+  {
+   "en": "Piezo device (CAM/CTS): a ceramic actuator module attached to a display panel to produce sound.",
+   "ko": "압전 소자(CAM/CTS): 디스플레이 패널에 부착되어 음을 구현하는 세라믹 액추에이터 모듈이다."
+  },
+  {
+   "en": "HS filter: a new high-value filter that the report says shares many process steps with the TC-SAW filter, the company's core product.",
+   "ko": "HS 필터: 보고서에 따르면 주력 제품인 TC-SAW 필터와 공정이 많이 유사한 신제품 고부가 필터이다."
+  }
+ ],
+ "customers": {
+  "en": "The report estimates 2023 revenue share at Samsung Electronics 56%, Chinese mobile customers 41% and automotive 2%, with other 1%. Mobile accounts for most sales. The China subsidiary mainly makes single products supplied to Chinese ODM makers such as Oppo, Vivo and Xiaomi through local distributors. The Vietnam subsidiary makes both single products and modules, mostly for Samsung Electronics.",
+  "ko": "보고서는 2023년 매출 비중을 삼성전자 56%, 중화권 모바일 41%, 전장 2%, 기타 1%로 추정했다. 매출 대부분은 모바일 고객향이다. 중국 법인은 주로 단품을 만들어 오포, 비보, 샤오미 등 중화권 ODM 업체에 현지 대리점을 통해 공급한다. 베트남 법인은 단품과 모듈을 모두 생산하며 대부분 삼성전자향으로 공급한다."
+ },
+ "competition": {
+  "en": "The report does not state a market share or rank for the company. Global peers named in the report are Murata and Taiyo Yuden (Japan), and Broadcom, Skyworks and Qorvo (US). Chinese local makers of duplexers and filters have grown with government support but focus on discrete parts rather than modules.",
+  "ko": "보고서는 회사의 시장 점유율이나 순위를 제시하지 않았다. 보고서가 꼽은 글로벌 유사업체는 일본의 무라타, 다이요유덴과 미국의 브로드컴, 스카이웍스, 커보이다. 중국 로컬업체들은 정부 지원으로 다수 설립되었으나 기술적 한계로 단품 부품 시장을 중심으로 형성되어 있다."
+ },
+ "milestones": [
+  {
+   "year": "2008",
+   "en": "Spun off from Samsung Electro-Mechanics in June 2008 and established as Wisol.",
+   "ko": "2008년 6월 삼성전기에서 분사해 설립되었다."
+  },
+  {
+   "year": "2010",
+   "en": "Listed on the KOSDAQ market in September 2010.",
+   "ko": "2010년 9월 코스닥 시장에 상장했다."
+  },
+  {
+   "year": "2011",
+   "en": "Started the RF module business.",
+   "ko": "RF 모듈 사업을 개시했다."
+  },
+  {
+   "year": "2013",
+   "en": "Succeeded in developing LFEM (Filter plus Switch plus LNA).",
+   "ko": "LFEM(필터, 스위치, LNA 집적) 개발에 성공했다."
+  },
+  {
+   "year": "2022",
+   "en": "HSDPX mass production started.",
+   "ko": "HSDPX 양산이 시작되었다."
+  },
+  {
+   "year": "2023",
+   "en": "The board approved the HS Capa 10K expansion investment on November 9, 2023. The report understands the line has been running since April 2024.",
+   "ko": "2023년 11월 9일 이사회에서 HS Capa 10K 확보 증설투자가 승인되었다. 보고서는 해당 라인이 2024년 4월부터 가동되고 있는 것으로 파악했다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2024 revenue of KRW 411.0bn (+11.2% YoY), operating profit of KRW 25.9bn (+91.9% YoY) and an operating margin of 6.3%. Segment revenue is expected at KRW 227.0bn for SAW (+14.4% YoY) and KRW 184.0bn for Filter Module (+7.5% YoY).",
+   "ko": "보고서는 2024년 매출액 4,110억원(+11.2% YoY), 영업이익 259억원(+91.9% YoY), 영업이익률 6.3%를 전망했다. 사업부별로는 SAW 제품군 2,270억원(+14.4% YoY), 필터 모듈 1,840억원(+7.5% YoY)을 예상했다."
+  },
+  {
+   "en": "The report expects the cost of sales ratio to improve to 79.6% in 2024 from 82.4% in 2023 and 90.4% in 2022. It expects total depreciation of KRW 43.4bn in 2024, and the in-house rate of IC components to rise to 80% in 2024 from 60% in 2023.",
+   "ko": "보고서는 매출원가율이 2022년 90.4%, 2023년 82.4%에서 2024년 79.6%로 개선될 것으로 전망했다. 2024년 총 감가상각비는 434억원, IC부품 내재화율은 2023년 60%에서 2024년 80%로 높아질 것으로 전망했다."
+  },
+  {
+   "en": "The report expects HS filter sales to rise from KRW 8.0bn in 2023 to more than KRW 30.0bn in 2024, with mass-production models expanding to 10 or more in 2024.",
+   "ko": "보고서는 HS 필터 관련 매출이 2023년 80억원에서 2024년 300억원 이상으로 증가할 것으로 전망했다. 2024년 고부가 신제품 HS 필터 양산 기종은 10개 이상으로 확대될 것으로 보았다."
+  },
+  {
+   "en": "The report judges that a PAMiD order for one entry-level smartphone launched in 2H24 is likely, while its share at Samsung Electronics will be limited this year. It estimates Samsung's annual PAMiD market at about KRW 1tn and expects revenue to grow as share rises.",
+   "ko": "보고서는 2024년 하반기 출시되는 보급형 스마트폰 1개 기종에 PAMiD 양산 물량을 확보할 가능성이 높다고 보았다. 다만 올해 고객사 내 PAMiD 점유율은 제한적일 것으로 판단했으며, 삼성전자의 연간 PAMiD 시장 규모는 약 1조원으로 추정했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "According to the report, profitability fell from 2020 after smartphone spec gains stalled, customer shipments weakened and Chinese local competition intensified.",
+   "ko": "보고서에 따르면 스마트폰 스펙 개선 정체, 고객사 출하량 부진, 중국 로컬업체와의 경쟁 심화로 2020년부터 수익성이 대폭 하락했다."
+  },
+  {
+   "en": "The report judges that the PAMiD share at Samsung Electronics will be limited this year.",
+   "ko": "보고서는 올해 삼성전자 내 PAMiD 점유율이 제한적일 것으로 판단했다."
+  },
+  {
+   "en": "Sales are seasonal, with the second and fourth quarters as slower periods. The fourth quarter includes customer inventory adjustments.",
+   "ko": "매출은 계절성이 있으며 2분기와 4분기가 비수기이고, 4분기에는 고객사 재고조정이 포함된다."
+  }
+ ],
+ "governance": {
+  "en": "As of December 2023, the largest shareholder is Daedeok Co., Ltd. with a 33.8% stake. The report shows the largest shareholder and related parties at 34.06%. Treasury shares were 1.8%. Daedeok GDS acquired a stake in July 2017 and became the top shareholder. After a 2020 holding company split, Daedeok Co., Ltd. became the largest shareholder. Kim Jiho, who had resigned as CEO in 2020, was reappointed in November 2022 to normalize the earnings structure.",
+  "ko": "2023년 12월말 기준 최대주주는 ㈜대덕으로 지분율 33.8%이며, 최대주주 및 특수관계인 지분율은 34.06%로 표시되었다. 자사주는 1.8%이다. 2017년 7월 대덕GDS가 지분을 확보해 1대 주주로 부상했고, 2020년 지주회사와 사업회사로 분할되면서 ㈜대덕이 최대주주가 되었다. 김지호 대표이사는 2020년 사임 후 2022년 11월 수익구조 정상화를 위해 다시 선임되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "72626",
+  "date": "2024-04-11",
+  "title": "2024년 확인될 체질 개선 및 고부가 신제품 개발 성과",
+  "page": "https://m.stock.naver.com/research/company/72626"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

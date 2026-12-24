@@ -1,0 +1,91 @@
+{
+ "tagline": {
+  "en": "AI camera vision software for ADAS that runs on lower-cost automotive chips",
+  "ko": "저가 차량용 반도체에서 구동되는 ADAS용 AI 영상 인식 소프트웨어 공급사이다"
+ },
+ "overview": {
+  "en": [
+   "StradVision, founded in 2014, sells AI camera vision software for advanced driver assistance systems (ADAS) and automated driving functions. Its core AI engine, SVNet, uses model compression to run on low-power automotive SoCs instead of the costly dedicated processors, such as NPUs, that the source says high-performance AI usually requires. The source says this lets automakers add ADAS to mid and lower-priced vehicles at a limited cost increase.",
+   "Revenue comes from licensing and engineering services across a four-stage sales model. At the evaluation licence stage, customers pay a usage fee that is recognised as revenue. Proof of concept and mass production development generate engineering service revenue, and after the start of production the company earns running royalties on each licence sold. The source reports all FY2025 revenue under service provision, at KRW 18.109bn, compared with KRW 11.539bn in FY2024 and KRW 7.171bn in FY2023. Exports made up 86% of FY2025 revenue.",
+   "The source says the company has overseas subsidiaries in Japan, Germany, the US and China, and that as of September 2024 it worked with 14 major OEM and Tier-1 customers, with mass production projects on more than 50 vehicle models. It also says SVNet runs on more than 20 commercial chip platforms. The source gives no market share or industry ranking."
+  ],
+  "ko": [
+   "스트라드비젼은 2014년에 설립되었으며, 첨단운전자보조시스템(ADAS)과 자율주행 보조 기능에 쓰이는 AI 영상 인식 소프트웨어를 판매한다. 핵심 AI 엔진 SVNet은 모델 경량화를 적용해 저전력 차량용 반도체(SoC)에서 구동된다고 설명된다. 고성능 AI에 일반적으로 필요한 NPU 같은 고가 전용 반도체를 대신하므로, 완성차 제조사가 중저가 차량까지 ADAS를 적용할 때 원가 상승을 제한할 수 있다고 원문은 밝히고 있다.",
+   "수익은 4단계 사업모델에서 발생한다. 평가용 라이선스 단계에서는 사용권료를 청구하여 매출로 인식하고, 실증 프로젝트와 양산개발 단계에서는 엔지니어링 서비스 매출이 발생하며, 본 양산 이후에는 판매되는 라이선스 수량에 따른 러닝 로열티가 발생한다. 2025년 매출은 181억 900만원으로 원문에 기재되었으며, 2024년은 115억 3900만원, 2023년은 71억 7100만원이었다. 2025년 매출 중 수출 비중은 86%였다.",
+   "원문에 따르면 해외 법인은 일본, 독일, 미국, 중국에 설립되어 있다. 2024년 9월 기준 전 세계 14개 주요 OEM 및 Tier-1 고객사와 협력하여 50개 이상 차종에서 양산 프로젝트를 확보했다고 밝혔다. SVNet은 20종 이상의 상용 반도체 플랫폼을 지원한다고 설명했다. 원문에는 시장 점유율이나 순위가 기재되어 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "SVNet: core AI recognition engine that runs ADAS and automated driving functions on a range of automotive SoCs, using model compression to cut compute and memory use",
+   "ko": "SVNet: 여러 차량용 SoC에서 ADAS와 자율주행 기능을 구동하는 핵심 AI 인식 엔진이며, 모델 경량화로 연산량과 메모리 사용을 줄인다"
+  },
+  {
+   "en": "SVDataFlow: automated data pipeline that collects, auto-labels and refines driving data, including LiDAR sensor data, for training SVNet",
+   "ko": "SVDataFlow: 주행 데이터를 수집, 자동 라벨링, 가공하여 SVNet 학습에 쓰는 데이터 자동화 시스템이다, LiDAR 센서 데이터도 함께 처리한다"
+  },
+  {
+   "en": "FrontVision: software line based on a front-mounted camera for ADAS and driving assistance algorithms",
+   "ko": "FrontVision: 차량 전방 카메라를 기반으로 ADAS와 주행 보조 알고리즘을 구현하는 소프트웨어 제품군이다"
+  },
+  {
+   "en": "SurroundVision: software line using 360-degree surround cameras for automatic parking assistance and surrounding recognition",
+   "ko": "SurroundVision: 차량 주변 360도 서라운드 카메라를 활용해 자동 주차 보조와 주변 인식을 제공하는 소프트웨어 제품군이다"
+  },
+  {
+   "en": "MultiVision: software line for multi-camera systems designed for complex driving scenarios",
+   "ko": "MultiVision: 복잡한 주행 시나리오에 대응하도록 다중 카메라 기반으로 설계된 자율주행 시스템 제품군이다"
+  }
+ ],
+ "customers": {
+  "en": "The source says the company worked with 14 major OEM and Tier-1 customers as of September 2024, but it does not name them in the business overview. The order table lists contracts whose names reference Aptiv, ZF, FOXCONN and Renesas. Earlier, the source cites a 2015 first ADAS project with Hyundai Autron, and a 2017 seed investment that included Hyundai Motor.",
+  "ko": "원문은 2024년 9월 기준 14개 주요 OEM 및 Tier-1 고객사와 협력했다고 밝히고 있으나, 사업 개요에서 고객사 이름은 기재하지 않았다. 수주상황 표의 계약명에는 Aptiv, ZF, FOXCONN, Renesas가 포함되어 있다. 과거 사례로 2015년 현대오트론과의 첫 ADAS 프로젝트와 2017년 현대자동차 등으로부터 받은 Seed 투자가 언급되어 있다."
+ },
+ "competition": {
+  "en": "The source gives no market share or industry rank. It states that SVNet differentiates the company from competitors that depend on specific chips, and it does not name any competitor.",
+  "ko": "원문에는 시장 점유율이나 업계 순위가 기재되어 있지 않다. 특정 칩에 의존하는 경쟁사와 차별화된다고 설명되어 있으며, 경쟁사 이름은 언급되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2014",
+   "en": "Founded to bring AI-based ADAS to lower-cost vehicles, when deep learning was limited to high-end chips",
+   "ko": "딥러닝이 고가 반도체에만 제한되던 시기에 AI 기반 ADAS를 보급형 차량에 적용하기 위해 설립되었다"
+  },
+  {
+   "year": "2015",
+   "en": "Won its first ADAS project with Hyundai Autron",
+   "ko": "현대오트론과의 첫 ADAS 프로젝트를 수주했다"
+  },
+  {
+   "year": "2017",
+   "en": "Received seed investment, including from Hyundai Motor",
+   "ko": "현대자동차 등으로부터 Seed 투자를 유치했다"
+  },
+  {
+   "year": "2020",
+   "en": "Won its first mass production project",
+   "ko": "첫 양산 프로젝트를 수주했다"
+  },
+  {
+   "year": "2023",
+   "en": "Moved its core technology to 3D perception and extended SVDataFlow to LiDAR data, with the common platform framework (CPF) in place",
+   "ko": "핵심 기술을 3D 인식으로 발전시키고 SVDataFlow에 LiDAR 데이터 처리를 추가했으며, 공통 플랫폼 프레임워크(CPF)를 확립했다"
+  },
+  {
+   "year": "2024",
+   "en": "As of September 2024, worked with 14 major OEM and Tier-1 customers and had mass production projects on more than 50 vehicle models",
+   "ko": "2024년 9월 기준 14개 주요 OEM 및 Tier-1 고객사와 협력하고 50개 이상 차종에서 양산 프로젝트를 확보했다"
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260331003309",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

@@ -1,0 +1,73 @@
+{
+ "tagline": {
+  "en": "Publisher of children's books and English textbooks, plus office and warehouse leasing",
+  "ko": "유아동 도서와 영어교재를 출판하고 사무실 및 창고를 임대하는 회사이다"
+ },
+ "overview": {
+  "en": [
+   "Samsung Publishing Co., Ltd. reports two business segments, publishing and leasing. Its core business is the manufacture and sale of early childhood educational publications. It also sells English textbooks under the Samsung English brand and leases office and warehouse space.",
+   "Publishing revenue comes from selling children's and adult general-interest books, English textbooks for kindergartens and elementary academies, and books and toys through company-operated stores. The company does not produce its products in-house and outsources all manufacturing. Products are sold through company direct sales, branches, exclusive dealers and company-operated stores, mostly within Korea. FY2025 (24th term) revenue was KRW 40.291bn, of which publishing contributed KRW 37.474bn and leasing KRW 2.817bn. FY2024 (23rd term) revenue was KRW 40.566bn, with publishing at KRW 37.857bn and leasing at KRW 2.709bn.",
+   "The source does not provide market share or industry ranking. It states that product prices are set mainly by book production cost, given short product life cycles and small-batch production. Some books have been re-priced since the book fixed-price system took effect in November 2014."
+  ],
+  "ko": [
+   "삼성출판사는 출판사업과 임대사업의 두 부문으로 보고하고 있다. 주력 사업은 유아동 교육 출판물의 제조 및 판매이며, 삼성영어 브랜드의 영어교재를 판매하고 사무실 및 창고를 임대하고 있다.",
+   "출판 매출은 유아동 도서와 성인교양물, 유치원 및 초등학원용 영어교재, 직영매장을 통한 도서 및 완구 판매에서 발생한다. 회사는 실제 제품을 생산하지 않고 제작을 모두 외주로 진행한다. 제품은 회사 직판, 지점, 특약점 및 직영매장을 통해 판매되며 대부분 국내에서 판매된다. 2025년(제24기) 매출은 40.291bn원이었으며, 이 중 출판이 37.474bn원, 임대가 2.817bn원이었다. 2024년(제23기) 매출은 40.566bn원으로, 출판 37.857bn원과 임대 2.709bn원으로 구성되었다.",
+   "원문은 시장점유율이나 업계 순위를 제시하지 않았다. 제품 라이프사이클이 비교적 짧고 다품종 소량 생산이 많아 제품 가격은 주로 도서 제작원가에 따라 결정된다고 밝혔다. 2014년 11월 도서 정가제 시행 이후 일부 도서는 정가 현실화를 위해 재정가가 매겨지고 있다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Children's and adult general-interest books, for retail and sales channels",
+   "ko": "유아동 도서 및 성인교양물, 판매 채널을 통해 판매"
+  },
+  {
+   "en": "English textbooks for kindergartens and elementary academies, sold under the Samsung English brand (Samsung English textbooks)",
+   "ko": "유치원 및 초등학원용 영어교재, 삼성영어 브랜드로 판매"
+  },
+  {
+   "en": "Books and toys sold through company-operated stores",
+   "ko": "직영매장을 통해 판매하는 도서 및 완구"
+  },
+  {
+   "en": "Office and warehouse leasing, the leasing segment",
+   "ko": "사무실 및 창고 임대, 임대사업 부문"
+  }
+ ],
+ "customers": {
+  "en": "The source does not name individual customers. It states that most sales occur in Korea. It also says the company focuses on developing content that meets the varied needs of young children. Products reach buyers through company direct sales, branches, exclusive dealers and company-operated stores.",
+  "ko": "원문은 개별 고객을 명시하지 않았다. 매출은 대부분 국내에서 발생한다고 밝혔다. 또한 다양한 유아동의 니즈를 충족시킬 콘텐츠 개발에 역점을 두고 있다고 밝혔다. 제품은 회사 직판, 지점, 특약점 및 직영매장을 통해 구매자에게 전달된다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2014",
+   "en": "The book fixed-price system took effect in November 2014, after which some books have been re-priced to bring list prices closer to market levels",
+   "ko": "2014년 11월 도서 정가제가 시행되었으며, 이후 일부 도서는 정가 현실화를 위해 재정가가 매겨지고 있다"
+  },
+  {
+   "year": "2023",
+   "en": "The Icheon rice rest stop business closed in December 2023 and its results are presented as discontinued operations",
+   "ko": "2023년 12월 이천쌀휴게소 사업이 영업을 종료했으며, 관련 손익은 중단영업손익으로 표시되었다"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The company is exposed to market risk, credit risk and liquidity risk arising from financial assets and liabilities. Management oversees risk management, and the company does not enter into derivatives for speculative purposes.",
+   "ko": "회사는 금융자산 및 금융부채에서 발생하는 시장위험, 신용위험 및 유동성위험에 노출되어 있다. 경영진이 위험관리를 감독하며, 투기 목적의 파생상품 거래는 하지 않는다고 �Let 밝혔다."
+  },
+  {
+   "en": "The source notes that products have relatively short life cycles and are often produced in small batches with many varieties, which makes product-level price trends hard to compare.",
+   "ko": "원문은 제품 라이프사이클이 비교적 짧고 다품종 소량 생산이 많아 제품별 판매가격 추이를 비교하기 어렵다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000408",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

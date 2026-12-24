@@ -1,0 +1,118 @@
+{
+ "tagline": {
+  "en": "Fabless chip designer selling 10Gbps PON chips, optical transceivers and related telecom parts",
+  "ko": "10Gbps PON 칩과 광트랜시버 등 통신용 반도체 및 부품을 설계해 판매하는 팹리스 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Jaram Technology was founded in 2000 as a designer of semiconductor IP blocks and DSP cores for multimedia devices such as MP3 players. From 2015 it moved into telecom chips, after developing a PON Stick and absorbing optical parts maker Lightworks (라이트웍스) in 2017.",
+   "Its main products are (1) XGSPON chips and XGSPON SFP+ ONU sticks that combine the chip with an optical transceiver, used in 5G access networks to link one telephone exchange with many small cell base stations over one fiber, (2) optical transceivers from 1G to 100G, sold through telecom equipment makers to telecom service providers, (3) Gigawire products that deliver high speed internet over existing phone and coaxial lines in buildings, and (4) DVT and other SoC products, including a chip for a Philips-branded voice recorder and an ASIC supplied to Ericsson for PABX systems. The source gives revenue split percentages only for optical transceivers and DVT and other SoC.",
+   "The report places the company as a relatively late entrant in the 10Gbps PON market, which it says is nearly dominated by a few US chipmakers including Intel, MaxLinear and Broadcom. It says the company is selling actively to telecom equipment makers that want non-US chip suppliers, and that it is developing a 25Gbps PON chip. The source does not give the company's market share."
+  ],
+  "ko": [
+   "자람테크놀로지는 2000년에 설립되어 멀티미디어 기기용 DSP 코어 등 반도체 설계자산 사업을 영위했다. 2015년 PON 스틱을 개발하고 2017년 광부품사 라이트웍스를 흡수합병하면서 통신용 반도체 사업으로 영역을 넓혔다.",
+   "주요 제품은 ① 5G 액세스망에서 1곳의 전화국과 다수의 소형 기지국을 한 광케이블로 연결하는 XGSPON 칩 및 이를 광트랜시버와 결합한 XGSPON SFP+ ONU 스틱, ② 1G부터 100G까지의 광트랜시버로 통신 장비사를 거쳐 통신 서비스 사업자에 공급되는 제품, ③ 건물 내 전화선과 동축케이블을 활용해 초고속 인터넷을 제공하는 기가와이어, ④ 필립스 브랜드 음성 녹음기에 탑재된 칩과 Ericsson의 PABX용 ASIC을 포함하는 DVT 및 기타 SoC이다. 자료는 광트랜시버와 DVT 및 기타 SoC에 대해서만 매출 비중을 제시했다.",
+   "자료는 10Gbps PON 시장이 인텔, 맥스리니어, 브로드컴 등 소수 미국 반도체 기업에 의해 거의 과점되어 있다고 보고, 자람테크놀로지를 상대적으로 후발주자로 평가했다. 다만 Non-US 칩을 원하는 통신 장비사를 대상으로 적극적으로 영업하고 있으며 25Gbps PON 칩을 선행 개발하고 있다고 설명했다. 시장점유율은 제시되지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "XGSPON chip and XGSPON SFP+ ONU stick, for 5G access networks linking one telephone exchange to many small cell base stations over a single fiber. The stick is described as low power, using 0.9W against an international standard of 2W.",
+   "ko": "5G 액세스망에서 1곳의 전화국과 다수의 소형 기지국을 단일 광케이블로 연결하는 XGSPON 칩 및 XGSPON SFP+ ONU 스틱이다. 자료는 스틱의 전력 소모가 국제 표준 2W 대비 0.9W라고 설명했다."
+  },
+  {
+   "en": "Optical transceivers from 1G to 100G, including CPRI transceivers for 5G fronthaul and 100G transceivers, used for data centers, Ethernet switches, routers and wireless base stations.",
+   "ko": "1G부터 100G까지의 광트랜시버로, 5G 프론트홀용 CPRI 광트랜시버와 100G 광트랜시버 등이 포함된다. 데이터센터, 이더넷 스위치, 라우터, 무선 기지국 등에 쓰인다."
+  },
+  {
+   "en": "Gigawire, a small device that delivers gigabit-class internet over existing telephone and coaxial wiring in buildings, useful where laying fiber is difficult.",
+   "ko": "건물 내 기존 전화선과 동축케이블을 활용해 기가급 초고속 인터넷을 제공하는 소형 장비이다. 광케이블 매설이 어려운 지역에서 쓰인다."
+  },
+  {
+   "en": "DVT and other SoC, including an application processor for a Philips-branded voice recorder, a chip for toll-pass terminals using DSRC, and an ASIC for Ericsson PABX systems supplied for more than 15 years.",
+   "ko": "필립스 브랜드 음성 녹음기용 응용 프로세서, DSRC 방식 하이패스 단말기용 반도체, Ericsson PABX 교환기용 ASIC을 포함한다. Ericsson용 ASIC은 15년 이상 공급되고 있다고 자료는 밝혔다."
+  }
+ ],
+ "customers": {
+  "en": "Telecom equipment makers and telecom service providers. Optical transceivers are supplied through equipment makers to three domestic telecom service operators and overseas operators in Hong Kong and Taiwan. Overseas optical communication equipment maker H is a named chip supply counterparty. Ericsson ordered the PABX ASIC, and Philips sells the DVT voice recorder under its brand.",
+  "ko": "통신 장비사와 통신 서비스 사업자가 주요 고객이다. 광트랜시버는 통신 장비사를 거쳐 국내 통신 서비스 3사와 홍콩, 대만 등 해외 통신 서비스 사업자에 공급되고 있다. 해외 광부품 통신 장비사 H사가 10Gbps SPON 반도체 공급 계약 상대방이다. Ericsson은 PABX용 ASIC을 의뢰했고, 필립스는 DVT 음성 녹음기를 자사 브랜드로 판매한다."
+ },
+ "competition": {
+  "en": "The report describes the 10Gbps PON market as nearly dominated by a small number of US chipmakers, named as Intel, MaxLinear and Broadcom, and places the company as a relatively late entrant. In optical transceivers, the report says new suppliers find entry difficult because products must pass all industry standard tests before supply. No market share or rank is given in the source.",
+  "ko": "자료는 10Gbps PON 시장이 인텔, 맥스리니어, 브로드컴 등 소수 미국 반도체 기업에 의해 거의 과점되어 있다고 보고, 자람테크놀로지를 상대적으로 후발주자로 평가했다. 광트랜시버 시장은 업계 표준 테스트를 모두 통과해야 공급이 가능해 신규 진입이 어렵다고 설명했다. 자료에 시장점유율이나 순위는 제시되지 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded on January 27, 2000, starting with semiconductor IP and DSP cores for multimedia devices.",
+   "ko": "2000년 1월 27일 설립되어 멀티미디어 기기용 반도체 설계자산 사업을 시작했다."
+  },
+  {
+   "year": "2015",
+   "en": "Developed a 1Gbps uplink and downlink PON Stick, and received a Ministry of Science and ICT award for R&D excellence.",
+   "ko": "상, 하향 1Gbps 속도를 지원하는 PON 스틱을 개발했고, 미래창조과학부 장관상을 받았다."
+  },
+  {
+   "year": "2017",
+   "en": "Absorbed optical parts maker Lightworks through a merger, expanding into telecom semiconductors.",
+   "ko": "광통신 부품사 라이트웍스를 흡수합병하며 통신용 반도체 사업에 진출했다."
+  },
+  {
+   "year": "2019",
+   "en": "Developed a PON system-on-chip (SoC) operating at 10Gbps.",
+   "ko": "작동 속도 10Gbps의 PON 시스템온칩을 개발했다."
+  },
+  {
+   "year": "2020",
+   "en": "Launched a stick product combining the PON chip with an optical transceiver.",
+   "ko": "PON 칩을 광트랜시버와 결합한 스틱 제품을 출시했다."
+  },
+  {
+   "year": "2023",
+   "en": "Signed a 10Gbps SPON chip basic supply contract with overseas optical communication equipment maker H on July 5, with total contract size of about KRW 20.0bn. Revenue is recognized after purchase orders are received.",
+   "ko": "7월 5일 해외 광부품 통신 장비사 H사와 10Gbps SPON 반도체 기본 공급계약을 체결했다. 총 계약 규모는 약 200억원이며, 구매주문서 접수 이후 매출이 발생한다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report estimates 2023 revenue at KRW 15.2bn and operating profit at KRW 0.1bn. It calls these conservative against 2022 revenue of KRW 16.1bn and operating profit of KRW 0.2bn, given that overseas chip sales are expected to contribute from 2024.",
+   "ko": "자료는 2023년 매출을 15.2억원이 아닌 152억원으로 추정하며 KRW 15.2bn으로, 영업이익을 KRW 0.1bn으로 추정했다. 2022년 매출 KRW 16.1bn, 영업이익 KRW 0.2bn 대비 보수적인 추정이라고 밝혔다."
+  },
+  {
+   "en": "The report expects 2024 revenue of KRW 35.0bn and operating profit of KRW 4.1bn, as overseas customers' chip sales become a larger contributor from 2024.",
+   "ko": "자료는 2024년 매출 KRW 35.0bn, 영업이익 KRW 4.1bn을 예상했다. 해외 고객사향 반도체 매출이 2024년부터 본격화될 것으로 보았다."
+  },
+  {
+   "en": "The report expects demand from telecom equipment makers seeking non-US chip vendors after trade disputes and the pandemic to drive the company's earnings growth.",
+   "ko": "자료는 무역 분쟁과 팬데믹 이후 Non-US 반도체로 공급처를 다변화하려는 통신 장비사 수요가 실적 성장을 이끌 것으로 전망했다."
+  },
+  {
+   "en": "The report says the company is developing a 25Gbps PON chip in advance, which it views as a next generation technology.",
+   "ko": "자료는 차세대 기술로 주목받는 25Gbps PON 칩을 선행 개발하고 있다고 설명했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The company is a relatively late entrant in the 10Gbps PON market, which the report says is nearly dominated by Intel, MaxLinear and Broadcom.",
+   "ko": "자람테크놀로지는 10Gbps PON 시장에서 상대적으로 후발주자이며, 해당 시장은 인텔, 맥스리니어, 브로드컴이 거의 과점하고 있다고 자료는 설명했다."
+  },
+  {
+   "en": "The H company contract is a basic supply agreement, and revenue arises only after purchase orders are received, so the timing of sales depends on customer orders.",
+   "ko": "H사와의 계약은 기본 공급계약이어서 구매주문서 접수 이후에 매출이 발생하며, 매출 시점은 고객 주문에 달려 있다."
+  }
+ ],
+ "governance": {
+  "en": "The report lists 백준현 and 5 others as major shareholders with a combined 57.91% stake. Foreign ownership is shown as 0.82%.",
+  "ko": "자료는 백준현 외 5인을 주요주주로 표시했으며 지분율은 57.91%이다. 외국인 지분율은 0.82%로 제시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "67537",
+  "date": "2023-08-22",
+  "title": "진정한 팹리스로 사부랑삽작 변신 중",
+  "page": "https://m.stock.naver.com/research/company/67537"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

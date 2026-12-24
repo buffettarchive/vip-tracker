@@ -1,0 +1,73 @@
+{
+ "tagline": {
+  "en": "Maker of display parts and display and secondary battery manufacturing equipment",
+  "ko": "디스플레이 부품과 디스플레이 및 2차전지 제조장비를 생산하는 기업"
+ },
+ "overview": {
+  "en": [
+   "Finetek makes display parts and equipment and secondary battery manufacturing equipment. The company says it is expanding into new areas such as foodtech robots. It has two divisions: the parts division, whose main production is in Vietnam, and the equipment division, whose main production is in Korea.",
+   "Equipment is built to each customer's specifications, so the company describes the industry as one where mass production is not possible. Orders come from manufacturers. Sales are made through direct sales by the head office and overseas subsidiaries, and through processing sales. The business process runs from customer contact, quotation, design review, manufacturing, delivery and set-up, to inspection.",
+   "Consolidated revenue under K-IFRS was KRW 46,345 million in FY2025, down from KRW 71,020 million in 2024. Exports were KRW 33,577 million and domestic sales were KRW 12,768 million in 2025. The order backlog was KRW 5,137,023 thousand, based on total orders of KRW 22,064,532 thousand and deliveries of KRW 16,927,509 thousand, as of the 2025 order table."
+  ],
+  "ko": [
+   "파인텍은 디스플레이 부품 및 장비와 2차전지 제조장비를 주요 사업으로 하는 기업이다. 회사는 푸드테크 로봇 등으로 사업 부문을 확장하고 있다고 밝혔다. 사업 부문은 부품사업부와 장비사업부로 나뉘며, 부품사업부는 베트남에서 주로 생산하고 장비사업부는 국내에서 주로 생산한다고 밝혔다.",
+   "장비는 발주자의 요구에 따라 사양을 맞춰 설계 및 제조되므로 대량생산이 어려운 산업이라고 설명했다. 주문은 제조업체로부터 받는다. 판매는 본사와 해외 자회사의 직접판매 방식과 임가공 판매로 이루어진다. 수주 및 생산은 고객 접촉, 견적서 제출, 설계 검토, 제작, 납품, 설치, 검수 순으로 진행된다고 밝혔다.",
+   "K-IFRS 기준 연결재무제표상 2025년 매출액은 46,345백만원으로 2024년 71,020백만원에서 감소했다. 2025년 수출은 33,577백만원, 내수는 12,768백만원이었다. 2025년 수주잔고는 수주총액 22,064,532천원에서 기납품액 16,927,509천원을 뺀 5,137,023천원으로 집계됐다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Touch System, a display part used in home appliances",
+   "ko": "Touch System, 가전용 디스플레이 부품"
+  },
+  {
+   "en": "Digitizer, a display part used in mobile phones",
+   "ko": "Digitizer, 휴대폰 디스플레이 부품"
+  },
+  {
+   "en": "Other parts for mobile phones and CTS, used in mobile phones and CTS parts",
+   "ko": "기타 부품, 휴대폰 및 CTS 부품 外 용도"
+  },
+  {
+   "en": "Display manufacturing equipment, used for display bonding",
+   "ko": "디스플레이 제조 장비, 디스플레이 본딩 용도"
+  },
+  {
+   "en": "Secondary battery manufacturing equipment",
+   "ko": "2차전지 제조 장비"
+  }
+ ],
+ "customers": {
+  "en": "The source says display and secondary battery equipment is ordered by manufacturers, and that product specifications differ by customer. Sales are split between a domestic sales team and an overseas sales team. The source describes the strategy of strengthening supply to a leading global handset maker and cites Samsung Electronics Vietnam, where the company set up a local subsidiary in 2013 to respond to customer requests. The source does not list individual customers by name in the sales section.",
+  "ko": "원문에 따르면 디스플레이 및 2차전지 제조장비는 제조업체의 주문으로 제작되며, 주문자별로 제품 사양이 다르다. 국내업체 영업은 국내영업팀, 해외업체 영업은 해외영업팀이 맡는다. 회사는 세계 최고 휴대폰 메이커에 대한 공급 입지 강화를 판매 전略으로 제시하며, 2013년 베트남 현지법인 설립 사례로 삼성전자 베트남을 언급했다. 원문은 개별 고객명을 판매 항목에서 밝히지 않았다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2013",
+   "en": "Set up a local subsidiary in Vietnam, described in the source as the first in the industry, to respond quickly to customer requests",
+   "ko": "베트남 현지법인을 설립했으며, 원문은 업계 최초라고 밝혔다"
+  },
+  {
+   "year": "2014",
+   "en": "Added a second plant in Vietnam as demand grew",
+   "ko": "수요 증가에 따라 베트남 2공장을 증축했다"
+  },
+  {
+   "year": "2015",
+   "en": "Completed the third plant in Vietnam in September",
+   "ko": "2015년 9월 베트남 3공장을 완공했다"
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000647",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

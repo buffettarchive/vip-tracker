@@ -1,0 +1,91 @@
+{
+ "tagline": {
+  "en": "RF-based wireless security systems against eavesdropping, backdoor hacks and illegal filming threats",
+  "ko": "무선 도청, 무선 백도어 해킹, 불법촬영 위협을 탐지하는 RF 기반 무선보안 솔루션 공급 기업"
+ },
+ "overview": {
+  "en": [
+   "GITSN develops and supplies wireless security solutions that detect threats such as wireless eavesdropping, wireless backdoor hacking and illegal filming. Its core technology is RF analysis, and thermal source analysis is used for detecting hidden cameras. The company develops software, hardware, network and control systems in-house and carries out R&D, manufacturing and supply itself.",
+   "The business has three areas. Wireless eavesdropping defense includes Alpha-I, Alpha-S and the portable detector Alpha-P, installed at public agencies, financial institutions and security facilities of major companies. Wireless backdoor defense centers on Alpha-H, which the company has expanded mainly among financial institutions. Illegal filming defense centers on Alpha-C, which the company has expanded mainly in public facilities such as public and school restrooms. Depending on the customer environment, systems are offered in always-on, portable or control-type forms.",
+   "Revenue comes from a mix of direct sales to end users, sales through partner companies that receive commissions, and distributors that buy products and resell them. Revenue was 11,296 million KRW in 2025, 13,576 million KRW in 2024 and 13,783 million KRW in 2023, based on the product sales table. Maintenance and other services made up 31.84% of 2025 revenue."
+  ],
+  "ko": [
+   "지슨은 무선 도청, 무선 백도어 해킹, 불법촬영 등 무선 기반 보안 위협으로부터 기관과 기업의 정보와 시설을 보호하는 무선보안 솔루션을 개발하여 공급하는 기업이다. 핵심 기술은 전파(RF) 분석이며, 숨겨진 촬영 장치 탐지에는 열원 분석 기술이 함께 쓰이는 구조이다. 소프트웨어, 하드웨어, 네트워크 및 관제 시스템을 자체 개발하여 연구개발부터 제조와 공급까지 직접 수행했다.",
+   "사업은 무선도청 보안, 무선백도어 해킹 보안, 불법촬영 보안의 세 영역으로 나뉜다. 무선도청 보안에는 Alpha-I, Alpha-S와 이동형 탐지기 Alpha-P가 포함되며 공공기관, 금융기관, 주요 기업의 보안시설에 설치되는 구조이다. 무선백도어 해킹 보안의 Alpha-H는 금융기관을 중심으로 도입을 확대했고, 불법촬영 보안의 Alpha-C는 공중화장실과 학교 화장실 등 공공시설을 중심으로 도입을 확대했다.",
+   "매출은 직접 영업, 수수료를 받는 파트너사 영업 대행, 총판과의 직접 계약 및 해외 총판 중개 방식을 병행하여 발생하는 구조이다. 2025년 매출은 11,296백만원, 2024년은 13,576백만원, 2023년은 13,783백만원이었다. 유지보수 등 용역 매출은 2025년 매출의 31.84%를 차지했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue (share of total, per product sales table)",
+   "ko": "2025년 매출 (합계 대비 비율)"
+  },
+  "items": [
+   {
+    "en": "Alpha-S, Alpha-I and other products in the wireless security solution group",
+    "ko": "Alpha-S, Alpha-I 등 무선보안솔루션 제품",
+    "pct": 44.4
+   },
+   {
+    "en": "Alpha-H (wireless backdoor hacking detection system)",
+    "ko": "Alpha-H (무선백도어 해킹 탐지 시스템)",
+    "pct": 7.31
+   },
+   {
+    "en": "Alpha-C (always-on illegal filming detection system)",
+    "ko": "Alpha-C (상시형 불법촬영 탐지 시스템)",
+    "pct": 16.45
+   },
+   {
+    "en": "Maintenance and other services",
+    "ko": "유지보수 등",
+    "pct": 31.84
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Alpha-I, a smart wireless eavesdropping always-on defense system that applies AI to improve signal analysis accuracy and operating efficiency",
+   "ko": "Alpha-I, AI를 적용하여 무선 신호 분석 정확도와 운영 효율을 높인 스마트 무선도청 상시 방어 시스템"
+  },
+  {
+   "en": "Alpha-S, an always-on wireless eavesdropping detection system that learns normal radio signals and monitors the RF environment 24/365 to alert managers to unauthorized signals",
+   "ko": "Alpha-S, 정상 무선 신호를 학습한 뒤 24시간 365일 전파 환경을 모니터링하여 비인가 신호 발생 시 관리자에게 경보하는 상시형 무선도청 탐지 시스템"
+  },
+  {
+   "en": "Alpha-P, a portable RF detector for wireless eavesdropping detection",
+   "ko": "Alpha-P, 무선도청 탐지를 위한 이동형 전파 탐지기"
+  },
+  {
+   "en": "Alpha-H, a detection system for hardware-based wireless backdoor hacks such as spy chips and ultra-small RF transceivers hidden in server boards, USB devices, cables and network equipment, used in server rooms and data centers",
+   "ko": "Alpha-H, 서버 메인보드, USB, 케이블, 네트워크 장비에 숨겨진 스파이칩이나 초소형 RF 송수신 장치 등 하드웨어 기반 무선 해킹을 서버실과 데이터센터에서 탐지하는 시스템"
+  },
+  {
+   "en": "Alpha-C, an always-on illegal filming detection system that uses thermal source analysis to find hidden cameras, used in public and school restrooms",
+   "ko": "Alpha-C, 열원 분석으로 숨겨진 촬영 장치를 찾는 상시형 불법촬영 탐지 시스템으로 공중화장실과 학교 화장실에 활용"
+  },
+  {
+   "en": "Maintenance and other services for installed systems",
+   "ko": "설치된 시스템의 유지보수 등 서비스"
+  }
+ ],
+ "customers": {
+  "en": "The source names public agencies, local governments, private companies, financial institutions, the military, semiconductor companies and power company integrated control centers as customers or target markets. For wireless backdoor defense, the company has run pilots and signed contracts with a first-tier financial institution. Public and school restrooms are the initial sites for illegal filming defense. Named security partners are SK Shielders, Es1 (에스원) and Shinhan DS.",
+  "ko": "사업보고서는 공공기관, 지방자치단체, 민간기업, 금융기관, 군, 반도체 기업, 발전사 통합관제센터를 고객 또는 목표 시장으로 제시했다. 무선백도어 해킹 보안은 제1금융권을 대상으로 시범 운영을 진행하고 실제 계약을 체결했다. 불법촬영 보안의 초기 설치처는 공중화장실과 학교 화장실 등 공공시설이다. 주요 보안 파트너사로는 SK쉴더스, 에스원, 신한DS가 제시되었다."
+ },
+ "competition": {
+  "en": "The source gives no market share or competitor ranking and names no competitors. It states that Alpha-S was the first eavesdropping detection system designated by the Public Procurement Service as a Venture Startup Innovation Product and an Excellent Procurement Item, after which supply expanded mainly through public agencies.",
+  "ko": "사업보고서는 시장 점유율이나 경쟁사 순위를 제시하지 않았으며 경쟁사를 명시하지 않았다. 상시형 무선도청 탐지 시스템 Alpha-S는 도청 탐지 시스템 중 최초로 조달청 벤처창업혁신제품 및 우수조달품목으로 지정받았고, 이후 공공기관을 중심으로 공급이 확대되었다고 밝혔다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000737",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

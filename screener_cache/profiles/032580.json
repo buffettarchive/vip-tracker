@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Fabless designer of low-power memory chips for automotive, IoT and consumer devices",
+  "ko": "전장, IoT, 가전용 저전력 메모리 반도체를 설계하는 팹리스 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Fidelix is a memory chip fabless company, meaning it designs chips without owning manufacturing plants. It was founded in 1990 under the name C&I and is listed on KOSDAQ (listed 21 April 1997). Production is outsourced to foundries, mainly Powerchip (PSMC) in Taiwan and SMIC in China, and back-end work such as assembly and test is mainly done by ChipMos, Winpac and KYEC.",
+   "Fidelix earns revenue by selling finished memory products to global consumer electronics and IT device makers, telecom service providers and automotive parts companies. By product, 3Q23 cumulative revenue was MCP 70.0%, DRAM 16.0%, NAND 9.0% and NOR Flash 5.0%. By region, it was Korea 38.0%, Europe 31.0%, China 13.0%, US 9.0% and other regions 9.0%. The report says that in 2022 the company deliberately reduced low-margin sales to a US customer and expanded domestic automotive sales, which it describes as more profitable.",
+   "In low-capacity, low-power memory, the report names Jeju Semiconductor and Fidelix as the main domestic companies. The report estimates this market at about KRW 10tn, roughly 5% of a memory market of about KRW 200tn. The report does not state Fidelix's market share or rank."
+  ],
+  "ko": [
+   "피델릭스는 1990년 씨앤아이라는 사명으로 설립된 메모리 반도체 팹리스 기업이다. 팹리스는 제조 설비 없이 설계만 전문으로 하는 기업을 뜻한다. 생산은 대만 파워칩(PSMC)과 중국 SMIC 등 파운드리에 위탁하고, 후공정은 주로 ChipMos, Winpac, KYEC 등에 맡기는 것으로 보고서는 설명한다. 1997년 4월 21일 코스닥에 상장되었다.",
+   "피델릭스는 완제품 메모리를 글로벌 가전 및 IT기기 제조사, 통신서비스 사업자, 전장부품 기업에 판매하여 수익을 얻는다. 2023년 3분기 누적 제품별 매출 비중은 MCP 70.0%, DRAM 16.0%, NAND 9.0%, NOR Flash 5.0%이다. 지역별로는 한국 38.0%, 유럽 31.0%, 중국 13.0%, 미국 9.0%, 기타 9.0%이다. 보고서는 2022년부터 수익성이 낮았던 미국 A사향 매출을 의도적으로 줄이고 수익성이 좋은 국내 전장용 매출을 늘리는 방향으로 전환했다고 설명한다.",
+   "저용량, 저전력 메모리 시장에서 보고서는 제주반도체와 피델릭스를 국내 주요 기업으로 꼽았다. 보고서는 이 시장을 메모리 반도체 시장 약 200조원의 약 5%에 해당하는 약 10조원으로 추정했다. 보고서에는 피델릭스의 시장 점유율이나 순위가 제시되지 않았다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q23 cumulative revenue by product",
+   "ko": "2023년 3분기 누적 제품별 매출"
+  },
+  "items": [
+   {
+    "en": "MCP",
+    "ko": "MCP",
+    "pct": 70.0
+   },
+   {
+    "en": "DRAM",
+    "ko": "DRAM",
+    "pct": 16.0
+   },
+   {
+    "en": "NAND",
+    "ko": "NAND",
+    "pct": 9.0
+   },
+   {
+    "en": "NOR Flash",
+    "ko": "NOR Flash",
+    "pct": 5.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "MCP (multi-chip package combining NAND Flash and DRAM): the main product, used mainly in feature phones and below and in communication equipment, with the company expanding into automotive",
+   "ko": "MCP(NAND Flash와 DRAM을 결합한 다중 칩 패키지): 주력 제품으로 피처폰급 이하 휴대폰과 통신기기 등에 주로 사용되며 전장 시장으로 영역을 넓히고 있다"
+  },
+  {
+   "en": "LP DDR DRAM (low-power DRAM): used in smartphones, small digital devices, IoT devices and automotive applications",
+   "ko": "LP DDR DRAM(저전력 DRAM): 스마트폰, 소형 디지털기기, IoT기기, 전장용 등에 사용된다"
+  },
+  {
+   "en": "NAND Flash: non-volatile storage used in phones, firmware storage and camera sensor calibration",
+   "ko": "NAND Flash: 전원이 꺼져도 데이터가 유지되는 비휘발성 메모리로 휴대폰, 펌웨어 저장, 카메라 센서 보정 등에 사용된다"
+  },
+  {
+   "en": "NOR Flash: non-volatile memory used mainly in feature phones, consumer products and smartphone image processor firmware storage",
+   "ko": "NOR Flash: 피처폰급 이하 휴대폰, 소비자 제품, 스마트폰 ISP 펌웨어 저장 등에 주로 사용되는 비휘발성 메모리이다"
+  }
+ ],
+ "customers": {
+  "en": "Global consumer electronics and IT device makers, telecom service providers and automotive parts companies. The report lists application areas as consumer devices, M2M and IoT CPE, routers, LTE modules, broadband and network equipment. 3Q23 cumulative revenue by region was Korea 38.0%, Europe 31.0%, China 13.0%, US 9.0% and other 9.0%.",
+  "ko": "글로벌 가전 및 IT기기 제조사, 통신서비스 사업자, 전장부품 기업이다. 보고서는 적용처로 소비자 제품, M2M/IoT CPE, 라우터, LTE 모듈, 브로드밴드, 네트워크 장비 등을 제시했다. 2023년 3분기 누적 지역별 매출 비중은 한국 38.0%, 유럽 31.0%, 중국 13.0%, 미국 9.0%, 기타 9.0%이다."
+ },
+ "competition": {
+  "en": "The report names Jeju Semiconductor (제주반도체) and Fidelix as the main domestic companies in low-capacity, low-power memory, based on its market estimate of about KRW 10tn. The report gives no market share or rank for Fidelix. It also notes that the number of fabless companies worldwide is very large, so competition is intense.",
+  "ko": "보고서는 저용량, 저전력 메모리 사업을 주로 영위하는 국내 기업으로 제주반도체와 피델릭스를 꼽았다. 해당 시장 규모는 약 10조원으로 추정되었다. 피델릭스의 점유율이나 순위는 제시되지 않았다. 보고서는 전 세계 팹리스 기업 수가 매우 많아 경쟁 강도가 매우 높다고 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "1990",
+   "en": "Founded as C&I (씨앤아이) in August 1990 as a memory chip fabless company",
+   "ko": "1990년 씨앤아이라는 사명으로 설립되었다"
+  },
+  {
+   "year": "1997",
+   "en": "Listed on KOSDAQ on 21 April 1997",
+   "ko": "1997년 4월 21일 코스닥에 상장되었다"
+  },
+  {
+   "year": "2006",
+   "en": "Absorbed Coremagic (코아매직) by merger and added semiconductor business to its corporate purpose. Memory chips became the main business afterwards",
+   "ko": "㈜코아매직을 흡수합병하며 사업목적에 반도체 사업을 추가했다. 이후 메모리 반도체 사업이 주력 사업이 되었다"
+  },
+  {
+   "year": "2015",
+   "en": "Largest shareholder changed to Dosilicon Co., Ltd. on 30 June 2015, and the company joined the Orient Evertrust Capital Group. CEO Ahn Seung-han continued as CEO after the sale",
+   "ko": "2015년 6월 30일 최대주주가 동심반도체유한공사로 변경되어 동방항신그룹에 편입되었다. 안승한 대표이사는 매각 이후에도 대표이사직을 유지했다"
+  },
+  {
+   "year": "2022",
+   "en": "Shifted strategy by deliberately reducing low-margin sales to a US customer and expanding domestic automotive sales, which the report says improved profitability",
+   "ko": "수익성이 낮았던 미국 A사향 매출을 의도적으로 줄이고 국내 전장용 매출을 늘리는 방향으로 전략을 전환했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report forecasts 2023 revenue of KRW 59.1bn and operating profit of KRW 0.1bn, then 2024 revenue of KRW 70.2bn and operating profit of KRW 2.8bn, based on expected higher selling prices and volumes.",
+   "ko": "보고서는 2023년 매출액 59.1억원, 영업이익 0.1억원으로 부진할 것으로 전망했다. 이어 2024년에는 매출액 702억원, 영업이익 28억원으로 회복될 것으로 기대했다. 판매 가격과 물량이 함께 늘어날 가능성이 높다는 것이 근거다."
+  },
+  {
+   "en": "The report expects the memory market to recover in 2024 as price and volume improve. It also expects demand from Chinese and European customers, which fell in 2023, to recover.",
+   "ko": "보고서는 메모리 업황이 2024년 회복되며 판매 가격이 개선될 것으로 예상했다. 또한 2023년에 부진했던 중국, 유럽향 수요도 회복될 것으로 전망했다."
+  },
+  {
+   "en": "Citing SIA, the report says global semiconductor sales are expected to fall 9.4% to USD 520bn in 2023, then rise 13.1% to USD 588.4bn in 2024.",
+   "ko": "보고서는 미국반도체산업협회(SIA) 자료를 인용하여 글로벌 반도체 매출액이 2023년 5,200억달러로 9.4% 감소한 뒤 2024년 5,884억달러로 13.1% 증가할 것으로 전망했다."
+  },
+  {
+   "en": "The report judges that the memory market bottomed in 1Q23 and is improving. It points to SK hynix's quarterly operating loss narrowing since 2Q23 and expected further narrowing in 4Q23.",
+   "ko": "보고서는 메모리 업황이 2023년 1분기를 바닥으로 개선되고 있다고 판단했다. 근거로 SK하이닉스의 영업적자가 2023년 2분기 이후 점차 줄어든 점을 제시했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Earnings depend on memory prices and volumes. The report says 2023 results weakened from lower unit prices and higher fixed-cost burden on lower demand.",
+   "ko": "실적은 메모리 가격과 물량에 좌우된다. 보고서는 2023년 실적이 단가 인하와 수요 감소로 인한 고정비 부담 확대로 악화되었다고 설명했다."
+  },
+  {
+   "en": "Orders from many Chinese and European customers declined in 2023, which the report cites as a major cause of the weaker result.",
+   "ko": "2023년에는 다수의 중국, 유럽 고객의 주문이 감소했으며, 보고서는 이를 실적 악화의 주요 원인으로 꼽았다."
+  },
+  {
+   "en": "As a fabless company, Fidelix pays foundry and back-end providers to complete products, and the report notes that competition among fabless companies worldwide is very intense.",
+   "ko": "팹리스 기업인 피델릭스는 파운드리와 후공정 업체에 비용을 지불해야 제품을 완성할 수 있다. 보고서는 전 세계 팹리스 기업 간 경쟁이 매우 강하다고 지적했다."
+  }
+ ],
+ "governance": {
+  "en": "The largest shareholder is Dosilicon Co., Ltd. and one other party, holding 30.5% according to the 3Q23 business report. As of end-September 2023, treasury shares were 0.1% and Ahn Seung-han held 0.3%. In 2015, the former largest shareholder sold the company to Dosilicon, and Ahn has remained CEO since the sale. The report shows a dividend yield of 0.0% for 2020 through 2024F.",
+  "ko": "최대주주는 동심반도체주식유한공사 외 1인으로, 2023년 3분기 사업보고서 기준 지분 30.5%를 보유하고 있다. 2023년 9월말 기준 자기주식은 0.1%, 안승한 대표이사는 0.3%를 보유했다. 2015년 기존 대주주가 회사를 매각한 뒤에도 안승한 대표이사가 경영을 맡고 있다. 보고서상 배당수익률은 2020년부터 2024F까지 0.0%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "70321",
+  "date": "2024-01-03",
+  "title": "메모리 팹리스에도 봄이 온다",
+  "page": "https://m.stock.naver.com/research/company/70321"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

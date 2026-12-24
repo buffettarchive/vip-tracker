@@ -1,0 +1,65 @@
+{
+ "tagline": {
+  "en": "Cotton yarn spinner supplying domestic and export buyers from its Pyeongdong plant",
+  "ko": "평동공장에서 국내 및 해외 고객에게 면사를 공급하는 방적업체이다"
+ },
+ "overview": {
+  "en": [
+   "Chonbang Co., Ltd. is a textile company whose main business is cotton yarn (사류, COMBER yarn). It imports raw cotton from the United States, Australia and Brazil, and it also supplies textile raw materials in Korea and overseas. The company operates the Pyeongdong plant in Korea, which it describes as having cutting-edge spinning production equipment.",
+   "The company earns its revenue by selling yarn and fabric products, plus a small amount of rental income. In the 77th fiscal year (제77기), total sales were KRW 57.236bn, of which domestic sales were KRW 35.555bn and export sales were KRW 21.681bn. Yarn sales in volume were 14,533 tons in 제77기, compared with 26,233 tons in 제76기 and 26,351 tons in 제75기. Sales are made directly or locally to domestic wholesalers, agents and end users, and to foreign importers and local export manufacturers.",
+   "The annual report states that Korean spinners depend entirely on imported cotton, and that cotton prices are highly volatile. The report also notes that the company does not manage order backlog data, because contract volumes are not fixed. The report names India and China as Korea's competitors in cotton yarn."
+  ],
+  "ko": [
+   "전방은 면사(사류, COMBER사)를 주력으로 하는 섬유 전문회사이다. 원면은 미국, 호주, 브라질에서 수입하며, 섬유 원재료를 국내 및 해외에 공급한다. 국내에서는 평동공장을 운영하고 있으며, 회사는 이 공장에 최첨단 방적 생산설비를 갖추고 있다고 밝혔다.",
+   "회사는 섬유제품 판매와 소액의 임대 수입으로 매출을 올린다. 제77기 매출액은 572.36억원이며, 이 중 내수는 355.55억원, 수출은 216.81억원이다. 사류 판매량은 제77기 14,533톤, 제76기 26,233톤, 제75기 26,351톤이었다. 판매는 국내 도매상, 대리점, 실수요자에 대한 직접 및 지역 판매와 해외 수입업자 및 국내 수출제조업체에 대한 판매로 이루어진다.",
+   "사업보고서에 따르면 국내 방적업체는 원면을 전량 수입에 의존하며, 원면 가격 변동성이 매우 크다. 보고서는 계약 물량이 확정되어 있지 않아 회사가 수주잔고를 별도로 관리하지 않는다고 밝혔다. 보고서는 면사 분야의 경쟁국으로 인도와 중국을 꼽았다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Cotton yarn (사류, COMBER yarn), sold under the ROYAL NEW STAR brand, with the stated use being for knitting (KNIT)",
+   "ko": "사류(COMBER사)로 ROYAL NEW STAR 상표로 판매되며 편직(KNIT)용으로 사용된다"
+  },
+  {
+   "en": "Fabric products (포류), sold to domestic and export customers",
+   "ko": "포류로 국내 및 수출 고객에게 판매된다"
+  },
+  {
+   "en": "Processed yarn (가공사) and other products, sold in small volumes",
+   "ko": "가공사 및 기타 제품을 소량 판매한다"
+  }
+ ],
+ "customers": {
+  "en": "Domestic wholesalers, agents and end users (direct and local sales, cash or bills paid at month-end). Foreign importers (L/C or T/T) and domestic export manufacturers (L/C). The report does not name individual customers.",
+  "ko": "국내 도매상, 대리점, 실수요자(직접 및 지역 판매, 출고 후 월말에 현금 또는 어음으로 수금)와 해외 수입업자(L/C 또는 T/T), 국내 수출제조업체(L/C)이다. 보고서는 개별 고객을 밝히지 않았다."
+ },
+ "competition": {
+  "en": "The report does not state the company's market share or rank. It names India and China as the main cotton yarn competitors of Korea, and says they have introduced new spinning machines and improved cotton quality to lower costs and raise quality.",
+  "ko": "보고서는 회사의 시장점유율이나 순위를 밝히지 않았다. 국내 면사의 경쟁국으로 인도와 중국을 꼽았으며, 이들 국가가 신규 방적기계 도입과 원면 품질 향상으로 원가 절감과 품질 향상을 이루고 있다고 설명했다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Cotton prices are highly volatile, driven by crop conditions, consumption, and export and economic policies in producing countries. The report says cotton purchase timing is an important factor in manufacturing cost.",
+   "ko": "원면 가격은 산지의 작황, 소비 증감, 각국의 수출 및 경제정책에 따라 변동성이 매우 크다. 보고서는 구입 시기 선정이 제조원가 결정에 중요하다고 밝혔다."
+  },
+  {
+   "en": "The company depends on imported cotton, since Korean spinners import all their raw cotton.",
+   "ko": "국내 방적업체가 원면을 전량 수입에 의존하고 있다."
+  },
+  {
+   "en": "Demand is sensitive to consumer income and spending, because clothing still accounts for a large part of textile demand.",
+   "ko": "의류가 섬유 수요의 큰 부분을 차지하고 있어 소비자의 소득과 소비에 민감하게 반응하는 경기 변동 민감 산업이다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260602000444",
+  "checked": "2026-12-24"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

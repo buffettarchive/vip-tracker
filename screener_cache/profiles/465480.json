@@ -1,0 +1,145 @@
+{
+ "tagline": {
+  "en": "SAP ERP integration consulting, SAP security products and cloud EDI for Korean companies",
+  "ko": "국내 기업을 대상으로 SAP ERP 연계 컨설팅, SAP 보안 솔루션, 클라우드 EDI를 제공"
+ },
+ "overview": {
+  "en": [
+   "Inspien sells EAI (enterprise application integration) consulting, security solutions and EDI services to corporate customers. The EAI consulting business builds and runs links between SAP ERP and other internal systems, mainly using SAP's PO (Process Orchestration) tool. After a build, customers are kept on a remote maintenance service called Prime Care, which the source describes as a repeat revenue structure.",
+   "The security business protects personal and sensitive data inside SAP ERP, including access log recording (xCon), encryption, separate storage and deletion (PIM), log management (PLUS) and security information management (SIEM). The source notes that general security software cannot analyze SAP's proprietary protocols, which is why these products are used in SAP environments. The EDI business, which started in 2020, offers the cloud EDI SaaS Connect Service 2.0 on a subscription basis. The company acquired B2B CNI, a distribution and logistics EDI and customs automation firm, in July 2025 and merged it in January 2026.",
+   "The source describes Inspien as the top provider of SAP ERP based EAI consulting and security solutions. It cites a domestic share of about 70 percent for SAP PO based EAI consulting and for SAP security solutions. In EDI, the source says the company has a SaaS model aimed at mid-sized and small companies, while the largest global EDI vendors focus on large on-premise projects."
+  ],
+  "ko": [
+   "인스피언은 기업고객을 대상으로 EAI 컨설팅, 보안 솔루션, EDI 서비스를 개발하고 판매하는 회사이다. EAI 컨설팅 사업부는 SAP ERP와 사내 업무시스템을 연결하는 구축과 운영을 맡으며, 주로 SAP의 PO(Process Orchestration) 도구를 사용한다. 구축 이후에는 프라임케어라는 원격 유지보수 서비스로 고객을 묶어 반복 매출을 확보하는 구조이다.",
+   "보안 사업부는 SAP ERP 안의 개인정보와 민감 데이터를 보호하는 제품군을 공급한다. 접속기록 관리(xCon), 암호화, 분리보관 및 파기(PIM), 통합로그관리(PLUS), 통합보안관리(SIEM) 등이 포함된다. 범용 보안 솔루션은 SAP 고유의 프로토콜을 분석하지 못하므로 SAP 전용 제품이 필요하다고 보고서는 설명했다. EDI 사업은 2020년부터 시작했으며, 클라우드 EDI SaaS인 커넥트서비스 2.0을 구독형으로 제공한다. 2025년 7월 유통, 물류 EDI와 세관신고 자동화 기업인 B2B CNI를 인수했고, 2026년 1월 합병을 완료했다.",
+   "보고서는 인스피언을 SAP ERP 기반 EAI 컨설팅과 보안 솔루션 분야의 1위 업체로 설명했다. 국내 SAP PO 기반 EAI 컨설팅 시장에서 약 70%, SAP 보안 솔루션 국내 시장에서 70%의 점유율을 보고 있다고 기재했다. EDI 분야에서는 중견, 중소 기업을 겨냥한 SaaS 방식을 쓰고 있으며, 글로벌 주요 EDI 공급사는 대형 구축형 시장에 집중하고 있다고 보고서는 설명했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1Q26 revenue share",
+   "ko": "2026년 1분기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "EAI consulting",
+    "ko": "EAI 컨설팅",
+    "pct": 35
+   },
+   {
+    "en": "Security solutions",
+    "ko": "보안 솔루션",
+    "pct": 35
+   },
+   {
+    "en": "EDI services",
+    "ko": "EDI 서비스",
+    "pct": 29
+   },
+   {
+    "en": "Other (including real estate leasing)",
+    "ko": "기타 (부동산 임대 등)",
+    "pct": 2
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "SAP EAI consulting: building and running SAP PO based integration between SAP ERP and other systems, moving to SAP Integration Suite, plus Prime Care remote maintenance",
+   "ko": "SAP EAI 컨설팅: SAP ERP와 다른 시스템을 연결하는 SAP PO 기반 구축과 운영, SAP Integration Suite 전환, 프라임케어 원격 유지보수"
+  },
+  {
+   "en": "SAP security products: xCon access log control, EnDB/SecureDB encryption, PIM separate storage and deletion, PLUS log management and SIEM security monitoring",
+   "ko": "SAP 보안 제품: xCon 접속기록 관리, EnDB/SecureDB 암호화, PIM 분리보관 및 파기, PLUS 통합로그관리, SIEM 통합보안관리"
+  },
+  {
+   "en": "Connect Service 2.0: cloud EDI SaaS for exchanging business documents such as orders and invoices, sold on a subscription basis",
+   "ko": "커넥트서비스 2.0: 주문서, 송장 등 기업 간 비즈니스 문서를 교환하는 클라우드 EDI SaaS로 구독형으로 제공"
+  },
+  {
+   "en": "Distribution, logistics EDI and customs filing automation through B2B CNI, merged in January 2026",
+   "ko": "B2B CNI를 통한 유통, 물류 EDI 및 세관신고 자동화, 2026년 1월 합병"
+  }
+ ],
+ "customers": {
+  "en": "The source says more than 90 percent of Korean conglomerate affiliates use SAP ERP, and about 200 domestic companies have adopted SAP PO as their integration hub. Named customers include Samsung Electronics, Samsung Life and Samsung Fire, which adopted xCon, and Samsung Electronics, which has a PIM reference. The source says Samsung Electronics and Samsung Electro-Mechanics have completed moves to S/4HANA based ERP, and SK hynix, LG Innotek and Hyundai Motor are in progress. The EDI business targets mid-sized and small companies, and large customers rose from 6 in 2023 to 15 in 2025 according to the source.",
+  "ko": "보고서는 국내 대기업 계열사의 90% 이상이 SAP ERP를 사용하고 있으며, 이 중 국내에서 SAP PO를 통합 허브로 채택한 기업이 200여 개에 달한다고 밝혔다. 명시된 고객으로는 xCon을 도입한 삼성전자, 삼성생명, 삼성화재가 있으며, 삼성전자에는 PIM 구축 레퍼런스가 있다. 삼성전자와 삼성전기는 S/4HANA 기반 차세대 ERP로 전환을 완료했고, SK하이닉스, LG이노텍, 현대차 등은 전환을 진행 중이다. EDI 사업은 중견, 중소 기업군을 겨냥하며, 대기업 고객은 2023년 6개에서 2025년 15개로 늘었다고 보고서는 기재했다."
+ },
+ "competition": {
+  "en": "The source ranks Inspien as the top SAP ERP based EAI consulting and security provider. Basis: about 70 percent share of the domestic SAP PO based EAI consulting market, and about 70 percent share of domestic SAP security solutions, and the top position in the domestic SAP ERP security market. Named competitors: global middleware vendors IBM, TIBCO and Software AG in EAI, and eGlobalSystem and Penta Security in SAP personal data encryption. In EDI, the source names global vendors IBM (Sterling B2B Integrator) and OpenText (formerly GXS) for large on-premise projects, and domestic players Shinsegae I&C (focused on distribution EDI) and Eisum Tech (mainly imported solutions).",
+  "ko": "보고서는 인스피언을 SAP ERP 기반 EAI 컨설팅과 보안 솔루션 1위 업체로 설명했다. 근거는 국내 SAP PO 기반 EAI 컨설팅 시장 점유율 약 70%, 국내 SAP 보안 솔루션 점유율 70%, 국내 SAP ERP 관련 보안 시장 1위 사업자라는 설명이다. 경쟁사로는 EAI 분야의 IBM, TIBCO, Software AG와 SAP 개인정보 암호화 분야의 이글로벌시스템, 펜타시큐리티가 거론됐다. EDI 분야에서는 글로벌 대형 구축형 시장의 IBM(Sterling B2B Integrator)과 OpenText(구 GXS), 국내의 신세계I&C와 이썸테크가 거론됐다."
+ },
+ "milestones": [
+  {
+   "year": "2009",
+   "en": "Founded in June 2009 to develop and sell SAP ERP based EAI consulting and security solutions",
+   "ko": "2009년 6월 SAP ERP 기반 EAI 컨설팅과 보안 솔루션 개발과 판매를 목적으로 설립했다"
+  },
+  {
+   "year": "2015",
+   "en": "xCon was registered as a Public Procurement Service excellent product, and the company was registered as the first Korean SAP partner on IBM SCN SaaS",
+   "ko": "xCon이 조달청 우수조달제품으로 등록됐고, IBM 글로벌 공급망 네트워크 SaaS 파트너에 국내 최초로 등록했다"
+  },
+  {
+   "year": "2020",
+   "en": "Launched cloud EDI SaaS with IBM and formally started the EDI service business",
+   "ko": "IBM과의 파트너십을 바탕으로 클라우드 EDI SaaS를 출시하고 EDI 서비스 사업부를 출범했다"
+  },
+  {
+   "year": "2024",
+   "en": "Listed on the KOSDAQ market in October 2024",
+   "ko": "2024년 10월 코스닥시장에 상장했다"
+  },
+  {
+   "year": "2025",
+   "en": "Acquired subsidiary B2B CNI in July 2025, a distribution and logistics EDI and customs automation firm",
+   "ko": "2025년 7월 유통, 물류 EDI와 세관신고 자동화 기업인 B2B CNI를 인수했다"
+  },
+  {
+   "year": "2026",
+   "en": "Completed the small merger of B2B CNI in January 2026 to bring EDI capability in-house",
+   "ko": "2026년 1월 B2B CNI를 소규모합병으로 흡수해 EDI 사업 역량을 내재화했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects EDI services to drive revenue in 2026, supported by customer growth and the B2B CNI merger, with 2026 revenue of KRW 21.9bn (+15% YoY) and operating profit of KRW 3.8bn (+58% YoY).",
+   "ko": "보고서는 EDI 서비스 고객 확대와 B2B CNI 합병 효과로 2026년 매출이 EDI 서비스를 중심으로 늘 것으로 기대했으며, 2026년 매출 219억원(YoY +15%)과 영업이익 38억원(YoY +58%)을 전망했다."
+  },
+  {
+   "en": "The report says the pace of EDI customer expansion needs to be confirmed during 2026.",
+   "ko": "보고서는 2026년 EDI 고객 확산 속도가 빨라지는지 확인이 필요하다고 밝혔다."
+  },
+  {
+   "en": "The report expects EAI consulting demand to build from 2027 to 2028 as SAP ERP moves to cloud, after SAP ends support for on-premise PO in late 2027.",
+   "ko": "보고서는 SAP가 2027년 말 온프레미스 PO 지원을 종료하면서 SAP ERP 클라우드 전환에 따른 EAI 수요가 2027년부터 2028년에 본격화될 것으로 예상했다."
+  },
+  {
+   "en": "The company expects annual consulting revenue to rise from around KRW 8.0bn to over KRW 10.0bn over the next four to five years, when SAP IS migration demand peaks. It also cites a free SmartShift diagnostic service and an AI migration tool that it says can shorten work from one to two months to about one week.",
+   "ko": "회사는 IS 전환 수요가 본격화되는 향후 4~5년간 연간 컨설팅 매출이 기존 80억원 수준에서 100억원 이상으로 늘 것으로 전망했다. 회사는 무상 사전진단 서비스인 SmartShift와 전환 기간을 1~2개월에서 1주일로 줄인다는 AI 마이그레이션 도구도 언급했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report flags the timing of SAP IS migration demand as uncertain and recommends separate monitoring.",
+   "ko": "보고서는 SAP IS 전환 수요가 집중되는 시점의 불확실성을 주요 리스크로 꼽고 별도 모니터링이 필요하다고 밝혔다."
+  },
+  {
+   "en": "The report says EDI customer expansion must be verified, since large-customer wins drive the growth case.",
+   "ko": "보고서는 대기업 고객 확보가 성장 전제인 만큼 EDI 고객 확산 속도를 확인해야 한다고 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "As of the end of 1Q26, CEO Choi Jeong-gyu held 31.04 percent, the largest shareholder stake. Co-founders Jeon Dong-il (15.34 percent) and Shin Dong-ha (14.57 percent) and Lee Seung-hyun (4.99 percent) are also major shareholders. Including related parties, the largest shareholder group holds 72.77 percent, with most related parties being registered and unregistered executives. The employee stock ownership plan holds 0.5 percent. The company held no treasury shares at the end of 2025, started buying in February 2026, and reported treasury stock of 2.2 percent at the end of March and 4.0 percent at the end of May 2026. The report shows a 2025 dividend yield of 1.9 percent and a 2026 forecast of 3.0 percent.",
+  "ko": "2026년 1분기 말 기준 최대주주인 최정규 대표이사가 31.04%를 보유했다. 공동 창업 멤버인 전동일 전무(15.34%), 신동하 전무(14.57%), 이승현 상무(4.99%)가 주요 주주로 있다. 특수관계인을 포함한 최대주주 등의 합산 지분율은 72.77%이며, 특수관계인 대부분이 재직 중인 임원이다. 우리사주 지분율은 0.5%이다. 지난해 말까지 자사주를 보유하지 않았으나 2026년 2월부터 취득을 시작해 3월 말 2.2%, 5월 말 4.0%까지 확대했다. 보고서는 2025년 배당수익률 1.9%와 2026년 전망치 3.0%를 제시했다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "93796",
+  "date": "2026-07-01",
+  "title": "SAP ERP 중심 EAI 컨설팅, 보안에서 EDI까지",
+  "page": "https://m.stock.naver.com/research/company/93796"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

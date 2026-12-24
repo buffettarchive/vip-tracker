@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Korean maker of robot motion controllers, servo drives, encoders and energy PCS units",
+  "ko": "로봇 모션 제어기, 서보 드라이브, 엔코더와 에너지 제어장치를 공급하는 로봇 부품 및 제어 소프트웨어 기업"
+ },
+ "overview": {
+  "en": [
+   "Founded in December 2009, the company makes robot components and control software. Its CEO Kang Deok-hyun, a former Samsung Electronics employee, acquired the stake in Rockwell Samsung Automation, a joint venture of Samsung Electronics and Rockwell, to set up the company. It listed on KOSDAQ in 2017. Products fall into robot motion controllers, energy control devices such as fuel cell and solar PCS units, and traded goods such as motors, touch panels and UPS units.",
+   "In 2023 consolidated revenue was KRW 79.7bn, down 22.2% year on year, and operating loss was KRW 3.2bn. The report attributes the revenue decline to weaker automation and robot orders, a downturn in semiconductors and displays, and weak demand for energy control devices. The company has a US subsidiary, RS Automation USA LLC, a domestic inverter sales subsidiary, Rs Systems, and an equity-method affiliate in China, Ningbo Xinji Automation.",
+   "Main customers are large companies in semiconductors and semiconductor equipment, display panels and equipment, and automation and robotics. Export share was about 23.0% of 2023 revenue, up from 11.8% in 2021 and 16.0% in 2022. The source does not give the company's market share or industry rank."
+  ],
+  "ko": [
+   "알에스오토메이션은 2009년 12월 설립된 로봇 부품 및 제어 소프트웨어 전문기업이다. 삼성전자 출신 강덕현 대표이사가 삼성전자와 로크웰의 합작사인 로크웰삼성오토메이션의 지분을 인수하며 회사를 세웠다. 2017년 코스닥 시장에 상장했다. 제품은 로봇 모션 제어기, 연료전지용 및 태양광용 PCS 등 에너지 제어장치, 모터, 터치패널, UPS 등 상품으로 나뉜다.",
+   "2023년 연결 기준 매출액은 797억원으로 전년 대비 22.2% 감소했고, 영업손실은 32억원이었다. 보고서는 매출 감소 원인으로 경기 부진에 따른 자동화 및 로봇 주문 감소, 반도체 및 디스플레이 업황 하락, 에너지 제어장치 수요 부진을 들었다. 해외에는 미국 법인 RS Automation USA LLC, 국내 인버터 판매 법인 알에스시스템즈, 중국 지분법 적용 관계기업 닝보신지자동화유한공사가 있다.",
+   "주요 고객은 반도체 및 반도체 장비, 디스플레이 패널 및 장비, 자동화 및 로봇 분야 대기업이다. 2023년 수출 비중은 약 23.0%이며, 2021년 11.8%, 2022년 16.0%에서 증가했다. 자료에는 회사의 시장점유율이나 업계 순위가 나와 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "2023 annual report revenue mix",
+   "ko": "2023년 사업보고서 기준 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Robot motion controllers",
+    "ko": "로봇 모션 제어기",
+    "pct": 47.1
+   },
+   {
+    "en": "Energy control devices",
+    "ko": "에너지 제어장치",
+    "pct": 7.2
+   },
+   {
+    "en": "Merchandise (71% of this item relates to energy control devices)",
+    "ko": "상품 (상품 매출액 중 71%가 에너지 제어장치 관련)",
+    "pct": 45.7
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Robot motion controllers, including network controllers, MMC computer-card controllers and robot-dedicated controllers, for precise robot motion control",
+   "ko": "네트워크 컨트롤러, MMC 등 컴퓨터 카드형 제어기, 로봇 전용 제어기 등 정밀 로봇 모션 제어에 쓰이는 제품"
+  },
+  {
+   "en": "Servo drives and servo motors, used in semiconductor, display, secondary battery, mobile and assembly and inspection processes",
+   "ko": "서보 드라이브와 서보 모터로, 반도체, 디스플레이, 2차전지, 모바일 등 제조공정과 조립, 검사 장비에 쓰인다"
+  },
+  {
+   "en": "Encoders, precision sensors that report motor position to drives, which the source says make up 30 to 50% of motor cost",
+   "ko": "모터 위치를 드라이브에 전달하는 정밀 센서인 엔코더로, 자료는 모터 가격의 30~50%를 차지한다고 설명했다"
+  },
+  {
+   "en": "Power conversion systems for fuel cells (mainly 100kW to 500kW) and solar PV, plus Power Stack components",
+   "ko": "주로 100kW~500kW 규모의 연료전지용 PCS와 태양광용 PCS, 그리고 PCS 핵심 부품인 Power Stack"
+  },
+  {
+   "en": "Traded goods such as motors, touch panels and UPS units, sold as products rather than in-house designs",
+   "ko": "모터, 터치패널, UPS 등 자체 생산이 아닌 상품 형태로 판매하는 제품"
+  }
+ ],
+ "customers": {
+  "en": "Main customers are large companies in semiconductors and semiconductor equipment, display panels and equipment, and automation and robotics. Export share was about 23.0% of 2023 revenue, up from 11.8% in 2021 and 16.0% in 2022.",
+  "ko": "주요 고객은 반도체 및 반도체 장비, 디스플레이 패널 및 장비, 자동화 및 로봇 분야 대기업이다. 2023년 수출 비중은 약 23.0%이며, 2021년 11.8%, 2022년 16.0%에서 증가했다."
+ },
+ "competition": {
+  "en": "The source gives no market share or industry rank and names no competitors. It states that the MMC controller offers better performance and functions than other competitors, without a quantified basis.",
+  "ko": "자료에는 시장점유율이나 업계 순위, 경쟁사 명칭이 나와 있지 않다. 보고서는 MMC 제어기가 타 경쟁사 대비 우수한 성능과 기능을 가진다고 설명했으나, 이를 수치로 뒷받침하지는 않았다."
+ },
+ "milestones": [
+  {
+   "year": "2009",
+   "en": "Founded in December 2009 after Kang Deok-hyun acquired the stake in the Rockwell Samsung Automation joint venture.",
+   "ko": "2009년 12월 강덕현 대표이사가 로크웰삼성오토메이션 지분을 인수하며 법인을 설립했다."
+  },
+  {
+   "year": "2010",
+   "en": "Began joint development of a 4th-generation LCD logistics robot controller with Samsung Electronics.",
+   "ko": "2010년 삼성전자와 4세대 LCD 물류로봇 제어기 공동개발에 착수했다."
+  },
+  {
+   "year": "2016",
+   "en": "Received the Korea Technology Award from the Ministry of Trade, Industry and Energy.",
+   "ko": "2016년 산업통상자원부로부터 대한민국 기술대상을 수상했다."
+  },
+  {
+   "year": "2017",
+   "en": "Listed on KOSDAQ in April 2017.",
+   "ko": "2017년 4월 코스닥 시장에 신규 상장했다."
+  },
+  {
+   "year": "2020",
+   "en": "Formed a strategic alliance with LS ELECTRIC in November 2020.",
+   "ko": "2020년 11월 LS ELECTRIC과 전략적 제휴를 맺었다."
+  },
+  {
+   "year": "2023",
+   "en": "Selected for a national project on cooperative robot drive modules.",
+   "ko": "2023년 협동 로봇 구동 모듈 국책과제에 선정되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report cites expected new customer additions for automation and robot applications as an investment point.",
+   "ko": "보고서는 자동화 및 로봇 관련 신규 고객 확대를 투자포인트로 제시했다."
+  },
+  {
+   "en": "The report cites an expected recovery in the semiconductor and semiconductor equipment market as an investment point.",
+   "ko": "보고서는 반도체 및 반도체 장비 업황 회복 수혜를 투자포인트로 제시했다."
+  },
+  {
+   "en": "The report forecasts FY2024 revenue of KRW 92.2bn (+15.6% YoY) and operating profit of KRW 0.8bn.",
+   "ko": "보고서는 2024년 매출액을 922억원(전년 대비 +15.6%), 영업이익을 8억원으로 전망했다."
+  },
+  {
+   "en": "The report says firm value could rise if customer expansion and new product growth proceed steadily.",
+   "ko": "보고서는 고객 확대와 신제품 성장이 꾸준히 이루어진다면 기업가치가 상승할 수 있다고 봤다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The report cites a lower operating margin than peer companies as a risk factor.",
+   "ko": "보고서는 유사기업 대비 낮은 영업이익률을 리스크 요인으로 제시했다."
+  },
+  {
+   "en": "The report cites a downturn in the domestic ESS market as a risk factor.",
+   "ko": "보고서는 국내 ESS 시장 침체를 리스크 요인으로 제시했다."
+  }
+ ],
+ "governance": {
+  "en": "Largest shareholder Kang Deok-hyun holds 27.65%. Including related parties, the total is 28.61% (2023 annual report). At year-end 2023, treasury shares were 0.69% and the employee stock ownership association held 0.12%. Dividend yield is shown as 0.0% for every year in the source table.",
+  "ko": "최대주주 강덕현 대표이사의 지분율은 27.65%이며, 최대주주 및 특수관계인 합계는 28.61%이다(2023년 사업보고서 기준). 2023년말 기준 자기주식은 0.69%, 우리사주조합은 0.12%를 보유하고 있다. 자료 표에서 배당수익률은 모든 연도에 0.0%로 표시되어 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "73184",
+  "date": "2024-04-29",
+  "title": "보폭을 넓혀가는 로봇 부품 유망주",
+  "page": "https://m.stock.naver.com/research/company/73184"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

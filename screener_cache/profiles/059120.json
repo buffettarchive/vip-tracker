@@ -1,0 +1,144 @@
+{
+ "tagline": {
+  "en": "Motion controller maker for semiconductor and smartphone automation equipment",
+  "ko": "반도체와 스마트폰 자동화 장비에 들어가는 모션제어기를 만드는 부품 기업이다."
+ },
+ "overview": {
+  "en": [
+   "The company makes motion control parts, the core components that drive automated equipment in smart factories. Its main product is the general-purpose motion controller (GMC), supplied as chips and as modules or systems. Customers use these in semiconductor, smartphone, PCB and secondary battery production and inspection equipment. The report says demand rises when industries increase equipment investment and raise the share of automated equipment.",
+   "The company earns most of its revenue from selling GMC modules and systems, which the report says make up over 99 percent of GMC sales. It designs its own motion control chips, while most production steps such as PCB fabrication, case processing and SMT are outsourced. It also sells general-purpose robot controllers (RMC) for industrial robots, which accounted for 1.5 percent of 1H22 revenue. The company is developing a mobile collaborative robot as part of a Daegu regulated free zone project.",
+   "The report describes the company as the only domestic maker of motion control chips. It says the domestic localization rate for the middle-end motion controllers it supplies is 20 to 30 percent, which it sees as a benefit from localizing parts. In the domestic industrial robot controller market, the report says global makers such as FANUC and YASKAWA hold a near monopoly, and the company is trying to offer lower-cost domestic alternatives."
+  ],
+  "ko": [
+   "이 회사는 스마트팩토리에서 자동화 장비를 구동하는 핵심 부품인 모션제어 부품을 만든다. 주력 제품은 범용 모션제어기(GMC)이며, 칩 형태와 모듈 또는 시스템 형태로 공급된다. 고객사는 이를 반도체, 스마트폰, PCB, 이차전지 생산 및 검사 장비에 사용한다. 보고서는 각 산업의 설비 투자가 늘고 자동화 설비 비중이 높아질수록 수요가 증가한다고 밝혔다.",
+   "이 회사는 GMC 모듈과 시스템 판매로 매출의 대부분을 올리며, 보고서에 따르면 GMC 매출의 99% 이상을 차지한다. 자체 설계한 모션제어 칩을 사용하며, PCB 기판 제작, 케이스 가공, SMT 등 생산 공정 대부분은 외주로 진행한다. 산업용 로봇용 범용 로봇제어기(RMC)도 판매하며, 2022년 상반기 매출의 1.5%를 차지했다. 대구 규제자유특구 실증사업의 일환으로 이동식 협동로봇을 개발 중이다.",
+   "보고서는 이 회사를 국내 유일의 모션제어 칩 제조사로 소개했다. 주력 중간급 모션제어기의 국산화율은 20~30%이며, 부품 국산화에 따른 수혜가 기대된다고 보고서는 밝혔다. 국내 산업용 로봇제어기 시장은 FANUC, YASKAWA 등 글로벌 로봇 기업이 과점하고 있으며, 이 회사는 고가 수입품을 대체할 국산 제품을 목표로 하고 있다고 보고서는 설명했다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "1H22 revenue mix",
+   "ko": "2022년 상반기 매출 비중"
+  },
+  "items": [
+   {
+    "en": "GMC (general-purpose motion controller)",
+    "ko": "GMC(범용 모션제어기)",
+    "pct": 97.5
+   },
+   {
+    "en": "RMC (general-purpose robot controller)",
+    "ko": "RMC(범용 로봇제어기)",
+    "pct": 1.5
+   },
+   {
+    "en": "Services and other",
+    "ko": "용역 및 기타",
+    "pct": 1.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "GMC motion control chips, designed and produced in-house and used as the core of motion controllers",
+   "ko": "자체 설계 및 생산하는 모션제어 칩으로, 모션제어기의 핵심 부품이다."
+  },
+  {
+   "en": "GMC modules (boards, cards) and systems supplied to semiconductor, smartphone and secondary battery equipment makers",
+   "ko": "반도체, 스마트폰, 이차전지 장비 업체에 공급하는 모션제어 모듈(보드, 카드 등) 및 시스템이다."
+  },
+  {
+   "en": "ARC-III robot controller with a built-in in-house motion control chip, aimed at the domestic small and mid-sized robot market",
+   "ko": "자체 제작 모션제어 칩을 내장한 범용 로봇제어기 ARC-III로, 국내 중소형 로봇 시장을 겨냥한다."
+  },
+  {
+   "en": "Mobile collaborative robot under development with Doosan Robotics and Hyundai Robotics, a consortium project in the Daegu regulated free zone",
+   "ko": "대구 규제자유특구에서 두산로보틱스, 현대로보틱스와 컨소시엄을 구성해 개발 중인 이동식 협동로봇이다."
+  }
+ ],
+ "customers": {
+  "en": "The source does not name individual customers. It says the GMC is used in semiconductor, smartphone, OLED, PCB and secondary battery equipment. For 1H22, it lists revenue share by end market as semiconductors 34.1 percent, smartphones 27.4 percent, PCB/SMT 6.2 percent and secondary batteries 5.9 percent.",
+  "ko": "보고서는 개별 고객사명을 밝히지 않았다. GMC가 반도체, 스마트폰, OLED, PCB, 이차전지 장비에 쓰인다고 설명했다. 2022년 상반기 산업별 매출 비중은 반도체 34.1%, 스마트폰 27.4%, PCB/SMT 6.2%, 이차전지 5.9%로 제시했다."
+ },
+ "competition": {
+  "en": "The report says the company is the only domestic maker of motion control chips in Korea. It puts the domestic localization rate of middle-end motion controllers at 20 to 30 percent. In industrial robot controllers, the report names FANUC, YASKAWA, IA Robot, KUKA and SIEMENS as global makers that dominate the domestic market.",
+  "ko": "보고서는 이 회사가 국내 유일의 모션제어 칩 제조사라고 밝혔다. 중간급 모션제어기의 국산화율은 20~30%로 제시했다. 산업용 로봇제어기 시장은 FANUC, YASKAWA, IA Robot, KUKA, SIEMENS 등 글로벌 로봇 기업이 과점하고 있다고 보고서는 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "1997",
+   "en": "Founded in December as Ajin Electronics, a maker of precision motion controllers",
+   "ko": "1997년 12월 정밀모션제어기 제조사 아진전자산업으로 설립되었다."
+  },
+  {
+   "year": "2001",
+   "en": "Changed its name to Ajin XTek and completed a plant in the Daegu Seongseo 3rd high-tech industrial complex",
+   "ko": "상호를 (주)아진엑스텍으로 변경하고, 대구 성서3차 첨단산업단지 내 공장을 준공했다."
+  },
+  {
+   "year": "2013",
+   "en": "Listed on KONEX",
+   "ko": "코넥스에 상장했다."
+  },
+  {
+   "year": "2014",
+   "en": "Transferred listing to KOSDAQ",
+   "ko": "코스닥으로 이전상장에 성공했다."
+  },
+  {
+   "year": "2019",
+   "en": "Established a joint venture company in China (Hangzhou Ajin Electronic Technology)",
+   "ko": "중국에 합자회사(항주아진전자과기유한공사)를 설립했다."
+  },
+  {
+   "year": "2020",
+   "en": "Selected as an operator for the Daegu mobile collaborative robot regulated free zone demonstration project",
+   "ko": "대구 이동식 협동로봇 규제자유특구 실증사업 수행업체로 선정되었다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The report attributes weak 1H22 results to a high base from the strong prior year, inventory valuation losses, and higher SG&A from rising labor costs. 1H22 revenue was KRW 21.0bn (+0.7% YoY) and operating profit was KRW 2.2bn (-41.2% YoY).",
+   "ko": "보고서는 2022년 상반기 실적 부진의 원인으로 작년 호실적에 따른 역기저효과, 재고평가손실, 인건비 상승에 따른 판관비 증가를 꼽았다. 상반기 매출액은 210억원(+0.7%), 영업이익은 22억원(-41.2%)이었다."
+  },
+  {
+   "en": "The report expects FY2022 revenue of KRW 40.0bn (-4.0% YoY) and operating profit of KRW 3.8bn (-26.9% YoY). For FY2023 it expects revenue of KRW 46.0bn (+15.0%) and operating profit of KRW 5.5bn.",
+   "ko": "보고서는 2022년 연간 매출액 400억원(-4.0%), 영업이익 38억원(-26.9%)을 전망했다. 2023년에는 매출액 460억원(+15.0%), 영업이익 55억원을 예상했다."
+  },
+  {
+   "en": "The report expects motion controller growth to continue for now, as the global smart factory market keeps growing. It says a second production line in Gumi is expected to start operating in the fourth quarter.",
+   "ko": "보고서는 글로벌 스마트팩토리 시장 성장이 이어지는 만큼 모션제어기 성장세가 당분간 지속될 것으로 전망했다. 구미 제2 생산라인은 4분기 가동이 예상된다고 밝혔다."
+  },
+  {
+   "en": "The report expects the mobile collaborative robot to become a new opportunity for the company, given its high added value.",
+   "ko": "보고서는 고부가가치 이동식 협동로봇이 동사의 새로운 기회가 될 것으로 기대했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Demand depends on IT industry equipment investment and the share of automated equipment in each industry, as the report notes.",
+   "ko": "보고서에 따르면 수요가 IT 산업의 설비 투자와 각 산업의 자동화 설비 비중에 따라 움직여, 해당 투자 흐름에 영향을 받는다."
+  },
+  {
+   "en": "1H22 profit fell due to the high base from 2021, inventory valuation losses and rising labor costs that increased SG&A.",
+   "ko": "2022년 상반기 이익은 2021년 높은 기저, 재고평가손실, 인건비 상승에 따른 판관비 증가로 줄었다."
+  },
+  {
+   "en": "The robot controller business is small at 1.5 percent of 1H22 revenue, and the report notes the domestic robot controller market is dominated by established foreign makers.",
+   "ko": "로봇제어기 사업은 2022년 상반기 매출의 1.5%에 그치며, 국내 로봇제어기 시장은 기존 외국계 기업이 과점하고 있다고 보고서는 밝혔다."
+  }
+ ],
+ "governance": {
+  "en": "Kim Chang-ho and 11 others hold 34.02 percent according to the cover data, and 34.01 percent as of June 30, 2022 according to the shareholder chart. The same chart shows treasury shares at 4.57 percent as of that date.",
+  "ko": "표지 기준 김창호 외 11인이 34.02%를 보유하고 있으며, 2022년 6월 30일 기준 주주현황에서는 34.01%로 나타났다. 같은 자료에서 자기주식 비중은 4.57%로 표시되었다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "60302",
+  "date": "2022-09-28",
+  "title": "범용 모션제어기 전문 기업",
+  "page": "https://m.stock.naver.com/research/company/60302"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}

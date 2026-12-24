@@ -1,0 +1,149 @@
+{
+ "tagline": {
+  "en": "Control software and smart factory systems for chip and display equipment makers",
+  "ko": "반도체와 디스플레이 장비 제어 소프트웨어와 스마트팩토리 솔루션을 공급하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Konic Automation supplies control software used in semiconductor and display manufacturing equipment, along with process operation solutions. It also sells smart factory solutions that combine hardware and software, robot logistics systems for warehouses using AGVs, ETVs and articulated robots, and IT infrastructure equipment such as network and security devices. The report describes the company as a subsidiary of APS Holdings.",
+   "Control software earns licence revenue per equipment unit, and its sales move with equipment shipments that depend on Samsung Electronics and SK hynix capital spending. Revenue comes mainly from outside customers rather than group companies, according to the report. Revenue for FY2024 was KRW 55.5bn, up 103.0%, with robot logistics contributing KRW 25.7bn, including a Hanwha Solutions US automation project. The report notes that the IT infrastructure unit, which resells and maintains equipment under contracts with IT makers, is not subject to the same volatility as the other three units.",
+   "The report says the company holds about 85% of the domestic semiconductor control software market and is ranked first domestically. It forecasts FY2025 revenue of KRW 33.9bn, down 39%, and an operating loss of KRW -1.2bn, a swing to loss. The report attributes this to delayed secondary battery investment in the smart factory unit, caused by the EV slowdown, and to the base effect of a one-off large robot logistics project in 2024."
+  ],
+  "ko": [
+   "코닉오토메이션은 반도체와 디스플레이 제조 장비에 적용되는 제어 소프트웨어와 공정 운영 솔루션을 주력으로 한다. 이 밖에 HW와 SW를 결합한 스마트팩토리 솔루션, AGV, ETV, 다관절 로봇을 활용한 물류센터 자동화 시스템, 네트워크와 보안 장비 중심의 IT 인프라 사업을 영위한다. 보고서는 APS홀딩스의 자회사라고 기재하고 있다.",
+   "제어 소프트웨어는 장비 1대당 라이선스 매출이 발생하며, 장비 출하량과 삼성전자, SK하이닉스의 설비투자 수준에 따라 매출이 변동한다. 보고서에 따르면 매출의 대부분은 그룹사가 아닌 외부 고객에게서 발생한다. 2024년 연간 매출은 555억 원으로 전년 대비 103.0% 증가했으며, 로봇물류가 257억 원을 차지했다. 이 중에는 한화솔루션의 미국 설비 자동화 프로젝트가 포함되었다. IT 인프라 사업부는 IT 장비 제조업체와 계약해 장비를 판매, 설치, 유지보수하는 사업으로, 보고서는 이 사업부가 다른 3개 사업부와 달리 최종 고객의 투자 환경에 따른 매출 변동성이 상대적으로 낮다고 설명했다.",
+   "보고서는 국내 반도체 제어 소프트웨어 시장에서 약 85%의 점유율을 확보하고 있으며 국내 1위를 기록 중이라고 보고 있다. 2025년 연간 매출은 339억 원으로 전년 대비 39% 감소하고, 영업이익은 -12억 원으로 적자 전환할 것으로 전망했다. 보고서는 이 전망의 배경으로 전기차 캐즘에 따른 스마트팩토리 부문의 이차전지향 투자 지연과 2024년 로봇물류 일회성 대형 프로젝트의 기저효과를 들었다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "3Q25 cumulative revenue mix",
+   "ko": "2025년 3분기 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "Control software",
+    "ko": "제어 SW",
+    "pct": 22
+   },
+   {
+    "en": "Smart factory",
+    "ko": "스마트팩토리",
+    "pct": 19
+   },
+   {
+    "en": "Robot logistics",
+    "ko": "로봇물류",
+    "pct": 22
+   },
+   {
+    "en": "IT infrastructure",
+    "ko": "IT인프라",
+    "pct": 37
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Control software for semiconductor and display manufacturing equipment, licensed per unit to run and operate process equipment, including high-speed data transfer and processing solutions",
+   "ko": "반도체와 디스플레이 제조 설비의 공정 특성에 맞춰 개발하고 라이선스를 제공하는 장비 제어 및 운영 소프트웨어이다. 고속 데이터 전송과 처리 솔루션을 포함한다"
+  },
+  {
+   "en": "Smart factory integrated hardware and software solution, used for process anomaly detection, equipment performance management and production data retrieval in secondary battery, non-ferrous metals, logistics, manufacturing and laboratory settings",
+   "ko": "2차전지, 비철금속, 물류, 제조, 실험실 등에서 쓰는 통합 솔루션이다. 공정 이상 감지, 설비 성능 관리, 생산 데이터 조회와 추출 기능을 제공해 공장 운영 효율과 생산성을 높이는 데 쓰인다"
+  },
+  {
+   "en": "Robot logistics systems using AGVs, ETVs and articulated robots, integrated with conveyors and lifts, for warehouse inbound, transfer and sorting tasks",
+   "ko": "AGV, ETV, 다관절 로봇을 활용해 물류센터의 입출고, 이송, 분류 작업을 자동화하는 시스템이다. 컨베이어와 리프트 등 기존 물류 설비와 통합 운영한다"
+  },
+  {
+   "en": "IT infrastructure equipment, including ADC, switches and security products, sold, installed and maintained for network service customers",
+   "ko": "네트워크 서비스 구축에 필요한 ADC, 스위치, 보안 제품 등 장비를 판매, 설치, 유지보수하는 사업이다"
+  }
+ ],
+ "customers": {
+  "en": "Semiconductor equipment makers are the main control software customers, named as Wonik IPS, Eugene Technology, VM and KC Tech, and also SEMES, which supply first tier vendors to Samsung Electronics and SK hynix. Secondary battery material makers named for smart factory projects are Ecopro BM, POSCO Future M, LG Chem and L&F, and LS MnM and Korea Zinc were added in 2025. Robot logistics customers named are Samsung Electronics, Coupang, Hanwha Solutions, and CJ Logistics is named in the industry section. The report says most revenue comes from external customers rather than group companies.",
+  "ko": "반도체 제어 소프트웨어의 주요 고객은 원익IPS, 유진테크, 브이엠, 케이씨텍 등 반도체 장비사와 세메스이며, 이들은 삼성전자와 SK하이닉스에 장비를 공급하는 1차 벤더이다. 스마트팩토리 고객으로는 에코프로비엠, 포스코퓨처엠, LG화학, 엘앤에프가 있고, 2025년에는 LS MnM과 고려아연 프로젝트를 수주했다. 로봇물류 고객으로는 삼성전자, 쿠팡, 한화솔루션이 있으며, 산업 현황 부분에서는 CJ대한통운도 고객사로 언급된다. 보고서는 매출의 대부분이 그룹사가 아닌 외부 고객에게서 발생한다고 설명한다."
+ },
+ "competition": {
+  "en": "The report puts the company's domestic semiconductor control software market share at about 85% and says it is ranked first domestically, based on its customer base with major equipment makers. The report describes this as reflecting high entry barriers and vendor switching costs. The report does not name any competitors.",
+  "ko": "보고서는 국내 반도체 제어 소프트웨어 시장에서 점유율이 약 85%이며 국내 1위를 기록 중이라고 보고 있다. 이는 주요 장비업체 고객 기반에 근거한 추정이다. 보고서는 이 점유율이 높은 진입장벽과 벤더 전환 비용을 반영한다고 해석했다. 보고서에는 경쟁사가 명시되어 있지 않다."
+ },
+ "milestones": [
+  {
+   "year": "1994",
+   "en": "Founded as Konic Systems",
+   "ko": "코닉시스템으로 설립되었다"
+  },
+  {
+   "year": "2011",
+   "en": "Renamed to Konic Automation",
+   "ko": "현재의 사명인 코닉오토메이션으로 변경되었다"
+  },
+  {
+   "year": "2018",
+   "en": "Won a smart factory platform project",
+   "ko": "스마트팩토리 플랫폼 사업을 수주했다"
+  },
+  {
+   "year": "2019",
+   "en": "Started the robot logistics business",
+   "ko": "로봇물류 사업을 신규로 추진했다"
+  },
+  {
+   "year": "2021",
+   "en": "Signed a control software supply contract with China's Kingsemi, worth about KRW 4.0bn, and won the Ecopro BM smart factory project and a Coupang robot logistics project",
+   "ko": "중국 킹세미와 약 40억 원 규모의 제어 소프트웨어 수주 계약을 체결했다. 에코프로비엠 스마트팩토리 구축과 쿠팡 로봇물류 프로젝트도 수주했다"
+  },
+  {
+   "year": "2022",
+   "en": "Listed on KOSDAQ in July through a merger with NH 21st SPAC, raising about KRW 12.5bn",
+   "ko": "2022년 7월 엔에이치제21호스팩과의 합병을 통해 코스닥에 상장했으며, 약 125억 원의 자금이 유입되었다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects semiconductor control software results to recover from 2H25 as memory-focused equipment investment resumes.",
+   "ko": "보고서는 2025년 하반기부터 메모리 중심의 설비투자가 재개되면서 반도체 제어 소프트웨어 실적이 정상화될 것으로 예상했다."
+  },
+  {
+   "en": "The report expects the company to benefit from demand for AI functions in equipment control systems, which the report says Samsung Electronics and SK hynix are requesting for smart factory upgrades.",
+   "ko": "보고서는 삼성전자와 SK하이닉스가 스마트팩토리 강화를 위해 장비 단위 AI 기능 탑재를 요구하고 있어, 제어 소프트웨어 역량을 보유한 동사가 수혜를 받을 것으로 예상했다."
+  },
+  {
+   "en": "The report expects global WSTS semiconductor market sales of USD 975.5bn in 2026, up about 26% from the prior year, with memory capital spending expected to expand in steps through 2027.",
+   "ko": "보고서는 WSTS 전망을 인용해 2026년 글로벌 반도체 시장 규모가 9,755억 달러로 전년 대비 약 26% 성장할 것으로 예상했다. 메모리 업체의 설비투자도 2027년까지 단계적으로 확대될 것으로 전망했다."
+  },
+  {
+   "en": "The report estimates the global smart factory market at USD 96.47bn in 2024, USD 104.42bn in 2025 and USD 169.73bn by 2030, a CAGR of about 10.2%.",
+   "ko": "보고서는 글로벌 스마트팩토리 시장이 2024년 964억 7천만 달러에서 2025년 1,044억 2천만 달러로 성장하고, 2030년에는 1,697억 3천만 달러로 확대될 것으로 추정했다. 이 기간 연평균 성장률은 약 10.2%로 보았다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Revenue from control software, smart factory and robot logistics depends on end customer investment and can change sharply. The report says new control software sales fall sharply when equipment investment contracts.",
+   "ko": "제어 소프트웨어, 스마트팩토리, 로봇물류 매출은 최종 고객의 투자 환경에 따라 변동성이 높다. 보고서는 설비투자가 위축되면 제어 소프트웨어의 신규 매출이 급감하는 특성이 있다고 설명했다."
+  },
+  {
+   "en": "The report says secondary battery investment in the smart factory unit was delayed by the EV slowdown, which lowers 2025 revenue and profit.",
+   "ko": "보고서는 전기차 캐즘에 따라 스마트팩토리 부문의 이차전지향 투자가 지연되었다고 설명했다."
+  },
+  {
+   "en": "The report says the 2024 robot logistics revenue included a one-off large project for Hanwha Solutions, so the lack of a similar project weighs on 2025 results.",
+   "ko": "보고서는 2024년 로봇물류 매출에 한화솔루션의 일회성 대형 프로젝트가 반영되었고, 이로 인한 기저효과가 2025년 실적 조정의 원인이라고 설명했다."
+  }
+ ],
+ "governance": {
+  "en": "The report says the company is a subsidiary of APS Holdings, which is shown as the largest shareholder with a 42.33% stake at the end of 3Q25. The report cites Jung Ki-ro, representative director of APS, as the second largest shareholder with 21.79% in the shareholder chart. The report gives the combined stake of the largest shareholder and related parties as 70.54% in the text and 70.65% on the cover. CEO Kim Hyuk holds 2.44%. The report does not mention treasury shares. The forecast dividend yield is 0.0% for each year from 2021 to 2025F.",
+  "ko": "보고서에 따르면 동사는 APS홀딩스의 자회사이며, 최대주주 ㈜에이피에스가 2025년 3분기말 기준 42.33%를 보유하고 있다. 주주 구성표에서는 ㈜에이피에스 대표이사인 정기로가 21.79%로 2대 주주이다. 최대주주 및 특수관계인 합산 지분율은 본문에서 70.54%, 표지에서 70.65%로 기재되어 있다. 김혁 대표이사는 2.44%를 보유하고 있다. 자기주식에 관한 내용은 보고서에 없다. 배당수익률은 2021년부터 2025년 추정치까지 모두 0.0%로 기재되어 있다."
+ },
+ "source": {
+  "type": "kirs",
+  "id": "88768",
+  "date": "2025-12-18",
+  "title": "장비 제어SW 기반의 스마트팩토리 솔루션 기업",
+  "page": "https://m.stock.naver.com/research/company/88768"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-24"
+}
