@@ -73,3 +73,4 @@
 - 12/24 09:50 2,432건 제출은 research 전체 재무제표 단계가 과거 연도(FY2020~FY2022)를 추가한 실제 내용 변경(커밋 98078fa8).
 - 벤치마크: Finviz Elite 비교표(finviz.com/elite) Free는 기본 필터, 쪽당 20행, 재무제표 3년, 내보내기와 알림 없음. Elite는 고급 필터, 100행, 10년, CSV 내보내기, 알림. 스크리너의 Elite 전용 필터는 Elite only 라벨의 비활성 선택칸(opacity .5, cursor not-allowed). 무료도 결과 전체를 쪽 단위로 볼 수 있음(#1 / 5549 Total).
 - VIP Screener 공개 범위 설계안 제출(미실행).
+- 12/24 저녁 반영(피클 전수 점검 후속): 1) 메인 상단 차트 3, 4칸을 원/달러(Yahoo KRW=X 일봉)와 국고채 10년(네이버 증권 KR10YT=RR 일봉, ECOS_API_KEY 시크릿이 있으면 한국은행 ECOS 817Y002로 전환)로 교체. 1465px 미만에서는 Finviz처럼 4번째 칸 숨김. 2) GSC 리디렉션(watchlist.html?add=): 종목, ETF 페이지의 관심종목 추가와 스크리너 버튼에 rel=nofollow, robots.txt에 /watchlist.html? Disallow. 3) 종목 페이지 정적 HTML에 전일 종가 기준 시가총액, 시가총액($), P/E, 전일 종가(하루 한 번만 바뀌어 페이지 반복 재작성 없음, 재빌드 0건 확인). 4) 사업 개요 1000종목 실행(6개 동시) 디스패치.
