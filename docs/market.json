@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T20:34:37Z",
+  "updated_at": "2026-12-24T21:34:48Z",
   "quotes": {
     "KOSPI": {
       "price": 5246.43,
@@ -20,10 +20,10 @@
       "change_pct": 0.71
     },
     "USD/KRW": {
-      "price": 1333.39,
+      "price": 1332.93,
       "prev_close": 1336.33,
-      "change": -2.94,
-      "change_pct": -0.22
+      "change": -3.4,
+      "change_pct": -0.25
     },
     "KOSPI 200": {
       "price": 803.61,
@@ -77,18 +77,18 @@
       "price": 8.21,
       "prev_close": 8.27,
       "change": -0.06,
-      "change_pct": -0.72
+      "change_pct": -0.76
     },
     "EUR/KRW": {
-      "price": 1426.6,
+      "price": 1426.0,
       "prev_close": 1430.51,
-      "change": -3.91,
-      "change_pct": -0.27
+      "change": -4.51,
+      "change_pct": -0.32
     },
     "CNY/KRW": {
-      "price": 199.52,
+      "price": 199.51,
       "prev_close": 199.31,
-      "change": 0.21,
+      "change": 0.19,
       "change_pct": 0.1
     },
     "USD/JPY": {
@@ -2106,7 +2106,7 @@
         1342.4,
         1331.51,
         1336.33,
-        1333.04
+        1332.93
       ],
       "src": "Yahoo Finance"
     },
