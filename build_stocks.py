@@ -89,6 +89,11 @@ def load(path, default=None):
         return default
 
 
+def save_json(path, obj):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
 def write_if_changed(path, text):
     try:
         with open(path, encoding="utf-8") as f:
@@ -829,7 +834,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     if ins_rows:
         ins_html = ('<div class="blk" id="insiders"><div class="iv"><div class="ttl">Insider Buying Volume</div><div class="cw"><canvas id="ivc"></canvas></div></div>'
                     '<table class="st bd ins"><colgroup><col style="width:18%"><col style="width:17%"><col style="width:8%"><col style="width:11%"><col><col><col><col><col style="width:9%"></colgroup>'
-                    '<thead><tr><th>Insider Trading</th><th>Relationship</th><th>Date</th><th class="c">Transaction</th><th class="r">#Shares</th><th class="r">#Shares Total</th><th class="r">% Bought</th><th class="r">% Owned</th><th class="r">DART Filing</th></tr></thead><tbody>'
+                    '<thead><tr><th>Insider Trading</th><th>Relationship</th><th title="Date of the change as reported to DART. For trades on the exchange this is the settlement date, two business days after the trade.">Date</th><th class="c">Transaction</th><th class="r">#Shares</th><th class="r">#Shares Total</th><th class="r">% Bought</th><th class="r">% Owned</th><th class="r">DART Filing</th></tr></thead><tbody>'
                     + "".join(ins_rows) + "</tbody></table></div>")
     # 페이지 자료 (재무, 내부자 매수, 공시, 컨센서스)
     fl = FILINGS.get(t) or []
@@ -899,8 +904,11 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
            ("ownership and governance", bool(g.get("holders"))), ("financial statements from DART", bool(sd)),
            ("analyst targets", bool(cs.get("hist"))), ("insider trading", bool(ins))]
     have = [k for k, v in has if v]
-    desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart" + (", " + ", ".join(have[:-1]) + (" and " if len(have) > 1 else "") + have[-1] if have else "") +
-            " in English." + (" " + esc(tagline) + "." if tagline else ""))
+    # 검색 결과 설명문: 회사가 하는 일(사업 개요 한 줄)과 전일 종가 기준 시가총액, P/E를 앞에 (검색 CTR 개선, 값은 하루 한 번만 바뀜)
+    nums = ", ".join(x for x in ((f"market cap {pre['mcap']}" if pre.get("mcap") else ""), (f"P/E {pre['pe']}" if pre.get("pe") else "")) if x)
+    desc = (f"{name} ({ko}, {r['x']}: {t}) stock price and quote. " + (tagline.rstrip(".") + ". " if tagline else "") +
+            (nums[0].upper() + nums[1:] + " at the previous close. " if nums else "") +
+            "Chart" + (", " + ", ".join(have[:-1]) + (" and " if len(have) > 1 else "") + have[-1] if have else "") + " in English.")
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
 <link rel="canonical" href="{SITE}/stock/{t}/" />
@@ -1057,6 +1065,7 @@ def main():
 
     # 2) 종목 페이지: 내용이 바뀐 것만 다시 씀
     changed = 0
+    LASTMOD = load(f"{CACHE}/page_lastmod.json", {}) or {}
     for r in rows:
         c = by_t.get(r["t"])
         if not c:
@@ -1064,7 +1073,10 @@ def main():
         ifo = info.get(c, {})
         ft = financial_table(c, fy, ifo.get("acc"))
         text = page(r, c, ifo, ft, INS.get(c, []), FUNDS.get(c, []), BBS.get(c, []), divs.get(c), holders.get(c), slug(r.get("ind")))
-        changed += write_if_changed(f"{OUT_DIR}/{r['t']}/index.html", text)
+        if write_if_changed(f"{OUT_DIR}/{r['t']}/index.html", text):
+            changed += 1
+            LASTMOD[r["t"]] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+    save_json(f"{CACHE}/page_lastmod.json", LASTMOD)
 
     # 3) 사이트맵: 기본 페이지 + 종목 페이지
     base = [("/", "hourly", "1.0"), ("/screener.html", "daily", "0.9"), ("/etf.html", "daily", "0.9"), ("/news.html", "hourly", "0.8"), ("/calendar.html", "daily", "0.8"), ("/charts.html", "weekly", "0.6"), ("/map.html", "hourly", "0.9"), ("/groups.html", "daily", "0.8"),
@@ -1073,7 +1085,8 @@ def main():
     urls = [f"  <url>\n    <loc>{SITE}{p.replace('&', '&amp;')}</loc>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>" for p, f, pr in base]
     for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)):
         if by_t.get(r["t"]):
-            urls.append(f"  <url>\n    <loc>{SITE}/stock/{r['t']}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>")
+            lm = f"\n    <lastmod>{LASTMOD[r['t']]}</lastmod>" if LASTMOD.get(r["t"]) else ""      # 페이지 내용이 실제로 바뀐 날
+            urls.append(f"  <url>\n    <loc>{SITE}/stock/{r['t']}/</loc>{lm}\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>")
     for e in erows:
         urls.append(f"  <url>\n    <loc>{SITE}/stock/{e['t']}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n  </url>")
     write_if_changed("docs/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")

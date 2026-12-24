@@ -633,12 +633,16 @@ def technicals(rows, bench=None):
     closes = [r[4] for r in rows]
     c, p = closes[-1], closes[-2]
     t, o, h, l, _, v = rows[-1]
+    # Yahoo 마지막 일봉은 종가(현재가)가 고가, 저가보다 늦게 갱신되는 일이 있어(가격이 고가 위나 저가 아래로 나오는 4종목 확인) 범위를 넓혀 맞춤
+    h = max(x for x in (h, c, o) if x is not None) if h is not None else c
+    l = min(x for x in (l, c, o) if x is not None) if l is not None else c
+    rows = rows[:-1] + [(t, o, h, l, c, v)]
     if sum((r[5] or 0) for r in rows[-10:]) == 0:
         return {"halted": True}
     out = {"price": c, "chg": (c / p - 1) * 100, "vol": v or 0, "open_chg": (c / o - 1) * 100 if o else None,
            "gap": (o / p - 1) * 100 if o else None,
            # 종목 페이지 시세표용: 전일 종가, 당일 시가, 고가, 저가, 52주 최고가와 최저가 (원)
-           "prev": p, "open": o, "high": h, "low": l,
+           "prev": p, "open": o, "high": h, "low": l, "first": dt.datetime.fromtimestamp(rows[0][0], KST).date().isoformat(),
            "h52": max((r[2] or r[4]) for r in rows[-252:]), "l52": min((r[3] or r[4]) for r in rows[-252:])}
     # 거래정지 뒤 재개한 날: 직전 봉이 거래량 0(정지 기간)이고 등락이 가격제한폭(30%)을 넘으면, 한국거래소가 재개 기준가를
     # 새로 정한 것이라(감자, 병합, 정지 해제 평가 등) 정지 전 종가 대비 변동률은 실제 하루 등락이 아님. 기준가를 알 수 없어 비움
@@ -1148,7 +1152,8 @@ def main():
         eps_e, eps_a = nv.get("eps_e"), nv.get("eps_a")
         row["fpe"] = round(price / eps_e, 2) if price and eps_e and eps_e > 0 else None
         row["epsny"] = round((eps_e / eps_a - 1) * 100, 2) if eps_e is not None and eps_a and eps_a > 0 else None
-        row["peg"] = round(row["pe"] / row["epsny"], 2) if row.get("pe") and row["pe"] > 0 and row["epsny"] and row["epsny"] > 0 else None
+        # PEG: 성장률 1% 미만이면 나눗셈이 폭발하므로(롯데렌탈 0.09%에서 185) 비움
+        row["peg"] = round(row["pe"] / row["epsny"], 2) if row.get("pe") and 0 < row["pe"] <= 1000 and row["epsny"] and row["epsny"] >= 1 else None
         # EPS Revision: 같은 회계연도 컨센서스 EPS 추정치의 30일 변화 (est_hist.json, 25~40일 전 기록 중 가장 오래된 것과 비교)
         row["epsrev"] = None
         eh = EST.get(v["stock"]) or []
@@ -1174,6 +1179,8 @@ def main():
         row["athp"] = round((price / at["ath"] - 1) * 100, 2) if price and at.get("ath") else None
         row["atlp"] = round((price / at["atl"] - 1) * 100, 2) if price and at.get("atl") else None
         row["ipo"] = at.get("first")
+        if not row["ipo"] and tc.get("first") and tc["first"] > (TODAY - dt.timedelta(days=350)).isoformat():
+            row["ipo"] = tc["first"]          # Yahoo 전체 기간 자료가 없을 때: 1년 일봉의 첫 거래일이 1년 창 안쪽이면 그날이 상장일
         row["kw"] = KW.get(v["stock"])
         row["th"] = THEMES.get(v["stock"])
         # 전체 재무제표(DART)로 계산하는 지표: P/C, P/FCF, EV/EBITDA, EV/Sales, ROIC, 매출총이익률, 차입금/자본, 성장률
@@ -1186,7 +1193,7 @@ def main():
         # 공시 원문의 주식수나 단위가 잘못 적힌 경우를 거름: 시가총액이 자본의 100배를 넘으면 시가총액과 배수를 비움
         if row["mcap"] and eq and eq > 0 and row["mcap"] / eq > 100:
             log(f"시가총액 의심 {v['ko']} {v['stock']}: 주가 {price} x 주식 {issued}, 자본 {eq}")
-            for k in ("mcap", "mcap_usd", "pe", "ps", "pb"):
+            for k in ("mcap", "mcap_usd", "pe", "ps", "pb", "peg", "evebitda", "evsales", "pc", "pfcf"):     # 시가총액으로 계산한 배수 모두 (PEG 1,055,663 문제)
                 row[k] = None
             suspect += 1
         out_rows.append([rnd(row[k]) if isinstance(row.get(k), float) else row.get(k) for k in FIELDS])   # metrics는 값이 없는 항목을 빼고 돌려줌

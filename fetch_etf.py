@@ -494,6 +494,16 @@ def build():
         if o["pytd"] is None:
             o["pytd"] = pf.get("YTD")
         o["athp"] = o["atlp"] = None
+        # 현재가는 네이버, 고가, 저가, 52주 고저는 Yahoo 일봉이라 시차로 범위를 벗어나는 일이 있어 현재가를 포함하도록 맞춤 (0260F0 등 19건)
+        if price:
+            for hk, lk in (("high", "low"), ("h52", "l52")):
+                if o.get(hk) is not None and price > o[hk]:
+                    o[hk] = price
+                if o.get(lk) is not None and price < o[lk]:
+                    o[lk] = price
+        # 괴리율이 30%를 넘으면 거래정지, 상장폐지 진행 같은 비정상 상태(ACE 러시아 +17,429%)라 표시하지 않음
+        if o.get("dev") is not None and abs(o["dev"]) > 30:
+            o["dev"] = None
         rows.append([round(o[f], 4) if isinstance(o[f], float) else o[f] for f in fields])
     rows.sort(key=lambda r: -(r[fields.index("aum")] or 0))
     # ETF별 국내 상장 종목 보유 비중: {ETF: [[종목코드, 비중%], ...]}

@@ -160,6 +160,18 @@ def main():
         save("themes.json", th)
     print(f"테마 {len(th)}개", flush=True)
     at = load("alltime.json", {})
+    # 주간 전체 갱신 사이에도 값이 없는 종목(신규 상장, Yahoo 일시 오류)은 매번 다시 받음
+    miss = [r for r in rows if not at.get(r["t"])]
+    if miss and at.get("_d", "") >= (TODAY - dt.timedelta(days=7)).isoformat() and os.environ.get("ALLTIME") != "1":
+        got = 0
+        with ThreadPoolExecutor(4) as ex:
+            for f in as_completed([ex.submit(alltime, r["t"], r["x"]) for r in miss]):
+                t, o = f.result()
+                if o and o.get("first"):
+                    at[t] = o; got += 1
+        if got:
+            save("alltime.json", at)
+        print(f"사상 최고가 누락 {len(miss)}곳 중 {got}곳 보충", flush=True)
     if at.get("_d", "") < (TODAY - dt.timedelta(days=7)).isoformat() or os.environ.get("ALLTIME") == "1":
         res = {}
         with ThreadPoolExecutor(4) as ex:
