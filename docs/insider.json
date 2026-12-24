@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T15:39+09:00",
+  "updated_at": "2026-12-24T15:44+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261224000316",
+  "last_seen": "20261224000383",
   "done": [
     "20261221000035",
     "20261221000048",
@@ -104,6 +104,25 @@
     "20261224000383"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261224000373",
+      "rcept_dt": "2026-12-24",
+      "corp_name": "금비",
+      "stock_code": "008870",
+      "market": "KOSPI",
+      "corp_code": "00168401",
+      "repror": "고기영",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "5",
+      "total_cnt": "119,253",
+      "irds_rate": "0.01",
+      "hold_rate": "11.93",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261224000373&dcm_no=11721744",
+      "dcm_no": "11721744"
+    },
     {
       "rcept_no": "20261224000316",
       "rcept_dt": "2026-12-24",
