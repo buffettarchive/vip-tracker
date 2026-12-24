@@ -515,7 +515,8 @@ def yahoo(sym):
                 kd = lambda ts: dt.datetime.fromtimestamp(ts, KST).date()
                 if kd(raw[-1][0]) == kd(m_["regularMarketTime"]):
                     t_, o_, h_, l_, _, v_ = raw[-1]
-                    raw[-1] = (t_, o_, h_, l_, m_["regularMarketPrice"], v_)
+                    raw[-1] = (t_, o_ or m_.get("regularMarketOpen"), h_ or m_.get("regularMarketDayHigh"), l_ or m_.get("regularMarketDayLow"),
+                               m_["regularMarketPrice"], v_ if v_ is not None else m_.get("regularMarketVolume"))
             rows = [(t, o, h, l, c, v) for t, o, h, l, c, v in raw if c]
             YF_STATS["ok"] += 1
             return rows
@@ -667,6 +668,7 @@ def technicals(rows, bench=None):
     closes = [r[4] for r in rows]
     c, p = closes[-1], closes[-2]
     t, o, h, l, _, v = rows[-1]
+    v = v or 0
     # Yahoo 마지막 일봉은 종가(현재가)가 고가, 저가보다 늦게 갱신되는 일이 있어(가격이 고가 위나 저가 아래로 나오는 4종목 확인) 범위를 넓혀 맞춤
     h = max(x for x in (h, c, o) if x is not None) if h is not None else c
     l = min(x for x in (l, c, o) if x is not None) if l is not None else c
