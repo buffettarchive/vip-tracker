@@ -124,8 +124,10 @@ def roman_entity(name):
 def tidy_latin(name):
     """KWON SANG HOON -> Kwon Sang Hoon, 단 3글자 이하 약어(SK, LG)는 유지"""
     if name.upper() == name and re.search(r"[A-Z]{4,}", name):
-        return " ".join(w if w.isalpha() and (len(w) <= 3 or (len(w) <= 5 and not re.search(r"[AEIOUY]", w)))
-                        else w.capitalize() for w in name.split())
+        # &나 마침표로 붙은 단어는 조각마다 (INVESTMENT&SECURITIES -> Investment&Securities, E&A, G.F., J.ESTINA -> J.Estina)
+        def part(p):
+            return p if p.isalpha() and (len(p) <= 3 or (len(p) <= 5 and not re.search(r"[AEIOUY]", p))) else p.capitalize()
+        return " ".join("".join(part(x) for x in re.split(r"([&.])", w)) for w in name.split())
     return name
 
 
@@ -145,7 +147,7 @@ LEGAL_SUFFIX = re.compile(r"(?:[\s,]*(?:CO\s*[.,]\s*[.,]?\s*LTD\.?|CO\.\s*LTD\.?
 def tidy_company(eng):
     e = re.sub(r"\s+", " ", (eng or "").replace(" ", " ")).strip()
     for _ in range(2):
-        e = LEGAL_SUFFIX.sub("", e).strip(" ,.")
+        e = LEGAL_SUFFIX.sub("", e.strip(" ;")).strip(" ,.;")
     return tidy_latin(e)
 
 

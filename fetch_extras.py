@@ -181,6 +181,16 @@ def consensus():
     recent = [r["ti"] for r in rows if r["d"] >= (TODAY - dt.timedelta(days=120)).isoformat()]
     translate(recent)
 
+    # 증권사 자신의 종목코드로 잘못 붙은 리포트 제외: 국내 증권사는 자기 회사 주식에 투자의견을 내지 않음
+    # (대신증권 003540에 대신증권이 쓴 다른 회사 리포트 목표가 450,000원, 한화투자증권 003530에 98,000원이 섞였던 문제)
+    try:
+        KO = {v["stock"]: re.sub(r"\s+", "", v.get("ko") or "") for v in load("corps.json", {}).values() if v.get("stock")}
+    except Exception:
+        KO = {}
+    own = [r for r in rows if KO.get(r["t"]) and r["b"].replace(" ", "") == KO[r["t"]]]
+    if own:
+        log(f"증권사 자기 종목으로 붙은 리포트 {len(own)}건 제외")
+        rows = [r for r in rows if r not in own]
     # 종목별 요약: 증권사마다 90일 안의 가장 최근 리포트
     by = {}
     for r in rows:

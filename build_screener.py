@@ -784,15 +784,17 @@ LEGAL_SUFFIX = re.compile(r"(?:[\s,]*(?:CO\s*[.,]\s*[.,]?\s*LTD\.?|CO\.\s*LTD\.?
 
 def tidy_latin(name):
     if name.upper() == name and re.search(r"[A-Z]{4,}", name):
-        return " ".join(w if w.isalpha() and (len(w) <= 3 or (len(w) <= 5 and not re.search(r"[AEIOUY]", w)))
-                        else w.capitalize() for w in name.split())
+        # &나 마침표로 붙은 단어는 조각마다 (INVESTMENT&SECURITIES -> Investment&Securities, E&A, G.F., J.ESTINA -> J.Estina)
+        def part(p):
+            return p if p.isalpha() and (len(p) <= 3 or (len(p) <= 5 and not re.search(r"[AEIOUY]", p))) else p.capitalize()
+        return " ".join("".join(part(x) for x in re.split(r"([&.])", w)) for w in name.split())
     return name
 
 
 def tidy_company(eng):
     e = re.sub(r"\s+", " ", (eng or "").replace("\u00a0", " ")).strip()
     for _ in range(2):
-        e = LEGAL_SUFFIX.sub("", e).strip(" ,.")
+        e = LEGAL_SUFFIX.sub("", e.strip(" ;")).strip(" ,.;")
     return tidy_latin(e)
 
 
@@ -1160,7 +1162,11 @@ def main():
         row["ftr"] = round(nv["f20"] * price / mcap * 100, 3) if nv.get("f20") is not None and price and mcap else None
         row["itr"] = round(nv["o20"] * price / mcap * 100, 3) if nv.get("o20") is not None and price and mcap else None
         if row.get("tgt") is None and nv.get("tgt"):
-            row["tgt"] = nv["tgt"]                   # 한경 컨센서스(최근 90일 리포트)에 없으면 네이버 컨센서스 평균 목표가 (투자의견과 같은 방식)
+            row["tgt"] = nv["tgt"]
+        # 목표주가가 현재가의 5배를 넘거나 5분의 1에 못 미치면 다른 종목 리포트가 섞인 매핑 오류로 보고 비움
+        if row.get("tgt") and price and not (0.2 <= row["tgt"] / price <= 5):
+            log(f"목표주가 이상치 {v['ko']} {v['stock']}: 목표 {row['tgt']} 현재가 {price}")
+            row["tgt"] = None                   # 한경 컨센서스(최근 90일 리포트)에 없으면 네이버 컨센서스 평균 목표가 (투자의견과 같은 방식)
         if row.get("rec") is None and nv.get("rec"):
             row["rec"] = round(6 - nv["rec"], 2)     # 네이버는 5가 강력매수, Finviz식은 1이 강력매수
         # 사상 최고가, 최저가 대비, 첫 거래일 (야후 월봉 전체 기간)
