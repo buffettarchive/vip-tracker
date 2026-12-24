@@ -1,17 +1,19 @@
-"""ops/probe.py - 기업설명회(IR) 개최 공시 표 구조"""
-import os, io, re, zipfile, requests, sys
-sys.path.insert(0, ".")
-from bizlib import grid
-KEY = os.environ["DART_API_KEY"]
-def doc(rno):
-    r = requests.get("https://opendart.fss.or.kr/api/document.xml", params={"crtfc_key": KEY, "rcept_no": rno}, timeout=40)
-    z = zipfile.ZipFile(io.BytesIO(r.content)); raw = z.read(max(z.namelist(), key=lambda n: z.getinfo(n).file_size))
-    for enc in ("utf-8", "euc-kr"):
-        try: return raw.decode(enc)
-        except UnicodeDecodeError: pass
-for rno in ("20260930900137", "20261023900314", "20261006900101"):
-    x = doc(rno)
-    print("=====", rno)
-    for tb in re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I)[:2]:
-        for row in grid(tb)[:16]:
-            print("  |", " | ".join(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip()[:60] for c in row))
+"""ops/probe.py - 한국 국고채 10년물 금리와 원/달러 일별 출처 후보 점검 (메인 상단 차트용)"""
+import requests
+S = requests.Session(); S.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
+C = [
+    ("naver bond prices", "https://m.stock.naver.com/front-api/marketIndex/prices", {"category": "bond", "reutersCode": "KR10YT=RR", "page": 1, "pageSize": 5}),
+    ("naver bond basic", "https://m.stock.naver.com/front-api/marketIndex/productDetail", {"category": "bond", "reutersCode": "KR10YT=RR"}),
+    ("naver api bond", "https://api.stock.naver.com/marketindex/bond/KR10YT=RR", None),
+    ("naver api bond prices", "https://api.stock.naver.com/marketindex/bond/KR10YT=RR/prices", {"page": 1, "pageSize": 5}),
+    ("stooq 10kry", "https://stooq.com/q/d/l/", {"s": "10kry.b", "i": "d"}),
+    ("ecos sample", "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/5/817Y002/D/20261201/20261224/010210000", None),
+    ("yahoo KRW=X 1d", "https://query1.finance.yahoo.com/v8/finance/chart/KRW=X", {"range": "1d", "interval": "5m"}),
+    ("yahoo KRW=X 6mo", "https://query1.finance.yahoo.com/v8/finance/chart/KRW=X", {"range": "6mo", "interval": "1d"}),
+]
+for name, url, p in C:
+    try:
+        r = S.get(url, params=p, timeout=20)
+        print(f"== {name}: {r.status_code} {r.headers.get('content-type')}\n{r.text[:700]}\n")
+    except Exception as e:
+        print(f"== {name}: error {e}\n")
