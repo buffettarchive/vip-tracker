@@ -549,7 +549,11 @@ def stale(rows):
     if not rows or len(rows) < 5:
         return True                      # 상장 첫 주이거나 Yahoo가 봉을 거의 주지 않음
     last = rows[-5:]
-    return len(last) == 5 and all(not (r[5] or 0) for r in last) and len({r[4] for r in last}) == 1
+    if len(last) == 5 and all(not (r[5] or 0) for r in last) and len({r[4] for r in last}) == 1:
+        return True
+    # 마지막 봉만 채워지고 그 앞이 멈춘 경우(476040: 12/24만 거래량, 그 앞 몇 주는 같은 가격에 거래량 0)
+    prev = rows[-6:-1]
+    return len(prev) == 5 and sum(1 for r in prev if not (r[5] or 0)) >= 4 and len({r[4] for r in prev}) <= 2
 
 
 def candle(rows):
