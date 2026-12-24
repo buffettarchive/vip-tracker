@@ -1295,6 +1295,12 @@ def main():
             row["pe"] = round(price / row["eps"], 2) if (price and row["eps"] > 0) else None
         elif row.get("eps") is None:
             row["pe"] = None                                       # Finviz처럼 EPS가 없으면 P/E도 없음 (LG 등 25종목)
+        # 네이버 증권(FnGuide 자료) EPS와 3배 넘게 어긋나면 분기 공시 누락, 상장 전 기간 포함 같은 계산 문제로 보고 네이버 EPS로
+        # (에코프로비엠 TTM 6원 대 네이버 111원, 스팩 0096D0 0.2원 대 28원)
+        ne = nv.get("eps")
+        if ne and row.get("eps") and row["eps"] > 0 and ne > 0 and not (1 / 3 <= row["eps"] / ne <= 3) and row.get("mcap"):
+            row["eps"] = ne
+            row["pe"] = round(price / ne, 2)
         if not row.get("pe"):
             row["peg"] = None
         elif row.get("epsny") and row["epsny"] >= 1 and row["pe"] <= 1000:
