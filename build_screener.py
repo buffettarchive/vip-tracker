@@ -770,7 +770,9 @@ FIELDS = ["t", "name", "ko", "x", "sec", "ind", "indk", "mcap", "mcap_usd", "pri
 
 
 # 영문 회사명: 사이트 번역 사전(i18n_en.json)의 이름을 먼저 쓰고, 없으면 DART 영문명을 build_i18n.py와 같은 방식으로 다듬음
-LEGAL_SUFFIX = re.compile(r"[\s,]*(CO\.?\s*,?\s*LTD\.?|CORPORATION|CORP\.?|INC\.?|LIMITED|LTD\.?|CO\.?)\s*$", re.I)
+# 붙여 써도 회사 형태가 분명한 것(Co.,Ltd, Corporation, Incorporation, Corp., Inc., Ltd.)은 바로 떼고, 짧은 CO, CORP, INC, LTD는
+# 앞에 띄어쓰기, 쉼표, 마침표가 있을 때만 뗌 (KANGNAM JEVISCO가 Jevis로, KOREA ZINC INC가 Korea Z로 잘리던 문제)
+LEGAL_SUFFIX = re.compile(r"(?:[\s,]*(?:CO\s*[.,]\s*[.,]?\s*LTD\.?|CO\.\s*LTD\.?|INCORPORATION|CORPORATION|CORP\.|INC\.|LTD\.|LIMITED)|[\s,.]+(?:CO\.?|CORP|INC|LTD))\s*$", re.I)
 
 
 def tidy_latin(name):
@@ -1150,6 +1152,8 @@ def main():
         row["fr"], row["fr20"] = nv.get("fr"), (round(nv["fr20"], 2) if nv.get("fr20") is not None else None)
         row["ftr"] = round(nv["f20"] * price / mcap * 100, 3) if nv.get("f20") is not None and price and mcap else None
         row["itr"] = round(nv["o20"] * price / mcap * 100, 3) if nv.get("o20") is not None and price and mcap else None
+        if row.get("tgt") is None and nv.get("tgt"):
+            row["tgt"] = nv["tgt"]                   # 한경 컨센서스(최근 90일 리포트)에 없으면 네이버 컨센서스 평균 목표가 (투자의견과 같은 방식)
         if row.get("rec") is None and nv.get("rec"):
             row["rec"] = round(6 - nv["rec"], 2)     # 네이버는 5가 강력매수, Finviz식은 1이 강력매수
         # 사상 최고가, 최저가 대비, 첫 거래일 (야후 월봉 전체 기간)

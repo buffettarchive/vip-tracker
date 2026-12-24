@@ -137,7 +137,9 @@ def tidy_person_latin(name):
     return tidy_latin(name)
 
 
-LEGAL_SUFFIX = re.compile(r"[\s,]*(CO\.?\s*,?\s*LTD\.?|CORPORATION|CORP\.?|INC\.?|LIMITED|LTD\.?|CO\.?)\s*$", re.I)
+# 붙여 써도 회사 형태가 분명한 것(Co.,Ltd, Corporation, Incorporation, Corp., Inc., Ltd.)은 바로 떼고, 짧은 CO, CORP, INC, LTD는
+# 앞에 띄어쓰기, 쉼표, 마침표가 있을 때만 뗌 (KANGNAM JEVISCO가 Jevis로, KOREA ZINC INC가 Korea Z로 잘리던 문제)
+LEGAL_SUFFIX = re.compile(r"(?:[\s,]*(?:CO\s*[.,]\s*[.,]?\s*LTD\.?|CO\.\s*LTD\.?|INCORPORATION|CORPORATION|CORP\.|INC\.|LTD\.|LIMITED)|[\s,.]+(?:CO\.?|CORP|INC|LTD))\s*$", re.I)
 
 
 def tidy_company(eng):
