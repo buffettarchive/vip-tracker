@@ -1,0 +1,70 @@
+{
+ "tagline": {
+  "en": "Wireless sensor IoT energy control, smart tunnel lighting and air-quality security lights",
+  "ko": "무선 센서 기반 IoT 에너지 제어, 스마트터널 조명, 미세먼지 측정 보안등 공급"
+ },
+ "overview": {
+  "en": [
+   "IL Robotics, founded on 17 January 2011, sells IoT smart control solutions built on wireless sensor control technology. Its product groups are the IoT control system, the smart tunnel control system and a fine dust measuring security light. The company states that these systems connect to a range of facilities to reduce energy use, improve facility safety and raise operating efficiency. Installation uses wireless methods without wiring work, so the systems can be applied to both new and existing buildings.",
+   "Revenue comes from product sales to domestic customers, with sales made through direct sales. The source reports FY2025 revenue of KRW 1.793bn, up from KRW 1.216bn in FY2024 and KRW 0.152bn in FY2023. Within FY2025 revenue, the smart tunnel control system was the largest line at KRW 1.128bn across 2,241 units, followed by the fine dust measuring system at KRW 0.339bn across 185 units and the IoT control system at KRW 0.326bn across 5,530 units. The source describes a sales process running from opportunity discovery and site diagnosis through proposal and PoC, contract and delivery, and maintenance and upgrades, and states that this structure is designed to generate repeat revenue. Export sales are not applicable according to the source.",
+   "The source does not state the company's market share or rank in its industry, so its position among competitors cannot be determined from the source text."
+  ],
+  "ko": [
+   "아이엘로보틱스는 2011년 01월 17일에 설립되었으며, 무선 센서 기반 제어 기술을 바탕으로 한 IoT 스마트 제어 솔루션을 주로 판매한다. 제품군은 IoT 제어 시스템, 스마트터널 제어 시스템, 미세먼지 측정 보안등으로 구성된다. 회사는 이들 시스템이 다양한 설비와 연동되어 에너지 절감, 시설 안전, 운영 효율화를 달성할 수 있다고 밝혔다. 설치는 배선 공사 없이 무선 방식으로 이루어져 신축 건물과 기존 건물 모두에 적용할 수 있다.",
+   "매출은 국내 고객에 대한 제품 판매에서 발생하며, 판매경로는 직접 판매이다. 2025연도 매출은 17.93억원으로, 2024연도 12.16억원, 2023연도 1.52억원에서 증가했다. 2025연도 매출 중 스마트터널 제어 시스템이 11.28억원(2,241개)으로 가장 컸으며, 미세먼지측정 시스템이 3.39억원(185개), IoT 제어 시스템이 3.26억원(5,530개)으로 뒤를 이었다. 영업 프로세스는 기회 발굴, 기술 브리핑 및 현장 진단, 제안 및 PoC, 계약 및 납품, 유지보수 및 업그레이드 순으로 진행되며, 회사는 이를 통해 반복 매출을 창출할 수 있다고 설명했다. 수출은 제출일 현재 해당 사항이 없다고 기재되어 있다.",
+   "원문에는 업계 내 시장점유율이나 순위가 기재되어 있지 않아, 경쟁사 대비 위치는 원문만으로 확인할 수 없다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "IoT control system (InnoSaver and smart restroom with UVC sterilization): wireless occupancy sensing that automatically switches lighting, HVAC, ventilation and outlets. Used in offices, accommodation, education facilities and campuses. FY2025: 5,530 units, KRW 0.326bn.",
+   "ko": "IoT 제어 시스템(이노세이버 및 UVC 살균 기능을 포함한 스마트화장실): 무선 센서로 재실 여부를 감지하여 조명, 냉난방, 환기, 콘센트를 자동 제어한다. 사무공간, 숙박시설, 교육시설, 대학 캠퍼스에 적용된다. 2025연도 5,530개, 3.26억원이다."
+  },
+  {
+   "en": "Smart tunnel control system: wireless vehicle sensors at tunnel entrances and exits switch lighting in stages, with optional air quality, fire and environmental sensors. FY2025: 2,241 units, KRW 1.128bn.",
+   "ko": "스마트터널 제어 시스템: 터널 입구와 출구의 차량 감지 무선 센서로 조명을 단계적으로 점등 및 소등한다. 공기질, 화재, 환경 센서를 연동할 수 있다. 2025연도 2,241개, 11.28억원이다."
+  },
+  {
+   "en": "Fine dust measuring security light: an optical laser sensor on a street light measures PM2.5, PM1.0 and PM10, and an RGB LED indicator shows air quality in four levels. Data is sent by LoRa to residential complex systems and apps. FY2025: 185 units, KRW 0.339bn.",
+   "ko": "미세먼지 측정 보안등: 보안등 내부의 광학식 레이저 센서로 PM2.5, PM1.0, PM10을 측정하고, 상단 RGB LED로 대기질을 4단계 색상으로 표시한다. 데이터는 LoRa 무선 방식으로 전송되어 단지 월패드, 앱, 전광판에 표출된다. 2025연도 185개, 3.39억원이다."
+  }
+ ],
+ "customers": {
+  "en": "The source describes applications rather than named customers. The IoT control system is applied to offices, accommodation facilities, education facilities and university campuses. The smart tunnel system is applied to road tunnels. The fine dust light is applied to urban areas and residential complexes. The source does not name any individual customer.",
+  "ko": "원문은 개별 고객명이 아닌 적용 분야를 설명한다. IoT 제어 시스템은 사무공간, 숙박시설, 교육시설, 대학 캠퍼스에 적용된다. 스마트터널 시스템은 터널에 적용된다. 미세먼지 측정 보안등은 도심 및 주거단지에 적용된다. 원문은 개별 고객명을 기재하지 않았다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2011",
+   "en": "Company founded on 17 January 2011.",
+   "ko": "2011년 01월 17일에 설립되었다."
+  },
+  {
+   "year": "2023",
+   "en": "Revenue of KRW 0.152bn in FY2023 (13th fiscal term), with 2,982 units sold.",
+   "ko": "2023연도(제13기) 매출은 1.52억원, 판매 수량은 2,982개이다."
+  },
+  {
+   "year": "2024",
+   "en": "Revenue of KRW 1.216bn in FY2024 (14th fiscal term), with 13,410 units sold.",
+   "ko": "2024연도(제14기) 매출은 12.16억원, 판매 수량은 13,410개이다."
+  },
+  {
+   "year": "2025",
+   "en": "Revenue of KRW 1.793bn in FY2025 (15th fiscal term), with 7,956 units sold.",
+   "ko": "2025연도(제15기) 매출은 17.93억원, 판매 수량은 7,956개이다."
+  }
+ ],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320001132",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

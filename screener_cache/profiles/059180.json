@@ -1,0 +1,143 @@
+{
+ "tagline": {
+  "en": "Makes passive optical cable parts for FTTH and 5G base stations, sold to telecom operators",
+  "ko": "FTTH와 5G 기지국용 패시브 광통신 부품을 제조해 통신사업자 등에 공급하는 회사이다"
+ },
+ "overview": {
+  "en": [
+   "NWC Co., Ltd. (엔더블유시) makes passive optical communication components, meaning parts used in optical networks. Its main products serve the FTTH market (fiber to the home) and the 5G network infrastructure market. For 5G, the company develops core parts that connect optical communication and power to base stations and to customers' homes, and supplies them to 5G equipment makers and telecom operators in Korea and abroad.",
+   "The company earns revenue by selling these parts. According to the separate financial statements, FY2025 revenue was KRW 18.78bn, with domestic sales of KRW 15.37bn and export sales of KRW 3.42bn. Revenue was KRW 26.76bn in FY2024 and KRW 21.99bn in FY2023. The source states that the three 5G cable assemblies (CPRI, Power and Alarm) must be supplied as a set for a base station to operate, so telecom operators buy them together.",
+   "On competitiveness, the source says the company developed Pre-Connectorized cable connector technology to reduce optical loss. It is also expanding into optical sensing, using optical fiber itself to measure temperature, sound and vibration, starting with DTS temperature sensing for EV parking facilities and ESS. An FTTH optical measurement instrument is under development. The source does not state the company's market share or rank."
+  ],
+  "ko": [
+   "엔더블유시는 광통신에 쓰이는 패시브 광통신 부품을 제조한다. 주력 제품은 FTTH 시장(fiber to the home)과 5G 네트워크 인프라 시장에 속한다. 5G 분야에서는 광통신과 전력을 기지국 및 가정에 연결하는 핵심 부품을 개발해 5G 장비 제조사와 국내외 통신사업자에게 공급한다.",
+   "이 회사는 부품 판매를 통해 매출을 올린다. 별도재무제표 기준으로 2025년 매출은 187억 8,224만원이며, 이 중 내수가 153억 6,723만원, 수출이 34억 1,501만원이었다. 2024년 매출은 267억 6,404만원, 2023년 매출은 219억 8,566만원이었다. 원문에 따르면 5G 기지국은 CPRI, 전력, 알람 케이블 세 제품이 세트로 공급되어야 가동되므로 통신사업자가 이 제품들을 동시에 구매한다.",
+   "경쟁력과 관련해 원문은 광손실을 줄이기 위해 Pre-Connectorized 방식의 케이블 커넥터 원천기술을 개발했다고 설명한다. 신사업으로는 광섬유로 온도, 음향, 진동을 감지하는 광센서 시장으로 확대하고 있으며, 전기차 주차장과 ESS를 대상으로 한 DTS 온도 센싱부터 시작한다. FTTH 광계측기 신제품도 개발 중이다. 원문에는 시장점유율이나 순위가 제시되어 있지 않다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue by product and sales channel (separate financial statements)",
+   "ko": "2025년 제품별 및 판매경로별 매출 (별도재무제표 기준)"
+  },
+  "items": [
+   {
+    "en": "FTTH Drop cable, domestic",
+    "ko": "FTTH Drop 국내",
+    "pct": 37.49
+   },
+   {
+    "en": "FTTH Drop cable, export",
+    "ko": "FTTH Drop 수출",
+    "pct": 13.54
+   },
+   {
+    "en": "FTTH connectors, domestic",
+    "ko": "FTTH 커넥터 국내",
+    "pct": 16.02
+   },
+   {
+    "en": "FTTH connectors, export",
+    "ko": "FTTH 커넥터 수출",
+    "pct": 1.84
+   },
+   {
+    "en": "5G CPRI, domestic",
+    "ko": "5G CPRI 국내",
+    "pct": 12.73
+   },
+   {
+    "en": "FTTH MDU, domestic",
+    "ko": "FTTH MDU 국내",
+    "pct": 3.52
+   },
+   {
+    "en": "Optical access enclosures, domestic",
+    "ko": "광접속함체 국내",
+    "pct": 3.14
+   },
+   {
+    "en": "Optical access enclosures, export",
+    "ko": "광접속함체 수출",
+    "pct": 2.5
+   },
+   {
+    "en": "Other products, domestic",
+    "ko": "기타 제품 국내",
+    "pct": 8.92
+   },
+   {
+    "en": "Other products, export",
+    "ko": "기타 제품 수출",
+    "pct": 0.3
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "FTTH MDU, Drop Cable and QAC product line, used in 1Gbps service networks and for fiber to older multi-dwelling buildings and apartment complexes where FTTH is hard to install",
+   "ko": "FTTH MDU, Drop Cable, QAC 제품군으로 1Gbps 서비스망과 FTTH망 설치가 어려운 오래된 다세대 주택 및 아파트 단지에 사용된다"
+  },
+  {
+   "en": "Drop cable for general homes, designed to simplify installation and maintenance and to speed up service provision for subscribers",
+   "ko": "일반 주택용 FTTH Drop Cable로 설치 및 유지보수를 단순화하고 가입자에게 빠른 서비스 제공을 돕는다"
+  },
+  {
+   "en": "FTTH cable connectors using Pre-Connectorized technology, which the source says significantly shortens connector work time during installation",
+   "ko": "Pre-Connectorized 방식의 FTTH 케이블 커넥터로 원문에 따르면 설치 과정에서 커넥터 연결 시간을 크게 줄인다"
+  },
+  {
+   "en": "UFD (broken-line detector), a portable line identifier that automatically separates active lines from disconnected or inactive lines for field workers in FTTH environments",
+   "ko": "UFD(사선검출기)라는 휴대형 선로 자동 식별기로 FTTH 현장 작업자가 활성 선로와 해지 또는 비활성 선로를 구별하도록 돕는다"
+  },
+  {
+   "en": "CPRI, Power and Alarm Cable Assy for 5G base stations, sold as a set. CPRI carries wireless signals over optical links, Power supplies base station equipment, and Alarm monitors operating status",
+   "ko": "5G 기지국용 CPRI, Power, Alarm Cable Assy로 세트로 공급된다. CPRI는 광통신 기반으로 무선 신호를 송수신하고, Power는 기지국 장비에 전력을 공급하며, Alarm은 구동 상태를 모니터링한다"
+  },
+  {
+   "en": "Optical access enclosures, reported as a separate product line in the sales table without further description in the source",
+   "ko": "광접속함체로 매출표에서 별도 품목으로 구분되며 원문에는 추가 설명이 없다"
+  },
+  {
+   "en": "DTS optical fiber sensing system, which uses a fiber optic sheet on parking floors or on ESS battery racks to monitor battery temperature in real time, targeting EV parking and ESS fire prevention",
+   "ko": "DTS 광섬유 센싱 시스템으로 주차면 바닥이나 ESS 배터리 선반에 광섬유 시트를 설치해 배터리 온도를 실시간으로 측정하며 전기차 주차장과 ESS 화재 예방을 겨냥한다"
+  },
+  {
+   "en": "FTTH optical measurement instrument, a new product under development for FTTH infrastructure optimization",
+   "ko": "FTTH 인프라 최적화를 위한 FTTH 광계측기 신제품으로 개발 중이다"
+  }
+ ],
+ "customers": {
+  "en": "Telecom operators KT, LG U+ and SKB, regional CATV operator LG HelloVision, and domestic telecom equipment makers Samsung Electronics, Dasan Networks and Ubiquoss. Overseas sales are handled for the Americas, Europe and APEC Asia, with promotion in Europe through strategic partnerships. In the FY2025 export table, drop cable sales to Mexico (KRW 2.50bn) were the largest export line.",
+  "ko": "KT, LG U+, SKB 등 통신사업자와 LG헬로비젼 등 지역 CATV 사업자, 그리고 삼성전자, 다산네트웍스, 유비쿼스 등 국내 통신장비 제조사가 고객이다. 해외는 미주, 유럽, 아시아(APEC 지역)를 담당하며 유럽에서는 전략적 파트너십을 통해 판촉을 진행하고 있다. 2025년 수출 현황표에서는 멕시코향 Drop 매출 25억 360만원이 가장 큰 수출 항목이었다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [
+  {
+   "en": "The source expects 10Gbps services to become the main service within several years, following the current 100Mbps to 1Gbps service networks where its FTTH MDU, Drop Cable and QAC products are applied.",
+   "ko": "원문은 현재 100Mbps를 넘어 1Gbps 서비스망에 적용되는 FTTH MDU, Drop Cable, QAC 제품이 수년 내 10Gbps 서비스를 주력으로 할 것으로 예상하고 있다고 밝혔다."
+  },
+  {
+   "en": "The source expects demand for FTTH Drop cable from telecom operators to keep rising, citing simpler installation and faster service provision with Pre-Connectorized technology.",
+   "ko": "원문은 Pre-Connectorized 기술로 설치가 간편해지고 서비스 제공이 빨라지므로 통신사업자의 FTTH 케이블 수요가 지속적으로 증가할 것으로 예상하고 있다고 밝혔다."
+  },
+  {
+   "en": "The source expects supply opportunities for CPRI, Power and Alarm Cable Assy to increase with 6G commercialization, which it expects around 2029 to 2030, because 6G base station equipment also needs high-density, high-performance solutions.",
+   "ko": "원문은 2029년에서 2030년 전후로 예상되는 6G 상용화와 함께 CPRI, Power, Alarm Cable Assy의 공급 기회가 증가할 것으로 예상하고 있다고 밝혔다."
+  },
+  {
+   "en": "The source states that its DTS system aims to secure a golden time of up to 12 minutes for EV parking and up to 15 minutes for ESS, so that managers can act before battery overheating leads to fire.",
+   "ko": "원문에 따르면 DTS 시스템은 전기차 주차장에서 최대 12분, ESS에서 최대 15분의 여유 시간을 확보해 배터리 과열로 인한 화재를 예방하는 것을 목표로 한다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260323001549",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

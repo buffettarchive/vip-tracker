@@ -1,0 +1,138 @@
+{
+ "tagline": {
+  "en": "Builds custom laser processing equipment for battery, automotive and electronics production lines",
+  "ko": "배터리, 자동차, 전자 생산라인용 맞춤형 레이저 가공 장비를 제조한다"
+ },
+ "overview": {
+  "en": [
+   "HBL Corporation (한빛레이저) makes laser processing equipment that customers use on their production lines for marking, welding, cutting, cleaning and surface treatment. Its products span secondary battery manufacturing, electric vehicle and automotive body production, and semiconductor and electronics parts manufacturing. Equipment is built to order from the design stage to match each customer's process and specification, and the company also develops its own vision and control software. The company reports one business segment.",
+   "The company earns revenue by selling made-to-order equipment, mostly directly to end customers and sometimes to automation equipment makers. Contracts are paid in stages: a deposit of about 30%, an interim payment of about 60% at delivery and installation, and a balance of about 10% after final inspection. The report states that completion from customer meeting to final acceptance takes about 1.5 years on average, and that the company provides a one-year warranty period. As of December 31, 2025, the total order amount including carried-over orders was 34,370,305천원, FY2025 revenue recognized against those orders was 24,179,602천원, and the order backlog was 10,190,703천원. By industry, automotive equipment accounted for 50.12% of the backlog and secondary battery equipment for 24.97%.",
+   "FY2025 revenue by product line on a standalone basis was 24,179,602천원, up from 18,485,764천원 in FY2024. Automotive (EV) manufacturing equipment was the largest line at 40.37%, followed by other semiconductor and electronics equipment at 32.21% and secondary battery equipment at 25.01%. The report states that no reliable third-party data exists to measure market share for most of its business areas. For its VIN Marker product, the report gives a share of about 92% in domestic and overseas production lines, but notes this figure was estimated from specific production lines to which the company has delivered equipment."
+  ],
+  "ko": [
+   "한빛레이저는 고객사 생산라인에서 마킹, 용접, 절단, 세정, 표면처리 등에 쓰이는 레이저 가공 장비를 제조한다. 제품은 이차전지 제조, 전기차 및 자동차 차체 생산, 반도체와 전기전자 부품 제조 공정에 걸쳐 있다. 장비는 설계 단계부터 고객사의 공정과 사양에 맞춰 주문제작되며, 회사는 비전 및 제어 소프트웨어도 자체 개발한다. 공시상 사업부문은 단일사업부문이다.",
+   "회사는 주문제작 장비를 주로 최종 고객사에 직접 판매하며, 일부는 자동화 설비 업체에 납품한다. 대금은 계약금 30% 수준, 중도금 60% 수준, 잔금 10% 수준으로 단계적으로 지급되는 것으로 기재되었다. 고객미팅부터 최종 완료까지 평균 1.5년이 소요되며, 보증기간은 1년이다. 2025년 12월 31일 기준 이월수주분을 포함한 수주금액 총액은 34,370,305천원, 당기매출 금액은 24,179,602천원, 수주잔고는 10,190,703천원이다. 산업분야별로는 자동차 제조장비가 수주잔고의 50.12%, 이차전지 제조장비가 24.97%를 차지했다.",
+   "2025년 별도재무제표 기준 제품별 매출은 24,179,602천원으로 2024년 18,485,764천원에서 증가했다. 자동차(전기차) 제조장비가 40.37%로 가장 컸고, 기타(반도체/전자기기) 제조장비가 32.21%, 이차전지 제조장비가 25.01%였다. 회사는 대부분의 사업분야에 대해 신뢰성 높은 시장점유율 자료가 없다고 밝혔다. 차대번호 마킹장비인 VIN Marker에 대해서는 국내외 생산라인의 92% 내외 점유를 제시했으나, 회사가 납품한 특정 생산라인을 기준으로 추정한 수치라고 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue, standalone basis",
+   "ko": "2025년 매출, 별도재무제표 기준"
+  },
+  "items": [
+   {
+    "en": "Secondary battery manufacturing equipment",
+    "ko": "이차전지 제조장비",
+    "pct": 25.01
+   },
+   {
+    "en": "Automotive (EV) manufacturing equipment",
+    "ko": "자동차(전기차) 제조장비",
+    "pct": 40.37
+   },
+   {
+    "en": "Other (semiconductor and electronics) manufacturing equipment",
+    "ko": "기타(반도체/전자기기) 제조장비",
+    "pct": 32.21
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 2.41
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "i-Scan marker: vision-guided laser marking of QR or 2D codes on cells and parts to track production history",
+   "ko": "i-Scan marker: 비전 기반 레이저 마킹으로 셀과 부품에 QR 또는 2D 코드를 표시해 생산이력을 추적하는 장비"
+  },
+  {
+   "en": "i-Scan welder: laser tab and can cap welding for secondary battery parts, with vision positioning",
+   "ko": "i-Scan welder: 이차전지 탭과 캔캡을 레이저로 용접하는 장비로 비전으로 위치를 인식한다"
+  },
+  {
+   "en": "Laser cleaning: removes electrolyte residue from battery tabs and cell surfaces",
+   "ko": "Laser cleaning: 배터리 제조 중 표면에 묻은 전해액을 레이저로 제거하는 장비"
+  },
+  {
+   "en": "Laser cutting (i-Scan cutting): cuts battery electrodes with roll to roll or roll to sheet methods for notching and slitting",
+   "ko": "레이저 커팅(i-Scan cutting): 이차전지 전극을 롤투롤 또는 롤투시트 방식으로 노칭과 슬리팅하는 장비"
+  },
+  {
+   "en": "VIN Marker: laser marking of vehicle identification numbers on automotive body lines, developed with a domestic automaker",
+   "ko": "VIN Marker: 완성차 차체공정에서 차대번호를 레이저로 각인하는 장비로 국내 완성차 제조사와 공동 개발했다"
+  },
+  {
+   "en": "RWS (remote welding system): high-speed laser welding of auto bodies and parts using an articulated robot and 3D scanner at about 500mm distance",
+   "ko": "RWS(원격 용접 시스템): 다관절 로봇과 고속 3D 스캐너로 약 500mm 거리에서 차체와 부품을 고속 용접하는 장비"
+  },
+  {
+   "en": "Busbar welder: laser welding of busbars that connect cells, modules and packs in EV batteries",
+   "ko": "Busbar welder: 전기차 배터리의 셀, 모듈, 팩을 전기적으로 연결하는 버스바를 레이저로 용접하는 장비"
+  },
+  {
+   "en": "Laser ablation: removes defective-print recognition marks on PCB printing lines so defective units skip later steps",
+   "ko": "Laser ablation: PCB 인쇄공정에서 불량품의 인식마크를 레이저로 제거하는 장비"
+  },
+  {
+   "en": "Charge and discharge equipment for secondary battery formation processes, covered by joint patents with LG CNS",
+   "ko": "이차전지 화성공정용 충방전기로, LG CNS와 공동 보유한 특허가 있다"
+  }
+ ],
+ "customers": {
+  "en": "Customers are mainly end manufacturers in automotive, secondary battery, semiconductor and electronics industries. Products are usually sold directly to end customers, and some units go to automation equipment makers. Named examples include domestic automakers (VIN Marker was co-developed with one), automotive body and parts makers (RWS), and PCB and electronics component makers. FY2025 domestic sales were 21,597,757천원 and export sales were 2,581,848천원.",
+  "ko": "주요 고객은 자동차, 이차전지, 반도체 및 전기전자 산업의 최종 제조사다. 제품은 주로 최종 고객사에 직접 판매되며, 일부는 자동화 설비 업체에 납품된다. 공시에 언급된 고객은 국내 완성차 제조사(VIN Marker 공동 개발), 완성차 차체 및 자동차 부품 제작업체(RWS), PCB 및 전자부품 제조업체다. 2025년 내수 매출은 21,597,757천원, 수출 매출은 2,581,848천원이었다."
+ },
+ "competition": {
+  "en": "The company does not give a verified market share for most businesses, and the source states no reliable third-party share data exists. For Laser VIN Marker, the report gives a share of about 92% in domestic and overseas production lines, but this is an estimate based on specific production lines the company has delivered to. The report names no competitors. It says customers choose equipment mainly on processing quality compared with existing methods or other laser methods, then on equipment stability and price. The company says it competes on design, control software, and in-house production of its systems.",
+  "ko": "회사는 대부분의 사업분야에 대해 검증된 시장점유율을 제시하지 않았으며, 신뢰성 높은 국내외 자료가 없다고 밝혔다. Laser VIN Marker에 대해서는 국내외 생산라인의 92% 내외 점유를 제시했으나, 회사가 납품한 특정 생산라인을 기준으로 추정한 수치다. 공시에는 경쟁사가 명시되지 않았다. 고객이 장비를 고를 때는 기존 가공방법 또는 타사 레이저 가공방법 대비 가공품질을 가장 먼저 보고, 다음으로 장비 안정성과 가격을 본다고 기재되었다."
+ },
+ "milestones": [
+  {
+   "year": "2014",
+   "en": "Obtained domestic patents on series-connected charge and discharge systems and battery contact monitoring, jointly held with LG CNS",
+   "ko": "직렬 연결 충방전 시스템 및 전지접촉부 감시 관련 국내 특허를 LG CNS와 공동으로 등록했다"
+  },
+  {
+   "year": "2021",
+   "en": "Registered domestic patents for a series-type charge and discharge device and method without current interruption, held by the company alone",
+   "ko": "전류의 단속이 없는 직렬형 충방전 장치와 방법에 대한 국내 특허를 회사 단독으로 등록했다"
+  },
+  {
+   "year": "2022",
+   "en": "Completed domestic development of the RWS controller, which had previously been fully imported, reducing import dependence and cost",
+   "ko": "기존에 전량 수입하던 RWS 컨트롤러의 국산화 개발을 완료했다고 밝혔다"
+  },
+  {
+   "year": "2023",
+   "en": "Added OK and NG defect judgment function to the i-Scan welder",
+   "ko": "i-Scan welder에 불량품 OK/NG 판별 기능을 추가했다"
+  },
+  {
+   "year": "2025",
+   "en": "Registered charge and discharge patents in Vietnam and Europe, extending overseas patent coverage",
+   "ko": "충방전기 관련 특허를 베트남과 유럽에서 등록했다"
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Demand for the company's equipment depends on end markets such as secondary batteries, automobiles and microelectronics, which are closely tied to global economic cycles. Downturns can reduce customer investment and orders.",
+   "ko": "회사 제품의 수요는 이차전지, 자동차, 마이크로일렉트로닉스 등 전방산업에 의존하며, 이들 산업은 글로벌 경기 변동에 민감하다. 경기 침체 시 고객사의 투자와 주문이 줄어 수요가 감소할 수 있다고 기재되었다."
+  },
+  {
+   "en": "The report states that the positive market outlook is unlikely to reverse unless an unexpected strong external shock occurs.",
+   "ko": "회사는 예상치 못한 강한 외부 충격이 발생하지 않는 한 긍정적인 시장 전망이 번복될 가능성은 매우 낮다고 판단했다. 반대로 외부 충격이 발생하면 전망이 바뀔 수 있다는 의미다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318000490",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

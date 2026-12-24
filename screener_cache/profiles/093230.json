@@ -1,0 +1,68 @@
+{
+ "tagline": {
+  "en": "Fuel wholesale and retail, plus real estate and a battery equipment subsidiary",
+  "ko": "유류 도소매와 부동산 개발을 영위하며 2차전지 설비 자회사를 보유한 회사"
+ },
+ "overview": {
+  "en": [
+   "The company's core business is fuel wholesale and retail, with real estate development as a second business. The parent company's fuel revenue was KRW 184.6bn, and real estate development revenue combined with subsidiary (주)케이아이티 was KRW 4.7bn. Consolidated revenue for 2025 was stated as KRW 200bn.",
+   "The main subsidiary, (주)케이아이티, makes process equipment for secondary battery manufacturing and designs automation equipment. It supplies battery active material equipment and logistics control devices to secondary battery equipment makers. Its revenue was stated as KRW 5.2bn.",
+   "Fuel is sold as goods to gas stations and dealers. The source says fuel prices change daily with international oil prices. Battery equipment is built to each customer's specifications, so the source says no common unit price can be calculated for it. The source does not give the company's market share or rank in fuel distribution or battery equipment."
+  ],
+  "ko": [
+   "회사의 핵심 사업은 유류 도소매이며, 부동산 개발이 두 번째 사업이다. 지배회사의 유류 매출액은 1,846억원이며, 부동산 개발 매출액은 자회사 (주)케이아이티와 합쳐 47억원이다. 2025년 연결 매출액은 2,000억원으로 기재되어 있다.",
+   "주요 종속회사인 (주)케이아이티는 2차전지 설비공정 제조와 자동화설비 설계를 영위한다. 2차전지 활물질설비와 물류제어 장치를 2차전지 설비업체에 공급하며, 매출액은 52억원으로 기재되어 있다.",
+   "유류는 주유소와 대리점에 상품으로 판매된다. 원문에 따르면 유류 가격은 국제유가에 따라 매일 변동한다. 2차전지 설비는 거래처별로 제작 사양이 달라 공통 매출단가를 산출하기 어렵다고 기재되어 있다. 원문에는 유류 유통이나 2차전지 설비 분야의 시장점유율 또는 순위가 나와 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Fuel (gasoline, diesel, kerosene) sold as goods to gas stations and dealers, the main revenue source",
+   "ko": "주유소와 대리점에 상품으로 판매하는 유류(휘발유, 경유, 등유)로 주요 매출원이다"
+  },
+  {
+   "en": "Secondary battery active material manufacturing process equipment and automation equipment, made by (주)케이아이티",
+   "ko": "(주)케이아이티가 제조하는 2차전지 활물질 제조공정 설비와 자동화설비"
+  },
+  {
+   "en": "Real estate rental income from property held by the parent and (주)케이아이티",
+   "ko": "지배회사와 (주)케이아이티가 보유한 부동산의 임대수입"
+  }
+ ],
+ "customers": {
+  "en": "Fuel is sold to gas stations and dealers in Korea. Battery equipment is sold to secondary battery equipment makers, and the source names one customer only as A사 at the customer's request. Some battery equipment sales are domestic and some are exports, per the source's sales table.",
+  "ko": "유류는 국내 주유소와 대리점에 판매된다. 2차전지 설비는 2차전지 설비업체에 판매되며, 고객사의 요청에 따라 거래처는 A사로만 표기되어 있다. 원문 판매표에 따르면 2차전지 설비에는 국내 판매와 수출이 모두 있다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2024",
+   "en": "Display and semiconductor back-end manufacturer (주)이큐셀 was sold on October 25, 2024, and the figures in the source cover results up to the sale date.",
+   "ko": "디스플레이 및 반도체 후공정 제조사 (주)이큐셀이 2024년 10월 25일 매각되었으며, 원문 실적은 매각 전까지의 내용이다."
+  }
+ ],
+ "points": [
+  {
+   "en": "The source states that fuel prices change daily with international oil prices. Its table shows average pump prices in 2025 by product, including premium gasoline at KRW 1,961.37 per liter in December 2025, sourced from Opinet.",
+   "ko": "원문에 따르면 유류 가격은 국제유가에 따라 매일 변동한다. 원문 표는 2025년 제품별 주유소 평균가격을 보여주며, 2025년 12월 고급휘발유는 리터당 1,961.37원으로 오피넷 기준이다."
+  },
+  {
+   "en": "The source states that fuel orders are received and shipped on the same day, with no separate order backlog.",
+   "ko": "원문에 따르면 유류 사업은 당일 주문과 출고가 이루어져 별도의 수주 잔고가 없다."
+  },
+  {
+   "en": "The source states that battery equipment is priced per customer because each unit is built to its own specification, so a common unit price cannot be derived.",
+   "ko": "원문에 따르면 2차전지 설비는 거래처별로 제작 사양이 달라 단가를 개별로 책정하며, 공통 매출단가는 산출하기 어렵다."
+  }
+ ],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260331004772",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

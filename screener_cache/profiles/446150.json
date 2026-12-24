@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "Korean SPAC formed to merge with a target company not yet selected, after its own KRX listing",
+  "ko": "상장 후 합병대상 법인을 찾는 것을 유일한 목적으로 하는 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Yuanta 12 Special Purpose Acquisition Company was incorporated on September 23, 2022 under the Financial Investment Services and Capital Markets Act. Its only business purpose is to list on the KRX KOSPI or KOSDAQ market and then merge with another company, the merger target. It has no products, customers or revenue of its own.",
+   "Investor value depends on whether a merger is completed. Funds raised in the IPO are held in escrow or trust. If a merger goes ahead, the target's shareholders exchange their shares for new common shares of the company at a merger ratio set under the regulations. The source states that the target's merger value, or its total assets at the latest fiscal year end, must be at least 80 percent of the deposited funds. Fractional shares are to be paid in cash based on the closing price on the first trading day of the new shares.",
+   "As of the filing, the company is not considering any merger target, and it has not started screening or negotiations, so no merger schedule has been fixed. The company does not restrict the target's industry or region. Its articles, however, list priority industries including manufacturing, electronics and communications, software and services, biopharma and medical devices, secondary batteries, and new renewable energy, and they also allow mergers with strong companies outside these industries."
+  ],
+  "ko": [
+   "유안타제12호기업인수목적(주)은 2022년 9월 23일 설립된 기업인수목적회사이다. 자본시장법에 따라 설립되었으며, 한국거래소 유가증권시장 또는 코스닥시장에 상장한 뒤 다른 회사와 합병하는 것을 유일한 사업목적으로 한다. 자체 제품이나 매출은 없는 상태이다.",
+   "투자자 입장의 가치는 합병 성사 여부에 달려 있다. 기업공개로 모은 자금은 예치 또는 신탁되어 있으며, 합병이 이루어지면 합병대상회사의 주주가 법규에 따라 정한 합병비율로 당사 보통주와 교환하는 방식이다. 정관상 합병대상법인의 합병가액 또는 최근 사업연도말 자산총액이 예치자금의 100분의 80 이상이어야 한다. 단주는 합병신주가 추가 상장되어 거래되는 초일의 종가를 기준으로 현금으로 지급할 예정이다.",
+   "현재 합병대상회사를 검토하거나 선정하기 위한 조사 및 협의를 진행하고 있지 않아 구체적인 합병 일정은 확정되지 않은 상태이다. 업종과 지역은 제한하지 않으나, 정관은 제조업, 전자 및 통신, 소프트웨어 및 서비스, 바이오제약 및 의료기기, 2차전지, 신재생에너지 등을 중점 산업군으로 제시하고 있다. 정관은 중점 산업군 밖의 우량회사와도 합병을 추진할 수 있다고 규정했다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "Incorporated on September 23, 2022 under the Financial Investment Services and Capital Markets Act, with a sole purpose of listing and merging with a target company.",
+   "ko": "2022년 9월 23일 자본시장법에 따라 설립되었으며, 상장 후 합병대상 법인과 합병하는 것을 유일한 목적으로 한다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "No merger target has been selected and no merger schedule has been fixed. The company states that it is not currently screening or negotiating with any target.",
+   "ko": "합병대상회사가 확정되지 않았고 합병 일정도 정해지지 않은 상태이다. 현재 합병대상 검토나 협의는 진행하고 있지 않은 상태이다."
+  },
+  {
+   "en": "If the merger registration is not completed within 36 months of the IPO payment date, the company must dissolve and return deposited funds to investors, with any residual assets distributed under the articles.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 마치지 못하면 해산하고 예치자금 등을 투자자에게 지급하는 것이 원칙이다."
+  },
+  {
+   "en": "Founding shareholders face limits on voting and appraisal rights for the merger, and they have waived their right to residual distribution from deposited funds on shares issued before the IPO.",
+   "ko": "발기주주는 합병승인 안건에 대해 의결권이 제한되고 주식매수청구권도 행사할 수 없는 상황이다. 최초 주권 모집 이전에 발행된 주식에 대해서는 예치자금에서 잔여재산을 분배받을 권리를 포기했다."
+  }
+ ],
+ "governance": {
+  "en": "Founding shareholders have limits on voting and appraisal rights for the merger, and they have waived residual distribution from deposited funds on shares issued before the IPO. The articles and the shareholder agreement apply these limits to shares acquired after incorporation as well.",
+  "ko": "발기주주는 합병 관련 의결권과 주식매수청구권에 제한을 두고 있으며, 최초 주권 모집 이전에 발행된 주식에 대해 예치자금에서 잔여재산 분배를 받을 권리를 포기했다. 정관과 주주간계약서가 설립 후 추가로 취득하는 주식에도 동일하게 적용하도록 규정했다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260305001286",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

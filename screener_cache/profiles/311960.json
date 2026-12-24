@@ -1,0 +1,97 @@
+{
+ "tagline": {
+  "en": "Voice AI software automating enterprise phone work in call centers and outbound calls",
+  "ko": "기업의 전화 상담과 아웃바운드 업무를 자동화하는 음성 AI 소프트웨어를 판매하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "InterRoid sells voice AI software that automates phone work for companies. Its core product, Seiren Suite, combines real-time speech recognition (STT), an LLM-based chatbot and speech synthesis (TTS), and connects to existing call center systems such as PBX, CTI and call recording. The company also runs an AI model development and consulting business and offers AI Vision and other AI tools.",
+   "Revenue comes from AI solutions, which the source lists as AI solutions, consulting services and maintenance. FY2025 revenue was KRW 4,178mn (KRW 4.2bn), all from AI solutions. FY2024 revenue was KRW 10,342mn (KRW 10.3bn), of which AI solutions were 80.2%, the health functional food line (Mysitol and others) was 19.1%, and other revenue was 0.7%. The source table shows no health food revenue for FY2025. The business report states that the company aims to grow into a next-generation voice communication platform company over the long term.",
+   "The source does not give a market share figure. It describes the Voice Call Automation market as being in a technology-led early growth stage, with pilots and limited commercialization running alongside each other, mainly at large companies and public institutions. Contracts are signed directly with clients, with a client IT affiliate, or with a prime contractor that then contracts with the client."
+  ],
+  "ko": [
+   "인터로이드는 기업의 전화 업무를 자동화하는 음성 AI 소프트웨어를 판매한다. 핵심 제품인 Seiren Suite는 실시간 음성인식(STT), LLM 기반 챗봇, 음성합성(TTS)을 결합하고, PBX, CTI, 녹취 시스템 등 기존 콜센터 인프라와 연동된다. 이 밖에 AI 모델 개발 및 컨설팅 사업과 AI Vision 등의 AI 도구를 제공한다.",
+   "매출은 AI솔루션, 용역(컨설팅), 유지보수 등 AI 사업에서 발생한다. 2025년 매출은 4,178백만원이며 전액이 AI솔루션에서 발생했다. 2024년 매출은 10,342백만원이었으며, 이 중 AI솔루션이 80.2%, 건강기능식품(마이시톨 등)이 19.1%, 기타가 0.7%를 차지했다. 원문 표에는 2025년 건강기능식품 매출이 나타나지 않았다. 사업보고서는 장기적으로 차세대 음성 통신 플랫폼 기업으로 성장하는 것을 목표로 한다고 밝혔다.",
+   "원문에는 시장점유율 수치가 없다. 원문은 음성 통화 자동화 시장이 기술 주도형 초기 성장 단계에 있으며, 대기업과 공공기관을 중심으로 파일럿과 제한적 상용화가 병행된다고 설명했다. 계약은 고객사와 직접 체결하거나, 고객사 IT 계열사와 체결하거나, 주사업자와 체결하는 방식으로 이루어진다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "AI solutions (AI solutions, consulting services, maintenance)",
+    "ko": "AI솔루션 (AI솔루션, 용역(컨설팅), 유지보수 등)",
+    "pct": 100.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Seiren Suite: call automation solution combining speech recognition, LLM chatbot and speech synthesis, integrated with existing call center infrastructure",
+   "ko": "Seiren Suite: 음성인식, LLM 챗봇, 음성합성을 통합하고 기존 콜센터 인프라와 연동하는 통화 자동화 솔루션"
+  },
+  {
+   "en": "Seiren STT: real-time speech recognition for automatic recognition of contact center call audio, stated CER of 3.5%",
+   "ko": "Seiren STT: 컨택센터 통화음을 자동으로 인식하는 실시간 음성인식 솔루션이며 CER은 3.5%로 기재되었다"
+  },
+  {
+   "en": "Seiren Chatbot: LLM-based chatbot and chatbot development platform (Builder)",
+   "ko": "Seiren Chatbot: LLM 기반 챗봇과 챗봇 개발 플랫폼(Builder)"
+  },
+  {
+   "en": "Seiren TTS: real-time speech synthesis solution with quantization applied",
+   "ko": "Seiren TTS: 양자화 기술을 적용한 실시간 음성합성 솔루션"
+  },
+  {
+   "en": "Smart AutoML: AutoML platform for designing and training AI models without coding knowledge",
+   "ko": "Smart AutoML: 코딩 지식 없이 AI 모델을 설계하고 학습시키는 AutoML 플랫폼"
+  },
+  {
+   "en": "Smart Vision: image and video analysis solution, including object recognition, video analysis, OCR and motion detection",
+   "ko": "Smart Vision: 객체인식, 동영상 분석, OCR, 모션 자동 감지 등을 포함한 이미지 및 영상 분석 솔루션"
+  },
+  {
+   "en": "Ohmyfashion: virtual fitting solution for clothing and eyeglasses wear simulation",
+   "ko": "Ohmyfashion: 의류 가상착의와 안경 착용 시뮬레이션을 제공하는 가상피팅 솔루션"
+  },
+  {
+   "en": "AI model development and consulting: ML/DL modeling consulting for areas such as demand forecasting, customer churn, process optimization and defect detection",
+   "ko": "AI 모델 개발 및 컨설팅: 수요예측, 고객 이탈, 공정 최적화, 불량검출 등에 대한 ML/DL 모델링 컨설팅"
+  }
+ ],
+ "customers": {
+  "en": "The source says the company has secured leading companies across banking, cards, insurance, securities, capital, savings banks, financial holding companies, department stores, marts, home shopping, membership and telecom. Individual client names are not disclosed. Global consulting firms and large SI firms are named as main joint sales partners, and large SI firms sometimes bid with the company's product included in their proposals.",
+  "ko": "원문은 은행, 카드, 보험, 증권, 캐피탈, 저축은행, 금융지주, 백화점, 마트, 홈쇼핑, 멤버십, 통신 등 다양한 산업의 선도기업을 고객사로 확보하고 있다고 밝혔다. 개별 고객사명은 기재되지 않았다. 글로벌 컨설팅사와 대형 SI사가 주요 공동 영업 파트너로 언급된다."
+ },
+ "competition": {
+  "en": "The source gives no market share or rank. It names as competitors KT, LG CNS and SK C&C (conglomerate affiliates with AI contact center and IVR businesses), Google Cloud, Microsoft Azure and Amazon AWS (global big tech), and domestic AI firms Saltlux, Dialogue Design, MinAI and LoungeLab. The source says big tech is strong in multilingual processing and cloud scalability but is limited in building Korean language and domain-specific services.",
+  "ko": "원문에는 시장점유율이나 순위가 없다. 경쟁사로 KT, LG CNS, SK C&C 등 대기업 계열사, Google Cloud, Microsoft Azure, Amazon AWS 등 글로벌 빅테크, 솔트룩스, 다이얼로그디자인, 마인AI, 라운지랩 등 국내 AI 전문기업이 언급된다. 원문은 글로벌 빅테크가 다국어 처리와 클라우드 확장성에 강점이 있으나 국내 언어와 업무 도메인 특화 서비스 구축에는 제한적이라고 설명했다."
+ },
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source says the AI business is affected by industry business cycles, although demand for the integrated STT, chatbot and TTS solution is described as year-round.",
+   "ko": "원문은 AI 사업이 산업 경기의 영향을 받는 부분이 있다고 밝혔다. 다만 STT, 챗봇, TTS 통합 솔루션은 비계절적 상시 수요가 있다고 설명했다."
+  },
+  {
+   "en": "The source describes the Voice Call Automation market as early-stage, with pilots and limited commercialization still running alongside.",
+   "ko": "원문은 음성 통화 자동화 시장이 초기 단계이며 파일럿과 제한적 상용화가 병행되고 있다고 설명했다."
+  },
+  {
+   "en": "The source names large conglomerate affiliates and global big tech firms as competitors with advantages in telecom infrastructure, large customer bases, multilingual processing and cloud scalability.",
+   "ko": "원문은 대기업 계열사와 글로벌 빅테크를 통신 인프라, 대형 고객 기반, 다국어 처리, 클라우드 확장성 측면의 강점을 가진 경쟁자로 언급했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260326000677",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

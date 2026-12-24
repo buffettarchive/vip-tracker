@@ -1,0 +1,70 @@
+{
+ "tagline": {
+  "en": "Supplies speakers, receivers and vibration motors for phones; also e-cigarette devices",
+  "ko": "휴대폰용 스피커, 리시버, 진동모터 등 부품을 공급하고 전자담배 기기도 생산하는 기업이다."
+ },
+ "overview": {
+  "en": [
+   "EM-Tech operates two business segments. The parts segment makes Module Ass'y, speakers and vibration motors used in mobile phones, Smart Watches and TWS earphones, and the filing says it is growing into automotive electronics and haptic modules. The product segment covers e-cigarettes and auto-injectors, built on an in-house platform for which the company holds intellectual property rights, and it co-develops these with major companies.",
+   "Revenue comes mainly from goods sales and development services. In the 25th term (제25기), gross sales were KRW 325.7bn and net sales were KRW 205.1bn after KRW 120.6bn of internal sales. The parts segment recorded gross sales of KRW 303.3bn (93.1% of total) and an operating profit of KRW 7.7bn. The product segment recorded gross sales of KRW 22.4bn and an operating loss of KRW 27.6bn. Total operating result for 제25기 was a loss of KRW 19.9bn.",
+   "Research, development and marketing are carried out in Korea, while manufacturing runs mainly at overseas sites in Vietnam, Indonesia and China. The company says it intends to build higher value-added products on domestic lines. On a separate financial statement basis, exports were 86.68% of 제25기 sales of KRW 106.6bn."
+  ],
+  "ko": [
+   "이엠텍은 두 개의 사업부문으로 운영된다. 부품사업부문은 휴대폰, Smart Watch, TWS 등에 들어가는 Module Ass'y, 스피커, 진동모터를 생산하며, 사업보고서는 자동차용 전장메카와 햅틱 모듈 분야로 성장시켜 가고 있다고 밝혔다. 제품사업부문은 전자담배와 자동주사기를 다루며, 지적재산권을 확보한 자사 개발 플랫폼을 바탕으로 메이저 업체와 협업 개발을 추진하고 있다.",
+   "매출은 주로 재화 판매와 개발용역에서 발생한다. 제25기 매출액은 3,257억원이고 내부매출액 1,206억원을 차감한 순매출액은 2,051억원이다. 부품사업부문은 매출액 3,033억원(전체의 93.1%)과 영업이익 77억원을 기록했다. 제품사업부문은 매출액 224억원과 영업손실 276억원을 기록했다. 제25기 전체 영업손실은 199억원이다.",
+   "연구개발과 마케팅은 국내에서 진행하고, 제조는 베트남, 인도네시아, 중국 등 해외사업장 위주로 운영된다. 회사는 고부가제품은 국내라인을 셋업해 성장시켜 가고자 한다고 밝혔다. 별도 재무제표 기준으로 제25기 매출 1,066억원 중 수출 비중은 86.68%이다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "25th term (제25기) gross sales before internal sales",
+   "ko": "제25기 매출액 (내부매출 차감 전)"
+  },
+  "items": [
+   {
+    "en": "Parts business",
+    "ko": "부품사업",
+    "pct": 93.1
+   },
+   {
+    "en": "Product business",
+    "ko": "제품사업",
+    "pct": 6.9
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Micro Speaker, Dynamic Receiver, Module Ass'y and Vibration Motor, parts for mobile phones, Smart Watches and TWS earphones",
+   "ko": "Micro Speaker, Dynamic Receiver, Module Ass'y, Vibration Motor 등 휴대폰, Smart Watch, TWS에 들어가는 부품이다."
+  },
+  {
+   "en": "E-cigarette Device and healthcare and beauty Device, products in the product business",
+   "ko": "전자담배 Device와 헬스케어&뷰티 Device 등 제품사업부문의 제품이다."
+  },
+  {
+   "en": "Wireless speakers and wireless earsets, products in the product business",
+   "ko": "Wireless 스피커와 Wireless 이어셋 등 제품사업부문의 제품이다."
+  },
+  {
+   "en": "Development services for customers, reported in both segments",
+   "ko": "양 사업부문에서 보고된 고객사 대상 개발용역이다."
+  }
+ ],
+ "customers": {
+  "en": "The largest customer is not named in the filing and accounts for a high share of sales. The company says sales follow this customer's new model development schedule. Orders are received directly from customers, usually as short-term orders of one to three months, and the ordered volume is generally delivered in full within about three months on average. The company does not disclose unit prices because of the high customer concentration.",
+  "ko": "최대 고객은 사업보고서에 명시되지 않았으며 매출 비중이 높다. 회사는 매출이 이 고객의 신제품 개발 일정에 맞춘 신모델 대응으로 이어져 왔다고 밝혔다. 주문은 고객으로부터 직접 접수되며 통상 1개월에서 3개월의 단기 발주 형식이다. 수주 물량은 평균 3개월 이내에 전량 납품된다. 고객 집중도가 높다는 이유로 판매단가는 공개하지 않는다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318000944",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

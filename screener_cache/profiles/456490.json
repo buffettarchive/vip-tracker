@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "Blank-check SPAC that plans to list on KOSDAQ and then merge with an unlisted company",
+  "ko": "코스닥 상장 후 비상장 기업과 합병하는 것을 목적으로 하는 기업인수목적회사이다."
+ },
+ "overview": {
+  "en": [
+   "Kyobo 14 Special Purpose Acquisition Company was established on March 31, 2023. Under the Financial Investment Services and Capital Markets Act, its sole stated business purpose is to list its shares on the KOSDAQ market and then merge with another company. The annual business report states that it conducts no other business.",
+   "The articles of association limit the merger method to a business combination. The company cannot use a new-company merger or the simplified and small-scale merger procedures under the Commercial Act. For unlisted targets, it may merge in a form where either the company or the target survives. As of the report, no specific merger target or schedule has been confirmed. The company must complete merger registration within 36 months of the payment date for its first public offering shares.",
+   "The articles name priority industries, including renewable energy, biopharmaceuticals and medical devices, IT convergence systems, games and mobile, new materials and nano convergence, and software and services. The company intends to look for unlisted small and mid-sized firms with growth potential. The report states that the aim is for SPAC investors to share in the growth of the merged listed company. The report gives no revenue, sales, or market share figures, and no market position is described."
+  ],
+  "ko": [
+   "교보14호기업인수목적회사는 2023년 3월 31일 설립되었다. 자본시장과 금융투자업에 관한 법률에 따라 코스닥시장 상장 후 다른 회사와 합병하는 것을 유일한 사업목적으로 한다고 사업보고서에 명시되어 있다. 그 외 별도의 사업은 영위하지 않는다.",
+   "정관은 합병 방식을 기업결합 방식의 합병으로 한정하고 있다. 상법상 신설합병과 간이합병, 소규모 합병은 할 수 없다. 주권비상장법인과 합병하는 경우에는 당사가 소멸하거나 존속하는 방식으로 합병할 수 있다. 보고서 작성 시점에는 구체적인 합병대상과 일정이 확정되지 않았다. 최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료해야 한다.",
+   "정관은 합병을 중점적으로 추진할 산업군으로 신재생에너지, 바이오제약과 의료기기, IT융합시스템, 게임과 모바일, 신소재와 나노융합, 소프트웨어와 서비스 등을 예시하고 있다. 회사는 성장 잠재력이 있는 중소, 중견 비상장기업을 발굴할 계획이다. 보고서는 합병상장회사의 성장으로 인한 이익을 투자자가 누리도록 하는 것이 도입 취지라고 밝혔다. 보고서에는 매출, 판매량, 시장점유율 수치가 없어 시장 내 위치는 기술되어 있지 않다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Established on March 31, 2023.",
+   "ko": "2023년 3월 31일 설립되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the shares are not listed on KOSDAQ within 90 days of the payment date for the first public offering, the company must dissolve and pay deposited funds to investors.",
+   "ko": "최초 주권 모집의 주금납입일로부터 90일 이내에 코스닥시장에 상장되지 않으면 회사를 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "If the merger is not registered within 36 months of the payment date, the company must dissolve, return deposited funds to investors, and distribute any remaining assets under the articles and the Commercial Act.",
+   "ko": "주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사를 해산하고 예치자금 등을 반환하며 잔여재산을 분배해야 한다."
+  },
+  {
+   "en": "No specific merger target or merger schedule had been confirmed as of the report date.",
+   "ko": "보고서 작성 시점까지 구체적인 합병대상과 합병 일정이 확정되지 않았다."
+  }
+ ],
+ "governance": {
+  "en": "The annual report states that the sponsor shareholders waive their right to receive residual assets from deposited funds for shares and convertible bonds issued before the first public offering, under a shareholder agreement. Other shareholders receive distributions in proportion to their holdings.",
+  "ko": "사업보고서에 따르면 발기주주들은 주주간계약서에 따라 최초 주권 모집 이전에 발행된 주식과 전환사채에 대해 예치자금 등으로부터 잔여재산분배를 받을 권리를 포기한다. 그 외 주주에게는 보유비율에 따라 지급된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311003171",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

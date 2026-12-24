@@ -1,0 +1,72 @@
+{
+ "tagline": {
+  "en": "IT system services and domestic paper distribution, mainly for Hansol group affiliates",
+  "ko": "한솔그룹 계열사 중심의 IT시스템 서비스와 국내 지류유통을 영위하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "HANSOL PNS operates two businesses, IT services and paper distribution. The IT services unit designs client IT systems, covering hardware, application software development, system maintenance and computer equipment sales, and tailors its solutions to each client's environment. The company has performed IT outsourcing for the Hansol group for more than 20 years.",
+   "The paper distribution business buys printing paper, specialty paper, industrial paper and other paper from paper makers and sells them through wholesalers, retailers and end users, all within Korea. Its results depend on conditions across the paper industry. The company entered the IT hardware distribution business in February 2023 and plans to add IT software distribution.",
+   "Total revenue was KRW 306.2bn in FY2025. Paper distribution accounted for 80.15 percent and IT services for 19.85 percent. The source states that demand for industrial paper rose with the growth of non-face-to-face distribution, while demand for printing paper has been declining."
+  ],
+  "ko": [
+   "당사는 IT서비스와 지류유통 두 개의 사업을 영위한다. IT서비스 부문은 고객사의 IT시스템을 설계하며, 하드웨어, 응용소프트웨어 개발, 시스템 유지보수 및 전산장비 판매를 포함하고 고객사 환경에 맞춘 솔루션을 제공한다. 한솔그룹 내 IT아웃소싱 서비스를 20년 이상 수행하고 있다.",
+   "지류유통 사업은 제지업체로부터 인쇄용지, 특수지, 산업용지 및 기타용지를 매입하여 도소매상과 실수요처를 통해 판매한다. 제지업 전반의 업황에 영향을 받는다. 당사는 2023년 2월 IT하드웨어 유통 총판사업 분야에 진출하였으며, IT소프트웨어 유통사업 진출을 계획하고 있다.",
+   "2025년 매출은 3,062억 3,700만원이었으며, 이 중 지류유통이 80.15%, IT서비스가 19.85%를 차지하였다. 원문은 비대면 유통 확대로 산업용지 수요가 증가하는 반면 인쇄용지 수요는 감소 추세라고 밝혔다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "IT system maintenance and construction services, used by clients to run and upgrade their IT systems, with computer equipment sold alongside",
+   "ko": "IT시스템 유지보수 및 구축 서비스로, 고객사의 시스템 운영과 개선에 사용되며 전산장비 판매를 함께 제공한다"
+  },
+  {
+   "en": "Art paper and high-quality printing paper (인쇄용지 brand example), used for paper processing and sale",
+   "ko": "아트지 및 고급인쇄용지 (주요 상표 기준), 지류 가공 및 판매에 사용된다"
+  },
+  {
+   "en": "Specialty paper and other printing paper, sold through wholesalers, retailers and end users",
+   "ko": "특수지 및 기타 인쇄용지로, 도소매상과 실수요처를 통해 판매된다"
+  },
+  {
+   "en": "Liner board and white board (백판지/라이너지), industrial paper sold for industrial use",
+   "ko": "백판지 및 라이너지 등 산업용지로, 산업 용도로 판매된다"
+  }
+ ],
+ "customers": {
+  "en": "IT services are provided directly to customers, mainly domestic and overseas affiliates of the group. Paper distribution is conducted entirely in Korea, selling to wholesalers and retailers (50.32 percent of FY2025 paper sales by channel) and to end users (49.68 percent). The source states that no single customer accounts for concentrated sales across the company and its subsidiaries.",
+  "ko": "IT서비스는 주로 국내외 계열사를 대상으로 고객에게 직접 제공된다. 지류유통은 국내에서만 이루어지며, 2025년 판매경로별 매출 비중은 도소매상 50.32%, 실수요처 49.68%였다. 원문은 당사와 종속회사 모두 특정 회사에 편중된 매출이 없다고 밝혔다."
+ },
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Entered the IT hardware distribution business in February 2023.",
+   "ko": "2023년 2월 IT하드웨어 유통 총판사업 분야에 진출하였다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Paper distribution is affected by overall conditions in the paper industry, according to the source.",
+   "ko": "원문에 따르면 지류유통은 제지업 전반의 업황에 영향을 받는다."
+  },
+  {
+   "en": "The source states that printing paper demand is declining, and printing paper selling prices fell slightly in FY2025 after paper makers lowered prices following a drop in pulp prices.",
+   "ko": "원문은 인쇄용지 수요가 감소 추세이며, 펄프 가격 하락으로 제지사들의 판매가가 낮아지면서 2025년 인쇄용지 판매 가격이 소폭 하락했다고 밝혔다."
+  },
+  {
+   "en": "The source notes that IT systems are customized for each client, so the price of specific IT products is difficult to set.",
+   "ko": "원문은 IT시스템이 고객별로 맞춤 구축되므로 특정 제품의 가격 산정이 어렵다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260312000618",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

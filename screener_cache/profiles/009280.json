@@ -1,0 +1,47 @@
+{
+ "tagline": {
+  "en": "Holding company with subsidiary investments and consignment management services",
+  "ko": "계열사 투자와 위탁경영 용역을 영위하는 회사이다"
+ },
+ "overview": {
+  "en": [
+   "DAHAAM e-TEC invests in affiliated companies and runs consignment management business. Per its FY2025 annual report, operating revenue consists of service revenue, other income and similar items. As of year-end, it controls four domestic and overseas subsidiaries.",
+   "FY2025 operating revenue was KRW 8.364bn, all presented as equity-method income. The prior-year total for 제52기 was KRW 7.004bn, of which equity-method income was KRW 6.901bn and other income was 103 million won. The total for 제51기 was KRW 7.701bn, with other income of 369 million won.",
+   "DAHAAM HBIO, the subsidiary with the largest share of total assets at 26.60 percent at FY2025 year-end, reported FY2025 revenue of KRW 39.352bn, operating profit of KRW 14.562bn and net income of KRW 10.234bn. The three subsidiaries with disclosed financials had combined FY2025 revenue of KRW 42.830bn. The report omits financials for the overseas subsidiary Tianjin Shinhan Parts."
+  ],
+  "ko": [
+   "다함이텍은 계열사 투자와 위탁경영 사업을 영위하는 회사이다. 영업수익은 용역수익과 기타수익 등으로 구성된다고 밝혔다. 당기말 현재 국내외 종속기업 4개에 대해 지배권을 행사하고 있다.",
+   "2025년 영업수익은 8,364백만원이며 전액 지분법이익으로 표시되었다. 제52기 영업수익은 7,004백만원으로 이 중 지분법이익은 6,901백만원, 기타수익은 103백만원이었다. 제51기 영업수익은 7,701백만원으로 기타수익은 369백만원이었다.",
+   "다함하비오(주)는 2025년말 총자산 대비 비중이 26.60%로 가장 큰 종속기업이다. 2025년 매출액은 39,352백만원, 영업이익은 14,562백만원, 순이익은 10,234백만원이었다. 실적이 공시된 종속기업 3개의 2025년 매출액 합계는 42,830백만원이다. 해외법인인 천진신한부품유한공사의 실적은 표시되지 않았다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Consignment management and other service revenue (용역서비스), the service business described in the report",
+   "ko": "위탁경영 등 용역서비스"
+  },
+  {
+   "en": "Investment in affiliated companies, with control over four domestic and overseas subsidiaries",
+   "ko": "계열사 투자, 국내외 종속기업 4개에 대한 지배권 행사"
+  }
+ ],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "Foreign exchange exposure: the company holds monetary assets denominated in USD and JPY other than its functional currency. It states that it manages the maximum FX loss to remain within its risk tolerance. The sensitivity table shows no figures for USD at either year-end.",
+   "ko": "외화 환율 위험: 기능통화 이외의 USD와 JPY로 표시된 화폐성자산을 보유하고 있다. 다함이텍은 환손실 최대 규모가 위험허용범위 이내가 되도록 관리한다고 밝혔다. 민감도 분석표에서 USD 항목은 당기말과 전기말 모두 영향 금액이 표시되지 않았다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260326000356",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

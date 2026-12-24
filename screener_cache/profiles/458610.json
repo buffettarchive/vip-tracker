@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "Special purpose acquisition company set up in 2023 to merge with an unlisted company",
+  "ko": "2023년 설립된 기업인수목적회사로 비상장법인과의 합병을 유일한 목적으로 함"
+ },
+ "overview": {
+  "en": [
+   "Korea No.12 Special Purpose Acquisition Co., LTD. is a blank-check company established on 3 May 2023. According to its annual business report, its sole business purpose is to list its shares on the KOSDAQ market and then merge with another company. It runs no other business.",
+   "The company sells no products and the report does not describe any revenue model. Investor funds are to be deposited or held in trust with a securities finance company or trust company, and withdrawals are restricted until the merger is registered, except in limited cases such as share purchase claims. If the company dissolves, the deposited funds are to be paid back to investors. The report estimates external advisory costs of KRW 50 million per engagement for an accounting firm (due diligence and valuation) and KRW 50 million per engagement for a law firm (legal advice).",
+   "At the time of the report, no specific merger target or merger schedule had been fixed. The articles name priority industries, including electronics and communications, software and services, automobiles, materials, bio and medical, energy, apparel and leisure goods, and content. The company states that it places no particular limit on the industry or size of a merger target."
+  ],
+  "ko": [
+   "한국제12호기업인수목적은 2023년 5월 3일에 설립된 기업인수목적회사이다. 사업보고서에 따르면 코스닥시장 상장 후 다른 법인과 합병하는 것을 유일한 사업목적으로 하며, 그 외 별도의 사업은 영위하지 않는다.",
+   "제품을 판매하지 않으며 보고서에는 수익 창출 구조에 관한 설명이 없다. 투자자 자금은 증권금융회사 또는 신탁업자에 예치 또는 신탁될 예정이며, 합병등기 전에는 주식매수청구권 행사 등 제한된 경우를 제외하고 인출이 제한된다. 해산 시에는 예치자금 등을 투자자에게 지급할 계획이다. 외부 용역비로는 회계법인 실사 및 평가 용역비 건당 5천만원, 법무법인 법률자문비용 건당 5천만원이 예상된다고 보고서는 밝혔다.",
+   "보고서 작성 시점에는 구체적인 합병대상과 합병일정이 확정되지 않았다. 정관은 전자/통신, 소프트웨어/서비스, 자동차, 소재, 바이오/의료, 에너지, 의류/레저용품, 컨텐츠 등을 중점 산업군으로 제시하고 있다. 다만 회사는 합병대상의 업종이나 규모에 특별한 제약을 두지 않는다고 밝혔다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Established on 3 May 2023. Under the articles, the company must complete a merger registration within 36 months of the payment date for its first public offering shares.",
+   "ko": "2023년 5월 3일 설립되었다. 정관에 따라 최초 주권 모집 주금납입일로부터 36개월 이내에 합병등기를 완료해야 한다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger registration is not completed within 36 months of the payment date for the first public offering shares, or if shares are not listed within 90 days of that date, the company must dissolve and pay the deposited funds to investors under the articles.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하거나 90일 이내에 상장되지 않으면 정관에 따라 회사를 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "As of the report, no specific merger target or merger schedule had been determined. The company plans to announce detailed timing only after a merger target is set.",
+   "ko": "보고서 작성 시점까지 구체적인 합병대상과 합병일정이 확정되지 않았다. 회사는 합병대상법인이 정해진 후 상세 일정을 공고할 예정이다."
+  },
+  {
+   "en": "A merger requires a special resolution at the shareholder meeting, approved by at least two-thirds of the votes of attending shareholders and by shareholders holding at least one-third of total issued shares. Founder shareholders cannot exercise voting rights on the merger approval under the shareholder agreement.",
+   "ko": "합병에는 주주총회 특별결의가 필요하며, 출석주주 의결권의 3분의 2 이상과 발행주식총수의 3분의 1 이상의 승인을 얻어야 한다. 주주간계약에 따라 발기주주들은 합병승인 안건에 대한 의결권을 행사할 수 없다."
+  }
+ ],
+ "governance": {
+  "en": "Under the shareholder agreement, founder shareholders cannot vote on the merger approval, and they also cannot exercise appraisal rights, including on shares acquired after formation. If the company dissolves, the deposited funds are to be distributed to investors in proportion to their shareholdings, with exclusions for shares held by pre-offering shareholders.",
+  "ko": "주주간계약에 따라 발기주주들은 합병승인 안건에 대해 의결권을 행사할 수 없으며, 설립 후 취득한 주식을 포함하여 주식매수청구권도 행사할 수 없다. 해산 시 예치자금 등은 보유비율에 비례하여 투자자에게 배분될 계획이며, 공모전 주주가 취득한 주식은 지급대상에서 제외된다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260312000674",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,55 @@
+{
+ "tagline": {
+  "en": "Blank-check SPAC that must merge with a private company after listing; no target chosen yet",
+  "ko": "상장 후 비상장 기업과 합병하는 것이 유일한 목적이며, 합병 대상은 아직 정해지지 않은 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Yuanta 14 Special Purpose Acquisition Company was incorporated on December 9, 2022 under the Capital Markets Act. According to the report, its sole business purpose is to list on the KRX KOSPI or KOSDAQ market and then merge with another company (the merger target).",
+   "The product and sales sections of the report are marked not applicable, so the source describes no products, services or revenue. The source does not describe a revenue model. It describes funds placed in deposit or trust for the merger and refers to returning those funds to investors if the company dissolves. Investors' exposure is therefore tied to whether a merger is completed.",
+   "As of the report date, the company had not selected a merger target and was not negotiating with or screening any candidate, so no merger schedule had been set. Under its articles, a target must have a merger value or total assets of at least 80% of the deposited funds, and no prior negotiations or tentative target may exist before the initial share offering. The company is not restricting targets by industry or region, but it has named a list of focus industries, including manufacturing, electronics and communications, software and services, biopharma and medical devices, secondary batteries, and new renewable energy."
+  ],
+  "ko": [
+   "유안타제14호기업인수목적은 2022년 12월 09일 자본시장과 금융투자업에 관한 법률에 따라 설립되었다. 보고서에 따르면 이 회사의 유일한 사업목적은 유가증권시장 또는 코스닥시장에 상장한 뒤 다른 회사, 즉 합병대상법인과 합병하는 것이다.",
+   "보고서의 주요 제품 및 서비스와 매출 및 수주상황 항목은 해당사항 없음으로 기재되어 있다. 따라서 원문에는 판매하는 제품이나 서비스, 매출 실적이 나타나지 않는다. 수익 구조에 관한 설명도 없으며, 합병을 위해 예치 또는 신탁된 자금과 해산 시 투자자에게 예치자금 등을 반환하는 절차만 기술되어 있다. 투자자의 노출은 합병 완료 여부에 연동되어 있다.",
+   "보고서 제출일 현재 합병대상법인은 확정되지 않았으며, 후보를 조사하거나 협의하고 있지 않아 합병 일정도 정해지지 않았다. 정관상 합병대상법인은 합병가액 또는 자산총액이 예치자금의 100분의 80 이상이어야 하며, 최초 주권 모집 이전에 협상 중이거나 잠정적으로 정해진 대상이 없어야 한다. 업종과 지역은 제한하지 않으나, 제조업, 전자/통신, 소프트웨어/서비스, 바이오제약, 의료기기, 2차전지, 신재생에너지 등을 중점 산업군으로 정해 두었다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "Incorporated on December 9, 2022. The report requires completion of a merger registration within 36 months of the payment date for shares sold in the first public offering.",
+   "ko": "2022년 12월 09일 설립되었다. 최초 공모 주식의 주금납입일로부터 36개월 이내에 합병등기를 완료해야 한다고 보고서에 기재되어 있다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "No merger target has been selected and no merger schedule has been set. The report says the detailed schedule will be announced only after a target is confirmed and a merger board resolution is adopted.",
+   "ko": "합병대상법인과 합병 일정이 확정되지 않았다. 보고서는 합병대상법인이 확정되고 합병 이사회 결의가 이루어진 뒤에 상세 일정을 공고한다고 밝히고 있다."
+  },
+  {
+   "en": "If a merger registration is not completed within 36 months of the payment date for the first public offering, the company must dissolve and return deposited funds to investors under its articles.",
+   "ko": "최초 공모 주식의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 정관에 따라 회사를 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "The merger must be approved by a special resolution at a shareholder meeting, requiring at least two-thirds of votes cast and at least one-third of total issued shares. Sponsor shareholders have agreed not to exercise voting rights on the merger.",
+   "ko": "합병은 주주총회 특별결의로 승인받아야 하며, 출석 주주 의결권의 3분의 2 이상과 발행주식총수의 3분의 1 이상의 찬성이 필요하다. 발기주주는 합병 승인 안건에 대해 의결권을 행사하지 않기로 했다."
+  }
+ ],
+ "governance": {
+  "en": "Under a shareholder agreement, the sponsor shareholders (발기주주) waived their right to residual distribution from deposited funds on dissolution for shares issued before the initial offering, including shares converted from convertible bonds issued before the offering. They also agreed not to exercise voting rights or appraisal rights on the merger approval for all shares they hold, including shares acquired after the company's formation.",
+  "ko": "주주간계약서에 따라 발기주주는 최초 주권 모집 이전에 발행된 주식과 그 전환주식에 대해 해산 시 예치자금 등으로부터 잔여재산 분배를 받을 권리를 포기하기로 했다. 또한 설립 후 추가로 취득한 주식을 포함한 발기주주의 보유 주식 전체에 대해 합병 승인 안건의 의결권과 주식매수청구권을 행사하지 않기로 했다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260312000447",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

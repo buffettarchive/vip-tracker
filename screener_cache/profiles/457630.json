@@ -1,0 +1,49 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC with no operations, formed only to merge with an unlisted target company",
+  "ko": "코스닥 상장 기업인수목적회사로 비상장 합병 대상 발굴과 합병만을 목적으로 한다"
+ },
+ "overview": {
+  "en": [
+   "Daishin Balance No.16 Special Purpose Acquisition Company is a special purpose acquisition company (SPAC) listed on the KOSDAQ market. Under the Capital Markets and Financial Investment Business Act, its only business purpose is to merge with another company, and it runs no other business. After a merger, the surviving company is an unlisted company, and the target company is dissolved. The company states it has no plan to delist after the merger.",
+   "The company has no products, revenue or customers, so it does not earn income from operations. Its offering proceeds are held in trust at Kookmin Bank. The source says KRW 2.2bn invested by pre-offering shareholders may partly fund merger costs, and that these costs will not affect the deposited funds. If a merger is not completed within the deadline, the source states that the deposited funds and any interest will be returned to shareholders in proportion to their holdings.",
+   "As of the report date, the company states it is not negotiating with any merger target. It plans to focus on 14 industry groups set in its articles, including renewable energy, biopharma and medical devices, secondary batteries, and IT and semiconductors, but it does not limit targets to any sector. Under its articles, the target's merger value or total assets must be at least 80% of the deposited amount. Merger costs include advisory, legal and accounting fees, and the company states that advisory services may be provided by Daishin Securities."
+  ],
+  "ko": [
+   "대신밸런스제16호기업인수목적 주식회사는 코스닥시장에 상장된 기업인수목적회사이다. 자본시장법에 따라 다른 회사와의 합병을 유일한 사업목적으로 하며, 그 외 별도의 사업은 영위하지 않는다. 합병 후 존속하는 회사는 주권비상장법인이며, 합병대상법인은 해산하게 된다. 회사는 합병 이후 상장폐지 계획이 없다고 밝혔다.",
+   "회사에는 제품, 매출, 고객이 없어 영업활동을 통한 수익이 발생하지 않는다. 공모금액은 국민은행에 신탁되어 있다. 공모전 주주 투자금액 22억원 중 일부를 합병 관련 비용으로 사용할 예정이며, 이 경우 예치자금에는 영향이 없다고 밝혔다. 기한 내 합병을 완료하지 못하면 예치자금과 이자 또는 배당금을 주식 보유비율에 따라 주주에게 반환한다고 밝혔다.",
+   "보고서 제출일 현재 합병 대상회사와 협의 중인 사항은 없다고 밝혔다. 정관에 정한 신재생에너지, 바이오제약 및 의료기기, 2차전지, IT 및 반도체 등 14개 중점 산업군을 중심으로 검토하되, 업종을 특정 산업으로 한정하지는 않는다. 정관상 합병가액 또는 자산총액은 예치금액의 100분의 80 이상이어야 한다. 합병 비용에는 M&A 자문, 법률 자문, 회계 자문 비용이 포함되며, 자문 기관은 추후 선정할 예정이고 금융자문계약 상대방으로 대신증권 주식회사가 언급되어 있다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "If the merger registration with a target company is not completed within 36 months of the first share payment date, the company must dissolve and return deposited funds to shareholders.",
+   "ko": "최초 주권 모집에 따른 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사를 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "If no preliminary listing review is filed at least 6 months before the term expires, or no merger resolution filing is made in the case of a merger with a listed company, the company is designated as managed issue. If the reason is not resolved within 1 month of designation, the listing is abolished.",
+   "ko": "존속기한 만료 6개월 이전까지 합병을 위한 상장예비심사를 청구하지 않거나, 상장법인과의 합병에서 합병결의에 따른 신고가 없는 경우 관리종목으로 지정되며, 지정 후 1개월 이내 사유가 해소되지 않으면 상장이 폐지된다."
+  },
+  {
+   "en": "The source states that no merger target is currently under negotiation, and that a merger requires approval by a special resolution of shareholders, with at least two-thirds of votes cast and at least one-third of total issued shares.",
+   "ko": "현재 합병 대상회사와 협의 중인 사항은 없다고 밝혔다. 합병에는 출석주주 의결권의 3분의 2 이상과 발행주식총수의 3분의 1 이상의 찬성을 요하는 주주총회 특별결의가 필요하다."
+  }
+ ],
+ "governance": {
+  "en": "The source states that founding shareholders and pre-offering shareholders agreed not to exercise voting rights on the merger resolution, or to vote in the same proportion as other shareholders through the Korea Securities Depository, and that they cannot exercise appraisal rights for shares acquired before the offering. If the merger deadline is missed, deposited funds and any interest are returned to shareholders in proportion to their holdings, and remaining assets are distributed with priority to public offering shares up to their issue price.",
+  "ko": "발기주주와 공모전 주주는 합병승인 안건에 대해 의결권을 행사하지 않거나 다른 주주의 의결내용에 영향을 미치지 않도록 찬성과 반대 비율에 따라 의결권을 행사하기로 주주간 계약을 체결했다고 밝혔다. 이 주주들은 주식매수청구권도 행사할 수 없다. 합병기한을 넘기면 예치자금과 이자 또는 배당금을 보유비율에 따라 주주에게 반환하며, 잔여재산은 공모주식 발행가액까지 공모주식에 우선 분배한다고 밝혔다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260317000623",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

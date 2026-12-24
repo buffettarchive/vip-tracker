@@ -1,0 +1,122 @@
+{
+ "tagline": {
+  "en": "Smart meter communication modems and data concentrators for utility AMI projects",
+  "ko": "전력 검침용 통신모뎀과 데이터집중장치를 공급하는 AMI 통신 장비 업체이다."
+ },
+ "overview": {
+  "en": [
+   "TIDE supplies communication equipment for electricity smart metering (AMI). Its main products are PLC and DCU units, which collect meter data over power lines, and LTE modems, which send meter data over mobile networks. Its main customer is KEPCO (Korea Electric Power Corporation), and its HPGP-PLC technology has been used in KEPCO AMI projects, including underground power line sections.",
+   "Revenue comes from selling its own products (PLC and DCU, LTE modems), traded goods, and other items such as smart streetlights, EV chargers and parts. FY2025 revenue was KRW 6,163,398 thousand, of which exports were KRW 1,538,896 thousand, with DCU and PLC products shipped mainly to China. The company recorded operating losses of KRW -1.733bn in 2022, KRW -2.970bn in 2023 and KRW -3.515bn in 2024.",
+   "The source states that the company is the only supplier of HPGP-PLC modems in the PLC segment. It also reports that HPGP-PLC had been installed in 1.581 million households (12.6%) of the 12.5 million households in the AMI rollout. Overseas and EV charging businesses are at an earlier stage, with projects in Indonesia and Malaysia described as pilot, tender or joint venture activities."
+  ],
+  "ko": [
+   "타이드는 전력 스마트미터링(AMI)용 통신 장비를 공급한다. 주력 제품은 전력선으로 검침 데이터를 수집하는 PLC와 DCU, 이동통신망으로 검침 데이터를 전송하는 LTE 모뎀이다. 주요 고객은 한국전력공사이며, 회사의 HPGP-PLC 기술은 지중구간을 포함한 한국전력공사 AMI 사업에 사용되었다.",
+   "매출은 자체 제품인 PLC와 DCU, LTE 모뎀의 판매, 상품 판매, 스마트 가로등, 전기차 충전기, 부품 등 기타 항목에서 발생한다. 2025년 매출은 6,163,398천원이었으며, 이 중 수출은 1,538,896천원이었다. 수출은 주로 중국으로 간 DCU와 PLC 제품이다. 영업이익은 2022년 -1.733bn원, 2023년 -2.970bn원, 2024년 -3.515bn원으로 적자였다.",
+   "원문에 따르면 회사는 PLC 분야에서 HPGP-PLC 모뎀의 유일한 공급업체이다. 원문은 한국전력공사 AMI 보급 1,250만가구 중 지중구간 158.1만가구(12.6%)에 HPGP-PLC가 설치되었다고 밝혔다. 해외 사업과 전기차 충전 사업은 인도네시아와 말레이시아를 중심으로 실증, 입찰, 합작법인 단계에 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue, share of total revenue by product group (three groups listed in the source)",
+   "ko": "2025년 매출, 전체 매출 대비 제품군 비율 (원문 기재 3개 제품군)"
+  },
+  "items": [
+   {
+    "en": "PLC and DCU",
+    "ko": "PLC 및 DCU",
+    "pct": 62.41
+   },
+   {
+    "en": "LTE modems",
+    "ko": "LTE 모뎀",
+    "pct": 23.62
+   },
+   {
+    "en": "Other (smart streetlights, EV chargers, parts)",
+    "ko": "기타 (스마트 가로등, 전기차 충전기, 부품)",
+    "pct": 2.03
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "PLC and DCU units (E-type, G-type, AE-type and S-type PLC, pole-mounted and ground-mounted DCU) that collect meter data over power lines and forward it to the AMI server, using wired PLC communication with remote firmware upgrade and automatic registration",
+   "ko": "전력선으로 계량 데이터를 수집해 AMI 서버로 전달하는 PLC와 DCU 제품군이다. 원격 펌웨어 업그레이드와 자동 등록 기능을 지원한다."
+  },
+  {
+   "en": "LTE modems (general high-voltage modem, G-type and AE-type high-voltage LTE) that send power data to the server over LTE wireless networks, with ARIA-128 encryption",
+   "ko": "LTE 무선망으로 전력 데이터를 서버에 전송하는 LTE 모뎀이다. ARIA-128 기반 암호화 기술이 탑재되었다."
+  },
+  {
+   "en": "Other products, including smart streetlight projects, EV chargers and parts sales",
+   "ko": "스마트 가로등 사업, 전기차 충전기, 기타 부품 판매를 포함하는 기타 제품군이다."
+  },
+  {
+   "en": "SMGW-C type LTE modem, developed for KEPCO AMIGO security meters, with a bid planned for 2H26 according to the source",
+   "ko": "한국전력공사 보안계기(AMIGO)용 SMGW-C형 LTE 모뎀이다. 원문은 2026년 하반기 입찰을 준비 중이라고 밝혔다."
+  }
+ ],
+ "customers": {
+  "en": "KEPCO is the main customer. The source says the company previously depended on KEPCO sales and is now diversifying to a district heating corporation (지역난방공사) and the Ministry of Trade, Industry and Energy (산업자원부). Wireless modems are supplied to mobile carriers, and the source names SKT, LG U+ and KT as network operators. In FY2025, exports were KRW 1,538,896 thousand, with DCU and PLC exports of KRW 1,017,549 thousand to China. The company also supplies modems to the Korea Power Exchange (전력거래소) and conducts overseas AMI projects in Indonesia and Malaysia.",
+  "ko": "주요 고객은 한국전력공사이다. 원문에 따르면 회사는 과거 한국전력공사 매출에 의존했으며, 현재 지역난방공사와 산업통상자원부 등으로 매출처를 다변화하고 있다. 무선 모뎀은 이동통신사에 공급되며 원문은 SKT, LG U+, KT를 망사업자로 명시했다. 2025년 수출액은 1,538,896천원이었으며, DCU와 PLC 수출은 중국향 1,017,549천원이었다. 전력거래소용 모뎀도 공급한다."
+ },
+ "competition": {
+  "en": "The source says the company is the only HPGP-PLC supplier in the PLC segment. In wired KS-PLC modems there are 2 competitors, A and B. In wireless modems and servers, competitors include A and B, plus C and D, which manage KEPCO servers. In the Korea Power Exchange modem market, the source says one meter maker (A company) holds about 80% share. The source's comparison table shows C company (listed on KOSDAQ) with 2024 revenue of KRW 81.796bn and operating loss of KRW -8.432bn, versus TIDE 2024 revenue of KRW 6.069bn and operating loss of KRW -3.515bn.",
+  "ko": "원문에 따르면 회사는 PLC 분야에서 HPGP-PLC 공급업체가 유일하다. 유선 KS-PLC 공급업체는 A사와 B사 2개사이다. 무선 모뎀과 서버 분야에서는 A사와 B사, 그리고 한국전력공사 서버를 관리하는 C사와 D사가 경쟁 대상이다. 전력거래소 모뎀 시장에서는 원문상 특정 전력량계 회사(A사)가 약 80% 점유율을 차지하고 있다. 원문 비교표에 따르면 C사의 2024년 매출액은 81,796백만원, 영업손실은 -8,432백만원이었으며, 타이드의 2024년 매출액은 6,069백만원, 영업손실은 -3,515백만원이었다."
+ },
+ "milestones": [
+  {
+   "year": "2015",
+   "en": "HPGP-PLC completed KEPCO field verification in 11,000 underground households and recorded a 94% meter reading rate, the highest among the foreign PLC options reviewed.",
+   "ko": "지중구간 11,000가구 대상 한국전력공사 신기술 검증을 완료하고 94% 검침률을 기록했다. 검토된 외산 PLC 중 가장 높은 수치였다."
+  },
+  {
+   "year": "2016",
+   "en": "The company entered KEPCO low-voltage AMI rollout as the underground-section PLC solution supplier.",
+   "ko": "지중구간 PLC 솔루션 공급자로 선정되어 한국전력공사 저압 AMI 보급사업에 진입했다."
+  },
+  {
+   "year": "2021",
+   "en": "The company supplied high-voltage LTE modems to LG U+.",
+   "ko": "LG U+에 고압 LTE 모뎀을 납품했다."
+  },
+  {
+   "year": "2023",
+   "en": "The company commercialized slow-charging EV chargers (7kW and 22kW) using HPGP-based V2G and PnC technology.",
+   "ko": "HPGP 기반 V2G와 PnC 기술을 적용한 전기차 완속 충전기(7kW, 22kW)를 상용화했다."
+  },
+  {
+   "year": "2024",
+   "en": "The company was selected as the partner of carrier B, took part in the SMGW-C LTE modem tender and passed KEPCO BMT testing.",
+   "ko": "B통신사의 파트너사로 선정되어 SMGW-C형 LTE 모뎀 입찰에 참여했으며 한전 BMT를 통과했다."
+  },
+  {
+   "year": "2025",
+   "en": "The company received use approval from the Korea Power Exchange for its power trading modem in the first half of 2025.",
+   "ko": "2025년 상반기에 전력거래소로부터 전력거래용 모뎀 사용승인을 받았다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "KEPCO AMI rollouts have been delayed or suspended several times, including a two-year pause after 2010 and a 2019 suspension for data encryption upgrades. The source says these pauses also suspended the company's supply.",
+   "ko": "한국전력공사 AMI 사업은 2010년 이후 2년간 중단, 2019년 데이터 암호화 보완을 이유로 한 중단 등 여러 차례 지연되거나 중단되었다. 원문은 이때 회사의 보급도 함께 잠정 중단되었다고 밝혔다."
+  },
+  {
+   "en": "The company recorded operating losses in 2022, 2023 and 2024, at KRW -1.733bn, KRW -2.970bn and KRW -3.515bn respectively, according to the source's comparison table.",
+   "ko": "원문 비교표에 따르면 회사는 2022년 -1.733bn원, 2023년 -2.970bn원, 2024년 -3.515bn원의 영업손실을 기록했다."
+  },
+  {
+   "en": "The company did not meet a local subsidiary requirement for Indonesia's first AMI tender in 2022, and the source says it is entering later phases only after the planned second tender.",
+   "ko": "2022년 인도네시아 1차 AMI 입찰은 현지법인 설립 요건을 충족하지 못해 참여하지 않았다. 원문은 향후 2차 사업부터 참여할 예정이라고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260407000793",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

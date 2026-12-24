@@ -1,0 +1,60 @@
+{
+ "tagline": {
+  "en": "REIT paying dividends funded by its subsidiary's stakes in three US real estate funds",
+  "ko": "종속회사가 미국 부동산 펀드 3곳에 투자해 얻는 배당수익을 재원으로 배당하는 리츠이다"
+ },
+ "overview": {
+  "en": [
+   "Shinhan Global Active REIT is a real estate investment company (REIT) established on 17 March 2022 under the Real Estate Investment Company Act and listed on the Korea Exchange securities market on 1 July 2024. The company states that it is formed for acquiring, managing, improving, disposing of, leasing and developing real estate. It has no products, raw materials or production facilities to report.",
+   "Its only revenue is dividend income from its subsidiary, Shinhan Global No. 1 Entrusted Management Real Estate Investment Company. The subsidiary holds stakes in U.S. Government Building Open-end Feeder, LP, PRISA LP and CBRE U.S. Core Partners, LP, and the company uses the dividend income from these holdings to pay dividends to its shareholders. Its fiscal periods run from 1 March to 31 August and from 1 September to the end of February, so it pays dividends twice a year.",
+   "As of 31 August 2026, the source counts 476 REIT companies in Korea, of which 23 are listed, with the listed REITs holding total assets of KRW 20.11tn. The source expects that retail investors' opportunities to invest in REITs will keep expanding as additional listed REITs are scheduled."
+  ],
+  "ko": [
+   "신한글로벌액티브리츠는 2022년 3월 17일 부동산투자회사법에 근거하여 설립되었고, 2024년 7월 1일 한국거래소 유가증권시장에 상장했다. 회사는 부동산의 취득, 관리, 개량, 처분, 임대차 및 개발을 목적으로 하는 법인이며, 판매하는 제품과 원재료, 생산설비는 해당사항이 없다고 밝혔다.",
+   "회사의 매출은 종속회사인 신한글로벌제1호위탁관리부동산투자회사로부터 받는 배당금수익이 전부이며, 그 외 매출은 없다. 종속회사는 U.S. Government Building Open-end Feeder, LP, PRISA LP, CBRE U.S. Core Partners, LP 지분에 투자하고, 회사는 이 배당수익을 재원으로 주주에게 배당금을 지급한다. 사업연도는 3월 1일부터 8월 31일까지, 9월 1일부터 다음 해 2월 28일까지로 나뉘어 연 2회 배당을 실시한다.",
+   "2026년 8월 31일 기준 국내 리츠는 476개사이며, 이 중 상장리츠는 23개이고 상장리츠의 총 자산규모는 20.11조원으로 제시되었다. 원문은 추가 공모상장리츠가 예정되어 있어 일반 국민의 리츠투자 기회가 지속적으로 확대될 것으로 기대하고 있다고 밝혔다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "Established on 17 March 2022 under the Real Estate Investment Company Act.",
+   "ko": "2022년 3월 17일 부동산투자회사법에 근거하여 설립되었다."
+  },
+  {
+   "year": "2024",
+   "en": "Listed on the Korea Exchange securities market on 1 July 2024.",
+   "ko": "2024년 7월 1일 한국거래소 유가증권시장에 상장했다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Foreign exchange risk: the company is exposed to USD exchange rate movements through fund holdings and derivatives. The source shows an effect on pre-tax profit or loss of KRW 5,498,995 thousand for a 10% rise in the current period, compared with KRW (59,261) thousand in the prior period.",
+   "ko": "외환위험이다. 회사는 펀드 보유분과 파생상품을 통해 USD 환율 변동에 노출되어 있다. 원문은 10% 상승시 법인세차감전손익에 미치는 영향이 당기 5,498,995천원, 전기 (59,261)천원이라고 제시했다."
+  },
+  {
+   "en": "Price risk: the real estate fund holdings are classified as financial assets at fair value through profit or loss, so changes in their fair value are reflected directly in profit or loss.",
+   "ko": "가격위험이다. 회사가 보유한 부동산 펀드는 당기손익-공정가치측정금융자산으로 분류되어, 공정가치 변동이 당기손익에 직접 반영된다."
+  },
+  {
+   "en": "Borrowings and capital ratio: borrowings stood at KRW 18,231,020 thousand at the current period end, up from KRW 13,786,020 thousand at the prior period end. The capital procurement ratio, calculated as net borrowings over total capital, was 0.00% at the current period end and 12.37% at the prior period end.",
+   "ko": "차입금과 자본조달비율이다. 당기말 차입금은 18,231,020천원으로 전기말 13,786,020천원에서 증가했다. 순차입금을 총자본으로 나눈 자본조달비율은 당기말 0.00%, 전기말 12.37%로 제시되었다."
+  }
+ ],
+ "governance": {
+  "en": "The source states that dividends are paid twice a year, funded by dividend income from the subsidiary's fund investments. In its capital management, the company cites adjusting dividends and returning capital to shareholders as tools. The source does not discuss the largest shareholder or ownership structure.",
+  "ko": "원문은 종속회사의 펀드 투자에서 발생하는 배당수익을 재원으로 연 2회 배당한다고 밝혔다. 자본 관리 수단으로 주주에게 지급하는 배당의 조정과 자본금 반환을 제시했다. 최대주주와 지분 구조에 관한 내용은 원문에 없다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20261118000327",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

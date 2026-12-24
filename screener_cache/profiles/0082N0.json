@@ -1,0 +1,146 @@
+{
+ "tagline": {
+  "en": "Develops cancer and eye drug candidates using human genome data, mainly licensed to pharma",
+  "ko": "인간 유전체 데이터로 항암제 및 안과 질환 치료 후보물질을 개발해 주로 제약사에 기술이전하는 기업이다"
+ },
+ "overview": {
+  "en": [
+   "Kanaph Therapeutics develops drugs for cancer and eye diseases based on human genome data. Its targets are identified through GWAS and PheWAS analysis of a genetic and health information database that covers more than 500,000 people, and its candidates span bispecific antibodies, antibody-drug conjugates (ADCs) and synthetic small molecules. As of the filing, the company held 7 projects: 2 bispecific antibody drugs, 1 ADC drug, 1 ADC platform and 3 synthetic drugs.",
+   "The company's business model is early technology transfer, meaning it licenses candidates at the non-clinical or early clinical stage to domestic and overseas pharmaceutical companies and reinvests the proceeds in R&D. In FY2025, revenue was KRW 5.561bn, of which 94% came from technology transfer (upfront payments and milestones) and 6% from research services received for joint and contract research. Cumulative contract payments were KRW 15.9bn and total contract value was KRW 774.8bn. The company stated that it has no commercial-stage drug, so its revenue depends on deal payments rather than product sales.",
+   "The company does not state a market share or rank. It points to a licensing precedent in which Oscotec developed lazertinib, which Yuhan licensed at the non-clinical stage in 2015 and Janssen licensed in 2018 after Yuhan ran phase 1/2 trials, and says its own model follows a similar path. It distinguishes itself from peers that rely on GWAS data alone by also applying PheWAS data."
+  ],
+  "ko": [
+   "카나프테라퓨틱스는 인간 유전체 데이터를 바탕으로 항암제와 안과 질환 치료제를 개발한다. 표적은 5만 명 이상의 유전 및 건강 정보를 담은 데이터베이스에 GWAS와 PheWAS 분석을 적용해 발굴하는 방식이다. 후보물질은 이중항체, 항체-약물 접합체(ADC), 합성신약으로 구성되며, 공시 시점에 총 7건의 과제를 보유했다. 구성은 이중항체 신약 2건, ADC 신약 1건, ADC 플랫폼 1건, 합성신약 3건이다.",
+   "회사의 사업모델은 조기 기술이전이다. 비임상 또는 임상 초기 단계의 후보물질을 국내외 제약사에 이전하고, 확보한 수익을 연구개발에 재투자하는 구조이다. 2025년 매출은 55억 6,100만원이며, 이 중 94%가 기술이전 계약금과 마일스톤이고 6%가 공동 및 위탁연구 용역에서 발생했다. 누적계약금은 159억원, 총 계약금액은 7,748억원이다. 회사는 상업화 단계의 의약품을 보유하고 있지 않다고 밝혀 매출이 제품 판매가 아닌 계약 수령금에 의존하는 구조임을 알렸다.",
+   "회사는 시장점유율이나 순위를 밝히지 않았다. 대신 오스코텍이 개발한 렉라자의 사례를 제시했다. 이 물질은 2015년 비임상 단계에서 유한양행에 이전됐고, 유한양행이 임상 1/2상을 진행한 뒤 2018년 Janssen에 이전됐다. 회사는 자사 사업모델이 이와 유사하다고 설명했다. 또한 GWAS 데이터만 활용하는 경쟁사와 달리 PheWAS 데이터도 적용한다고 차별점을 밝혔다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Technology transfer (upfront payments and milestones)",
+    "ko": "기술이전(선급금 및 마일스톤)",
+    "pct": 94
+   },
+   {
+    "en": "Research services (joint and contract research funding)",
+    "ko": "연구용역(공동 및 위탁연구비)",
+    "pct": 6
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "KNP-101, anti-FAP and IL-12mut bispecific antibody for cancer immunotherapy, built on the company's TMEkine bispecific platform and partnered with Dong-A ST",
+   "ko": "KNP-101, 면역항암제용 anti-FAP 및 IL-12mut 이중항체이며, 자사 TMEkine 이중항체 기술을 활용하고 동아ST와 기술이전 및 공동연구 계약을 맺었다"
+  },
+  {
+   "en": "KNP-301, C3b and VEGF bispecific antibody for age-related macular degeneration, intended to lengthen dosing intervals",
+   "ko": "KNP-301, 노인성 황반변성 치료용 C3b 및 VEGF 이중항체이며, 투여 횟수를 줄이는 것을 목표로 한다"
+  },
+  {
+   "en": "KNP-502, dual EP2 and EP4 inhibitor for tumors, aimed at combination use with chemotherapy, immunotherapy or radiation",
+   "ko": "KNP-502, 종양용 EP2 및 EP4 이중 저해제이며, 화학요법, 면역관문억제제 또는 방사선 치료와의 병용을 목표로 한다"
+  },
+  {
+   "en": "KNP-503, SHP2 inhibitor for advanced KRAS G12C non-small cell lung cancer, including brain metastases",
+   "ko": "KNP-503, KRAS G12C 변이 진행성 비소세포폐암용 SHP2 저해제이며, 뇌 전이 환자 치료를 목표로 한다"
+  },
+  {
+   "en": "KNP-504, SOS1 inhibitor described as a pan-RAS inhibitor, intended for combination with KRAS G12C, RTK and MAPK inhibitors",
+   "ko": "KNP-504, SOS1 저해제로 범 RAS 저해제로 설명되며, KRAS G12C, RTK, MAPK 저해제와의 병용을 목표로 한다"
+  },
+  {
+   "en": "KNP-701, anti-cMET and anti-EGFR bispecific ADC for EGFR or cMET positive non-small cell lung cancer, with CMC development in progress",
+   "ko": "KNP-701, EGFR 또는 cMET 양성 비소세포폐암용 anti-cMET 및 anti-EGFR 이중항체 ADC이며, CMC 개발이 진행 중이다"
+  },
+  {
+   "en": "Human genome-based target discovery platform and a new ADC linker and payload platform, the latter co-developed with Lotte Biologics",
+   "ko": "인간 유전체 기반 타겟 발굴 플랫폼과 신규 ADC 링커 및 페이로드 플랫폼이며, 후자는 롯데바이오로직스와 공동개발 중이다"
+  }
+ ],
+ "customers": {
+  "en": "Customers are domestic pharmaceutical companies and biotech firms: Dong-A ST, Oscotec, Yuhan, Green Cross and Lotte Biologics. The company's plan is a first technology transfer to large domestic pharma or biotech, followed by a second transfer to global pharma after domestic development results are secured.",
+  "ko": "고객은 동아에스티, 오스코텍, 유한양행, 녹십자, 롯데바이오로직스 등 국내 제약사 및 바이오텍이다. 회사는 국내 대형 제약사 또는 바이오텍에 1차 기술이전을 한 뒤, 개발 성과를 바탕으로 글로벌 제약사에 2차 기술이전을 하는 단계적 전략을 세웠다."
+ },
+ "competition": {
+  "en": "The filing does not state a market share or rank. It names the following competitors: Dragonfly (DF6002, a cytokine Fc-fusion), PDS Biotechnology (IL-12 fused to a DNA/histone-targeting antibody), BMS (MRTX0902 and Krazati), Bayer (BAY3498264), Amgen (Lumakras), and Hanmi Pharmaceutical, which is pursuing SOS1 inhibitors. The company says most peers use GWAS data only, while its use of PheWAS data is less common.",
+  "ko": "공시에는 시장점유율이나 순위가 나오지 않는다. 경쟁사로는 IL-12 사이토카인 Fc 융합 단백질 DF6002를 개발하는 Dragonfly, DNA/히스톤 표적 항체와 IL-12를 융합한 PDS Biotechnology, MRTX0902 및 Krazati를 보유한 BMS, BAY3498264를 보유한 Bayer, Lumakras를 보유한 Amgen, SOS1 저해제를 개발 중인 한미약품이 언급되었다. 회사는 대다수 경쟁사가 GWAS 데이터만 활용하는 반면 PheWAS 데이터 활용은 제한적이라고 설명했다."
+ },
+ "milestones": [
+  {
+   "year": "2022",
+   "en": "March 2022: technology transfer of the EP2 and EP4 dual inhibitor (KNP-502) to Oscotec",
+   "ko": "2022년 3월 오스코텍과 EP2 및 EP4 이중 저해제(KNP-502) 기술이전 계약을 체결했다"
+  },
+  {
+   "year": "2022",
+   "en": "December 2022: technology transfer and joint development of the anti-FAP and IL-12mut bispecific antibody (KNP-101) with Dong-A ST",
+   "ko": "2022년 12월 동아ST와 anti-FAP 및 IL-12mut 이중항체(KNP-101) 기술이전 및 공동개발 계약을 체결했다"
+  },
+  {
+   "year": "2023",
+   "en": "July 2023: joint development and contract research with Lotte Biologics on ADC linker and payload technology",
+   "ko": "2023년 7월 롯데바이오로직스와 ADC 링커 및 페이로드 관련 공동개발 및 위탁연구 계약을 체결했다"
+  },
+  {
+   "year": "2024",
+   "en": "March 2024: technology transfer agreement with Yuhan. The filing labels the candidate KNP-502 in this passage but describes the SOS1 inhibitor KNP-504 elsewhere, so the candidate identity is inconsistent within the source",
+   "ko": "2024년 3월 유한양행과 기술이전 계약을 체결했다. 공시는 이 대목에서 후보물질을 KNP-502로 표기했으나, 다른 대목에서는 SOS1 저해제 KNP-504로 설명해 후보물질 명칭이 공시 내에서 일관되지 않다"
+  },
+  {
+   "year": "2025",
+   "en": "May 2025: joint development and contract research with Lotte Biologics on ADC linker and payload technology",
+   "ko": "2025년 5월 롯데바이오로직스와 ADC 신규 링커 및 페이로드 관련 공동개발 및 위탁연구 계약을 체결했다"
+  },
+  {
+   "year": "2025",
+   "en": "December 2025: technology transfer and joint development of the anti-cMET and anti-EGFR bispecific ADC (KNP-701) with Green Cross",
+   "ko": "2025년 12월 녹십자와 anti-cMET 및 anti-EGFR 이중항체 ADC(KNP-701) 기술이전 및 공동개발 계약을 체결했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The source says the company applies PheWAS data, not only GWAS data, so it can predict potential side effects alongside efficacy.",
+   "ko": "공시에 따르면 회사는 GWAS뿐 아니라 PheWAS 데이터도 적용해 효능과 잠재적 부작용을 함께 예측한다고 밝혔다."
+  },
+  {
+   "en": "The source expects KNP-101 to offer a new treatment strategy for patients who are resistant to existing immuno-oncology drugs.",
+   "ko": "공시는 KNP-101이 기존 면역항암제에 내성을 보이는 환자에게 새로운 치료 전략을 제시할 가능성이 높다고 예상했다."
+  },
+  {
+   "en": "The source expects KNP-701 to become a blockbuster in the EGFR or cMET positive non-small cell lung cancer market, and says CMC development is in progress.",
+   "ko": "공시는 KNP-701이 EGFR 또는 cMET 양성 비소세포폐암 시장에서 블록버스터가 될 수 있을 것으로 예상했으며, CMC 개발이 진행 중이라고 밝혔다."
+  },
+  {
+   "en": "The source expects KNP-504 to be developed as a best-in-class partner for combination therapy, based on its pharmacokinetic profile and low drug interaction risk.",
+   "ko": "공시는 KNP-504가 우수한 약동학 특성과 낮은 약물 상호작용 위험을 바탕으로 병용요법 파트너로서 Best-in-class 물질로 개발될 것으로 예상했다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "The source describes drug development as high risk, high return. It cites a cumulative 8.7% probability of success from the non-clinical stage to approval.",
+   "ko": "공시는 신약 개발을 고위험 고수익 사업으로 설명했다. 비임상 단계에서 허가까지 성공할 누적 확률은 8.7%에 불과하다고 밝혔다."
+  },
+  {
+   "en": "The source states that heavy dependence on a single pipeline makes sustained growth difficult to secure.",
+   "ko": "공시는 단일 파이프라인에 대한 의존도가 높으면 회사의 지속적인 성장을 담보하기 어렵다고 밝혔다."
+  },
+  {
+   "en": "The source states the company holds no commercial-stage drug, so its revenue depends on upfront payments and milestones from licensing partners.",
+   "ko": "공시에 따르면 회사는 상업화 단계의 의약품이 없어 매출이 기술이전 파트너로부터 받는 계약금과 마일스톤에 의존한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000725",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

@@ -1,0 +1,54 @@
+{
+ "tagline": {
+  "en": "Venture capital manager investing in small and mid-sized firms through registered funds",
+  "ko": "중소, 벤처기업에 벤처투자조합을 통해 투자하는 벤처캐피탈이다"
+ },
+ "overview": {
+  "en": [
+   "COMPANY K PARTNERS is a venture capital firm registered with the Ministry of SMEs and Startups as a venture investment company. Its main business is investing in venture and small and mid-sized companies through venture investment funds (partnerships) that it forms and manages.",
+   "The firm raises capital from limited partners (LPs), invests the pooled money in companies in the fund's set target fields, and supports them after investment through management help and introductions to strategic and financial partners. It earns returns when investee companies are sold through an IPO, an M&A deal or a secondary sale, and distributes proceeds to fund members under the fund rules. The source describes a performance fee paid to the managing partner, deducted before profits are distributed.",
+   "According to the Korea Venture Capital Association data cited in the report, among funds newly formed in Q4 2025, financial institutions were the largest LP group at 22.9%, followed by fund-of-funds (Korea Venture Investment Corporation style policy funds, cited as 모태펀드) at 17.9% and general corporations at 14.9%. These are market-wide figures, not the company's own share."
+  ],
+  "ko": [
+   "컴퍼니케이는 중소벤처기업부에 벤처투자회사로 등록된 벤처캐피탈이다. 주력 사업은 회사가 결성하고 운용하는 벤처투자조합 등을 통해 벤처기업과 중소기업에 투자하는 것이다.",
+   "회사는 유한책임조합원(LP)으로부터 자금을 모집하고, 조합 규약에 정한 주요 투자 분야의 기업에 투자한 뒤 경영 지원과 전략적 파트너(SI) 및 재무적 파트너(FI) 주선 등 사후관리를 제공한다. 투자 회수는 기업공개(IPO), M&A, Secondary Market 매각 등을 통해 이루어지며, 수익은 조합 규약에 따라 조합원에게 배분된다. 보고서는 업무집행조합원에게 지급하는 성과보수를 배분 전에 공제한다고 밝혔다.",
+   "보고서가 인용한 한국벤처캐피탈협회 자료에 따르면 2025년 4분기말 기준 신규 결성 투자조합에서 금융기관이 22.9%로 가장 높았고, 모태펀드 17.9%, 일반법인 14.9% 순이었다. 이는 시장 전체의 출자자 비중이며 컴퍼니케이 자체의 점유율이 아니다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Venture investment funds (partnerships) formed and managed by the firm, used to invest in venture and small and mid-sized companies",
+   "ko": "회사가 결성하고 운용하는 벤처투자조합으로, 벤처기업과 중소기업에 투자하는 데 쓰인다"
+  },
+  {
+   "en": "Post-investment management support for investee companies, including management help and introductions to strategic (SI) and financial (FI) partners",
+   "ko": "투자기업에 대한 사후관리 서비스로, 경영 지원과 전략적 파트너(SI) 및 재무적 파트너(FI) 주선을 포함한다"
+  }
+ ],
+ "customers": {
+  "en": "Fund investors (LPs) include policy institutions, financial institutions, pension funds, local governments, and individual and institutional investors. The investment targets are venture and small and mid-sized companies. The source does not name specific LPs or investee companies.",
+  "ko": "펀드 출자자(LP)에는 정책기관, 금융기관, 각종 연기금, 지방자치단체, 개인 및 기관투자자가 포함된다. 투자 대상은 벤처기업과 중소, 중견기업이다. 보고서는 개별 LP나 투자기업의 이름을 밝히지 않았다."
+ },
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source states that venture investing carries high risk and requires a comparatively long investment period.",
+   "ko": "보고서는 벤처투자가 높은 리스크를 수반하며 상대적으로 긴 투자 기간을 요한다고 밝혔다."
+  },
+  {
+   "en": "The source states that IPO is the most preferred exit route but takes much time and many procedures, and that its success rate is relatively low.",
+   "ko": "보고서는 기업공개(IPO)가 가장 선호되는 회수 방법이지만 많은 시간과 절차가 필요하고 상장 성공률이 상대적으로 높지 않다고 밝혔다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260320000973",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

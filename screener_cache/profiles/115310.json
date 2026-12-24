@@ -1,0 +1,108 @@
+{
+ "tagline": {
+  "en": "Mobile public certificate storage service sold via carriers, plus online game development",
+  "ko": "이동통신사를 통해 판매하는 모바일 공동인증서 보관 서비스와 온라인게임 개발 및 서비스"
+ },
+ "overview": {
+  "en": [
+   "InfoVine was founded in February 2000. It first built its base through a wireline content business hosted on KT's intelligent network, then grew through wired phone payment services. Its current main businesses are the mobile certificate storage service (Yubikey), which keeps a public certificate on a mobile phone for online identity verification, and online game development and service, including LOSTCITY : ZERO and 제4구역.",
+   "The certificate storage service is provided as a monthly subscription add-on through partnerships with three domestic carriers: SK Planet, KT and LG U+. The source lists the price as 900 won at all three carriers for each year from 2021 to 2025. Game revenue comes mainly from item sales under a partial paid model, and the source also reports overseas game revenue from service contracts (licensing).",
+   "Total revenue was KRW 28.717bn in FY2025, up from KRW 25.181bn in FY2024 and KRW 22.791bn in FY2023. Within this, the certificate storage service fell from KRW 15.663bn in FY2024 to KRW 12.728bn in FY2025, and game service revenue fell from KRW 2.941bn to KRW 0.775bn. The source describes the company as the market pioneer in the certificate storage service market, which it characterizes as a monopolistic market competition form."
+  ],
+  "ko": [
+   "인포바인은 2000년 2월에 설립되었다. 초기에는 KT 지능망 호스팅을 이용한 유선전화 컨텐츠 사업으로 기반을 구축했고, 이후 유선전화결제 서비스로 성장했다. 현재 주력 사업은 휴대폰에 공동인증서를 보관해 온라인 본인확인에 사용하도록 하는 휴대폰인증서 보관서비스(유비키)와 LOSTCITY : ZERO, 제4구역 등 온라인게임의 개발 및 서비스이다.",
+   "휴대폰인증서 보관서비스는 SK 플래닛, KT, LG U+ 등 국내 3개 이동통신사와 제휴하여 월정액 부가서비스 형태로 제공된다. 사업보고서는 2021년부터 2025년까지 3개 이동통신사 모두 가격을 900원으로 제시했다. 게임 매출은 부분 유료화에 따른 아이템 판매에서 발생하며, 해외에서는 게임 서비스 계약(라이선스) 매출도 발생했다고 기재되어 있다.",
+   "2025년 매출은 28,717백만원으로 2024년 25,181백만원, 2023년 22,791백만원에서 증가했다. 이 중 휴대폰인증서보관서비스 매출은 2024년 15,663백만원에서 2025년 12,728백만원으로 감소했고, 게임 서비스 매출은 2,941백만원에서 775백만원으로 감소했다. 사업보고서는 회사가 휴대폰인증서 보관서비스 시장의 개척자이며 해당 시장을 독점적 시장경쟁 형태로 설명하고 있다."
+  ]
+ },
+ "segments": {
+  "basis": {
+   "en": "FY2025 revenue",
+   "ko": "2025년 매출"
+  },
+  "items": [
+   {
+    "en": "Mobile certificate storage service",
+    "ko": "휴대폰인증서보관서비스",
+    "pct": 44.32
+   },
+   {
+    "en": "Other services (carrier add-on related, per sales channel section)",
+    "ko": "기타서비스 (판매경로 항목상 통신사 부가서비스 등 관련 매출)",
+    "pct": 51.98
+   },
+   {
+    "en": "Game services",
+    "ko": "게임 서비스",
+    "pct": 2.7
+   },
+   {
+    "en": "Other",
+    "ko": "기타",
+    "pct": 1.0
+   }
+  ]
+ },
+ "products": [
+  {
+   "en": "Mobile certificate storage service (Yubikey): stores a public certificate on a mobile phone for online identity verification, including internet banking. The source states that certificates cannot be leaked from PC internet banking and are encrypted against smartphone leaks.",
+   "ko": "휴대폰인증서 보관서비스(유비키): 휴대폰에 공동인증서를 보관하여 인터넷뱅킹 등 온라인 본인확인에 사용한다. 사업보고서는 이 서비스를 이용한 PC 인터넷뱅킹에서는 인증서 유출이 불가능하며, 스마트폰 인증서 유출에 대비해 암호화되어 있다고 기재했다."
+  },
+  {
+   "en": "Other services: revenue the source describes as carrier add-on service sales, with subscribers acquired through partners. The source does not detail the service content.",
+   "ko": "기타서비스: 사업보고서가 통신사 부가서비스 등의 매출로 기재한 항목이며, 제휴처를 통해 가입자를 유치한다. 서비스 내용은 자세히 기재되어 있지 않다."
+  },
+  {
+   "en": "Online games: LOSTCITY : ZERO, a near-future apocalypse MMORPG that the source says can host up to 10,000 or more users in one world. 제4구역, a online fighting game whose first publishing country was Thailand according to the source.",
+   "ko": "온라인게임: LOSTCITY : ZERO는 근미래 아포칼립스 세계관의 MMORPG이며, 사업보고서는 하나의 월드에서 최대 1만명 이상이 동시에 플레이할 수 있도록 설계되었다고 기재했다. 제4구역은 온라인 대전 격투 게임으로, 사업보고서에 따르면 첫 퍼블리싱 국가는 태국이다."
+  }
+ ],
+ "customers": {
+  "en": "Certificate storage service users are mobile phone subscribers who use public certificates with online services. The source lists the service partners as domestic commercial and regional banks, securities firms, card companies, insurers, online e-commerce, government and public agencies, and cyber education institutions. Carrier partners are SK Planet, KT and LG U+. Game revenue comes from domestic open marketplaces such as Google and from overseas licensing contracts.",
+  "ko": "휴대폰인증서 보관서비스의 이용자는 온라인 서비스에서 공동인증서를 사용하는 휴대폰 가입자이다. 사업보고서는 제휴처로 시중은행 및 지방은행, 증권사, 신용카드사, 보험사, 온라인 전자상거래, 정부 공공기관, 사이버교육기관을 기재했다. 이동통신사 제휴처는 SK 플래닛, KT, LG U+이다. 게임 매출은 Google 등 국내 오픈마켓 출시와 해외 게임 서비스 계약(라이선스)에서 발생한다."
+ },
+ "competition": {
+  "en": "The source describes the certificate storage service market as a monopolistic market competition form in which the company is the market pioneer. It cites entry barriers: compatibility with websites that require public certificates, the need for a rival to launch at all financial institutions at once, and the carrier add-on arrangement. Alternative storage media named in the source are hard disk, USB, security token and storage token, but the source gives no market share figures and names no competing certificate storage providers. In games, the source says the company's main genres are fighting and role-playing, and that entry barriers in online game development are gradually falling.",
+  "ko": "사업보고서는 휴대폰인증서 보관서비스 시장을 독점적 시장경쟁 형태로 설명하며, 회사가 시장 개척자로서 시장을 선도한다고 기재했다. 진입장벽으로는 공동인증서를 사용하는 웹사이트와의 호환성, 금융기관 전체에 동시에 서비스를 개시해야 하는 점, 이동통신사 부가서비스 구조가 제시되었다. 사업보고서가 언급한 대체 저장매체는 하드디스크, USB, 보안토큰, 저장토큰이며, 시장점유율 수치나 경쟁 사업자 이름은 기재되어 있지 않다. 게임 분야에서는 주요 시장이 대전액션 및 롤플레잉 장르이며, 온라인게임 개발의 진입장벽이 점차 낮아지고 있다고 기재되어 있다."
+ },
+ "milestones": [
+  {
+   "year": "2000",
+   "en": "Founded in February. Initial business was wireline content using KT intelligent network hosting, followed by wired phone payment services.",
+   "ko": "2000년 2월 설립되었다. 초기에는 KT 지능망 호스팅을 이용한 유선전화 컨텐츠 사업을 했고, 이후 유선전화결제 서비스로 성장했다."
+  },
+  {
+   "year": "2004",
+   "en": "Expected gradual profit decline in wired phone payment due to overheated competition, and began developing a mobile certificate storage service and multi-use digital content as new business areas.",
+   "ko": "유선전화결제 서비스 시장의 과열경쟁으로 수익성 악화가 예상되자, 신규 사업으로 휴대폰인증서 보관서비스와 디지털콘텐츠 개발에 착수했다."
+  },
+  {
+   "year": "2005",
+   "en": "In August, launched the Yubikey mobile certificate storage service, which the source says was the first of its kind developed and commercialized in Korea.",
+   "ko": "2005년 8월부터 유비키 휴대폰인증서 보관서비스를 상용화했으며, 사업보고서는 국내 최초 개발 상용화라고 기재했다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "Certificate storage demand is tied to the number of public certificate users. Certificates are reissued or renewed annually, and issuance rises around year-end and the start of the year.",
+   "ko": "휴대폰인증서 보관서비스 수요는 공동인증서 사용자 수와 밀접하게 연결되어 있다. 공동인증서는 1년 단위로 재발급 및 갱신되며, 연말연초에 갱신과 신규 발급이 증가한다."
+  },
+  {
+   "en": "Game demand is said to shrink first in economic downturns, and it follows a seasonal pattern with lower demand in August and March.",
+   "ko": "게임 수요는 불황기에 가장 먼저 축소되는 특성이 있다고 기재되어 있다. 또한 8월과 3월에 수요가 감소하는 계절적 변동을 보인다."
+  },
+  {
+   "en": "The source notes that certificate leak incidents on PCs and smartphones have raised concerns about the safety of public certificate storage.",
+   "ko": "사업보고서는 PC 및 스마트폰의 인증서 유출 사건으로 공동인증서 저장의 안전성 문제가 대두되고 있다고 기재했다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260319000903",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

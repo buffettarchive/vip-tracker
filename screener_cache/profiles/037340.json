@@ -1,0 +1,107 @@
+{
+ "tagline": {
+  "en": "Telecom gateway equipment supplier to KT, SKB and LGU+, with a distribution unit",
+  "ko": "KT, SKB, LGU+ 등 기간통신사업자에 통신 게이트웨이 장비를 공급하는 업체"
+ },
+ "overview": {
+  "en": [
+   "The company is a telecom equipment maker. Its main product line is carrier grade BcN gateways (AGW, TGW, MGW), which convert voice traffic between legacy circuit switches and IP networks. Its main customers are the national telecom operators KT, SKB and LGU+, and it also sells to government agencies and public bodies. The company develops, manufactures and sells these products itself and provides maintenance. Operators select suppliers through RFI, RFP and benchmarking tests, and the company typically delivers on a turnkey basis covering supply, installation and maintenance.",
+   "Revenue for the 30th term (제30기) was KRW 27.2bn, against KRW 28.2bn in the 29th term and KRW 30.4bn in the 28th term. By product line, optical communication equipment accounted for 32.21%, SVC for 29.94%, distribution segment goods for 29.76% and other sales for 8.09%. The distribution segment is run by subsidiary HC Distribution (주식회사 에이치씨유통), which is engaged in wholesale of agricultural and marine products. The game and entertainment subsidiaries were excluded from the report after they were deemed liquidated on 5 December 2025.",
+   "The source describes optical communication equipment as the core of domestic telecom infrastructure with high entry barriers because of upfront investment and technology intensity. It says the number of optical equipment suppliers has narrowed to a few after restructuring. The company states it holds exclusive domestic supply rights for a reform solution for legacy Alcatel-Lucent 5ESS exchanges. The source expects optical equipment sales to continue and expects demand for access gateways to keep rising as operators replace aging equipment."
+  ],
+  "ko": [
+   "당사는 통신장비 전문 업체로, 주력 제품인 AGW, TGW, MGW 등 캐리어급 BcN 게이트웨이를 통해 기존 회선교환 음성 신호를 IP망에서 처리할 수 있도록 변환하는 장비를 공급한다. 주요 고객은 KT, SKB, LGU+ 등 국내외 기간통신사업자이며, 관공서 등에도 공급한다. 제품 개발, 생산, 판매와 유지보수를 자체적으로 수행하며, 사업자의 RFI, RFP, BMT 절차를 거쳐 공급자로 선정된다. 일반적으로 제품 공급, 설치공사, 유지보수를 포함한 일괄 수주 방식으로 납품한다.",
+   "제30기 매출은 27.2억원대인 271억 7,473만원이며, 제29기 282억 1,711만원, 제28기 304억 3,051만원과 비교된다. 제품별로는 광통신장비가 32.21%, SVC가 29.94%, 유통사업부문 상품 등이 29.76%, 기타매출이 8.09%를 차지했다. 유통사업부문은 자회사 주식회사 에이치씨유통이 농축수산물 도매업 등을 영위한다. 게임사업부문과 엔터테인먼트사업부문 법인은 2025년 12월 05일부로 청산종결간주 법인이 되어 보고서에서 제외되었다.",
+   "보고서는 광통신장비 사업이 국내 기간통신사업의 근간을 이루며, 초기 투자비용과 기술 집약도가 높아 진입장벽이 높다고 설명한다. 구조조정 이후 광통신장비 공급업체가 몇 곳으로 줄었다고 언급한다. 당사는 알카텔루슨트 5ESS 노후 교환기 Reform 솔루션의 국내 공급권을 독점하고 있다고 밝혔다. 보고서는 광통신장비 매출이 지속될 것으로 예상하며, 노후 교환기 대개체 과정에서 액세스 게이트웨이 수요가 증가할 것으로 전망하고 있다."
+  ]
+ },
+ "segments": null,
+ "products": [
+  {
+   "en": "Trunk Gateway (TGW): converts TDM trunks from local exchanges into IP packets and works with softswitches, installed in carrier central offices. Capacity stated as 10K DS0, 320E1, 5 STM-1. Customers KT, SKB and LGU+.",
+   "ko": "Trunk Gateway (TGW): 로컬 교환기의 TDM 트렁크를 IP 패킷으로 변환하고 소프트스위치와 연동하며, 통신사 국사에 설치된다. 용량은 10K DS0, 320E1, 5 STM-1로 표기되어 있다. 고객은 KT, SKB, LGU+이다."
+  },
+  {
+   "en": "Media Gateway (MGW): packetizes voice from mobile networks for IP networks and supports wireless terminal codecs AMR, EVRC and QCELP. Main customer LGU+.",
+   "ko": "Media Gateway (MGW): 이동통신망 음성을 IP망 패킷으로 변환하며, 무선 단말용 코덱인 AMR, EVRC, QCELP를 지원한다. 주요 고객은 LGU+이다."
+  },
+  {
+   "en": "Medium capacity Access Gateway (AGW): converts analog telephone subscribers to VoIP for IP networks, for 256 or more subscribers. Used in central offices, apartment complexes and large building telecom rooms. Main customer KT.",
+   "ko": "중용량 Access Gateway (AGW): 전화 가입자를 VoIP로 변환하여 IP망과 연동하며, 256 이상 가입자를 수용한다. 국사, 아파트 단지, 대형빌딩 통신실에 설치된다. 주요 고객은 KT이다."
+  },
+  {
+   "en": "Small capacity Access Gateway (AGW): same VoIP conversion for 128 or fewer subscribers, used in small buildings, apartments and villas. Main customer KT.",
+   "ko": "소용량 Access Gateway (AGW): 동일한 VoIP 변환 기능을 128 이하 가입자 규모로 제공하며, 소형빌딩, 아파트, 빌라 등 통신실에 설치된다. 주요 고객은 KT이다."
+  },
+  {
+   "en": "Protocol Converter (PCT): converts between V5.2 and MEGACO and provides E1 based VoIP conversion, supporting 16E1 and 8E1. Main customer KT.",
+   "ko": "Protocol Converter (PCT): V5.2와 MEGACO 간 변환을 수행하고 E1 단위 VoIP 변환을 제공하며, 16E1과 8E1을 지원한다. 주요 고객은 KT이다."
+  },
+  {
+   "en": "TAM-LLS/AIU/LAG reform solution: migrates legacy Alcatel-Lucent 5ESS analog PSTN exchanges to IP without new investment. Developed in 2016 and rolled out to KT nationwide from 2018, according to the source.",
+   "ko": "TAM-LLS/AIU/LAG Reform 솔루션: 신규 투자 없이 알카텔루슨트 5ESS 구형 PSTN 교환기를 IP로 전환하는 장비이다. 원문에 따르면 2016년 자체 개발되었고, 2018년부터 KT 전국 국사에 본사업이 진행 중이다."
+  },
+  {
+   "en": "Server and storage: a new business that the company says it is developing in stages. The source gives no product details or revenue for this business.",
+   "ko": "서버, 스토리지: 당사가 단계적으로 추진 중이라고 밝힌 신규 사업이다. 원문에는 제품 세부 내용이나 매출 정보가 없다."
+  }
+ ],
+ "customers": {
+  "en": "Main customers are the telecom operators KT, SKB and LGU+, which buy under per year fixed unit price contracts (KT) or case by case contracts (SKB, LGU+). Volumes may change under these contracts. The company also sells to government agencies and public bodies and bids for installation and maintenance contracts from public institutions. The source says the predecessor LG Information and Communications wired division supplied the Railroad Administration and the Armed Forces Communications Command (국군통신사령부) in the past.",
+  "ko": "주요 고객은 KT, SKB, LGU+ 등 통신사업자이며, KT는 1년간 단가가 확정되는 연단가 계약이 많고 SKB, LGU+는 계약건별로 계약한다. 계약별 물량은 변동될 수 있다. 관공서 등에도 공급하며, 공공기관 발주 설치공사와 유지보수 입찰에도 참여한다. 원문에 따르면 모태인 LG정보통신 유선통신사업부는 과거 철도청과 국군통신사령부에도 공급했다."
+ },
+ "competition": {
+  "en": "The source gives no market share or rank. It says optical equipment suppliers have consolidated into a few companies after restructuring and that entry barriers are high because of upfront investment and technology intensity. The company states it has exclusive domestic supply rights for the 5ESS reform solution and says it has about 30 years of network design, construction and maintenance know how from its LG Group origins. Competitors are not named in the source.",
+  "ko": "원문은 시장점유율이나 순위를 제시하지 않는다. 구조조정 이후 광통신장비 공급업체가 몇 곳으로 줄었으며, 초기 투자비용과 기술 집약도로 진입장벽이 높다고 설명한다. 당사는 5ESS Reform 솔루션의 국내 공급권을 독점하고 있으며, LG그룹에서 분리되기 전부터 약 30년간 축적한 망 설계, 구축, 유지보수 노하우를 보유하고 있다고 밝혔다. 원문에는 경쟁사가 명시되어 있지 않다."
+ },
+ "milestones": [
+  {
+   "year": "2016",
+   "en": "Developed the TAM-LLS/AIU/LAG solution for migrating legacy 5ESS PSTN exchanges to IP, according to the source.",
+   "ko": "구형 5ESS PSTN 교환기를 IP로 전환하는 TAM-LLS/AIU/LAG 솔루션을 자체 개발했다."
+  },
+  {
+   "year": "2017",
+   "en": "Ran a pilot of the reform solution at three sites, including Buk-Daegu.",
+   "ko": "Reform 솔루션 시범사업을 북대구 등 3개소에서 진행했다."
+  },
+  {
+   "year": "2018",
+   "en": "Began the full rollout of the reform solution at KT sites nationwide.",
+   "ko": "KT 전국 국사에서 Reform 솔루션 본사업을 시작했다."
+  },
+  {
+   "year": "2020",
+   "en": "Won a 5ESS legacy exchange replacement project of about 600,000 lines, which the source says contributed to sales growth.",
+   "ko": "5ESS 노후 교환기 대개체 사업에서 약 60만회선 물량을 수주했다고 원문에 기재되어 있다."
+  },
+  {
+   "year": "2025",
+   "en": "Game and entertainment subsidiaries were deemed liquidated on 5 December and excluded from the report.",
+   "ko": "2025년 12월 05일부로 게임 및 엔터테인먼트 자회사가 청산종결간주 법인이 되어 보고서에서 제외되었다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "The source says domestic ICT equipment makers depend heavily on foreign equipment, and their growth at home and entry into global markets is limited by resources and a fragile domestic ecosystem.",
+   "ko": "원문에 따르면 국내 ICT 장비업체는 외산장비 의존도가 높고, 자원과 역량의 한계 및 국내 생태계 취약성으로 자생적 성장과 해외 진출에 제약이 있다."
+  },
+  {
+   "en": "The source says wired voice equipment has been somewhat sidelined as operators focus investment on wireless networks, although wired upgrades are proceeding gradually.",
+   "ko": "원문에 따르면 사업자들이 무선망 중심으로 투자하면서 음성 유선통신장비는 다소 소외되고 있으며, 유선망 고도화는 점진적으로 추진되고 있다."
+  },
+  {
+   "en": "The source says sales tend to concentrate in the second half, because operators plan in the first half and actual investment usually occurs later. Contract amounts are not fixed and volumes may change.",
+   "ko": "원문에 따르면 사업자들이 상반기에 계획을 세우고 실제 투자는 주로 하반기에 발생하여 매출이 하반기에 집중되는 경향이 있으며, 계약금액과 물량은 확정되지 않아 변동될 수 있다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260331003381",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

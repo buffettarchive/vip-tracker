@@ -1,0 +1,49 @@
+{
+ "tagline": {
+  "en": "KOSDAQ-listed SPAC set up to merge with a target company; no target selected yet",
+  "ko": "코스닥 상장 기업인수목적회사로 합병 대상을 찾는 중이며 아직 선정된 대상은 없다"
+ },
+ "overview": {
+  "en": [
+   "The company is a special purpose acquisition company (SPAC) that plans to list its common shares on the KOSDAQ market and then merge with another company. According to the report, merging with another company is its only business purpose, and it does not run any other business. Its sponsor is SK Securities, and the other promoters are described as investment advisory firms with networks across domestic industries.",
+   "The source does not describe any revenue or operating income. Investors hold the company's shares, and the deposited funds are to be returned to investors if the company dissolves. In a merger, shareholders of the target company would receive the company's common shares in exchange for their shares, at a ratio set under the Financial Investment Services and Capital Markets Act. The source states that the post-merger company would be listed on KOSDAQ.",
+   "The articles set the scope of possible targets. The target must have an asset value or merger value of at least 80% of the deposited funds, and the company cannot merge with parties tied to its pre-IPO shareholders. The articles also name priority industries, including consumer goods, bio, pharma and medical, software and services, mobile and games, electronics and telecom, advanced materials and nano, and energy. The report says no target is currently under consideration and no search or negotiation is in progress, so the merger timetable is not fixed."
+  ],
+  "ko": [
+   "당사는 한국거래소 코스닥시장에 주권을 상장한 뒤 다른 회사와 합병하는 것을 목적으로 하는 기업인수목적회사이다. 보고서에 따르면 다른 회사와의 합병이 유일한 사업목적이며 그 외 별도의 사업은 영위하지 않는다. 스폰서는 SK증권이며, 기타 발기인은 투자자문업을 영위하는 것으로 기재되어 있다.",
+   "보고서에는 매출이나 영업이익에 관한 내용이 없다. 투자자는 당사 주식을 보유하며, 당사가 해산할 경우 예치자금 등을 투자자에게 반환하도록 되어 있다. 합병 시 합병대상법인의 주주는 자본시장법상 산정된 합병비율에 따라 소유 주식을 당사 보통주와 교환하게 된다. 합병 후 법인은 코스닥시장에 상장될 예정이다.",
+   "정관은 합병대상의 범위를 정하고 있다. 합병대상법인의 합병가액 또는 자산총액이 예치자금의 80% 이상이어야 하며, 최초 주권모집 이전에 협상 중이거나 잠정 결정된 합병대상법인이 없어야 한다. 또한 소비재, 바이오, 제약, 의료, 소프트웨어, 서비스, 모바일(게임 포함), 전자, 통신, 신소재, 나노융합, 에너지 등을 중점 산업군으로 명시하고 있다. 보고서 작성 시점 기준으로 합병대상회사를 고려하거나 선정하기 위한 조사나 협의는 진행되지 않았으므로 구체적인 합병 일정은 확정되지 않은 상태이다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [],
+ "points": [],
+ "risks": [
+  {
+   "en": "The company must complete its merger registration with a target within 36 months of the initial share subscription payment. Otherwise, the articles require dissolution and return of deposited funds to investors.",
+   "ko": "최초 주권모집에 따른 주금납입일로부터 36개월 이내에 합병대상법인과의 합병등기를 완료하지 못하면 해산하고 예치자금 등을 투자자에게 지급하여야 한다."
+  },
+  {
+   "en": "If the company's shares are not listed on KOSDAQ or KOSPI within 90 days of the initial share subscription payment, the articles require dissolution.",
+   "ko": "최초 주권모집에 따른 주금납입일로부터 90일 이내에 주권이 유가증권시장 또는 코스닥시장에 상장되지 않으면 해산하여야 한다."
+  },
+  {
+   "en": "The report states that if the company does not file for a preliminary listing review for the merger at least 6 months before the deadline, or does not file under the merger resolution rules, it will be designated as a managed stock. It would be delisted if the reason is not resolved within 1 month of that designation.",
+   "ko": "존속기한 만료 전 6개월 이전까지 합병을 위한 상장예비심사를 청구하지 않거나 합병결의에 따른 신고가 없으면 관리종목으로 지정되며, 지정 후 1개월 이내에 사유가 해소되지 않으면 상장폐지된다."
+  }
+ ],
+ "governance": {
+  "en": "The report names SK Securities as the sponsor. It says that if the conditions for flexible merger valuation are met, the sponsor's shares would be locked up for one year after the merger date, up from six months. If the company dissolves, the articles provide that deposited funds are returned to investors in proportion to their shareholdings, after the procedures under the Commercial Act.",
+  "ko": "보고서는 스폰서를 SK증권으로 기재하고 있다. 합병가치 산정 자율화 요건을 충족하는 경우 스폰서 보유주식의 보호예수기간을 기존 6개월에서 합병기일 이후 1년으로 확대할 계획이라고 밝혔다. 해산 시에는 정관에 따라 상법상 절차를 거친 뒤 예치자금 등을 보유 비율에 비례하여 투자자에게 반환하도록 되어 있다."
+ },
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260318000974",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}

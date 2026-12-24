@@ -1,0 +1,52 @@
+{
+ "tagline": {
+  "en": "Blank-check SPAC set up to list on KOSDAQ and then merge with an unlisted company, with no other business",
+  "ko": "코스닥 상장 후 비상장 법인과 합병하는 것을 유일한 목적으로 설립된 기업인수목적회사이다"
+ },
+ "overview": {
+  "en": [
+   "Korea No.13 Special Purpose Acquisition Co. was incorporated on 17 July 2023. Its only business purpose, as set out in the annual report, is to list its shares on the KOSDAQ market and then merge with another company. It runs no other business and therefore has no products, services or sales of its own.",
+   "The company earns no operating revenue. Its value to investors depends on the merger: shareholders of the target company would exchange their shares for the company's common stock at a merger ratio set under the regulations. The company's first public offering funds are held in deposit or trust at a securities finance company or trust company and can be used only in limited cases before the merger is registered. The report states that no specific merger target or schedule had been fixed yet. Its articles list priority industries (electronics and communications, software and services, automobiles, materials, bio and medical, energy, apparel and leisure goods, contents, and other industries with future growth potential), but the company also says it may merge with sound companies outside those industries and sets no industry restriction.",
+   "The company must complete a merger registration within 36 months of the payment date for its first public offering. If it does not, the articles require it to dissolve and pay deposited funds to investors. Target eligibility requirements in the report include a continuing business profit threshold of KRW 2bn (KRW 1bn for venture companies), or continuing business profit together with revenue of KRW 10bn (KRW 5bn for venture companies), a clean audit opinion for the latest business year, and a target size of at least 80% of the deposited funds."
+  ],
+  "ko": [
+   "한국제13호기업인수목적은 2023년 07월 17일에 설립되었다. 사업보고서에 따르면 회사의 유일한 사업목적은 주권을 코스닥시장에 상장한 후 다른 회사와 합병하는 것이며, 그 외 별도의 사업은 영위하지 않는다. 따라서 자체 제품이나 서비스, 매출은 없다.",
+   "회사는 영업수익이 없으며, 투자자 입장에서의 가치는 합병 결과에 좌우된다. 합병대상법인 주주는 법규에서 정한 합병비율에 따라 보유 주식을 회사의 보통주와 교환하게 된다. 최초 주권 모집으로 조달한 자금은 증권금융회사 또는 신탁업자에 예치 또는 신탁되며, 합병등기 전에는 제한된 경우에만 인출할 수 있다. 보고서는 아직 구체적인 합병대상과 일정이 확정되지 않았다고 기재하고 있다. 정관은 전자와 통신, 소프트웨어와 서비스, 자동차, 소재, 바이오와 의료, 에너지, 의류와 레저용품, 콘텐츠, 기타 미래 성장 동력 산업을 중점 산업군으로 제시하고 있으나, 중점 산업군 밖의 우량회사와도 합병할 수 있으며 업종 제한은 두지 않는다고 밝히고 있다.",
+   "회사는 최초 주권 모집에 따른 주금납입일로부터 36개월 이내에 합병등기를 완료해야 한다. 완료하지 못하면 정관에 따라 해산하고 예치자금 등을 투자자에게 지급하게 된다. 보고서에 기재된 합병대상회사 기준에는 계속사업이익 20억원 또는 계속사업이익과 매출액 100억원의 요건(벤처기업은 각각 10억원, 50억원), 최근 사업연도 감사의견 적정, 합병대상법인 규모가 공모 예치자금의 80% 이상일 것 등이 포함된다."
+  ]
+ },
+ "segments": null,
+ "products": [],
+ "customers": null,
+ "competition": null,
+ "milestones": [
+  {
+   "year": "2023",
+   "en": "Incorporated on 17 July 2023, with a single business purpose of listing on KOSDAQ and merging with another company.",
+   "ko": "2023년 07월 17일 설립되었으며, 코스닥시장 상장 후 다른 회사와 합병하는 것을 유일한 사업목적으로 한다."
+  }
+ ],
+ "points": [],
+ "risks": [
+  {
+   "en": "As of the report, no specific merger target or merger schedule had been confirmed. The report says detailed timing will be announced only after a target is set.",
+   "ko": "보고서 작성 시점에 구체적인 합병대상과 합병일정이 확정되지 않았다. 보고서는 합병대상법인이 확정된 후에 상세 일정을 공고할 예정이라고 기재하고 있다."
+  },
+  {
+   "en": "If a merger registration is not completed within 36 months of the payment date for the first public offering, the company must dissolve and pay deposited funds to investors.",
+   "ko": "최초 주권 모집의 주금납입일로부터 36개월 이내에 합병등기를 완료하지 못하면 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  },
+  {
+   "en": "If the company's shares are not listed on the stock exchange within 90 days of the payment date for the first public offering, the company must dissolve and pay deposited funds to investors.",
+   "ko": "최초 주권 모집의 주금납입일로부터 90일 이내에 회사 주권이 거래소에 상장되지 아니하면 회사는 해산하고 예치자금 등을 투자자에게 지급해야 한다."
+  }
+ ],
+ "governance": null,
+ "source": {
+  "type": "dart",
+  "rcept_no": "20260311003586",
+  "checked": "2026-12-25"
+ },
+ "model": "claude-haiku-5-5",
+ "written": "2026-12-25"
+}
