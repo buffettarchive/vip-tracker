@@ -60,10 +60,21 @@ def n(v):
         return None
 
 
+def won(v):
+    """네이버 금액 표기(1조 3,597억, 124억) → 원"""
+    s = str(v or "").replace(",", "").replace(" ", "")
+    m = re.fullmatch(r"(?:([\d.]+)조)?(?:([\d.]+)억)?", s)
+    if not m or not (m.group(1) or m.group(2)):
+        return None
+    return float(m.group(1) or 0) * 1e12 + float(m.group(2) or 0) * 1e8
+
+
 def one(t):
     out = {}
     j = get(f"{API}/stock/{t}/integration")
     if j:
+        ti = {x.get("code"): x.get("value") for x in j.get("totalInfos") or []}
+        out["mv"] = won(ti.get("marketValue"))          # 시가총액 (억 원 단위로 반올림된 값): DART 주식 총수 점검과 보충용
         c = j.get("consensusInfo") or {}
         out["rec"], out["tgt"] = n(c.get("recommMean")), n(c.get("priceTargetMean"))
         out["rec_d"] = c.get("createDate")

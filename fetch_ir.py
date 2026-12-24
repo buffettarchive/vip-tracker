@@ -133,6 +133,10 @@ def dart_text(corp):
         return None, ""
     lst = [x for x in (j.get("list") or []) if "기재정정" not in x.get("report_nm", "") or True]
     if not lst:
+        # 상장 1년이 안 돼 사업보고서가 없는 회사: 상장 때 낸 증권신고서(지분증권)의 사업의 내용
+        rno, text = prospectus_text(corp)
+        if text:
+            return rno, text
         log(f"  {corp} 사업보고서 목록 없음: {j.get('status')} {j.get('message')}")
         return None, ""
     # 가장 최근 보고서부터: 정정 보고서는 감사보고서만 들어 있거나(014 파일 없음 포함) 본문이 없을 수 있어 다음 보고서로 넘어감
@@ -144,6 +148,25 @@ def dart_text(corp):
         if len(text) > len(last[1]) or last[0] is None:
             last = (rno, text)
     return last
+
+
+PROSPECTUS = set()      # 증권신고서로 작성한 접수번호 (출처 표시용)
+
+
+def prospectus_text(corp):
+    """최근 500일 증권신고서(지분증권) 중 가장 최근 것(발행조건확정, 기재정정 포함)의 사업 절"""
+    try:
+        j = S.get("https://opendart.fss.or.kr/api/list.json", params={"crtfc_key": DART_KEY, "corp_code": corp, "bgn_de": (TODAY - dt.timedelta(days=500)).strftime("%Y%m%d"),
+                                                                    "pblntf_ty": "C", "page_count": 100}, timeout=30).json()
+    except Exception:
+        return None, ""
+    cand = [x for x in (j.get("list") or []) if "증권신고서(지분증권)" in (x.get("report_nm") or "")]
+    for x in cand[:3]:
+        rno, text = doc_sections(corp, x["rcept_no"])
+        if len(text) >= 1500:
+            PROSPECTUS.add(rno)
+            return rno, text
+    return None, ""
 
 
 def doc_sections(corp, rno):
@@ -381,6 +404,8 @@ def main():
             if rno and cur.get("source", {}).get("rcept_no") == rno:
                 cur["source"]["checked"] = TODAY.isoformat(); save(f"{PROF}/{t}.json", cur, pretty=True); return "same"
             src = {"type": "dart", "rcept_no": rno, "checked": TODAY.isoformat(), "label": "DART annual business report, business overview, products and sales sections"}
+            if rno in PROSPECTUS:
+                src.update(doc="prospectus", label="DART registration statement for the listing (equity securities), business section")
             name = f"{v.get('ko')} ({v.get('en')})"
         return write_profile(t, name, src, text)
     # 4개씩 동시에 (사업보고서 내려받기와 API 응답 대기가 대부분이라 순서대로 하면 한 종목에 약 2분)

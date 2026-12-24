@@ -699,7 +699,7 @@ def profile_html(t, name, ko, prof, notes, lang="en"):
         b.append(f'<div class="src">Written by koreanstocks from facts in the Korea IR Service (KIRS) research report of {esc(date_en(src.get("date", "").replace("-", "")))}'
                  + (f', <a href="{esc(src["page"])}" target="_blank" rel="noopener nofollow">source report</a>' if src.get("page") else "") + ". Forecasts are the report's view.</div>")
     elif src.get("type") == "dart":
-        b.append(f'<div class="src">Written by koreanstocks from the business section of the latest DART annual report'
+        b.append(f'<div class="src">Written by koreanstocks from the business section of the ' + ("DART registration statement filed for the listing" if src.get("doc") == "prospectus" else "latest DART annual report") + ''
                  + (f', <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo={esc(src["rcept_no"])}" target="_blank" rel="noopener">original filing</a>' if src.get("rcept_no") else "") + ".</div>")
     b.append("</div>")
     out.append("".join(b))

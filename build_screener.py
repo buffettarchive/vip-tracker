@@ -842,6 +842,17 @@ def tidy_company(eng):
     return tidy_latin(e)
 
 
+def en_name(cached, dart):
+    """사이트 사전 이름이 우선. 단 DART 영문명과 겹치는 단어가 하나도 없으면 상호 변경으로 보고 DART 이름
+    (온길 넥스트가 옛 이름 Joyworks&, DK센텔리안이 DongKookPharmaceutical로 남아 있던 문제)"""
+    if not cached or not dart:
+        return cached or dart
+    w = lambda x: {t.lower().strip("&.,") for t in re.split(r"[\s&]+", x) if t}
+    if not (w(cached) & w(dart)) and cached.replace(" ", "").lower() != dart.replace(" ", "").lower() and not dart.replace(" ", "").lower().startswith(cached.replace(" ", "").lower()):
+        return dart
+    return cached
+
+
 def english_names():
     try:
         with open("docs/i18n_en.json", encoding="utf-8") as f:
@@ -1113,6 +1124,19 @@ def main():
         sh = shares.get(c) or {}
         issued = sh.get("issued")
         price = tc["price"]
+        # DART 주식 총수 점검: 네이버 시가총액(억 원 반올림)과 3배 넘게 어긋나면 단위 오기(천 주, 백만 주로 곱해 적은 회사, 공모 전 주식만 적힌 스팩)
+        # 1,000이나 1,000,000으로 나눠 맞으면 그 값, 아니면 네이버 시가총액 / 현재가. DART 값이 없을 때도 같은 추정으로 보충
+        nvm = (NAV.get(v["stock"]) or {}).get("mv")
+        if nvm and price:
+            est = nvm / price
+            if not issued or not (1 / 3 <= issued / est <= 3):
+                fix = next((issued / f for f in (1e3, 1e6) if issued and 0.85 <= issued / f / est <= 1.15), None)
+                if issued:
+                    log(f"주식 수 보정 {v['ko']} {v['stock']}: DART {issued:,.0f} -> {(fix or est):,.0f} ({'단위' if fix else '네이버 시가총액'})")
+                f_ = (sh.get("issued") / fix) if (fix and sh.get("issued")) else None
+                issued = round(fix or est)
+                tr_ = sh.get("treasury")
+                sh = dict(sh, issued=issued, treasury=(tr_ / f_ if f_ and tr_ else (tr_ if tr_ is not None and tr_ < issued else None)))
         mcap = price * issued if issued else None
         sales, op, ni = g(a, "sales"), g(a, "op"), g(a, "ni")
         eq, assets, liab = g(r, "equity"), g(r, "assets"), g(r, "liab")
@@ -1131,7 +1155,7 @@ def main():
         dps = (divs.get(c) or {}).get("dps")
         sg = sig.get(c, {})
         row = {
-            "t": v["stock"], "name": EN.get(c) or tidy_company(ifo.get("en") or v["en"]) or v["ko"], "ko": v["ko"], "x": "KOSPI" if ifo["cls"] == "Y" else "KOSDAQ",
+            "t": v["stock"], "name": en_name(EN.get(c), tidy_company(ifo.get("en") or v["en"])) or v["ko"], "ko": v["ko"], "x": "KOSPI" if ifo["cls"] == "Y" else "KOSDAQ",
             "sec": sec, "ind": ind, "indk": indk, "mcap": mcap, "mcap_usd": mcap / fx if (mcap and fx) else None,
             "price": price, "chg": tc.get("chg"), "vol": tc.get("vol"), "avgvol": tc.get("avgvol"), "relvol": tc.get("relvol"),
             "pe": ratio(mcap, ni) if (ni and ni > 0) else None, "ps": ratio(mcap, sales) if (sales and sales > 0) else None,
@@ -1166,6 +1190,16 @@ def main():
             b3, b5 = back(36), back(60)
             row["p3y"] = (price / b3 - 1) * 100 if b3 else None
             row["p5y"] = (price / b5 - 1) * 100 if b5 else None
+            # 한 달에 85% 넘게 떨어지거나 6.7배 넘게 오른 월이 있으면 액면분할, 병합, 감자가 월말 종가에 반영되지 않은 것으로 보고 그 구간 수익률을 비움
+            # (056730 2023-03 x0.11, 064520 2022-08 x0.02)
+            vals = [(k, mc[k]) for k in ks if mc.get(k)]
+            jumps = [vals[i][0] for i in range(1, len(vals)) if not (0.15 <= vals[i][1] / vals[i - 1][1] <= 6.67)]
+            if jumps:
+                ym3 = (lambda n: f"{((TODAY.year * 12 + TODAY.month - 1) - n) // 12}-{((TODAY.year * 12 + TODAY.month - 1) - n) % 12 + 1:02d}")
+                if any(j > ym3(36) for j in jumps):
+                    row["p3y"] = None
+                if any(j > ym3(60) for j in jumps):
+                    row["p5y"] = None
         else:
             row["p3y"] = row["p5y"] = None
         # 주당순이익과 증가율 (사업보고서 전체 재무제표의 기본주당이익)
@@ -1251,6 +1285,9 @@ def main():
             for k in ("mcap", "mcap_usd", "pe", "ps", "pb", "peg", "evebitda", "evsales", "pc", "pfcf"):     # 시가총액으로 계산한 배수 모두 (PEG 1,055,663 문제)
                 row[k] = None
             suspect += 1
+        # 순이익(연결)은 양수인데 지배주주 EPS가 0 이하이면 P/E가 의미 없음 (085810 EPS -16인데 P/E 5,811)
+        if row.get("pe") and row.get("eps") is not None and row["eps"] <= 0:
+            row["pe"] = row["peg"] = None
         out_rows.append([rnd(row[k]) if isinstance(row.get(k), float) else row.get(k) for k in FIELDS])   # metrics는 값이 없는 항목을 빼고 돌려줌
         GSRC.append((c, row["sec"], row["ind"], row.get("mcap")))
 
