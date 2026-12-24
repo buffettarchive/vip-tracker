@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "rcept_no": "20261224000388",
+      "rcept_dt": "20261224",
+      "corp_code": "00168331",
+      "corp_name": "온타이드",
+      "corp_cls": "Y",
+      "report_nm": "[기재정정]주요사항보고서(자기주식취득결정)",
+      "type": "취득",
+      "shares_common": null,
+      "amount_common": null,
+      "acq_purpose": null,
+      "acq_method": null,
+      "acq_period_start": null,
+      "acq_period_end": null,
+      "total_shares": null,
+      "ratio_pct": null,
+      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000388"
+    },
+    {
       "rcept_no": "20261223000709",
       "rcept_dt": "20261223",
       "corp_code": "00602279",
@@ -9535,5 +9553,5 @@
       "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250610000225"
     }
   ],
-  "last_seen": "20261223000709"
+  "last_seen": "20261224000388"
 }
