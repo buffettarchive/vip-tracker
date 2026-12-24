@@ -726,6 +726,47 @@ def ceo_txt(names):
     return f"chief executive is {n[0]}" if len(n) == 1 else "chief executives are " + ", ".join(n[:-1]) + " and " + n[-1]
 
 
+INS_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+# insider.html의 relEn과 같은 규칙
+INS_ROLE = [("대표이사 회장", "Chairman and CEO"), ("대표이사 사장", "President and CEO"), ("대표이사", "CEO"), ("부회장", "Vice Chairman"), ("회장", "Chairman"), ("사장", "President"),
+            ("부사장", "EVP"), ("전무", "Senior Managing Director"), ("상무", "Managing Director"), ("사내이사", "Director"), ("사외이사", "Independent Director"),
+            ("기타비상무이사", "Non-Executive Director"), ("감사", "Auditor"), ("이사", "Director")]
+INS_HOLD = {"10%이상주주": "10% Owner", "주요주주": "10% Owner", "최대주주": "Largest Shareholder", "최대주주 본인": "Largest Shareholder", "특수관계인": "Related Party", "사실상지배주주": "Controlling Shareholder"}
+
+
+def ins_rel(rel):
+    out = []
+    for x in [y for y in re.split(r"\s*,\s*", rel or "") if y]:
+        v = (EN.get("roles") or {}).get(x) or INS_HOLD.get(x) or next((e for k, e in INS_ROLE if k in x), None) or ("Officer" if re.search(r"등기|비등기|임원", x) else x)
+        if v not in out:
+            out.append(v)
+    return ", ".join(out)
+
+
+def insider_static(names, path="docs/insider.html", n=50):
+    """insider.html의 #tbl 표를 최근 장내 매수 n건으로 미리 채움 (finviz.com 내부자 표와 같은 열과 행 색)"""
+    rows = (load("docs/insider_all.json", {}) or {}).get("rows") or []
+    buys = sorted([r for r in rows if r[7] == "Buy" and r[9]], key=lambda r: (r[1], r[0]), reverse=True)[:n]
+    if not buys:
+        return
+    d_ = lambda d: (lambda x: f"{INS_MON[int(x[4:6]) - 1]} {x[6:8]} '{x[2:4]}" if len(x) >= 8 else "-")(str(d or "").replace("-", ""))
+    n0 = lambda v: f"{abs(v):,.0f}" if v is not None else ""
+    tip = "Date of the change as reported to DART. For trades on the exchange this is the settlement date, two business days after the trade."
+    h = ['<colgroup><col style="width:7.1%"><col style="width:20%"><col style="width:20%"><col style="width:5.9%"><col style="width:8.2%"><col style="width:5.9%"><col style="width:8.2%"><col style="width:8.2%"><col style="width:8.2%"><col style="width:8.3%"></colgroup>',
+         f'<thead><tr><th>Ticker</th><th>Owner</th><th>Relationship</th><th title="{tip}">Date</th><th class="c">Transaction</th><th class="r">Cost</th><th class="r">#Shares</th><th class="r">Value (KRW)</th><th class="r">#Shares Total</th><th class="c">DART Filing</th></tr></thead><tbody>']
+    for r in buys:
+        val = abs((r[8] or 0) * (r[9] or 0))
+        go = f"/stock/{r[2]}/"
+        h.append(f'<tr class="buy{2 if val >= 1.5e8 else 1}"><td><a class="tkc" href="{go}" title="{esc(names.get(r[2]) or r[3])}"><b>{r[2]}</b></a></td>'
+                 f'<td title="{esc(r[4])}">{esc(who_en(r[4]))}</td><td title="{esc(r[5] or "")}">{esc(ins_rel(r[5]))}</td><td>{d_(r[6] or r[1])}</td><td class="c">Buy</td>'
+                 f'<td class="r">{n0(r[8]) if r[8] else ""}</td><td class="r">{n0(r[9])}</td><td class="r">{n0(val) if r[8] else ""}</td><td class="r">{n0(r[10])}</td>'
+                 f'<td class="c"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo={r[0]}" target="_blank" rel="noopener">{d_(r[1])}</a></td></tr>')
+    table = '<table class="it" id="tbl">' + "".join(h) + "</tbody></table>"
+    html_ = open(path, encoding="utf-8").read()
+    new = re.sub(r'<table class="it" id="tbl">.*?</table>', lambda m: table, html_, count=1, flags=re.S)
+    write_if_changed(path, new)
+
+
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     t, name, ko = r["t"], r["name"], r["ko"]
     sym = t + (".KS" if r["x"] == "KOSPI" else ".KQ")
@@ -1077,6 +1118,12 @@ def main():
             changed += 1
             LASTMOD[r["t"]] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     save_json(f"{CACHE}/page_lastmod.json", LASTMOD)
+
+    # 2-1) 내부자 거래 페이지(insider.html)의 표를 정적 HTML로도 채움: 최근 장내 매수 50건 (검색엔진용. 화면은 스크립트가 같은 표로 다시 그림)
+    try:
+        insider_static(NAMES)
+    except Exception as e:
+        print("[build_stocks] insider 정적 표 실패:", e)
 
     # 3) 사이트맵: 기본 페이지 + 종목 페이지
     base = [("/", "hourly", "1.0"), ("/screener.html", "daily", "0.9"), ("/etf.html", "daily", "0.9"), ("/news.html", "hourly", "0.8"), ("/calendar.html", "daily", "0.8"), ("/charts.html", "weekly", "0.6"), ("/map.html", "hourly", "0.9"), ("/groups.html", "daily", "0.8"),
