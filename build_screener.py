@@ -992,6 +992,16 @@ def main():
                 HIST[c] = [(t, cl, v) for t, o, h, l, cl, v in rows]
             if len(tech) % 400 == 1:
                 log(f"시세 진행 {len(tech)}곳, {YF_STATS}, {time.time() - t0:.0f}초")
+    # 한 번 실패한 종목(신규 상장 등에서 Yahoo가 가끔 404, 오류)은 한 번 더: 실패하면 그 종목이 스크리너에서 빠지므로
+    miss = [c for c in syms if c not in tech]
+    if miss:
+        time.sleep(3)
+        for c in miss:
+            rows = yahoo(syms[c])
+            if rows:
+                tech[c] = technicals(rows, bench.get(info[c]["cls"]))
+                HIST[c] = [(t, cl, v) for t, o, h, l, cl, v in rows]
+        log(f"시세 재시도 {len(miss)}곳 중 {sum(1 for c in miss if c in tech)}곳 성공")
     log(f"시세 {len(tech)}/{len(codes)}곳, {YF_STATS}, {time.time() - t0:.0f}초")
 
     sig = site_signals()
@@ -1179,8 +1189,6 @@ def main():
         row["athp"] = round((price / at["ath"] - 1) * 100, 2) if price and at.get("ath") else None
         row["atlp"] = round((price / at["atl"] - 1) * 100, 2) if price and at.get("atl") else None
         row["ipo"] = at.get("first")
-        if not row["ipo"] and tc.get("first") and tc["first"] > (TODAY - dt.timedelta(days=350)).isoformat():
-            row["ipo"] = tc["first"]          # Yahoo 전체 기간 자료가 없을 때: 1년 일봉의 첫 거래일이 1년 창 안쪽이면 그날이 상장일
         row["kw"] = KW.get(v["stock"])
         row["th"] = THEMES.get(v["stock"])
         # 전체 재무제표(DART)로 계산하는 지표: P/C, P/FCF, EV/EBITDA, EV/Sales, ROIC, 매출총이익률, 차입금/자본, 성장률
