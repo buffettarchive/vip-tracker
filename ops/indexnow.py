@@ -52,6 +52,9 @@ def git(*a):
 
 
 def base():
+    if os.environ.get("INDEXNOW_BASE"):
+        git("fetch", "-q", "--depth=1", "origin", os.environ["INDEXNOW_BASE"])
+        return os.environ["INDEXNOW_BASE"]
     # 얕은 checkout에서도 태그가 가리키는 커밋 하나만 받아 오면 두 커밋의 파일 목록을 비교할 수 있음
     if git("fetch", "-q", "--depth=1", "origin", f"+refs/tags/{TAG}:refs/tags/{TAG}").returncode == 0 and git("rev-parse", "-q", "--verify", TAG).returncode == 0:
         return TAG

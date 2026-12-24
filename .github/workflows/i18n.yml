@@ -18,6 +18,9 @@ on:
         description: 'IndexNow에 sitemap 전체 주소를 제출 (처음 한 번)'
         type: boolean
         default: false
+      indexnow_base:
+        description: 'IndexNow 비교 기준 커밋 (비우면 태그 indexnow-last)'
+        default: ''
 
 permissions:
   contents: write
@@ -61,6 +64,8 @@ jobs:
           fi
       - name: IndexNow (방금 커밋에서 바뀐 페이지를 Bing 등에 알림)
         if: success()
+        env:
+          INDEXNOW_BASE: ${{ inputs.indexnow_base }}
         run: |
           # 이 실행의 커밋이 push됐거나 커밋이 없을 때 (다른 커밋으로 바뀐 페이지도 태그 기준으로 함께 제출)
           if [ "${{ inputs.indexnow_all }}" = "true" ]; then python ops/indexnow.py --all
