@@ -508,7 +508,15 @@ def yahoo(sym):
                 time.sleep(2 * (i + 1)); continue
             j = r.json()["chart"]["result"][0]
             q = j["indicators"]["quote"][0]
-            rows = [(t, o, h, l, c, v) for t, o, h, l, c, v in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]) if c]
+            raw = list(zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]))
+            # 장 마감 뒤에도 Yahoo 마지막 일봉의 종가가 비어 있는 일이 있음(12/24 대부분 종목). 그 봉의 날짜가 meta 현재가 시각과 같으면 현재가로 채움
+            m_ = j.get("meta") or {}
+            if raw and raw[-1][4] is None and m_.get("regularMarketPrice") and m_.get("regularMarketTime"):
+                kd = lambda ts: dt.datetime.fromtimestamp(ts, KST).date()
+                if kd(raw[-1][0]) == kd(m_["regularMarketTime"]):
+                    t_, o_, h_, l_, _, v_ = raw[-1]
+                    raw[-1] = (t_, o_, h_, l_, m_["regularMarketPrice"], v_)
+            rows = [(t, o, h, l, c, v) for t, o, h, l, c, v in raw if c]
             YF_STATS["ok"] += 1
             return rows
         except Exception:

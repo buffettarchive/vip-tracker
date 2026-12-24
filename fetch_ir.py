@@ -194,7 +194,32 @@ def sections(x):
             t = re.sub(r"&nbsp;|&#160;", " ", t)
             t = re.sub(r"[ \t]+", " ", t)
             out.append(re.sub(r"\n\s*\n+", "\n", t))
-    return "".join(out)[:30000]
+    text = "".join(out)
+    if len(text) < 1500:
+        # 금융회사(보험, 증권, 카드, 은행)는 1. 사업의 개요가 짧고 영업 현황, 상품 설명이 다른 절에 있어 II. 사업의 내용 장 전체를 씀
+        out, take = [], False
+        for p in parts:
+            if p.startswith("<TITLE"):
+                title = re.sub(r"<[^>]+>", "", p).strip()
+                key = title.replace(" ", "")
+                if key.startswith("II.사업의내용"):
+                    take = True
+                elif re.match(r"^(III|IV|V|VI|VII|VIII|IX|X)\.", key):
+                    take = False
+                if take:
+                    out.append("\n## " + title + "\n")
+                continue
+            if take:
+                t = re.sub(r"<(TR|P|BR)[^>]*>", "\n", p, flags=re.I)
+                t = re.sub(r"<T[DH][^>]*>", " | ", t, flags=re.I)
+                t = re.sub(r"<[^>]+>", "", t)
+                t = re.sub(r"&nbsp;|&#160;", " ", t)
+                t = re.sub(r"[ \t]+", " ", t)
+                out.append(re.sub(r"\n\s*\n+", "\n", t))
+        whole = "".join(out)
+        if len(whole) > len(text):
+            text = whole
+    return text[:30000]
 
 
 # ── 3. 작성 (Claude API) ───────────────────────────────────────
