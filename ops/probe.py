@@ -1,11 +1,8 @@
-"""ops/probe.py - 스크리너에서 빠지는 신규 상장 종목의 Yahoo 일봉 확인"""
-import requests, datetime as dt
-S = requests.Session(); S.headers.update({"User-Agent": "Mozilla/5.0"})
-for s in ("0159M0.KQ", "435570.KQ", "459510.KQ", "476040.KQ", "489460.KQ", "0130H0.KQ"):
-    r = S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}", params={"range": "1y", "interval": "1d", "includePrePost": "false"}, timeout=20)
-    try:
-        j = r.json()["chart"]["result"][0]; q = j["indicators"]["quote"][0]
-        rows = [(dt.datetime.utcfromtimestamp(t + 32400).date().isoformat(), c, v) for t, c, v in zip(j["timestamp"], q["close"], q["volume"])]
-        print(s, r.status_code, len(rows), rows[-12:])
-    except Exception as e:
-        print(s, r.status_code, "error", e, r.text[:200])
+"""ops/probe.py - 네이버 일별 시세 (Yahoo 시세가 멈춘 신규 상장 종목 대체용)"""
+import requests
+S = requests.Session(); S.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
+for t in ("476040", "0130H0"):
+    for url, p in (("https://m.stock.naver.com/api/stock/%s/price" % t, {"pageSize": 5, "page": 1}),
+                   ("https://api.stock.naver.com/chart/domestic/item/%s/day" % t, {"startDateTime": "202612010000", "endDateTime": "202612242359"})):
+        r = S.get(url, params=p, timeout=20)
+        print(t, url.split("/")[-1], r.status_code, r.text[:700].replace("\n", " "))
