@@ -1207,6 +1207,19 @@ def main():
         out_rows.append([rnd(row[k]) if isinstance(row.get(k), float) else row.get(k) for k in FIELDS])   # metrics는 값이 없는 항목을 빼고 돌려줌
         GSRC.append((c, row["sec"], row["ind"], row.get("mcap")))
 
+    # Yahoo가 일시적으로 시세를 주지 않은 종목(신규 상장 종목에서 404가 잦음)은 직전 공개본의 행을 그대로 둠 (스크리너와 지도에서 빠지지 않게)
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            prev_doc = json.load(f)
+        if prev_doc["meta"].get("fields") == FIELDS and (prev_doc["meta"].get("asof") or "") >= (TODAY - dt.timedelta(days=5)).isoformat():
+            have = {r_[0] for r_ in out_rows}
+            want = {listed[c]["stock"] for c in codes if c not in tech}
+            kept = [r_ for r_ in prev_doc["rows"] if r_[0] in want and r_[0] not in have]
+            out_rows.extend(kept)
+            if kept:
+                log(f"시세를 받지 못한 {len(want)}곳 중 {len(kept)}곳은 직전 공개본 행 유지: {', '.join(r_[0] for r_ in kept)}")
+    except Exception as e:
+        log(f"직전 공개본 확인 실패: {e}")
     # 최근 보고서 이름 (가장 많은 회사가 쓰는 것)
     cnt = {}
     for c, (y, rc, label) in recent_label.items():
