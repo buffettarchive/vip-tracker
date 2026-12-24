@@ -186,6 +186,7 @@ table.stt svg rect.p{fill:#2f91ef} table.stt svg rect.n{fill:#fb5057}
 .iv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 table.ins{margin-top:12px}
 table.ins td{height:21px}
+table.ins td a.tl{color:inherit;text-decoration:none}
 table.ins tr.b td{color:var(--link);background:rgba(87,174,251,.12)}
 table.ins tr.b2 td{color:var(--link);background:rgba(87,174,251,.2)}
 table.ins tr.s td{color:var(--dn2);background:rgba(251,80,87,.15)}

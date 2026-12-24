@@ -52,3 +52,16 @@
 - 수정: 작성 순서를 시가총액 큰 순으로, 출력 한도 16000, 4개 동시 작성, research.yml에 profiles_only 입력 추가. 400종목 실행 디스패치(12/23 18:58 KST), 결과 확인 예약.
 - 12/23 사업 개요 400종목 실행(19:58~21:06 KST, 4개 동시): 400종목 작성, 입력 4,304,758 토큰, 출력 3,688,817 토큰. 실패 32건(사업보고서 본문 못 찾음 31, 응답 오류 1). 종목 페이지 400개 재빌드, IndexNow 400건 제출 응답 200. 실제 사이트 /stock/005930/ 사업 개요 표시 확인.
 - 본문 못 찾음 원인과 수정: 겸업 회사의 절 제목에 (제조서비스업), (금융업)이 붙음(현대차, 카카오), 최신 보고서가 정정 신고라 원문 파일이 없거나(014) 감사보고서만 있음(한화에어로스페이스, 삼성화재, 메리츠금융). 괄호 업종 표시 무시, 이전 사업보고서로 넘어가도록 수정. 재시도 6종목 중 현대차, 카카오, KT, 한화에어로스페이스, 삼성화재, 메리츠금융 작성. DB손해보험은 아직 실패. 나머지는 매일 07시 실행에서 재시도.
+
+## 2026-12-24
+
+- 해외 실제 이용자(GA4, 12/23 하루): 3명 (Chennai 1분 08초 gemini.google.com/ai-assistant 랜딩 /stock/357250, Kuala Lumpur 1분 04초 google/organic 랜딩 /stock/004090, Coimbatore 1초 google/organic 랜딩 /stock/329180). 단순 평균 참여 44초. 전일(12/22) 2명. 제외: (not set) 5, Singapore 4와 Chicago, Great Neck, Konya(모두 aocr.org / referral 0초, 스팸 리퍼러 12세션), The Dalles 3, Council Bluffs 2, Beijing 2, Dublin 2, Hyderabad 2 등 비참여.
+- 첫 AI 어시스턴트 유입: gemini.google.com 2세션(인도 Chennai), 참여 1. 28일 해외 실제 참여 세션 약 15건(google/organic 6).
+- 한국(12/23): 4명 (Seoul 2, Daegu, Incheon; ig 3, direct 1 /insider.html 1분 44초).
+- Search Console(12/22 확정, 하루): 클릭 8, 노출 1,010, CTR 0.8%, 순위 10.3 (12/21: 클릭 1, 노출 851, 순위 11.8). 해외 노출 922, 해외 클릭 7(말레이시아 3, 인도 2, 일본 1, 체코 1). 미국 노출 352 클릭 0. 12/23 속보치: 클릭 1, 노출 467, 순위 10.5. 28일(11/28~12/22): 클릭 16, 노출 2.98천, 순위 11.5.
+- 주목 검색어(12/22): koos group 순위 3.3(노출 11), kospi samsung 8.3, artist company stock 12.7, lg energy solution stock 12.4, jyp entertainment stock 20.8, sk hynix korea stock 41.5. 12/23 속보치 samsung 순위 2.0, cổ phiếu krafton hôm nay(베트남어) 12.0. 페이지: /stock/004090/ 클릭 2(순위 4.5), /stock/000660/ 노출 33 순위 35.4, /stock/005930/ 노출 21 순위 14.5.
+- 색인: 생성 1.41천, 미생성 223 (변동 없음).
+- 벤치마크: Finviz NVDA 종목 페이지 구성(Peers/Held by, 스냅숏, 애널리스트 21행, 뉴스 100행 target=_blank rel=nofollow, 재무, Insider Trading 56행, Profile, 기관 보유 10행). Insider Trading 표의 내부자 이름은 내부 페이지 /insidertrading?oc=<보고자>&tc=7로 연결(색은 행 색 그대로, 밑줄 없음), 그 페이지는 h1 Teter Timothy S. - Insider Transactions(가운데, 굵게 16px/24px, #f3f3f5, 위 20px) 아래에 같은 보기 버튼과 표.
+- 한 일: 종목 페이지 내부자 표의 이름을 insider.html?oc=<DART 보고자명>&t=<종목>으로 연결하고, insider.html에 보고자별 보기(제목, 표, 필터 유지, noindex) 추가. 최근 몇 주만 담은 insider_all.json에 5월 이후 장내매수(insider.json)를 합쳐 과거 거래도 표시. 동명이인 방지를 위해 종목코드로 함께 거름.
+- 데이터 수정: 지분, 계열사 이름의 사업보고서 각주 (주1), (주2)가 Ju1로 로마자화되던 오류(46종목) 제거, 위촉임원을 Contract Executive로 표기.
+- 제안(미실행): 1) 종목 페이지 정적 HTML의 스냅숏 값이 모두 - (JS로 채움). 핵심 몇 칸(시가총액, P/E, 가격)을 빌드 때 넣어 크롤러와 첫 화면에 보이게 2) aocr.org 스팸 리퍼러를 GA 데이터 필터나 보고서 제외 3) Gemini 유입 대응으로 종목 페이지 사업 개요 확충(남은 2,100여 종목) 우선순위 상향.

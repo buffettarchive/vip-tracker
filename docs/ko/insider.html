@@ -63,6 +63,8 @@ table.it tbody tr:last-child td:last-child{border-radius:0 0 6px 0}
 table.it .r{text-align:right} table.it .c{text-align:center}
 table.it a{color:inherit;text-decoration:none}
 table.it a:hover{text-decoration:underline}
+.ioh{text-align:center;font-weight:700;font-size:16px;line-height:24px;margin:20px 0 0;color:#f3f3f5}
+.ioh+.ihr{margin-top:20px}
 table.it tr{cursor:pointer}
 table.it tbody tr:hover td{filter:brightness(1.15)}
 tr.buy1 td{color:#57aefb} tr.buy2 td{color:#57aefb;background:rgba(47,145,239,.15)}
@@ -146,6 +148,9 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
   function dt(d){ d = String(d || "").replace(/-/g, ""); if (d.length < 8) return "-"; return KO ? d.slice(2,4) + "." + d.slice(4,6) + "." + d.slice(6,8) : MON[+d.slice(4,6)-1] + " " + d.slice(6,8) + " '" + d.slice(2,4); }
   function n0(v){ return v == null || isNaN(v) ? "" : Math.round(v).toLocaleString("en-US"); }
   var P = new URLSearchParams(location.search), tab = P.get("tab") || "insiders", view = P.get("v") || "latest", tc = P.get("tc") || "all", ord = P.get("o") || "";
+  // Owner view as finviz.com/insidertrading?oc=: every filing by one insider. oc is the DART filer name, t keeps namesakes at other companies apart
+  var OC = P.get("oc") || "", OT = P.get("t") || "";
+  if (OC) view = "owner_only";
   var EN = {roles: {}, names: {}, corp: {}}, ROWS = [], NAMES = {}, KO2T = {};
   var ROLE = [["대표이사 회장","Chairman and CEO"],["대표이사 사장","President and CEO"],["대표이사","CEO"],["부회장","Vice Chairman"],["회장","Chairman"],["사장","President"],["부사장","EVP"],["전무","Senior Managing Director"],["상무","Managing Director"],["사내이사","Director"],["사외이사","Independent Director"],["기타비상무이사","Non-Executive Director"],["감사","Auditor"],["이사","Director"]];
   var HOLD = {"10%이상주주":"10% Owner","주요주주":"10% Owner","최대주주":"Largest Shareholder","최대주주 본인":"Largest Shareholder","특수관계인":"Related Party","사실상지배주주":"Controlling Shareholder"};
@@ -180,7 +185,7 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
     $("#ctl").innerHTML = '<span>' + T("Filter", "필터") + '</span><select id="tc">' + [["all","All Transactions","전체 거래"],["buy","Buy Transactions","매수 거래"],["sale","Sale Transactions","매도 거래"]].map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === tc ? " selected" : "") + '>' + T(o[1], o[2]) + '</option>'; }).join("") + '</select>' +
       '<a class="fvb" href="screener.html?t=' + ticks + '"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 2h12v12H2zm1.5 1.5v3h9v-3zm0 4.5v4.5h4V8zm5.5 0v4.5h3.5V8z"/></svg>' + T("Open in Screener", "스크리너에서 열기") + '</a>' +
       '<button class="fvb" type="button" id="exp"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M7.25 1h1.5v7.4l2.7-2.7 1.06 1.06L8 11.27 3.49 6.76 4.55 5.7l2.7 2.7zM2 13h12v1.5H2z"/></svg>' + T("Export", "내보내기") + '</button>';
-    $("#tc").onchange = function(){ location.href = "insider.html?v=" + view + (this.value !== "all" ? "&tc=" + this.value : ""); };
+    $("#tc").onchange = function(){ location.href = "insider.html?" + (OC ? "oc=" + encodeURIComponent(OC) + (OT ? "&t=" + OT : "") : "v=" + view) + (this.value !== "all" ? "&tc=" + this.value : ""); };
     $("#exp").onclick = function(){
       var csv = [["Ticker","Company","Owner","Relationship","Date","Transaction","Cost (KRW)","Shares","Value (KRW)","Shares Total","DART Filing"]].concat(list.map(function(r){ return [r[2], corpName(r[2], r[3]), owner(r[4]), relEn(r[5]), r[6], r[7], r[8], r[9], (r[8] || 0) * Math.abs(r[9] || 0), r[10], dart(r[0])]; }))
         .map(function(a){ return a.map(function(x){ x = x == null ? "" : String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(","); }).join("\n");
@@ -190,10 +195,18 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
   function insiders(){
     var list = ROWS.filter(function(r){ return tc === "all" || (tc === "buy" ? r[7] === "Buy" : r[7] === "Sale"); });
     var val = function(r){ return Math.abs((r[8] || 0) * (r[9] || 0)); };
-    if (view !== "latest"){
+    if (view !== "latest" && !OC){
       var cut = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
       list = list.filter(function(r){ var own = /10%|주요주주|최대주주/.test(r[5] || ""); return r[1] >= cut && (r[7] === "Buy" || r[7] === "Sale") && (view === "owner" ? own && val(r) >= 1.4e9 : !own && val(r) >= 1.4e8); })
         .sort(function(a, b){ return val(b) - val(a); });
+    }
+    if (OC){
+      list = list.filter(function(r){ return r[4] === OC && (!OT || r[2] === OT); });
+      var nm = owner(OC), h1 = $("#h1");
+      h1.textContent = nm + T(" - Insider Transactions", " 내부자 거래 내역");
+      h1.removeAttribute("style"); h1.className = "ioh";
+      document.title = nm + T(" - Insider Trading - Insider Transactions | koreanstocks", " 내부자 거래 | koreanstocks");
+      var mr = document.createElement("meta"); mr.name = "robots"; mr.content = "noindex, follow"; document.head.appendChild(mr);
     }
     list = list.slice(0, 300);
     controls(list);
@@ -202,7 +215,7 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
     if (!list.length) h += '<tr class="empty"><td colspan="10">' + T("No transactions for this view yet.", "이 보기에 해당하는 거래가 아직 없습니다.") + '</td></tr>';
     list.forEach(function(r){
       var go = F.stock(r[2]);
-      h += '<tr class="' + rowCls(r) + '" data-href="' + go + '"><td><a class="tkc" href="' + go + '" title="' + E(corpName(r[2], r[3])) + '">' + logo(r[2]) + '<b>' + r[2] + '</b></a></td><td title="' + E(r[4]) + '">' + E(owner(r[4])) + '</td><td title="' + E(r[5] || "") + '">' + E(relEn(r[5])) + '</td><td>' + dt(r[6] || r[1]) + '</td><td class="c">' + (KO ? TYPEKO[r[7]] || r[7] : r[7]) + '</td><td class="r">' + (r[8] ? n0(r[8]) : "") + '</td><td class="r">' + n0(Math.abs(r[9] || 0)) + '</td><td class="r">' + (r[8] ? n0(val(r)) : "") + '</td><td class="r">' + n0(r[10]) + '</td><td class="c"><a href="' + dart(r[0]) + '" target="_blank" rel="noopener">' + dt(r[1]) + '</a></td></tr>';
+      h += '<tr class="' + rowCls(r) + '" data-href="' + go + '"><td><a class="tkc" href="' + go + '" title="' + E(corpName(r[2], r[3])) + '">' + logo(r[2]) + '<b>' + r[2] + '</b></a></td><td title="' + E(r[4]) + '"><a href="insider.html?oc=' + encodeURIComponent(r[4]) + '&t=' + r[2] + '">' + E(owner(r[4])) + '</a></td><td title="' + E(r[5] || "") + '">' + E(relEn(r[5])) + '</td><td>' + dt(r[6] || r[1]) + '</td><td class="c">' + (KO ? TYPEKO[r[7]] || r[7] : r[7]) + '</td><td class="r">' + (r[8] ? n0(r[8]) : "") + '</td><td class="r">' + n0(Math.abs(r[9] || 0)) + '</td><td class="r">' + (r[8] ? n0(val(r)) : "") + '</td><td class="r">' + n0(r[10]) + '</td><td class="c"><a href="' + dart(r[0]) + '" target="_blank" rel="noopener">' + dt(r[1]) + '</a></td></tr>';
     });
     $("#tbl").innerHTML = h + '</tbody>';
     $("#note").textContent = T("Every change reported in DART insider ownership filings (directors, officers and major shareholders). Cost is the price per share in the filing; value is shares times cost.", "DART 임원, 주요주주 특정증권등 소유상황보고서의 모든 변동입니다. 단가는 공시에 적힌 주당 가격이고, 금액은 주식 수에 단가를 곱한 값입니다.");
@@ -234,6 +247,17 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
       $("#note").textContent = T("Treasury share purchases, disposals and cancellations decided by boards, from DART.", "이사회가 결정한 자기주식 취득, 처분, 소각 공시입니다 (DART).");
     });
   }
+  // insider_all.json keeps recent weeks only; for one owner, add the older open market purchases from insider.json (same DART filings)
+  function ownerHist(){
+    return j("insider.json").then(function(d){
+      var seen = {}; ROWS.forEach(function(r){ seen[r[0]] = 1; });
+      (d.disclosures || []).forEach(function(x){
+        if (x.repror !== OC || (OT && x.stock_code !== OT) || seen[x.rcept_no]) return;
+        ROWS.push([x.rcept_no, x.rcept_dt, x.stock_code, x.corp_name, x.repror, [x.ofcps, x.main_shrholdr].filter(function(v){ return v && v !== "-"; }).join(", "), x.rcept_dt, "Buy", null, parseFloat(String(x.irds_cnt).replace(/,/g, "")), parseFloat(String(x.total_cnt).replace(/,/g, "")), x.method]);
+      });
+      ROWS.sort(function(a, b){ return a[0] < b[0] ? 1 : -1; });
+    }).catch(function(){});
+  }
   $("#tbl").addEventListener("click", function(e){ if (e.target.closest("a")) return; var tr = e.target.closest("tr[data-href]"); if (tr) location.href = tr.getAttribute("data-href"); });
   tabs();
   document.getElementById("tbl").innerHTML = '<tbody><tr><td style="text-align:center;color:#868ea5;height:60px">' + (F && F.KO ? "불러오는 중" : "Loading") + '</td></tr></tbody>';
@@ -243,7 +267,7 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
     if (a[1]) a[1].forEach(function(r){ if (r[3] === "ETF") return; NAMES[r[0]] = r[1]; KO2T[r[2]] = r[0]; });
     if (tab === "managers") return managers();
     if (tab === "buybacks") return buybacks();
-    return j("insider_all.json").then(function(d){ ROWS = d.rows || []; }).catch(function(){
+    return j("insider_all.json").then(function(d){ ROWS = d.rows || []; if (OC) return ownerHist(); }).catch(function(){
       // until the full feed is built, fall back to the open market purchases file
       return j("insider.json").then(function(d){ ROWS = (d.disclosures || []).map(function(x){ var q = parseFloat(String(x.irds_cnt).replace(/,/g, "")); return [x.rcept_no, x.rcept_dt, x.stock_code, x.corp_name, x.repror, [x.ofcps, x.main_shrholdr].filter(function(v){ return v && v !== "-"; }).join(", "), x.rcept_dt, "Buy", null, q, parseFloat(String(x.total_cnt).replace(/,/g, "")), x.method]; }).sort(function(a, b){ return a[0] < b[0] ? 1 : -1; }); });
     }).then(insiders);

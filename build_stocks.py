@@ -539,7 +539,7 @@ REL_EN = {"본인": "Self", "최대주주 본인": "Largest shareholder", "최�
           "사위": "Son-in-law", "처": "Spouse", "남편": "Spouse", "제수": "Relative", "조카": "Nephew or niece", "질녀": "Niece", "외손": "Grandchild", "기타": "Other"}
 TITLE_EN = [("대표이사 회장", "Chairman and CEO"), ("대표이사 부회장", "Vice Chairman and CEO"), ("대표이사 사장", "President and CEO"), ("대표이사", "CEO"),
             ("명예회장", "Honorary Chairman"), ("부회장", "Vice Chairman"), ("회장", "Chairman"), ("부사장", "EVP"), ("사장", "President"), ("전무", "Senior Managing Director"),
-            ("상무", "Managing Director"), ("이사회 의장", "Board Chair"), ("사외이사", "Independent Director"), ("독립이사", "Independent Director"),
+            ("상무", "Managing Director"), ("위촉임원", "Contract Executive"), ("이사회 의장", "Board Chair"), ("사외이사", "Independent Director"), ("독립이사", "Independent Director"),
             ("기타비상무이사", "Non-Executive Director"), ("감사위원", "Audit Committee Member"), ("상근감사", "Statutory Auditor"), ("감사", "Statutory Auditor"),
             ("사내이사", "Executive Director"), ("이사", "Director"), ("고문", "Adviser"), ("상무보", "Director")]
 
@@ -564,7 +564,7 @@ def title_en(x):
 
 def who_en(x):
     """사람 이름은 영문 이름 사전이나 로마자, 법인은 상장사 영문명. 둘 다 아니면 한글 그대로"""
-    x = (x or "").strip()
+    x = re.sub(r"\s*\(주\s*\d+(?:\s*,\s*\d+)*\)", "", (x or "")).strip()      # 사업보고서 각주 표시 (주1), (주2) 제거
     if not x:
         return ""
     if EN.get("names", {}).get(x):
@@ -803,7 +803,9 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
             big = float(str(x.get("irds_rate")).replace(",", "")) >= 1
         except Exception:
             big = False
-        ins_rows.append(f'<tr class="{"b2" if big else "b"}"><td class="ell2">{esc(person(x.get("repror")))}</td><td class="ell2">{esc(role_en(x))}</td><td>{date_short(x["rcept_dt"])}</td>'
+        own = (x.get("repror") or "").strip()      # Finviz: 내부자 이름은 그 사람의 거래 목록(insidertrading?oc=)으로 연결
+        own_td = f'<a class="tl" href="insider.html?oc={quote(own)}&amp;t={t}">{esc(person(own))}</a>' if own else ""
+        ins_rows.append(f'<tr class="{"b2" if big else "b"}"><td class="ell2">{own_td}</td><td class="ell2">{esc(role_en(x))}</td><td>{date_short(x["rcept_dt"])}</td>'
                         f'<td class="c">{METHOD_FV.get(x.get("method"), "Buy")}</td><td class="r">{n0(x.get("irds_cnt"))}</td><td class="r">{n0(x.get("total_cnt")) or "-"}</td>'
                         f'<td class="r">{pct(x.get("irds_rate")) or "-"}</td><td class="r">{pct(x.get("hold_rate")) if float(x.get("hold_rate") or 0) > 0 else "-"}</td>'
                         f'<td class="r"><a href="{dart(x.get("rcept_no"))}" target="_blank" rel="noopener">{date_short(x["rcept_dt"])}</a></td></tr>')
