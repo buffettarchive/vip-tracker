@@ -556,6 +556,22 @@ def stale(rows):
     return len(prev) == 5 and sum(1 for r in prev if not (r[5] or 0)) >= 4 and len({r[4] for r in prev}) <= 2
 
 
+def suspect(rows):
+    """Yahoo 마지막 봉이 깨진 경우 (094800 12/24: 시가, 고가, 저가, 거래량은 네이버와 같은데 종가만 11,731.53)
+    1) 원화 종가가 정수가 아님 2) 종가가 그 봉의 고가, 저가 밖 3) 직전 종가 대비 가격제한폭 30%를 넘는 등락 (신규 상장 첫 주는 제외)"""
+    if not rows or len(rows) < 2:
+        return False
+    for _, o, h, l, c, v in rows[-60:]:   # 최근 60개 봉 (이동평균, 52주 고저에 쓰이는 구간의 깨진 봉)
+        if c is None:
+            continue
+        if abs(c - round(c)) > 0.01 or (h and l and not (l * 0.999 <= c <= h * 1.001)):
+            return True
+    c, pc = rows[-1][4], rows[-2][4]
+    if c is None:
+        return False
+    return bool(len(rows) > 5 and pc and abs(c / pc - 1) > 0.305)
+
+
 def candle(rows):
     """마지막 봉의 캔들 모양 (Finviz Candlestick 필터와 같은 이름)"""
     if len(rows) < 3:
@@ -1034,11 +1050,22 @@ def main():
     tech = {}
     t0 = time.time()
     def with_naver(c, rows):
-        if stale(rows):
+        bad = suspect(rows)
+        if stale(rows) or bad:
             nrows = naver_daily(listed[c]["stock"])
             if nrows and (not rows or len(nrows) >= 2 and not (len(nrows) >= 5 and stale(nrows))):
+                if bad and suspect(nrows):
+                    # 네이버 봉도 이상하면(30% 넘는 등락 등) 이번에는 시세를 쓰지 않고 직전 공개 행을 유지
+                    log(f"시세 이상 {listed[c]['ko']} {listed[c]['stock']}: Yahoo {rows[-1][4]}, 네이버 {nrows[-1][4]}, 직전 행 유지")
+                    return None
                 YF_STATS["naver"] = YF_STATS.get("naver", 0) + 1
+                if bad:
+                    YF_STATS["bad"] = YF_STATS.get("bad", 0) + 1
+                    log(f"Yahoo 봉 이상 {listed[c]['ko']} {listed[c]['stock']}: 종가 {rows[-1][4]} (고가 {rows[-1][2]}, 저가 {rows[-1][3]}) -> 네이버 일봉 {nrows[-1][4]}")
                 return nrows
+            if bad:
+                log(f"Yahoo 봉 이상 {listed[c]['ko']} {listed[c]['stock']}: 네이버 일봉 없음, 직전 행 유지")
+                return None
         return rows
     with ThreadPoolExecutor(6) as ex:
         futs = {ex.submit(yahoo, s): c for c, s in syms.items()}
@@ -1125,12 +1152,12 @@ def main():
         sh = shares.get(c) or {}
         issued = sh.get("issued")
         price = tc["price"]
-        # DART 주식 총수 점검: 네이버 시가총액(억 원 반올림)과 3배 넘게 어긋나면 단위 오기(천 주, 백만 주로 곱해 적은 회사, 공모 전 주식만 적힌 스팩)
+        # DART 주식 총수 점검: 네이버 시가총액(억 원 반올림)과 2.5배 넘게 어긋나면 단위 오기(천 주, 백만 주로 곱해 적은 회사, 공모 전 주식만 적힌 스팩)
         # 1,000이나 1,000,000으로 나눠 맞으면 그 값, 아니면 네이버 시가총액 / 현재가. DART 값이 없을 때도 같은 추정으로 보충
         nvm = (NAV.get(v["stock"]) or {}).get("mv")
         if nvm and price:
             est = nvm / price
-            if not issued or not (1 / 3 <= issued / est <= 3):
+            if not issued or not (1 / 2.5 <= issued / est <= 2.5):
                 fix = next((issued / f for f in (1e3, 1e6) if issued and 0.85 <= issued / f / est <= 1.15), None)
                 if issued:
                     log(f"주식 수 보정 {v['ko']} {v['stock']}: DART {issued:,.0f} -> {(fix or est):,.0f} ({'단위' if fix else '네이버 시가총액'})")
@@ -1321,7 +1348,9 @@ def main():
         if prev_doc["meta"].get("fields") == FIELDS and (prev_doc["meta"].get("asof") or "") >= (TODAY - dt.timedelta(days=5)).isoformat():
             have = {r_[0] for r_ in out_rows}
             want = {listed[c]["stock"] for c in codes if c not in tech}
-            kept = [list(r_) for r_ in prev_doc["rows"] if r_[0] in want and r_[0] not in have]
+            ic = FIELDS.index("chg")
+            kept = [list(r_) for r_ in prev_doc["rows"] if r_[0] in want and r_[0] not in have
+                    and not (r_[ic] is not None and abs(r_[ic]) > 30.5)]   # 직전 행 자체가 이상치면 유지하지 않음
             ii = FIELDS.index("ipo")
             for r_ in kept:                      # 상장일은 시세와 따로 받으므로 유지 행에도 최신 값
                 r_[ii] = r_[ii] or (ALLT.get(r_[0]) or {}).get("first")
