@@ -1063,6 +1063,8 @@ def main():
                     YF_STATS["bad"] = YF_STATS.get("bad", 0) + 1
                     log(f"Yahoo 봉 이상 {listed[c]['ko']} {listed[c]['stock']}: 종가 {rows[-1][4]} (고가 {rows[-1][2]}, 저가 {rows[-1][3]}) -> 네이버 일봉 {nrows[-1][4]}")
                 return nrows
+            if bad and rows and sum((r[5] or 0) for r in rows[-10:]) == 0:
+                return rows                      # 거래정지 종목: 시세 계산에서 정지로 처리되므로 그대로 (Yahoo 수정주가 소수점)
             if bad:
                 log(f"Yahoo 봉 이상 {listed[c]['ko']} {listed[c]['stock']}: 네이버 일봉 없음, 직전 행 유지")
                 return None
