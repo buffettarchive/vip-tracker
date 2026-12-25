@@ -102,3 +102,16 @@
 - build_i18n, fetch_news, fetch_etf, fetch_biz, fetch_extras가 모두 trlib 사용. 워크플로 5개에 GEMINI_API_KEY 비밀값, GEMINI_MODEL 변수 추가.
 - 워커 dart-pdf-worker.js: DeepL → Gemini(GEMINI_KEY) → Workers AI(AI 바인딩). 제목별 번역 30일 캐시(SHA-1 키), DeepL 456/403/429면 1시간, Gemini 429면 1분 건너뜀. 일부만 번역되면 1분 캐시 후 재시도. 배포는 Cloudflare 대시보드에서 수동.
 - DeepL 사용량 기록: 12/24 02:54Z 701,118 → 10:54Z 706,222 → 17:55Z 838,560 → 23:10Z 855,451. 급증 원인은 ETF 설명 백필(실행당 150개, 약 55,000자, 12/24 2회 실행). 남은 ETF 설명 154개(57,527자), 다음 ETF 실행에서 끝남. 그 외 소비는 하루 2만~6만 자 수준.
+
+## 2026-12-25 일일 성장 업무
+
+- 해외 실제 이용자(GA4, 12/24 하루): 1명 (Melbourne, google/organic, 랜딩 /stock/004920/, 참여 28초). 전일(12/23) 3명, 44초. 제외: (not set) 3, The Dalles 2(/stock/332570/), Council Bluffs 1(모두 비참여 0~2초), Tyvriv(우크라이나, 비참여 2초).
+- 28일(11/27~12/24) 해외 실제 이용자 16명(참여 세션 기준, Springfield, Fort Worth, Lulea, Prineville, Forest City, Groningen, Columbus, Tucson, (not set), 데이터센터 도시 제외).
+- 한국(12/24): 5명(Busan 2, Seoul 2, Gimpo 1), 참여 세션 2. pricing.html?internal=0 랜딩 2건은 운영자 점검으로 보임. Seoul gemini.google.com 1(비참여).
+- Search Console(12/23 확정, 하루): 클릭 2, 노출 1,004, CTR 0.2%, 순위 10.3 (12/22: 클릭 8, 노출 1,010, 순위 10.3). 해외 노출 919, 해외 클릭 2(일본, 호주). 미국 노출 301, 인도 76. 노출 발생 페이지 565개. 28일(11/28~12/23): 클릭 18, 노출 3.98천, CTR 0.5%, 순위 11.2.
+- 주목 검색어(12/23): koos group 순위 4.4, kospi samsung 10.6, krx: 005930 28.3, krx 005930 40.0, krx: 373220 11.0, kosdaq: 402030 10.6, hanwha aerospace 4.2, smec holdings 6.0, 128660(숫자만) 노출 20 순위 9.4. KRX:코드 형식 검색어는 순위가 낮음.
+- 색인: 생성 2.54천(전 1.41천), 미생성 75(발견됨 미색인 56, 크롤링됨 미색인 13, 대체 페이지 5, 리디렉션 1, 5xx 0).
+- 벤치마크: Finviz AMD 종목 페이지 Profile은 Advanced Micro Devices, Inc. engages in the semiconductor business. 처럼 회사를 직접 서술(출처 언급 없음, 12px/16px IBM Plex Sans, #c3c6d0). StockAnalysis CITECH(KRX:004920) 페이지는 title, h1, meta description 모두 KRX:004920 표기.
+- 발견: 우리 사업 개요 영문에 The source says, The source does not state 같은 출처 서술 문장이 1,740개 종목 페이지에 있음(DART 기반 1,924종목, KIRS 1,071종목).
+- 한 일: build_stocks.py tidy_en. 출처가 무엇을 적지 않았는지만 말하는 문장 삭제, DART 사업보고서 기반은 The source says that 같은 머리말만 떼어 회사 직접 서술로(블록 아래 출처 표기는 유지). KIRS 리포트 기반은 리포트 견해일 수 있어 머리말 유지, 전망(The report expects)은 그대로. fetch_ir.py 프롬프트에 규칙 9(출처 서술 금지, 제59기 같은 한글 기수 금지) 추가. 종목 페이지 1,9xx개 갱신.
+- 제안(미실행): 1) 종목 페이지 meta description 앞부분에 KRX:004920 표기 추가(title은 유지) 2) 사업 개요의 과도한 자릿수(KRW 41.449801bn)를 소수 첫째 자리로 단위 환산만(원문 숫자 동일) 3) 노출은 많은데 순위 15위 밖인 /stock/005930/(노출 38, 16.1), /stock/352820/(16.8)에 Finviz처럼 동종 종목 링크 외 업종 페이지(groups) 링크와 이동 경로 보강 점검.

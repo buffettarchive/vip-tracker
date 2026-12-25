@@ -257,6 +257,7 @@ Rules, in order of importance:
 6. Korean fields: formal research style that ends sentences in ~이다 or ~했다. Do not use the words 구조적, 국면, 수준이다, 그 자체, 연결 기준. Do not start sentences with 회사는 or 동사는; use the company name or omit the subject.
 7. Never use the characters em dash, middle dot or double quotation marks in any text value. Use commas instead.
 8. Amounts: English in KRW with bn or tn (KRW 123.4bn), Korean in 억원 or 조원 as in the source.
+9. Outside the points field, describe the company directly, as a reference profile would (for example, Citech makes HiFi network audio). Do not write sentences such as The source says, The filing states or The report does not give; if a fact is not in the source, leave it out. Write periods as FY2025 or 3Q26, never Korean labels such as 제59기.
 
 Return one JSON object and nothing else, with exactly these keys:
 {

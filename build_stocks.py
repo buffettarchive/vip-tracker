@@ -659,6 +659,38 @@ def gov_html(c, r):
 
 PROF_COL = ["#2f91ef", "#8f6ef0", "#22b3c2", "#34c062", "#e8892c", "#b65fa3", "#a8915e", "#676f85"]
 
+# 사업 개요 영문 문장 정리: Finviz 회사 소개(Advanced Micro Devices, Inc. engages in ...)처럼 회사를 직접 서술.
+# 출처가 무엇을 적지 않았는지만 말하는 문장은 빼고, DART 사업보고서 기반은 The source says that 같은 머리말만 뗌(출처는 블록 아래 한 줄에 표시).
+# 한국IR협의회 리포트 기반은 리포트의 견해일 수 있어 머리말을 그대로 둠.
+_SRCW = r"(?:source|filing|report|annual report|business report|document)"
+_NEG = re.compile(r"^(?:The |This )?" + _SRCW + r"(?: text)?(?: also)? (?:does not|do not|did not|doesn't|gives no|names no|provides no|offers no|includes no|contains no|lists no|has no|discloses no|shows no|mentions no|states no|reports no|is silent)\b", re.I)
+_PRE = re.compile(r"^(?:The |This )" + _SRCW + r"(?: also)? (?:says|states|notes|reports|explains|adds|indicates|mentions)(?: that)?,? ", re.I)
+
+
+_IT = re.compile(r"^It(?: also)? (?:says|states|notes|reports|explains|adds|indicates|mentions)(?: that)?,? ")
+
+
+def tidy_en(txt, typ):
+    if not txt or not isinstance(txt, str):
+        return txt
+    sents = re.split(r"(?<=[.])\s+(?=[A-Z])", txt.strip())
+    out, dropped = [], False
+    for i, s in enumerate(sents):
+        nxt = sents[i + 1] if i + 1 < len(sents) else ""
+        if _NEG.match(s) and (not nxt.startswith("It ") or (typ == "dart" and _IT.match(nxt))):
+            dropped = True
+            continue
+        if typ == "dart":
+            m = _PRE.match(s) or (_IT.match(s) if dropped else None)
+            if m and len(s) - m.end() > 20:
+                rest = s[m.end():]
+                if m.group(0).rstrip(", ").endswith(" that"):
+                    rest = rest.replace(" and that ", " and ").replace(", and that ", ", and ")
+                s = rest[0].upper() + rest[1:]
+        out.append(s)
+        dropped = False
+    return " ".join(out)
+
 
 def profile_html(t, name, ko, prof, notes, lang="en"):
     """기업 프로필 (한국IR협의회 리포트나 DART 사업보고서를 바탕으로 다시 쓴 요약)과 작성자 메모"""
@@ -668,11 +700,12 @@ def profile_html(t, name, ko, prof, notes, lang="en"):
                    f'<div class="by">{esc(notes.get("author") or "koreanstocks")}, {esc(notes.get("date") or "")}</div></div>')
     if not prof:
         return "".join(out)
-    L = lambda o: (o or {}).get(lang) if isinstance(o, dict) else None
+    typ = (prof.get("source") or {}).get("type")
+    L = lambda o: ((tidy_en(o.get(lang), typ) if lang == "en" else o.get(lang)) if isinstance(o, dict) else None)
     b = ['<div class="bp">']
     if L(prof.get("tagline")):
         b.append(f'<div class="tag">{esc(L(prof["tagline"]))}</div>')
-    ov = L(prof.get("overview")) or []
+    ov = [x for x in ((tidy_en(x, typ) for x in (prof.get("overview") or {}).get(lang) or []) if lang == "en" else ((prof.get("overview") or {}).get(lang) or [])) if x]
     b.append('<div class="cols"><div>')
     b.append("".join(f"<p>{esc(x)}</p>" for x in ov))
     if prof.get("products"):
