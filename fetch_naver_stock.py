@@ -76,6 +76,7 @@ def one(t):
         ti = {x.get("code"): x.get("value") for x in j.get("totalInfos") or []}
         out["mv"] = won(ti.get("marketValue"))          # 시가총액 (억 원 단위로 반올림된 값): DART 주식 총수 점검과 보충용
         out["per"], out["eps"] = n(ti.get("per")), n(ti.get("eps"))      # 네이버 PER, EPS (대조용)
+        out["lc"] = n(ti.get("lastClosePrice"))         # 전일(한국거래소 기준가). 배당락 등으로 전일 종가와 다를 수 있어 등락률 기준으로 씀
         c = j.get("consensusInfo") or {}
         out["rec"], out["tgt"] = n(c.get("recommMean")), n(c.get("priceTargetMean"))
         out["rec_d"] = c.get("createDate")

@@ -699,6 +699,7 @@ def technicals(rows, bench=None):
            "gap": (o / p - 1) * 100 if o else None,
            # 종목 페이지 시세표용: 전일 종가, 당일 시가, 고가, 저가, 52주 최고가와 최저가 (원)
            "prev": p, "open": o, "high": h, "low": l, "first": dt.datetime.fromtimestamp(rows[0][0], KST).date().isoformat(),
+           "lastd": dt.datetime.fromtimestamp(t, KST).strftime("%Y%m%d"),
            "h52": max((r[2] or r[4]) for r in rows[-252:]), "l52": min((r[3] or r[4]) for r in rows[-252:])}
     # 거래정지 뒤 재개한 날: 직전 봉이 거래량 0(정지 기간)이고 등락이 가격제한폭(30%)을 넘으면, 한국거래소가 재개 기준가를
     # 새로 정한 것이라(감자, 병합, 정지 해제 평가 등) 정지 전 종가 대비 변동률은 실제 하루 등락이 아님. 기준가를 알 수 없어 비움
@@ -1154,6 +1155,12 @@ def main():
         sh = shares.get(c) or {}
         issued = sh.get("issued")
         price = tc["price"]
+        # 등락률은 네이버, 한국거래소처럼 기준가(전일) 대비: 배당락, 권리락 등으로 기준가가 전일 종가와 다르면 네이버 전일 값을 씀
+        # (094800 12/24: 전일 종가 7,240, 기준가 7,100, 공식 등락 0.00%). 네이버 값이 같은 거래일이고 전일 종가의 15% 안일 때만
+        nvd = NAV.get(v["stock"]) or {}
+        lc = nvd.get("lc")
+        if lc and tc.get("prev") and nvd.get("td") == tc.get("lastd") and lc != tc["prev"] and 0.85 <= lc / tc["prev"] <= 1.15:
+            tc = dict(tc, prev=lc, chg=(price / lc - 1) * 100, gap=((tc["open"] / lc - 1) * 100 if tc.get("open") else tc.get("gap")))
         # DART 주식 총수 점검: 네이버 시가총액(억 원 반올림)과 2.5배 넘게 어긋나면 단위 오기(천 주, 백만 주로 곱해 적은 회사, 공모 전 주식만 적힌 스팩)
         # 1,000이나 1,000,000으로 나눠 맞으면 그 값, 아니면 네이버 시가총액 / 현재가. DART 값이 없을 때도 같은 추정으로 보충
         nvm = (NAV.get(v["stock"]) or {}).get("mv")
