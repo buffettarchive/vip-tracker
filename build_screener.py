@@ -556,7 +556,7 @@ def stale(rows):
     return len(prev) == 5 and sum(1 for r in prev if not (r[5] or 0)) >= 4 and len({r[4] for r in prev}) <= 2
 
 
-def suspect(rows):
+def bad_bars(rows):
     """Yahoo 마지막 봉이 깨진 경우 (094800 12/24: 시가, 고가, 저가, 거래량은 네이버와 같은데 종가만 11,731.53)
     1) 원화 종가가 정수가 아님 2) 종가가 그 봉의 고가, 저가 밖 3) 직전 종가 대비 가격제한폭 30%를 넘는 등락 (신규 상장 첫 주는 제외)"""
     if not rows or len(rows) < 2:
@@ -1050,11 +1050,11 @@ def main():
     tech = {}
     t0 = time.time()
     def with_naver(c, rows):
-        bad = suspect(rows)
+        bad = bad_bars(rows)
         if stale(rows) or bad:
             nrows = naver_daily(listed[c]["stock"])
             if nrows and (not rows or len(nrows) >= 2 and not (len(nrows) >= 5 and stale(nrows))):
-                if bad and suspect(nrows):
+                if bad and bad_bars(nrows):
                     # 네이버 봉도 이상하면(30% 넘는 등락 등) 이번에는 시세를 쓰지 않고 직전 공개 행을 유지
                     log(f"시세 이상 {listed[c]['ko']} {listed[c]['stock']}: Yahoo {rows[-1][4]}, 네이버 {nrows[-1][4]}, 직전 행 유지")
                     return None
