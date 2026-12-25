@@ -556,6 +556,13 @@ def stale(rows):
     return len(prev) == 5 and sum(1 for r in prev if not (r[5] or 0)) >= 4 and len({r[4] for r in prev}) <= 2
 
 
+# DART 주식 총수 공시가 없는 회사(리츠 등)의 상장주식수. 네이버, 다음, FnGuide가 같은 값을 보일 때만 적음 (확인일)
+# 네이버 시가총액과 2.5배 넘게 어긋나면 아래 점검에서 다시 네이버 기준으로 바뀜
+SHARES_FIX = {
+    "094800": 92834331,   # 맵스리얼티 2026-12-25 네이버, 다음 listedShareCount, FnGuide
+}
+
+
 def bad_bars(rows):
     """Yahoo 마지막 봉이 깨진 경우 (094800 12/24: 시가, 고가, 저가, 거래량은 네이버와 같은데 종가만 11,731.53)
     1) 원화 종가가 정수가 아님 2) 종가가 그 봉의 고가, 저가 밖 3) 직전 종가 대비 가격제한폭 30%를 넘는 등락 (신규 상장 첫 주는 제외)"""
@@ -1153,6 +1160,8 @@ def main():
         r, rfs = pick_fs(recent.get(c))
         g = lambda d, k, f="th": (d or {}).get(k, {}).get(f) if d else None
         sh = shares.get(c) or {}
+        if not sh.get("issued") and v["stock"] in SHARES_FIX:
+            sh = dict(sh, issued=SHARES_FIX[v["stock"]])
         issued = sh.get("issued")
         price = tc["price"]
         # 등락률은 네이버, 한국거래소처럼 기준가(전일) 대비: 배당락, 권리락 등으로 기준가가 전일 종가와 다르면 네이버 전일 값을 씀
