@@ -1,10 +1,9 @@
-"""점검: 094800 네이버 현재가 기준가와 일봉"""
-import datetime as dt, json, requests
+"""점검: 네이버 통합 정보에 상장주식수가 있는지"""
+import json, requests
 S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0"
-for c in ["094800", "005930"]:
-    b = S.get(f"https://m.stock.naver.com/api/stock/{c}/basic", timeout=20).json()
-    print(c, {k: b.get(k) for k in ("closePrice", "compareToPreviousClosePrice", "fluctuationsRatio", "localTradedAt", "marketStatus", "tradeStopType")})
-    d = S.get(f"https://api.stock.naver.com/chart/domestic/item/{c}/day", params={"startDateTime": "202612150000", "endDateTime": "202612252359"}, timeout=20).json()
-    print(c, [(x["localDate"], x["closePrice"], x["openPrice"], x["accumulatedTradingVolume"]) for x in d])
-    t = S.get(f"https://m.stock.naver.com/api/stock/{c}/price", params={"pageSize": 6, "page": 1}, timeout=20)
-    print(c, "price", t.text[:700])
+j = S.get("https://m.stock.naver.com/api/stock/094800/integration", timeout=20).json()
+print("TOTAL", [(x.get("code"), x.get("key"), x.get("value")) for x in j.get("totalInfos", [])])
+s = json.dumps(j, ensure_ascii=False)
+import re
+for k in re.findall(r'"([A-Za-z]*(?:[Ss]hare|[Ss]tock[Cc]n|listed)[A-Za-z]*)"\s*:\s*("?[^,]{0,30})', s)[:20]:
+    print("KEY", k)
