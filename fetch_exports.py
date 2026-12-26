@@ -32,10 +32,12 @@ KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(KST)
 CUR = NOW.year * 100 + NOW.month                     # 진행 중인 달: B1, C에서 쓰지 않음
 START_A, START_B = 201601, 201001
-MAX_CALLS = 300
+MAX_CALLS = 1200
 S = requests.Session()
 CALLS = [0]
 TAX = json.load(open("exports_taxonomy.json", encoding="utf-8"))
+COS = json.load(open("exports_companies.json", encoding="utf-8"))["items"]   # 종목과 HS 품목 연결
+START_CO = 201601                                   # 종목 연결에만 쓰는 HS는 2016년부터
 os.makedirs("exports_cache", exist_ok=True)
 
 
@@ -190,10 +192,18 @@ def fetch_hs(backfill, meta):
     prods = TAX["hs_products"]
     raw = load("exports_cache/hs.json", {})            # {조회 코드: {연월: {HS10: [달러, kg]}}}
     names = load("exports_cache/hs_names.json", {})
+    cov = load("exports_cache/hs_cov.json", {})        # 조회 코드별로 전체를 받아 둔 앞자리
     last = ym_add(CUR, -1)
-    for q in sorted({q for d in prods for q in d["query"]}):
-        want = tuple(p for d in prods if q in d["query"] for p in d["prefix"])
-        start = START_B if (backfill or not raw.get(q)) else ym_add(last, -11)
+    base = {q for d in prods for q in d["query"]}
+    wants = {q: {p for d in prods if q in d["query"] for p in d["prefix"]} for q in base}
+    for d in COS:
+        for p in d["hs"]:
+            wants.setdefault("33" if p.startswith("33") else p[:4], set()).add(p)
+    for q in sorted(wants):
+        want = tuple(sorted(wants[q]))
+        full = backfill or not raw.get(q) or not set(want) <= set(cov.get(q, []))
+        start = (START_B if q in base else START_CO) if full else ym_add(last, -11)
+        cov[q] = sorted(want)
         for s, e in windows(start, last, 12):
             got, tot, total_row = {}, 0, None
             for it in call("Itemtrade/getItemtradeList", strtYymm=str(s), endYymm=str(e), hsSgn=q):
@@ -217,6 +227,7 @@ def fetch_hs(backfill, meta):
         raw[q] = dict(sorted(raw.get(q, {}).items()))
     json.dump(raw, open("exports_cache/hs.json", "w"), separators=(",", ":"), sort_keys=True)
     json.dump(names, open("exports_cache/hs_names.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    json.dump(cov, open("exports_cache/hs_cov.json", "w"), indent=0, sort_keys=True)
     rows = []
     for ym in sorted({y for q in raw.values() for y in q}):
         for d in prods:
