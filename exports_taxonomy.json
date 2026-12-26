@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "basis": "관세청 현행 수출 성질별 분류 (5자리 성질부호). 근거: data.go.kr 15049720 관세청_HSK별 신성질별_성질별 분류 2026-01-01판, 2026-12-26 프로브에서 10대 품목 성질 코드 합 = 10일 잠정 월간 값 100.0% 확인",
+  "prov_items": ["total", "semi", "steel", "car", "oil", "wireless", "ship", "autoparts", "computer", "precision", "appliance"],
+  "industries": [
+    {"id": "semi", "ko": "반도체", "en": "Semiconductors", "prov": 1, "codes": ["44301", "44302", "44303", "44304", "44305", "44306", "44307", "44308"], "note_ko": "실리콘 웨이퍼 포함", "note_en": "Includes silicon wafers"},
+    {"id": "steel", "ko": "철강제품", "en": "Steel products", "prov": 2, "codes": ["42101", "42201", "42301", "42401", "42501", "42601", "42701", "42801", "42901", "42A01", "42B01"], "note_ko": "관세청 분류상 비철금속과 기타 금속제품 포함", "note_en": "Includes non-ferrous metals and other metal products, as Korea Customs Service classifies them"},
+    {"id": "car", "ko": "승용차", "en": "Passenger cars", "prov": 3, "codes": ["45101"], "note_ko": "", "note_en": ""},
+    {"id": "oil", "ko": "석유제품", "en": "Petroleum products", "prov": 4, "codes": ["21601", "21602", "21603", "21604"], "note_ko": "", "note_en": ""},
+    {"id": "wireless", "ko": "무선통신기기", "en": "Wireless communication devices", "prov": 5, "codes": ["44205"], "note_ko": "", "note_en": ""},
+    {"id": "ship", "ko": "선박", "en": "Ships", "prov": 6, "codes": ["45501"], "note_ko": "", "note_en": ""},
+    {"id": "autoparts", "ko": "자동차부품", "en": "Auto parts", "prov": 7, "codes": ["45301"], "note_ko": "", "note_en": ""},
+    {"id": "computer", "ko": "컴퓨터 주변기기", "en": "Computer peripherals", "prov": 8, "codes": ["44202"], "note_ko": "SSD 등 저장장치 포함, 컴퓨터 본체 제외", "note_en": "Includes storage such as SSDs, excludes computers"},
+    {"id": "precision", "ko": "정밀기기", "en": "Precision instruments", "prov": 9, "codes": ["43501"], "note_ko": "", "note_en": ""},
+    {"id": "appliance", "ko": "가전제품", "en": "Home appliances", "prov": 10, "codes": ["44101", "44102", "44103", "44104", "44105", "44106", "44107", "44108"], "note_ko": "", "note_en": ""},
+    {"id": "resin", "ko": "합성수지", "en": "Synthetic resins", "prov": null, "codes": ["41601", "41701", "41801", "41901"], "note_ko": "폴리에틸렌, 폴리프로필렌, 폴리에스테르, 기타 인조플라스틱", "note_en": "Polyethylene, polypropylene, polyester and other plastics"},
+    {"id": "semieq", "ko": "반도체 제조용 장비", "en": "Semiconductor equipment", "prov": null, "codes": ["43A01", "43A02"], "note_ko": "제조용 장비와 장비부품", "note_en": "Equipment and equipment parts"},
+    {"id": "pharma", "ko": "의약품", "en": "Pharmaceuticals", "prov": null, "codes": ["41401"], "note_ko": "", "note_en": ""},
+    {"id": "battery", "ko": "축전기 및 전지", "en": "Capacitors and batteries", "prov": null, "codes": ["44403"], "note_ko": "관세청 분류 이름 그대로. 축전기와 1차전지 포함, 이차전지만의 수치가 아님", "note_en": "Korea Customs Service category. Includes capacitors and primary cells, not rechargeable batteries alone"},
+    {"id": "display", "ko": "디스플레이 패널", "en": "Display panels", "prov": null, "codes": ["44A01", "44A02"], "note_ko": "액정디바이스와 기타 디스플레이 패널", "note_en": "Liquid crystal devices and other display panels"}
+  ],
+  "phase2_notes": [
+    "battery(44403): 1차전지 포함. 2단계 종목 매핑 후보 비츠로셀(082920, 리튬 1차전지). 매핑 전 사업보고서로 품목 확인",
+    "화장품: 별도 성질 코드 없음(HS 3303~3307이 4Z001 기타에 포함). 넣으려면 HS 기반(B2) 별도 계열로"
+  ]
+}

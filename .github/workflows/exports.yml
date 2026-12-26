@@ -1,0 +1,46 @@
+name: 수출통계 갱신
+
+# 관세청 10일 잠정(11일, 21일, 다음 달 1일 공표)과 월간 확정(15일경)을 매일 두 번 확인: 한국시간 10:10, 16:10
+on:
+  schedule:
+    - cron: '10 1 * * *'
+    - cron: '10 7 * * *'
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: '월별 성질별 전체 다시 받기 (2010-01부터)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exports
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: 수집
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python fetch_exports.py ${{ inputs.backfill && '--backfill' || '' }}
+      - name: 데이터 검증 (CRIT이면 커밋하지 않음)
+        run: python ops/exports_check.py
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/exports_prov.json docs/exports_monthly.json exports_cache/
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "exports: Korea Customs Service export data"
+            for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break; sleep 9; done
+          fi
