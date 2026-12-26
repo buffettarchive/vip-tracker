@@ -334,7 +334,7 @@ table.mk td{height:21px}
     var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.fillStyle = "#22262f"; g.fillRect(0, 0, W, H);
     var font = function(w, s){ return w + " " + s + "px 'IBM Plex Sans', sans-serif"; };
-    var L = 41, R = W - 41, Tp = 30, B = H - 31;
+    var L = 41, R = W - 41, Tp = 30, B = H - 31, PL = 10;   // no volume for FX and yields: candles start near the left edge instead of a volume bar
     g.textBaseline = "alphabetic"; g.textAlign = "left";
     g.fillStyle = "#c3c6d0"; g.font = font(600, 15); g.fillText(name, L, 22);
     var nw = g.measureText(name).width;
@@ -350,21 +350,21 @@ table.mk td{height:21px}
     g.textAlign = "center"; g.font = font(600, 6.5); g.fillStyle = "#868ea5"; g.fillText("DAILY", 20, H - 8);
     var lo = Math.min.apply(null, d.l), hi = Math.max.apply(null, d.h), pad = (hi - lo) * .06 || last * .001;
     lo -= pad; hi += pad;
-    var cw = (R - L) / n, X = function(i){ return L + (i + .5) * cw; }, Y = function(v){ return B - (v - lo) / (hi - lo) * (B - Tp); }, ly = Y(last);
+    var cw = (R - PL) / n, X = function(i){ return PL + (i + .5) * cw; }, Y = function(v){ return B - (v - lo) / (hi - lo) * (B - Tp); }, ly = Y(last);
     var raw = (hi - lo) / Math.max(2, Math.floor((B - Tp) / 15)), mag = Math.pow(10, Math.floor(Math.log10(raw))), step = mag;
     [1, 2, 2.5, 5, 10].some(function(k){ step = k * mag; return step >= raw; });
     var sd = step < 1 ? Math.min(3, Math.max(1, -Math.floor(Math.log10(step)) + (step / mag === 2.5 ? 1 : 0))) : 0;
     g.font = font(500, 11); g.textAlign = "left"; g.textBaseline = "middle";
     for (var v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step){
       var y = Math.round(Y(v)) + .5;
-      g.strokeStyle = "#2c303b"; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.setLineDash([]);
+      g.strokeStyle = "#2c303b"; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(PL, y); g.lineTo(R, y); g.stroke(); g.setLineDash([]);
       if (Math.abs(y - ly) < 11) continue;
       g.fillStyle = "#a3a8b9"; g.fillText(v.toFixed(sd), R + 6, y);
     }
     // months
     g.textAlign = "center"; g.textBaseline = "alphabetic"; g.font = font(500, 11); g.fillStyle = "#a3a8b9";
     var lastM = -1;
-    for (var i = 0; i < n; i++){ var m = new Date((d.t[i] + 9 * 3600) * 1000).getUTCMonth(); if (m !== lastM){ if (lastM >= 0 && X(i) > L + 12 && X(i) < R - 12) g.fillText(KO ? (m + 1) + "월" : MON[m], X(i), H - 9); lastM = m; } }
+    for (var i = 0; i < n; i++){ var m = new Date((d.t[i] + 9 * 3600) * 1000).getUTCMonth(); if (m !== lastM){ if (lastM >= 0 && X(i) > 44 && X(i) < R - 12) g.fillText(KO ? (m + 1) + "월" : MON[m], X(i), H - 9); lastM = m; } }
     // candles
     var bw = Math.max(1, cw * .6);
     for (var j = 0; j < n; j++){
