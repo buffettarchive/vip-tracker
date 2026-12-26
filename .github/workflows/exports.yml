@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/exports_prov.json docs/exports_monthly.json exports_cache/
+          git add docs/exports_prov.json docs/exports_monthly.json docs/exports_hs.json exports_cache/
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "exports: Korea Customs Service export data"
             for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break; sleep 9; done

@@ -164,6 +164,37 @@ for lst in (P["meta"]["items"], M["meta"]["industries"]):
         if x.get("note_en") and HANGUL.search(x["note_en"]):
             crit(f"영문 메모에 한글 {x['id']}")
 
+# ── 11. HS 품목 (B2) ─────────────────────────────────────────
+H = load("docs/exports_hs.json")
+hv, prods = {}, H["meta"]["products"]
+for r in H["rows"]:
+    ym, pid, usd, kg = r
+    if (ym, pid) in hv:
+        crit(f"HS 중복 {ym} {pid}")
+    hv[(ym, pid)] = usd
+    if usd < 0 or kg < 0:
+        crit(f"HS 음수 {r}")
+    if ym > M["meta"]["asof"]:
+        crit(f"HS에 asof 이후 달 {ym}")
+for d in prods:
+    have = sorted(ym for ym, p in hv if p == d["id"])
+    if not have:
+        crit(f"HS 자료 없음 {d['id']}")
+        continue
+    if have != [m for m in mm if have[0] <= m <= have[-1]] or have[-1] != M["meta"]["asof"]:
+        crit(f"HS 중간 결측 또는 최신 달 없음 {d['id']} {have[0]}~{have[-1]} {len(have)}개월")
+    if have[0] != 201001:
+        warn(f"HS {d['id']} 시작 {have[0]}")
+    if HANGUL.search(d["en"] + d["note_en"]) or BANNED.search(d["en"] + d["ko"] + d["note_en"] + d["note_ko"]):
+        crit(f"HS 라벨 {d['id']}")
+# 상위 분류보다 클 수 없음: 메모리 <= 반도체, 리튬이온 <= 축전기 및 전지
+for ym in mm:
+    for a, b in (("hs_memory", "semi"), ("hs_liion", "battery")):
+        if (ym, a) in hv and hv[(ym, a)] > B.get((ym, b), 0):
+            crit(f"HS {a} {hv[(ym, a)]:,} > 업종 {b} {B.get((ym, b)):,} ({ym})")
+    if (ym, "hs_cosmetics") in hv and hv[(ym, "hs_cosmetics")] > (nat[str(ym)].get("4Z001") or [0])[0]:
+        warn(f"화장품이 성질 4Z001보다 큼 {ym}")
+
 # ── WARN: 기저효과, 신선도 ─────────────────────────────────────
 for (ym, ind), v in B.items():
     p = B.get((ym_add(ym, -12), ind))

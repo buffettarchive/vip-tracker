@@ -214,6 +214,8 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
     tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs)
     logo = f'<span class="logo" style="position:relative">{esc((name or t)[0])}</span>'
     ld = {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "alternateName": ko, "tickerSymbol": f"KOSPI:{t}", "url": f"{SITE}/stock/{t}/"}
+    # Peers written into the page as plain links, same markup stock.js used to add
+    peer_tk = "".join(f'<a class="tk" href="stock/{p}/" title="{esc(nm or "")}"><i>{p[0]}<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{p}.svg" alt="" loading="lazy" onerror="this.remove()"></i>{p}</a>' for p, nm in peers)
     data = {"peers": peers, "fil": []}
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
@@ -242,7 +244,7 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
     <div class="pane" id="pane"><canvas id="cv"></canvas><div class="leg" id="cleg"></div><div class="zm"><button type="button" data-z="-1" title="Zoom out">&minus;</button><button type="button" data-z="1" title="Zoom in">+</button></div></div>
   </section>
   <div class="ad" data-ad="leader" hidden style="margin-bottom:16px"></div>
-  <div class="lnk"><div class="row" id="peers"><a href="etf.html">Peers</a></div><a class="to" href="#holdings">Scroll to Holdings &darr;</a></div>
+  <div class="lnk"><div class="row" id="peers"{"" if peer_tk else " hidden"}><a href="etf.html">Peers</a>{peer_tk}</div><a class="to" href="#holdings">Scroll to Holdings &darr;</a></div>
   {snap}
   {hold_html}
   {flow_html}
@@ -254,7 +256,7 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
 </main>
 {footer}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=7"></script>
+<script src="stock/stock.js?v=11"></script>
 </body>
 </html>
 """

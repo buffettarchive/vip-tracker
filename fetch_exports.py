@@ -2,11 +2,14 @@
 
   A  수출 주요품목별 10일 단위 잠정치 (15157908): 전체와 10대 품목, 1~10일, 1~20일, 월간 누적, 천 달러, 2016-01부터
   B1 성질별 수출입실적 (15102109): 성질 코드별 월간 수출, 달러, 2010-01부터. 업종은 exports_taxonomy.json의 성질 코드 합
+  B2 품목별 수출입실적: HS 코드별 월간 수출, 달러, 2010-01부터. 품목은 exports_taxonomy.json의 hs_products (업종과 겹침)
   C  수출입총괄 (15102108): 월간 총수출, 달러. 검증용 (진행 중인 달 값도 주므로 지난 달까지만 씀)
 
 출력
   docs/exports_prov.json      A 원자료 (천 달러)
   docs/exports_monthly.json   업종 월별 (달러, 중량 kg)
+  docs/exports_hs.json        HS 품목 월별 (달러, 중량 kg)
+  exports_cache/hs.json       B2 HS 10자리별 원자료 (hs_products에 걸리는 코드만)
   exports_cache/nature.json   B1 성질 코드별 원자료 (업종 정의를 바꿔도 다시 받지 않게)
   exports_cache/total_c.json  C 월간 총수출 (검증용)
   exports_cache/prov_seen.json  A 각 구간을 처음 받은 날 (공표일 필드가 API에 없어 우리가 처음 본 날로 기록)
@@ -182,12 +185,59 @@ def fetch_monthly(backfill):
     return doc
 
 
+# ── B2 HS 품목별: 증분 (최근 12개월), 처음 보는 조회 코드나 --backfill이면 전체 ──
+def fetch_hs(backfill, meta):
+    prods = TAX["hs_products"]
+    raw = load("exports_cache/hs.json", {})            # {조회 코드: {연월: {HS10: [달러, kg]}}}
+    names = load("exports_cache/hs_names.json", {})
+    last = ym_add(CUR, -1)
+    for q in sorted({q for d in prods for q in d["query"]}):
+        want = tuple(p for d in prods if q in d["query"] for p in d["prefix"])
+        start = START_B if (backfill or not raw.get(q)) else ym_add(last, -11)
+        for s, e in windows(start, last, 12):
+            got, tot, total_row = {}, 0, None
+            for it in call("Itemtrade/getItemtradeList", strtYymm=str(s), endYymm=str(e), hsSgn=q):
+                if it.get("year") == "총계":
+                    total_row = num(it.get("expDlr"))
+                    continue
+                ym, code, usd = int(it["year"].replace(".", "")), it["hsCode"], num(it.get("expDlr"))
+                tot += usd or 0
+                if not code.startswith(q):
+                    raise SystemExit(f"조회 코드 밖의 행 {q} {code}")
+                if ym >= CUR or not code.startswith(want):
+                    continue
+                if code in got.setdefault(str(ym), {}):
+                    raise SystemExit(f"중복 행 {ym} {code}")
+                got[str(ym)][code] = [usd, num(it.get("expWgt"))]
+                names[code] = it.get("statKor", "")
+            if total_row is not None and total_row != tot:
+                raise SystemExit(f"B2 행 합 {tot:,} != 총계 행 {total_row:,} ({q} {s}~{e})")
+            raw.setdefault(q, {}).update(got)
+        log(f"품목별 {q}: {len(raw.get(q, {}))}개월")
+        raw[q] = dict(sorted(raw.get(q, {}).items()))
+    json.dump(raw, open("exports_cache/hs.json", "w"), separators=(",", ":"), sort_keys=True)
+    json.dump(names, open("exports_cache/hs_names.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    rows = []
+    for ym in sorted({y for q in raw.values() for y in q}):
+        for d in prods:
+            have = [v for q in d["query"] for c, v in raw.get(q, {}).get(ym, {}).items() if c.startswith(tuple(d["prefix"]))]
+            if have:                                    # 코드가 없는 달은 결측 (0으로 채우지 않음)
+                rows.append([int(ym), d["id"], sum(v[0] or 0 for v in have), sum(v[1] or 0 for v in have)])
+    return {"meta": {
+        "schema": 1, "updated": NOW.isoformat(timespec="minutes"), "source": "Korea Customs Service, data.go.kr, exports and imports by item (HS)",
+        "unit": "usd", "asof": meta["asof"], "final_through": meta["final_through"],
+        "products": [{k: d[k] for k in ("id", "ko", "en", "prefix", "note_ko", "note_en")} for d in prods],
+        "fields": ["ym", "id", "usd", "kg"]}, "rows": rows}
+
+
 def main():
     if not KEY:
         sys.exit("DATA_GO_KR_KEY 없음")
     backfill = "--backfill" in sys.argv
     prov = fetch_prov()
     mon = fetch_monthly(backfill)
+    hs = fetch_hs(backfill, mon["meta"])
+    save_if_changed("docs/exports_hs.json", hs)
     a = save_if_changed("docs/exports_prov.json", prov)
     b = save_if_changed("docs/exports_monthly.json", mon)
     log(f"잠정 최신 {prov['meta']['latest']}, 월별 {mon['meta']['start']}~{mon['meta']['asof']} 확정 {mon['meta']['final_through']}, "

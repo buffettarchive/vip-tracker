@@ -19,6 +19,13 @@
     {"id": "battery", "ko": "축전기 및 전지", "en": "Capacitors and batteries", "prov": null, "codes": ["44403"], "note_ko": "관세청 분류 이름 그대로. 축전기와 1차전지 포함, 이차전지만의 수치가 아님", "note_en": "Korea Customs Service category. Includes capacitors and primary cells, not rechargeable batteries alone"},
     {"id": "display", "ko": "디스플레이 패널", "en": "Display panels", "prov": null, "codes": ["44A01", "44A02"], "note_ko": "액정디바이스와 기타 디스플레이 패널", "note_en": "Liquid crystal devices and other display panels"}
   ],
+  "hs_products": [
+    {"id": "hs_memory", "ko": "메모리 반도체", "en": "Memory chips", "query": ["8542"], "prefix": ["854232"], "note_ko": "HS 8542.32. DRAM, 플래시 메모리, 복합구조칩 등 메모리 집적회로. SSD는 제외", "note_en": "HS 8542.32. DRAM, flash and other memory integrated circuits. SSDs are not included"},
+    {"id": "hs_cosmetics", "ko": "화장품", "en": "Cosmetics", "query": ["33"], "prefix": ["3303", "3304", "3305", "3306", "3307"], "note_ko": "HS 3303~3307. 향수, 기초와 색조 화장품, 두발용, 구강 위생용, 면도와 목욕용 제품", "note_en": "HS 3303 to 3307. Perfumes, skin care and make-up, hair, oral hygiene, shaving and bath products"},
+    {"id": "hs_noodles", "ko": "라면", "en": "Instant noodles (ramyeon)", "query": ["1902"], "prefix": ["1902301010"], "note_ko": "HS 1902.30.1010", "note_en": "HS 1902.30.1010 in the Korean tariff schedule"},
+    {"id": "hs_liion", "ko": "리튬이온 축전지", "en": "Lithium-ion batteries", "query": ["8507"], "prefix": ["850760"], "note_ko": "HS 8507.60. 국내에서 수출한 물량만이며 해외 공장 생산분은 제외. 품목 코드가 생긴 2012년부터", "note_en": "HS 8507.60. Exports from Korea only, not output of overseas plants. The code exists since 2012"},
+    {"id": "hs_transformer", "ko": "유입식 변압기", "en": "Liquid-filled transformers", "query": ["8504"], "prefix": ["850421", "850422", "850423"], "note_ko": "HS 8504.21~8504.23. 전력용 대형 변압기 포함", "note_en": "HS 8504.21 to 8504.23. Includes large power transformers"}
+  ],
   "phase2_notes": [
     "battery(44403): 1차전지 포함. 2단계 종목 매핑 후보 비츠로셀(082920, 리튬 1차전지). 매핑 전 사업보고서로 품목 확인",
     "화장품: 별도 성질 코드 없음(HS 3303~3307이 4Z001 기타에 포함). 넣으려면 HS 기반(B2) 별도 계열로"
