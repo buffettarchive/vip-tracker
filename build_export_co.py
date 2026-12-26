@@ -6,6 +6,7 @@
 매출: DART 주요계정(fin3) 누적값의 차. 2024년은 2025년 보고서의 전년 비교치.
 """
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -62,6 +63,25 @@ def revenue():
     return out
 
 
+def static_table(doc):
+    """exports.html 원문에 종목별 표를 넣음 (스크립트 전에도, 검색 로봇에도 보이게). 화면의 표는 스크립트가 다시 그림"""
+    p = "docs/exports.html"
+    s = open(p, encoding="utf-8").read()
+    S = {(r[1], r[0]): r[2] for r in doc["rows"]}
+    pr = {x["id"]: x["en"] for x in doc["meta"]["products"]}
+    a = doc["meta"]["asof"]
+    f = lambda v: "-" if v is None else f"{v * 100:.2f}%"
+    tr = ""
+    for i, c in enumerate(doc["cos"], 1):
+        v, o = S.get((c["p"], a)), S.get((c["p"], a - 100))
+        tr += (f'<tr><td>{i}</td><td><a href="stock/{c["t"]}/">{c["t"]}</a></td><td>{html.escape(c["en"])}</td><td>{html.escape(pr[c["p"]])}</td>'
+               f'<td>{f"{v / 1e6:,.1f}" if v else "-"}</td><td>{f(v / o - 1 if v and o else None)}</td><td>{c["r"]:.2f}</td></tr>')
+    t = (f'<table class="gt"><thead><tr><th>No.</th><th>Ticker</th><th>Company</th><th>Export Item</th><th>Exports {a // 100}-{a % 100:02d} ($M)</th><th>YoY</th><th>Correlation</th></tr></thead><tbody>{tr}</tbody></table>')
+    n = re.sub(r"<!--co-->.*?<!--/co-->", lambda m: f"<!--co-->{t}<!--/co-->", s, flags=re.S)
+    if n != s:
+        open(p, "w", encoding="utf-8").write(n)
+
+
 def main():
     maps = load("exports_companies.json")["items"]
     raw = load("exports_cache/hs.json", {})
@@ -104,10 +124,11 @@ def main():
     used = {c["p"] for c in cos}
     cos.sort(key=lambda c: -(rows[c["t"]].get("mcap") or 0))
     doc = {"meta": {"schema": 1, "source": "Korea Customs Service exports by HS code (data.go.kr), DART quarterly revenue", "unit": "usd", "asof": mon["asof"],
-                    "rule": {"r": MIN_R, "ry": MIN_RY, "n": MIN_Q},
+                    "tested": len(cos) + len(drop), "max_n": max(c["n"] for c in cos), "rule": {"r": MIN_R, "ry": MIN_RY, "n": MIN_Q},
                     "products": [{"id": d["id"], "ko": d["ko"], "en": d["en"], "hs": d["hs"]} for d in maps if d["id"] in used]},
            "cos": cos, "rows": [[ym, i, v] for i in sorted(used) for ym, v in sorted(ser[i].items()) if ym <= mon["asof"]]}
     json.dump(doc, open("docs/exports_co.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    static_table(doc)
     print(f"[export_co] 공개 {len(cos)}종목, 기준 미달 {len(drop)}종목")
     for c in cos:
         print("  O", c["t"], c.get("en"), c["p"], c["r"], c["ry"], c["n"], c["ny"])

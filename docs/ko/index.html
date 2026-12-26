@@ -322,7 +322,7 @@ table.mk td{height:21px}
     }
     // last price tag
     var txt = last >= 10000 ? last.toFixed(1) : last.toFixed(2);   // no thousands separator, as finviz.com (7301.33, 24888.2)
-    g.font = font(500, 11); var tw = Math.min(W - R - 3, g.measureText(txt).width + 6);
+    g.font = font(500, 11); for (var fs = 11; fs > 8 && g.measureText(txt).width + 5 > W - R - 3; ) g.font = font(500, fs -= .5); var tw = Math.min(W - R - 3, g.measureText(txt).width + 6);
     g.fillStyle = "#ffd500"; g.fillRect(R + 2, ly - 8, tw, 16);
     g.fillStyle = "#000"; g.textBaseline = "middle"; g.fillText(txt, R + 5, ly + .5); g.textBaseline = "alphabetic";
   }
@@ -375,7 +375,7 @@ table.mk td{height:21px}
       g.fillRect(cx - bw / 2, y1, bw, Math.max(1, y2 - y1));
     }
     var txt = last.toFixed(dec);
-    g.font = font(500, 11); g.textAlign = "left"; var tw = Math.min(W - R - 3, g.measureText(txt).width + 6);
+    g.font = font(500, 11); g.textAlign = "left"; for (var fs = 11; fs > 8 && g.measureText(txt).width + 5 > W - R - 3; ) g.font = font(500, fs -= .5); var tw = Math.min(W - R - 3, g.measureText(txt).width + 6);
     g.fillStyle = "#ffd500"; g.fillRect(R + 2, ly - 8, tw, 16);
     g.fillStyle = "#000"; g.textBaseline = "middle"; g.fillText(txt, R + 5, ly + .5); g.textBaseline = "alphabetic";
   }

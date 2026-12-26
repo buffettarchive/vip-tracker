@@ -146,3 +146,13 @@
 - fetch_exports.py + exports_taxonomy.json(15개 업종, 성질 코드 배열) + ops/exports_check.py + exports.yml(10:10, 16:10 KST, pull --rebase --autostash).
 - backfill 호출 36회: A 2016-01~2026-12(1~20일) 4,345행, 업종 월별 2010-01~2026-11 3,248행, 확정월 131개월 A 월간 = B1 합 = C 총계 (차 1,000달러 이하), CRIT 0, WARN 15(반도체, 컴퓨터 주변기기 YoY 200% 초과 등 기저효과).
 - 메뉴 Groups 뒤 Exports/수출, 사이트맵, 스모크 테스트 추가. 종목 페이지 메뉴는 i18n 푸시 복구 뒤 반영됨.
+
+## 2026-12-26 21:00 KST 종목별 수출 추적 (/exports.html 첫 탭)
+- 사용자 요청: 업종 수출이 아니라 koreaexportdata.com 같은 기업별 수출 추적. 그 사이트도 기업 신고값이 아니라 관세청 시군구별 품목별 통계로 만든 추정치(안내문 확인). 값은 긁지 않음.
+- 원자료 API: data.go.kr 15134343 (apis.data.go.kr/1220000/sigunguperprlstperacrs/getSigunguPerPrlstPerAcrs, HsSgn 6자리, sidoCd 필수, 1년 이하). 우리 키로 403 코드 30 등록되지 않은 서비스키: 활용신청 필요(사용자 작업, 개발계정 자동승인). 승인 후 probe.yml(ops/probe_sgg.py)로 바로 확인. 2026-07부터 인천, 전남광주 시군구 코드 변경 주의.
+- 먼저 한 것: 전국 HS 품목 수출(품목별 API)과 DART 분기 매출을 맞댐. exports_companies.json(37개 품목, 87종목, 사업보고서나 사업 개요에 품목이 있는지 확인), fetch_exports.py fetch_hs, build_export_co.py. 공개 기준은 값을 보기 전에 정함: 분기 매출 상관 0.7 이상, 증가율 상관 0.5 이상, 8개 분기 이상. 87종목 중 20종목 통과(SK하이닉스 1.00, 삼성전자 0.99, 삼양식품 0.98, 코스맥스 0.97). 기간이 11개 분기로 짧음.
+- 화면 문구: 수출액은 전국 합계이고 그 기업만의 수출액이 아니라고 표 위와 정의에 표시.
+- 품목별(HS) 탭 추가(메모리, 화장품, 라면, 리튬이온, 유입식 변압기, 2010년부터). 표를 HTML에 미리 넣음. 월 선택 시 주소가 홈으로 바뀌던 오류(base href) 수정.
+- ETF 페이지 1,206개의 Peers도 HTML 링크로 바꿈 (오전 작업에서 빠져 있던 부분). 홈 차트 현재가 표시 끝자리 잘림 수정(1332.78).
+- 사용자 지시: 홈의 환율, 금리 차트를 지수 차트로 바꾸자는 제안은 다시 하지 말 것.
+- 이번 주(12/21~12/26) GA4 해외 실제 이용자, 데이터센터 도시와 12초 이하 제외: Turku, Chennai, Kuala Lumpur, Wroclaw, Jakarta, Melbourne, Casablanca, Springfield, Seattle 9명. Springfield는 28일간 6명이 비슷한 13초대라 봇일 수 있음.

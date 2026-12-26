@@ -532,6 +532,7 @@ def shell():
 GOV = {}
 XC = {}
 HELDBY = {}
+EXPCO = set()          # 수출 추적 화면(exports.html)에 있는 종목
 BIZ = {}
 BIZ_EN = {}
 IDXSET = {}
@@ -859,7 +860,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     logo = f'<span class="logo" style="position:relative">{esc(t[0])}<img src="{LOGO.format(t)}" alt="" loading="lazy" style="position:absolute;inset:0" onerror="this.remove()"></span>'
     tabs = [("overview", "Overview"), ("statements", "Financials"), ("news", "News")] + ([("analyst", "Analyst Ratings")] if cs.get("hist") else []) + \
            ([("insiders", "Insider Trading")] if ins else []) + ([("governance", "Governance")] if g.get("holders") else []) + [("profile", "Profile")]
-    tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs)
+    tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs) + (f'<a href="exports.html?i={t}">Exports</a>' if t in EXPCO else "")
     cap = r.get("mcap") or 0
     size = "Large" if cap >= 10e12 else "Mid" if cap >= 1e12 else "Small" if cap >= 200e9 else "Micro"
     cats = (f'<a href="screener.html?sec={quote(r["sec"] or "")}">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
@@ -1088,6 +1089,7 @@ def main():
     GOV.update(load(f"{CACHE}/gov.json", {}) or {})
     XC.update(load(f"{CACHE}/xcheck.json", {}) or {})
     HELDBY.update(load("docs/heldby.json", {}) or {})
+    EXPCO.update(c["t"] for c in (load("docs/exports_co.json", {}) or {}).get("cos", []))
     BIZ.update(load(f"{CACHE}/biz_seg.json", {}) or {})
     BIZ_EN.update(load(f"{CACHE}/biz_en.json", {}) or {})
     for k, v in (HELDBY.get("idx") or {}).items():
