@@ -135,5 +135,6 @@ table.st.bd th{padding:2px 1px}
 .ks-box p{margin:0 0 16px;color:#a3a8b9;font-size:13px;line-height:20px}
 .ks-box .ks-small{margin:16px 0 0;font-size:11px}
 .ks-box a{color:#57aefb}
-#ks-gbtn{display:flex;justify-content:center;min-height:44px}
+#ks-gbtn{display:flex;justify-content:center;min-height:44px;color-scheme:light}
+/* The Google button is a light-scheme iframe; under the dark page scheme Chrome paints it on an opaque white box */
 .ks-x{position:absolute;right:10px;top:8px;border:0;background:none;color:#a3a8b9;font-size:22px;cursor:pointer}
