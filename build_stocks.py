@@ -972,6 +972,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     facts_html = '<div class="lnk" style="height:auto;flex-wrap:wrap;justify-content:flex-start;gap:4px 24px;margin-top:8px;color:var(--mut)">' + "".join(f'<span>{k}: <span style="color:var(--tx2)">{v}</span></span>' for k, v in facts) + "</div>"
     # Held by: ETFs holding the stock, largest weight first (finviz.com shows ETFs here)
     hb = (HELDBY.get("by") or {}).get(t) or []
+    # Peers: written into the page like finviz.com (plain links in the HTML), same markup stock.js used to add
+    peer_tk = "".join((f'<span class="tkh"{boxover(e)}>' if e in BOX else '') + f'<a class="tk" href="stock/{e}/"' + ('' if e in BOX else f' title="{esc(NAMES.get(e, ""))}"') + f'><i>{e[0]}<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{e}.svg" alt="" loading="lazy" onerror="this.remove()"></i>{e}</a>' + ('</span>' if e in BOX else '') for e in PEERS.get(t, []))
     hold_tk = "".join(f'<span class="tkh"{boxover(e)}><a class="tk" href="/stock/{e}/">{e}</a></span>' if e in BOX else f'<a class="tk" href="/stock/{e}/" title="{esc((HELDBY["etfs"].get(e) or [""])[0])}: {w:.2f}%">{e}</a>' for e, w in hb[:8])
     has = [("business profile", bool(prof and (prof.get("overview") or {}).get("en"))),
            ("revenue mix", bool((prof and (prof.get("segments") or {}).get("items")) or data.get("dseg") or data.get("dreg"))),
@@ -1010,7 +1012,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     <div class="pane" id="pane"><canvas id="cv"></canvas><div class="leg" id="cleg"></div><div class="zm"><button type="button" data-z="-1" title="Zoom out">&minus;</button><button type="button" data-z="1" title="Zoom in">+</button></div></div>
   </section>
   <div class="ad" data-ad="leader" hidden style="margin-bottom:16px"></div>
-  <div class="lnk"><div class="row" id="peers"><a href="{('screener.html?t=' + ','.join([t] + PEERS.get(t, []))) if PEERS.get(t) else 'screener.html?ind=' + quote(r['ind'] or '')}">Peers</a></div><div class="row">{(f'<a href="etf.html?ft=etf">Held by</a>' + hold_tk) if hold_tk else ''}</div><a class="to" href="#statements">Scroll to Statements &darr;</a></div>
+  <div class="lnk"><div class="row" id="peers"{'' if peer_tk else ' hidden'}><a href="{('screener.html?t=' + ','.join([t] + PEERS.get(t, []))) if PEERS.get(t) else 'screener.html?ind=' + quote(r['ind'] or '')}">Peers</a>{peer_tk}</div><div class="row">{(f'<a href="etf.html?ft=etf">Held by</a>' + hold_tk) if hold_tk else ''}</div><a class="to" href="#statements">Scroll to Statements &darr;</a></div>
   {snap_html}
   <div class="fa" id="fa"><div class="hd"><div class="seg" data-g="fa"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div></div>
     <div class="box"><div><canvas data-f="eps"></canvas></div><div><canvas data-f="rev"></canvas></div><div><canvas data-f="shs"></canvas></div></div></div>
@@ -1034,7 +1036,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 </main>
 {FOOTER}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=10"></script>
+<script src="stock/stock.js?v=11"></script>
 </body>
 </html>
 """

@@ -123,3 +123,16 @@
 - 등락률 기준: 네이버 통합 정보 lastClosePrice(전일, 거래소 기준가)를 naver_stock.json lc로 저장, 같은 거래일이면 chg, prev, gap에 사용. 094800 12/24는 전일 종가 7,240, 기준가 7,100, 공식 0.00%.
 - 결과: 094800 price 7,100 prev 7,100 chg 0.00 시가 7,170 고가 7,170 저가 6,970 52주 8,190/4,900 mcap 6,591억. 소수점 가격 0, |chg|>30 0, mcap≠price×shs 0.
 - 남은 점: 094800 shs 92,830,986은 네이버 시가총액(억 반올림)/가격 추정. 실제 상장주식수 92,834,331과 0.004% 차이.
+
+## 2026-12-26 일일 성장 업무
+
+- 해외 실제 이용자(GA4, 12/25 하루): 1명 (Chuo City 일본, block.sse.cisco.com 리퍼럴(회사 보안 게이트웨이), 랜딩 /stock/005930, 참여 5초). 전일(12/24) 1명(Melbourne, 28초). 제외: Glenview 3, Council Bluffs 1, Wickliffe 1(미국, 모두 비참여 0초), Hyderabad 1(비참여 2초). google/organic 세션 0.
+- 28일(11/28~12/25) 해외 참여 세션 약 30건(도시별 참여 세션 합, 한국과 (not set), Council Bluffs, Ashburn, Boardman, The Dalles 제외): Springfield 6, Seattle 2, 그 외 Sydney, Turku, Chennai, Toronto, Melbourne 등 1건씩. 28일 소스(한국 포함): direct 192, ig 40, google/organic 17(참여 12, 평균 45초).
+- 한국(12/25): 활성 3명, 참여 세션 4(Daejeon 1분 43초, Ulsan 58초, Pyeongtaek chatgpt.com 1초).
+- Search Console(12/24, 최신일): 클릭 0, 노출 143, 순위 13.9, 노출 페이지 105 (12/23: 클릭 2, 노출 1,004, 순위 10.3, 565페이지). 해외 노출 134(미국 34, 인도 11, 캐나다 8). 최신일이라 집계 미완 가능성, 내일 재확인. 28일: 클릭 18, 노출 4.13천, CTR 0.4%, 순위 11.3.
+- 검색어(12/24): kosdaq: 402030 순위 10.5, hybe stock 58.7, sk square stock 49.5, krx: 005935 34.5, samsung forward pe 1.0. site:30596.hos.999120.net 검색어 2회(우리 콘텐츠 복제 사이트 여부 미확인).
+- 색인: 생성 2.54천, 미생성 75(발견됨 56, 크롤링됨 13, 대체 5, 리디렉션 1), 전일과 같음(보고서 미갱신).
+- 벤치마크: Finviz AMD 종목 페이지 Peers 줄은 동종 10종목(INTC, NVDA, AVGO ...)이 HTML에 바로 링크로 있고, Held by 줄도 같은 방식. title은 AMD - Advanced Micro Devices Inc Stock Price and Quote, meta description은 일반 문구.
+- 발견: 우리 종목 페이지 Peers 줄은 stock.js가 그려서 정적 HTML에는 동종 종목 링크가 0개(3,771개 페이지 전부). 크롤러 첫 단계와 스크립트 실패 시 내부 링크 없음.
+- 한 일: build_stocks.py가 Peers 링크를 HTML에 직접 기록(JS와 같은 마크업, hover 상자 속성 포함), 동종 없으면 줄 숨김. stock.js는 이미 있으면 건너뜀, v=11. 2,557개 페이지 갱신(동시에 12/25 23:14 gov.json 갱신분이 반영되어 Governance 섹션이 생긴 페이지 있음).
+- 제안(미실행): 1) 종목 페이지 스냅숏 정적 값(EV, Income, Sales 등 - 표시) 빌드 때 채우기(12/22 제안 재요청, Finviz는 모두 HTML) 2) hybe stock(58.7), sk square stock(49.5)처럼 회사명 + stock 검색어 순위가 낮은 종목은 title 앞부분을 Finviz처럼 회사명 Stock Price and Quote 순으로 유지하되 h1을 코드 대신 회사명 포함으로 검토 3) 12/24 노출 급감이 확정 데이터에서도 유지되면 사이트맵 lastmod와 URL 검사로 원인 점검.

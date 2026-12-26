@@ -80,6 +80,7 @@
   function peers(){
     var el = $("peers"); if (!el) return;
     var list = QD.peers || [];
+    if (el.querySelector(".tk")) return; /* already in the HTML (build_stocks.py) */
     if (!list.length){ el.hidden = true; return; }
     el.innerHTML += list.map(function(p){
       var a = '<a class="tk" href="stock/' + p[0] + '/"' + (p[2] ? "" : ' title="' + esc(p[1]) + '"') + '><i>' + p[0].charAt(0) + '<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock' + p[0] + '.svg" alt="" loading="lazy" onerror="this.remove()"></i>' + p[0] + '</a>';
