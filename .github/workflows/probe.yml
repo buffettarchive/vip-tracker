@@ -4,7 +4,7 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,6 +15,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests
-      - run: python ops/probe.py
+      - run: python ops/probe_exports.py
         env:
-          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
