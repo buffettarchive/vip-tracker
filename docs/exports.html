@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<title>Korea Export Statistics: 10-Day Provisional and Monthly Exports by Industry | koreanstocks</title>
+<meta name="description" content="Korea Customs Service export data: 10-day provisional exports for the total and the 10 major items since 2016, and monthly exports of 15 industries since 2010, with year over year change." />
+<link rel="canonical" href="https://koreanstocks.net/exports.html" />
+<link rel="alternate" hreflang="en" href="https://koreanstocks.net/exports.html" />
+<link rel="alternate" hreflang="ko" href="https://koreanstocks.net/ko/exports.html" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<meta name="theme-color" content="#353945" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="koreanstocks" />
+<meta property="og:title" content="Korea Export Statistics | koreanstocks" />
+<meta property="og:description" content="10-day provisional and monthly Korean exports by industry, from Korea Customs Service data." />
+<meta property="og:url" content="https://koreanstocks.net/exports.html" />
+<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
+  gtag('js', new Date());
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
+</script>
+<base href="/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="fv.css?v=2" />
+<style>
+/* Exports: built only from components already measured on finviz.com/groups (filter row 36px, view tabs 28px, styled-table-new, 859x290 chart frame) */
+.wrap{width:95%;max-width:1920px;margin:0 auto}
+.gf{display:flex;align-items:center;gap:6px;height:36px;padding:0 6px;border-left:1px solid var(--line);border-right:1px solid var(--line);color:#a3a8b9;font-size:12px;font-weight:440}
+.gf label{padding:0 2px 0 10px}
+.gf select{height:24px;border-radius:6px;background:#22262f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c3c6d0' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 8px center;border:1px solid var(--line);color:#f3f3f5;font:inherit;font-size:12px;padding:0 24px 0 6px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.gf .st{margin-left:auto;color:#868ea5}
+.gv{display:grid;grid-template-columns:repeat(2,1fr);height:28px}
+.gv a{display:flex;align-items:center;justify-content:center;background:#353945;border:1px solid var(--line);margin:0 -1px 0 0;color:#f3f3f5;font-size:12px;font-weight:500;line-height:20px;text-decoration:none;position:relative}
+.gv a:first-child{border-radius:0 0 0 6px}
+.gv a:last-child{border-radius:0 0 6px 0;margin-right:0}
+.gv a.on{background:#263766;border-color:#2f91ef;z-index:1}
+.gv a:hover{background:#40455a}.gv a.on:hover{background:#263766}
+.gsp{height:16px}
+table.gt{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;font-weight:440;font-variant-numeric:tabular-nums}
+table.gt th{padding:2px 3px;line-height:14.4px;height:20px;color:#c3c6d0;font-weight:440;text-align:right;white-space:nowrap;cursor:pointer;background:transparent}
+table.gt th:first-child{padding-left:6px;border-radius:6px 0 0 6px;background:#22262f}
+table.gt th:nth-child(2){text-align:left;background:#22262f}
+table.gt th:last-child{border-radius:0 6px 6px 0}
+table.gt th.on{background:#22262f;color:#f3f3f5;font-weight:500}
+table.gt th:hover{color:#f3f3f5}
+table.gt td{padding:4px 3px;line-height:16px;text-align:right;white-space:nowrap;background:#22262f}
+table.gt tbody tr:nth-child(even) td{background:#2c303b}
+table.gt tbody tr:hover td{background:#353945}
+table.gt tbody tr.sel td{background:#263766}
+table.gt td:first-child{padding-left:6px;border-left:1px solid var(--line)}
+table.gt td:last-child{border-right:1px solid var(--line)}
+table.gt td:nth-child(2){text-align:left}
+table.gt tbody tr:first-child td{border-top:1px solid var(--line)}
+table.gt tbody tr:first-child td:first-child{border-radius:6px 0 0 0}
+table.gt tbody tr:first-child td:last-child{border-radius:0 6px 0 0}
+table.gt tbody tr:last-child td{border-bottom:1px solid var(--line)}
+table.gt tbody tr:last-child td:first-child{border-radius:0 0 0 6px}
+table.gt tbody tr:last-child td:last-child{border-radius:0 0 6px 0}
+table.gt a{color:#57aefb;text-decoration:none;cursor:pointer}
+table.gt a:hover{text-decoration:underline}
+table.gt .up{color:#34c062} table.gt .dn{color:#fb5057}
+table.gt canvas{display:block;margin-left:auto}
+table.gt tr.tot td{font-weight:600}
+.chw{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 0 8px}
+.chw .fr{padding:6px;border:1px solid var(--line);border-radius:6px;background:#22262f;position:relative}
+.chw canvas{display:block;width:859px;height:290px}
+.chw .tg{display:flex;gap:4px}
+.chw .tg button{height:24px;padding:0 8px;border-radius:4px;border:1px solid var(--line);background:#22262f;color:#c3c6d0;font:inherit;font-size:12px;cursor:pointer}
+.chw .tg button.on{background:#2f91ef;border-color:#2f91ef;color:#fff}
+.tip{position:absolute;pointer-events:none;background:#14161d;border:1px solid var(--line);border-radius:4px;padding:2px 6px;font-size:11px;line-height:16px;color:#f3f3f5;white-space:nowrap;display:none}
+.note{max-width:1000px;margin:14px auto 0;font-size:12px;line-height:18px;color:#a3a8b9}
+.note p{margin:6px 0}
+.note details{margin:10px 0;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:#22262f}
+.note summary{cursor:pointer;color:#c3c6d0;font-weight:500}
+.note dt{color:#c3c6d0;font-weight:500;margin-top:6px}
+.note dd{margin:0 0 0 12px}
+.gad{display:flex;justify-content:center;margin:12px 0}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+</style>
+<meta name="google-adsense-account" content="ca-pub-6607259439200306" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
+</head>
+<body>
+<!--fv:top-->
+<script src="/ks-config.js?v=2"></script>
+<script src="/auth.js?v=1" defer></script>
+<script src="/ads.js?v=2"></script>
+<div class="ad adtop" data-ad="leader" hidden></div>
+<header class="fv-header">
+  <div class="fv-hc">
+    <a class="fv-logo" href="./" aria-label="koreanstocks home"><b>koreanstocks</b><i>Korean Stock<br>Visualizations</i></a>
+    <div class="fv-search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-1.06 1.06-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+      <input type="text" placeholder="Search ticker, company or Korean name" aria-label="Search" autocomplete="off" spellcheck="false" maxlength="100" />
+      <div class="fv-sr" role="listbox"></div>
+    </div>
+    <div class="fv-flex"></div>
+    <div class="fv-lang"><a class="on" href="exports.html" data-lang="en">English</a><a href="ko/exports.html" data-lang="ko">한국어</a></div>
+  </div>
+</header>
+<nav class="fv-nav" aria-label="Main">
+  <div class="fv-nc">
+    <a class="nl" href="./">Home</a>
+    <a class="nl" href="screener.html">Stock Screener</a>
+    <a class="nl" href="etf.html">ETF Screener</a>
+    <a class="nl" href="vip.html">VIP Screener</a>
+    <a class="nl" href="map.html">Maps</a>
+    <a class="nl" href="charts.html">Charts</a>
+    <a class="nl" href="news.html">News</a>
+    <a class="nl" href="groups.html">Groups</a>
+    <a class="nl on" href="exports.html">Exports</a>
+    <a class="nl" href="insider.html">Insider</a>
+    <a class="nl" href="watchlist.html">Watchlist</a>
+    <a class="nl" href="portfolio.html">Portfolio</a>
+    <a class="nl" href="calendar.html">Calendar</a>
+    <div class="fv-flex"></div>
+    <div class="fv-status" id="fv-status"></div>
+    <a class="nl" href="pricing.html">Pricing</a>
+    <a class="nl" href="contact.html">Contact</a>
+  </div>
+</nav>
+<!--/fv:top-->
+<main class="wrap">
+  <h1 style="position:absolute;left:-9999px" id="h1">Korea export statistics: 10-day provisional and monthly exports by industry</h1>
+  <nav class="gv" id="tabs" aria-label="Views"></nav>
+  <div class="gsp"></div>
+  <div class="gf" id="filt"></div>
+  <div class="gsp"></div>
+  <div id="view"><div class="empty" id="msg">Loading</div></div>
+  <div class="chw" id="chw" hidden>
+    <div class="tg" id="tg"></div>
+    <div class="fr"><canvas id="cv" width="859" height="290"></canvas><div class="tip" id="tip"></div></div>
+  </div>
+  <div class="note" id="note"></div>
+  <div class="gad"><div class="ad" data-ad="wide" hidden></div></div>
+</main>
+<!--fv:foot-->
+<footer class="fv-foot">
+  <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="vip.html">VIP Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="exports.html">Exports</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="contact.html">Contact</a><span></span><a href="privacy.html">Privacy</a></div>
+  <p>Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system.</p>
+  <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
+</footer>
+<!--/fv:foot-->
+<script src="fv.js?v=2"></script>
+<script>
+(function(){
+  var F = window.FV, T = F.T, E = F.esc, KO = F.KO, $ = function(s){ return document.querySelector(s); };
+  var P = new URLSearchParams(location.search), view = P.get("v") === "ind" ? "ind" : "prov";
+  var PROV, MON, PA = {}, MA = {}, ITEMS, INDS, sortKey = null, sortDir = -1, selItem = P.get("i") || "total", rng = "all";
+
+  function ym_add(ym, n){ var t = Math.floor(ym / 100) * 12 + ym % 100 - 1 + n; return Math.floor(t / 12) * 100 + t % 12 + 1; }
+  function ymTxt(ym){ return Math.floor(ym / 100) + "-" + String(ym % 100).padStart(2, "0"); }
+  // Amounts: US dollar billions in English, 억 달러 (100 million dollars) in Korean, as the Korea Customs Service reports them
+  function amt(usd){ if (usd == null) return "-"; return KO ? (usd / 1e8).toLocaleString("ko-KR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) : (usd / 1e9).toFixed(2); }
+  var UNIT = T("$B", "억 달러");
+  function raw(usd){ return T("US$ ", "") + Math.round(usd).toLocaleString("en-US") + T("", " 달러"); }
+  function pct(v){ return v == null || !isFinite(v) ? "-" : (v > 0 ? "" : "") + v.toFixed(2) + "%"; }
+  function pp(v){ return v == null || !isFinite(v) ? "-" : v.toFixed(2) + T(" pp", "%p"); }
+  function cls(v){ return v == null ? "" : v > 0 ? "up" : v < 0 ? "dn" : ""; }
+  function chg(a, b){ return a != null && b ? (a / b - 1) * 100 : null; }
+  function nm(x){ return KO ? x.ko : x.en; }
+
+  function tabs(){
+    $("#tabs").innerHTML = [["prov", "10-Day Provisional (Total and 10 Major Items)", "10일 잠정 (전체와 10대 품목)"], ["ind", "Monthly by Industry (15 Industries, since 2010)", "업종별 월간 (15개 업종, 2010년부터)"]].map(function(t){
+      return '<a href="' + T("", "ko/") + 'exports.html' + (t[0] === "ind" ? "?v=ind" : "") + '"' + (t[0] === view ? ' class="on"' : "") + ' data-v="' + t[0] + '">' + T(t[1], t[2]) + "</a>";
+    }).join("");
+    [].forEach.call($("#tabs").querySelectorAll("a"), function(a){ a.addEventListener("click", function(e){ e.preventDefault(); view = a.dataset.v; selItem = "total"; sortKey = null; history.replaceState(null, "", a.getAttribute("href")); render(); }); });
+  }
+
+  // ── 10-day provisional ───────────────────────────────────────
+  var pm, ps;
+  function provFilt(){
+    var lt = PROV.meta.latest, months = [];
+    for (var m = lt.ym; months.length < 36 && m >= PROV.meta.start; m = ym_add(m, -1)) months.push(m);
+    pm = +(P.get("m") || lt.ym); if (months.indexOf(pm) < 0) pm = lt.ym;
+    ps = P.get("s") || (pm === lt.ym ? lt.span : "full");
+    var spans = PROV.meta.spans.filter(function(s){ return PA[pm + "|" + s.id + "|total"] != null; });
+    if (!spans.some(function(s){ return s.id === ps; })) ps = spans[spans.length - 1].id;
+    $("#filt").innerHTML = '<label for="pm">' + T("Month", "월") + '</label><select id="pm">' + months.map(function(m){ return '<option value="' + m + '"' + (m === pm ? " selected" : "") + ">" + ymTxt(m) + "</option>"; }).join("") + "</select>" +
+      '<label for="ps">' + T("Period", "기간") + '</label><select id="ps">' + spans.map(function(s){ return '<option value="' + s.id + '"' + (s.id === ps ? " selected" : "") + ">" + nm(s) + "</option>"; }).join("") + "</select>" +
+      '<span class="st">' + T("Latest: ", "최신: ") + ymTxt(lt.ym) + " " + nm(PROV.meta.spans.filter(function(s){ return s.id === lt.span; })[0]) + (lt.first_seen ? T(", first collected ", ", 수집일 ") + lt.first_seen : "") + T(". Unit: ", ". 단위: ") + UNIT + "</span>";
+    $("#pm").onchange = function(){ pm = +this.value; P.set("m", pm); P.delete("s"); history.replaceState(null, "", "?" + P.toString()); render(); };
+    $("#ps").onchange = function(){ ps = this.value; P.set("s", ps); P.set("m", pm); history.replaceState(null, "", "?" + P.toString()); render(); };
+  }
+  function provView(){
+    provFilt();
+    var prev = ym_add(pm, -12), tot = PA[pm + "|" + ps + "|total"];
+    var rows = ITEMS.map(function(it){
+      var v = PA[pm + "|" + ps + "|" + it.id], p = PA[prev + "|" + ps + "|" + it.id];
+      var alone = ps === "10" ? v : (v != null && PA[pm + "|" + (ps === "20" ? "10" : "20") + "|" + it.id] != null ? v - PA[pm + "|" + (ps === "20" ? "10" : "20") + "|" + it.id] : null);
+      var ap = ps === "10" ? p : (p != null && PA[prev + "|" + (ps === "20" ? "10" : "20") + "|" + it.id] != null ? p - PA[prev + "|" + (ps === "20" ? "10" : "20") + "|" + it.id] : null);
+      return {it: it, v: v, yoy: chg(v, p), sh: it.id === "total" ? null : (v != null && tot ? v / tot * 100 : null), alone: alone, ayoy: chg(alone, ap), p: p};
+    });
+    var aloneLbl = ps === "10" ? T("Days 1 to 10", "1~10일") : ps === "20" ? T("Days 11 to 20", "11~20일") : T("Day 21 to month end", "21일~말일");
+    var cols = [["no", "No.", "번호"], ["name", "Item", "품목"], ["v", T("Exports ", "수출액 ") + "(" + UNIT + ")", ""], ["yoy", "YoY", "전년 대비"], ["sh", "Share of Total", "전체 대비 비중"], ["alone", aloneLbl + " (" + UNIT + ")", ""], ["ayoy", aloneLbl + " YoY", aloneLbl + " 전년 대비"], ["p", T("Year Ago ", "전년 같은 기간 ") + "(" + UNIT + ")", ""]];
+    var body = rows.map(function(r, i){
+      var k = r.it.id;
+      return '<tr class="' + (k === "total" ? "tot " : "") + (k === selItem ? "sel" : "") + '">' + "<td>" + (i + 1) + "</td><td><a data-i=\"" + k + "\">" + E(nm(r.it)) + "</a></td>" +
+        '<td title="' + (r.v != null ? raw(r.v * 1000) : "") + '">' + amt(r.v != null ? r.v * 1000 : null) + "</td>" +
+        '<td class="' + cls(r.yoy) + '">' + pct(r.yoy) + "</td><td>" + pct(r.sh) + "</td>" +
+        '<td title="' + (r.alone != null ? raw(r.alone * 1000) : "") + '">' + amt(r.alone != null ? r.alone * 1000 : null) + "</td>" +
+        '<td class="' + cls(r.ayoy) + '">' + pct(r.ayoy) + "</td>" +
+        '<td title="' + (r.p != null ? raw(r.p * 1000) : "") + '">' + amt(r.p != null ? r.p * 1000 : null) + "</td></tr>";
+    }).join("");
+    $("#view").innerHTML = '<table class="gt"><thead><tr>' + cols.map(function(c){ return "<th>" + (KO && c[2] ? c[2] : c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" + body + "</tbody></table>";
+    bindPick();
+    var it = ITEMS.filter(function(x){ return x.id === selItem; })[0] || ITEMS[0];
+    var pts = [];
+    for (var m = PROV.meta.start; m <= PROV.meta.latest.ym; m = ym_add(m, 1)){ var v = PA[m + "|full|" + it.id]; if (v != null) pts.push([m, v * 1000]); }
+    chart(nm(it) + T(", full month exports", ", 월간 수출액"), pts, T("Full month values of the 10-day provisional series (", "10일 잠정 통계의 월간 값 (") + UNIT + ")");
+  }
+
+  // ── Monthly industries ───────────────────────────────────────
+  function mv(ym, id){ return MA[ym + "|" + id]; }
+  function sumN(ym, id, n){ var s = 0; for (var i = 0; i < n; i++){ var v = mv(ym_add(ym, -i), id); if (v == null) return null; s += v; } return s; }
+  function indView(){
+    var asof = MON.meta.asof, fin = MON.meta.final_through, months = [];
+    for (var m = asof; months.length < 36 && m >= MON.meta.start; m = ym_add(m, -1)) months.push(m);
+    var mm = +(P.get("m") || asof); if (months.indexOf(mm) < 0) mm = asof;
+    $("#filt").innerHTML = '<label for="mm">' + T("Month", "월") + '</label><select id="mm">' + months.map(function(m){ return '<option value="' + m + '"' + (m === mm ? " selected" : "") + ">" + ymTxt(m) + "</option>"; }).join("") + "</select>" +
+      '<span class="st">' + T("Data from ", "자료 기간 ") + ymTxt(MON.meta.start) + " ~ " + ymTxt(asof) + (mm > fin ? T(", this month is not yet final", ", 이 달은 아직 확정 전") : T(", final", ", 확정")) + T(". Unit: ", ". 단위: ") + UNIT + "</span>";
+    $("#mm").onchange = function(){ P.set("m", this.value); P.set("v", "ind"); history.replaceState(null, "", "?" + P.toString()); render(); };
+    var tot = mv(mm, "total");
+    var rows = [{id: "total", ko: "전체 수출", en: "Total exports"}].concat(INDS).map(function(d){
+      var v = mv(mm, d.id), s3 = sumN(mm, d.id, 3), s3p = sumN(ym_add(mm, -12), d.id, 3), q = sumN(ym_add(mm, -3), d.id, 3), qp = sumN(ym_add(mm, -15), d.id, 3);
+      var y3 = chg(s3, s3p), y3b = chg(q, qp);
+      return {d: d, v: v, yoy: chg(v, mv(ym_add(mm, -12), d.id)), y3: y3, acc: y3 != null && y3b != null ? y3 - y3b : null, mom: chg(v, mv(ym_add(mm, -1), d.id)),
+              q3: chg(s3, q), sh: d.id === "total" ? null : (v != null && tot ? v / tot * 100 : null)};
+    });
+    var cols = [["no", "No.", "번호"], ["name", "Industry", "업종"], ["v", T("Exports ", "수출액 ") + "(" + UNIT + ")", ""], ["yoy", "YoY", "전년 대비"], ["y3", "3M YoY", "3개월 전년 대비"], ["acc", "3M YoY Change", "3개월 전년 대비 변화"],
+                ["mom", "MoM", "전월 대비"], ["q3", "3M vs Prior 3M", "직전 3개월 대비"], ["sh", "Share of Total", "전체 대비 비중"], ["sp", "Last 24 Months", "최근 24개월"]];
+    var head = rows[0], list = rows.slice(1);
+    if (sortKey) list.sort(function(a, b){ var x = sortKey === "name" ? nm(a.d) : a[sortKey], y = sortKey === "name" ? nm(b.d) : b[sortKey]; if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+    var body = [head].concat(list).map(function(r, i){
+      var k = r.d.id;
+      return '<tr class="' + (k === "total" ? "tot " : "") + (k === selItem ? "sel" : "") + '"><td>' + (k === "total" ? "" : i) + "</td>" +
+        '<td><a data-i="' + k + '" title="' + E(KO ? (r.d.note_ko || "") : (r.d.note_en || "")) + '">' + E(nm(r.d)) + "</a></td>" +
+        '<td title="' + (r.v != null ? raw(r.v) : "") + '">' + amt(r.v) + "</td>" +
+        ["yoy", "y3"].map(function(c){ return '<td class="' + cls(r[c]) + '">' + pct(r[c]) + "</td>"; }).join("") +
+        '<td class="' + cls(r.acc) + '">' + pp(r.acc) + "</td>" +
+        ["mom", "q3"].map(function(c){ return '<td class="' + cls(r[c]) + '">' + pct(r[c]) + "</td>"; }).join("") +
+        "<td>" + pct(r.sh) + '</td><td><canvas width="96" height="18" data-sp="' + k + '"></canvas></td></tr>';
+    }).join("");
+    $("#view").innerHTML = '<table class="gt"><thead><tr>' + cols.map(function(c){ return '<th data-k="' + c[0] + '"' + (c[0] === sortKey ? ' class="on"' : "") + ">" + (KO && c[2] ? c[2] : c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" + body + "</tbody></table>";
+    [].forEach.call($("#view").querySelectorAll("th"), function(th){
+      var k = th.dataset.k; if (k === "no" || k === "sp") return;
+      th.addEventListener("click", function(){ if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === "name" ? 1 : -1; } render(); });
+    });
+    [].forEach.call($("#view").querySelectorAll("canvas[data-sp]"), function(cv){
+      var id = cv.dataset.sp, pts = []; for (var i = 23; i >= 0; i--){ var v = mv(ym_add(mm, -i), id); if (v != null) pts.push(v); }
+      spark(cv, pts);
+    });
+    bindPick();
+    var d = [{id: "total", ko: "전체 수출", en: "Total exports"}].concat(INDS).filter(function(x){ return x.id === selItem; })[0] || {id: "total", ko: "전체 수출", en: "Total exports"};
+    var pts = [];
+    for (var m = MON.meta.start; m <= asof; m = ym_add(m, 1)){ var v = mv(m, d.id); if (v != null) pts.push([m, v]); }
+    var note = KO ? d.note_ko : d.note_en;
+    chart(nm(d) + T(", monthly exports", ", 월간 수출액"), pts, T("Monthly exports by nature classification (", "성질별 월간 수출 (") + UNIT + ")" + (note ? ". " + note : ""));
+  }
+
+  function bindPick(){
+    [].forEach.call($("#view").querySelectorAll("a[data-i]"), function(a){ a.addEventListener("click", function(){ selItem = a.dataset.i; P.set("i", selItem); history.replaceState(null, "", "?" + P.toString()); render(); }); });
+  }
+
+  // ── Canvas charts ────────────────────────────────────────────
+  function spark(cv, pts){
+    var dpr = window.devicePixelRatio || 1, W = 96, H = 18; cv.style.width = W + "px"; cv.style.height = H + "px"; cv.width = W * dpr; cv.height = H * dpr;
+    var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (pts.length < 2) return;
+    var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts), r = hi - lo || 1;
+    g.strokeStyle = pts[pts.length - 1] >= pts[0] ? "#34c062" : "#fb5057"; g.lineWidth = 1.2; g.beginPath();
+    pts.forEach(function(v, i){ var x = 1 + i / (pts.length - 1) * (W - 2), y = H - 2 - (v - lo) / r * (H - 4); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  }
+  var CH = null;
+  function chart(title, all, sub){
+    $("#chw").hidden = false;
+    var opts = [["all", T("All", "전체")], ["5y", T("5 Years", "5년")], ["2y", T("2 Years", "2년")]];
+    $("#tg").innerHTML = opts.map(function(o){ return '<button data-r="' + o[0] + '"' + (o[0] === rng ? ' class="on"' : "") + ">" + o[1] + "</button>"; }).join("");
+    [].forEach.call($("#tg").querySelectorAll("button"), function(b){ b.onclick = function(){ rng = b.dataset.r; render(); }; });
+    var n = rng === "5y" ? 60 : rng === "2y" ? 24 : all.length, pts = all.slice(-n);
+    var cv = $("#cv"), dpr = window.devicePixelRatio || 1, W = 859, H = 290; cv.width = W * dpr; cv.height = H * dpr;
+    var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = "#22262f"; g.fillRect(0, 0, W, H);
+    var L = 12, R = 62, Tp = 30, B = 24, pw = W - L - R, ph = H - Tp - B;
+    g.font = "600 13px 'IBM Plex Sans', sans-serif"; g.fillStyle = "#c3c6d0"; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText(title, L, 18);
+    g.font = "400 11px 'IBM Plex Sans', sans-serif"; g.fillStyle = "#868ea5"; g.textAlign = "right"; g.fillText(sub, W - 8, 18);
+    if (pts.length < 2){ CH = null; return; }
+    var vs = pts.map(function(p){ return p[1]; }), hi = Math.max.apply(null, vs) * 1.05, lo = 0;
+    var step = Math.pow(10, Math.floor(Math.log10(hi / 4))), cand = [1, 2, 2.5, 5, 10].map(function(k){ return k * step; }).filter(function(s){ return hi / s <= 6; })[0] || step * 10;
+    hi = Math.ceil(hi / cand) * cand;
+    var X = function(i){ return L + i / (pts.length - 1) * pw; }, Y = function(v){ return Tp + ph - (v - lo) / (hi - lo) * ph; };
+    g.strokeStyle = "#353945"; g.lineWidth = 1; g.setLineDash([3, 3]); g.fillStyle = "#868ea5"; g.textAlign = "left"; g.textBaseline = "middle";
+    for (var t = 0; t <= hi + 1; t += cand){ var y = Math.round(Y(t)) + .5; g.beginPath(); g.moveTo(L, y); g.lineTo(L + pw, y); g.stroke(); g.fillText(amt(t), L + pw + 6, y); }
+    g.textAlign = "center"; g.textBaseline = "top";
+    var lastY = null;
+    pts.forEach(function(p, i){
+      var yr = Math.floor(p[0] / 100), mo = p[0] % 100, every = pts.length > 90 ? 2 : 1;
+      if (mo === 1 && yr % every === 0 || (pts.length <= 30 && (mo === 1 || mo === 7))){ var x = Math.round(X(i)) + .5; g.beginPath(); g.moveTo(x, Tp); g.lineTo(x, Tp + ph); g.stroke(); g.fillText(pts.length <= 30 ? ymTxt(p[0]) : String(yr), x, Tp + ph + 6); }
+    });
+    g.setLineDash([]);
+    g.strokeStyle = "#57aefb"; g.lineWidth = 1.5; g.beginPath();
+    pts.forEach(function(p, i){ i ? g.lineTo(X(i), Y(p[1])) : g.moveTo(X(i), Y(p[1])); }); g.stroke();
+    var last = pts[pts.length - 1]; g.fillStyle = "#57aefb"; g.beginPath(); g.arc(X(pts.length - 1), Y(last[1]), 2.5, 0, 7); g.fill();
+    CH = {pts: pts, X: X, Y: Y, L: L, pw: pw};
+  }
+  (function(){
+    var cv = $("#cv"), tip = $("#tip");
+    cv.addEventListener("mousemove", function(e){
+      if (!CH) return; var r = cv.getBoundingClientRect(), x = e.clientX - r.left, i = Math.round((x - CH.L) / CH.pw * (CH.pts.length - 1));
+      if (i < 0 || i >= CH.pts.length){ tip.style.display = "none"; return; }
+      var p = CH.pts[i], yo = CH.pts[i - 12];
+      tip.innerHTML = ymTxt(p[0]) + "&nbsp; " + amt(p[1]) + " " + UNIT + (yo ? "&nbsp; " + T("YoY ", "전년 대비 ") + pct(chg(p[1], yo[1])) : "");
+      tip.style.display = "block"; tip.style.left = Math.min(CH.X(i) + 12, 859 - 160) + "px"; tip.style.top = (CH.Y(p[1]) - 10) + "px";
+    });
+    cv.addEventListener("mouseleave", function(){ tip.style.display = "none"; });
+  })();
+
+  function notes(){
+    var src = T('Source: Korea Customs Service trade statistics through data.go.kr (<a href="https://www.data.go.kr/data/15157908/openapi.do" rel="nofollow">exports by major item, 10-day provisional</a>, <a href="https://www.data.go.kr/data/15102109/openapi.do" rel="nofollow">exports and imports by nature</a>, <a href="https://www.data.go.kr/data/15102108/openapi.do" rel="nofollow">trade totals</a>). Figures are shown as published, without estimates or adjustments.',
+                '출처: 관세청 수출입무역통계, 공공데이터포털 data.go.kr (<a href="https://www.data.go.kr/data/15157908/openapi.do" rel="nofollow">수출 주요품목별 10일 단위 잠정치</a>, <a href="https://www.data.go.kr/data/15102109/openapi.do" rel="nofollow">성질별 수출입실적</a>, <a href="https://www.data.go.kr/data/15102108/openapi.do" rel="nofollow">수출입총괄</a>). 공표된 값을 추정이나 보정 없이 그대로 보여줍니다.');
+    var defs = [
+      [T("10-day provisional", "10일 잠정"), T("Cumulative exports from the first day of the month: days 1 to 10 (published around the 11th), days 1 to 20 (around the 21st) and the full month (around the 1st of the next month). Provisional values can change when declarations are corrected or withdrawn.", "그 달 1일부터의 누적 수출입니다. 1~10일(11일경 공표), 1~20일(21일경), 월간(다음 달 1일경). 신고 정정이나 취하가 반영되면 바뀔 수 있는 잠정치입니다.")],
+      [T("Year over year for 10-day periods", "10일 잠정의 전년 대비"), T("Compares the same cumulative period of the same month a year earlier. Differences in the number of working days are not adjusted.", "전년 같은 달의 같은 누적 기간과 비교합니다. 조업일수 차이는 반영하지 않은 단순 비교입니다.")],
+      [T("Standalone period", "구간 단독값"), T("Days 11 to 20 = days 1 to 20 minus days 1 to 10. Day 21 to month end = full month minus days 1 to 20, from the same release.", "11~20일 = 1~20일 누적 - 1~10일 누적, 21일~말일 = 월간 - 1~20일 누적입니다. 같은 시점에 받은 값끼리 뺍니다.")],
+      [T("Total versus the 10 items", "전체와 10대 품목"), T("The 10 major items cover about two thirds to three quarters of total exports, so their sum is smaller than the total.", "10대 품목은 전체 수출의 약 3분의 2에서 4분의 3이라 10대 품목 합은 전체보다 작습니다.")],
+      [T("Industries", "업종"), T("Each industry is a fixed set of Korea Customs Service export nature codes, so industries do not overlap. The 10 major items use the same codes as the provisional series and match its full month values once a month is final.", "각 업종은 관세청 수출 성질별 분류 코드의 묶음이라 업종끼리 겹치지 않습니다. 10대 품목은 잠정 통계와 같은 코드이고, 확정된 달에는 잠정 통계의 월간 값과 같습니다.")],
+      [T("Final months", "확정월"), T("Monthly figures by nature are updated around the 15th of the following month. Months up to ", "성질별 월간 수치는 다음 달 15일경 현행화됩니다. ") + ymTxt(MON.meta.final_through) + T(" are final.", "까지가 확정입니다.")],
+      ["YoY, MoM", T("Change from the same month a year earlier, and from the previous month.", "전년 같은 달 대비, 전월 대비 변화율입니다.")],
+      [T("3M YoY and its change", "3개월 전년 대비와 그 변화"), T("The last 3 months summed against the same 3 months a year earlier. The change is that figure minus the same figure 3 months earlier, in percentage points.", "최근 3개월 합을 전년 같은 3개월 합과 비교합니다. 변화는 그 값에서 3개월 전 시점의 같은 값을 뺀 차이(%p)입니다.")],
+      [T("3M vs prior 3M", "직전 3개월 대비"), T("The last 3 months summed against the 3 months before them.", "최근 3개월 합을 그 앞 3개월 합과 비교합니다.")]
+    ].concat(INDS.filter(function(d){ return d.note_en; }).map(function(d){ return [nm(d), KO ? d.note_ko : d.note_en]; }));
+    $("#note").innerHTML = "<details" + (P.get("d") ? " open" : "") + "><summary>" + T("Definitions", "지표 정의") + "</summary><dl>" + defs.map(function(x){ return "<dt>" + E(x[0]) + "</dt><dd>" + E(x[1]) + "</dd>"; }).join("") + "</dl></details>" +
+      "<p>" + src + "</p><p>" + T("For information only. Nothing here is a recommendation to buy or sell any security. Investment decisions and their outcomes are the reader's own.", "이 페이지는 참고용 통계 정보이며, 특정 종목이나 자산의 매수, 매도나 투자 판단을 권유하지 않습니다. 투자 판단과 그 결과에 대한 책임은 이용자 본인에게 있습니다.") + "</p>";
+  }
+
+  function render(){
+    $("#tabs").querySelectorAll("a").forEach(function(a){ a.classList.toggle("on", a.dataset.v === view); });
+    if (view === "prov") provView(); else indView();
+  }
+
+  var bust = Math.floor(Date.now() / 300000);
+  Promise.all([fetch("exports_prov.json?t=" + bust).then(function(r){ return r.json(); }), fetch("exports_monthly.json?t=" + bust).then(function(r){ return r.json(); })]).then(function(res){
+    PROV = res[0]; MON = res[1];
+    PROV.rows.forEach(function(r){ PA[r[0] + "|" + r[1] + "|" + r[2]] = r[3]; });
+    MON.rows.forEach(function(r){ MA[r[0] + "|" + r[1]] = r[2]; });
+    ITEMS = PROV.meta.items; INDS = MON.meta.industries;
+    tabs(); notes(); render();
+  }).catch(function(){ $("#view").innerHTML = '<div class="empty">' + T("Export data could not be loaded.", "수출 통계를 불러오지 못했습니다.") + "</div>"; });
+})();
+</script>
+</body>
+</html>

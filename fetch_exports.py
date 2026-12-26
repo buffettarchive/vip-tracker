@@ -114,7 +114,7 @@ def fetch_prov():
                 raise SystemExit(f"중복 구간 {ym} {span}")
             vals = [num(it.get(f"itemUsdAmt{i:02d}")) for i in range(len(items))]
             rows[(ym, span)] = vals
-            seen.setdefault(f"{ym}-{span}", NOW.date().isoformat())
+            seen.setdefault(f"{ym}-{span}", NOW.date().isoformat())   # 첫 일괄 수집분은 null (실제 공표일과 다를 수 있어 표시하지 않음)
     order = {"10": 0, "20": 1, "full": 2}
     keys = sorted(rows, key=lambda k: (k[0], order[k[1]]))
     out = [[ym, sp, items[i], v] for ym, sp in keys for i, v in enumerate(rows[(ym, sp)]) if v is not None]

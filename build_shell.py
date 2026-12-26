@@ -10,9 +10,9 @@ build_shell.py - 모든 페이지에 Finviz식 머리말(로고, 검색창, 메�
 """
 import os, re
 
-PAGES = ["index.html", "screener.html", "etf.html", "vip.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "contact.html", "terms.html", "refund.html", "pricing.html", "account.html", "calendar.html", "watchlist.html", "portfolio.html", "charts.html"]
+PAGES = ["index.html", "screener.html", "etf.html", "vip.html", "map.html", "news.html", "groups.html", "insider.html", "404.html", "privacy.html", "contact.html", "terms.html", "refund.html", "pricing.html", "account.html", "calendar.html", "watchlist.html", "portfolio.html", "charts.html", "exports.html"]
 NAV = [("index.html", "./", "Home", "홈"), ("screener.html", "screener.html", "Stock Screener", "주식 스크리너"), ("etf.html", "etf.html", "ETF Screener", "ETF 스크리너"), ("vip.html", "vip.html", "VIP Screener", "VIP 스크리너"),
-       ("map.html", "map.html", "Maps", "지도"), ("charts.html", "charts.html", "Charts", "차트"), ("news.html", "news.html", "News", "뉴스"), ("groups.html", "groups.html", "Groups", "업종"),
+       ("map.html", "map.html", "Maps", "지도"), ("charts.html", "charts.html", "Charts", "차트"), ("news.html", "news.html", "News", "뉴스"), ("groups.html", "groups.html", "Groups", "업종"), ("exports.html", "exports.html", "Exports", "수출"),
        ("insider.html", "insider.html", "Insider", "내부자"), ("watchlist.html", "watchlist.html", "Watchlist", "관심종목"), ("portfolio.html", "portfolio.html", "Portfolio", "포트폴리오"), ("calendar.html", "calendar.html", "Calendar", "일정")]
 
 # 한국어판 메타 정보 (제목, 설명)
@@ -34,6 +34,8 @@ KO_META = {
     "news.html": ("한국 증시 뉴스 | koreanstocks",
                   "국내 증시 주요 뉴스, 많이 본 종목 뉴스, 해외 증시 뉴스와 증권사 기업 분석 리포트를 한 화면에서 봅니다."),
     "404.html": ("페이지를 찾을 수 없습니다 | koreanstocks", ""),
+    "exports.html": ("한국 수출통계: 10일 잠정과 업종별 월간 수출 | koreanstocks",
+                     "관세청 수출통계: 2016년부터 전체와 10대 품목의 10일 단위 잠정 수출, 2010년부터 15개 업종의 월간 수출과 전년 대비 변화를 봅니다."),
     "charts.html": ("차트 | koreanstocks", "한국 주식과 ETF 차트를 여러 개 나란히 비교합니다: 캔들, 이동평균, 거래량, 분봉부터 월봉까지."),
     "watchlist.html": ("관심종목 | koreanstocks", "한국 주식과 ETF를 관심종목 목록으로 지켜봅니다: 현재가, 등락률, 거래량, PER, 시가총액, 수익률."),
     "portfolio.html": ("포트폴리오 | koreanstocks", "보유한 한국 주식과 ETF의 매입금액, 평가금액, 손익을 원화나 달러로 추적합니다."),
