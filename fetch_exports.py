@@ -37,7 +37,7 @@ S = requests.Session()
 CALLS = [0]
 TAX = json.load(open("exports_taxonomy.json", encoding="utf-8"))
 COS = json.load(open("exports_companies.json", encoding="utf-8"))["items"]   # 종목과 HS 품목 연결
-START_CO = 201601                                   # 종목 연결에만 쓰는 HS는 2016년부터
+START_CO = 201001                                   # 종목 연결에만 쓰는 HS도 B2 첫 달(2010-01)부터 전체
 os.makedirs("exports_cache", exist_ok=True)
 
 

@@ -1,0 +1,46 @@
+name: 수출 데이터베이스 전체 구축
+
+# 종목별 수출 추적의 전체 기간: HS 품목 수출 2010-01부터(관세청 B2 첫 달), DART 분기 매출 2015년부터(backfill_rev.py)
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exports
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: DART 과거 분기 매출 (2015~2024)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python backfill_rev.py
+      - name: 관세청 전체 기간 다시 받기
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python fetch_exports.py --backfill
+      - name: 종목별 수출 추적
+        run: python build_export_co.py && python build_exports_ld.py && python build_shell.py
+      - name: 데이터 검증 (CRIT이면 커밋하지 않음)
+        run: python ops/exports_check.py
+      - name: 커밋 & 푸시
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add screener_cache/rev3_*.json
+          if [ "${{ job.status }}" = "success" ]; then git add docs/exports_prov.json docs/exports_monthly.json docs/exports_hs.json docs/exports_co.json docs/exports.html docs/ko/exports.html exports_cache/; fi
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "exports: full history database (HS from 2010, DART quarterly revenue from 2015)"
+            for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break; sleep 9; done
+          fi

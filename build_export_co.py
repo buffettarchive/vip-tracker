@@ -3,7 +3,7 @@
 종목의 주력 품목(exports_companies.json)의 전국 수출액(관세청, HS)과 그 종목의 DART 분기 매출을 맞대어 본다.
 수출액은 그 품목을 수출한 국내 모든 기업의 합이다. 기업 한 곳의 수출액이 아니며, 화면에도 그렇게 적는다.
 공개 기준(값을 보기 전에 정함): 분기 매출과의 상관 0.7 이상이면서 전년 대비 증가율끼리의 상관 0.5 이상, 겹치는 분기 8개 이상.
-매출: DART 주요계정(fin3) 누적값의 차. 2024년은 2025년 보고서의 전년 비교치.
+매출: DART 주요계정 누적값의 차. 최근 두 해는 스크리너의 fin3, 그 전(2015~2024)은 backfill_rev.py의 rev3.
 """
 import datetime as dt
 import html
@@ -35,10 +35,13 @@ def revenue():
     """{고유번호: {(연, 분기): 매출}} 연결(없으면 별도). 같은 재무제표 구분끼리만 뺌"""
     out = {}
     files = {}
-    for fn in os.listdir(C):
-        m = re.fullmatch(r"fin3_(\d{4})_(11013|11012|11014|11011)\.json", fn)
-        if m:
-            files[(int(m.group(1)), {"11013": 1, "11012": 2, "11014": 3, "11011": 4}[m.group(2)])] = load(f"{C}/{fn}", {})
+    for pre in ("rev3", "fin3"):          # rev3: backfill_rev.py의 과거 보고서(2015~2024), fin3: 스크리너의 최근 보고서. 같은 보고서면 fin3가 이김
+        for fn in os.listdir(C):
+            m = re.fullmatch(pre + r"_(\d{4})_(11013|11012|11014|11011)\.json", fn)
+            if m:
+                k = (int(m.group(1)), {"11013": 1, "11012": 2, "11014": 3, "11011": 4}[m.group(2)])
+                d = load(f"{C}/{fn}", {})
+                files[k] = {**files.get(k, {}), **{c: v for c, v in d.items() if not v.get("_empty")}}
     for c in {c for d in files.values() for c in d}:
         best = {}
         for fs in ("CFS", "OFS"):
