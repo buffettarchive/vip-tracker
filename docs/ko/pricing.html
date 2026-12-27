@@ -56,7 +56,6 @@
     <a class="nl" href="ko/">홈</a>
     <a class="nl" href="ko/screener.html">주식 스크리너</a>
     <a class="nl" href="ko/etf.html">ETF 스크리너</a>
-    <a class="nl" href="ko/vip.html">VIP 스크리너</a>
     <a class="nl" href="ko/map.html">지도</a>
     <a class="nl" href="ko/charts.html">차트</a>
     <a class="nl" href="ko/news.html">뉴스</a>
@@ -122,7 +121,7 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
 <main class="pr">
   <section class="hero">
     <h1 id="t-h1">Korean stocks, without the language barrier</h1>
-    <p id="t-sub">Elite gives you ten years of DART financial statements, every Korean filings filter in the VIP Screener, an ad free site and CSV export.</p>
+    <p id="t-sub">Elite gives you ten years of DART financial statements, every Korean filings filter in the Stock Screener, an ad free site and CSV export.</p>
     <p id="t-soon" class="soon">Elite is launching soon. Until then every feature on the site, Elite features included, is free to use.</p>
     <a class="cta" href="#subscribe" id="t-cta">Subscribe to Elite</a>
   </section>
@@ -146,13 +145,13 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
   var M = C.monthly || 19, Y = C.yearly || 190, save = Math.round((1 - Y / (M * 12)) * 100);
   $("#save").textContent = T("Save " + save + "%", save + "% 할인");
   var FEATS = [["Ten years of statements","10년 재무제표","Income statement, balance sheet and cash flow from DART filings for up to ten fiscal years, quarterly and annual.","DART 공시 기반 손익계산서, 재무상태표, 현금흐름표를 최대 10개 사업연도까지, 분기와 연간으로 봅니다."],
-    ["Every VIP filter","VIP 필터 전체","Screen on Korean filings and flows: insider buying, buybacks and cancellations, 5% fund stakes, foreign ownership and foreign net buying.","한국 공시와 수급으로 종목을 거릅니다: 내부자 매수, 자사주 매입과 소각, 펀드 5% 지분, 외국인 지분율과 외국인 순매수."],
+    ["Every VIP filter","한국 전용 필터 전체","Screen on Korean filings and flows: insider buying, buybacks and cancellations, 5% fund stakes, foreign ownership and foreign net buying.","한국 공시와 수급으로 종목을 거릅니다: 내부자 매수, 자사주 매입과 소각, 펀드 5% 지분, 외국인 지분율과 외국인 순매수."],
     ["Ad free, with exports","광고 없음과 내보내기","No ads anywhere on the site, and CSV export of screens, statements and insider trades for your own models.","사이트 전체 광고가 사라지고, 스크린, 재무제표, 내부자 거래를 CSV로 내보냅니다."]];
   $("#feats").innerHTML = FEATS.map(function(f){ return '<div class="feat"><b>' + T(f[0], f[1]) + '</b><span>' + T(f[2], f[3]) + '</span></div>'; }).join("");
   var X = '<span class="no">&#10005;</span>', V = '<span class="yes">&#10003;</span>';
   var ROWS = [["g","WORKSPACE","작업 공간"],["Ad-free experience","광고 없음",X,V],
     ["g","DATA","데이터"],["Financial statements","재무제표","5 years","10 years","5년","10년"],["Market data","시세","Delayed","Delayed","지연","지연"],
-    ["g","SCREENER","스크리너"],["Screener results","스크리너 결과","All","All","전체","전체"],["Items per page","페이지당 종목 수","20","100"],["VIP filters (Korean filings and flows)","VIP 필터 (한국 공시와 수급)","3 of 8","All 8","8개 중 3개","8개 전체"],["Saved presets","저장 프리셋","5","200"],
+    ["g","SCREENER","스크리너"],["Screener results","스크리너 결과","All","All","전체","전체"],["Items per page","페이지당 종목 수","20","100"],["Korea-only filters (Korean filings and flows)","한국 전용 필터 (한국 공시와 수급)","3 of 8","All 8","8개 중 3개","8개 전체"],["Saved presets","저장 프리셋","5","200"],
     ["g","WATCHLIST & PORTFOLIO","관심종목과 포트폴리오"],["Watchlists","관심종목 목록","1","20"],["Tickers per watchlist","목록당 종목 수","10","100"],["Portfolios","포트폴리오","1","20"],
     ["g","EXPORT","내보내기"],["Export to CSV","CSV 내보내기",X,V]];
   var h = '<colgroup><col class="a"><col class="b"><col class="c"></colgroup><thead><tr><th></th><th class="f">' + T("Free", "무료") + '<small>' + T("$0, with a Google account", "0달러, 구글 계정") + '</small><button type="button" class="cta gray" id="free">' + T("Get started", "시작하기") + '</button></th><th class="e">Elite<small>' + T("$" + (Y / 12).toFixed(2) + "/mo billed annually", "연간 결제 시 월 " + (Y / 12).toFixed(2) + "달러") + '</small><a class="cta" href="#subscribe">' + T("Subscribe to Elite", "Elite 구독") + '</a></th></tr></thead><tbody>';
@@ -161,7 +160,7 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
     else h += '<tr><td>' + T(r[0], r[1]) + '</td><td>' + (KO && r[4] ? r[4] : r[2]) + '</td><td>' + (KO && r[5] ? r[5] : r[3]) + '</td></tr>';
   });
   $("#cmp").innerHTML = h + '</tbody>';
-  $("#incl").innerHTML = [["Ten years of statements","10년 재무제표"],["All VIP filters","VIP 필터 전체"],["Ad free","광고 없음"],["CSV export","CSV 내보내기"],["200 saved screens","저장 스크린 200개"],["20 watchlists","관심종목 20개"]].map(function(x){ return '<li>' + T(x[0], x[1]) + '</li>'; }).join("");
+  $("#incl").innerHTML = [["Ten years of statements","10년 재무제표"],["All Korea-only filters","한국 전용 필터 전체"],["Ad free","광고 없음"],["CSV export","CSV 내보내기"],["200 saved screens","저장 스크린 200개"],["20 watchlists","관심종목 20개"]].map(function(x){ return '<li>' + T(x[0], x[1]) + '</li>'; }).join("");
   function price(){
     $("#pz").innerHTML = per === "y" ? '<s>$' + M + '</s>$' + (Y / 12).toFixed(2) + '<small style="font-size:16px;font-weight:500">' + T("/mo", "/월") + '</small>' : '$' + M + '<small style="font-size:16px;font-weight:500">' + T("/mo", "/월") + '</small>';
     $("#pn").textContent = per === "y" ? T("Billed annually as $" + Y + ". Cancel anytime.", "연 " + Y + "달러 결제. 언제든 해지할 수 있습니다.") : T("Billed monthly. Cancel anytime.", "매월 결제. 언제든 해지할 수 있습니다.");
@@ -197,13 +196,13 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
     ["Is the market data real time?","시세가 실시간인가요?","No. Prices are delayed for everyone, on both plans. Elite is about depth of research and tools, not faster quotes.","아니요. 두 요금제 모두 지연 시세입니다. Elite는 더 빠른 시세가 아니라 깊이 있는 자료와 도구를 위한 것입니다."],
     ["Where does the data come from?","데이터 출처는 어디인가요?","Financial statements and filings come from DART, the disclosure system of Korea's Financial Supervisory Service. Prices, flows and consensus come from Korean market data services.","재무제표와 공시는 금융감독원 전자공시시스템(DART)에서, 시세와 수급, 컨센서스는 국내 시장 데이터 서비스에서 가져옵니다."]];
   $("#faq").innerHTML = '<h3>' + T("Frequently Asked Questions", "자주 묻는 질문") + '</h3>' + FAQ.map(function(q){ return '<details><summary>' + T(q[0], q[1]) + '</summary><p>' + T(q[2], q[3]) + '</p></details>'; }).join("") + '<p style="margin-top:16px;text-align:center;color:#676f85;font-size:12px">' + T("By subscribing you agree to the ", "구독하면 ") + '<a href="terms.html" style="color:#57aefb">' + T("Terms of Service", "이용약관") + '</a>' + T(" and ", "과 ") + '<a href="refund.html" style="color:#57aefb">' + T("Refund Policy", "환불 정책") + '</a>' + T(".", "에 동의합니다.") + '</p>';
-  ["t-h1","t-sub","t-soon","t-cta","t-become"].forEach(function(id){ var el = $("#" + id); var ko = {"t-h1":"언어 장벽 없는 한국 주식","t-sub":"Elite는 10년치 DART 재무제표, VIP 스크리너의 한국 공시 필터 전체, 광고 없는 화면, CSV 내보내기를 제공합니다.","t-soon":"Elite는 곧 출시됩니다. 그때까지 Elite 기능을 포함한 사이트의 모든 기능을 무료로 쓸 수 있습니다.","t-cta":"Elite 구독","t-become":"Elite 투자자가 되세요"}[id]; if (KO && ko && !el.dataset.soon) el.textContent = ko; });
+  ["t-h1","t-sub","t-soon","t-cta","t-become"].forEach(function(id){ var el = $("#" + id); var ko = {"t-h1":"언어 장벽 없는 한국 주식","t-sub":"Elite는 10년치 DART 재무제표, 주식 스크리너의 한국 공시 필터 전체, 광고 없는 화면, CSV 내보내기를 제공합니다.","t-soon":"Elite는 곧 출시됩니다. 그때까지 Elite 기능을 포함한 사이트의 모든 기능을 무료로 쓸 수 있습니다.","t-cta":"Elite 구독","t-become":"Elite 투자자가 되세요"}[id]; if (KO && ko && !el.dataset.soon) el.textContent = ko; });
 })();
 </script>
 
 <!--fv:foot-->
 <footer class="fv-foot">
-  <div class="links"><a href="ko/screener.html">주식 스크리너</a><span></span><a href="ko/etf.html">ETF 스크리너</a><span></span><a href="ko/vip.html">VIP 스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/charts.html">차트</a><span></span><a href="ko/news.html">뉴스</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/exports.html">수출</a><span></span><a href="ko/insider.html">내부자</a><span></span><a href="ko/watchlist.html">관심종목</a><span></span><a href="ko/portfolio.html">포트폴리오</a><span></span><a href="ko/calendar.html">일정</a><span></span><a href="contact.html">문의</a><span></span><a href="privacy.html">개인정보 처리방침</a></div>
+  <div class="links"><a href="ko/screener.html">주식 스크리너</a><span></span><a href="ko/etf.html">ETF 스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/charts.html">차트</a><span></span><a href="ko/news.html">뉴스</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/exports.html">수출</a><span></span><a href="ko/insider.html">내부자</a><span></span><a href="ko/watchlist.html">관심종목</a><span></span><a href="ko/portfolio.html">포트폴리오</a><span></span><a href="ko/calendar.html">일정</a><span></span><a href="contact.html">문의</a><span></span><a href="privacy.html">개인정보 처리방침</a></div>
   <p>한국거래소 시세는 지연 시세입니다. 공시는 금융감독원 전자공시시스템(DART)에서 가져옵니다.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>

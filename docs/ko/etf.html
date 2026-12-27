@@ -160,7 +160,6 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     <a class="nl" href="ko/">홈</a>
     <a class="nl" href="ko/screener.html">주식 스크리너</a>
     <a class="nl on" href="ko/etf.html">ETF 스크리너</a>
-    <a class="nl" href="ko/vip.html">VIP 스크리너</a>
     <a class="nl" href="ko/map.html">지도</a>
     <a class="nl" href="ko/charts.html">차트</a>
     <a class="nl" href="ko/news.html">뉴스</a>
@@ -221,7 +220,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 
 <!--fv:foot-->
 <footer class="fv-foot">
-  <div class="links"><a href="ko/screener.html">주식 스크리너</a><span></span><a href="ko/etf.html">ETF 스크리너</a><span></span><a href="ko/vip.html">VIP 스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/charts.html">차트</a><span></span><a href="ko/news.html">뉴스</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/exports.html">수출</a><span></span><a href="ko/insider.html">내부자</a><span></span><a href="ko/watchlist.html">관심종목</a><span></span><a href="ko/portfolio.html">포트폴리오</a><span></span><a href="ko/calendar.html">일정</a><span></span><a href="contact.html">문의</a><span></span><a href="privacy.html">개인정보 처리방침</a></div>
+  <div class="links"><a href="ko/screener.html">주식 스크리너</a><span></span><a href="ko/etf.html">ETF 스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/charts.html">차트</a><span></span><a href="ko/news.html">뉴스</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/exports.html">수출</a><span></span><a href="ko/insider.html">내부자</a><span></span><a href="ko/watchlist.html">관심종목</a><span></span><a href="ko/portfolio.html">포트폴리오</a><span></span><a href="ko/calendar.html">일정</a><span></span><a href="contact.html">문의</a><span></span><a href="privacy.html">개인정보 처리방침</a></div>
   <p>한국거래소 시세는 지연 시세입니다. 공시는 금융감독원 전자공시시스템(DART)에서 가져옵니다.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
@@ -379,16 +378,16 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     {id:"sh_insiderown", tab:"fund", label:"Insider\nOwnership", opts:[["Low (<5%)", lt("hold",5)], ["High (>30%)", gt("hold",30)], ["Very High (>50%)", gt("hold",50)]].concat(over("hold",[10,20,30,40,50,60,70,80,90],"%"))},
     {id:"sh_insidertrans", tab:"fund", label:"Insider\nTransactions", opts:[["Positive (>0%)", function(r){ return r.ish90 > 0; }]].concat([0.1,0.5,1,2,3,5].map(function(x){ return ["Over +" + x + "%", function(r){ return r.ish90 && r.shs && r.ish90 / r.shs * 100 > x; }]; }))},
     {id:"sh_instown", tab:"fund", label:"Institutional\nOwnership", na:true},
-    {id:"k_frown", tab:"vip", vip:1, label:"Foreign\nOwnership", tip:"Share of the company held by foreign investors (Korea Exchange, through Naver Finance).", opts:[["Low (<5%)", lt("fr",5)], ["High (>30%)", gt("fr",30)]].concat([90,80,70,60,50,40,30,20,10].map(function(x){ return ["Under " + x + "%", lt("fr",x)]; })).concat(over("fr",[5,10,20,30,40,50,60,70,80,90],"%"))},
-    {id:"k_frbuy", tab:"vip", vip:1, label:"Foreign Net Buying\n20 Days", tip:"Foreign investors' net purchases over the last 20 trading days, as a share of market cap (Korea Exchange, through Naver Finance).", opts:upDown("fr20",[0.1,0.5,1,2,5])},
+    {id:"k_frown", tab:"fund", vip:1, label:"Foreign\nOwnership", tip:"Share of the company held by foreign investors (Korea Exchange, through Naver Finance).", opts:[["Low (<5%)", lt("fr",5)], ["High (>30%)", gt("fr",30)]].concat([90,80,70,60,50,40,30,20,10].map(function(x){ return ["Under " + x + "%", lt("fr",x)]; })).concat(over("fr",[5,10,20,30,40,50,60,70,80,90],"%"))},
+    {id:"k_frbuy", tab:"fund", vip:1, label:"Foreign Net Buying\n20 Days", tip:"Foreign investors' net purchases over the last 20 trading days, as a share of market cap (Korea Exchange, through Naver Finance).", opts:upDown("fr20",[0.1,0.5,1,2,5])},
     {id:"sh_insttrans", tab:"fund", label:"Institutional\nTransactions", tip:"Net buying by Korean institutions over the last 20 trading days, as a share of market cap.", opts:[["Very Negative (<-1%)", lt("itr",-1)], ["Negative (<0%)", lt("itr",0)], ["Positive (>0%)", gt("itr",0)], ["Very Positive (>1%)", gt("itr",1)]].concat([-0.1,-0.2,-0.5,-1,-2].map(function(x){ return ["Under " + x + "%", lt("itr",x)]; })).concat(over("itr",[0.1,0.2,0.5,1,2],"%"))},
     // Korea only, after the Finviz set: what the DART filings add
-    {id:"k_tsy", tab:"vip", vip:1, label:"Treasury Shares", opts:[["None (0%)", function(r){ return r.tsy === 0; }], ["Over 0%", gt("tsy",0)], ["Over 1%", gt("tsy",1)], ["Over 3%", gt("tsy",3)], ["Over 5%", gt("tsy",5)], ["Over 10%", gt("tsy",10)], ["Over 20%", gt("tsy",20)], ["Over 30%", gt("tsy",30)]]},
-    {id:"k_ins30", tab:"vip", vip:1, label:"Insider Buying\n30 Days", opts:[["Any insider", gt("i30",0)], ["2 or more insiders", gt("i30",1)], ["3 or more insiders", gt("i30",2)], ["5 or more insiders", gt("i30",4)], ["10 or more insiders", gt("i30",9)], ["No insider buying", function(r){ return !r.i30; }]]},
-    {id:"k_ins90", tab:"vip", vip:1, label:"Insider Buying\n90 Days", opts:[["Any insider", gt("i90",0)], ["2 or more insiders", gt("i90",1)], ["3 or more insiders", gt("i90",2)], ["5 or more insiders", gt("i90",4)], ["10 or more insiders", gt("i90",9)], ["No insider buying", function(r){ return !r.i90; }]]},
-    {id:"k_fund", tab:"vip", vip:1, label:"Fund Holders\n(5%+)", dyn:"funds"},
-    {id:"k_bb", tab:"vip", vip:1, label:"Buyback\n90 Days", opts:[["Any buyback", gt("bb90",0)], ["Over KRW 1bn", gt("bb90",1e9)], ["Over KRW 10bn", gt("bb90",1e10)], ["Over KRW 100bn", gt("bb90",1e11)], ["Over 1% of market cap", function(r){ return r.bb90 > 0 && r.mcap && r.bb90 / r.mcap > 0.01; }], ["Over 3% of market cap", function(r){ return r.bb90 > 0 && r.mcap && r.bb90 / r.mcap > 0.03; }]]},
-    {id:"k_cx", tab:"vip", vip:1, label:"Share Cancellation\n90 Days", opts:[["Announced", eq("cx90",1)]]},
+    {id:"k_tsy", tab:"fund", vip:1, label:"Treasury Shares", opts:[["None (0%)", function(r){ return r.tsy === 0; }], ["Over 0%", gt("tsy",0)], ["Over 1%", gt("tsy",1)], ["Over 3%", gt("tsy",3)], ["Over 5%", gt("tsy",5)], ["Over 10%", gt("tsy",10)], ["Over 20%", gt("tsy",20)], ["Over 30%", gt("tsy",30)]]},
+    {id:"k_ins30", tab:"fund", vip:1, label:"Insider Buying\n30 Days", opts:[["Any insider", gt("i30",0)], ["2 or more insiders", gt("i30",1)], ["3 or more insiders", gt("i30",2)], ["5 or more insiders", gt("i30",4)], ["10 or more insiders", gt("i30",9)], ["No insider buying", function(r){ return !r.i30; }]]},
+    {id:"k_ins90", tab:"fund", vip:1, label:"Insider Buying\n90 Days", opts:[["Any insider", gt("i90",0)], ["2 or more insiders", gt("i90",1)], ["3 or more insiders", gt("i90",2)], ["5 or more insiders", gt("i90",4)], ["10 or more insiders", gt("i90",9)], ["No insider buying", function(r){ return !r.i90; }]]},
+    {id:"k_fund", tab:"fund", vip:1, label:"Fund Holders\n(5%+)", dyn:"funds"},
+    {id:"k_bb", tab:"fund", vip:1, label:"Buyback\n90 Days", opts:[["Any buyback", gt("bb90",0)], ["Over KRW 1bn", gt("bb90",1e9)], ["Over KRW 10bn", gt("bb90",1e10)], ["Over KRW 100bn", gt("bb90",1e11)], ["Over 1% of market cap", function(r){ return r.bb90 > 0 && r.mcap && r.bb90 / r.mcap > 0.01; }], ["Over 3% of market cap", function(r){ return r.bb90 > 0 && r.mcap && r.bb90 / r.mcap > 0.03; }]]},
+    {id:"k_cx", tab:"fund", vip:1, label:"Share Cancellation\n90 Days", opts:[["Announced", eq("cx90",1)]]},
     // ── Technical ──
     {id:"ta_perf", tab:"tech", label:"Performance", opts:perfOpts()},
     {id:"ta_perf2", tab:"tech", label:"Performance 2", opts:perfOpts()},
@@ -565,15 +564,10 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   }
   var SORTS = [["t","Ticker"],["name","Company"],["sec","Sector"],["ind","Industry"],["mcap","Market Cap."],["pe","P/E"],["ps","P/S"],["pb","P/B"],["dy","Dividend Yield"],["roe","Return on Equity"],["roa","Return on Assets"],["om","Operating Margin"],["nm","Net Profit Margin"],["cur","Current Ratio"],["le","Liabilities/Equity"],["sg","Sales Growth FY"],["nig","Net Income Growth FY"],["sg_ytd","Sales Growth YTD"],["opg_ytd","Op. Income Growth YTD"],["hold","Largest Holder Stake"],["i30","Insiders 30 Days"],["i90","Insiders 90 Days"],["bb90","Buyback 90 Days"],["price","Price"],["chg","Change"],["vol","Volume"],["avgvol","Average Volume"],["relvol","Relative Volume"],["pw","Performance (Week)"],["pm","Performance (Month)"],["pq","Performance (Quarter)"],["ph","Performance (Half Year)"],["py","Performance (Year)"],["pytd","Performance (YTD)"],["volw","Volatility (Week)"],["volm","Volatility (Month)"],["beta","Beta"],["rsi","Relative Strength Index (14)"],["sma20","20-Day SMA (Relative)"],["sma50","50-Day SMA (Relative)"],["sma200","200-Day SMA (Relative)"],["hi52","52-Week High (Relative)"],["lo52","52-Week Low (Relative)"],["gap","Gap"],["rec","Analyst Recom."],["ups","Target Price Upside"],["nan","Number of Analysts"],["ed","Earnings Date"],["epsg","EPS Growth FY"],["sq","Sales Growth Qtr YoY"],["pay","Payout Ratio"],["flt","Float %"],["p3y","Performance (3 Years)"],["p5y","Performance (5 Years)"],["atrp","ATR %"],["pc","Price/Cash"],["pfcf","Price/Free Cash Flow"],["evebitda","EV/EBITDA"],["evsales","EV/Sales"],["roic","Return on Invested Capital"],["gm","Gross Margin"],["de","Debt/Equity"],["ltde","LT Debt/Equity"],["epsq","EPS Growth Qtr Over Qtr"],["epst","EPS Growth TTM"],["eps3","EPS Growth Past 3 Years"],["eps5","EPS Growth Past 5 Years"],["stt","Sales Growth TTM"],["s3","Sales Growth Past 3 Years"],["s5","Sales Growth Past 5 Years"]];
   var SORTKEY = {mcap_usd:"mcap", n:"mcap"};
-  // ── VIP screener (vip.html): the stock screener plus Korea-only filters, signals and a view; the plain stock screener stays as finviz.com ──
-  var VIPM = !!window.KS_VIP;
-  if (VIPM){
-    TABS = [["desc","Descriptive"],["fund","Fundamental"],["tech","Technical"],["vip","VIP"],["news","News"],["etf","ETF"],["all","All"]];
+  // Korea-only filters (DART filings and Korea Exchange flows) sit in the Fundamental tab next to the Finviz ownership filters, and their signals in the Signal list: one stock screener, as on finviz.com
+  if (!window.KS_ETF){
     SIGNALS = SIGNALS.concat(VIP_SIGNALS);
-    VIEWS.splice(6, 0, ["vip","VIP",["n","t","mcap_usd","hold","tsy","i30","i90","funds","bb90","fr","fr20","itr","price","chg","vol"]]);
     ORDER_ALL = ORDER_ALL.concat(["k_tsy","k_ins30","k_ins90","k_fund","k_bb","k_cx","k_frown","k_frbuy"]);
-  } else if (!window.KS_ETF){
-    FILTERS = FILTERS.filter(function(f){ return !f.vip; });
   }
   // ── ETF screener (etf.html): filters, views and sorts as on the finviz.com ETF screener ──
   if (ETFM){

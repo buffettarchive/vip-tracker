@@ -106,18 +106,14 @@ def main():
         open_("/screener.html?v=999&f=zzz_9&s=nope", 2500)
         check("screener: bad address still loads", count("#res tbody tr") == 20 and not errs)
 
-        # Stock screener has only finviz.com filters and signals; Korean extras live on the VIP screener
+        # One stock screener as on finviz.com: Korea-only filters in the Fundamental tab, their signals in the Signal list
         open_("/screener.html", 2500)
-        check("screener: no VIP filters", count("#f-k_tsy") == 0 and count("#f-k_ins30") == 0)
+        check("screener: no script errors", not errs, "; ".join(errs[:2]))
+        check("screener: Korea-only filters", count("#f-k_tsy") == 1 and count("#f-k_ins30") == 1 and count("#f-k_frown") == 1)
         sig = pg.evaluate("[...document.querySelectorAll('#signal option')].map(o => o.textContent)")
-        check("screener: finviz signal list", "Recent Insider Buying" in sig and "Insider Buying Cluster" not in sig, str(len(sig)))
-        open_("/vip.html", 2500)
-        check("vip: no script errors", not errs, "; ".join(errs[:2]))
-        check("vip: VIP filters", count("#f-k_tsy") == 1 and count("#f-k_ins30") == 1 and count("#f-k_frown") == 1)
+        check("screener: signal list", "Recent Insider Buying" in sig and "Insider Buying Cluster" in sig, str(len(sig)))
         pg.evaluate("() => { const s = document.querySelector('#f-k_ins90'); s.selectedIndex = 1; s.dispatchEvent(new Event('change')); }"); pg.wait_for_timeout(400)
-        check("vip: insider filter narrows", count("#res tbody tr") >= 1 and "/ 2,5" not in (pg.text_content("#total") or ""))
-        pg.click("#vtabs button[data-v=vip]"); pg.wait_for_timeout(300)
-        check("vip: VIP view", count("#res tbody tr") >= 1 and not errs)
+        check("screener: insider filter narrows", count("#res tbody tr") >= 1 and "/ 2,5" not in (pg.text_content("#total") or ""))
 
         # ETF screener (same page, ETF data and filters)
         open_("/etf.html", 2500)
