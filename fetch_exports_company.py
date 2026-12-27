@@ -145,7 +145,8 @@ def find_sites(text):
 
 
 # ── 2. HS6 후보 ────────────────────────────────────────────────
-RX = [(rid, re.compile(rx, re.I), hs, ko, en) for rid, rx, hs, ko, en in RULES]
+from exports_hs_rules import bounded
+RX = [(rid, re.compile(bounded(rx), re.I), hs, ko, en) for rid, rx, hs, ko, en in RULES]
 
 
 def hs_candidates(prod, text):
@@ -298,10 +299,7 @@ def fx_avg(a, b):
 def main():
     mon = load("docs/exports_monthly.json")["meta"]
     asof = mon["asof"]
-    prev = load("docs/exports_company.json", {}) or {}
-    if not FORCE and (prev.get("meta") or {}).get("asof") == asof and os.path.exists("docs/exports_company.json"):
-        log(f"확정월 {asof} 그대로, 수집하지 않음")
-        return
+    # 매 실행 다시 계산한다. API는 이번 확정월 자료가 캐시에 없는 (시도, HS6) 쌍만 부른다 (FORCE면 전부, 정정 반영)
     if not A.KEY:
         sys.exit("DATA_GO_KR_KEY 없음")
     start = ym_add(asof, -23)
@@ -485,21 +483,21 @@ def main():
         s3, s3p = sum(vals[-3:]), sum(vals[-15:-12])
         hsl = {}
         for x in cl:
-            hsl.setdefault(x["hs"]["hs6"], {"hs6": x["hs"]["hs6"], "ko": H[x["hs"]["hs6"]]["n6"] or x["hs"]["ko"], "item_ko": x["hs"]["ko"], "item_en": x["hs"]["en"],
-                                            "nature": H[x["hs"]["hs6"]]["nat"], "industry": nat2ind.get(H[x["hs"]["hs6"]]["nat"]), "rule": x["hs"]["rule"]})
+            hsl.setdefault(x["hs"]["hs6"], {"hs6": x["hs"]["hs6"], "item_ko": x["hs"]["ko"], "item_en": x["hs"]["en"],
+                                            "nature": H[x["hs"]["hs6"]]["nat"]})
         sites_used = {}
         for x in cl:
             s = x["site"]
-            sites_used.setdefault((s["sido_cd"], s["sgg"]), {"sido_cd": s["sido_cd"], "sido": SIDO_NAMES.get(s["sido_cd"], [""])[0], "sgg": s["sgg"], "how": s["how"], "evidence": s["at"], "source": cand[t]["basis"]})
+            sites_used.setdefault((s["sido_cd"], s["sgg"]), {"sido_cd": s["sido_cd"], "sido": SIDO_NAMES.get(s["sido_cd"], [""])[0], "sgg": s["sgg"], "evidence": s["at"][:20], "source": cand[t]["basis"]})
         ent = {
-            "code": t, "name": r["ko"], "name_en": r["name"], "market": r["x"], "sector": r.get("sec"), "industry": r.get("indk") or r.get("ind"),
-            "grade": g, "grade_reasons": why, "shared_cell": n_mapped > 1, "n_mapped": n_mapped, "peer_codes": peers,
+            "code": t, "name": r["ko"], "name_en": r["name"], "market": r["x"], "sector": r.get("sec"),
+            "grade": g, "grade_reasons": why, "shared_cell": n_mapped > 1, "n_mapped": n_mapped, "peer_codes": peers[:12],
             "hs6": list(hsl.values()), "sites": list(sites_used.values()), "site_basis": cand[t]["basis"],
             "asof": asof, "latest_usd": latest * 1000, "yoy_pct": round((latest / yago - 1) * 100, 2) if yago else None,
             "ttm_usd": ttm_k * 1000, "yoy_3m_pct": round((s3 / s3p - 1) * 100, 2) if s3p else None,
-            "capture_ratio": round(cap, 4), "capture_base": {"revenue_krw": r["sales"], "fs": r.get("fs"), "fx_avg": round(fx, 2), "period": f"{ttm[0]}-{ttm[-1]}"},
+            "capture_ratio": round(cap, 4), "capture_base": {"revenue_krw": r["sales"], "fs": r.get("fs"), "fx_avg": round(fx, 2)},
             "disclosed": {"type": tier, "fy": dfy, "share": round(damt / dtot, 4) if (damt and dtot) else None, "amount_krw": damt, "rcept": drc},
-            "evidence": {"routes": "data.go.kr 15134343", "rcept": cand[t]["rcept"], "fy": cand[t]["fy"]},
+            "evidence": {"routes": "15134343", "rcept": cand[t]["rcept"]},
         }
         out_cos.append(ent)
         for m in mlist:

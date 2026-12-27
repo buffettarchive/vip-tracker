@@ -10,7 +10,7 @@
 RULES = [
     # 반도체
     ("memory", r"DRAM|디램|D램|낸드|NAND|HBM|메모리\s*반도체|메모리\s*제품", ["854232"], "메모리 반도체", "Memory chips"),
-    ("logic", r"시스템\s*반도체|비메모리|파운드리|SoC|이미지\s*센서|CIS|DDI|디스플레이\s*구동|MCU|PMIC|팹리스", ["854231", "854239"], "시스템 반도체", "Logic and other ICs"),
+    ("logic", r"시스템\s*반도체|비메모리|파운드리|SoC|이미지\s*센서|CMOS\s*이미지|DDI|디스플레이\s*구동|MCU|PMIC|팹리스", ["854231", "854239"], "시스템 반도체", "Logic and other ICs"),
     ("discrete", r"전력\s*반도체|MOSFET|IGBT|다이오드|트랜지스터|SiC\s*전력", ["854110", "854121", "854129"], "개별 반도체", "Discrete semiconductors"),
     ("wafer", r"실리콘\s*웨이퍼|웨이퍼\s*제조|에피\s*웨이퍼", ["381800"], "실리콘 웨이퍼", "Silicon wafers"),
     ("leadframe", r"리드\s*프레임|Lead\s*Frame", ["854290"], "리드프레임 등 반도체 부품", "Lead frames and IC parts"),
@@ -62,7 +62,7 @@ RULES = [
     ("tirecord", r"타이어\s*코드", ["590210", "590220"], "타이어코드", "Tire cord"),
     ("ship", r"선박|조선|LNG\s*운반선|컨테이너선|유조선", ["890110", "890120", "890130", "890190"], "선박", "Ships"),
     ("aircraft", r"항공기|헬기|헬리콥터|기체\s*구조물|항공\s*부품", ["880730", "880240", "880230", "880212"], "항공기와 부품", "Aircraft and parts"),
-    ("defense", r"전차|장갑차|자주포|K9|K2", ["871000", "930190"], "전차, 자주포", "Tanks and artillery"),
+    ("defense", r"전차|장갑차|자주포", ["871000", "930190"], "전차, 자주포", "Tanks and artillery"),
     # 철강, 비철
     ("steelsheet", r"열연|냉연|후판|강판|도금\s*강판|컬러\s*강판", ["720827", "720836", "720837", "720838", "720839", "720851", "720852", "720917", "720918", "721049", "721070", "721090"], "철강 판재", "Steel sheet and plate"),
     ("steelpipe", r"강관|스파이럴|API\s*강관|배관용", ["730419", "730429", "730511", "730519", "730630", "730640", "730690"], "강관", "Steel pipes"),
@@ -88,7 +88,7 @@ RULES = [
     ("adhesive", r"접착제|점착제|핫멜트", ["350691", "350699"], "접착제", "Adhesives"),
     ("film", r"포장용?\s*필름|BOPP|CPP|PE\s*필름|이차전지\s*파우치|파우치\s*필름", ["392020", "392010", "392062"], "플라스틱 필름", "Plastic films"),
     ("pcsheet", r"PC\s*시트|폴리카보네이트\s*시트|아크릴\s*시트|PMMA\s*시트", ["392061", "392051"], "플라스틱 시트", "Plastic sheets"),
-    ("cosmetics", r"화장품|기초\s*화장|색조|스킨\s*케어|선\s*크림|마스크\s*팩|ODM", ["330499", "330410", "330420", "330300"], "화장품", "Cosmetics"),
+    ("cosmetics", r"화장품|기초\s*화장|색조|스킨\s*케어|선\s*크림|마스크\s*팩", ["330499", "330410", "330420", "330300"], "화장품", "Cosmetics"),
     ("toiletry", r"치약|샴푸|세제|구강\s*용품|바디\s*워시", ["330610", "330510", "340250", "340130"], "생활용품", "Toiletries and detergents"),
     # 의약품, 의료기기
     ("biologics", r"바이오\s*의약품|항체|바이오시밀러|단백질\s*의약품|CMO|CDMO", ["300213", "300214", "300215", "300490"], "바이오 의약품", "Biologics"),
@@ -117,3 +117,32 @@ RULES = [
     ("board", r"판지|골판지|백판지|크라프트", ["481092", "480511", "480419", "480431", "481031"], "판지, 크라프트지", "Paperboard and kraft"),
     ("ceramicbead", r"세라믹\s*비드|지르코니아\s*비드", ["690919", "690912"], "세라믹 비드", "Ceramic beads"),
 ]
+
+
+def _split(rx):
+    """최상위 | 로 나눔 (괄호 안의 | 는 그대로)"""
+    out, depth, cur = [], 0, ""
+    for ch in rx:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        if ch == "|" and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    return out
+
+
+def bounded(rx):
+    """영문 약어가 다른 영어 낱말 안에서 걸리지 않게 (ESS가 process에, POS가 purpose에) 앞뒤에 영문자 경계"""
+    alts = []
+    for a in _split(rx):
+        if a[:1].isascii() and a[:1].isalpha():
+            a = "(?<![A-Za-z])" + a
+        if a[-1:].isascii() and a[-1:].isalpha():
+            a = a + "(?![A-Za-z])"
+        alts.append(a)
+    return "|".join(alts)

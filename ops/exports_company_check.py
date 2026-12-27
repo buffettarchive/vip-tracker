@@ -200,6 +200,22 @@ page = open("docs/exports.html", encoding="utf-8").read()
 if "exports_company.json" in page and "15134343" not in page:
     crit("페이지에 기업별 출처 각주 없음")
 
+# 단위 앵커: 전국 HS6 854232 2026-10 수출 34,327,932,301달러 (data.go.kr 15101609 품목별, 2026-12-26 실호출). 시군구 천 달러 합 x 1000과 행 수 x 1000달러 안
+tot, nrow, sid = 0, 0, set()
+for k, v in CACHE.items():
+    s_, h_ = k.split("|")
+    if h_ == "854232" and "202610" in v.get("m", {}):
+        sid.add(s_)
+        tot += sum(r[1] for r in v["m"]["202610"])
+        nrow += len(v["m"]["202610"])
+if sid >= {"11", "12", "26", "27", "28", "30", "31", "36", "41", "43", "44", "47", "48", "50", "51", "52"}:
+    if abs(tot * 1000 - 34327932301) > 1000 * max(nrow, 1):
+        crit(f"단위 앵커 불일치: 854232 2026-10 시군구 합 {tot * 1000:,} vs 전국 34,327,932,301")
+    else:
+        print(f"[exports_company_check] 앵커 854232 2026-10: 시군구 합 {tot * 1000:,}달러, 전국과 차 {tot * 1000 - 34327932301:,}달러 ({nrow}행)")
+else:
+    warn("단위 앵커를 확인할 시도 자료가 부족함")
+
 # WARN
 for c in cos:
     if c["yoy_pct"] is not None and (c["yoy_pct"] > 200 or c["yoy_pct"] < -80):
