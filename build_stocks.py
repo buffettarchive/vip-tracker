@@ -568,11 +568,11 @@ def contracts_html(t):
         tip = esc(c.get("name_ko") or "") + (f" | {esc(c.get('cp') or '')}" if c.get("cp") else "")
         rows.append(f'<tr><td>{date_short(c["d"])}</td><td class="ell2" title="{tip}">{esc(name)}</td><td class="ell2">{esc(cp)}</td>'
                     f'<td class="r">{amt}</td><td class="r">{pct_s}</td>'
-                    f'<td>{date_short(c.get("start") or "") or "-"}</td><td>{date_short(c.get("end") or "") or "-"}</td><td class="c">{st}</td>'
+                    f'<td class="c">{date_short(c.get("start") or "") or "-"}</td><td class="c">{date_short(c.get("end") or "") or "-"}</td><td class="c">{st}</td>'
                     f'<td class="r">{link(c.get("rno_last") or c.get("rno"), date_short(c.get("upd") or c["d"]))}</td></tr>')
     return ('<div class="blk" id="contracts"><table class="st bd ins"><colgroup><col style="width:8%"><col style="width:24%"><col style="width:18%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col></colgroup>'
             '<thead><tr><th>Supply Contracts</th><th>Contract</th><th>Counterparty</th><th class="r" title="Contract amount in the DART filing, KRW. * revised by a later amended filing">Amount</th>'
-            '<th class="r" title="Contract amount as a share of the latest annual revenue, as stated in the filing">% of Sales</th><th>Start</th><th>End</th><th class="c">Status</th><th class="r">DART Filing</th></tr></thead><tbody>'
+            '<th class="r" title="Contract amount as a share of the latest annual revenue, as stated in the filing">% of Sales</th><th class="c">Start</th><th class="c">End</th><th class="c">Status</th><th class="r">DART Filing</th></tr></thead><tbody>'
             + "".join(rows) + "</tbody></table></div>")
 
 
