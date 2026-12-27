@@ -156,3 +156,9 @@
 - ETF 페이지 1,206개의 Peers도 HTML 링크로 바꿈 (오전 작업에서 빠져 있던 부분). 홈 차트 현재가 표시 끝자리 잘림 수정(1332.78).
 - 사용자 지시: 홈의 환율, 금리 차트를 지수 차트로 바꾸자는 제안은 다시 하지 말 것.
 - 이번 주(12/21~12/26) GA4 해외 실제 이용자, 데이터센터 도시와 12초 이하 제외: Turku, Chennai, Kuala Lumpur, Wroclaw, Jakarta, Melbourne, Casablanca, Springfield, Seattle 9명. Springfield는 28일간 6명이 비슷한 13초대라 봇일 수 있음.
+
+## 2026-12-27 i18n 푸시 복구, SEO와 LLM 유입
+- i18n.yml: page_lastmod.json 함께 커밋, pull --rebase --autostash -X theirs, 실패 시 job 실패. 복구 확인: run 52069375265 PUSHED 1, b5ec008 푸시, IndexNow 79건 200.
+- 종목 페이지: title을 회사명 Stock Price and Quote (거래소:코드)로, h1에 코드와 회사명, 한글명. 정적 HTML에 재무 기반 스냅숏 값(EV, EV/EBITDA, Sales, Income, 마진, 성장률, 보유 비율 등)과 손익계산서 연간 표. 가격 비율은 전일 종가 기준이라 장중에 다시 쓰이지 않음. 005930 스냅숏 빈칸은 장중 시세 항목만 남음.
+- exports.html: Dataset JSON-LD(build_exports_ld.py, 출처, 기간, 단위, 배포 JSON)와 기준월 요약 문단. llms.txt 신설. robots.txt는 Allow: / 로 AI 봇 차단 없음 확인.
+- GA4, GSC 12/27 수치는 이 세션에서 접속 경로가 없어 미반영.

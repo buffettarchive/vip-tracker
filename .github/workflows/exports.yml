@@ -34,7 +34,7 @@ jobs:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python fetch_exports.py ${{ inputs.backfill && '--backfill' || '' }}
       - name: 종목별 수출 추적 (DART 분기 매출과 맞댐)
-        run: python build_export_co.py && python build_shell.py
+        run: python build_export_co.py && python build_exports_ld.py && python build_shell.py
       - name: 데이터 검증 (CRIT이면 커밋하지 않음)
         run: python ops/exports_check.py
       - name: 커밋 & 푸시

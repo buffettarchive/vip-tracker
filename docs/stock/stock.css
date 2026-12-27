@@ -9,6 +9,9 @@
 .qh .logo{width:32px;height:32px;border-radius:4px;flex:none;margin-right:10px;background:#353945;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#a3a8b9;overflow:hidden}
 .qh .logo img{width:32px;height:32px;display:block;background:#fff}
 .qh h1{margin:0 4px 0 0;font-size:30px;line-height:30px;font-weight:500;color:var(--tx2);white-space:nowrap;letter-spacing:0}
+/* h1 holds ticker, company name and Korean name (search titles), styled exactly as before */
+.qh h1.hq{display:flex;align-items:center;min-width:0;margin:0;font-size:inherit;line-height:inherit;font-weight:inherit;color:inherit}
+.qh h1.hq .tk{margin:0 4px 0 0;font-size:30px;line-height:30px;font-weight:500;color:var(--tx2);white-space:nowrap}
 .qh .co{margin-left:5px;font-size:18px;line-height:28px;font-weight:600;color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qh .ko{margin-left:8px;font-size:14px;color:var(--mut);white-space:nowrap}
 .qh .qr{display:flex;align-items:center;gap:14px}

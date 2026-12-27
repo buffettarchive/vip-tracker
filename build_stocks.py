@@ -801,6 +801,122 @@ def insider_static(names, path="docs/insider.html", n=50):
     write_if_changed(path, new)
 
 
+def _n(x, d=0):
+    return "-" if x is None else f"{x:,.{d}f}"
+
+
+def _pc(x):
+    """stock.js pc(): 색 있는 % (상승 up, 하락 dn)"""
+    if x is None:
+        return "-"
+    return f'<span class="{"up" if x > 0 else "dn" if x < 0 else ""}">{x:,.2f}%</span>'
+
+
+def _big(v, cur="\u20a9"):
+    if v is None:
+        return "-"
+    a = abs(v)
+    return cur + (f"{v / 1e12:,.2f}T" if a >= 1e12 else f"{v / 1e9:,.2f}B" if a >= 1e9 else f"{v / 1e6:,.2f}M" if a >= 1e6 else f"{v:,.0f}")
+
+
+def _vol(v):
+    """fv.js vol(): 1.23M, 4.5K"""
+    if v is None:
+        return "-"
+    return f"{v / 1e9:.2f}B" if v >= 1e9 else f"{v / 1e6:.2f}M" if v >= 1e6 else f"{v / 1e3:.2f}K" if v >= 1e3 else f"{v:.0f}"
+
+
+def static_snap(r, sd, k_, pv, dps):
+    """스냅숏 표의 정적 값 (검색엔진, LLM이 JS 없이 읽게). stock.js와 같은 계산, 같은 형식.
+    장중에 바뀌지 않는 재무 값, 그리고 가격이 들어가는 비율은 전일 종가 기준(k_ = 전일 종가 / 현재가)이라 하루 한 번만 바뀜. 방문자 화면은 stock.js가 현재 값으로 바꿈"""
+    out = {}
+    st = sd or {}
+    ttm, ys, qs = st.get("ttm"), st.get("y") or [], st.get("q") or []
+    base = (ttm or {}).get("v") or (ys[0]["v"] if ys else {})
+    bs = qs[0]["v"] if qs else (ys[0]["v"] if ys else {})
+    def sm(d, ks):
+        vals = [d.get(k) for k in ks if d.get(k) is not None]
+        return sum(vals) if vals else None
+    cash, debt, ltd = sm(bs, ["cash", "sti"]), sm(bs, ["std", "cltd", "bonds", "ltd"]), sm(bs, ["bonds", "ltd"])
+    ebitda = base.get("op") + base.get("dep") + (base.get("amort") or 0) if base.get("op") is not None and base.get("dep") is not None else None
+    fcf = base["cfo"] - abs(base.get("capex") or 0) if base.get("cfo") is not None else None
+    mc = r["mcap"] * k_ if r.get("mcap") else None
+    shs, eqv = r.get("shs"), bs.get("eq")
+    ev = mc + debt - cash if (mc is not None and debt is not None and cash is not None) else None
+    rev = base.get("rev") if base.get("rev") is not None else r.get("sales")
+    ni = base.get("ni") if base.get("ni") is not None else r.get("ni")
+    out.update({
+        "ev": _big(ev), "sales": _big(rev), "ni": _big(ni),
+        "bvps": _n(eqv / shs) if shs and eqv is not None else "-", "cps": _n(cash / shs) if shs and cash is not None else "-",
+        "dy": f"{dps / pv * 100:,.2f}%" if (r.get("dy") and dps and pv) else "-", "dg1": _pc(r.get("dg1")), "pay": "-" if r.get("pay") is None else f"{r['pay']:,.2f}%",
+        "ps": _n(mc / r["sales"], 2) if (r.get("ps") and mc and r.get("sales")) else "-", "pb": _n(mc / eqv, 2) if (r.get("pb") and mc and eqv and eqv > 0) else "-",
+        "pc": _n(mc / cash, 2) if (cash and cash > 0 and mc) else "-", "pfcf": _n(mc / fcf, 2) if (fcf and fcf > 0 and mc) else "-",
+        "evebitda": _n(ev / ebitda, 2) if (ev is not None and ebitda) else "-", "evsales": _n(ev / base["rev"], 2) if (ev is not None and base.get("rev")) else "-",
+        "qr": _n(r.get("qr"), 2), "cur": _n(r.get("cur"), 2),
+        "de": _n(debt / eqv, 2) if (debt is not None and eqv and eqv > 0) else "-", "ltde": _n(ltd / eqv, 2) if (ltd is not None and eqv and eqv > 0) else "-",
+        "tsy": "-" if r.get("tsy") is None else f"{r['tsy']:,.2f}%", "flt": "-" if r.get("flt") is None else f"{r['flt']:,.2f}%",
+        "eps": _n(r.get("eps")), "epsg": _pc(r.get("epsg")), "nig": _pc(r.get("nig")), "sg": _pc(r.get("sg")), "sg3": _pc(r.get("sg3")),
+        "sq": _pc(r.get("sq")), "oq": _pc(r.get("oq")), "nq": _pc(r.get("nq")), "sg_ytd": _pc(r.get("sg_ytd")), "opg_ytd": _pc(r.get("opg_ytd")),
+        "ed": esc(r.get("ed") or "-"), "fs": "Consolidated" if r.get("fs") == "CFS" else "Separate" if r.get("fs") == "OFS" else "-",
+        "tgt": _n(r.get("tgt")) if r.get("tgt") else "-", "nan": str(r["nan"]) if r.get("nan") else "-", "rec": _n(r.get("rec"), 2),
+        "hold": "-" if r.get("hold") is None else f"{r['hold']:,.2f}%", "i30": _n(r.get("i30")), "i90": _n(r.get("i90")), "ish90": _vol(r.get("ish90")) if r.get("ish90") else "-",
+        "roa": _pc(r.get("roa")), "roe": _pc(r.get("roe")), "om": _pc(r.get("om")), "nm": _pc(r.get("nm")),
+        "gm": _pc(base["gp"] / base["rev"] * 100) if (base.get("rev") and base.get("gp") is not None) else "-",
+        "shs": _vol(shs) if shs else "-", "shsf": _vol(shs * (r["flt"] / 100 if r.get("flt") is not None else 1)) if shs else "-",
+    })
+    return out
+
+
+IS_ROWS = [("Total Revenue", "rev", 1, None), ("Cost of Goods Sold", "cogs", 0, None), ("Gross Profit", "gp", 1, None), ("Selling, General and Administrative", "sga", 0, None),
+           ("Research and Development", "rnd", 0, None), ("Operating Income", "op", 1, None), ("Other Income", "oth_inc", 0, None), ("Other Expense", "oth_exp", 0, None),
+           ("Finance Income", "fin_inc", 0, None), ("Finance Costs", "fin_cost", 0, None), ("Interest Expense", "int_exp", 0, None), ("Equity Method Income", "assoc", 0, None),
+           ("Net Income Before Taxes", "pbt", 1, None), ("Income Taxes", "tax", 0, None), ("Net Income", "ni", 1, None), ("Net Income to Owners of the Parent", "ni_own", 0, None),
+           ("EPS (Basic, KRW)", "eps", 0, "won"), ("EPS (Diluted, KRW)", "deps", 0, "won"), ("EBITDA", "ebitda", 0, None), ("Gross Margin", "gm", 2, "pct"),
+           ("Operating Margin", "om", 0, "pct"), ("Net Margin", "nmg", 0, "pct"), ("Shares Outstanding (mln)", "shs", 0, "mln")]
+
+
+def static_is(sd):
+    """손익계산서 연간(TTM 포함) 표를 정적 HTML로. stock.js statements()의 기본 화면과 같은 행, 같은 값 (JS가 열리면 같은 내용으로 다시 그림)"""
+    if not sd:
+        return ""
+    P = ([sd["ttm"]] if sd.get("ttm") else []) + (sd.get("y") or [])
+    if not P:
+        return ""
+    def derived(p):
+        v = dict(p.get("v") or {})
+        if v.get("op") is not None and v.get("dep") is not None:
+            v["ebitda"] = v["op"] + v["dep"] + (v.get("amort") or 0)
+        if v.get("rev"):
+            if v.get("gp") is not None:
+                v["gm"] = v["gp"] / v["rev"] * 100
+            if v.get("op") is not None:
+                v["om"] = v["op"] / v["rev"] * 100
+            if v.get("ni") is not None:
+                v["nmg"] = v["ni"] / v["rev"] * 100
+        v["shs"] = p.get("shs")
+        return v
+    V = [derived(p) for p in P]
+    def fmt(x, unit):
+        if x is None:
+            return "-"
+        if unit in ("pct", "x"):
+            return f"{x:,.2f}"
+        if unit == "won":
+            return f"{x:,.0f}"
+        if unit == "mln":
+            return f"{x / 1e6:,.2f}"
+        return f"{x / 1e9:,.2f}"
+    h = '<tr class="hd"><td class="n">Period</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("p") or "")}</td>' for p in P) + "</tr>"
+    h += '<tr><td class="n">Period End Date</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("end") or "-")}</td>' for p in P) + "</tr>"
+    for lab, key, k, unit in IS_ROWS:
+        vals = [v.get(key) for v in V]
+        if all(x is None for x in vals):
+            continue
+        h += f'<tr class="{"k" if k == 1 else ""}"><td class="n">{lab}</td><td class="sp"></td>' + "".join(
+            f'<td class="vv{" neg" if (x is not None and x < 0) else ""}">{fmt(x, unit)}</td>' for x in vals) + "</tr>"
+    return h
+
+
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     t, name, ko = r["t"], r["name"], r["ko"]
     sym = t + (".KS" if r["x"] == "KOSPI" else ".KQ")
@@ -817,7 +933,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     tagline = ((prof or {}).get("tagline") or {}).get("en") if prof else None
     desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, " + (esc(tagline) + ". " if tagline else "") +
             "Business profile, revenue mix, ownership and governance, financial statements from DART, analyst targets and insider trading, in English.")
-    title = f"{name} ({r['x']}:{t}) Stock Price and Quote | koreanstocks"     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
+    title = f"{name} Stock Price and Quote ({r['x']}:{t}) | koreanstocks"     # 회사명 + stock 검색어 (GSC: hybe stock, sk square stock)와 거래소:코드 검색어     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
     # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
     S = lambda v: "static:" + v
     snap_cols = [
@@ -845,15 +961,16 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     if pv and px:
         k_ = pv / px
         if r.get("mcap"):
-            pre["mcap"] = _krw(r["mcap"] * k_, "\u20a9")
+            pre["mcap"] = esc(_krw(r["mcap"] * k_, "\u20a9"))
         if r.get("mcap_usd"):
-            pre["mcap_usd"] = _krw(r["mcap_usd"] * k_, "$")
-        if r.get("pe"):
-            pre["pe"] = f"{r['pe'] * k_:,.2f}"
+            pre["mcap_usd"] = esc(_krw(r["mcap_usd"] * k_, "$"))
+        if r.get("pe") and r.get("eps") and r["eps"] > 0:
+            pre["pe"] = f"{pv / r['eps']:,.2f}"     # P/E = 전일 종가 / EPS(ttm). 반올림된 비율에 배율을 곱하지 않아 장중에 흔들리지 않음
         pre["prev"] = f"{pv:,.0f}"
+        pre.update(static_snap(r, sd, k_, pv, (div or {}).get("dps")))
     snap_html = '<div class="snapw">' + "".join(
         "<table><tbody>" + "".join(
-            (f'<tr><td class="l">{esc(lab)}</td><td class="v">{esc(k[7:])}</td></tr>' if k.startswith("static:") else f'<tr><td class="l">{esc(lab)}</td><td class="v" data-k="{k}">{esc(pre.get(k, "-"))}</td></tr>')
+            (f'<tr><td class="l">{esc(lab)}</td><td class="v">{esc(k[7:])}</td></tr>' if k.startswith("static:") else f'<tr><td class="l">{esc(lab)}</td><td class="v" data-k="{k}">{pre.get(k) or "-"}</td></tr>')
             for lab, k in col) + "</tbody></table>" for col in snap_cols) + "</div>"
     # 머리말
     co_link = f'<a class="co" href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(name)}</a>' if hm and re.match(r"https?://[\w.-]+", hm) else f'<span class="co">{esc(name)}</span>'
@@ -992,14 +1109,14 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <meta property="og:title" content="{esc(name)} ({t}) | koreanstocks" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{SITE}/stock/{t}/" />
-<link rel="stylesheet" href="stock/stock.css?v=7" />
+<link rel="stylesheet" href="stock/stock.css?v=8" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {ADS_HEAD}</head>
 <body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
 {HEADER.replace("__SELF__", f"/stock/{t}/")}
 <main class="qp" id="overview">
   <div class="qh">
-    <div class="ql">{logo}<h1>{t}</h1>{co_link}<span class="ko" lang="ko">{esc(ko)}</span></div>
+    <div class="ql">{logo}<h1 class="hq"><span class="tk">{t}</span>{co_link}<span class="ko" lang="ko">{esc(ko)}</span></h1></div>
     <div class="qr"><span class="px" id="price">&nbsp;</span><div class="pi"><span class="d" id="asof"></span><span class="c" id="chg"></span></div></div>
   </div>
   <div class="qtabs"><nav aria-label="Sections">{tabs_html}</nav><div class="cats">{cats}</div></div>
@@ -1026,7 +1143,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
       <div class="rt"><div class="seg" data-g="dm"><p>Data</p><button type="button" data-v="g">YoY Growth</button><button type="button" data-v="p">YoY Growth %</button></div>
       <div class="seg" data-g="tf"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div>
       <button class="ex" type="button" id="csv"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.25 1h1.5v7.19l2.47-2.47 1.06 1.06L8 11.06 3.72 6.78l1.06-1.06 2.47 2.47zM2 13h12v1.5H2z"/></svg>Export</button></div></div>
-    <div class="stw"><table class="stt" id="stt"></table></div>
+    <div class="stw"><table class="stt" id="stt">{static_is(sd)}</table></div>
     <div class="stf">values in Billions, KRW. Source: DART, {"consolidated" if (r.get("fs") == "CFS") else "separate"} statements</div>
   </div>
   {ins_html}

@@ -1,0 +1,46 @@
+# koreanstocks
+
+> koreanstocks.net is a free English and Korean website about stocks listed on the Korea Exchange (KOSPI and KOSDAQ), laid out like finviz.com. It has a stock screener, an ETF screener, market maps, sector and industry groups, insider trading from DART filings, Korean export statistics from the Korea Customs Service, and a quote page for every listed company with financial statements, ownership and governance.
+
+All pages are information only and are not investment advice. Prices are delayed. Figures are shown as published by their sources, without estimates.
+
+## Main pages
+
+- [Stock screener](https://koreanstocks.net/screener.html): every KOSPI and KOSDAQ stock with valuation, financial, technical and ownership columns. Korean: https://koreanstocks.net/ko/screener.html
+- [ETF screener](https://koreanstocks.net/etf.html): every ETF listed in Korea by sponsor, expense ratio, assets, flows and returns.
+- [VIP screener](https://koreanstocks.net/vip.html): filters built on Korean filings and flows, such as insider buying clusters, buybacks, treasury shares, 5% fund stakes and foreign buying.
+- [Market map](https://koreanstocks.net/map.html): KOSPI and KOSDAQ stocks grouped by sector and industry, sized by market cap and colored by change.
+- [Groups](https://koreanstocks.net/groups.html): performance and valuation by sector, industry, market cap class and exchange.
+- [Korea export statistics](https://koreanstocks.net/exports.html): 10-day provisional exports (total and the 10 major items, since 2016) and monthly exports of 15 industries (since 2010), with year over year change, plus exports of the products tied to listed companies. Korean: https://koreanstocks.net/ko/exports.html
+- [Insider trading](https://koreanstocks.net/insider.html): purchases and sales by executives and major shareholders reported to DART, newest first.
+- [News](https://koreanstocks.net/news.html): Korean market news and broker research report titles.
+- [Calendar](https://koreanstocks.net/calendar.html): preliminary earnings, dividend dates and economic releases.
+
+## Company quote pages
+
+- URL pattern: https://koreanstocks.net/stock/{six-digit code}/ , for example https://koreanstocks.net/stock/005930/ (Samsung Electronics) and https://koreanstocks.net/stock/000660/ (SK hynix).
+- Each page has a snapshot table (market cap, P/E, P/S, P/B, EV/EBITDA, margins, growth, ownership), annual and quarterly income statement, balance sheet and cash flow from DART, business profile, insider trades, analyst targets and governance.
+- Fundamental values and the previous close based ratios are in the page HTML. Live price fields are filled by script.
+- The full list of pages is in the sitemap: https://koreanstocks.net/sitemap.xml
+
+## Data sources and update timing
+
+- Financial statements, filings, insider and ownership reports: DART, the Financial Supervisory Service electronic disclosure system. New filings are added through the day, and quote pages are rebuilt about every 15 minutes.
+- Prices: Korea Exchange prices, delayed. Quote files refresh during trading hours, and the screener is rebuilt every day.
+- Exports: Korea Customs Service trade statistics through data.go.kr (exports by major item, 10-day provisional; exports and imports by nature; trade totals; exports and imports by item). Checked twice a day. 10-day figures appear around the 11th, the 21st and the 1st of the next month, and monthly figures become final around the 15th of the next month.
+- Analyst consensus and broker reports: public Korean broker consensus pages.
+
+## Machine readable files
+
+These static JSON files are public and are the same data the pages use.
+
+- https://koreanstocks.net/screener.json : one row per listed stock (fields listed in meta.fields)
+- https://koreanstocks.net/exports_prov.json : 10-day provisional exports, thousand US dollars
+- https://koreanstocks.net/exports_monthly.json : monthly exports by industry, US dollars
+- https://koreanstocks.net/insider.json : recent insider trades
+
+## Notes for citing
+
+- Please cite the page URL and the original source named on the page (DART or the Korea Customs Service).
+- 10-day export figures are provisional and can be revised. Monthly figures by industry are sums of Korea Customs Service export nature codes; the codes for each industry are listed in exports_monthly.json.
+- There is no public API with keys or rate limits; the static files above may change format when the site changes.
