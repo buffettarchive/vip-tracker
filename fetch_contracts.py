@@ -38,8 +38,11 @@ START = dt.date(2016, 1, 1)
 S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 CALLS = [0]
+import threading
+LOCK = threading.Lock()
 T0 = time.time()
 MAX_MIN = float(os.environ.get("CONTRACT_MINUTES", "100"))
+WORKERS = int(os.environ.get("CONTRACT_WORKERS", "8"))
 RESERVE = int(os.environ.get("CONTRACT_LIST_RESERVE", "300"))   # 본문을 받고 과거 목록용으로 남기는 호출
 
 
@@ -69,7 +72,8 @@ def out_of_budget():
 def dart(ep, **p):
     if out_of_budget():
         return None
-    CALLS[0] += 1
+    with LOCK:
+        CALLS[0] += 1
     p["crtfc_key"] = KEY
     for i in range(3):
         try:
@@ -268,17 +272,17 @@ def parse(x, kind):
 
 
 def fetch_docs(lst):
+    """본문: DART document.xml이 한 건에 수 초씩 걸려 WORKERS개씩 동시에 받음 (최신 공시부터)"""
+    from concurrent.futures import ThreadPoolExecutor
     docs = load(f"{C}/contracts_docs.json", {})
     todo = sorted((r for r in lst["items"] if r not in docs), reverse=True)
     log(f"본문 미수집 {len(todo)}건")
-    n = 0
-    for rno in todo:
-        if CALLS[0] >= BUDGET - RESERVE or (time.time() - T0) / 60 > MAX_MIN:
-            break
+
+    def one(rno):
         d, t, nm, corp = lst["items"][rno]
         x = doc_text(rno)
         if x is None:
-            break
+            return rno, None
         kind = kind_of(nm)
         p = parse(x, kind) if x else None
         rec = {"d": d, "t": t, "nm": nm, "k": kind}
@@ -286,12 +290,27 @@ def fetch_docs(lst):
             rec.update(p)
         else:
             rec["fail"] = 1
-        docs[rno] = rec
-        n += 1
-        if n % 200 == 0:
+        return rno, rec
+
+    n = 0
+    with ThreadPoolExecutor(WORKERS) as ex:
+        for i in range(0, len(todo), WORKERS * 10):
+            if CALLS[0] >= BUDGET - RESERVE or (time.time() - T0) / 60 > MAX_MIN:
+                break
+            room = max(0, BUDGET - RESERVE - CALLS[0])
+            batch = todo[i:i + min(WORKERS * 10, room)]
+            stop = False
+            for rno, rec in ex.map(one, batch):
+                if rec is None:
+                    stop = True
+                    continue
+                docs[rno] = rec
+                n += 1
             save(f"{C}/contracts_docs.json", docs)
-            log(f"본문 {n}건, 호출 {CALLS[0]}")
-    save(f"{C}/contracts_docs.json", docs)
+            if n and n % 400 < WORKERS * 10:
+                log(f"본문 {n}건, 호출 {CALLS[0]}")
+            if stop:
+                break
     log(f"본문 이번 실행 {n}건, 전체 {len(docs)}건 (실패 {sum(1 for v in docs.values() if v.get('fail'))})")
     return docs
 

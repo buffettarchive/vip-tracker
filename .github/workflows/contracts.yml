@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add screener_cache/contracts_list.json screener_cache/contracts_docs.json screener_cache/contracts_en.json screener_cache/contracts.json 2>/dev/null || true
+          for f in contracts_list contracts_docs contracts_en contracts; do [ -f screener_cache/$f.json ] && git add screener_cache/$f.json; done
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "contracts: DART supply contract filings"
             for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break; sleep 9; done
