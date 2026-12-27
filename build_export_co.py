@@ -98,7 +98,7 @@ def main():
         s = {}
         for q, yms in raw.items():
             for ym, codes in yms.items():
-                v = [x[0] or 0 for c, x in codes.items() if c.startswith(tuple(d["hs"])) and int(ym) >= 201601]
+                v = [x[0] or 0 for c, x in codes.items() if c.startswith(tuple(d["hs"])) and int(ym) >= 201001]
                 if v:
                     s[int(ym)] = s.get(int(ym), 0) + sum(v)
         ser[d["id"]] = s
@@ -106,7 +106,7 @@ def main():
     for d in maps:
         s = ser[d["id"]]
         qe = {}
-        for y in range(2016, dt.date.today().year + 1):
+        for y in range(2010, dt.date.today().year + 1):
             for q in range(1, 5):
                 ms = [y * 100 + m for m in range(q * 3 - 2, q * 3 + 1)]
                 if all(m in s for m in ms):
