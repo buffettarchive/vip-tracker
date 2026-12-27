@@ -56,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add exports_company_sgg.json exports_cache/biz_sites.json exports_cache/sigungu_hs6.json docs/exports_company.json exports_company_map.json 2>/dev/null || true
+          for f in exports_company_sgg.json exports_cache/biz_sites.json exports_cache/sigungu_hs6.json docs/exports_company.json exports_company_map.json; do [ -e "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "exports: company estimates from sigungu by HS6 exports"
             for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 9; done
