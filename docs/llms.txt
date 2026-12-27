@@ -12,6 +12,7 @@ All pages are information only and are not investment advice. Prices are delayed
 - [Market map](https://koreanstocks.net/map.html): KOSPI and KOSDAQ stocks grouped by sector and industry, sized by market cap and colored by change.
 - [Groups](https://koreanstocks.net/groups.html): performance and valuation by sector, industry, market cap class and exchange.
 - [Korea export statistics](https://koreanstocks.net/exports.html): 10-day provisional exports (total and the 10 major items, since 2016) and monthly exports of 15 industries (since 2010), with year over year change, plus exports of the products tied to listed companies. Korean: https://koreanstocks.net/ko/exports.html
+- [Company export estimates](https://koreanstocks.net/exports.html?v=firm): monthly export estimates for about 1,000 listed manufacturers, from Korea Customs Service exports by sigungu and HS6 code attributed through plant locations and products in DART business reports. Each company has a confidence grade (A, B, C). They are estimates, not company reported exports.
 - [Insider trading](https://koreanstocks.net/insider.html): purchases and sales by executives and major shareholders reported to DART, newest first.
 - [News](https://koreanstocks.net/news.html): Korean market news and broker research report titles.
 - [Calendar](https://koreanstocks.net/calendar.html): preliminary earnings, dividend dates and economic releases.
@@ -37,6 +38,7 @@ These static JSON files are public and are the same data the pages use.
 - https://koreanstocks.net/screener.json : one row per listed stock (fields listed in meta.fields)
 - https://koreanstocks.net/exports_prov.json : 10-day provisional exports, thousand US dollars
 - https://koreanstocks.net/exports_monthly.json : monthly exports by industry, US dollars
+- https://koreanstocks.net/exports_company.json : company export estimates by month, US dollars, with grade, HS6 codes and plant regions
 - https://koreanstocks.net/insider.json : recent insider trades
 
 ## Notes for citing
