@@ -237,10 +237,10 @@ def fetch_intraday(symbol):
         return None
 
 
-def daily_yahoo(symbol, n=125):
+def daily_yahoo(symbol, n=125, rng="1y"):
     """일봉 (t, o, h, l, c) 최근 n개, 오래된 순. 홈 상단 원/달러 차트용"""
     try:
-        r = s.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"interval": "1d", "range": "1y"}, timeout=10)
+        r = s.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"interval": "1d", "range": rng}, timeout=10)
         res = r.json()["chart"]["result"][0]
         q = res["indicators"]["quote"][0]
         out = {"t": [], "o": [], "h": [], "l": [], "c": []}
@@ -379,12 +379,16 @@ def main():
                                "change_pct": round((c[-1] / c[-2] - 1) * 100, 2) if c[-2] else 0}
         print(f"  Korea 10Y: {c[-1]} ({kt['src']})")
 
+    # 원/달러 2년 종가: 수출통계 기업별 추정의 포착률(달러 수출을 원화 매출과 비교)에 쓰는 기간 평균 환율
+    fxl = daily_yahoo("KRW=X", 520, "2y")
     payload = {
         "updated_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "quotes": quotes,
         "intraday": intraday,
         "daily": daily,
     }
+    if fxl:
+        payload["daily_long"] = {"USD/KRW": {"t": fxl["t"], "c": fxl["c"], "src": fxl["src"]}}
     if not gh_put_file(payload, sha):
         sys.exit(1)
 
