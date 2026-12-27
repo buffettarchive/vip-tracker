@@ -40,6 +40,7 @@ S.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit
 CALLS = [0]
 T0 = time.time()
 MAX_MIN = float(os.environ.get("CONTRACT_MINUTES", "100"))
+RESERVE = int(os.environ.get("CONTRACT_LIST_RESERVE", "300"))   # 본문을 받고 과거 목록용으로 남기는 호출
 
 
 def log(*a):
@@ -144,21 +145,22 @@ def windows():
     return out
 
 
-def update_list():
+def update_list(older=False):
+    """older=False: 최근 10일만. older=True: 아직 안 훑은 과거 3개월 창(최근 것부터)을 남은 호출로"""
     st = load(f"{C}/contracts_list.json", {"done": [], "items": {}})
     L = st["items"]
-    # 최근 10일은 매번 (새 공시)
-    list_window(TODAY - dt.timedelta(days=10), TODAY, L)
-    # 과거 창: 끝난 창(오늘보다 앞)은 한 번만
-    for a, b in reversed(windows()):
-        k = a.isoformat()
-        if k in st["done"] or b >= TODAY - dt.timedelta(days=10):
-            continue
-        if out_of_budget():
-            break
-        if list_window(a, b, L):
-            st["done"].append(k)
-            log(f"목록 {a}~{b} 완료, 누계 {len(L)}건, 호출 {CALLS[0]}")
+    if not older:
+        list_window(TODAY - dt.timedelta(days=10), TODAY, L)
+    else:
+        for a, b in reversed(windows()):
+            k = a.isoformat()
+            if k in st["done"] or b >= TODAY - dt.timedelta(days=10):
+                continue
+            if out_of_budget():
+                break
+            if list_window(a, b, L):
+                st["done"].append(k)
+                log(f"목록 {a}~{b} 완료, 누계 {len(L)}건, 호출 {CALLS[0]}")
     save(f"{C}/contracts_list.json", st)
     return st
 
@@ -271,7 +273,7 @@ def fetch_docs(lst):
     log(f"본문 미수집 {len(todo)}건")
     n = 0
     for rno in todo:
-        if out_of_budget():
+        if CALLS[0] >= BUDGET - RESERVE or (time.time() - T0) / 60 > MAX_MIN:
             break
         d, t, nm, corp = lst["items"][rno]
         x = doc_text(rno)
@@ -373,8 +375,10 @@ def translate(out):
 def main():
     if not KEY:
         sys.exit("DART_API_KEY 없음")
+    # 순서: 새 공시 목록 → 본문(최신부터, 호출의 대부분) → 남은 호출로 과거 목록
     lst = update_list()
     docs = fetch_docs(lst)
+    lst = update_list(older=True)
     out = build(docs)
     if "--no-translate" not in sys.argv:
         out = translate(out)
