@@ -25,14 +25,17 @@ def call(path, **params):
         CALLS["n"] += 1
         time.sleep(0.2)
         try:
-            r = S.get(f"{BASE}/{path}", params={"serviceKey": KEY, **params}, timeout=90)
+            r = S.get(f"{BASE}/{path}", params={"serviceKey": KEY, **params}, timeout=(10, 90))
             root = ET.fromstring(r.text)
         except Exception as e:
             last = type(e).__name__
             time.sleep(2 * 2 ** attempt)
             continue
         if root.tag == "OpenAPI_ServiceResponse":
-            last = f"게이트웨이 {root.findtext('.//returnReasonCode')}"
+            rc = root.findtext(".//returnReasonCode") or "?"
+            if rc in ("20", "22", "30", "31", "32", "33"):          # 접근 거부, 일일 한도 초과, 키 미등록, 기한 만료 등: 다시 불러도 같음
+                raise ApiError(f"{path}: 게이트웨이 {rc} {root.findtext('.//returnAuthMsg')}")
+            last = f"게이트웨이 {rc}"
             time.sleep(2 * 2 ** attempt)
             continue
         code = root.findtext(".//resultCode")

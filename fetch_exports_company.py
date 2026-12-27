@@ -371,12 +371,21 @@ def main():
             n += len(wins_for(p[0]))
         log(f"호출 상한 {MAX_CALLS}: 이번에 {len(keep)}쌍, 남은 {len(todo) - len(keep)}쌍은 다음 실행")
         todo = keep
+    stop, fails = [], []
     def job(p):
+        if stop:
+            return
         try:
             fetch_pair(cache, p[0], p[1], wins_for(p[0]), asof)
         except A.ApiError as e:
             log("수집 실패", e)
+            if "게이트웨이" in str(e):
+                stop.append(str(e))          # 한도 초과 등: 남은 쌍은 다음 실행
+            fails.append(1)
+            if len(fails) >= 6:
+                stop.append("연결 실패가 이어짐")   # 서버 장애: 남은 쌍은 다음 실행 (받은 캐시는 저장)
             return
+        fails.clear()
         done[0] += 1
         if done[0] % 300 == 0:
             log(f"{done[0]}/{len(todo)} 쌍, 호출 {A.CALLS['n']}, {time.time() - t0:.0f}초")
