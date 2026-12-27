@@ -213,6 +213,11 @@ def main():
         check("exports: provisional table (total and 10 items)", count("table.gt tbody tr") >= 11 and count("#cv") == 1 and not errs)
         open_("/exports.html?v=ind", 2500)
         check("exports: 15 industries and total", count("table.gt tbody tr") >= 16 and not errs)
+        open_("/exports.html?v=firm", 3000)
+        if pg.evaluate("!!document.querySelector('#tabs a[data-v=firm]')"):
+            check("exports firm: company table and detail chart", count("table.gt tbody tr") >= 30 and count("#cv") == 1 and not errs)
+            pg.fill("#fq", "000660"); pg.wait_for_timeout(400)
+            check("exports firm: search filters rows", count("table.gt tbody tr") >= 1 and not errs)
         open_("/ko/exports.html?v=ind", 2500)
         check("exports ko: table and language", count("table.gt tbody tr") >= 16 and pg.evaluate("document.documentElement.lang") == "ko" and not errs)
         open_("/insider.html", 2500)

@@ -533,6 +533,7 @@ GOV = {}
 XC = {}
 HELDBY = {}
 EXPCO = set()          # 수출 추적 화면(exports.html)에 있는 종목
+EXPFIRM = {}           # 기업별 수출 추정 (docs/exports_company.json): 종목 -> (요약, 월별 값)
 BIZ = {}
 BIZ_EN = {}
 IDXSET = {}
@@ -917,6 +918,33 @@ def static_is(sd):
     return h
 
 
+def exports_html(t):
+    """기업별 수출 추정 섹션 (exports_company.json에 있는 종목만). 정적 HTML: 등급, 최신 월, 전년 대비, 12개월, 포착률, 24개월 막대, HS6와 공장"""
+    if t not in EXPFIRM:
+        return ""
+    c, vals, m = EXPFIRM[t]
+    a = m["asof"]
+    mon = lambda ym: f"{['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][ym % 100 - 1]} {ym // 100}"
+    f = lambda v: "-" if v is None else f"{v / 1e6:,.1f}"
+    pc = lambda v: "-" if v is None else f'<span class="{"up" if v > 0 else "dn" if v < 0 else ""}">{v:,.2f}%</span>'
+    mx = max(vals) if vals and max(vals) > 0 else 1
+    bars = "".join(f'<rect x="{i * 12}" y="{40 - v / mx * 38:.1f}" width="9" height="{v / mx * 38:.1f}" fill="#57aefb"/>' for i, v in enumerate(vals))
+    g = {"A": "Sole or oligopoly (higher confidence)", "B": "Major exporter (may be mixed)", "C": "Reference only (likely mixed)"}[c["grade"]]
+    items = ", ".join(dict.fromkeys(h["item_en"] for h in c["hs6"]))
+    rows = "".join(f'<tr><td class="l">HS {esc(h["hs6"])}</td><td class="v">{esc(h["item_en"])}</td></tr>' for h in c["hs6"])
+    rows += "".join(f'<tr><td class="l">Plant</td><td class="v">{esc(s["sgg"] if s["sgg"] != "*" else "")} {esc(s["sido"])}{" (head office address)" if s["source"] != "factory" else ""}</td></tr>' for s in c["sites"])
+    shared = (f'<p class="ex-n">The same customs cell is also mapped to {len(c["peer_codes"])} other listed '
+              f'compan{"y" if len(c["peer_codes"]) == 1 else "ies"}; the cell is split by annual revenue and other exporters may be mixed in.</p>') if c["shared_cell"] else ""
+    return f'''<div class="blk" id="exports"><div class="h">Export Estimate (Korea Customs Service, by plant region)</div>
+    <table class="st ex"><tbody>
+      <tr><td class="l">Grade</td><td class="v">{c["grade"]}, {g}</td><td class="l">Latest ({mon(a)})</td><td class="v">${f(c["latest_usd"])}M</td><td class="l">YoY</td><td class="v">{pc(c["yoy_pct"])}</td></tr>
+      <tr><td class="l">3M YoY</td><td class="v">{pc(c["yoy_3m_pct"])}</td><td class="l">Last 12 Months</td><td class="v">${f(c["ttm_usd"])}M</td><td class="l">Capture</td><td class="v">{c["capture_ratio"] * 100:,.1f}% of revenue</td></tr>
+    </tbody></table>
+    <svg class="ex-b" width="{len(vals) * 12}" height="42" role="img" aria-label="Estimated monthly exports, last 24 months">{bars}</svg>
+    <table class="st ex"><tbody>{rows}</tbody></table>
+    {shared}<p class="ex-n">Estimate: Korea Customs Service monthly exports by sigungu and HS6 code ({esc(items)}), counted where goods are made, attributed to {esc(c["name_en"])} through the plant locations and products in its DART business report. Not the company's confirmed export value; may be revised. <a href="exports.html?v=firm&amp;code={t}">Monthly table and chart</a></p></div>'''
+
+
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     t, name, ko = r["t"], r["name"], r["ko"]
     sym = t + (".KS" if r["x"] == "KOSPI" else ".KQ")
@@ -977,7 +1005,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     logo = f'<span class="logo" style="position:relative">{esc(t[0])}<img src="{LOGO.format(t)}" alt="" loading="lazy" style="position:absolute;inset:0" onerror="this.remove()"></span>'
     tabs = [("overview", "Overview"), ("statements", "Financials"), ("news", "News")] + ([("analyst", "Analyst Ratings")] if cs.get("hist") else []) + \
            ([("insiders", "Insider Trading")] if ins else []) + ([("governance", "Governance")] if g.get("holders") else []) + [("profile", "Profile")]
-    tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs) + (f'<a href="exports.html?i={t}">Exports</a>' if t in EXPCO else "")
+    tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs) + (
+        f'<a href="/stock/{t}/#exports">Exports</a>' if t in EXPFIRM else f'<a href="exports.html?i={t}">Exports</a>' if t in EXPCO else "")
     cap = r.get("mcap") or 0
     size = "Large" if cap >= 10e12 else "Mid" if cap >= 1e12 else "Small" if cap >= 200e9 else "Micro"
     cats = (f'<a href="screener.html?sec={quote(r["sec"] or "")}">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
@@ -1109,7 +1138,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <meta property="og:title" content="{esc(name)} ({t}) | koreanstocks" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{SITE}/stock/{t}/" />
-<link rel="stylesheet" href="stock/stock.css?v=8" />
+<link rel="stylesheet" href="stock/stock.css?v=9" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {ADS_HEAD}</head>
 <body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
@@ -1146,6 +1175,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     <div class="stw"><table class="stt" id="stt">{static_is(sd)}</table></div>
     <div class="stf">values in Billions, KRW. Source: DART, {"consolidated" if (r.get("fs") == "CFS") else "separate"} statements</div>
   </div>
+  {exports_html(t)}
   {ins_html}
   {gov_html(c, r)}
   <div class="blk" id="profile">{prof_block}{facts_html}</div>
@@ -1207,6 +1237,9 @@ def main():
     XC.update(load(f"{CACHE}/xcheck.json", {}) or {})
     HELDBY.update(load("docs/heldby.json", {}) or {})
     EXPCO.update(c["t"] for c in (load("docs/exports_co.json", {}) or {}).get("cos", []))
+    ef = load("docs/exports_company.json", {}) or {}
+    for c in ef.get("companies", []):
+        EXPFIRM[c["code"]] = (c, [r[2] for r in ef.get("rows", []) if r[0] == c["code"]], ef["meta"])
     BIZ.update(load(f"{CACHE}/biz_seg.json", {}) or {})
     BIZ_EN.update(load(f"{CACHE}/biz_en.json", {}) or {})
     for k, v in (HELDBY.get("idx") or {}).items():

@@ -257,3 +257,7 @@ table.ins tr.s td{color:var(--dn2);background:rgba(251,80,87,.15)}
 .ef .fr .v2{color:var(--mut)}
 .ef .hn{margin:0 0 8px}
 #profile .ed{margin:0 0 8px;font-size:14px;line-height:22px;color:var(--tx)}
+/* Export estimate block (stock page): reuses .blk and .st tables */
+#exports .ex td.v{min-width:120px}
+#exports .ex-b{display:block;margin:8px 0}
+#exports .ex-n{font-size:12px;line-height:18px;color:var(--mut);margin:6px 0}

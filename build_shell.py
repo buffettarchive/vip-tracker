@@ -118,6 +118,10 @@ def to_ko(html, page):
     t, d = KO_META[page]
     url = "https://koreanstocks.net/ko/" + ("" if page == "index.html" else page)
     html = html.replace('<html lang="en">', '<html lang="ko">', 1)
+    # 영문 원본에 한국어 요약이 주석으로 있으면(build_exports_ld.py) 한국어판 본문에 넣음
+    kn = re.search(r"<!--ko-note:(.*?)-->", html, flags=re.S)
+    if kn:
+        html = re.sub(r'(<div class="note" id="note">).*?(</div>)', lambda m: m.group(1) + kn.group(1) + m.group(2), html, count=1, flags=re.S)
     html = re.sub(r"<title>.*?</title>", f"<title>{t}</title>", html, count=1, flags=re.S)
     if d:
         html = re.sub(r'<meta name="description" content="[^"]*" />', f'<meta name="description" content="{d}" />', html, count=1)

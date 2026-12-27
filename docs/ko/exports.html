@@ -38,7 +38,7 @@
 .gf label{padding:0 2px 0 10px}
 .gf select{height:24px;border-radius:6px;background:#22262f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c3c6d0' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 8px center;border:1px solid var(--line);color:#f3f3f5;font:inherit;font-size:12px;padding:0 24px 0 6px;appearance:none;-webkit-appearance:none;cursor:pointer}
 .gf .st{margin-left:auto;color:#868ea5}
-.gv{display:grid;grid-template-columns:repeat(4,1fr);height:28px}
+.gv{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:28px}
 .gv a{display:flex;align-items:center;justify-content:center;background:#353945;border:1px solid var(--line);margin:0 -1px 0 0;color:#f3f3f5;font-size:12px;font-weight:500;line-height:20px;text-decoration:none;position:relative}
 .gv a:first-child{border-radius:0 0 0 6px}
 .gv a:last-child{border-radius:0 0 6px 0;margin-right:0}
@@ -85,6 +85,14 @@ table.gt tr.tot td{font-weight:600}
 .note dd{margin:0 0 0 12px}
 .gad{display:flex;justify-content:center;margin:12px 0}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}
+.gf input{height:24px;width:220px;border-radius:6px;background:#22262f;border:1px solid var(--line);color:#f3f3f5;font:inherit;font-size:12px;padding:0 6px}
+.gb{display:inline-block;min-width:16px;padding:0 4px;border-radius:3px;font-weight:600;text-align:center;color:#fff}
+.gb.gA{background:var(--upbar)}.gb.gB{background:var(--btn)}.gb.gC{background:var(--line)}
+.ebn{margin:0 0 8px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:#2c303b;color:#c3c6d0;font-size:12px;line-height:18px}
+.fd{max-width:1100px;margin:0 auto}
+.fdh{font-size:14px;color:#c3c6d0;margin-top:6px}.fdh b{color:#f3f3f5;font-weight:600}
+.fdk{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0;font-size:13px}.fdk i{font-style:normal;color:#868ea5;margin-right:6px}
+.fdr{font-size:12px;color:#a3a8b9;margin:6px 0;line-height:18px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-6607259439200306" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
@@ -142,7 +150,8 @@ table.gt tr.tot td{font-weight:600}
     <div class="fr"><canvas id="cv" width="859" height="290"></canvas><div class="tip" id="tip"></div></div>
   </div>
   <div id="qt"></div>
-  <div class="note" id="note"><p>Data through 2026-12 days 1 to 20 (10-day provisional, thousand US dollars) and 2026-11 (monthly by industry, final through 2026-11, US dollars). Industries: Semiconductors, Steel products, Passenger cars, Petroleum products, Wireless communication devices, Ships, Auto parts, Computer peripherals, Precision instruments, Home appliances, Synthetic resins, Semiconductor equipment, Pharmaceuticals, Capacitors and batteries, Display panels. Source: Korea Customs Service trade statistics through data.go.kr. Figures are shown as published, without estimates or adjustments.</p></div>
+  <div class="note" id="note"><p>자료 기준: 10일 잠정 2026-12 1~20일 (천 달러), 업종별 월간 2026-11 (2026-11까지 확정, 달러). 업종: 반도체, 철강제품, 승용차, 석유제품, 무선통신기기, 선박, 자동차부품, 컴퓨터 주변기기, 정밀기기, 가전제품, 합성수지, 반도체 제조용 장비, 의약품, 축전기 및 전지, 디스플레이 패널. 출처: 관세청 수출입무역통계, 공공데이터포털 data.go.kr. 공표된 값을 추정이나 보정 없이 그대로 보여줍니다.</p></div>
+<!--ko-note:<p>자료 기준: 10일 잠정 2026-12 1~20일 (천 달러), 업종별 월간 2026-11 (2026-11까지 확정, 달러). 업종: 반도체, 철강제품, 승용차, 석유제품, 무선통신기기, 선박, 자동차부품, 컴퓨터 주변기기, 정밀기기, 가전제품, 합성수지, 반도체 제조용 장비, 의약품, 축전기 및 전지, 디스플레이 패널. 출처: 관세청 수출입무역통계, 공공데이터포털 data.go.kr. 공표된 값을 추정이나 보정 없이 그대로 보여줍니다.</p>-->
   <div class="gad"><div class="ad" data-ad="wide" hidden></div></div>
 </main>
 <!--fv:foot-->
@@ -156,7 +165,8 @@ table.gt tr.tot td{font-weight:600}
 <script>
 (function(){
   var F = window.FV, T = F.T, E = F.esc, KO = F.KO, $ = function(s){ return document.querySelector(s); };
-  var P = new URLSearchParams(location.search), V0 = {ind: 1, prov: 1, hs: 1}, view = V0[P.get("v")] ? P.get("v") : "co";
+  var P = new URLSearchParams(location.search), V0 = {ind: 1, prov: 1, hs: 1, firm: 1}, view = V0[P.get("v")] ? P.get("v") : "co";
+  var FIRM = null, FA = {}, fSort = "latest_usd", fDir = -1, fQ = P.get("q") || "", fG = P.get("g") || "", fS = "", selFirm = P.get("code") || "";
   var CO, CA = {}, HSD, PROV, MON, PA = {}, MA = {}, ITEMS, INDS, sortKey = null, sortDir = -1, selItem = P.get("i") || "total", rng = "all";
 
   function ym_add(ym, n){ var t = Math.floor(ym / 100) * 12 + ym % 100 - 1 + n; return Math.floor(t / 12) * 100 + t % 12 + 1; }
@@ -172,7 +182,7 @@ table.gt tr.tot td{font-weight:600}
   function nm(x){ return KO ? x.ko : x.en; }
 
   function tabs(){
-    $("#tabs").innerHTML = [["co", "By Company", "종목별"], ["prov", "10-Day Provisional", "10일 잠정"], ["ind", "Monthly by Industry", "업종별 월간"], ["hs", "Monthly by Product (HS)", "품목별 월간 (HS)"]].filter(function(t){ return (t[0] !== "co" || CO) && (t[0] !== "hs" || HSD); }).map(function(t){
+    $("#tabs").innerHTML = [["co", "By Company", "종목별"], ["firm", "Company Estimates (Region)", "기업별 추정 (지역)"], ["prov", "10-Day Provisional", "10일 잠정"], ["ind", "Monthly by Industry", "업종별 월간"], ["hs", "Monthly by Product (HS)", "품목별 월간 (HS)"]].filter(function(t){ return (t[0] !== "co" || CO) && (t[0] !== "hs" || HSD) && (t[0] !== "firm" || FIRM); }).map(function(t){
       return '<a href="' + T("", "ko/") + 'exports.html' + (t[0] === "co" ? "" : "?v=" + t[0]) + '"' + (t[0] === view ? ' class="on"' : "") + ' data-v="' + t[0] + '">' + T(t[1], t[2]) + "</a>";
     }).join("");
     [].forEach.call($("#tabs").querySelectorAll("a"), function(a){ a.addEventListener("click", function(e){ e.preventDefault(); view = a.dataset.v; selItem = view === "hs" ? HSD.meta.products[0].id : view === "co" ? "" : "total"; sortKey = null; P = new URLSearchParams(a.getAttribute("href").split("?")[1] || ""); history.replaceState(null, "", a.getAttribute("href")); render(); }); });
@@ -310,6 +320,79 @@ table.gt tr.tot td{font-weight:600}
         return "<tr><td style=\"text-align:left\">" + qName(x[0]) + "</td><td style=\"text-align:right\">" + amtM(x[1]) + '</td><td class="' + cls(a) + '">' + pct(a) + "</td><td>" + (x[2] / 1e9).toLocaleString("en-US", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '</td><td class="' + cls(b) + '">' + pct(b) + "</td></tr>"; }).join("") + "</tbody></table>";
   }
 
+
+  // ── Company estimates: customs exports by sigungu and HS6, attributed to companies by DART plant locations and products ──
+  function fv(code, ym){ var r = FA[code + "|" + ym]; return r ? r[2] : null; }
+  function fSumN(code, ym, n){ var s = 0; for (var i = 0; i < n; i++){ var v = fv(code, ym_add(ym, -i)); if (v == null) return null; s += v; } return s; }
+  function gBadge(g){ return '<span class="gb g' + g + '" title="' + E(nm(FIRM.meta.grades.filter(function(x){ return x.id === g; })[0])) + '">' + g + "</span>"; }
+  function firmView(){
+    var m = FIRM.meta, asof = m.asof, M1 = T("$M", "백만 달러"), secs = {};
+    FIRM.companies.forEach(function(c){ if (c.sector) secs[c.sector] = 1; });
+    $("#filt").innerHTML = '<label for="fq">' + T("Search", "검색") + '</label><input id="fq" type="text" value="' + E(fQ) + '" placeholder="' + T("Company, ticker, HS code or item", "기업명, 종목코드, HS 코드, 품목") + '" />' +
+      '<label for="fg">' + T("Grade", "등급") + '</label><select id="fg"><option value="">' + T("All", "전체") + "</option>" + m.grades.map(function(g){ return '<option value="' + g.id + '"' + (g.id === fG ? " selected" : "") + ">" + g.id + " " + E(nm(g)) + "</option>"; }).join("") + "</select>" +
+      '<label for="fs">' + T("Sector", "섹터") + '</label><select id="fs"><option value="">' + T("All", "전체") + "</option>" + Object.keys(secs).sort().map(function(s){ return '<option' + (s === fS ? " selected" : "") + ">" + E(s) + "</option>"; }).join("") + "</select>" +
+      '<span class="st">' + T("Estimates, not company reported exports. ", "추정치이며 기업이 밝힌 수출액이 아닙니다. ") + m.counts.A + " A, " + m.counts.B + " B, " + m.counts.C + " C. " + T("Latest month: ", "최신 월: ") + ymTxt(asof) + T(". Unit: ", ". 단위: ") + M1 + "</span>";
+    $("#fq").oninput = function(){ fQ = this.value; P.set("q", fQ); firmTable(); };
+    $("#fg").onchange = function(){ fG = this.value; firmTable(); };
+    $("#fs").onchange = function(){ fS = this.value; firmTable(); };
+    firmTable();
+  }
+  function firmTable(){
+    var m = FIRM.meta, asof = m.asof, q = fQ.trim().toLowerCase();
+    var list = FIRM.companies.filter(function(c){
+      if (fG && c.grade !== fG) return false;
+      if (fS && c.sector !== fS) return false;
+      if (!q) return true;
+      var hay = [c.code, c.name, c.name_en].concat(c.hs6.map(function(h){ return h.hs6 + " " + h.item_ko + " " + h.item_en; })).join(" ").toLowerCase();
+      return hay.indexOf(q) >= 0;
+    }).map(function(c){ var s3 = fSumN(c.code, asof, 3), s3p = fSumN(c.code, ym_add(asof, -12), 3); return {c: c, latest_usd: c.latest_usd, yoy: c.yoy_pct, y3: chg(s3, s3p), ttm: c.ttm_usd, cap: c.capture_ratio, name: KO ? c.name : c.name_en, grade: c.grade}; });
+    list.sort(function(a, b){ var x = a[fSort], y = b[fSort]; if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * fDir; });
+    if (!selFirm || !FIRM.companies.some(function(c){ return c.code === selFirm; })) selFirm = list.length ? list[0].c.code : "";
+    var cols = [["no", "No.", "번호"], ["name", "Company", "기업"], ["code", "Ticker", "종목코드"], ["grade", "Grade", "등급"], ["item", "HS6 Item", "HS6 품목"], ["region", "Plant Region", "공장 지역"],
+      ["latest_usd", "Latest", "최신 월"], ["yoy", "YoY", "전년 대비"], ["y3", "3M YoY", "3개월 전년 대비"], ["ttm", "12M Total", "최근 12개월"], ["cap", "Capture", "포착률"], ["sp", "Last 24 Months", "최근 24개월"]];
+    var L = {name: 1, item: 1, region: 1, code: 1};
+    $("#view").innerHTML = '<div class="ebn">' + T("Company export estimates: Korea Customs Service monthly exports by sigungu and HS6 code, attributed to the company through the plant locations and products in its DART business report. These are estimates, not a company's confirmed exports.", "기업별 수출 추정: 관세청 시군구별 HS6 월간 수출을 DART 사업보고서의 공장 소재지와 제품으로 기업에 귀속한 추정치입니다. 개별 기업이 밝힌 수출액이 아닙니다.") + "</div>" +
+      '<table class="gt"><thead><tr>' + cols.map(function(c){ return '<th data-k="' + c[0] + '"' + (c[0] === fSort ? ' class="on"' : "") + (L[c[0]] ? ' style="text-align:left"' : "") + ">" + (KO ? c[2] : c[1]) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      (list.length ? list.map(function(r, i){ var c = r.c;
+        return '<tr class="' + (c.code === selFirm ? "sel" : "") + '"><td>' + (i + 1) + '</td><td style="text-align:left"><a data-f="' + c.code + '">' + E(r.name) + '</a></td><td style="text-align:left"><a href="stock/' + c.code + '/">' + c.code + "</a></td><td>" + gBadge(c.grade) + "</td>" +
+          '<td style="text-align:left" title="HS ' + c.hs6.map(function(h){ return h.hs6; }).join(", ") + '">' + E(c.hs6.map(function(h){ return KO ? h.item_ko : h.item_en; }).filter(function(x, j, a){ return a.indexOf(x) === j; }).join(", ")) + "</td>" +
+          '<td style="text-align:left">' + E(c.sites.map(function(s){ return s.sgg === "*" ? s.sido : s.sgg; }).join(", ")) + "</td>" +
+          '<td title="' + raw(c.latest_usd) + '">' + amtM(c.latest_usd) + '</td><td class="' + cls(r.yoy) + '">' + pct(r.yoy) + '</td><td class="' + cls(r.y3) + '">' + pct(r.y3) + '</td><td title="' + raw(c.ttm_usd) + '">' + amtM(c.ttm_usd) + "</td><td>" + pct(c.capture_ratio * 100) + '</td><td><canvas width="96" height="18" data-fs="' + c.code + '"></canvas></td></tr>'; }).join("")
+        : '<tr><td colspan="12" style="text-align:center">' + T("No companies match", "조건에 맞는 기업이 없습니다") + "</td></tr>") + "</tbody></table>";
+    [].forEach.call($("#view").querySelectorAll("th"), function(th){ var k = th.dataset.k; if (k === "no" || k === "sp" || k === "item" || k === "region") return;
+      th.addEventListener("click", function(){ if (fSort === k) fDir = -fDir; else { fSort = k; fDir = k === "name" || k === "code" || k === "grade" ? 1 : -1; } firmTable(); }); });
+    [].forEach.call($("#view").querySelectorAll("canvas[data-fs]"), function(cv){ var pts = []; for (var i = 23; i >= 0; i--){ var v = fv(cv.dataset.fs, ym_add(asof, -i)); if (v != null) pts.push(v); } spark(cv, pts); });
+    [].forEach.call($("#view").querySelectorAll("a[data-f]"), function(a){ a.addEventListener("click", function(){ selFirm = a.dataset.f; P.set("code", selFirm); P.set("v", "firm"); history.replaceState(null, "", location.pathname + "?" + P.toString()); firmTable(); }); });
+    firmDetail();
+  }
+  function firmDetail(){
+    var c = FIRM.companies.filter(function(x){ return x.code === selFirm; })[0];
+    if (!c){ $("#chw").hidden = true; $("#qt").innerHTML = ""; return; }
+    var m = FIRM.meta, M1 = T("$M", "백만 달러"), ms = [], pts = [];
+    for (var y = m.start; y <= m.asof; y = ym_add(y, 1)){ ms.push(y); pts.push([y, fv(c.code, y)]); }
+    rng = "2y";
+    chart((KO ? c.name : c.name_en) + T(", estimated monthly exports", ", 월간 수출 추정"), pts, T("Grade ", "등급 ") + c.grade + ", " + M1, amtM);
+    $("#tg").innerHTML = "";
+    var g = m.grades.filter(function(x){ return x.id === c.grade; })[0], peers = c.peer_codes.map(function(t){ var p = FIRM.companies.filter(function(x){ return x.code === t; })[0]; return p ? (KO ? p.name : p.name_en) : t; });
+    var kp = [[T("Latest month", "최신 월"), amtM(c.latest_usd) + " " + M1], ["YoY", pct(c.yoy_pct)], [T("3M YoY", "3개월 전년 대비"), pct(c.yoy_3m_pct)], [T("12M total", "최근 12개월"), amtM(c.ttm_usd) + " " + M1],
+      [T("Capture", "포착률"), pct(c.capture_ratio * 100) + T(" of revenue", " (매출 대비)")]];
+    var h = '<div class="fdh"><b>' + E(KO ? c.name : c.name_en) + "</b> " + c.code + " " + E(c.market) + (c.sector ? " " + E(c.sector) : "") + " " + gBadge(c.grade) + " " + E(nm(g)) + "</div>" +
+      '<div class="fdk">' + kp.map(function(k){ return "<span><i>" + k[0] + "</i>" + k[1] + "</span>"; }).join("") + "</div>" +
+      (c.shared_cell ? '<div class="ebn">' + T("The same sigungu and HS6 cell is also mapped to ", "같은 시군구, HS6 셀에 다음 상장사도 연결돼 있어 셀 금액을 연간 매출 비율로 나눴습니다: ") + E(peers.join(", ")) + T(". The cell amount is split by annual revenue, so other exporters may be mixed in.", ". 다른 수출 기업이 섞여 있을 수 있습니다.") + "</div>" : "") +
+      '<div class="fdr">' + T("Grade basis: ", "등급 근거: ") + E(c.grade_reasons.join(", ")) + "</div>";
+    var tb = function(head, rows, left){ return '<table class="gt" style="margin-top:10px"><thead><tr>' + head.map(function(x, i){ return '<th style="text-align:' + (i < (left || 1) ? "left" : "right") + '">' + x + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.join("") + "</tbody></table>"; };
+    var mrows = ms.slice().reverse().map(function(y){ var v = fv(c.code, y), yo = fv(c.code, ym_add(y, -12)), mo = fv(c.code, ym_add(y, -1)), s3 = fSumN(c.code, y, 3), qn = (y % 100 - 1) % 3 + 1, qs = fSumN(c.code, y, qn);
+      return '<tr><td style="text-align:left">' + ymTxt(y) + '</td><td title="' + raw(v) + '">' + amtM(v) + '</td><td class="' + cls(chg(v, yo)) + '">' + pct(chg(v, yo)) + '</td><td class="' + cls(chg(v, mo)) + '">' + pct(chg(v, mo)) + "</td><td>" + amtM(s3) + "</td><td>" + amtM(qs) + "</td></tr>"; });
+    h += tb([T("Month", "월"), T("Estimate (", "추정액 (") + M1 + ")", "YoY", "MoM", T("3M total", "3개월 합"), T("Quarter to date", "분기 누계")], mrows);
+    h += tb([T("HS6", "HS6"), T("Item", "품목"), T("HS name (Korean tariff)", "HS 품명"), T("Export nature code", "수출 성질 코드")], c.hs6.map(function(x){ return '<tr><td style="text-align:left">' + x.hs6 + '</td><td style="text-align:left">' + E(KO ? x.item_ko : x.item_en) + '</td><td style="text-align:left">' + E((x.ko || "").slice(0, 60)) + "</td><td>" + x.nature + "</td></tr>"; }), 3);
+    h += tb([T("Province", "시도"), T("Sigungu", "시군구"), T("Basis", "근거"), T("Text found", "찾은 글")], c.sites.map(function(s){ return '<tr><td style="text-align:left">' + E(s.sido) + '</td><td style="text-align:left">' + E(s.sgg === "*" ? T("whole province", "시도 전체") : s.sgg) + '</td><td style="text-align:left">' + (s.source === "factory" ? T("Plant in DART business report ", "DART 사업보고서 생산 및 설비 ") : T("Head office address (DART company profile) ", "본사 주소 (DART 기업개황) ")) + E(c.evidence.rcept || "") + '</td><td style="text-align:left">' + E(s.evidence || "") + "</td></tr>"; }), 4);
+    var d = c.disclosed;
+    h += '<div class="fdr">' + T("Capture = 12 month estimate x average USD/KRW ", "포착률 = 최근 12개월 추정 x 기간 평균 원/달러 ") + c.capture_base.fx_avg.toLocaleString("en-US") + " / " + T("annual revenue ", "연간 매출 ") + (c.capture_base.revenue_krw / 1e9).toLocaleString("en-US", {maximumFractionDigits: 1}) + T(" KRW billion (", " 십억원 (") + (c.capture_base.fs === "CFS" ? T("consolidated", "연결") : T("separate", "별도")) + "). " +
+      (d.type === "direct" ? T("Direct exports in the business report: ", "사업보고서 직접 수출 비중: ") + pct(d.share * 100) + " (FY" + d.fy + "). " : d.type === "broad" ? T("Overseas sales in the business report: ", "사업보고서 해외 매출 비중: ") + pct(d.share * 100) + " (FY" + d.fy + "). " : "") +
+      '<a href="stock/' + c.code + '/">' + T("Quote page", "종목 페이지") + "</a></div>";
+    $("#qt").innerHTML = '<div class="fd">' + h + "</div>";
+  }
+
   // ── Canvas charts ────────────────────────────────────────────
   function spark(cv, pts){
     var dpr = window.devicePixelRatio || 1, W = 96, H = 18; cv.style.width = W + "px"; cv.style.height = H + "px"; cv.width = W * dpr; cv.height = H * dpr;
@@ -365,9 +448,16 @@ table.gt tr.tot td{font-weight:600}
   })();
 
   function notes(){
-    var src = T('Source: Korea Customs Service trade statistics through data.go.kr (<a href="https://www.data.go.kr/data/15157908/openapi.do" rel="nofollow">exports by major item, 10-day provisional</a>, <a href="https://www.data.go.kr/data/15102109/openapi.do" rel="nofollow">exports and imports by nature</a>, <a href="https://www.data.go.kr/data/15102108/openapi.do" rel="nofollow">trade totals</a>, <a href="https://www.data.go.kr/data/15101609/openapi.do" rel="nofollow">exports and imports by item</a>), and quarterly revenue from DART. Figures are shown as published, without estimates or adjustments.',
-                '출처: 관세청 수출입무역통계, 공공데이터포털 data.go.kr (<a href="https://www.data.go.kr/data/15157908/openapi.do" rel="nofollow">수출 주요품목별 10일 단위 잠정치</a>, <a href="https://www.data.go.kr/data/15102109/openapi.do" rel="nofollow">성질별 수출입실적</a>, <a href="https://www.data.go.kr/data/15102108/openapi.do" rel="nofollow">수출입총괄</a>, <a href="https://www.data.go.kr/data/15101609/openapi.do" rel="nofollow">품목별 수출입실적</a>), 분기 매출은 DART. 공표된 값을 추정이나 보정 없이 그대로 보여줍니다.');
-    var defs = (CO ? [
+    var src = T('Source: Korea Customs Service trade statistics through data.go.kr (<a href="https://www.data.go.kr/data/15157908/openapi.do" rel="nofollow">exports by major item, 10-day provisional</a>, <a href="https://www.data.go.kr/data/15102109/openapi.do" rel="nofollow">exports and imports by nature</a>, <a href="https://www.data.go.kr/data/15102108/openapi.do" rel="nofollow">trade totals</a>, <a href="https://www.data.go.kr/data/15101609/openapi.do" rel="nofollow">exports and imports by item</a>), and quarterly revenue from DART. Figures are shown as published, without estimates or adjustments.' + (FIRM ? ' Company estimates: Korea Customs Service exports by sigungu and HS6 (<a href="https://www.data.go.kr/data/15134343/openapi.do" rel="nofollow">data.go.kr 15134343</a>) with plant locations and products in DART filings. They combine customs district by HS6 exports with plants and products disclosed in DART filings; they are not a company\'s confirmed export value and may be revised.' : ''),
+                '출처: 관세청 수출입무역통계, 공공데이터포털 data.go.kr (<a href="https://www.data.go.kr/data/15157908/openapi.do" rel="nofollow">수출 주요품목별 10일 단위 잠정치</a>, <a href="https://www.data.go.kr/data/15102109/openapi.do" rel="nofollow">성질별 수출입실적</a>, <a href="https://www.data.go.kr/data/15102108/openapi.do" rel="nofollow">수출입총괄</a>, <a href="https://www.data.go.kr/data/15101609/openapi.do" rel="nofollow">품목별 수출입실적</a>), 분기 매출은 DART. 공표된 값을 추정이나 보정 없이 그대로 보여줍니다.' + (FIRM ? ' 기업별 추정: 관세청 시군구별 품목별 수출입실적(<a href="https://www.data.go.kr/data/15134343/openapi.do" rel="nofollow">data.go.kr 15134343</a>)과 금융감독원 전자공시(DART) 사업보고서, 재무제표. 기업별 수치는 관세청 시군구, HS6 월별 수출 통계를 DART 공시 사업장, 제품과 결합해 추정한 값으로 개별 기업의 확정 수출액이 아닙니다. 신고 정정, 취하가 반영되면 바뀔 수 있습니다.' : ''));
+    var fdefs = FIRM ? [
+      [T("Company estimates", "기업별 추정"), T("The Korea Customs Service publishes monthly exports by sigungu (city, county or district) and 6 digit HS code, counted where goods are made. Each company is linked to the sigungu of its plants in the DART business report and to HS6 codes of its products, and gets the exports of those cells. A cell is kept only when its 12 month exports are between 1% and 150% of the company's annual revenue. These are estimates, not confirmed company exports.", "관세청은 시군구별, HS 6단위별 월간 수출을 제조장소 기준으로 공표합니다. 각 기업을 DART 사업보고서의 공장 시군구와 제품의 HS6 코드에 연결해 그 셀의 수출을 붙였습니다. 셀의 최근 12개월 수출이 회사 연간 매출의 1%~150%일 때만 씁니다. 개별 기업의 확정 수출액이 아닌 추정치입니다.")],
+      [T("Shared cells", "셀 공유"), T("When several listed companies map to the same cell, the cell amount is split by annual revenue in thousand dollar units, and the company is marked as possibly mixed.", "여러 상장사가 같은 셀에 연결되면 셀 금액을 연간 매출 비율로 천 달러 단위로 나누고 혼입 가능으로 표시합니다.")],
+      [T("Grades", "등급"), T("A: direct exports disclosed, disclosed exports at least half of the cell, no other listed company in the cell, capture up to 1.2, stable, plant location found. B: up to 4 companies in the cell, at least 15% of the cell, capture up to 1.5, plant location found. C: everything else, including head office addresses. Grades show statistical confidence, not investment merit.", "A: 직접 수출 공시, 공시 수출이 셀의 절반 이상, 셀에 다른 상장사 없음, 포착률 1.2 이하, 변동 작음, 공장 소재지 확인. B: 셀 공유 4곳 이하, 셀의 15% 이상, 포착률 1.5 이하, 공장 소재지 확인. C: 그 밖(본사 주소만 확인된 경우 포함). 등급은 통계적 신뢰도 표시이며 투자 판단 근거가 아닙니다.")],
+      [T("Capture", "포착률"), T("12 month estimated exports in dollars times the average USD/KRW rate of the same months, divided by annual revenue. Exports are customs declarations where goods are made and revenue is accounting revenue that can include overseas subsidiaries, so it can be far from 100%.", "최근 12개월 추정 수출(달러) x 같은 기간 평균 원/달러 / 연간 매출입니다. 수출은 제조장소 기준 신고액이고 매출은 해외 법인을 포함할 수 있는 회계상 금액이라 100%와 크게 다를 수 있습니다.")],
+      [T("Zero months", "0인 달"), T("A sigungu with no row in a published month had no exports of that HS6 that month. Months not yet final are not shown. Data are updated after the monthly figures are refreshed around the 15th.", "공표된 달에 시군구 행이 없으면 그 달 그 HS6 수출이 없던 것으로 봅니다. 확정 전 달은 싣지 않습니다. 매월 15일경 월간 수치가 현행화된 뒤 갱신합니다.")]
+    ] : [];
+    var defs = fdefs.concat(CO ? [
       [T("By company", "종목별"), T("Each company is linked to the HS codes of its main export item. The exports are the nationwide total for the item, so they include other Korean exporters and leave out goods made overseas. They are not the company's own exports.", "각 종목을 주력 수출 품목의 HS 코드와 연결했습니다. 수출액은 그 품목의 전국 합계라 다른 국내 수출 기업의 물량이 들어 있고 해외 공장 생산분은 빠집니다. 그 기업의 수출액이 아닙니다.")],
       [T("Correlation", "매출과 상관"), T("Correlation between quarterly exports of the item and the company's quarterly revenue in DART filings, up to " + CO.meta.max_n + " quarters since 2024. Of " + CO.meta.tested + " companies tested, only those with a correlation of at least " + CO.meta.rule.r + ", and at least " + CO.meta.rule.ry + " between year over year growth rates, are listed. The history is short and a past match does not mean exports will predict revenue.", "품목의 분기 수출액과 DART 분기 매출의 상관계수입니다(2024년부터 최대 " + CO.meta.max_n + "개 분기). 계산한 " + CO.meta.tested + "개 종목 가운데 상관 " + CO.meta.rule.r + " 이상이면서 전년 대비 증가율끼리의 상관이 " + CO.meta.rule.ry + " 이상인 종목만 싣습니다. 기간이 짧고, 과거에 같이 움직였다고 앞으로의 매출을 맞힌다는 뜻은 아닙니다.")]
     ] : []).concat([
@@ -388,18 +478,19 @@ table.gt tr.tot td{font-weight:600}
   function render(){
     $("#tabs").querySelectorAll("a").forEach(function(a){ a.classList.toggle("on", a.dataset.v === view); });
     $("#qt").innerHTML = "";
-    if (view === "co") coView(); else if (view === "prov") provView(); else indView();
+    if (view === "co") coView(); else if (view === "firm") firmView(); else if (view === "prov") provView(); else indView();
   }
 
   var bust = Math.floor(Date.now() / 300000);
-  Promise.all([fetch("exports_prov.json?t=" + bust).then(function(r){ return r.json(); }), fetch("exports_monthly.json?t=" + bust).then(function(r){ return r.json(); })].concat(["exports_co.json", "exports_hs.json"].map(function(u){ return fetch(u + "?t=" + bust).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }))).then(function(res){
+  Promise.all([fetch("exports_prov.json?t=" + bust).then(function(r){ return r.json(); }), fetch("exports_monthly.json?t=" + bust).then(function(r){ return r.json(); })].concat(["exports_co.json", "exports_hs.json", "exports_company.json"].map(function(u){ return fetch(u + "?t=" + bust).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }))).then(function(res){
     PROV = res[0]; MON = res[1];
     PROV.rows.forEach(function(r){ PA[r[0] + "|" + r[1] + "|" + r[2]] = r[3]; });
     MON.rows.forEach(function(r){ MA[r[0] + "|" + r[1]] = r[2]; });
-    CO = res[2]; HSD = res[3];
+    CO = res[2]; HSD = res[3]; FIRM = res[4] && res[4].companies && res[4].companies.length ? res[4] : null;
+    if (FIRM) FIRM.rows.forEach(function(r){ FA[r[0] + "|" + r[1]] = r; });
     if (CO) CO.rows.forEach(function(r){ CA[r[0] + "|" + r[1]] = r[2]; });
     if (HSD) HSD.rows.forEach(function(r){ MA[r[0] + "|" + r[1]] = r[2]; });
-    if (view === "co" && !CO || view === "hs" && !HSD) view = "prov";
+    if (view === "co" && !CO || view === "hs" && !HSD || view === "firm" && !FIRM) view = "prov";
     ITEMS = PROV.meta.items; INDS = MON.meta.industries;
     tabs(); notes(); render();
   }).catch(function(){ $("#view").innerHTML = '<div class="empty">' + T("Export data could not be loaded.", "수출 통계를 불러오지 못했습니다.") + "</div>"; });

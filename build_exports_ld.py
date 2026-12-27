@@ -52,6 +52,10 @@ def main():
     summary = (f"<p>Data through {ym(lt['ym'])} {span} (10-day provisional, thousand US dollars) and {ym(mon['asof'])} (monthly by industry, "
                f"final through {ym(mon['final_through'])}, US dollars). Industries: {html.escape(', '.join(inds))}. "
                "Source: Korea Customs Service trade statistics through data.go.kr. Figures are shown as published, without estimates or adjustments.</p>")
+    span_ko = {"10": "1~10일", "20": "1~20일", "full": "월간"}[lt["span"]]
+    inds_ko = [x["ko"] for x in mon["industries"]]
+    summary_ko = (f"<p>자료 기준: 10일 잠정 {ym(lt['ym'])} {span_ko} (천 달러), 업종별 월간 {ym(mon['asof'])} ({ym(mon['final_through'])}까지 확정, 달러). "
+                  f"업종: {html.escape(', '.join(inds_ko))}. 출처: 관세청 수출입무역통계, 공공데이터포털 data.go.kr. 공표된 값을 추정이나 보정 없이 그대로 보여줍니다.</p>")
     s = open(P, encoding="utf-8").read()
     n = s
     if 'id="ld-dataset"' in n:
@@ -59,7 +63,7 @@ def main():
     else:
         n = n.replace("</head>", block + "\n</head>", 1)
     # 기준월 요약: 화면에서는 스크립트가 지표 정의와 출처로 바꿔 그림 (#note)
-    n = re.sub(r'<div class="note" id="note">.*?</div>\n', lambda m: f'<div class="note" id="note">{summary}</div>\n', n, count=1, flags=re.S)
+    n = re.sub(r'<div class="note" id="note">.*?</div>\n(<!--ko-note:.*?-->\n)?', lambda m: f'<div class="note" id="note">{summary}</div>\n<!--ko-note:{summary_ko}-->\n', n, count=1, flags=re.S)
     if n != s:
         open(P, "w", encoding="utf-8").write(n)
         print("[exports_ld] 갱신")
