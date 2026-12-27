@@ -199,7 +199,7 @@ def parse(x, kind):
             body = g
             break
     if body is None:
-        return None
+        return parse_corr(x)
     o = {}
     pending_note = False
     for r in body:
@@ -271,10 +271,48 @@ def parse(x, kind):
     return o
 
 
+
+def parse_corr(x):
+    """본문 표 없이 정정사항 표만 있는 기재정정: 정정 대상 공시일(관련공시 제출일)과 정정후 값(금액, 비율, 기간)만"""
+    o = {}
+    for tb in re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I):
+        g = grid(tb)
+        on = False
+        for r in g:
+            if not r:
+                continue
+            a = tight(r[0])
+            if "정정관련공시서류제출일" in a:
+                o["rel"] = ymd(r[-1])
+            if a.startswith("정정항목"):
+                on = True
+                continue
+            if not on or len(r) < 3:
+                continue
+            after = clean(r[-1])
+            first = re.match(r"^\s*([\d,]+(?:\.\d+)?)", after)
+            nums = re.findall(r"[\d,]+(?:\.\d+)?", after)
+            if "계약금액" in a and first and "조건부" not in a:
+                o["amt"] = num(first.group(1))
+            elif "매출액대비" in a and nums:
+                o["pct"] = num(nums[-1])
+            elif "종료일" in a:
+                o["end"] = ymd(after) or o.get("end")
+            elif "시작일" in a:
+                o["start"] = ymd(after) or o.get("start")
+            if "매출액대비" in a and "계약금액" in a and len(nums) >= 2:
+                o["pct"] = num(nums[-1])
+    if not o.get("rel") or not any(k in o for k in ("amt", "pct", "end", "start")):
+        return None
+    o["corr_only"] = 1
+    return o
+
 def fetch_docs(lst):
     """본문: DART document.xml이 한 건에 수 초씩 걸려 WORKERS개씩 동시에 받음 (최신 공시부터)"""
     from concurrent.futures import ThreadPoolExecutor
     docs = load(f"{C}/contracts_docs.json", {})
+    for r in [r for r, v in docs.items() if v.get("fail") and not v.get("fail2")]:
+        del docs[r]          # 정정사항만 있는 기재정정을 새 파서로 한 번 더
     todo = sorted((r for r in lst["items"] if r not in docs), reverse=True)
     log(f"본문 미수집 {len(todo)}건")
 
@@ -290,27 +328,34 @@ def fetch_docs(lst):
             rec.update(p)
         else:
             rec["fail"] = 1
+            rec["fail2"] = 1
         return rno, rec
 
-    n = 0
+    n = bad = 0
     with ThreadPoolExecutor(WORKERS) as ex:
         for i in range(0, len(todo), WORKERS * 10):
             if CALLS[0] >= BUDGET - RESERVE or (time.time() - T0) / 60 > MAX_MIN:
                 break
             room = max(0, BUDGET - RESERVE - CALLS[0])
             batch = todo[i:i + min(WORKERS * 10, room)]
-            stop = False
+            miss = 0
             for rno, rec in ex.map(one, batch):
                 if rec is None:
-                    stop = True
+                    miss += 1
                     continue
                 docs[rno] = rec
                 n += 1
             save(f"{C}/contracts_docs.json", docs)
             if n and n % 400 < WORKERS * 10:
                 log(f"본문 {n}건, 호출 {CALLS[0]}")
-            if stop:
-                break
+            if miss:
+                bad += 1
+                log(f"본문 {miss}건 응답 없음 ({bad}번째), 30초 쉬고 계속")
+                if bad >= 3 or out_of_budget():
+                    break
+                time.sleep(30)
+            else:
+                bad = 0
     log(f"본문 이번 실행 {n}건, 전체 {len(docs)}건 (실패 {sum(1 for v in docs.values() if v.get('fail'))})")
     return docs
 
@@ -333,6 +378,8 @@ def build(docs):
         if corr and lst:
             same = [c for c in lst if tight(c["name_ko"]) == tight(v.get("name", ""))]
             tgt = lst[0] if len(lst) == 1 else (same[0] if same else None)
+        if tgt is None and v.get("corr_only"):
+            continue                 # 정정사항만 있는 정정은 원래 계약을 아직 못 읽었으면 다음에
         if tgt is None:
             tgt = {"t": v["t"], "d": orig, "rno": None if corr else rno, "amt0": None if corr else v.get("amt"), "name_ko": v.get("name", ""), "sub": int("자회사" in v["nm"]), "vol": int("자율공시" in v["nm"])}
             lst.append(tgt)
