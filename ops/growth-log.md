@@ -188,3 +188,12 @@
 - 수집: fetch_exports_company.py, (시도, HS6) 2,895쌍, 15134343 호출 5,641회 (run 52105570771). 앵커 854232 2026-10 시군구 합 34,327,936,000달러, 전국 대비 차 3,699달러.
 - 결과: 986곳 (A 12, B 199, C 775), 제외 510곳. QA CRIT 0. 참고 80곳 회수 68곳.
 - UI: /exports.html?v=firm 탭 "Company Estimates (Region) / 기업별 추정 (지역)", 종목 페이지 #exports 블록.
+
+## 2026-12-28 사용자 지시 반영 (오전)
+- VIP 스크리너를 일반 스크리너로 통합: 한국 전용 필터 8개는 Fundamental 탭(Finviz 소유 관련 필터 옆), 신호는 Signal 목록. vip.html, ko/vip.html은 조건을 유지해 screener.html로 이동(noindex, canonical). 메뉴, 사이트맵, llms.txt, 요금제 문구 정리. Watchlist와 Portfolio는 Finviz 메뉴에도 둘 다 있어 유지.
+- 수출 데이터베이스: DART 분기 매출 2015Q4~(rev3 캐시, backfill_rev.py, 호출 200회), 품목 수출 2010-01~(관세청 B2 전체 다시 받기 733회). 종목별 수출 추적 분기 47개, 공개 기준(상관 0.7, 증가율 상관 0.5, 8분기)은 그대로 두고 공개 28종목(전 20). 2024년 분기 매출 YoY 빈칸 해소.
+- 수출 페이지 By Company 탭 검색창(기업명, 종목코드, 품목, HS, ?q= 유지). 없으면 Company Estimates 검색으로 안내.
+- 로그인, 결제 간소화: Google One Tap과 자동 재로그인, 세션 180일, Paddle 한 페이지 결제. 로그인 없이 결제(guestCheckout)는 ks-api 워커 재배포 뒤 켜야 함(사용자 작업, 워커가 결제 이메일로 구독을 보관했다가 같은 이메일 구글 로그인 때 연결).
+- 공급계약 데이터베이스(fetch_contracts.py, contracts.yml 매일): 단일판매ㆍ공급계약 체결, 해지 공시 2016년부터. 목록 22,000건(2021Q4 이후)까지, 본문은 최신부터 하루 3,500호출. 기재정정은 원 계약에 합쳐 최신 금액과 최초 금액, 해지는 원 계약에 표시. 종목 페이지 Contracts 표와 탭, 스크리너 Supply Contracts 90 Days 필터와 New Supply Contract 신호.
+- 나라장터(조달청) 낙찰, 계약 API는 우리 키로 403 코드 30(활용신청 필요, 사용자 작업).
+- 경쟁 서비스: 국내 유료 데이터 서비스의 공급계약 구조화 여부는 확인하지 못함.

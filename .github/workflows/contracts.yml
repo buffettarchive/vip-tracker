@@ -9,7 +9,7 @@ on:
       budget:
         description: 'DART 호출 상한 (하루 한도 2만 건을 다른 수집과 나눠 씀)'
         type: string
-        default: '2500'
+        default: '3500'
 
 permissions:
   contents: write
@@ -35,7 +35,7 @@ jobs:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          CONTRACT_BUDGET: ${{ inputs.budget || '2500' }}
+          CONTRACT_BUDGET: ${{ inputs.budget || '3500' }}
         run: python fetch_contracts.py
       - name: 커밋 & 푸시
         if: always()
