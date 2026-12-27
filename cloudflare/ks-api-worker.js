@@ -2,7 +2,7 @@
  * ks-api: koreanstocks login (Google) and Elite subscription (Paddle Billing)
  *
  * Bindings (Cloudflare dashboard > Workers > ks-api > Settings)
- *   KV namespace  USERS          users, keyed u:<google sub>
+ *   KV namespace  USERS          users, keyed u:<google sub>; e:<email> -> sub; p:<email> subscriptions paid before signing in
  *   KV namespace  PREMIUM        paid content, keyed note:<ticker>
  *   Variable      GOOGLE_CLIENT_ID      xxxx.apps.googleusercontent.com
  *   Variable      SITE                  https://koreanstocks.net
@@ -41,7 +41,7 @@ function cors(env, res) {
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
 async function makeToken(env, sub) {
-  const body = b64uStr(JSON.stringify({ sub, exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 30 }));
+  const body = b64uStr(JSON.stringify({ sub, exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 180 }));
   return body + "." + b64u(await hmac(env.SESSION_SECRET, body));
 }
 async function readToken(env, req) {
@@ -70,6 +70,8 @@ async function googleLogin(env, req) {
   const key = "u:" + t.sub;
   const u = (await env.USERS.get(key, "json")) || { sub: t.sub, created: new Date().toISOString() };
   Object.assign(u, { email: t.email, name: t.name || "", picture: t.picture || "", last: new Date().toISOString() });
+  const pk = "p:" + t.email.toLowerCase(), pend = await env.USERS.get(pk, "json");
+  if (pend && (!u.updated || !pend.updated || pend.updated >= u.updated)) { Object.assign(u, pend); await env.USERS.delete(pk); }
   await env.USERS.put(key, JSON.stringify(u));
   await env.USERS.put("e:" + t.email.toLowerCase(), t.sub);
   return json({ token: await makeToken(env, t.sub), user: pub(u) });
@@ -86,19 +88,26 @@ async function paddleWebhook(env, req) {
   const ev = JSON.parse(raw), d = ev.data || {};
   if (!String(ev.event_type || "").startsWith("subscription.")) return json({ ok: true, ignored: ev.event_type });
   // the checkout passes customData {uid}; fall back to the customer's email
-  let sub = d.custom_data && d.custom_data.uid;
+  let sub = d.custom_data && d.custom_data.uid, email = null;
   if (!sub && d.customer_id) {
     const c = await fetch(paddleBase(env) + "/customers/" + d.customer_id, { headers: { Authorization: "Bearer " + env.PADDLE_API_KEY } }).then((r) => r.json()).catch(() => null);
-    const email = c && c.data && c.data.email;
+    email = c && c.data && c.data.email;
     if (email) sub = await env.USERS.get("e:" + email.toLowerCase());
   }
-  if (!sub) return json({ ok: true, unmatched: d.id });
-  const key = "u:" + sub, u = (await env.USERS.get(key, "json")) || { sub, created: new Date().toISOString() };
-  Object.assign(u, {
+  const plan = (u0) => ({
     sub_status: d.status, sub_id: d.id, customer_id: d.customer_id,
-    paid_until: (d.current_billing_period && d.current_billing_period.ends_at) || (d.scheduled_change && d.scheduled_change.effective_at) || u.paid_until || null,
+    paid_until: (d.current_billing_period && d.current_billing_period.ends_at) || (d.scheduled_change && d.scheduled_change.effective_at) || (u0 && u0.paid_until) || null,
     price_id: d.items && d.items[0] && d.items[0].price && d.items[0].price.id, updated: ev.occurred_at,
   });
+  if (!sub) {
+    // guest checkout (paid before signing in): keep the subscription under the email; Google sign in with that email attaches it
+    if (!email) return json({ ok: true, unmatched: d.id });
+    const pk = "p:" + email.toLowerCase(), p0 = await env.USERS.get(pk, "json");
+    await env.USERS.put(pk, JSON.stringify(Object.assign(p0 || {}, plan(p0))));
+    return json({ ok: true, pending: d.id });
+  }
+  const key = "u:" + sub, u = (await env.USERS.get(key, "json")) || { sub, created: new Date().toISOString() };
+  Object.assign(u, plan(u));
   await env.USERS.put(key, JSON.stringify(u));
   return json({ ok: true });
 }

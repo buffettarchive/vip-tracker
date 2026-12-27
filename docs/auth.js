@@ -25,23 +25,40 @@
       m.addEventListener("click", function(e){ if (e.target === m || e.target.closest("[data-close]")) m.hidden = true; }); }
     m.innerHTML = '<div class="ks-box"><button class="ks-x" type="button" data-close aria-label="Close">&times;</button>' + html + '</div>'; m.hidden = false; return m;
   }
+  // Sign in is one click: Google One Tap ("Continue as ...") shows at once, and the modal holds the Google button as the fallback.
+  // auto_select signs returning visitors back in without a click once their session ends.
+  var after = null, inited = false;
+  function initGsi(){
+    if (inited) return; inited = true;
+    google.accounts.id.initialize({client_id: C.google, auto_select: true, itp_support: true, use_fedcm_for_prompt: true, cancel_on_tap_outside: false, callback: function(resp){
+      api("/auth/google", {method: "POST", body: {credential: resp.credential}}).then(function(j){
+        try { localStorage.setItem("ks_seen_login", "1"); } catch(e){}
+        set("ks_token", j.token); set("ks_user", j.user); var m = document.getElementById("ks-auth-modal"); if (m) m.hidden = true; render(); document.dispatchEvent(new CustomEvent("ks-auth", {detail: j.user}));
+        var n = after; after = null; if (n) location.href = n;
+      }).catch(function(){ var m = document.getElementById("ks-auth-modal"); if (m && !m.hidden) m.querySelector("p").textContent = T("Sign in failed. Please try again.", "로그인에 실패했습니다. 다시 시도해 주세요."); });
+    }});
+  }
   function login(next){
     if (!C.api || !C.google){
-      modal('<h3>' + T("Accounts are opening soon", "계정 기능을 곧 엽니다") + '</h3><p>' + T("Sign in with Google and Elite subscriptions are being set up. Everything on the site stays free to use in the meantime.", "구글 로그인과 Elite 구독을 준비하고 있습니다. 그동안 사이트의 모든 기능은 무료로 쓸 수 있습니다.") + '</p>');
+      modal('<h3>' + T("Accounts are opening soon", "계정 기능을 곧 엽니다") + '</h3><p>' + T("Sign in with Google and Elite subscriptions are being set up. Everything on the site stays free to use in the meantime.", "구글 로그인과 Elite 구독을 준비하고 있습니다. 그동안 사이트의 모든 기능을 무료로 쓸 수 있습니다.") + '</p>');
       return;
     }
-    var m = modal('<h3>' + T("Sign in to koreanstocks", "koreanstocks 로그인") + '</h3><p>' + T("Use your Google account. We only receive your name and email.", "구글 계정으로 로그인합니다. 이름과 이메일만 받습니다.") + '</p><div id="ks-gbtn"></div><p class="ks-small">' + T("By signing in you agree to the ", "로그인하면 ") + '<a href="terms.html">' + T("Terms", "이용약관") + '</a>' + T(" and ", "과 ") + '<a href="privacy.html">' + T("Privacy Policy", "개인정보 처리방침") + '</a>' + T(".", "에 동의합니다.") + '</p>');
+    after = next || null;
+    var m = modal('<h3>' + T("Sign in to koreanstocks", "koreanstocks 로그인") + '</h3><p>' + T("One click with your Google account. No password, no forms.", "구글 계정으로 한 번에 로그인합니다. 비밀번호나 입력할 칸이 없습니다.") + '</p><div id="ks-gbtn" style="display:flex;justify-content:center;margin-top:14px"></div>');
     loadGsi().then(function(){
-      google.accounts.id.initialize({client_id: C.google, callback: function(resp){
-        api("/auth/google", {method: "POST", body: {credential: resp.credential}}).then(function(j){
-          set("ks_token", j.token); set("ks_user", j.user); m.hidden = true; render(); document.dispatchEvent(new CustomEvent("ks-auth", {detail: j.user}));
-          if (next) location.href = next;
-        }).catch(function(){ m.querySelector("p").textContent = T("Sign in failed. Please try again.", "로그인에 실패했습니다. 다시 시도해 주세요."); });
-      }});
+      initGsi();
       google.accounts.id.renderButton(document.getElementById("ks-gbtn"), {theme: "filled_black", size: "large", text: "continue_with", shape: "pill", width: 280});
+      try { google.accounts.id.prompt(); } catch(e){}
     }).catch(function(){ m.querySelector("p").textContent = T("Google sign in could not load.", "구글 로그인을 불러오지 못했습니다."); });
   }
-  function logout(){ set("ks_token", null); set("ks_user", null); render(); document.dispatchEvent(new CustomEvent("ks-auth", {detail: null})); }
+  // returning visitor whose session token has ended: sign back in silently when Google allows it
+  function resume(){
+    if (user() || !C.api || !C.google) return;
+    var seen = false; try { seen = localStorage.getItem("ks_seen_login") === "1"; } catch(e){}
+    if (!seen) return;
+    loadGsi().then(function(){ initGsi(); try { google.accounts.id.prompt(); } catch(e){} }).catch(function(){});
+  }
+  function logout(){ set("ks_token", null); set("ks_user", null); try { localStorage.removeItem("ks_seen_login"); if (window.google && google.accounts) google.accounts.id.disableAutoSelect(); } catch(e){} render(); document.dispatchEvent(new CustomEvent("ks-auth", {detail: null})); }
   function render(){
     var hc = document.querySelector(".fv-hc"); if (!hc) return;
     var box = document.getElementById("ks-acct");
@@ -63,6 +80,7 @@
   }
   window.KS_AUTH = {user: user, token: token, elite: elite, api: api, login: login, logout: logout};
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
+  resume();
   // refresh the plan once per page view (a renewal or cancellation shows without signing in again)
   if (token() && C.api) api("/me").then(function(j){ set("ks_user", j.user); render(); document.dispatchEvent(new CustomEvent("ks-auth", {detail: j.user})); }).catch(function(e){ if (e && e.error === "login required") logout(); });
 })();
