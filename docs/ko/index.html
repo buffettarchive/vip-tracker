@@ -177,7 +177,7 @@ table.mk td{height:21px}
 <!--/fv:top-->
 
 <main class="fv-page home-p">
-  <h1 style="position:absolute;left:-9999px">Korean stock market overview</h1>
+  <h1 style="position:absolute;left:-9999px">한국 주식 시장 개요</h1>
   <div class="why" id="why" hidden></div>
   <div class="charts">
     <div class="ixc"><canvas id="ix0" aria-label="KOSPI intraday chart"></canvas></div>
@@ -545,10 +545,9 @@ table.mk td{height:21px}
 
   /* Major News column: stocks with news today, largest first, with the day's change */
   function majorNews(rows){
-    var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     var kd = function(ep){ return new Date((ep + 9 * 3600) * 1000).toISOString().slice(0, 10); };
-    var list = rows.filter(function(r){ return r.nw && r.price; }).sort(function(a, b){ return (kd(b.nw) === today) - (kd(a.nw) === today) || b.nw - a.nw || (b.mcap || 0) - (a.mcap || 0); });
-    list = list.filter(function(r){ return kd(r.nw) >= kd(list[0] ? list[0].nw : 0); }).sort(function(a, b){ return (b.mcap || 0) - (a.mcap || 0); }).slice(0, 17);
+    // 가장 최근 뉴스 날짜부터 날짜순, 같은 날짜 안에서는 시가총액 큰 순으로 17종목 (주말처럼 그날 뉴스 종목이 적으면 앞 날짜로 채움)
+    var list = rows.filter(function(r){ return r.nw && r.price; }).sort(function(a, b){ var x = kd(a.nw), y = kd(b.nw); return x !== y ? (x < y ? 1 : -1) : (b.mcap || 0) - (a.mcap || 0); }).slice(0, 17);
     if (!list.length) list = rows.filter(function(r){ return r.vol && r.price; }).sort(function(a, b){ return b.vol * b.price - a.vol * a.price; }).slice(0, 17);
     var pill = function(c){ var a = Math.abs(c || 0); return '<span class="pill ' + (c >= 0 ? (a >= 5 ? "u2" : "u1") : (a >= 5 ? "d2" : "d1")) + '">' + F.pct(c) + '</span>'; };
     document.getElementById("mn").innerHTML = '<thead><tr><th><a href="screener.html?f=news_date_0"><b>' + T("Major News", "주요 뉴스 종목") + '</b></a></th></tr></thead><tbody>' + list.map(function(r){

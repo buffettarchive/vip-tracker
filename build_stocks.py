@@ -1292,6 +1292,20 @@ def main():
     for e in erows:
         urls.append(f"  <url>\n    <loc>{SITE}/stock/{e['t']}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n  </url>")
     write_if_changed("docs/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
+    # 상장폐지, 거래정지로 스크리너와 ETF 목록에서 빠진 종목의 옛 페이지: 지난 시세가 검색에 남지 않도록 noindex (사이트맵에서도 빠져 있음)
+    try:
+        etf_codes = {r[0] for r in (load("docs/etf.json", {}) or {}).get("rows", [])}
+        live = {r["t"] for r in rows} | etf_codes
+        if etf_codes:
+            for c in os.listdir("docs/stock"):
+                f = os.path.join("docs/stock", c, "index.html")
+                if c in live or not os.path.isfile(f):
+                    continue
+                h = open(f, encoding="utf-8").read()
+                if 'name="robots"' not in h:
+                    open(f, "w", encoding="utf-8").write(h.replace("<head>", '<head>\n<meta name="robots" content="noindex" />', 1))
+    except Exception as e:
+        print("[build_stocks] 옛 페이지 noindex 건너뜀:", e)
     print(f"[build_stocks] 종목 페이지 {len(rows)}개 중 {changed}개 갱신, 시세 묶음 {len(shards)}개 중 {qn}개 갱신")
 
 

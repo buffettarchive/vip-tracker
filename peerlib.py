@@ -1,9 +1,9 @@
 """peerlib.py - 종목별 피어그룹
 
 우선순위
-  1) screener_cache/peers_manual.json 수동 지정 {"005930": ["000660"]}: 판단이 분명한 곳은 사람이 정한 것이 이김
+  1) screener_cache/peers_manual.json 수동 지정 {"005930": ["000660"]}: 사람이 정한 회사를 맨 앞에 둠
   2) 같은 업종(네이버 업종, WICS 기반) 안에서 사업보고서 사업 설명(screener_cache/biz_text.json)의 유사도
-     문자 2,3그램 TF-IDF 코사인. 유사도가 기준 미만인 회사는 빼서 억지로 채우지 않음
+     문자 2,3그램 TF-IDF 코사인. 유사도 기준 이상인 회사를 앞에 두고, 10개가 안 되면 같은 업종 안에서 시가총액이 가까운 순으로 채움 (Finviz Peers는 항상 10개 안팎)
   3) 사업 설명이 아직 없으면 같은 업종 안에서 시가총액이 가장 가까운 회사
 우선주, 스팩, 같은 회사의 다른 상장 주식은 제외
 """
@@ -51,23 +51,20 @@ def build(rows, manual=None, texts=None):
     for ind, rs in by_ind.items():
         for r in rs:
             t = r["t"]
-            if t in manual:
-                out[t] = [x for x in manual[t] if x != t][:MAX]
-                continue
             others = [o for o in rs if o["t"] != t]
-            if t in vec:
-                a = vec[t]
-                sc = []
-                for o in others:
-                    b = vec.get(o["t"])
-                    if not b:
-                        continue
-                    s = sum(x * b.get(k, 0) for k, x in a.items())
-                    if s >= MIN_SIM:
-                        sc.append((s, o["t"]))
-                if sc:
-                    out[t] = [x for _, x in sorted(sc, reverse=True)[:MAX]]
-                    continue
             lm = math.log(r["mcap"])
-            out[t] = [o["t"] for o in sorted(others, key=lambda o: abs(math.log(o["mcap"]) - lm))[:MAX]]
+            near = sorted(others, key=lambda o: abs(math.log(o["mcap"]) - lm))
+            pick = [x for x in manual.get(t, []) if x != t]
+            a = vec.get(t)
+            if a:
+                sc = sorted(((sum(x * vec[o["t"]].get(k, 0) for k, x in a.items()), o["t"]) for o in others if o["t"] in vec), reverse=True)
+                # 사업 설명이 비슷한 회사(기준 이상) 먼저, 모자라면 같은 업종 안에서 시가총액이 가까운 순 (Finviz처럼 10개까지 채움)
+                pick += [x for s_, x in sc if s_ >= MIN_SIM]
+            pick += [o["t"] for o in near]
+            seen, res = set(), []
+            for x in pick:
+                if x not in seen and x != t:
+                    seen.add(x)
+                    res.append(x)
+            out[t] = res[:MAX]
     return out

@@ -123,6 +123,9 @@ def to_ko(html, page):
         html = re.sub(r'<meta name="description" content="[^"]*" />', f'<meta name="description" content="{d}" />', html, count=1)
         html = re.sub(r'<meta property="og:description" content="[^"]*" />', f'<meta property="og:description" content="{d}" />', html, count=1)
     html = re.sub(r'<meta property="og:title" content="[^"]*" />', f'<meta property="og:title" content="{t}" />', html, count=1)
+    # 한국어판 h1: 영문 원본의 고정 h1(화면 밖 제목 포함)을 한국어 제목으로. 스크립트가 쓰는 h1(따옴표 포함)은 건드리지 않음
+    h1 = "한국 주식 시장 개요" if page == "index.html" else t.split(" | ")[0]
+    html = re.sub(r'(<h1(?![^>]*id="t-h1")[^>]*>)[^<\'"]+(</h1>)', lambda m: m.group(1) + h1 + m.group(2), html, count=1)
     html = re.sub(r'<link rel="canonical" href="[^"]*" />', f'<link rel="canonical" href="{url}" />', html, count=1)
     html = re.sub(r'<meta property="og:url" content="[^"]*" />', f'<meta property="og:url" content="{url}" />', html, count=1)
     html = html.replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="ko_KR" />')
