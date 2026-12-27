@@ -1,0 +1,63 @@
+name: 기업별 수출 추정
+
+# 관세청 시군구별 품목별 수출(15134343)과 DART 사업장, 제품으로 기업별 월간 수출을 추정
+# 매일 한국시간 10:40: 업종 월별(exports_monthly.json) 확정월이 기업 자료보다 새로우면 수집 (아니면 호출 없이 끝남)
+on:
+  schedule:
+    - cron: '40 1 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'fetch = 기업별 수집과 검증, sites = DART 사업장과 시군구 코드표 다시 만들기, all = 둘 다'
+        type: choice
+        options: [fetch, sites, all]
+        default: fetch
+      force:
+        description: '확정월이 같아도 다시 수집 (정정 반영)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exports-company
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: 시군구 코드표와 DART 사업장
+        if: inputs.mode == 'sites' || inputs.mode == 'all'
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          SITES_BUDGET: '1800'
+        run: |
+          python build_exports_sgg.py
+          python fetch_biz_sites.py
+      - name: 기업별 수집
+        if: inputs.mode != 'sites'
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: python fetch_exports_company.py
+      - name: 검증 (CRIT이면 커밋하지 않음)
+        if: inputs.mode != 'sites'
+        run: python ops/exports_company_check.py
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add exports_company_sgg.json exports_cache/biz_sites.json exports_cache/sigungu_hs6.json docs/exports_company.json exports_company_map.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "exports: company estimates from sigungu by HS6 exports"
+            for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 9; done
+          fi
