@@ -56,7 +56,7 @@
       de: S.debt != null && eqv > 0 ? num(S.debt / eqv, 2) : "-", ltde: S.ltd != null && eqv > 0 ? num(S.ltd / eqv, 2) : "-",
       tsy: me.tsy != null ? num(me.tsy, 2) + "%" : "-", flt: me.flt != null ? num(me.flt, 2) + "%" : "-",
       eps: me.eps != null ? num(me.eps) : "-", epsg: pc(me.epsg), nig: pc(me.nig), sg: pc(me.sg), sg3: pc(me.sg3), sq: pc(me.sq), oq: pc(me.oq), nq: pc(me.nq),
-      sg_ytd: pc(me.sg_ytd), opg_ytd: pc(me.opg_ytd), ed: me.ed || "-", fs: me.fs === "CFS" ? "Consolidated" : me.fs === "OFS" ? "Separate" : "-",
+      sg_ytd: pc(me.sg_ytd), opg_ytd: pc(me.opg_ytd), ed: me.ed ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+me.ed.slice(5, 7) - 1] + " " + me.ed.slice(8, 10) : "-", fs: me.fs === "CFS" ? "Consolidated" : me.fs === "OFS" ? "Separate" : "-",
       tgt: me.tgt ? num(me.tgt) : "-", nan: me.nan ? String(me.nan) : "-", rec: me.rec != null ? num(me.rec, 2) : "-",
       hold: me.hold != null ? num(me.hold, 2) + "%" : "-", i30: me.i30 != null ? num(me.i30) : "-", i90: me.i90 != null ? num(me.i90) : "-", ish90: me.ish90 ? F.vol(me.ish90) : "-",
       roa: pc(me.roa), roe: pc(me.roe), om: pc(me.om), nm: pc(me.nm),

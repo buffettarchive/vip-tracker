@@ -52,6 +52,25 @@ def log(*a):
     print("[screener]", *a, flush=True)
 
 
+def earn_date(lst):
+    """Finviz Earnings 칸: 최근 실적 발표일(YYYYMMDD). 공시 목록은 최신순.
+    회사 자신의 영업(잠정)실적 공정공시를 우선하고(자회사 실적, 기재정정과 첨부정정 공시 제외), 그 뒤에 나온 정기보고서(분기, 반기, 사업보고서 원본)가
+    45일 넘게 더 최근이면 새 분기 실적은 정기보고서로 처음 공개된 것이므로 그 제출일."""
+    prov = rep = None
+    for d, no, nm, en, who in lst:
+        s = nm.replace(" ", "")
+        if s.startswith("[") and not s.startswith("[첨부추가]"):
+            continue
+        if prov is None and "잠정)실적" in s and "자회사" not in s:
+            prov = d
+        if rep is None and re.match(r"(분기|반기|사업)보고서\(\d{4}\.\d{2}\)$", s):
+            rep = d
+    if prov and rep:
+        gap = (dt.date(int(rep[:4]), int(rep[4:6]), int(rep[6:8])) - dt.date(int(prov[:4]), int(prov[4:6]), int(prov[6:8]))).days
+        return rep if gap > 45 else prov
+    return prov or rep
+
+
 def load(name, default):
     p = os.path.join(CACHE_DIR, name)
     if os.path.exists(p):
@@ -1118,9 +1137,17 @@ def main():
     stmtlib.load_rates(CACHE_DIR)
     EARN = {}
     for t, lst in (load("filings.json", {}) or {}).items():
-        for d, no, nm, en, who in lst:
-            if "잠정)실적" in nm.replace(" ", ""):
-                EARN[t] = f"{d[:4]}-{d[4:6]}-{d[6:8]}"; break
+        d = earn_date(lst)
+        if d:
+            EARN[t] = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+    # 공시가 많은 회사는 filings.json(종목별 최근 60건)에서 실적 공시가 밀려남: 89일 전체를 훑는 실적 일정(calendar.json)의 분기 실적으로 보완
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "calendar.json"), encoding="utf-8") as f:
+            for r in json.load(f).get("earnings") or []:
+                if r[1] not in EARN and str(r[2]).startswith("Q"):
+                    EARN[r[1]] = r[0]
+    except Exception:
+        pass
     # 공시 키워드 (최근 7일): Finviz News Keywords 자리에 DART 공시 종류
     KWS = [("earnings", r"잠정\)?실적|영업\(잠정\)|매출액또는손익구조"), ("dividend", r"배당"), ("buyback", r"자기주식|자사주"), ("cancel", r"소각"),
            ("ma", r"합병|분할|영업양수|영업양도|자산양수|자산양도|타법인주식및출자증권취득|공개매수"), ("contract", r"단일판매|공급계약"),

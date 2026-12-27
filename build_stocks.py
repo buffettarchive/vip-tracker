@@ -857,7 +857,7 @@ def static_snap(r, sd, k_, pv, dps):
         "tsy": "-" if r.get("tsy") is None else f"{r['tsy']:,.2f}%", "flt": "-" if r.get("flt") is None else f"{r['flt']:,.2f}%",
         "eps": _n(r.get("eps")), "epsg": _pc(r.get("epsg")), "nig": _pc(r.get("nig")), "sg": _pc(r.get("sg")), "sg3": _pc(r.get("sg3")),
         "sq": _pc(r.get("sq")), "oq": _pc(r.get("oq")), "nq": _pc(r.get("nq")), "sg_ytd": _pc(r.get("sg_ytd")), "opg_ytd": _pc(r.get("opg_ytd")),
-        "ed": esc(r.get("ed") or "-"), "fs": "Consolidated" if r.get("fs") == "CFS" else "Separate" if r.get("fs") == "OFS" else "-",
+        "ed": dt.date.fromisoformat(r["ed"]).strftime("%b %d") if r.get("ed") else "-", "fs": "Consolidated" if r.get("fs") == "CFS" else "Separate" if r.get("fs") == "OFS" else "-",
         "tgt": _n(r.get("tgt")) if r.get("tgt") else "-", "nan": str(r["nan"]) if r.get("nan") else "-", "rec": _n(r.get("rec"), 2),
         "hold": "-" if r.get("hold") is None else f"{r['hold']:,.2f}%", "i30": _n(r.get("i30")), "i90": _n(r.get("i90")), "ish90": _vol(r.get("ish90")) if r.get("ish90") else "-",
         "roa": _pc(r.get("roa")), "roe": _pc(r.get("roe")), "om": _pc(r.get("om")), "nm": _pc(r.get("nm")),
@@ -1154,7 +1154,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 </main>
 {FOOTER}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=11"></script>
+<script src="stock/stock.js?v=12"></script>
 </body>
 </html>
 """

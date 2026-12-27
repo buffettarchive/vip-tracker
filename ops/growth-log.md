@@ -162,3 +162,15 @@
 - 종목 페이지: title을 회사명 Stock Price and Quote (거래소:코드)로, h1에 코드와 회사명, 한글명. 정적 HTML에 재무 기반 스냅숏 값(EV, EV/EBITDA, Sales, Income, 마진, 성장률, 보유 비율 등)과 손익계산서 연간 표. 가격 비율은 전일 종가 기준이라 장중에 다시 쓰이지 않음. 005930 스냅숏 빈칸은 장중 시세 항목만 남음.
 - exports.html: Dataset JSON-LD(build_exports_ld.py, 출처, 기간, 단위, 배포 JSON)와 기준월 요약 문단. llms.txt 신설. robots.txt는 Allow: / 로 AI 봇 차단 없음 확인.
 - GA4, GSC 12/27 수치는 이 세션에서 접속 경로가 없어 미반영.
+
+## 2026-12-27 일일 성장 업무
+
+- 해외 실제 이용자(GA4, 12/26 하루): 엄격 기준 0명. 참여 세션은 Hyderabad 1건(direct, 홈, 평균 9초, 12초 이하 direct라 제외). 전일(12/25) 1명(Chuo City 5초). 제외: Council Bluffs 1(비참여 0초). google/organic 0, chatgpt.com 3세션은 모두 Seoul.
+- 28일(11/29~12/26, 한국 포함) 활성 233, 참여 세션 111. 소스: direct 204(참여 56), ig 41, google/organic 17(참여 12, 45초), aocr.org 12(스팸), chatgpt.com 4, gemini 3.
+- 한국(12/26): Seoul 4, Busan 2, Gimpo 2, Suwon 2, Incheon 1, Daejeon 1 활성, 참여 세션 12. 스크리너(국문) 위주, Busan 1명 ig 25분.
+- Search Console(12/25, 최신일): 클릭 1(인도, 홈), 노출 56, 순위 26.1, 노출 페이지 35. 12/24 확정: 클릭 0, 노출 143, 순위 13.9. 12/22~12/23 하루 1,000 수준에서 급감 2일째. 해외 노출 52(미국 15, 영국 12). 28일 기준 7일(12/19~12/25): 클릭 15, 노출 3.94천, 순위 11.2.
+- 검색어(12/25): south korea steel index 59.5, finger stocks 73.2, hybe entertainment stocks 59.7, sk square stock 50.5, hyundai motor company stock symbol 1.0, hyundai stock 2.0. site:22250.mhos.999120.net 등 999120.net 하위 도메인 site: 검색에 우리 페이지 노출 계속(복제 사이트 여부 미확인).
+- 색인: 생성 2.54천, 미생성 75(변동 없음).
+- 벤치마크: Finviz AAPL 스냅숏 Earnings 칸 값 Nov 02 AMC(월 일 형식, 라벨 hover 상자 Earnings date, BMO/AMC 설명). StockAnalysis SK Square(KRX:402340) title SK Square (KRX:402340) Stock Price & Overview, h1 SK Square Co., Ltd. (KRX:402340), 하위 페이지 financials, forecast, statistics, dividend, history, company 8개로 검색어별 URL 분리, 동종 종목 링크 없음.
+- 한 일: 종목 페이지 Earnings 칸이 2,557개 중 2,072개에서 - 였음. 원인은 영업(잠정)실적 공시만 보고, 공시가 많은 회사는 최근 60건에서 밀려남(삼성전자 등). 정기보고서(분기, 반기, 사업보고서 원본) 제출일을 보완하고 실적 일정(calendar.json) 분기 실적으로도 보완, 자회사 실적 공시와 기재정정 제외. 2,539종목 채움. 표시는 Finviz처럼 Oct 29 형식(stock.js v=12).
+- 제안(미실행): 1) 노출 급감 원인 점검: 12/26 이후 확정치에서도 100 미만이면 GSC URL 검사로 /stock/000660/, /stock/005930/ 색인 상태와 Google 선택 표준 URL 확인 2) 999120.net 복제 여부 확인 후 복제면 표준 URL 자기 참조 유지와 스크레이퍼 차단 검토 3) 회사명 + stocks 복수형(hybe entertainment stocks, finger stocks) 순위 낮음: meta description 앞부분에 영문 별칭과 업종 명시.
