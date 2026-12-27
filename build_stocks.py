@@ -533,6 +533,49 @@ GOV = {}
 XC = {}
 HELDBY = {}
 EXPCO = set()          # 수출 추적 화면(exports.html)에 있는 종목
+CONTRACTS = {}         # 단일판매ㆍ공급계약 공시 (screener_cache/contracts.json, fetch_contracts.py): 종목 -> [계약, 최신순]
+
+
+def krw_short(v):
+    if v is None:
+        return "-"
+    a = abs(v)
+    return f"₩{v / 1e12:,.2f}T" if a >= 1e12 else f"₩{v / 1e9:,.2f}B" if a >= 1e9 else f"₩{v / 1e6:,.0f}M"
+
+
+def contracts_html(t):
+    """공급계약 표: 공시 표의 값 그대로 (금액은 원화, 매출액 대비는 공시가 적은 비율). 기재정정으로 금액이 바뀌면 최초 금액을 hover로"""
+    L = CONTRACTS.get(t) or []
+    if not L:
+        return ""
+    today = dt.date.today().isoformat()
+    rows = []
+    for c in L[:15]:
+        name = c.get("name") or c.get("name_ko") or "-"
+        cp = c.get("cp_en") or c.get("cp") or "-"
+        if cp in ("-", "") and c.get("defer"):
+            cp = f"Undisclosed until {date_short(c['defer'])}"
+        if c.get("cancel"):
+            st = f'<span class="dn">Cancelled {date_short(c["cancel"]["d"])}</span>'
+        elif c.get("end") and c["end"] < today:
+            st = "Ended"
+        else:
+            st = "In force"
+        amt = krw_short(c.get("amt"))
+        if c.get("amt0") and c.get("amt") and abs(c["amt0"] - c["amt"]) > 1:
+            amt = f'<span title="Initially {krw_short(c["amt0"])}, revised {date_short(c.get("upd") or "")}">{amt}*</span>'
+        pct_s = "-" if c.get("pct") is None else format(c["pct"], ",.2f") + "%"
+        tip = esc(c.get("name_ko") or "") + (f" | {esc(c.get('cp') or '')}" if c.get("cp") else "")
+        rows.append(f'<tr><td>{date_short(c["d"])}</td><td class="ell2" title="{tip}">{esc(name)}</td><td class="ell2">{esc(cp)}</td>'
+                    f'<td class="r">{amt}</td><td class="r">{pct_s}</td>'
+                    f'<td>{date_short(c.get("start") or "") or "-"}</td><td>{date_short(c.get("end") or "") or "-"}</td><td class="c">{st}</td>'
+                    f'<td class="r">{link(c.get("rno_last") or c.get("rno"), date_short(c.get("upd") or c["d"]))}</td></tr>')
+    return ('<div class="blk" id="contracts"><table class="st bd ins"><colgroup><col style="width:8%"><col style="width:24%"><col style="width:18%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col></colgroup>'
+            '<thead><tr><th>Supply Contracts</th><th>Contract</th><th>Counterparty</th><th class="r" title="Contract amount in the DART filing, KRW. * revised by a later amended filing">Amount</th>'
+            '<th class="r" title="Contract amount as a share of the latest annual revenue, as stated in the filing">% of Sales</th><th>Start</th><th>End</th><th class="c">Status</th><th class="r">DART Filing</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table></div>")
+
+
 EXPFIRM = {}           # 기업별 수출 추정 (docs/exports_company.json): 종목 -> (요약, 월별 값)
 BIZ = {}
 BIZ_EN = {}
@@ -1004,7 +1047,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     co_link = f'<a class="co" href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(name)}</a>' if hm and re.match(r"https?://[\w.-]+", hm) else f'<span class="co">{esc(name)}</span>'
     logo = f'<span class="logo" style="position:relative">{esc(t[0])}<img src="{LOGO.format(t)}" alt="" loading="lazy" style="position:absolute;inset:0" onerror="this.remove()"></span>'
     tabs = [("overview", "Overview"), ("statements", "Financials"), ("news", "News")] + ([("analyst", "Analyst Ratings")] if cs.get("hist") else []) + \
-           ([("insiders", "Insider Trading")] if ins else []) + ([("governance", "Governance")] if g.get("holders") else []) + [("profile", "Profile")]
+           ([("insiders", "Insider Trading")] if ins else []) + ([("contracts", "Contracts")] if CONTRACTS.get(t) else []) + ([("governance", "Governance")] if g.get("holders") else []) + [("profile", "Profile")]
     tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs) + (
         f'<a href="/stock/{t}/#exports">Exports</a>' if t in EXPFIRM else f'<a href="exports.html?i={t}">Exports</a>' if t in EXPCO else "")
     cap = r.get("mcap") or 0
@@ -1177,6 +1220,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   </div>
   {exports_html(t)}
   {ins_html}
+  {contracts_html(t)}
   {gov_html(c, r)}
   <div class="blk" id="profile">{prof_block}{facts_html}</div>
   <div class="ad" data-ad="wide" hidden style="margin-top:16px"></div>
@@ -1236,6 +1280,7 @@ def main():
     GOV.update(load(f"{CACHE}/gov.json", {}) or {})
     XC.update(load(f"{CACHE}/xcheck.json", {}) or {})
     HELDBY.update(load("docs/heldby.json", {}) or {})
+    CONTRACTS.update(((load(f"{CACHE}/contracts.json", {}) or {}).get("by")) or {})
     EXPCO.update(c["t"] for c in (load("docs/exports_co.json", {}) or {}).get("cos", []))
     ef = load("docs/exports_company.json", {}) or {}
     for c in ef.get("companies", []):

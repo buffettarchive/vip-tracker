@@ -852,6 +852,7 @@ def site_signals():
 
 # ── 조립 ─────────────────────────────────────────────────────────
 MCLOSE, FULLA, DIV2, CONS, EARN, NEWS = {}, {}, {}, {}, {}, {}
+CONTR = {}   # 공급계약 공시 (fetch_contracts.py): 종목 -> (90일 건수, 90일 금액 합, 90일 최대 매출액 대비 %, 최근 공시일)
 FIELDS = ["t", "name", "ko", "x", "sec", "ind", "indk", "mcap", "mcap_usd", "price", "chg", "vol", "avgvol", "relvol",
           "pe", "ps", "pb", "dy", "roe", "roa", "om", "nm", "cur", "le", "sg", "nig", "sg3", "sg_ytd", "opg_ytd",
           "sales", "op", "ni", "eq", "fs",
@@ -860,7 +861,7 @@ FIELDS = ["t", "name", "ko", "x", "sec", "ind", "indk", "mcap", "mcap_usd", "pri
           "prev", "open", "high", "low", "h52", "l52",
           "hi20", "lo20", "hi50", "lo50", "s20_50", "s20_200", "s50_200", "x20", "x50", "x200", "x20_50", "x20_200", "x50_200",
           "atrp", "cdl", "pat", "p3y", "p5y", "eps", "epsg", "sq", "oq", "nq", "dg1", "dg2", "pay", "qr", "flt", "tgt", "rec", "nan", "ed", "nw", "anu", "and", "is30", "fpe", "epsny", "peg", "fr", "fr20", "ftr", "itr", "athp", "atlp", "ipo", "kw", "th", "epsrev",
-          "pc", "pfcf", "evebitda", "evsales", "roic", "gm", "de", "ltde", "s3", "s5", "eps3", "eps5", "epsq", "stt", "epst"]
+          "pc", "pfcf", "evebitda", "evsales", "roic", "gm", "de", "ltde", "s3", "s5", "eps3", "eps5", "epsq", "stt", "epst", "ct90", "ctv90", "ctp90", "ctd"]
 
 
 # 영문 회사명: 사이트 번역 사전(i18n_en.json)의 이름을 먼저 쓰고, 없으면 DART 영문명을 build_i18n.py와 같은 방식으로 다듬음
@@ -1120,7 +1121,7 @@ def main():
 
     sig = site_signals()
     EN = english_names()
-    global MCLOSE, FULLA, DIV2, CONS, EARN, NEWS
+    global MCLOSE, FULLA, DIV2, CONS, EARN, NEWS, CONTR
     MCLOSE = load("mclose.json", {}) or {}
     CONS = load("consensus_summary.json", {}) or {}
     UPJ.update(load("upjong.json", {}) or {})
@@ -1140,6 +1141,14 @@ def main():
         d = earn_date(lst)
         if d:
             EARN[t] = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+    # 공급계약 공시: 최근 90일 체결(해지된 것, 자회사 대신 공시한 것 제외) 건수, 금액 합, 최대 매출액 대비 %, 가장 최근 체결 공시일
+    CONTR.clear()
+    cut = (TODAY - dt.timedelta(days=90)).isoformat()
+    for t, L in ((load("contracts.json", {}) or {}).get("by") or {}).items():
+        r90 = [c for c in L if c.get("d", "") >= cut and not c.get("cancel") and not c.get("sub")]
+        last = max((c["d"] for c in L if not c.get("sub")), default=None)
+        if r90 or last:
+            CONTR[t] = (len(r90) or None, sum(c.get("amt") or 0 for c in r90) or None, max((c["pct"] for c in r90 if c.get("pct") is not None), default=None), last)
     # 공시가 많은 회사는 filings.json(종목별 최근 60건)에서 실적 공시가 밀려남: 89일 전체를 훑는 실적 일정(calendar.json)의 분기 실적으로 보완
     try:
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "calendar.json"), encoding="utf-8") as f:
@@ -1296,6 +1305,8 @@ def main():
         cs = CONS.get(v["stock"]) or {}
         row["tgt"], row["rec"], row["nan"] = cs.get("tgt"), cs.get("rec"), cs.get("n")
         row["ed"] = EARN.get(v["stock"])
+        ct = CONTR.get(v["stock"])
+        row["ct90"], row["ctv90"], row["ctp90"], row["ctd"] = ct if ct else (None, None, None, None)
         row["nw"] = NEWS.get(v["stock"])
         # 최근 7일 증권사 상향(투자의견 상향 또는 같은 증권사 목표가 상향)과 하향. 값은 가장 큰 목표가 변화율, 의견 변경은 100
         d7 = (TODAY - dt.timedelta(days=7)).isoformat()
