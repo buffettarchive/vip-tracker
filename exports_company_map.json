@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"updated": "2026-12-27T21:37+09:00",
+"updated": "2026-12-27T22:19+09:00",
 "basis": "관세청 15134343 + DART 사업보고서(생산 및 설비, 주요 제품, 지역별 매출) + HS부호, HSK 2026 파일",
 "sources": [
 "data.go.kr 15134343",
@@ -1846,6 +1846,761 @@
 "sgg": "천안시",
 "hs6": "870899",
 "from": 202412,
+"to": 202611
+}
+]
+},
+{
+"code": "000490",
+"name": "대동",
+"status": "active",
+"grade": "B",
+"grade_reasons": [
+"n_mapped 3",
+"cell_share 0.92",
+"capture 0.29",
+"factory_site",
+"shared_cell"
+],
+"sector": "Industrials",
+"dart_rcept": "20260318001552",
+"hs6": [
+{
+"hs6": "870192",
+"rule": "tractor",
+"item": "트랙터, 농기계",
+"hs_name": "엔진의 동력이 18킬로와트 초과 37킬로와트 이하인 것",
+"nature": "45201"
+},
+{
+"hs6": "870193",
+"rule": "tractor",
+"item": "트랙터, 농기계",
+"hs_name": "엔진의 동력이 37킬로와트 초과 75킬로와트 이하인 것",
+"nature": "45201"
+},
+{
+"hs6": "870194",
+"rule": "tractor",
+"item": "트랙터, 농기계",
+"hs_name": "엔진의 동력이 75킬로와트 초과130킬로와트 이하인 것",
+"nature": "45201"
+},
+{
+"hs6": "870191",
+"rule": "tractor",
+"item": "트랙터, 농기계",
+"hs_name": "엔진의 동력이 18킬로와트 이하인 것",
+"nature": "45201"
+},
+{
+"hs6": "843351",
+"rule": "tractor",
+"item": "트랙터, 농기계",
+"hs_name": "",
+"nature": "43301"
+},
+{
+"hs6": "840991",
+"rule": "engparts",
+"item": "엔진 부품",
+"hs_name": "불꽃점화식 피스톤 내연기관에 전용되거나 주로 사용되는 것",
+"nature": "43301"
+},
+{
+"hs6": "840999",
+"rule": "engparts",
+"item": "엔진 부품",
+"hs_name": "기타",
+"nature": "43301"
+},
+{
+"hs6": "841221",
+"rule": "hydraulic",
+"item": "유압 기기",
+"hs_name": "리니어 액팅식(실린더)",
+"nature": "43301"
+}
+],
+"hs6_used": [
+"840991",
+"840999",
+"870191",
+"870192",
+"870193",
+"870194"
+],
+"cells": [
+"11|서초구|840999",
+"27|달서구|840999",
+"27|달성군|840991",
+"27|달성군|870192",
+"27|달성군|870193",
+"27|달성군|870194",
+"41|안성시|870191"
+],
+"sites": [
+{
+"sido_cd": "11",
+"sgg": "서초구",
+"how": "sido+sgg",
+"at": "서울 서초구"
+},
+{
+"sido_cd": "27",
+"sgg": "달서구",
+"how": "sido+sgg",
+"at": "대구시 달서구"
+},
+{
+"sido_cd": "27",
+"sgg": "달성군",
+"how": "sido+sgg",
+"at": "대구 달성군"
+},
+{
+"sido_cd": "41",
+"sgg": "안성시",
+"how": "sido+sgg",
+"at": "경기도 안성시"
+},
+{
+"sido_cd": "41",
+"sgg": "하남시",
+"how": "stem+site",
+"at": "하남산단"
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"how": "sido+sgg",
+"at": "충남 천안시"
+},
+{
+"sido_cd": "47",
+"sgg": "구미시",
+"how": "sido+sgg",
+"at": "경상북도 구미시"
+},
+{
+"sido_cd": "48",
+"sgg": "사천시",
+"how": "sido+sgg",
+"at": "경남 사천시"
+},
+{
+"sido_cd": "48",
+"sgg": "창녕군",
+"how": "sido+sgg",
+"at": "경남 창녕군"
+},
+{
+"sido_cd": "50",
+"sgg": "제주시",
+"how": "sido+sgg",
+"at": "제주특별자치도 제주시"
+},
+{
+"sido_cd": "51",
+"sgg": "춘천시",
+"how": "sido+sgg",
+"at": "강원도 춘천시"
+},
+{
+"sido_cd": "12",
+"sgg": "광산구",
+"how": "sido+sgg",
+"at": "광주광역시 광산구"
+}
+],
+"site_basis": "factory",
+"query_plan": [
+{
+"sido_cd": "11",
+"sgg": "서초구",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "11",
+"sgg": "서초구",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "11",
+"sgg": "서초구",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "11",
+"sgg": "서초구",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "11",
+"sgg": "서초구",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "11",
+"sgg": "서초구",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달서구",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달서구",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달서구",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달서구",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달서구",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달서구",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달성군",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달성군",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달성군",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달성군",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달성군",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "27",
+"sgg": "달성군",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "안성시",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "안성시",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "안성시",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "안성시",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "안성시",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "안성시",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "하남시",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "하남시",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "하남시",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "하남시",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "하남시",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "하남시",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "47",
+"sgg": "구미시",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "47",
+"sgg": "구미시",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "47",
+"sgg": "구미시",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "47",
+"sgg": "구미시",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "47",
+"sgg": "구미시",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "47",
+"sgg": "구미시",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "사천시",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "사천시",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "사천시",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "사천시",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "사천시",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "사천시",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "창녕군",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "창녕군",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "창녕군",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "창녕군",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "창녕군",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "48",
+"sgg": "창녕군",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "50",
+"sgg": "제주시",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "50",
+"sgg": "제주시",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "50",
+"sgg": "제주시",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "50",
+"sgg": "제주시",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "50",
+"sgg": "제주시",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "50",
+"sgg": "제주시",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "51",
+"sgg": "춘천시",
+"hs6": "840991",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "51",
+"sgg": "춘천시",
+"hs6": "840999",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "51",
+"sgg": "춘천시",
+"hs6": "870191",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "51",
+"sgg": "춘천시",
+"hs6": "870192",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "51",
+"sgg": "춘천시",
+"hs6": "870193",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "51",
+"sgg": "춘천시",
+"hs6": "870194",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "29",
+"sgg": "광산구",
+"hs6": "840991",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "46",
+"sgg": "광산구",
+"hs6": "840991",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "12",
+"sgg": "광산구",
+"hs6": "840991",
+"from": 202607,
+"to": 202611
+},
+{
+"sido_cd": "29",
+"sgg": "광산구",
+"hs6": "840999",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "46",
+"sgg": "광산구",
+"hs6": "840999",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "12",
+"sgg": "광산구",
+"hs6": "840999",
+"from": 202607,
+"to": 202611
+},
+{
+"sido_cd": "29",
+"sgg": "광산구",
+"hs6": "870191",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "46",
+"sgg": "광산구",
+"hs6": "870191",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "12",
+"sgg": "광산구",
+"hs6": "870191",
+"from": 202607,
+"to": 202611
+},
+{
+"sido_cd": "29",
+"sgg": "광산구",
+"hs6": "870192",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "46",
+"sgg": "광산구",
+"hs6": "870192",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "12",
+"sgg": "광산구",
+"hs6": "870192",
+"from": 202607,
+"to": 202611
+},
+{
+"sido_cd": "29",
+"sgg": "광산구",
+"hs6": "870193",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "46",
+"sgg": "광산구",
+"hs6": "870193",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "12",
+"sgg": "광산구",
+"hs6": "870193",
+"from": 202607,
+"to": 202611
+},
+{
+"sido_cd": "29",
+"sgg": "광산구",
+"hs6": "870194",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "46",
+"sgg": "광산구",
+"hs6": "870194",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "12",
+"sgg": "광산구",
+"hs6": "870194",
+"from": 202607,
 "to": 202611
 }
 ]
@@ -5065,7 +5820,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 17",
+"n_mapped 18",
 "small_share_of_cell"
 ],
 "sector": "Healthcare",
@@ -18611,7 +19366,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 9",
+"n_mapped 10",
 "cell_above_1.5x_revenue",
 "small_share_of_cell"
 ],
@@ -34047,7 +34802,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 7"
+"n_mapped 8"
 ],
 "sector": "Healthcare",
 "dart_rcept": "20260319001070",
@@ -34854,7 +35609,7 @@
 "shared_cell",
 "above_1.5x_disclosed_exports",
 "cell_above_1.5x_revenue",
-"capture 1.87"
+"small_share_of_cell"
 ],
 "sector": "Consumer Cyclical",
 "dart_rcept": "20260318000731",
@@ -37554,7 +38309,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 9",
+"n_mapped 10",
 "cell_above_1.5x_revenue"
 ],
 "sector": "Technology",
@@ -45384,7 +46139,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 7",
+"n_mapped 8",
 "small_share_of_cell"
 ],
 "sector": "Healthcare",
@@ -52761,6 +53516,88 @@
 "sido_cd": "47",
 "sgg": "포항시",
 "hs6": "720917",
+"from": 202412,
+"to": 202611
+}
+]
+},
+{
+"code": "058470",
+"name": "리노공업",
+"status": "active",
+"grade": "B",
+"grade_reasons": [
+"n_mapped 1",
+"cell_share 1.00",
+"capture 0.24",
+"factory_site"
+],
+"sector": "Technology",
+"dart_rcept": "20260318000182",
+"hs6": [
+{
+"hs6": "854231",
+"rule": "logic",
+"item": "시스템 반도체",
+"hs_name": "프로세서와 컨트롤러[메모리ㆍ변환기ㆍ논리회로ㆍ증폭기ㆍ클록(clock)ㆍ타이밍(timing) 회로나 그 밖의 회로를 갖춘 것인지는 상관없다]",
+"nature": "44302"
+},
+{
+"hs6": "854239",
+"rule": "logic",
+"item": "시스템 반도체",
+"hs_name": "기타",
+"nature": "44304"
+},
+{
+"hs6": "853400",
+"rule": "pcb",
+"item": "인쇄회로기판",
+"hs_name": "인쇄회로",
+"nature": "44404"
+},
+{
+"hs6": "901812",
+"rule": "ultrasound",
+"item": "초음파 진단기",
+"hs_name": "초음파 영상진단기",
+"nature": "43501"
+},
+{
+"hs6": "853690",
+"rule": "socket",
+"item": "테스트 소켓, 프로브 카드",
+"hs_name": "그 밖의 기기",
+"nature": "44401"
+},
+{
+"hs6": "903090",
+"rule": "socket",
+"item": "테스트 소켓, 프로브 카드",
+"hs_name": "부분품과 부속품",
+"nature": "43501"
+}
+],
+"hs6_used": [
+"853690"
+],
+"cells": [
+"26|강서구|853690"
+],
+"sites": [
+{
+"sido_cd": "26",
+"sgg": "강서구",
+"how": "sido+sgg",
+"at": "부산 강서구"
+}
+],
+"site_basis": "factory",
+"query_plan": [
+{
+"sido_cd": "26",
+"sgg": "강서구",
+"hs6": "853690",
 "from": 202412,
 "to": 202611
 }
@@ -60641,7 +61478,7 @@
 "grade_reasons": [
 "n_mapped 3",
 "cell_share 0.17",
-"capture 0.25",
+"capture 0.24",
 "factory_site",
 "shared_cell"
 ],
@@ -64397,7 +65234,8 @@
 "shared_cell",
 "n_mapped 13",
 "above_1.5x_disclosed_exports",
-"cell_above_1.5x_revenue"
+"cell_above_1.5x_revenue",
+"small_share_of_cell"
 ],
 "sector": "Technology",
 "dart_rcept": "20260319000615",
@@ -65007,7 +65845,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 17",
+"n_mapped 18",
 "small_share_of_cell"
 ],
 "sector": "Healthcare",
@@ -68296,6 +69134,189 @@
 ]
 },
 {
+"code": "089790",
+"name": "제이티",
+"status": "active",
+"grade": "C",
+"grade_reasons": [
+"shared_cell",
+"n_mapped 10",
+"cell_above_1.5x_revenue",
+"small_share_of_cell"
+],
+"sector": "Technology",
+"dart_rcept": "20260319001329",
+"hs6": [
+{
+"hs6": "854231",
+"rule": "logic",
+"item": "시스템 반도체",
+"hs_name": "프로세서와 컨트롤러[메모리ㆍ변환기ㆍ논리회로ㆍ증폭기ㆍ클록(clock)ㆍ타이밍(timing) 회로나 그 밖의 회로를 갖춘 것인지는 상관없다]",
+"nature": "44302"
+},
+{
+"hs6": "854239",
+"rule": "logic",
+"item": "시스템 반도체",
+"hs_name": "기타",
+"nature": "44304"
+},
+{
+"hs6": "903082",
+"rule": "tester",
+"item": "검사, 계측 장비",
+"hs_name": "",
+"nature": "43A01"
+},
+{
+"hs6": "903180",
+"rule": "tester",
+"item": "검사, 계측 장비",
+"hs_name": "그 밖의 기기",
+"nature": "4Z001"
+},
+{
+"hs6": "903149",
+"rule": "tester",
+"item": "검사, 계측 장비",
+"hs_name": "기타",
+"nature": "43501"
+},
+{
+"hs6": "854232",
+"rule": "memory",
+"item": "메모리 반도체",
+"hs_name": "메모리",
+"nature": "44301"
+},
+{
+"hs6": "710691",
+"rule": "silver",
+"item": "은",
+"hs_name": "가공하지 않은 것",
+"nature": "38201"
+}
+],
+"hs6_used": [
+"854231",
+"854232",
+"854239",
+"903082",
+"903149",
+"903180"
+],
+"cells": [
+"41|의왕시|854231",
+"41|의왕시|854232",
+"41|의왕시|854239",
+"41|의왕시|903149",
+"41|의왕시|903180",
+"44|천안시|903082",
+"44|천안시|903180"
+],
+"sites": [
+{
+"sido_cd": "41",
+"sgg": "의왕시",
+"how": "sido+sgg",
+"at": "경기 의왕"
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"how": "sido+sgg",
+"at": "충남 천안"
+}
+],
+"site_basis": "factory",
+"query_plan": [
+{
+"sido_cd": "41",
+"sgg": "의왕시",
+"hs6": "854231",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "의왕시",
+"hs6": "854232",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "의왕시",
+"hs6": "854239",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "의왕시",
+"hs6": "903082",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "의왕시",
+"hs6": "903149",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "의왕시",
+"hs6": "903180",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "854231",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "854232",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "854239",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "903082",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "903149",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "44",
+"sgg": "천안시",
+"hs6": "903180",
+"from": 202412,
+"to": 202611
+}
+]
+},
+{
 "code": "089890",
 "name": "코세스",
 "status": "active",
@@ -70423,6 +71444,220 @@
 ]
 },
 {
+"code": "092460",
+"name": "한라IMS",
+"status": "active",
+"grade": "B",
+"grade_reasons": [
+"n_mapped 4",
+"cell_share 0.50",
+"capture 0.30",
+"factory_site",
+"shared_cell"
+],
+"sector": "Industrials",
+"dart_rcept": "20260318000522",
+"hs6": [
+{
+"hs6": "890110",
+"rule": "ship",
+"item": "선박",
+"hs_name": "",
+"nature": "45501"
+},
+{
+"hs6": "890120",
+"rule": "ship",
+"item": "선박",
+"hs_name": "",
+"nature": "45501"
+},
+{
+"hs6": "890130",
+"rule": "ship",
+"item": "선박",
+"hs_name": "",
+"nature": "45501"
+},
+{
+"hs6": "890190",
+"rule": "ship",
+"item": "선박",
+"hs_name": "그 밖의 화물선과 화객선",
+"nature": "45501"
+},
+{
+"hs6": "848180",
+"rule": "valve",
+"item": "밸브",
+"hs_name": "그 밖의 기기",
+"nature": "43301"
+},
+{
+"hs6": "848140",
+"rule": "valve",
+"item": "밸브",
+"hs_name": "",
+"nature": "43301"
+},
+{
+"hs6": "848120",
+"rule": "valve",
+"item": "밸브",
+"hs_name": "유압이나 공기압 전송용 밸브",
+"nature": "43301"
+},
+{
+"hs6": "841370",
+"rule": "pump",
+"item": "펌프, 압축기",
+"hs_name": "그 밖의 원심펌프",
+"nature": "43301"
+}
+],
+"hs6_used": [
+"841370",
+"848120",
+"848140",
+"890120"
+],
+"cells": [
+"12|광양시|890120",
+"26|강서구|841370",
+"26|강서구|848120",
+"26|강서구|848140"
+],
+"sites": [
+{
+"sido_cd": "26",
+"sgg": "강서구",
+"how": "sido+sgg",
+"at": "부산시 강서구"
+},
+{
+"sido_cd": "12",
+"sgg": "광양시",
+"how": "sido+sgg",
+"at": "전남 광양시"
+}
+],
+"site_basis": "factory",
+"query_plan": [
+{
+"sido_cd": "26",
+"sgg": "강서구",
+"hs6": "841370",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "26",
+"sgg": "강서구",
+"hs6": "848120",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "26",
+"sgg": "강서구",
+"hs6": "848140",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "26",
+"sgg": "강서구",
+"hs6": "890120",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "29",
+"sgg": "광양시",
+"hs6": "841370",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "46",
+"sgg": "광양시",
+"hs6": "841370",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "12",
+"sgg": "광양시",
+"hs6": "841370",
+"from": 202607,
+"to": 202611
+},
+{
+"sido_cd": "29",
+"sgg": "광양시",
+"hs6": "848120",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "46",
+"sgg": "광양시",
+"hs6": "848120",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "12",
+"sgg": "광양시",
+"hs6": "848120",
+"from": 202607,
+"to": 202611
+},
+{
+"sido_cd": "29",
+"sgg": "광양시",
+"hs6": "848140",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "46",
+"sgg": "광양시",
+"hs6": "848140",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "12",
+"sgg": "광양시",
+"hs6": "848140",
+"from": 202607,
+"to": 202611
+},
+{
+"sido_cd": "29",
+"sgg": "광양시",
+"hs6": "890120",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "46",
+"sgg": "광양시",
+"hs6": "890120",
+"from": 202412,
+"to": 202606
+},
+{
+"sido_cd": "12",
+"sgg": "광양시",
+"hs6": "890120",
+"from": 202607,
+"to": 202611
+}
+]
+},
+{
 "code": "092730",
 "name": "네오팜",
 "status": "active",
@@ -70738,7 +71973,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 9",
+"n_mapped 10",
 "cell_above_1.5x_revenue",
 "small_share_of_cell"
 ],
@@ -72811,7 +74046,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 9",
+"n_mapped 10",
 "above_1.5x_disclosed_exports",
 "cell_above_1.5x_revenue"
 ],
@@ -81439,8 +82674,8 @@
 "status": "active",
 "grade": "B",
 "grade_reasons": [
-"n_mapped 3",
-"cell_share 0.34",
+"n_mapped 4",
+"cell_share 0.30",
 "capture 0.01",
 "factory_site",
 "shared_cell"
@@ -81571,7 +82806,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 7"
+"n_mapped 8"
 ],
 "sector": "Healthcare",
 "dart_rcept": "20260320001130",
@@ -82365,7 +83600,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 9",
+"n_mapped 10",
 "above_1.5x_disclosed_exports",
 "cell_above_1.5x_revenue",
 "capture 1.74"
@@ -82758,6 +83993,134 @@
 "sido_cd": "41",
 "sgg": "김포시",
 "hs6": "300490",
+"from": 202412,
+"to": 202611
+}
+]
+},
+{
+"code": "136410",
+"name": "아셈스",
+"status": "active",
+"grade": "A",
+"grade_reasons": [
+"direct_export_disclosed",
+"implied_share 5.50",
+"n_mapped 1",
+"capture 0.14",
+"cv6 0.12",
+"factory_site"
+],
+"sector": "Basic Materials",
+"dart_rcept": "20260318000767",
+"hs6": [
+{
+"hs6": "350691",
+"rule": "adhesive",
+"item": "접착제",
+"hs_name": "제3901호부터 제3913호까지의 폴리머(polymer)나 고무를 기본 재료로 한 접착제",
+"nature": "41B01"
+},
+{
+"hs6": "350699",
+"rule": "adhesive",
+"item": "접착제",
+"hs_name": "기타",
+"nature": "41B01"
+},
+{
+"hs6": "902213",
+"rule": "xray",
+"item": "엑스선 기기와 부품",
+"hs_name": "",
+"nature": "4Z001"
+},
+{
+"hs6": "902214",
+"rule": "xray",
+"item": "엑스선 기기와 부품",
+"hs_name": "기타(내과용ㆍ외과용ㆍ수의과용으로 한정한다)",
+"nature": "4Z001"
+},
+{
+"hs6": "902290",
+"rule": "xray",
+"item": "엑스선 기기와 부품",
+"hs_name": "기타(부분품과 부속품을 포함한다)",
+"nature": "4Z001"
+},
+{
+"hs6": "902219",
+"rule": "xray",
+"item": "엑스선 기기와 부품",
+"hs_name": "그 밖의 용도의 것",
+"nature": "4Z001"
+},
+{
+"hs6": "420292",
+"rule": "bag",
+"item": "가방",
+"hs_name": "외부 표면을 플라스틱 시트(sheet)나 방직용 섬유재료로 만든 것",
+"nature": "3Z301"
+},
+{
+"hs6": "420212",
+"rule": "bag",
+"item": "가방",
+"hs_name": "외부 표면을 플라스틱이나 방직용 섬유재료로 만든 것",
+"nature": "3Z301"
+}
+],
+"hs6_used": [
+"350691",
+"902219"
+],
+"cells": [
+"26|기장군|350691",
+"26|기장군|902219",
+"26|사하구|350691"
+],
+"sites": [
+{
+"sido_cd": "26",
+"sgg": "기장군",
+"how": "sido+sgg",
+"at": "부산시 기장군"
+},
+{
+"sido_cd": "26",
+"sgg": "사하구",
+"how": "sido+sgg",
+"at": "부산시 사하구"
+}
+],
+"site_basis": "factory",
+"query_plan": [
+{
+"sido_cd": "26",
+"sgg": "기장군",
+"hs6": "350691",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "26",
+"sgg": "기장군",
+"hs6": "902219",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "26",
+"sgg": "사하구",
+"hs6": "350691",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "26",
+"sgg": "사하구",
+"hs6": "902219",
 "from": 202412,
 "to": 202611
 }
@@ -84229,7 +85592,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 9",
+"n_mapped 10",
 "cell_above_1.5x_revenue"
 ],
 "sector": "Technology",
@@ -89536,6 +90899,109 @@
 ]
 },
 {
+"code": "187420",
+"name": "HLB제넥스",
+"status": "active",
+"grade": "C",
+"grade_reasons": [
+"shared_cell",
+"n_mapped 5"
+],
+"sector": "Healthcare",
+"dart_rcept": "20260320001238",
+"hs6": [
+{
+"hs6": "330499",
+"rule": "cosmetics",
+"item": "화장품",
+"hs_name": "기타",
+"nature": "4Z001"
+},
+{
+"hs6": "330410",
+"rule": "cosmetics",
+"item": "화장품",
+"hs_name": "입술화장용 제품류",
+"nature": "4Z001"
+},
+{
+"hs6": "330420",
+"rule": "cosmetics",
+"item": "화장품",
+"hs_name": "눈화장용 제품류",
+"nature": "4Z001"
+},
+{
+"hs6": "330300",
+"rule": "cosmetics",
+"item": "화장품",
+"hs_name": "향수와 화장수",
+"nature": "4Z001"
+},
+{
+"hs6": "340242",
+"rule": "surfactant",
+"item": "계면활성제",
+"hs_name": "비이온성",
+"nature": "41B01"
+},
+{
+"hs6": "340241",
+"rule": "surfactant",
+"item": "계면활성제",
+"hs_name": "",
+"nature": "41B01"
+},
+{
+"hs6": "340290",
+"rule": "surfactant",
+"item": "계면활성제",
+"hs_name": "기타",
+"nature": "41B01"
+},
+{
+"hs6": "340231",
+"rule": "surfactant",
+"item": "계면활성제",
+"hs_name": "",
+"nature": "41B01"
+}
+],
+"hs6_used": [
+"330410",
+"330420"
+],
+"cells": [
+"36|*|330410",
+"36|*|330420"
+],
+"sites": [
+{
+"sido_cd": "36",
+"sgg": "*",
+"how": "sido",
+"at": "세종시"
+}
+],
+"site_basis": "factory",
+"query_plan": [
+{
+"sido_cd": "36",
+"sgg": "*",
+"hs6": "330410",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "36",
+"sgg": "*",
+"hs6": "330420",
+"from": 202412,
+"to": 202611
+}
+]
+},
+{
 "code": "187870",
 "name": "디바이스",
 "status": "active",
@@ -90423,7 +91889,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 17",
+"n_mapped 18",
 "small_share_of_cell"
 ],
 "sector": "Technology",
@@ -91157,6 +92623,78 @@
 "sido_cd": "11",
 "sgg": "강남구",
 "hs6": "850152",
+"from": 202412,
+"to": 202611
+}
+]
+},
+{
+"code": "195870",
+"name": "해성디에스",
+"status": "active",
+"grade": "C",
+"grade_reasons": [
+"hq_address_only"
+],
+"sector": "Technology",
+"dart_rcept": "20260318001527",
+"hs6": [
+{
+"hs6": "854290",
+"rule": "leadframe",
+"item": "리드프레임 등 반도체 부품",
+"hs_name": "",
+"nature": "44304"
+},
+{
+"hs6": "848620",
+"rule": "semieq",
+"item": "반도체 제조용 장비",
+"hs_name": "반도체 디바이스나 전자집적회로 제조용 기계와 기기",
+"nature": "43A01"
+},
+{
+"hs6": "848690",
+"rule": "semieq",
+"item": "반도체 제조용 장비",
+"hs_name": "부분품과 부속품",
+"nature": "43A02"
+},
+{
+"hs6": "854232",
+"rule": "memory",
+"item": "메모리 반도체",
+"hs_name": "메모리",
+"nature": "44301"
+},
+{
+"hs6": "710813",
+"rule": "goldwire",
+"item": "본딩 와이어",
+"hs_name": "그 밖의 반가공한 모양인 것",
+"nature": "38101"
+}
+],
+"hs6_used": [
+"854290"
+],
+"cells": [
+"48|창원시|854290"
+],
+"sites": [
+{
+"sido_cd": "48",
+"sgg": "창원시",
+"how": "sido+sgg",
+"at": "경상남도 창원시"
+}
+],
+"site_basis": "hq",
+"query_plan": [
+{
+"sido_cd": "48",
+"sgg": "창원시",
+"hs6": "854290",
 "from": 202412,
 "to": 202611
 }
@@ -101602,6 +103140,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
+"n_mapped 5",
 "small_share_of_cell"
 ],
 "sector": "Healthcare",
@@ -121691,6 +123230,120 @@
 ]
 },
 {
+"code": "424960",
+"name": "스마트레이더시스템",
+"status": "active",
+"grade": "C",
+"grade_reasons": [
+"hq_address_only",
+"shared_cell",
+"above_1.5x_disclosed_exports",
+"cell_above_1.5x_revenue"
+],
+"sector": "Consumer Cyclical",
+"dart_rcept": "20260319000672",
+"hs6": [
+{
+"hs6": "870322",
+"rule": "car",
+"item": "승용차",
+"hs_name": "실린더용량이 1,000시시 초과 1,500시시 이하인 것",
+"nature": "45101"
+},
+{
+"hs6": "870323",
+"rule": "car",
+"item": "승용차",
+"hs_name": "실린더용량이 1,500시시 초과 3,000시시 이하인 것",
+"nature": "45101"
+},
+{
+"hs6": "870324",
+"rule": "car",
+"item": "승용차",
+"hs_name": "실린더용량이 3,000시시를 초과하는 것",
+"nature": "45101"
+},
+{
+"hs6": "870332",
+"rule": "car",
+"item": "승용차",
+"hs_name": "실린더용량이 1,500시시 초과 2,500시시 이하인 것",
+"nature": "45101"
+},
+{
+"hs6": "870333",
+"rule": "car",
+"item": "승용차",
+"hs_name": "실린더용량이 2,500시시를 초과하는 것",
+"nature": "45101"
+},
+{
+"hs6": "870340",
+"rule": "car",
+"item": "승용차",
+"hs_name": "그 밖의 차량(불꽃점화식 피스톤 내연기관과 추진용 모터로서의 전동기를 둘 다 갖춘 것으로서, 외부 전원에 플러그를 꽂아 충전할 수 있는 방식의 것은 제외한다)",
+"nature": "45101"
+},
+{
+"hs6": "870360",
+"rule": "car",
+"item": "승용차",
+"hs_name": "그 밖의 차량(불꽃점화식 피스톤 내연기관과 추진용 모터로서의 전동기를 둘 다 갖춘 것으로서, 외부 전원에 플러그를 꽂아 충전할 수 있는 방식의 것으로 한정한다)",
+"nature": "45101"
+},
+{
+"hs6": "870380",
+"rule": "car",
+"item": "승용차",
+"hs_name": "그 밖의 차량(추진용 전동기만을 갖춘 것)",
+"nature": "45101"
+}
+],
+"hs6_used": [
+"870322",
+"870360",
+"870380"
+],
+"cells": [
+"11|강남구|870322",
+"11|강남구|870360",
+"11|강남구|870380"
+],
+"sites": [
+{
+"sido_cd": "11",
+"sgg": "강남구",
+"how": "sido+sgg",
+"at": "서울특별시 강남구"
+}
+],
+"site_basis": "hq",
+"query_plan": [
+{
+"sido_cd": "11",
+"sgg": "강남구",
+"hs6": "870322",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "11",
+"sgg": "강남구",
+"hs6": "870360",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "11",
+"sgg": "강남구",
+"hs6": "870380",
+"from": 202412,
+"to": 202611
+}
+]
+},
+{
 "code": "424980",
 "name": "마이크로투나노",
 "status": "active",
@@ -122315,6 +123968,165 @@
 "sido_cd": "41",
 "sgg": "평택시",
 "hs6": "870899",
+"from": 202412,
+"to": 202611
+}
+]
+},
+{
+"code": "432980",
+"name": "엠에프씨",
+"status": "active",
+"grade": "C",
+"grade_reasons": [
+"shared_cell",
+"n_mapped 18",
+"above_1.5x_disclosed_exports",
+"cell_above_1.5x_revenue"
+],
+"sector": "Healthcare",
+"dart_rcept": "20260323000972",
+"hs6": [
+{
+"hs6": "294190",
+"rule": "api",
+"item": "원료의약품",
+"hs_name": "기타",
+"nature": "41401"
+},
+{
+"hs6": "293399",
+"rule": "api",
+"item": "원료의약품",
+"hs_name": "기타",
+"nature": "41301"
+},
+{
+"hs6": "293790",
+"rule": "api",
+"item": "원료의약품",
+"hs_name": "기타",
+"nature": "41401"
+},
+{
+"hs6": "300490",
+"rule": "pharma",
+"item": "완제 의약품",
+"hs_name": "기타",
+"nature": "41401"
+},
+{
+"hs6": "300420",
+"rule": "pharma",
+"item": "완제 의약품",
+"hs_name": "기타(항생물질을 함유한 것으로 한정한다)",
+"nature": "41401"
+},
+{
+"hs6": "290243",
+"rule": "aromatics",
+"item": "방향족",
+"hs_name": "",
+"nature": "41301"
+},
+{
+"hs6": "290220",
+"rule": "aromatics",
+"item": "방향족",
+"hs_name": "",
+"nature": "41301"
+},
+{
+"hs6": "290230",
+"rule": "aromatics",
+"item": "방향족",
+"hs_name": "",
+"nature": "41301"
+}
+],
+"hs6_used": [
+"290230",
+"293399",
+"294190",
+"300420"
+],
+"cells": [
+"36|*|290230",
+"36|*|293399",
+"36|*|300420",
+"41|화성시|293399",
+"41|화성시|294190",
+"41|화성시|300420"
+],
+"sites": [
+{
+"sido_cd": "36",
+"sgg": "*",
+"how": "sido",
+"at": "세종"
+},
+{
+"sido_cd": "41",
+"sgg": "화성시",
+"how": "sido+sgg",
+"at": "경기화성"
+}
+],
+"site_basis": "factory",
+"query_plan": [
+{
+"sido_cd": "36",
+"sgg": "*",
+"hs6": "290230",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "36",
+"sgg": "*",
+"hs6": "293399",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "36",
+"sgg": "*",
+"hs6": "294190",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "36",
+"sgg": "*",
+"hs6": "300420",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "화성시",
+"hs6": "290230",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "화성시",
+"hs6": "293399",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "화성시",
+"hs6": "294190",
+"from": 202412,
+"to": 202611
+},
+{
+"sido_cd": "41",
+"sgg": "화성시",
+"hs6": "300420",
 "from": 202412,
 "to": 202611
 }
@@ -128293,6 +130105,92 @@
 ]
 },
 {
+"code": "475830",
+"name": "오름테라퓨틱",
+"status": "active",
+"grade": "C",
+"grade_reasons": [
+"hq_address_only"
+],
+"sector": "Healthcare",
+"dart_rcept": "20260319001320",
+"hs6": [
+{
+"hs6": "300213",
+"rule": "biologics",
+"item": "바이오 의약품",
+"hs_name": "",
+"nature": "41401"
+},
+{
+"hs6": "300214",
+"rule": "biologics",
+"item": "바이오 의약품",
+"hs_name": "",
+"nature": "41401"
+},
+{
+"hs6": "300215",
+"rule": "biologics",
+"item": "바이오 의약품",
+"hs_name": "",
+"nature": "41401"
+},
+{
+"hs6": "300490",
+"rule": "biologics",
+"item": "바이오 의약품",
+"hs_name": "기타",
+"nature": "41401"
+},
+{
+"hs6": "350691",
+"rule": "adhesive",
+"item": "접착제",
+"hs_name": "제3901호부터 제3913호까지의 폴리머(polymer)나 고무를 기본 재료로 한 접착제",
+"nature": "41B01"
+},
+{
+"hs6": "350699",
+"rule": "adhesive",
+"item": "접착제",
+"hs_name": "기타",
+"nature": "41B01"
+},
+{
+"hs6": "300249",
+"rule": "toxin",
+"item": "보툴리눔 톡신",
+"hs_name": "기타",
+"nature": "41401"
+}
+],
+"hs6_used": [
+"350699"
+],
+"cells": [
+"30|유성구|350699"
+],
+"sites": [
+{
+"sido_cd": "30",
+"sgg": "유성구",
+"how": "sido+sgg",
+"at": "대전광역시 유성구"
+}
+],
+"site_basis": "hq",
+"query_plan": [
+{
+"sido_cd": "30",
+"sgg": "유성구",
+"hs6": "350699",
+"from": 202412,
+"to": 202611
+}
+]
+},
+{
 "code": "475960",
 "name": "토모큐브",
 "status": "active",
@@ -129484,11 +131382,6 @@
 "reason": "cell_not_matching_revenue"
 },
 {
-"code": "000490",
-"name": "대동",
-"reason": "data_pending"
-},
-{
 "code": "000880",
 "name": "한화",
 "reason": "cell_not_matching_revenue"
@@ -129601,7 +131494,7 @@
 {
 "code": "002350",
 "name": "넥센타이어",
-"reason": "data_pending"
+"reason": "cell_not_matching_revenue"
 },
 {
 "code": "002450",
@@ -129626,7 +131519,7 @@
 {
 "code": "002880",
 "name": "디와이에이",
-"reason": "data_pending"
+"reason": "capture_above_2"
 },
 {
 "code": "002960",
@@ -130031,7 +131924,7 @@
 {
 "code": "013520",
 "name": "화승코퍼레이션",
-"reason": "data_pending"
+"reason": "cell_not_matching_revenue"
 },
 {
 "code": "013890",
@@ -130549,11 +132442,6 @@
 "reason": "capture_above_2"
 },
 {
-"code": "058470",
-"name": "리노공업",
-"reason": "data_pending"
-},
-{
 "code": "058650",
 "name": "세아홀딩스",
 "reason": "hs6_not_matched"
@@ -130809,11 +132697,6 @@
 "reason": "cell_not_matching_revenue"
 },
 {
-"code": "089790",
-"name": "제이티",
-"reason": "data_pending"
-},
-{
 "code": "089970",
 "name": "브이엠",
 "reason": "capture_above_2"
@@ -130857,11 +132740,6 @@
 "code": "092440",
 "name": "기신정기",
 "reason": "hs6_not_matched"
-},
-{
-"code": "092460",
-"name": "한라IMS",
-"reason": "data_pending"
 },
 {
 "code": "092600",
@@ -131134,11 +133012,6 @@
 "reason": "hs6_not_matched"
 },
 {
-"code": "136410",
-"name": "아셈스",
-"reason": "data_pending"
-},
-{
 "code": "136480",
 "name": "하림",
 "reason": "hs6_not_matched"
@@ -131156,7 +133029,7 @@
 {
 "code": "138080",
 "name": "오이솔루션",
-"reason": "data_pending"
+"reason": "capture_above_2"
 },
 {
 "code": "139990",
@@ -131259,11 +133132,6 @@
 "reason": "capture_above_2"
 },
 {
-"code": "187420",
-"name": "HLB제넥스",
-"reason": "data_pending"
-},
-{
 "code": "187790",
 "name": "나노",
 "reason": "no_export_in_mapped_cells"
@@ -131297,11 +133165,6 @@
 "code": "195500",
 "name": "마니커에프앤지",
 "reason": "hs6_not_matched"
-},
-{
-"code": "195870",
-"name": "해성디에스",
-"reason": "data_pending"
 },
 {
 "code": "198440",
@@ -131721,7 +133584,7 @@
 {
 "code": "357550",
 "name": "석경에이티",
-"reason": "data_pending"
+"reason": "no_export_in_mapped_cells"
 },
 {
 "code": "363250",
@@ -131874,11 +133737,6 @@
 "reason": "cell_not_matching_revenue"
 },
 {
-"code": "424960",
-"name": "스마트레이더시스템",
-"reason": "data_pending"
-},
-{
 "code": "425040",
 "name": "티이엠씨",
 "reason": "no_export_in_mapped_cells"
@@ -131887,11 +133745,6 @@
 "code": "432720",
 "name": "퀄리타스반도체",
 "reason": "cell_not_matching_revenue"
-},
-{
-"code": "432980",
-"name": "엠에프씨",
-"reason": "data_pending"
 },
 {
 "code": "435570",
@@ -131972,11 +133825,6 @@
 "code": "475580",
 "name": "에이럭스",
 "reason": "no_export_in_mapped_cells"
-},
-{
-"code": "475830",
-"name": "오름테라퓨틱",
-"reason": "data_pending"
 },
 {
 "code": "484120",
