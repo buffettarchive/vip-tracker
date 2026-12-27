@@ -40,9 +40,11 @@ S.headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit
 CALLS = [0]
 import threading
 LOCK = threading.Lock()
+LAST = [0.0]
+GAP = float(os.environ.get("CONTRACT_GAP", "0.3"))
 T0 = time.time()
 MAX_MIN = float(os.environ.get("CONTRACT_MINUTES", "100"))
-WORKERS = int(os.environ.get("CONTRACT_WORKERS", "8"))
+WORKERS = int(os.environ.get("CONTRACT_WORKERS", "6"))
 RESERVE = int(os.environ.get("CONTRACT_LIST_RESERVE", "300"))   # 본문을 받고 과거 목록용으로 남기는 호출
 
 
@@ -74,6 +76,11 @@ def dart(ep, **p):
         return None
     with LOCK:
         CALLS[0] += 1
+        # DART는 1분에 1,000건 가까이 받으면 잠시 응답을 끊음: 호출 시작 간격을 GAP초 이상으로 (분당 약 200건)
+        w = LAST[0] + GAP - time.time()
+        if w > 0:
+            time.sleep(w)
+        LAST[0] = time.time()
     p["crtfc_key"] = KEY
     for i in range(3):
         try:
