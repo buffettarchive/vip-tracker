@@ -12,7 +12,7 @@ import json
 import re
 from urllib.parse import quote
 
-from build_stocks import shell, esc, write_if_changed, SITE, QF, OUT_DIR, Q_DIR, LOGO
+from build_stocks import shell, esc, write_if_changed, SITE, QF, OUT_DIR, Q_DIR, LOGO, nodash
 from build_shell import ADS_HEAD
 
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -97,7 +97,7 @@ def main():
         by_cat.setdefault(r.get("cat"), []).append(r)
     changed = 0
     for r in rows:
-        changed += write_if_changed(f"{OUT_DIR}/{r['t']}/index.html", page(r, R.get(r["t"]) or {}, D, ko_t, ko_en, by_cat, head, header, footer, meta))
+        changed += write_if_changed(f"{OUT_DIR}/{r['t']}/index.html", nodash(page(r, R.get(r["t"]) or {}, D, ko_t, ko_en, by_cat, head, header, footer, meta)))
     print(f"[build_etfs] ETF 페이지 {len(rows)}개 중 {changed}개 갱신")
 
 

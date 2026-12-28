@@ -743,6 +743,12 @@ STYLE = {}
 _SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
 
 
+def nodash(s):
+    """번역문에 섞인 em dash를 사이트 규칙대로: 숫자 사이는 하이픈, 그 밖은 쉼표"""
+    s = re.sub(r"(?<=\d)\s*\u2014\s*(?=\d)", "-", s)
+    return re.sub(r"\s*\u2014\s*", ", ", s)
+
+
 def restyle(t):
     """출처를 가리키는 표현이 있는 문단을 fix_profile_style.py가 고친 문단으로 (표에 없으면 그대로)"""
     if not t or not isinstance(t, str):
@@ -1390,7 +1396,7 @@ def main():
             continue
         ifo = info.get(c, {})
         ft = financial_table(c, fy, ifo.get("acc"))
-        text = page(r, c, ifo, ft, INS.get(c, []), FUNDS.get(c, []), BBS.get(c, []), divs.get(c), holders.get(c), slug(r.get("ind")))
+        text = nodash(page(r, c, ifo, ft, INS.get(c, []), FUNDS.get(c, []), BBS.get(c, []), divs.get(c), holders.get(c), slug(r.get("ind"))))
         if write_if_changed(f"{OUT_DIR}/{r['t']}/index.html", text):
             changed += 1
             LASTMOD[r["t"]] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
