@@ -127,7 +127,7 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
 <!--fv:foot-->
 <footer class="fv-foot">
   <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="exports.html">Exports</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="list/">Stock Lists</a><span></span><a href="contact.html">Contact</a><span></span><a href="privacy.html">Privacy</a></div>
-  <p>Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system.</p>
+  <p>Korea Exchange quotes delayed. Filings from DART.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
@@ -157,7 +157,7 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
   function draw(){
     var app = $("#app");
     if (!P.length){
-      app.innerHTML = '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#a3a8b9"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 1.5v9h9A9 9 0 0 0 14 1.5z" opacity=".6"/></svg></div><h2>' + T("Create Your First Portfolio", "첫 포트폴리오 만들기") + '</h2><p>' + T("Track Korean stocks and ETFs you own, in won or dollars.", "보유한 한국 주식과 ETF를 원화나 달러로 추적하세요.") + '</p><div class="bts"><button class="bt" id="new">+ ' + T("Create New Portfolio", "새 포트폴리오") + '</button></div></div>';
+      app.innerHTML = '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#a3a8b9"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 1.5v9h9A9 9 0 0 0 14 1.5z" opacity=".6"/></svg></div><h2>' + T("Create Your First Portfolio", "첫 포트폴리오 만들기") + '</h2><p>' + T("No portfolio yet. Add positions to track value and gains in won or dollars.", "포트폴리오가 없습니다. 보유 종목을 추가하면 원화나 달러로 평가금액과 손익을 봅니다.") + '</p><div class="bts"><button class="bt" id="new">+ ' + T("Create New Portfolio", "새 포트폴리오") + '</button></div></div>';
       $("#new").onclick = function(){ P.push({n: T("My portfolio 1", "내 포트폴리오 1"), tx: []}); save(); draw(); };
       return;
     }

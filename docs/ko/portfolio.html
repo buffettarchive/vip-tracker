@@ -129,7 +129,7 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
 <!--fv:foot-->
 <footer class="fv-foot">
   <div class="links"><a href="ko/screener.html">주식 스크리너</a><span></span><a href="ko/etf.html">ETF 스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/charts.html">차트</a><span></span><a href="ko/news.html">뉴스</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/exports.html">수출</a><span></span><a href="ko/insider.html">내부자</a><span></span><a href="ko/watchlist.html">관심종목</a><span></span><a href="ko/portfolio.html">포트폴리오</a><span></span><a href="ko/calendar.html">일정</a><span></span><a href="contact.html">문의</a><span></span><a href="privacy.html">개인정보 처리방침</a></div>
-  <p>한국거래소 시세는 지연 시세입니다. 공시는 금융감독원 전자공시시스템(DART)에서 가져옵니다.</p>
+  <p>한국거래소 시세는 지연 시세입니다. 공시는 DART.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
@@ -159,7 +159,7 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
   function draw(){
     var app = $("#app");
     if (!P.length){
-      app.innerHTML = '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#a3a8b9"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 1.5v9h9A9 9 0 0 0 14 1.5z" opacity=".6"/></svg></div><h2>' + T("Create Your First Portfolio", "첫 포트폴리오 만들기") + '</h2><p>' + T("Track Korean stocks and ETFs you own, in won or dollars.", "보유한 한국 주식과 ETF를 원화나 달러로 추적하세요.") + '</p><div class="bts"><button class="bt" id="new">+ ' + T("Create New Portfolio", "새 포트폴리오") + '</button></div></div>';
+      app.innerHTML = '<div class="empty"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#a3a8b9"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 1.5v9h9A9 9 0 0 0 14 1.5z" opacity=".6"/></svg></div><h2>' + T("Create Your First Portfolio", "첫 포트폴리오 만들기") + '</h2><p>' + T("No portfolio yet. Add positions to track value and gains in won or dollars.", "포트폴리오가 없습니다. 보유 종목을 추가하면 원화나 달러로 평가금액과 손익을 봅니다.") + '</p><div class="bts"><button class="bt" id="new">+ ' + T("Create New Portfolio", "새 포트폴리오") + '</button></div></div>';
       $("#new").onclick = function(){ P.push({n: T("My portfolio 1", "내 포트폴리오 1"), tx: []}); save(); draw(); };
       return;
     }

@@ -218,3 +218,22 @@
 - 리포트 기준(앞으로): 실제 이용자 = 참여 세션 있음. 제외: 참여 0초이면서 direct 1pv, 데이터센터 도시(Council Bluffs, The Dalles, Glenview, Ashburn, Boardman, Santa Clara 0초 세션, London 0초 직행), aocr.org 등 스팸 리퍼럴.
 - 사이트 단에서 막기: GitHub Pages라 서버 차단 불가. Cloudflare가 DNS 전용이라 프록시를 켜고 무료 Bot Fight Mode를 쓰면 데이터센터 봇을 막을 수 있음(결제 없음, 설정 변경은 화진 님 결정).
 - 링크 점검: 주요 페이지와 한국어판, 종목 표본 4곳의 정적 내부 링크 404 없음.
+
+## 2026-12-29 AI 티 제거 (0순위), Finviz 대조, 1~2번 실행
+Before -> After
+- 종목 재무표 각주: values in Billions, KRW. Source: DART, consolidated statements -> Values in KRW billions. Consolidated financial statements. (2,024쪽)
+- 프로필 소제목: What the Report Highlights -> Highlights
+- 프로필 본문: the source says, according to the report, the report expects 등이 든 문단 약 1.9만 개 -> 출처 언급 없이 사실만 (Claude Haiku로 문단 단위 재작성, 숫자가 하나라도 바뀌면 원문 유지, fix_profile_style.py, style.yml). 예: net profit of KRW 0.8bn according to the source -> net profit of KRW 0.8bn / The report expects 2H23 results to improve -> 2H23 results are expected to improve
+- humanizer 규칙(Wikipedia Signs of AI writing): delve, leverage, underscore, robust, showcase, pivotal, landscape, serves as, stands as, not just X but Y 등이 몰린 문단도 같은 단계에서 고침
+- 수출 페이지: Source: Korea Customs Service trade statistics through data.go.kr ... Figures are shown as published, without estimates or adjustments. + For information only... 면책 문단 -> Data: Korea Customs Service via data.go.kr (데이터셋 링크). 면책 문단 삭제
+- 기업별 추정 배너: Company export estimates: ... These are estimates, not a company's confirmed exports. -> Estimated from Korea Customs Service exports by district and HS code, matched to the plant locations and products in each company's DART filings. Not company reported.
+- 종목 페이지 수출 블록 제목: Export Estimate (Korea Customs Service, by plant region) -> Export Estimate
+- ETF 설명: 번역문에 그대로 보이던 <br> 표시 2,024곳, Please note that ... -> 제거
+- 꼬리말: Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system. -> Korea Exchange quotes delayed. Filings from DART. (Finviz: Stock quotes delayed by 1 minute.)
+- 홈 Elite 문구: Unlock ten years of DART financial statements, full small cap notes, ... an ad-free experience, all in one place. -> Ten years of DART financial statements, saved screens and watchlists, CSV export and no ads.
+- 관심종목, 포트폴리오 빈 화면: Track and analyze your favorite Korean stocks and ETFs in one place. -> No watchlist yet. Add Korean stocks and ETFs to follow them here.
+- 요금제: Elite subscriptions open shortly. The whole site stays free until then. (중복 안내) -> Launching soon.
+- 법적 필수 표기로 남김: 관세청 자료(공공누리 제1유형 출처표시) 한 줄 Data: Korea Customs Service, 꼬리말 지연 시세 한 줄.
+- 1번: 시총 상위 100 제목 Samsung Electronics (005930.KS) Stock Price and Quote, 설명문에 원화와 달러 주가, 시총 (ae0b0f2b5)
+- 2번: /list/ 영문 목록 16개 (반도체, 배터리, 방산, 조선, 바이오, 제약, 의료기기, 뷰티, 엔터, 게임, 자동차, 철강, 화학, 디스플레이, 은행, 수출 상위) (0958ed6fc)
+- 5번 999120.net: 하위 도메인이 robots.txt 응답도 없어 내용을 열어 보지 못함. 우리 페이지는 모두 자기 참조 canonical이 있어 복제본이 있어도 원본 판단은 우리 쪽. 다음 GSC 점검에서 링크 보고서로 다시 확인.

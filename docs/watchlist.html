@@ -127,7 +127,7 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
 <!--fv:foot-->
 <footer class="fv-foot">
   <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="exports.html">Exports</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="list/">Stock Lists</a><span></span><a href="contact.html">Contact</a><span></span><a href="privacy.html">Privacy</a></div>
-  <p>Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system.</p>
+  <p>Korea Exchange quotes delayed. Filings from DART.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
@@ -150,7 +150,7 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
   function draw(){
     var app = $("#app");
     if (!W.length){
-      app.innerHTML = '<div class="empty"><div class="ic">' + '<svg width="24" height="24" viewBox="0 0 24 24" fill="#a3a8b9"><rect x="5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="16" y="9" width="3" height="9" rx="1"/><rect x="4" y="19.5" width="16" height="1.5" rx=".75"/></svg>' + '</div><h2>' + T("Create Your First Watchlist", "첫 관심종목 목록 만들기") + '</h2><p>' + T("Track and analyze your favorite Korean stocks and ETFs in one place.", "관심 있는 한국 주식과 ETF를 한곳에서 지켜보세요.") + '</p><div class="bts"><button class="bt" id="new">+ ' + T("Create New Watchlist", "새 목록 만들기") + '</button><button class="bt2" id="mag">' + T("Start with Korea's Largest 7", "시가총액 상위 7종목으로 시작") + '</button></div></div>';
+      app.innerHTML = '<div class="empty"><div class="ic">' + '<svg width="24" height="24" viewBox="0 0 24 24" fill="#a3a8b9"><rect x="5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="16" y="9" width="3" height="9" rx="1"/><rect x="4" y="19.5" width="16" height="1.5" rx=".75"/></svg>' + '</div><h2>' + T("Create Your First Watchlist", "첫 관심종목 목록 만들기") + '</h2><p>' + T("No watchlist yet. Add Korean stocks and ETFs to follow them here.", "관심종목이 없습니다. 한국 주식과 ETF를 추가해 보세요.") + '</p><div class="bts"><button class="bt" id="new">+ ' + T("Create New Watchlist", "새 목록 만들기") + '</button><button class="bt2" id="mag">' + T("Start with Korea's Largest 7", "시가총액 상위 7종목으로 시작") + '</button></div></div>';
       $("#new").onclick = function(){ W.push({n: T("My watchlist 1", "내 관심종목 1"), d: "", t: []}); cur = 0; save(); draw(); };
       $("#mag").onclick = function(){ W.push({n: T("Korea's Largest 7", "시가총액 상위 7"), d: T("Samsung Electronics, SK hynix, LG Energy Solution, Samsung Biologics, Hyundai Motor, Kia and NAVER.", "삼성전자, SK하이닉스, LG에너지솔루션, 삼성바이오로직스, 현대차, 기아, NAVER"), t: MAG.map(function(t){ return [t, 0]; })}); cur = 0; save(); draw(); };
       return;

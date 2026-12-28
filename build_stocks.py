@@ -1013,7 +1013,7 @@ def exports_html(t):
     </tbody></table>
     <svg class="ex-b" width="{len(vals) * 12}" height="42" role="img" aria-label="Estimated monthly exports, last 24 months">{bars}</svg>
     <table class="st ex"><tbody>{rows}</tbody></table>
-    {shared}<p class="ex-n">Estimated from Korea Customs Service exports by district and HS code ({esc(items)}), matched to the plant locations in {esc(c["name_en"])}'s DART filings. Not company reported. <a href="exports.html?v=firm&amp;code={t}">Monthly data</a></p></div>'''
+    {shared}<p class="ex-n">Estimated from Korea Customs Service exports by district and HS code ({esc(items)}), matched to plant locations in the company's DART filings. Not company reported. <a href="exports.html?v=firm&amp;code={t}">Monthly data</a></p></div>'''
 
 
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):

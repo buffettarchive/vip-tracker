@@ -179,10 +179,10 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
   if (!ready){
     [["#t-cta", "Launching soon", "출시 준비 중"], ["#buy", "Launching soon", "출시 준비 중"]].forEach(function(x){ var el = $(x[0]); if (el){ el.textContent = T(x[1], x[2]); el.dataset.soon = "1"; } });
     [].forEach.call(document.querySelectorAll("#cmp .e .cta"), function(a){ a.textContent = T("Launching soon", "출시 준비 중"); });
-    $("#msg").textContent = T("Elite subscriptions open shortly. The whole site stays free until then.", "Elite 구독을 곧 엽니다. 그때까지 사이트 전체를 무료로 쓸 수 있습니다.");
+    $("#msg").textContent = T("Launching soon.", "곧 엽니다.");
   } else { var so = $("#t-soon"); if (so) so.hidden = true; }
   function buy(){
-    if (!ready){ $("#msg").textContent = T("Elite subscriptions open shortly. The whole site stays free until then.", "Elite 구독을 곧 엽니다. 그때까지 사이트 전체를 무료로 쓸 수 있습니다."); return; }
+    if (!ready){ $("#msg").textContent = T("Launching soon.", "곧 엽니다."); return; }
     var A = window.KS_AUTH, u = A && A.user();
     // guest checkout (C.guestCheckout, once the ks-api worker keeps subscriptions paid before sign in): straight to the Paddle form, sign in afterwards
     if (!u && !C.guestCheckout){ A.login(); document.addEventListener("ks-auth", function once(){ document.removeEventListener("ks-auth", once); if (A.user()) buy(); }); return; }
@@ -195,7 +195,7 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
   }
   $("#buy").onclick = buy;
   $("#free").onclick = function(){ if (window.KS_AUTH) window.KS_AUTH.login(); };
-  if (!ready) $("#msg").textContent = T("Elite subscriptions open shortly. The whole site stays free until then.", "Elite 구독을 곧 엽니다. 그때까지 사이트 전체를 무료로 쓸 수 있습니다.");
+  if (!ready) $("#msg").textContent = T("Launching soon.", "곧 엽니다.");
   var FAQ = [["How does billing work?","결제는 어떻게 하나요?","Payments are handled by Paddle, our reseller and Merchant of Record. You can pay by card, PayPal, Apple Pay or Google Pay, and Korean customers can also use KakaoPay, Naver Pay and Korean cards. We never see your card details.","결제는 판매 대행사(Merchant of Record)인 Paddle이 처리합니다. 카드, PayPal, Apple Pay, Google Pay로 결제할 수 있고 한국 고객은 카카오페이, 네이버페이, 국내 카드도 쓸 수 있습니다. 카드 정보는 저희에게 저장되지 않습니다."],
     ["Can I cancel anytime?","언제든 해지할 수 있나요?","Yes. Cancel from your account page and Elite stays on until the end of the period you paid for. Refunds are available within 14 days of any charge.","네. 계정 페이지에서 해지하면 결제한 기간이 끝날 때까지 Elite가 유지됩니다. 결제 후 14일 안에는 환불받을 수 있습니다."],
     ["Is the market data real time?","시세가 실시간인가요?","No. Prices are delayed for everyone, on both plans. Elite is about depth of research and tools, not faster quotes.","아니요. 두 요금제 모두 지연 시세입니다. Elite는 더 빠른 시세가 아니라 깊이 있는 자료와 도구를 위한 것입니다."],
@@ -208,7 +208,7 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
 <!--fv:foot-->
 <footer class="fv-foot">
   <div class="links"><a href="ko/screener.html">주식 스크리너</a><span></span><a href="ko/etf.html">ETF 스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/charts.html">차트</a><span></span><a href="ko/news.html">뉴스</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/exports.html">수출</a><span></span><a href="ko/insider.html">내부자</a><span></span><a href="ko/watchlist.html">관심종목</a><span></span><a href="ko/portfolio.html">포트폴리오</a><span></span><a href="ko/calendar.html">일정</a><span></span><a href="contact.html">문의</a><span></span><a href="privacy.html">개인정보 처리방침</a></div>
-  <p>한국거래소 시세는 지연 시세입니다. 공시는 금융감독원 전자공시시스템(DART)에서 가져옵니다.</p>
+  <p>한국거래소 시세는 지연 시세입니다. 공시는 DART.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
