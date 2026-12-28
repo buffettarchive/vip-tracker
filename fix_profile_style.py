@@ -21,6 +21,15 @@ MODEL = os.environ.get("STYLE_MODEL", "claude-haiku-5-5")
 OUT = "screener_cache/profile_style.json"
 META = re.compile(r"\b(the source|the report|this report|according to|Source\b|report's|source's|reports? (?:say|says|said|states|notes|expects|estimates|projects|describes)|describes? (?:it|itself|them|this|the company) as|the filing|the company states|states that|is described as|the business report|annual report|IR report|KIRS|the document|the analyst report|research report)", re.I)
 SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
+# 출처 표현이 없어도 AI 문체 낱말이 있는 문단도 다시 씀 (humanizer 규칙). 낱말 하나만으로는 오탐이 많아 두 개 이상이거나 강한 표현일 때만
+AIW = re.compile(r"\b(delve|leverag(?:e|es|ing)|underscor(?:e|es|ing)|notably|robust|showcas(?:e|es|ing)|pivotal|realm|landscape|foster(?:s|ing)?|navigat(?:e|es|ing)|comprehensive|cutting-edge|seamless(?:ly)?|serves as|stands as|boasts?|testament|tapestry|intricate|crucial|additionally|it is worth noting|meaningful|enduring|groundbreaking|highlighting|reflecting|not just)\b", re.I)
+STRONG = re.compile(r"\b(delve|serves as|stands as|testament|tapestry|it is worth noting|not just|groundbreaking|cutting-edge|seamless)\b", re.I)
+
+
+def needs(text):
+    return bool(META.search(text) or STRONG.search(text) or len(AIW.findall(text)) >= 2)
+
+
 FIELDS = ("tagline", "overview", "products", "customers", "competition", "governance", "points", "risks")
 
 SYSTEM = """You edit company profile paragraphs for a US-style stock research website (think Finviz or StockAnalysis company profiles).
@@ -30,7 +39,8 @@ Rules:
 - Keep every fact, number, unit, date, name and product exactly. Do not add facts or opinions.
 - A forecast or judgment that came from the report becomes a plain expectation ("2026 sales are expected to ...", "Demand is expected to ...") or, for a company claim, "the company says" only if the claim is promotional and cannot be stated as fact (for example "the only domestic supplier").
 - Remove sentences that are only about the source itself (what document it is, that it was AI generated, that it does not mention something, chart versus text discrepancies). If nothing is left, return an empty string.
-- Plain, concise American English. No em dashes, no en dashes, no middle dots, no double quotes, no semicolons unless needed.
+- Plain, dry, data-first American English, the tone of a financial data site investors read every day. No em dashes, no en dashes, no middle dots, no double quotes, no semicolons unless needed.
+- While editing, also remove signs of AI writing (from the Wikipedia guide Signs of AI writing): "not just X but Y" contrasts, dramatic one-line closers, staged openers, forced groups of three, stacked hedges ("could potentially"), inflated significance, vague praise, "-ing" tails that add commentary ("highlighting", "underscoring", "reflecting"), sales words (groundbreaking, seamless, cutting-edge, robust, comprehensive), borrowed authority ("experts say"), "serves as", "stands as", "boasts", "features" used instead of is, are or has, and words like delve, leverage, underscore, notably, showcase, pivotal, realm, landscape, foster, navigate, crucial, additionally, testament, tapestry, intricate, meaningful, it is worth noting. Use is, are, has. Keep the strength of every claim, number and comparison exactly.
 - Return ONLY a JSON array of strings, one rewritten paragraph per input paragraph, same length and order."""
 
 
@@ -66,7 +76,7 @@ def collect():
         for k in FIELDS:
             for s in strings(d.get(k)):
                 s = B.tidy_en(s, typ) or ""
-                if META.search(s):
+                if s:
                     out.add(s)
     return sorted(out)
 
@@ -109,7 +119,9 @@ def main():
     if not KEY:
         sys.exit("ANTHROPIC_API_KEY 없음")
     cache = load(OUT, {})
-    todo = [s for s in collect() if s not in cache]
+    done2 = set(cache.pop("__humanized__", []))      # humanizer 규칙으로 한 번 본 원문
+    # 원문을 키로, 지금 화면에 나가는 글(고친 글이 있으면 그것)이 규칙에 걸리면 다시 씀
+    todo = [s for s in collect() if s not in done2 and needs(cache.get(s, s))]
     limit = int(os.environ.get("STYLE_MAX", "40000"))
     todo = todo[:limit]
     print(f"[style] 고칠 문장 {len(todo)}개 (기존 {len(cache)}개)", flush=True)
@@ -117,24 +129,25 @@ def main():
     done = [0]
 
     def job(b):
-        res = rewrite(b)
+        res = rewrite([cache.get(a, a) for a in b])
         if not res:
             return
         for a, x in zip(b, res):
+            done2.add(a)
             x = BAD.sub(lambda m: "," if m.group(0) in "\u2014\u2013" else ("" if m.group(0) != "\u00b7" else ","), x).strip()
             if x and META.search(x):
                 continue                     # 아직 출처를 가리키면 쓰지 않음 (다음 실행에서 다시)
-            if x and not same_numbers(a, x):
+            if x and not same_numbers(cache.get(a, a), x):
                 continue                     # 숫자가 빠지거나 바뀌면 원문 유지
             cache[a] = x
         done[0] += 1
         if done[0] % 50 == 0:
-            json.dump(cache, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+            json.dump(dict(cache, __humanized__=sorted(done2)), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
             print(f"[style] {done[0]}/{len(batches)} 묶음", flush=True)
 
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(job, batches))
-    json.dump(cache, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    json.dump(dict(cache, __humanized__=sorted(done2)), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     print(f"[style] 완료: 표 {len(cache)}개", flush=True)
 
 
