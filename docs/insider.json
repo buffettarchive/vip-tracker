@@ -1,14 +1,34 @@
 {
-  "updated_at": "2026-12-28T15:24+09:00",
+  "updated_at": "2026-12-28T15:59+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261228000314",
+  "last_seen": "20261228000365",
   "done": [
     "20261228000160",
     "20261228000180",
     "20261228000181",
-    "20261228000184"
+    "20261228000184",
+    "20261228000364"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261228000365",
+      "rcept_dt": "2026-12-28",
+      "corp_name": "상상인",
+      "stock_code": "038540",
+      "market": "KOSDAQ",
+      "corp_code": "00306162",
+      "repror": "유준원",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "5,031",
+      "total_cnt": "13,092,750",
+      "irds_rate": "0.99",
+      "hold_rate": "23.66",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261228000365&dcm_no=11723821",
+      "dcm_no": "11723821"
+    },
     {
       "rcept_no": "20261228000314",
       "rcept_dt": "2026-12-28",
