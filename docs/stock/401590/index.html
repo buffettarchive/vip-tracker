@@ -14,7 +14,7 @@
   function gtag(){dataLayer.push(arguments);}
   (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
   gtag('js', new Date());
-  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : (navigator.webdriver || /HeadlessChrome|PhantomJS|Puppeteer|bot|crawl|spider|slurp|Lighthouse/i.test(navigator.userAgent) ? { traffic_type: 'bot' } : {}));
 </script>
 <base href="/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,7 +46,7 @@
       <div class="fv-sr" role="listbox"></div>
     </div>
     <div class="fv-flex"></div>
-    <div class="fv-lang"><a class="on" href="/stock/401590/" data-lang="en">English</a><a href="ko/" data-lang="ko">한국어</a></div>
+    <div class="fv-lang"><a class="on" href="/stock/401590/" data-lang="en">English</a><a href="/ko/" data-lang="ko">한국어</a></div>
   </div>
 </header>
 <nav class="fv-nav" aria-label="Main">
@@ -91,7 +91,7 @@
   
   <div class="blk nw cut" id="news" hidden><div class="l"><table><tbody id="nws"></tbody></table></div><div class="r"><div class="ad" data-ad="rect" hidden style="margin-bottom:10px"></div></div></div>
   <button class="more" type="button" id="newsmore" hidden><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 6l3.5 3.5L11.5 6z"/></svg>Show Previous News</button>
-  <div class="blk" id="profile"><div class="hh0">ETF Description</div><p class="ed">This investment trust uses over-the-counter derivatives as its primary investment assets, as defined in Article 94, Paragraph 2, Item 4 of the Enforcement Decree of the Act, and and aims to manage the trust’s assets so that the rate of change in the net asset value per unit mirrors the rate of change in the ICE Global Carbon Futures Index Excess Return (converted to KRW), which serves as the benchmark index.&lt;br&gt;&lt;br&gt;This investment trust is an exchange-traded fund (ETF) based on the ICE Global Carbon Futures Index Excess Return (KRW-converted) published by ICE Data Indices, and it plans to invest primarily in over-the-counter derivatives to achieve its investment objective.</p><div class="lnk" style="height:auto;flex-wrap:wrap;justify-content:flex-start;gap:4px 24px;margin-top:8px;color:var(--mut)"><span>ETF: <span style="color:var(--tx2)">HANARO Global Carbon Credits Futures ICE(Synthetic) <span lang="ko">HANARO 글로벌탄소배출권선물ICE(합성)</span></span></span><span>Listing: <span style="color:var(--tx2)">KOSPI: 401590</span></span><span>Sponsor: <span style="color:var(--tx2)">NH-Amundi Asset Management</span></span><span>Index: <span style="color:var(--tx2)">ICE Global Carbon Futures Index(Excess Return)</span></span><span>Inception: <span style="color:var(--tx2)">Sep 30, 2021</span></span><span>Website: <span style="color:var(--tx2)"><a href="https://www.nh-amundi.com" target="_blank" rel="noopener nofollow">www.nh-amundi.com</a></span></span></div></div>
+  <div class="blk" id="profile"><div class="hh0">ETF Description</div><p class="ed">This investment trust uses over-the-counter derivatives as its primary investment assets, as defined in Article 94, Paragraph 2, Item 4 of the Enforcement Decree of the Act, and and aims to manage the trust’s assets so that the rate of change in the net asset value per unit mirrors the rate of change in the ICE Global Carbon Futures Index Excess Return (converted to KRW), which serves as the benchmark index. This investment trust is an exchange-traded fund (ETF) based on the ICE Global Carbon Futures Index Excess Return (KRW-converted) published by ICE Data Indices, and it plans to invest primarily in over-the-counter derivatives to achieve its investment objective.</p><div class="lnk" style="height:auto;flex-wrap:wrap;justify-content:flex-start;gap:4px 24px;margin-top:8px;color:var(--mut)"><span>ETF: <span style="color:var(--tx2)">HANARO Global Carbon Credits Futures ICE(Synthetic) <span lang="ko">HANARO 글로벌탄소배출권선물ICE(합성)</span></span></span><span>Listing: <span style="color:var(--tx2)">KOSPI: 401590</span></span><span>Sponsor: <span style="color:var(--tx2)">NH-Amundi Asset Management</span></span><span>Index: <span style="color:var(--tx2)">ICE Global Carbon Futures Index(Excess Return)</span></span><span>Inception: <span style="color:var(--tx2)">Sep 30, 2021</span></span><span>Website: <span style="color:var(--tx2)"><a href="https://www.nh-amundi.com" target="_blank" rel="noopener nofollow">www.nh-amundi.com</a></span></span></div></div>
   <div class="ad" data-ad="wide" hidden style="margin-top:16px"></div>
   <script type="application/json" id="qd">{"peers":[["442580","PLUS Global HBM Semiconductor"],["453810","KODEX India Nifty50"],["245710","ACE Vietnam VN30(Synthetic)"],["453870","TIGER India Nifty 50"],["0273T0","TIGER US 3 Index Active"],["423170","SOL Global AI Semiconductor Top Picks Active"],["200250","KIWOOM India Nifty50(Synthetic)"],["414780","TIGER China STAR Market STAR50(Synthetic)"]],"fil":[]}</script>
 </main>

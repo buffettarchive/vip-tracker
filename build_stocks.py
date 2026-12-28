@@ -576,7 +576,8 @@ def contracts_html(t):
             + "".join(rows) + "</tbody></table></div>")
 
 
-EXPFIRM = {}           # 기업별 수출 추정 (docs/exports_company.json): 종목 -> (요약, 월별 값)
+EXPFIRM = {}
+TOP = set()            # 시가총액 상위 100 (제목과 설명문에 야후식 티커 005930.KS, 원화와 달러 가격)           # 기업별 수출 추정 (docs/exports_company.json): 종목 -> (요약, 월별 값)
 BIZ = {}
 BIZ_EN = {}
 IDXSET = {}
@@ -1031,7 +1032,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     tagline = ((prof or {}).get("tagline") or {}).get("en") if prof else None
     desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, " + (esc(tagline) + ". " if tagline else "") +
             "Business profile, revenue mix, ownership and governance, financial statements from DART, analyst targets and insider trading, in English.")
-    title = f"{name} Stock Price and Quote ({r['x']}:{t}) | koreanstocks"     # 회사명 + stock 검색어 (GSC: hybe stock, sk square stock)와 거래소:코드 검색어     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
+    yt = f"{t}.{'KS' if r['x'] == 'KOSPI' else 'KQ'}"
+    title = (f"{name} ({yt}) Stock Price and Quote | koreanstocks" if t in TOP else f"{name} Stock Price and Quote ({r['x']}:{t}) | koreanstocks")     # 회사명 + stock 검색어 (GSC: hybe stock, sk square stock)와 거래소:코드 검색어     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
     # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
     S = lambda v: "static:" + v
     snap_cols = [
@@ -1155,7 +1157,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         if len(items) > 8:
             items = items[:7] + [["Other", sum(x[1] for x in items[7:])]]
         data["dseg" if k == "seg" else "dreg"] = {"year": str(bz["fy"]), "items": [[n, round(p, 3)] for n, p in items], "src": "DART business report"}
-    ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": ko, "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/"}
+    ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": [ko, yt], "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/",
+          "address": {"@type": "PostalAddress", "addressCountry": "KR"}}
     if tagline:
         ld["description"] = tagline
     legal = re.sub(r"\s+", " ", ((ifo or {}).get("en") or "")).strip()
@@ -1202,7 +1205,14 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     # 티커와 전일 종가를 맨 앞에 (검색어 stock ticker for samsung, samsung share price: 1~2위인데 클릭 0)
     px_ = f"Share price \u20a9{pre['prev']}" if pre.get("prev") else ""
     nums = ", ".join(x for x in (px_, (f"market cap {pre['mcap']}" if pre.get("mcap") else ""), (f"P/E {pre['pe']}" if pre.get("pe") else "")) if x)
-    desc = (f"{name} ({ko}) stock ticker: {t} on {r['x']} (KRX:{t}). " + (nums + " at the previous close. " if nums else "") +
+    if t in TOP and pre.get("prev") and r.get("mcap_usd") and r.get("mcap"):
+        usd = r["prev"] * r["mcap_usd"] / r["mcap"]
+        px_ = f"Share price \u20a9{pre['prev']} (${usd:,.2f})"
+        nums = ", ".join(x for x in (px_, (f"market cap {pre['mcap']} ({pre.get('mcap_usd', '')})" if pre.get("mcap") else ""), (f"P/E {pre['pe']}" if pre.get("pe") else "")) if x)
+        extra = "Financials from DART filings in English" + (", monthly export estimates" if t in EXPFIRM else "") + " and insider trades."
+        desc = (f"{name} ({ko}) stock ticker: {yt} ({r['x']}:{t}). " + nums + " at the previous close. " + extra)
+    else:
+        desc = (f"{name} ({ko}) stock ticker: {t} on {r['x']} (KRX:{t}). " + (nums + " at the previous close. " if nums else "") +
             (tagline.rstrip(".") + ". " if tagline else "") +
             "Chart" + (", " + ", ".join(have[:-1]) + (" and " if len(have) > 1 else "") + have[-1] if have else "") + " in English.")
     body = f"""<title>{esc(title)}</title>
@@ -1272,6 +1282,8 @@ def main():
         raise SystemExit("docs/screener.json 없음")
     F = scr["meta"]["fields"]
     rows = [dict(zip(F, x)) for x in scr["rows"]]
+    TOP.clear()
+    TOP.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:100])
     fy = scr["meta"].get("fy") or dt.date.today().year - 1
     corps = load(f"{CACHE}/corps.json", {})
     info = load(f"{CACHE}/company.json", {})
