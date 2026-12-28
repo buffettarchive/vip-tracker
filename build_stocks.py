@@ -737,6 +737,20 @@ def tidy_en(txt, typ):
     return " ".join(out)
 
 
+def lead_name(p, name, ko):
+    """프로필 첫 문장이 영문 회사명으로 시작하게 (검색어 cube entertainment stock 같은 영문 통칭이 첫 문장에 보이게).
+    'The company ...'는 회사명으로, 한글 회사명으로 시작하면 영문명으로 바꾸고, 첫 문장에 영문명이 없으면 '회사명 (한글명)' 문장을 앞에 둠"""
+    first = re.split(r"(?<=[.!?])\s", p.strip(), maxsplit=1)[0]
+    if name.lower() in first.lower():
+        return p
+    m = re.match(r"^(The company|The Company|The group|This company)\b", p)
+    if m:
+        return name + p[m.end():]
+    if ko and p.startswith(ko):
+        return name + p[len(ko):]
+    return f"{name} ({ko}). {p}" if ko else f"{name}. {p}"
+
+
 def profile_html(t, name, ko, prof, notes, lang="en"):
     """기업 프로필 (한국IR협의회 리포트나 DART 사업보고서를 바탕으로 다시 쓴 요약)과 작성자 메모"""
     out = []
@@ -751,6 +765,8 @@ def profile_html(t, name, ko, prof, notes, lang="en"):
     if L(prof.get("tagline")):
         b.append(f'<div class="tag">{esc(L(prof["tagline"]))}</div>')
     ov = [x for x in ((tidy_en(x, typ) for x in (prof.get("overview") or {}).get(lang) or []) if lang == "en" else ((prof.get("overview") or {}).get(lang) or [])) if x]
+    if lang == "en" and ov:
+        ov[0] = lead_name(ov[0], name, ko)
     b.append('<div class="cols"><div>')
     b.append("".join(f"<p>{esc(x)}</p>" for x in ov))
     if prof.get("products"):
@@ -1172,8 +1188,11 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     have = [k for k, v in has if v]
     # 검색 결과 설명문: 회사가 하는 일(사업 개요 한 줄)과 전일 종가 기준 시가총액, P/E를 앞에 (검색 CTR 개선, 값은 하루 한 번만 바뀜)
     nums = ", ".join(x for x in ((f"market cap {pre['mcap']}" if pre.get("mcap") else ""), (f"P/E {pre['pe']}" if pre.get("pe") else "")) if x)
-    desc = (f"{name} ({ko}, {r['x']}: {t}) stock price and quote. " + (tagline.rstrip(".") + ". " if tagline else "") +
-            (nums[0].upper() + nums[1:] + " at the previous close. " if nums else "") +
+    # 티커와 전일 종가를 맨 앞에 (검색어 stock ticker for samsung, samsung share price: 1~2위인데 클릭 0)
+    px_ = f"Share price \u20a9{pre['prev']}" if pre.get("prev") else ""
+    nums = ", ".join(x for x in (px_, (f"market cap {pre['mcap']}" if pre.get("mcap") else ""), (f"P/E {pre['pe']}" if pre.get("pe") else "")) if x)
+    desc = (f"{name} ({ko}) stock ticker: {t} on {r['x']} (KRX:{t}). " + (nums + " at the previous close. " if nums else "") +
+            (tagline.rstrip(".") + ". " if tagline else "") +
             "Chart" + (", " + ", ".join(have[:-1]) + (" and " if len(have) > 1 else "") + have[-1] if have else "") + " in English.")
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
@@ -1362,14 +1381,19 @@ def main():
     base = [("/", "hourly", "1.0"), ("/screener.html", "daily", "0.9"), ("/etf.html", "daily", "0.9"), ("/news.html", "hourly", "0.8"), ("/calendar.html", "daily", "0.8"), ("/charts.html", "weekly", "0.6"), ("/map.html", "hourly", "0.9"), ("/groups.html", "daily", "0.8"), ("/exports.html", "daily", "0.8"), ("/ko/exports.html", "daily", "0.7"),
             ("/insider.html", "hourly", "0.9"), ("/ko/", "hourly", "0.8"), ("/ko/screener.html", "daily", "0.7"), ("/ko/map.html", "hourly", "0.7"),
             ("/ko/groups.html", "daily", "0.7"), ("/ko/insider.html", "hourly", "0.8"), ("/pricing.html", "monthly", "0.4"), ("/contact.html", "yearly", "0.3")]
-    urls = [f"  <url>\n    <loc>{SITE}{p.replace('&', '&amp;')}</loc>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>" for p, f, pr in base]
-    for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)):
-        if by_t.get(r["t"]):
-            lm = f"\n    <lastmod>{LASTMOD[r['t']]}</lastmod>" if LASTMOD.get(r["t"]) else ""      # 페이지 내용이 실제로 바뀐 날
-            urls.append(f"  <url>\n    <loc>{SITE}/stock/{r['t']}/</loc>{lm}\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>")
-    for e in erows:
-        urls.append(f"  <url>\n    <loc>{SITE}/stock/{e['t']}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n  </url>")
-    write_if_changed("docs/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
+    # 사이트맵을 페이지, 종목, ETF 세 파일로 나누고 sitemap.xml은 색인(index) 파일. ETF는 순자산 큰 순서, 상위 200개만 우선순위를 높임
+    def url(loc, lm=None, f="daily", pr="0.7"):
+        return f"  <url>\n    <loc>{SITE}{loc.replace('&', '&amp;')}</loc>" + (f"\n    <lastmod>{lm}</lastmod>" if lm else "") + f"\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>"
+    pages = [url(p, None, f, pr) for p, f, pr in base]
+    stocks = [url(f"/stock/{r['t']}/", LASTMOD.get(r["t"])) for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)) if by_t.get(r["t"])]
+    etfs = [url(f"/stock/{e['t']}/", LASTMOD.get(e["t"]), "daily", "0.6" if i < 200 else "0.3")
+            for i, e in enumerate(sorted(erows, key=lambda e: -(e.get("aum") or 0)))]
+    us = lambda xs: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(xs) + "\n</urlset>\n"
+    write_if_changed("docs/sitemap-pages.xml", us(pages))
+    write_if_changed("docs/sitemap-stocks.xml", us(stocks))
+    write_if_changed("docs/sitemap-etf.xml", us(etfs))
+    write_if_changed("docs/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+                     "".join(f"  <sitemap><loc>{SITE}/{n}</loc></sitemap>\n" for n in ("sitemap-pages.xml", "sitemap-stocks.xml", "sitemap-etf.xml")) + "</sitemapindex>\n")
     # 상장폐지, 거래정지로 스크리너와 ETF 목록에서 빠진 종목의 옛 페이지: 지난 시세가 검색에 남지 않도록 noindex (사이트맵에서도 빠져 있음)
     try:
         etf_codes = {r[0] for r in (load("docs/etf.json", {}) or {}).get("rows", [])}

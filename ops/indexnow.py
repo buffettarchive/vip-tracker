@@ -84,11 +84,15 @@ def changed():
 
 
 def from_sitemap():
-    try:
-        x = open(f"{DOCS}/sitemap.xml", encoding="utf-8").read()
-    except Exception:
-        return []
-    return re.findall(r"<loc>\s*(https://koreanstocks\.net/[^<\s]*)\s*</loc>", x)
+    """sitemap.xml이 색인 파일이면 하위 사이트맵(sitemap-*.xml)의 주소를 모두"""
+    out = []
+    for n in ("sitemap.xml", "sitemap-pages.xml", "sitemap-stocks.xml", "sitemap-etf.xml"):
+        try:
+            x = open(f"{DOCS}/{n}", encoding="utf-8").read()
+        except Exception:
+            continue
+        out += [u for u in re.findall(r"<loc>\s*(https://koreanstocks\.net/[^<\s]*)\s*</loc>", x) if not u.endswith(".xml")]
+    return list(dict.fromkeys(out))
 
 
 def submit(k, urls):

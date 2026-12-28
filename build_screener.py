@@ -1196,7 +1196,7 @@ def main():
             KW[t] = sorted(ks)
     NAV.update(load("naver_stock.json", {}) or {})
     # 네이버 일일 수집에 아직 없는 종목(신규 상장): 통합 정보를 바로 받아 시가총액과 전일(기준가)을 채움 (DART 주식 총수가 아직 없는 종목의 주식 수 추정에 씀)
-    new_ = [listed[c]["stock"] for c in codes if listed[c]["stock"] not in NAV]
+    new_ = [listed[c]["stock"] for c in codes if listed[c]["stock"] not in NAV and (tech.get(c) or {}).get("price")]
     for st_ in new_[:60]:
         j = naver_integ(st_)
         if j:
