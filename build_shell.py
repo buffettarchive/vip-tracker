@@ -54,7 +54,7 @@ def top(page, ko, self_url=None):
         navs.append(f'    <a class="nl{" on" if f == page else ""}" href="{h}">{k if ko else en}</a>')
     other = page if page in PAGES and page not in ("index.html", "404.html") else ""
     en_href = self_url or other or "./"
-    ko_href = "ko/" + (other if other not in ("privacy.html", "contact.html", "terms.html", "refund.html") else "")   # 영문만 있는 페이지는 한국어판 홈으로
+    ko_href = "/ko/" + (other if other not in ("privacy.html", "contact.html", "terms.html", "refund.html") else "")   # 영문만 있는 페이지는 한국어판 홈으로
     ph = "종목 코드, 회사명, 영문명 검색" if ko else "Search ticker, company or Korean name"
     return f'''<script src="/ks-config.js?v=3"></script>
 <script src="/auth.js?v=2" defer></script>

@@ -517,7 +517,7 @@ def shell():
   function gtag(){dataLayer.push(arguments);}
   (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
   gtag('js', new Date());
-  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : {});
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : (navigator.webdriver || /HeadlessChrome|PhantomJS|Puppeteer|bot|crawl|spider|slurp|Lighthouse/i.test(navigator.userAgent) ? { traffic_type: 'bot' } : {}));
 </script>
 <base href="/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1204,7 +1204,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {ADS_HEAD}</head>
 <body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
-{HEADER.replace("__SELF__", f"/stock/{t}/")}
+{HEADER.replace("__SELF__", f"/stock/{t}/").replace('href="/ko/" data-lang="ko"', f'href="/ko/screener.html?t={t}" rel="nofollow" data-lang="ko"')}
 <main class="qp" id="overview">
   <div class="qh">
     <div class="ql">{logo}<h1 class="hq"><span class="tk">{t}</span>{co_link}<span class="ko" lang="ko">{esc(ko)}</span></h1></div>

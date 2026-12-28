@@ -210,3 +210,11 @@
 - 제안(미실행): 1) 엔터, 바이오 종목 영문 검색어(cube entertainment stock 46위, aribio stock 51위) 대응: 종목 페이지 title을 Finviz처럼 고정하되 h1 아래 Profile 첫 문장에 영문 통칭(Cube Entertainment, AriBio)을 확실히 노출 2) ETF 신규 페이지 1,200개 크롤링 우선순위: 사이트맵을 stock, etf로 나누고 lastmod 정확히, 상위 AUM ETF만 먼저 제출 3) stock ticker for samsung, samsung share price처럼 1~2위인데 클릭 0인 검색어: 홈과 005930 meta description에 티커와 현재가 문구.
 - 실행(12/28 오후): 0158J0 제논 신규상장 CRIT 수정. 네이버 일일 파일에 없는 시세 있는 종목은 빌드 때 네이버 통합 정보로 시가총액과 기준가를 바로 받음, 상장일은 일봉 첫 거래일. 결과 prev 22,850, chg 29.98%, 시총 4,127억, 주식 수 13,895,623(네이버 시총 억 반올림 추정, 실제 13,896,900), ipo 2026-12-24. mcap, shs 빈 종목 0.
 - 실행: 제안 1) 프로필 첫 문장을 영문 회사명으로 시작(834곳이 The company 등으로 시작했음) 2) 사이트맵을 색인 + pages 18, stocks 2,558, etf 1,206(순자산 순, 상위 200 우선순위 0.6)으로 분리, IndexNow --all도 하위 사이트맵을 읽게 3) 종목 페이지 설명문을 티커와 전일 종가로 시작, 홈 설명문에 005930, 000660 티커.
+
+## 2026-12-29 GA4 12/28 분석 후속
+- /stock/273640/ 점검: 렌더 루프, 새로고침, 콘솔 오류 없음(로컬 재현). 같은 URL 5pv는 페이지 안 탭(Overview, Financials, News, Profile) 클릭이 해시(#statements 등) 이동이라 GA4 향상된 측정의 기록 변경 page_view로 같은 경로에 잡힌 것. 버그 아님.
+- 종목 페이지 한국어 링크: href="ko/"(base 태그 기준 /ko/ 홈)였음. 종목 페이지에는 한국어판이 없어 /ko/screener.html?t=<코드>(rel=nofollow)로 바꿈. 모든 페이지 언어 링크를 /ko/ 절대 경로로.
+- 봇 분리: GA config에 자동화 브라우저(navigator.webdriver, HeadlessChrome, bot, crawl, spider 등)면 traffic_type=bot. GA4 관리 > 데이터 필터에 traffic_type 값 bot 필터를 추가하면 보고서에서 빠짐(피클 작업).
+- 리포트 기준(앞으로): 실제 이용자 = 참여 세션 있음. 제외: 참여 0초이면서 direct 1pv, 데이터센터 도시(Council Bluffs, The Dalles, Glenview, Ashburn, Boardman, Santa Clara 0초 세션, London 0초 직행), aocr.org 등 스팸 리퍼럴.
+- 사이트 단에서 막기: GitHub Pages라 서버 차단 불가. Cloudflare가 DNS 전용이라 프록시를 켜고 무료 Bot Fight Mode를 쓰면 데이터센터 봇을 막을 수 있음(결제 없음, 설정 변경은 화진 님 결정).
+- 링크 점검: 주요 페이지와 한국어판, 종목 표본 4곳의 정적 내부 링크 404 없음.
