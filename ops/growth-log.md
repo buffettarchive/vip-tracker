@@ -254,3 +254,17 @@ Before -> After
 - 수정: 규칙은 제품 표에 한 번 나오거나 사업 개요 본문에 두 번 이상 나올 때만 인정. 선박 규칙은 건조, 조선소, 운반선 등으로 좁힘. 패널 규칙에 Display 패널, TFT-LCD. 위성 안테나 규칙(852910) 추가.
   - 기존 996곳 중 73곳이 매칭 없음으로 빠지고 166곳에서 곁가지 품목이 빠짐(삼성SDI 디스플레이 패널, KCC 선박, 코아시아 승용차 등).
   - 기업별 수집을 force로 다시 돌려 반영.
+
+## 2026-12-29 Finviz 대조 감사 (빈 값, 문장부호)
+
+- 렌더링 본문 점검(종목 0158J0, 005930, 스크리너, 수출, 리스트, ETF, 내부자): N/A, NaN, undefined, null, TBD, 이중 따옴표 0건.
+- 빈 값 표기는 Finviz처럼 하이픈(-) 유지.
+- 고친 것 (e51ac5e6c):
+  - 종목, ETF 페이지 번역 설명의 em dash 567개 페이지.
+  - Before: the benchmark index—the KAP 27-12 Financial Bond Total Return Index
+  - After: the benchmark index, the KAP 27-12 Financial Bond Total Return Index
+  - 숫자 사이는 하이픈으로 바꿈.
+- 그대로 둔 것:
+  - 회사 공식 영문명의 가운뎃점(Dongyang S·TEC).
+  - 애널리스트 요약의 PER N/A(원문 수치 표기).
+- 한계: Finviz 종목 페이지(quote.ashx)는 이번에도 가져오지 못함(client_error). 라벨 대조는 이전에 잰 Finviz 홈과 기존 클론 기준.
