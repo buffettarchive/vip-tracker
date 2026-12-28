@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-28T13:54+09:00",
+  "updated_at": "2026-12-28T13:59+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261228000216",
+  "last_seen": "20261228000223",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -9,6 +9,25 @@
     "20261228000184"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261228000223",
+      "rcept_dt": "2026-12-28",
+      "corp_name": "KBG",
+      "stock_code": "318000",
+      "market": "KOSDAQ",
+      "corp_code": "00876166",
+      "repror": "부태웅",
+      "ofcps": "회장",
+      "rgist": "비등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "1,100",
+      "total_cnt": "2,086,722",
+      "irds_rate": "0.01",
+      "hold_rate": "23.87",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261228000223&dcm_no=11723331",
+      "dcm_no": "11723331"
+    },
     {
       "rcept_no": "20261228000216",
       "rcept_dt": "2026-12-28",
