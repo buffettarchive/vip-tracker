@@ -1,11 +1,30 @@
 {
-  "updated_at": "2026-12-28T11:29+09:00",
+  "updated_at": "2026-12-28T11:39+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261228000160",
+  "last_seen": "20261228000166",
   "done": [
     "20261228000160"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261228000166",
+      "rcept_dt": "2026-12-28",
+      "corp_name": "메가엠디",
+      "stock_code": "133750",
+      "market": "KOSDAQ",
+      "corp_code": "00807555",
+      "repror": "메가스터디",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "66,072",
+      "total_cnt": "10,803,972",
+      "irds_rate": "0.29",
+      "hold_rate": "46.16",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261228000166&dcm_no=11723155",
+      "dcm_no": "11723155"
+    },
     {
       "rcept_no": "20261228000150",
       "rcept_dt": "2026-12-28",
