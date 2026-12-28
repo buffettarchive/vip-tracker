@@ -545,6 +545,29 @@ def yahoo(sym):
     return None
 
 
+def naver_integ(code):
+    """네이버 증권 통합 정보 (naver_stock.json에 아직 없는 신규 상장 종목용): 시가총액(억 원 반올림), 전일(거래소 기준가).
+    전일 값은 오늘 장이 열린 뒤에만 오늘 세션의 기준가이므로 td는 장중, 장 마감 뒤에만 오늘 날짜로 둔다"""
+    try:
+        j = S.get(f"https://m.stock.naver.com/api/stock/{code}/integration", timeout=15).json()
+    except Exception:
+        return None
+    ti = {x.get("code"): x.get("value") for x in (j or {}).get("totalInfos") or []}
+    def won(v):
+        m = re.fullmatch(r"(?:([\d.]+)조)?(?:([\d.]+)억)?", str(v or "").replace(",", "").replace(" ", ""))
+        return float(m.group(1) or 0) * 1e12 + float(m.group(2) or 0) * 1e8 if m and (m.group(1) or m.group(2)) else None
+    def num(v):
+        try:
+            return float(str(v).replace(",", "").replace("원", ""))
+        except Exception:
+            return None
+    now = dt.datetime.now(KST)
+    out = {"mv": won(ti.get("marketValue")), "lc": num(ti.get("lastClosePrice"))}
+    if now.weekday() < 5 and now.hour >= 9:
+        out["td"] = now.strftime("%Y%m%d")
+    return out if out["mv"] or out["lc"] else None
+
+
 def naver_daily(code):
     """네이버 증권 일봉 1년 (Yahoo 시세가 멈춘 종목 대체). Yahoo와 같은 (시각, 시가, 고가, 저가, 종가, 거래량) 형식, 시각은 KST 09:00"""
     end = dt.datetime.now(KST)
@@ -1172,6 +1195,14 @@ def main():
         if ks:
             KW[t] = sorted(ks)
     NAV.update(load("naver_stock.json", {}) or {})
+    # 네이버 일일 수집에 아직 없는 종목(신규 상장): 통합 정보를 바로 받아 시가총액과 전일(기준가)을 채움 (DART 주식 총수가 아직 없는 종목의 주식 수 추정에 씀)
+    new_ = [listed[c]["stock"] for c in codes if listed[c]["stock"] not in NAV]
+    for st_ in new_[:60]:
+        j = naver_integ(st_)
+        if j:
+            NAV[st_] = j
+    if new_:
+        log(f"네이버 통합 정보 바로 받음 {len(new_[:60])}곳: {', '.join(new_[:10])}")
     ALLT.update(load("alltime.json", {}) or {})
     ten = load("theme_en.json", {}) or {}
     pub = {}
@@ -1354,6 +1385,9 @@ def main():
         row["athp"] = round((price / at["ath"] - 1) * 100, 2) if price and at.get("ath") else None
         row["atlp"] = round((price / at["atl"] - 1) * 100, 2) if price and at.get("atl") else None
         row["ipo"] = at.get("first")
+        # 월봉 전체 기간 자료가 아직 없는 신규 상장: 일봉 첫 거래일 (1년 일봉 범위 안에서 시작한 경우만 상장일로 봄)
+        if not row["ipo"] and tc.get("first") and tc["first"] > (TODAY - dt.timedelta(days=330)).isoformat():
+            row["ipo"] = tc["first"]
         row["kw"] = KW.get(v["stock"])
         row["th"] = THEMES.get(v["stock"])
         # 전체 재무제표(DART)로 계산하는 지표: P/C, P/FCF, EV/EBITDA, EV/Sales, ROIC, 매출총이익률, 차입금/자본, 성장률
