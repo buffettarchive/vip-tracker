@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1440" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<meta name="theme-color" content="#353945" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="koreanstocks" />
+<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){ try { var m = location.search.match(/[?&]internal=([01])/); if (m) localStorage.setItem("ks_internal", m[1]); window.KS_INTERNAL = localStorage.getItem("ks_internal") === "1"; } catch(e){} })();
+  gtag('js', new Date());
+  gtag('config', 'G-6B17RZ2E78', window.KS_INTERNAL ? { traffic_type: 'internal' } : (navigator.webdriver || /HeadlessChrome|PhantomJS|Puppeteer|bot|crawl|spider|slurp|Lighthouse/i.test(navigator.userAgent) ? { traffic_type: 'bot' } : {}));
+</script>
+<base href="/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="fv.css?v=2" />
+<title>Korean Stock Lists by Industry and Theme | koreanstocks</title>
+<meta name="description" content="Lists of Korean stocks on KOSPI and KOSDAQ by industry and theme: semiconductors, batteries, defense, shipbuilding, biotech, beauty, K-pop and more." />
+<link rel="canonical" href="https://koreanstocks.net/list/" />
+<meta property="og:title" content="Korean Stock Lists by Industry and Theme" />
+<meta property="og:description" content="Lists of Korean stocks on KOSPI and KOSDAQ by industry and theme: semiconductors, batteries, defense, shipbuilding, biotech, beauty, K-pop and more." />
+<meta property="og:url" content="https://koreanstocks.net/list/" />
+<style>
+.lw{width:95%;max-width:1200px;margin:0 auto;padding:16px 0 24px}
+.lw h1{font-size:24px;line-height:32px;font-weight:600;margin:4px 0 6px;color:var(--tx)}
+.lw .lead{font-size:14px;line-height:22px;color:var(--tx2);margin:0 0 14px}
+.lw table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.lw th{padding:4px 6px;color:#c3c6d0;font-weight:500;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.lw td{padding:5px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid #2c303b}
+.lw th:nth-child(-n+3),.lw td:nth-child(-n+3){text-align:left}
+.lw tbody tr:hover td{background:#2c303b}
+.lw .rel{margin:18px 0 0;font-size:13px;line-height:22px;color:var(--mut)}
+.lw .rel a{margin-right:14px}
+.lw .up{color:var(--up)}.lw .dn{color:var(--dn)}
+.lw ul.li{columns:3;font-size:14px;line-height:26px;padding-left:18px}
+</style>
+</head>
+<body>
+<!--fv:top-->
+<script src="/ks-config.js?v=3"></script>
+<script src="/auth.js?v=2" defer></script>
+<script src="/ads.js?v=2"></script>
+<div class="ad adtop" data-ad="leader" hidden></div>
+<header class="fv-header">
+  <div class="fv-hc">
+    <a class="fv-logo" href="./" aria-label="koreanstocks home"><b>koreanstocks</b><i>Korean Stock<br>Visualizations</i></a>
+    <div class="fv-search">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1a5.5 5.5 0 0 1 4.38 8.83l3.65 3.64-1.06 1.06-3.64-3.65A5.5 5.5 0 1 1 6.5 1zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+      <input type="text" placeholder="Search ticker, company or Korean name" aria-label="Search" autocomplete="off" spellcheck="false" maxlength="100" />
+      <div class="fv-sr" role="listbox"></div>
+    </div>
+    <div class="fv-flex"></div>
+    <div class="fv-lang"><a class="on" href="/list/" data-lang="en">English</a><a href="/ko/" data-lang="ko">한국어</a></div>
+  </div>
+</header>
+<nav class="fv-nav" aria-label="Main">
+  <div class="fv-nc">
+    <a class="nl" href="./">Home</a>
+    <a class="nl" href="screener.html">Stock Screener</a>
+    <a class="nl" href="etf.html">ETF Screener</a>
+    <a class="nl" href="map.html">Maps</a>
+    <a class="nl" href="charts.html">Charts</a>
+    <a class="nl" href="news.html">News</a>
+    <a class="nl" href="groups.html">Groups</a>
+    <a class="nl" href="exports.html">Exports</a>
+    <a class="nl" href="insider.html">Insider</a>
+    <a class="nl" href="watchlist.html">Watchlist</a>
+    <a class="nl" href="portfolio.html">Portfolio</a>
+    <a class="nl" href="calendar.html">Calendar</a>
+    <div class="fv-flex"></div>
+    <div class="fv-status" id="fv-status"></div>
+    <a class="nl" href="pricing.html">Pricing</a>
+    <a class="nl" href="contact.html">Contact</a>
+  </div>
+</nav>
+<!--/fv:top-->
+<main class="lw"><h1>Korean Stock Lists</h1><p class="lead">Lists of Korean stocks by industry and theme, ranked by market cap.</p><ul class="li"><li><a href="list/semiconductor-stocks/">Korean Semiconductor Stocks</a> (176)</li><li><a href="list/battery-stocks/">Korean Battery Stocks</a> (56)</li><li><a href="list/defense-stocks/">Korean Defense and Aerospace Stocks</a> (36)</li><li><a href="list/shipbuilding-stocks/">Korean Shipbuilding Stocks</a> (31)</li><li><a href="list/biotech-stocks/">Korean Biotech Stocks</a> (92)</li><li><a href="list/pharmaceutical-stocks/">Korean Pharmaceutical Stocks</a> (151)</li><li><a href="list/medical-device-stocks/">Korean Medical Device Stocks</a> (83)</li><li><a href="list/beauty-cosmetics-stocks/">Korean Beauty and Cosmetics Stocks</a> (56)</li><li><a href="list/entertainment-kpop-stocks/">Korean Entertainment and K-Pop Stocks</a> (50)</li><li><a href="list/game-stocks/">Korean Game Stocks</a> (31)</li><li><a href="list/auto-stocks/">Korean Auto and Auto Parts Stocks</a> (145)</li><li><a href="list/steel-stocks/">Korean Steel Stocks</a> (55)</li><li><a href="list/chemical-stocks/">Korean Chemical Stocks</a> (112)</li><li><a href="list/display-stocks/">Korean Display Stocks</a> (69)</li><li><a href="list/bank-stocks/">Korean Bank Stocks</a> (11)</li><li><a href="list/export-stocks/">Korean Export Stocks</a> (100)</li></ul></main>
+<!--fv:foot-->
+<footer class="fv-foot">
+  <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="exports.html">Exports</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="list/">Stock Lists</a><span></span><a href="contact.html">Contact</a><span></span><a href="privacy.html">Privacy</a></div>
+  <p>Korea Exchange prices are delayed. Filings from DART, the Financial Supervisory Service disclosure system.</p>
+  <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
+</footer>
+<!--/fv:foot-->
+<script src="fv.js?v=2"></script>
+</body>
+</html>

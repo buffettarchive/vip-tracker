@@ -1408,7 +1408,8 @@ def main():
     # 사이트맵을 페이지, 종목, ETF 세 파일로 나누고 sitemap.xml은 색인(index) 파일. ETF는 순자산 큰 순서, 상위 200개만 우선순위를 높임
     def url(loc, lm=None, f="daily", pr="0.7"):
         return f"  <url>\n    <loc>{SITE}{loc.replace('&', '&amp;')}</loc>" + (f"\n    <lastmod>{lm}</lastmod>" if lm else "") + f"\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>"
-    pages = [url(p, None, f, pr) for p, f, pr in base]
+    lists = load("docs/list/lists.json", []) or []
+    pages = [url(p, None, f, pr) for p, f, pr in base] + [url("/list/", None, "daily", "0.7")] + [url(f"/list/{x}/", None, "daily", "0.8") for x in lists]
     stocks = [url(f"/stock/{r['t']}/", LASTMOD.get(r["t"])) for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)) if by_t.get(r["t"])]
     etfs = [url(f"/stock/{e['t']}/", LASTMOD.get(e["t"]), "daily", "0.6" if i < 200 else "0.3")
             for i, e in enumerate(sorted(erows, key=lambda e: -(e.get("aum") or 0)))]

@@ -1,0 +1,161 @@
+"""build_lists.py - 영문 종목 목록 페이지 /list/<주제>/ (stockanalysis.com/list/ 같은 정적 목록)
+
+해외 검색어(Korean semiconductor stocks, Korea defense stocks 등)에 맞춘 업종, 주제별 목록. 스크리너 분류(docs/screener.json)와
+기업별 수출 추정(docs/exports_company.json)으로 만든다. 값은 전일 종가 기준이라 하루 한 번만 바뀐다.
+출력: docs/list/index.html, docs/list/<slug>/index.html
+"""
+import html
+import json
+import os
+
+from build_stocks import shell, write_if_changed, SITE, esc
+
+LISTS = [
+    # slug, 제목, 설명 한 줄의 명사구, 조건
+    ("semiconductor-stocks", "Korean Semiconductor Stocks", "semiconductor and chip equipment companies", lambda r: r["ind"] == "Semiconductors & Equipment"),
+    ("battery-stocks", "Korean Battery Stocks", "battery, battery materials and electrical products companies", lambda r: r["ind"] == "Electrical Products & Batteries"),
+    ("defense-stocks", "Korean Defense and Aerospace Stocks", "aerospace and defense companies", lambda r: r["ind"] == "Aerospace & Defense"),
+    ("shipbuilding-stocks", "Korean Shipbuilding Stocks", "shipbuilders and ship equipment makers", lambda r: r["ind"] == "Shipbuilding"),
+    ("biotech-stocks", "Korean Biotech Stocks", "biotechnology and life sciences companies", lambda r: r["ind"] in ("Biotechnology", "Life Sciences Tools & Services")),
+    ("pharmaceutical-stocks", "Korean Pharmaceutical Stocks", "drug makers", lambda r: r["ind"] == "Pharmaceuticals"),
+    ("medical-device-stocks", "Korean Medical Device Stocks", "medical equipment and supplies companies", lambda r: r["ind"] == "Medical Equipment & Supplies"),
+    ("beauty-cosmetics-stocks", "Korean Beauty and Cosmetics Stocks", "cosmetics and personal care companies", lambda r: r["ind"] == "Personal Products"),
+    ("entertainment-kpop-stocks", "Korean Entertainment and K-Pop Stocks", "entertainment, music and broadcasting companies", lambda r: r["ind"] == "Broadcasting & Entertainment"),
+    ("game-stocks", "Korean Game Stocks", "video game publishers and developers", lambda r: r["ind"] == "Games"),
+    ("auto-stocks", "Korean Auto and Auto Parts Stocks", "carmakers and auto parts suppliers", lambda r: r["ind"] in ("Auto Manufacturers", "Auto Parts")),
+    ("steel-stocks", "Korean Steel Stocks", "steelmakers and steel product companies", lambda r: r["ind"] == "Steel"),
+    ("chemical-stocks", "Korean Chemical Stocks", "chemical companies", lambda r: r["ind"] == "Chemicals"),
+    ("display-stocks", "Korean Display Stocks", "display panel, equipment and component companies", lambda r: r["ind"] in ("Display Equipment & Components", "Display Panels")),
+    ("bank-stocks", "Korean Bank Stocks", "banks and bank holding companies", lambda r: r["ind"] == "Banks"),
+]
+CSS = """<style>
+.lw{width:95%;max-width:1200px;margin:0 auto;padding:16px 0 24px}
+.lw h1{font-size:24px;line-height:32px;font-weight:600;margin:4px 0 6px;color:var(--tx)}
+.lw .lead{font-size:14px;line-height:22px;color:var(--tx2);margin:0 0 14px}
+.lw table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.lw th{padding:4px 6px;color:#c3c6d0;font-weight:500;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.lw td{padding:5px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid #2c303b}
+.lw th:nth-child(-n+3),.lw td:nth-child(-n+3){text-align:left}
+.lw tbody tr:hover td{background:#2c303b}
+.lw .rel{margin:18px 0 0;font-size:13px;line-height:22px;color:var(--mut)}
+.lw .rel a{margin-right:14px}
+.lw .up{color:var(--up)}.lw .dn{color:var(--dn)}
+.lw ul.li{columns:3;font-size:14px;line-height:26px;padding-left:18px}
+</style>
+"""
+
+
+def won(v):
+    a = abs(v)
+    return "\u20a9" + (f"{v / 1e12:,.2f}T" if a >= 1e12 else f"{v / 1e9:,.1f}B" if a >= 1e9 else f"{v / 1e6:,.0f}M")
+
+
+def usd(v):
+    a = abs(v)
+    return "$" + (f"{v / 1e9:,.2f}B" if a >= 1e9 else f"{v / 1e6:,.0f}M")
+
+
+def page(slug, title, desc, body, canon):
+    head, header, foot = shell()
+    h = head + f"""<title>{esc(title)} | koreanstocks</title>
+<meta name="description" content="{esc(desc)}" />
+<link rel="canonical" href="{canon}" />
+<meta property="og:title" content="{esc(title)}" />
+<meta property="og:description" content="{esc(desc)}" />
+<meta property="og:url" content="{canon}" />
+{CSS}</head>
+<body>
+<!--fv:top-->
+{header.replace("__SELF__", canon.replace(SITE, ""))}
+<!--/fv:top-->
+<main class="lw">{body}</main>
+<!--fv:foot-->
+{foot}
+<!--/fv:foot-->
+<script src="fv.js?v=2"></script>
+</body>
+</html>
+"""
+    return h
+
+
+def main():
+    sc = json.load(open("docs/screener.json", encoding="utf-8"))
+    F = sc["meta"]["fields"]
+    rows = [dict(zip(F, x)) for x in sc["rows"]]
+    asof = sc["meta"].get("asof") or ""
+    ex = {}
+    try:
+        e = json.load(open("docs/exports_company.json", encoding="utf-8"))
+        ex = {c["code"]: c for c in e["companies"]}
+        ex_asof = e["meta"]["asof"]
+    except Exception:
+        ex_asof = None
+    made = []
+
+    def prev_vals(r):
+        """전일 종가 기준 시가총액(원, 달러)과 P/E"""
+        if not (r.get("prev") and r.get("price") and r.get("mcap")):
+            return None, None, None
+        k = r["prev"] / r["price"]
+        pe = r["prev"] / r["eps"] if (r.get("pe") and r.get("eps") and r["eps"] > 0) else None
+        return r["mcap"] * k, (r.get("mcap_usd") or 0) * k or None, pe
+
+    def table(items, extra=None):
+        th = "<tr><th>No.</th><th>Symbol</th><th>Company Name</th><th>Market Cap</th><th>Market Cap ($)</th><th>Price (\u20a9)</th><th>P/E</th><th>Revenue</th><th>1Y</th>" + (extra[0] if extra else "") + "</tr>"
+        tr = []
+        for i, r in enumerate(items, 1):
+            mc, mu, pe = prev_vals(r)
+            py = r.get("py")
+            tr.append(f'<tr><td>{i}</td><td><a href="stock/{r["t"]}/">{r["t"]}</a></td><td><a href="stock/{r["t"]}/">{esc(r["name"])}</a></td>'
+                      f'<td>{won(mc) if mc else "-"}</td><td>{usd(mu) if mu else "-"}</td><td>{r["prev"]:,.0f}</td><td>{f"{pe:,.2f}" if pe else "-"}</td>'
+                      f'<td>{won(r["sales"]) if r.get("sales") else "-"}</td><td class="{"up" if py and py > 0 else "dn" if py and py < 0 else ""}">{f"{py:,.2f}%" if py is not None else "-"}</td>'
+                      + (extra[1](r) if extra else "") + "</tr>")
+        return f"<table><thead>{th}</thead><tbody>{''.join(tr)}</tbody></table>"
+
+    all_lists = [(s, t) for s, t, _, _ in LISTS] + [("export-stocks", "Korean Export Stocks")]
+    rel = lambda me: '<p class="rel">More lists: ' + "".join(f'<a href="list/{s}/">{esc(t)}</a>' for s, t in all_lists if s != me) + '<a href="list/">All lists</a></p>'
+    for slug, title, noun, cond in LISTS:
+        items = sorted([r for r in rows if r.get("ind") and r.get("prev") and cond(r)], key=lambda r: -(r.get("mcap") or 0))
+        if len(items) < 5:
+            continue
+        tot = sum((prev_vals(r)[0] or 0) for r in items)
+        n3 = [r["name"] for r in items[:3]]
+        top3 = ", ".join(n3[:-1]) + " and " + n3[-1]
+        lead = (f"{len(items)} {noun} listed on KOSPI and KOSDAQ, ranked by market cap. The largest are {esc(top3)}. "
+                f"Combined market cap {won(tot)}. Prices as of the {asof} close.")
+        body = f"<h1>{esc(title)}</h1><p class=\"lead\">{lead}</p>" + table(items) + rel(slug)
+        canon = f"{SITE}/list/{slug}/"
+        desc = f"{title} on KOSPI and KOSDAQ: {len(items)} companies by market cap, including {top3}. Price, P/E, revenue and 1-year return."
+        os.makedirs(f"docs/list/{slug}", exist_ok=True)
+        write_if_changed(f"docs/list/{slug}/index.html", page(slug, f"{title}: Full List by Market Cap", desc, body, canon))
+        made.append((slug, title, len(items)))
+    # 수출 상위 종목: 기업별 수출 추정 A, B 등급, 최근 12개월 추정 수출액 순
+    if ex:
+        items = [r for r in rows if r["t"] in ex and ex[r["t"]]["grade"] in ("A", "B") and r.get("prev")]
+        items.sort(key=lambda r: -ex[r["t"]]["ttm_usd"])
+        items = items[:100]
+        def ex_cells(r):
+            c = ex[r["t"]]
+            y = f'{c["yoy_pct"]:,.2f}%' if c["yoy_pct"] is not None else "-"
+            return f'<td>{usd(c["ttm_usd"])}</td><td>{y}</td><td>{esc(c["hs6"][0]["item_en"])}</td>'
+        extra = ("<th>Exports, 12M ($)</th><th>Exports YoY</th><th>Main Export</th>", ex_cells)
+        ym = f"{ex_asof // 100}-{ex_asof % 100:02d}"
+        lead = (f"The {len(items)} Korean listed companies with the largest estimated exports over the last 12 months, through {ym}. "
+                "Estimates match Korea Customs Service exports by district and HS code to each company's plant locations and products in DART filings. "
+                "Only companies with an A or B confidence grade are listed.")
+        body = f"<h1>Korean Export Stocks</h1><p class=\"lead\">{lead}</p>" + table(items, extra) + f'<p class="rel"><a href="exports.html?v=firm">All company export estimates</a></p>' + rel("export-stocks")
+        os.makedirs("docs/list/export-stocks", exist_ok=True)
+        write_if_changed("docs/list/export-stocks/index.html", page("export-stocks", "Korean Export Stocks: Largest Exporters by Estimated Exports",
+                         f"Korean listed companies ranked by estimated monthly exports from customs data, including {', '.join(r['name'] for r in items[:3])}.", body, f"{SITE}/list/export-stocks/"))
+        made.append(("export-stocks", "Korean Export Stocks", len(items)))
+    idx = "<h1>Korean Stock Lists</h1><p class=\"lead\">Lists of Korean stocks by industry and theme, ranked by market cap.</p><ul class=\"li\">" + \
+          "".join(f'<li><a href="list/{s}/">{esc(t)}</a> ({n})</li>' for s, t, n in made) + "</ul>"
+    os.makedirs("docs/list", exist_ok=True)
+    write_if_changed("docs/list/index.html", page("", "Korean Stock Lists by Industry and Theme", "Lists of Korean stocks on KOSPI and KOSDAQ by industry and theme: semiconductors, batteries, defense, shipbuilding, biotech, beauty, K-pop and more.", idx, f"{SITE}/list/"))
+    json.dump([s for s, _, _ in made], open("docs/list/lists.json", "w"))
+    print(f"[build_lists] 목록 {len(made)}개")
+
+
+if __name__ == "__main__":
+    main()
