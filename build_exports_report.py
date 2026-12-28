@@ -1,0 +1,107 @@
+"""build_exports_report.py - 관세청 10일 단위 수출 발표 직후 영문 요약 페이지
+
+/exports-report/ (최신)와 /exports-report/<YYYY-MM-span>/ (보관). 품목별 전년 대비와, 품목마다 기업별 수출 추정이 큰 상장사.
+공유용 한 줄 요약과 주소는 docs/exports-report/latest.txt (외부 게시는 하지 않음, 원문 주소와 초안만).
+값은 docs/exports_prov.json, docs/exports_company.json, exports_taxonomy.json에서만.
+"""
+import json
+import os
+
+from build_stocks import shell, write_if_changed, SITE, esc
+
+MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+CSS = """<style>
+.rw{width:95%;max-width:1000px;margin:0 auto;padding:16px 0 24px;font-size:14px;line-height:22px}
+.rw h1{font-size:24px;line-height:32px;font-weight:600;margin:4px 0 6px}
+.rw h2{font-size:16px;font-weight:600;margin:22px 0 6px}
+.rw table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.rw th{padding:4px 6px;color:#c3c6d0;font-weight:500;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.rw td{padding:5px 6px;text-align:right;border-bottom:1px solid #2c303b;white-space:nowrap}
+.rw th:first-child,.rw td:first-child{text-align:left}
+.rw .up{color:var(--up)}.rw .dn{color:var(--dn)}
+.rw .sm{color:var(--mut);font-size:12px}
+</style>
+"""
+
+
+def pct(v):
+    return "-" if v is None else f'<span class="{"up" if v > 0 else "dn" if v < 0 else ""}">{v:+.1f}%</span>'
+
+
+def main():
+    P = json.load(open("docs/exports_prov.json", encoding="utf-8"))
+    A = {(r[0], r[1], r[2]): r[3] for r in P["rows"]}
+    lt = P["meta"]["latest"]
+    ym, sp = lt["ym"], lt["span"]
+    py = ym - 100
+    items = P["meta"]["items"]
+    tax = json.load(open("exports_taxonomy.json", encoding="utf-8"))
+    nat = {d["id"]: set(d["codes"]) for d in tax["industries"]}
+    try:
+        E = json.load(open("docs/exports_company.json", encoding="utf-8"))
+        cos = [c for c in E["companies"] if c["grade"] in ("A", "B")]
+    except Exception:
+        cos = []
+    y, m = divmod(ym, 100)
+    span_txt = {"10": f"{MON[m - 1]} 1 to 10, {y}", "20": f"{MON[m - 1]} 1 to 20, {y}", "full": f"{MON[m - 1]} {y}"}[sp]
+    rows = []
+    for it in items:
+        v, p = A.get((ym, sp, it["id"])), A.get((py, sp, it["id"]))
+        rows.append((it, v, p, (v / p - 1) * 100 if (v and p) else None))
+    tot = rows[0]
+    movers = sorted([r for r in rows[1:] if r[3] is not None and r[1] >= 300000], key=lambda r: -r[3])
+    lead_item = movers[0] if movers else None
+    title = f"Korea Exports {span_txt}: {tot[3]:+.1f}% Year on Year" if tot[3] is not None else f"Korea Exports {span_txt}"
+    one = (f"Korea exports {span_txt}: ${tot[1] / 1e6:,.1f}B, {tot[3]:+.1f}% y/y. "
+           + (f"{lead_item[0]['en']} {lead_item[3]:+.1f}%. " if lead_item else "")
+           + "Customs data and the KRX stocks most exposed:")
+    t = "<tr><th>Item</th><th>Exports ($M)</th><th>Year Ago ($M)</th><th>YoY</th><th>Share</th></tr>" + "".join(
+        f'<tr><td>{esc(it["en"])}</td><td>{v / 1e3:,.1f}</td><td>{p / 1e3:,.1f}</td><td>{pct(c)}</td><td>{"" if it["id"] == "total" else f"{v / tot[1] * 100:.1f}%"}</td></tr>'
+        for it, v, p, c in rows if v and p)
+    sec = []
+    for it, v, p, c in sorted(rows[1:], key=lambda r: -(r[1] or 0)):
+        codes = nat.get(it["id"], set())
+        # 품목에 속한 HS6가 회사 매핑의 절반 이상이고 첫 HS6(주력)가 그 품목일 때만 (곁가지 HS로 엉뚱한 품목에 끼지 않게)
+        lst = sorted([x for x in cos if x["hs6"] and x["hs6"][0]["nature"] in codes
+                      and sum(h["nature"] in codes for h in x["hs6"]) * 2 >= len(x["hs6"]) and x["ttm_usd"]], key=lambda x: -x["ttm_usd"])[:5]
+        if not lst:
+            continue
+        sec.append(f"<h2>{esc(it['en'])} {pct(c)}</h2><table><tr><th>Company</th><th>Ticker</th><th>Grade</th><th>Est. Exports, 12M ($M)</th><th>Est. YoY, Latest Month</th></tr>" + "".join(
+            f'<tr><td><a href="stock/{x["code"]}/">{esc(x["name_en"])}</a></td><td>{x["code"]}</td><td>{x["grade"]}</td><td>{x["ttm_usd"] / 1e6:,.1f}</td><td>{pct(x["yoy_pct"])}</td></tr>' for x in lst) + "</table>")
+    body = (f"<h1>{esc(title)}</h1><p>Exports for {span_txt} were ${tot[1] / 1e6:,.1f}B against ${tot[2] / 1e6:,.1f}B a year earlier. "
+            f"Cumulative from the first day of the month, provisional, Korea Customs Service. Working day differences are not adjusted.</p>"
+            f"<table>{t}</table>" + "".join(sec) +
+            '<p class="sm">Company figures are estimates from customs exports by district and HS code matched to plant locations in DART filings (grade A and B only). '
+            '<a href="exports.html">All export data</a></p>')
+    head, header, foot = shell()
+    key = f"{ym // 100}-{ym % 100:02d}-{sp}"
+
+    def html(canon):
+        return head + f"""<title>{esc(title)} | koreanstocks</title>
+<meta name="description" content="{esc(one.replace(' and the KRX stocks most exposed:', '. Top KRX stocks by estimated exports.'))}" />
+<link rel="canonical" href="{canon}" />
+<meta property="og:title" content="{esc(title)}" />
+<meta property="og:url" content="{canon}" />
+{CSS}</head>
+<body>
+<!--fv:top-->
+{header.replace("__SELF__", canon.replace(SITE, ""))}
+<!--/fv:top-->
+<main class="rw">{body}</main>
+<!--fv:foot-->
+{foot}
+<!--/fv:foot-->
+<script src="fv.js?v=2"></script>
+</body>
+</html>
+"""
+    canon = f"{SITE}/exports-report/{key}/"
+    os.makedirs(f"docs/exports-report/{key}", exist_ok=True)
+    write_if_changed(f"docs/exports-report/{key}/index.html", html(canon))
+    write_if_changed("docs/exports-report/index.html", html(canon))         # 최신 = 보관 주소를 표준으로
+    write_if_changed("docs/exports-report/latest.txt", f"{one} {canon}\n")
+    print(f"[exports_report] {key}: {one} {canon}")
+
+
+if __name__ == "__main__":
+    main()

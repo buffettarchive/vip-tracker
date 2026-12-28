@@ -11,6 +11,7 @@ build_stocks.py - 종목별 페이지 (docs/stock/<종목코드>/index.html) 와
 입력: docs/screener.json, screener_cache/*, docs/insider.json, docs/data.json, docs/archive.json, docs/buyback.json, docs/i18n_en.json
 """
 import os, re, json, html, datetime as dt
+import glob
 from build_i18n import roman_person, roman_entity
 import stmtlib
 from urllib.parse import quote
@@ -1409,7 +1410,7 @@ def main():
     def url(loc, lm=None, f="daily", pr="0.7"):
         return f"  <url>\n    <loc>{SITE}{loc.replace('&', '&amp;')}</loc>" + (f"\n    <lastmod>{lm}</lastmod>" if lm else "") + f"\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>"
     lists = load("docs/list/lists.json", []) or []
-    pages = [url(p, None, f, pr) for p, f, pr in base] + [url("/list/", None, "daily", "0.7")] + [url(f"/list/{x}/", None, "daily", "0.8") for x in lists]
+    pages = [url(p, None, f, pr) for p, f, pr in base] + [url("/list/", None, "daily", "0.7")] + [url(f"/list/{x}/", None, "daily", "0.8") for x in lists] + [url("/exports-report/", None, "daily", "0.7")] + [url(f"/exports-report/{os.path.basename(os.path.dirname(d))}/", None, "monthly", "0.5") for d in sorted(glob.glob("docs/exports-report/*/index.html"))]
     stocks = [url(f"/stock/{r['t']}/", LASTMOD.get(r["t"])) for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)) if by_t.get(r["t"])]
     etfs = [url(f"/stock/{e['t']}/", LASTMOD.get(e["t"]), "daily", "0.6" if i < 200 else "0.3")
             for i, e in enumerate(sorted(erows, key=lambda e: -(e.get("aum") or 0)))]

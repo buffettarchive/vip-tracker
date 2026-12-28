@@ -151,8 +151,13 @@ RX = [(rid, re.compile(bounded(rx), re.I), hs, ko, en) for rid, rx, hs, ko, en i
 
 def hs_candidates(prod, text):
     score = []
+    # 제품 표(prod)에 한 번은 나오거나, 사업 개요 본문에 두 번 이상 나와야 함.
+    # 본문에 한 번 스친 말은 고객사나 용도(자동차, 선박, 제동 등)인 경우가 많아 제외.
     for rid, rx, hs, ko, en in RX:
-        n = 2 * len(rx.findall(prod or "")) + len(rx.findall((text or "")[:1500]))
+        np_, nt = len(rx.findall(prod or "")), len(rx.findall((text or "")[:1500]))
+        if not np_ and nt < 2:
+            continue
+        n = 2 * np_ + nt
         if n:
             score.append((n, rid, hs, ko, en))
     score.sort(key=lambda x: -x[0])

@@ -49,13 +49,13 @@ jobs:
       - name: 머리말, 꼬리말 채우기와 한국어판 생성 (docs/ko)
         run: python build_shell.py
       - name: 종목 페이지 갱신 (새 공시가 들어온 종목만 바뀜)
-        run: python build_stocks.py && python build_lists.py
+        run: python build_stocks.py && python build_lists.py && python build_exports_report.py
       - name: 커밋 & 푸시
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # build_stocks.py가 바뀐 페이지의 날짜를 적는 추적 파일도 함께 커밋 (빠지면 unstaged로 남아 git pull --rebase가 거부함)
-          git add docs/i18n_en.json docs/ko docs/stock docs/list docs/sitemap*.xml screener_cache/page_lastmod.json
+          git add docs/i18n_en.json docs/ko docs/stock docs/list docs/exports-report docs/sitemap*.xml screener_cache/page_lastmod.json
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

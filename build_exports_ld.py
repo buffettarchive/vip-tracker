@@ -50,7 +50,7 @@ def main():
     }
     block = '<script type="application/ld+json" id="ld-dataset">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
     summary = (f"<p>Data through {ym(lt['ym'])} {span} for 10-day exports (thousand US dollars) and {ym(mon['asof'])} for monthly exports by industry "
-               f"(final through {ym(mon['final_through'])}, US dollars). Industries: {html.escape(', '.join(inds))}. Data: Korea Customs Service.</p>")
+               f"(final through {ym(mon['final_through'])}, US dollars). Industries: {html.escape(', '.join(inds))}. Data: Korea Customs Service. <a href=\"exports-report/\">Latest release summary</a></p>")
     span_ko = {"10": "1~10일", "20": "1~20일", "full": "월간"}[lt["span"]]
     inds_ko = [x["ko"] for x in mon["industries"]]
     summary_ko = (f"<p>자료 기준: 10일 단위 수출 {ym(lt['ym'])} {span_ko} (천 달러), 업종별 월간 수출 {ym(mon['asof'])} ({ym(mon['final_through'])}까지 확정, 달러). "
