@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T12:34:40Z",
+  "updated_at": "2026-12-28T13:34:56Z",
   "quotes": {
     "KOSPI": {
       "price": 5139.09,
@@ -20,10 +20,10 @@
       "change_pct": 0.71
     },
     "USD/KRW": {
-      "price": 1339.95,
+      "price": 1339.49,
       "prev_close": 1336.25,
-      "change": 3.7,
-      "change_pct": 0.28
+      "change": 3.24,
+      "change_pct": 0.24
     },
     "KOSPI 200": {
       "price": 784.95,
@@ -62,40 +62,40 @@
       "change_pct": -0.11
     },
     "Crude Oil": {
-      "price": 81.07,
+      "price": 80.96,
       "prev_close": 80.93,
-      "change": 0.14,
-      "change_pct": 0.17
+      "change": 0.03,
+      "change_pct": 0.04
     },
     "Gold": {
-      "price": 3609.2,
+      "price": 3601.5,
       "prev_close": 3646.7,
-      "change": -37.5,
-      "change_pct": -1.03
+      "change": -45.2,
+      "change_pct": -1.24
     },
     "JPY/KRW": {
       "price": 8.21,
       "prev_close": 8.26,
-      "change": -0.04,
-      "change_pct": -0.53
+      "change": -0.05,
+      "change_pct": -0.56
     },
     "EUR/KRW": {
-      "price": 1430.1,
+      "price": 1428.9,
       "prev_close": 1426.51,
-      "change": 3.59,
-      "change_pct": 0.25
+      "change": 2.39,
+      "change_pct": 0.17
     },
     "CNY/KRW": {
-      "price": 200.56,
+      "price": 200.39,
       "prev_close": 199.43,
-      "change": 1.13,
-      "change_pct": 0.57
+      "change": 0.96,
+      "change_pct": 0.48
     },
     "USD/JPY": {
-      "price": 162.74,
+      "price": 162.66,
       "prev_close": 161.81,
-      "change": 0.93,
-      "change_pct": 0.57
+      "change": 0.85,
+      "change_pct": 0.53
     },
     "10-Year Treasury": {
       "price": 5.03,
@@ -1598,7 +1598,7 @@
         1797897600,
         1797984000,
         1798070400,
-        1798461271
+        1798464889
       ],
       "o": [
         1531.58,
@@ -2106,7 +2106,7 @@
         1331.51,
         1336.33,
         1336.25,
-        1339.95
+        1339.49
       ],
       "src": "Yahoo Finance"
     },
@@ -3266,7 +3266,7 @@
         1797897600,
         1797984000,
         1798070400,
-        1798461271
+        1798464889
       ],
       "c": [
         1472.8,
@@ -3783,7 +3783,7 @@
         1331.51,
         1336.33,
         1336.25,
-        1339.95
+        1339.49
       ],
       "src": "Yahoo Finance"
     }
