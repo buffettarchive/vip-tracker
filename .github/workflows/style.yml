@@ -1,0 +1,42 @@
+name: 영문 프로필 문체 정리
+
+# 출처를 가리키는 문장(the source says 등)을 미국 금융 사이트 문체로 다시 씀. 새 프로필이 생기면 손으로 실행
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: '이번 실행에서 고칠 최대 문장 수'
+        type: string
+        default: '40000'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: style
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: timeout 110m python fix_profile_style.py || echo "중단, 받은 만큼 저장"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STYLE_MAX: ${{ inputs.max }}
+          PYTHONUNBUFFERED: '1'
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -e screener_cache/profile_style.json ] && git add screener_cache/profile_style.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "style: profile sentences without source references"
+            for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 9; done
+          fi

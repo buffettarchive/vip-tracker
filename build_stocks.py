@@ -737,6 +737,22 @@ def tidy_en(txt, typ):
     return " ".join(out)
 
 
+STYLE = {}
+_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
+
+
+def restyle(t):
+    """출처를 가리키는 문장(the source says, according to the report 등)을 fix_profile_style.py가 고친 문장으로. 빈 문장은 뺌"""
+    if not t or not isinstance(t, str) or not STYLE:
+        return t
+    out = []
+    for sen in _SPLIT.split(t.strip()):
+        x = STYLE.get(sen, sen)
+        if x:
+            out.append(x)
+    return " ".join(out)
+
+
 def lead_name(p, name, ko):
     """프로필 첫 문장이 영문 회사명으로 시작하게 (검색어 cube entertainment stock 같은 영문 통칭이 첫 문장에 보이게).
     'The company ...'는 회사명으로, 한글 회사명으로 시작하면 영문명으로 바꾸고, 첫 문장에 영문명이 없으면 '회사명 (한글명)' 문장을 앞에 둠"""
@@ -760,11 +776,11 @@ def profile_html(t, name, ko, prof, notes, lang="en"):
     if not prof:
         return "".join(out)
     typ = (prof.get("source") or {}).get("type")
-    L = lambda o: ((tidy_en(o.get(lang), typ) if lang == "en" else o.get(lang)) if isinstance(o, dict) else None)
+    L = lambda o: ((restyle(tidy_en(o.get(lang), typ)) if lang == "en" else o.get(lang)) if isinstance(o, dict) else None)
     b = ['<div class="bp">']
     if L(prof.get("tagline")):
         b.append(f'<div class="tag">{esc(L(prof["tagline"]))}</div>')
-    ov = [x for x in ((tidy_en(x, typ) for x in (prof.get("overview") or {}).get(lang) or []) if lang == "en" else ((prof.get("overview") or {}).get(lang) or [])) if x]
+    ov = [x for x in ((restyle(tidy_en(x, typ)) for x in (prof.get("overview") or {}).get(lang) or []) if lang == "en" else ((prof.get("overview") or {}).get(lang) or [])) if x]
     if lang == "en" and ov:
         ov[0] = lead_name(ov[0], name, ko)
     b.append('<div class="cols"><div>')
@@ -782,7 +798,7 @@ def profile_html(t, name, ko, prof, notes, lang="en"):
         if L(prof.get(key)):
             b.append(f"<h3>{head}</h3><p>{esc(L(prof[key]))}</p>")
     if prof.get("points"):
-        b.append("<h3>What the Report Highlights</h3><ul>" + "".join(f"<li>{esc(L(x))}</li>" for x in prof["points"] if L(x)) + "</ul>")
+        b.append("<h3>Highlights</h3><ul>" + "".join(f"<li>{esc(L(x))}</li>" for x in prof["points"] if L(x)) + "</ul>")
     if prof.get("risks"):
         b.append("<h3>Risks</h3><ul>" + "".join(f"<li>{esc(L(x))}</li>" for x in prof["risks"] if L(x)) + "</ul>")
     if prof.get("milestones"):
@@ -1235,7 +1251,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
       <div class="seg" data-g="tf"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div>
       <button class="ex" type="button" id="csv"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.25 1h1.5v7.19l2.47-2.47 1.06 1.06L8 11.06 3.72 6.78l1.06-1.06 2.47 2.47zM2 13h12v1.5H2z"/></svg>Export</button></div></div>
     <div class="stw"><table class="stt" id="stt">{static_is(sd)}</table></div>
-    <div class="stf">values in Billions, KRW. Source: DART, {"consolidated" if (r.get("fs") == "CFS") else "separate"} statements</div>
+    <div class="stf">Values in KRW billions. {"Consolidated" if (r.get("fs") == "CFS") else "Separate"} financial statements.</div>
   </div>
   {exports_html(t)}
   {ins_html}
@@ -1301,6 +1317,7 @@ def main():
     HELDBY.update(load("docs/heldby.json", {}) or {})
     CONTRACTS.update(((load(f"{CACHE}/contracts.json", {}) or {}).get("by")) or {})
     EXPCO.update(c["t"] for c in (load("docs/exports_co.json", {}) or {}).get("cos", []))
+    STYLE.update(load(f"{CACHE}/profile_style.json", {}) or {})
     ef = load("docs/exports_company.json", {}) or {}
     for c in ef.get("companies", []):
         EXPFIRM[c["code"]] = (c, [r[2] for r in ef.get("rows", []) if r[0] == c["code"]], ef["meta"])
