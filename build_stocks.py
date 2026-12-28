@@ -561,7 +561,7 @@ def contracts_html(t):
             st = "Ended"
         else:
             st = "In force"
-        amt = krw_short(c.get("amt"))
+        amt = krw_short(c.get("amt")) if c.get("amt") is not None else (f'<span title="Amount withheld in the filing until {date_short(c["defer"])}">Undisclosed</span>' if c.get("defer") else "Undisclosed")
         if c.get("amt0") and c.get("amt") and abs(c["amt0"] - c["amt"]) > 1:
             amt = f'<span title="Initially {krw_short(c["amt0"])}, revised {date_short(c.get("upd") or "")}">{amt}*</span>'
         pct_s = "-" if c.get("pct") is None else format(c["pct"], ",.2f") + "%"

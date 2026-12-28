@@ -41,6 +41,7 @@ CALLS = [0]
 import threading
 LOCK = threading.Lock()
 LAST = [0.0]
+PARSER = 3          # 파서를 고치면 올림: 그보다 낮은 버전에서 실패한 공시를 다시 읽음
 GAP = float(os.environ.get("CONTRACT_GAP", "0.3"))
 T0 = time.time()
 MAX_MIN = float(os.environ.get("CONTRACT_MINUTES", "100"))
@@ -202,7 +203,8 @@ def parse(x, kind):
     for tb in re.findall(r"<TABLE.*?</TABLE>", x, flags=re.S | re.I):
         g = grid(tb)
         keys = "".join(tight("".join(r[:2])) for r in g if r)
-        if ("계약금액" in keys or "해지금액" in keys) and "정정항목" not in keys:
+        # 본문 표: 계약내역(또는 해지내역) 줄이 있고 정정사항 표가 아닌 것 (한 칸짜리 안내 문단 표는 제외)
+        if len(g) >= 5 and ("계약내역" in keys or "해지내역" in keys) and "정정항목" not in keys:
             body = g
             break
     if body is None:
@@ -273,7 +275,13 @@ def parse(x, kind):
         o["amt"] = o["amt_fixed"]
     o.pop("amt_fixed", None)
     if o.get("amt") is None:
-        return None
+        if not o.get("name"):
+            return None
+        o["undisclosed"] = 1       # 계약금액을 공시 유보 (유보기한까지 비공개)
+    if not o.get("rel"):
+        m = re.search(r"정정관련\s*공시서류\s*제출일.*?(\d{4}-\d{2}-\d{2})", re.sub(r"<[^>]+>", " ", x), flags=re.S)
+        if m:
+            o["rel"] = m.group(1)
     # 계약 상대 비공개(유보) 표시
     return o
 
@@ -318,7 +326,7 @@ def fetch_docs(lst):
     """본문: DART document.xml이 한 건에 수 초씩 걸려 WORKERS개씩 동시에 받음 (최신 공시부터)"""
     from concurrent.futures import ThreadPoolExecutor
     docs = load(f"{C}/contracts_docs.json", {})
-    for r in [r for r, v in docs.items() if v.get("fail") and not v.get("fail2")]:
+    for r in [r for r, v in docs.items() if v.get("fail") and v.get("fail2", 0) < PARSER]:
         del docs[r]          # 정정사항만 있는 기재정정을 새 파서로 한 번 더
     todo = sorted((r for r in lst["items"] if r not in docs), reverse=True)
     log(f"본문 미수집 {len(todo)}건")
@@ -335,7 +343,7 @@ def fetch_docs(lst):
             rec.update(p)
         else:
             rec["fail"] = 1
-            rec["fail2"] = 1
+            rec["fail2"] = PARSER
         return rno, rec
 
     n = bad = 0
