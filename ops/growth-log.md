@@ -197,3 +197,14 @@
 - 공급계약 데이터베이스(fetch_contracts.py, contracts.yml 매일): 단일판매ㆍ공급계약 체결, 해지 공시 2016년부터. 목록 22,000건(2021Q4 이후)까지, 본문은 최신부터 하루 3,500호출. 기재정정은 원 계약에 합쳐 최신 금액과 최초 금액, 해지는 원 계약에 표시. 종목 페이지 Contracts 표와 탭, 스크리너 Supply Contracts 90 Days 필터와 New Supply Contract 신호.
 - 나라장터(조달청) 낙찰, 계약 API는 우리 키로 403 코드 30(활용신청 필요, 사용자 작업).
 - 경쟁 서비스: 국내 유료 데이터 서비스의 공급계약 구조화 여부는 확인하지 못함.
+
+## 2026-12-28 일일 성장 업무
+- 해외 실제 이용자(GA4, 12/27 하루): 0명. 해외 활성 6명(미국 Glenview 3, Council Bluffs 2, New York 1) 모두 참여 세션 0, 참여 0초로 봇 판단. 전일(12/26) 0명(엄격 기준). 12/27 소스는 전부 direct(27세션), google/organic 0.
+- 28일(11/30~12/27): 전체 활성 215, 한국 60, 해외 활성 155 중 참여 세션 25(미국 98명 중 참여 8, 평균 2초).
+- 한국(12/27): 활성 12, 참여 세션 14, 평균 참여 2분 30초(Suwon 2명 9분 59초).
+- Search Console: 12/27(잠정) 클릭 0, 노출 14, 순위 33.0. 12/26 클릭 0, 노출 24, 순위 20.0. 12/18 이전도 하루 23 수준이라 12/19~12/23(666~1,010)은 일시 급증이었고 기준선으로 돌아온 모양. 28일 클릭 19, 노출 4.22천, 순위 11.6. 12/26~27 해외 노출 미국 20(순위 31.9).
+- 검색어: cube entertainment stock 46.0, aribio stock 51.0, sm entertainment stock 40.0, abl bio stock 58.0, lg chem stock 68.0, cj cheiljedang stock 51.0, stock ticker for samsung 1.0, samsung share price 2.0.
+- 색인: 생성 2.55천(+10), 미생성 1.28천(전 75). 대부분 발견됨-현재 색인 미생성 1,264. 12/24 이후 ETF 페이지 약 1,200개(/stock/<ETF코드>/)가 사이트맵에 추가된 영향으로 보임(사이트맵 /stock/ 3,763개).
+- 벤치마크: Finviz SPY(ETF) 종목 페이지. title SPY - SPDR S&P 500 ETF Trust Stock Price and Quote, canonical /stock?t=SPY, Peers 줄과 Held by 줄, 스냅숏(Category, Sponsor, Index, Expense, AUM, NAV/sh, Flows% 등), Top Holdings 표 각 종목명이 /stock?t=AAPL 내부 링크, 표 열은 Name, % Holdings, Sector. 우리 ETF 페이지는 Peers, Top 10 Holdings 내부 링크, Flows 모두 이미 있음.
+- 한 일: 영문 종목 페이지 뉴스 출처명 중 한글 그대로 표시되던 언론사 23곳을 영문명으로(fv.js ORG). 상위 39종목 표본 760건 중 148건(19%)이 한글 출처(더팩트 28, 디지털데일리 24, 한경비즈니스 14, 비즈워치 14 등). 시대신문, 여성신문은 공식 영문명을 확인하지 못해 그대로 둠.
+- 제안(미실행): 1) 엔터, 바이오 종목 영문 검색어(cube entertainment stock 46위, aribio stock 51위) 대응: 종목 페이지 title을 Finviz처럼 고정하되 h1 아래 Profile 첫 문장에 영문 통칭(Cube Entertainment, AriBio)을 확실히 노출 2) ETF 신규 페이지 1,200개 크롤링 우선순위: 사이트맵을 stock, etf로 나누고 lastmod 정확히, 상위 AUM ETF만 먼저 제출 3) stock ticker for samsung, samsung share price처럼 1~2위인데 클릭 0인 검색어: 홈과 005930 meta description에 티커와 현재가 문구.

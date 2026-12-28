@@ -90,7 +90,11 @@
     "뉴시스":"Newsis","한국경제TV":"Korea Economic TV","머니S":"Money S","비즈니스워치":"Business Watch","디지털타임스":"Digital Times","전자신문":"Electronic Times","매경이코노미":"Maekyung Economy",
     "조선일보":"Chosun Ilbo","중앙일보":"JoongAng Ilbo","동아일보":"Dong-A Ilbo","한겨레":"Hankyoreh","경향신문":"Kyunghyang Shinmun","이투데이":"Etoday","데일리안":"Dailian","블로터":"Bloter",
     "더벨":"The Bell","아이뉴스24":"iNews24","지디넷코리아":"ZDNet Korea","아주경제":"Aju Business Daily","노컷뉴스":"Nocut News","한국일보":"Hankook Ilbo","국민일보":"Kukmin Ilbo",
-    "세계일보":"Segye Ilbo","서울신문":"Seoul Shinmun","문화일보":"Munhwa Ilbo","채널A":"Channel A","TV조선":"TV Chosun","이코노미스트":"Economist Korea","더구루":"The Guru","인베스트조선":"Invest Chosun"};
+    "세계일보":"Segye Ilbo","서울신문":"Seoul Shinmun","문화일보":"Munhwa Ilbo","채널A":"Channel A","TV조선":"TV Chosun","이코노미스트":"Economist Korea","더구루":"The Guru","인베스트조선":"Invest Chosun",
+    "더팩트":"The Fact","디지털데일리":"Digital Daily","한경비즈니스":"Hankyung Business","비즈워치":"BizWatch","코리아중앙데일리":"Korea JoongAng Daily","부산일보":"Busan Ilbo",
+    "국제신문":"Kookje Shinmun","매일신문":"Maeil Shinmun","신동아":"Shin Dong-A","주간동아":"Weekly Donga","스포츠동아":"Sports Donga","kbc광주방송":"KBC Gwangju Broadcasting","주간조선":"Weekly Chosun",
+    "조세일보":"Joseilbo","스포츠경향":"Sports Kyunghyang","데일리e스포츠":"Daily eSports","연합뉴스TV":"Yonhap News TV","대구MBC":"Daegu MBC","한겨레21":"Hankyoreh 21","오마이뉴스":"OhmyNews",
+    "스포츠서울":"Sports Seoul","마이데일리":"MyDaily","스포츠조선":"Sports Chosun"};
   function org(n){ n = String(n || "").trim(); return KO ? n : ORG[n] || ORG[n.replace(/\s+/g, "")] || n; }
 
   window.FV = { org: org, KO: KO, T: T, esc: esc, vol: vol, pct: pct, spct: spct, price: price, cls: cls, stock: stock, kst: kst };
