@@ -7,6 +7,7 @@
 """
 import glob
 import json
+import threading
 import os
 import re
 import sys
@@ -127,11 +128,32 @@ def main():
     print(f"[style] 고칠 문장 {len(todo)}개 (기존 {len(cache)}개)", flush=True)
     batches = [todo[i:i + 12] for i in range(0, len(todo), 12)]
     done = [0]
+    lock = threading.Lock()
+
+    def save():
+        # 스레드가 cache를 바꾸는 중에 쓰지 않게 잠그고, 임시 파일에 다 쓴 뒤 바꿔 끼움 (중간에 끊겨도 깨진 JSON이 남지 않게)
+        with lock:
+            snap = dict(cache, __humanized__=sorted(done2))
+        tmp = OUT + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(snap, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        os.replace(tmp, OUT)
 
     def job(b):
-        res = rewrite([cache.get(a, a) for a in b])
+        with lock:
+            src = [cache.get(a, a) for a in b]
+        res = rewrite(src)
         if not res:
             return
+        with lock:
+            apply(b, res)
+            done[0] += 1
+            n = done[0]
+        if n % 50 == 0:
+            save()
+            print(f"[style] {done[0]}/{len(batches)} 묶음", flush=True)
+
+    def apply(b, res):
         for a, x in zip(b, res):
             done2.add(a)
             x = BAD.sub(lambda m: "," if m.group(0) in "\u2014\u2013" else ("" if m.group(0) != "\u00b7" else ","), x).strip()
@@ -140,14 +162,10 @@ def main():
             if x and not same_numbers(cache.get(a, a), x):
                 continue                     # 숫자가 빠지거나 바뀌면 원문 유지
             cache[a] = x
-        done[0] += 1
-        if done[0] % 50 == 0:
-            json.dump(dict(cache, __humanized__=sorted(done2)), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-            print(f"[style] {done[0]}/{len(batches)} 묶음", flush=True)
 
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(job, batches))
-    json.dump(dict(cache, __humanized__=sorted(done2)), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    save()
     print(f"[style] 완료: 표 {len(cache)}개", flush=True)
 
 

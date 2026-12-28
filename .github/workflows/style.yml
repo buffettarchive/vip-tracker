@@ -35,7 +35,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          [ -e screener_cache/profile_style.json ] && git add screener_cache/profile_style.json
+          # 깨진 JSON은 커밋하지 않음 (12/29 중간 저장이 잘린 채 올라간 일)
+          python -c "import json; json.load(open('screener_cache/profile_style.json'))" || { echo "profile_style.json 깨짐: 커밋 안 함"; exit 1; }
+          git add screener_cache/profile_style.json
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "style: profile sentences without source references"
             for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 9; done
