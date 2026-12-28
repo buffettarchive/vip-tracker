@@ -49,13 +49,12 @@ def main():
         ],
     }
     block = '<script type="application/ld+json" id="ld-dataset">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
-    summary = (f"<p>Data through {ym(lt['ym'])} {span} (10-day provisional, thousand US dollars) and {ym(mon['asof'])} (monthly by industry, "
-               f"final through {ym(mon['final_through'])}, US dollars). Industries: {html.escape(', '.join(inds))}. "
-               "Source: Korea Customs Service trade statistics through data.go.kr. Figures are shown as published, without estimates or adjustments.</p>")
+    summary = (f"<p>Data through {ym(lt['ym'])} {span} for 10-day exports (thousand US dollars) and {ym(mon['asof'])} for monthly exports by industry "
+               f"(final through {ym(mon['final_through'])}, US dollars). Industries: {html.escape(', '.join(inds))}. Data: Korea Customs Service.</p>")
     span_ko = {"10": "1~10일", "20": "1~20일", "full": "월간"}[lt["span"]]
     inds_ko = [x["ko"] for x in mon["industries"]]
-    summary_ko = (f"<p>자료 기준: 10일 잠정 {ym(lt['ym'])} {span_ko} (천 달러), 업종별 월간 {ym(mon['asof'])} ({ym(mon['final_through'])}까지 확정, 달러). "
-                  f"업종: {html.escape(', '.join(inds_ko))}. 출처: 관세청 수출입무역통계, 공공데이터포털 data.go.kr. 공표된 값을 추정이나 보정 없이 그대로 보여줍니다.</p>")
+    summary_ko = (f"<p>자료 기준: 10일 단위 수출 {ym(lt['ym'])} {span_ko} (천 달러), 업종별 월간 수출 {ym(mon['asof'])} ({ym(mon['final_through'])}까지 확정, 달러). "
+                  f"업종: {html.escape(', '.join(inds_ko))}. 자료: 관세청.</p>")
     s = open(P, encoding="utf-8").read()
     n = s
     if 'id="ld-dataset"' in n:

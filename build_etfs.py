@@ -207,6 +207,11 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
     if url:
         u = url if url.startswith("http") else "https://" + url
         facts.append(("Website", f'<a href="{esc(u)}" target="_blank" rel="noopener nofollow">{esc(re.sub(r"^https?://(www\\.)?", "", u).rstrip("/"))}</a>'))
+    if summ:
+        # 운용사 설명 번역문 정리: 원문의 <br> 줄바꿈 표시, 'Please note that' 같은 안내문 투
+        summ = re.sub(r"(\s*,?\s*<br\s*/?>\s*)+,?\s*", " ", summ, flags=re.I)
+        summ = re.sub(r"\bPlease note that\s+(\w)", lambda m: m.group(1).upper(), summ)
+        summ = re.sub(r"\s{2,}", " ", summ).strip()
     about = f'<p class="ed">{esc(summ)}</p>' if summ else (f'<p class="ed">{esc(name)} is an exchange traded fund listed on the Korea Exchange that tracks the {esc(idx)}.</p>' if idx else "")
     prof = (f'<div class="blk" id="profile"><div class="hh0">ETF Description</div>{about}<div class="lnk" style="height:auto;flex-wrap:wrap;justify-content:flex-start;gap:4px 24px;margin-top:8px;color:var(--mut)">'
             + "".join(f'<span>{k}: <span style="color:var(--tx2)">{v}</span></span>' for k, v in facts) + "</div></div>")

@@ -23,15 +23,15 @@ META = re.compile(r"\b(the source|the report|this report|according to|Source\b|r
 SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
 FIELDS = ("tagline", "overview", "products", "customers", "competition", "governance", "points", "risks")
 
-SYSTEM = """You edit company profile sentences for a US-style stock research website (think Finviz or StockAnalysis company profiles).
-Each input sentence refers to its own source (for example "the source says", "according to the report", "the report expects", "the company describes it as", "Source:").
-Rewrite each sentence so it states the information directly, the way a professional American financial site would, with no reference to any source, report, filing, document, author or analyst note.
+SYSTEM = """You edit company profile paragraphs for a US-style stock research website (think Finviz or StockAnalysis company profiles).
+Each input paragraph refers to its own source somewhere (for example "the source says", "according to the report", "the report expects", "the company describes it as", "Source:").
+Change only the words that refer to the source. Leave every other sentence exactly as it is. State the information directly, the way a professional American financial site would, with no reference to any source, report, filing, document, author or analyst note.
 Rules:
 - Keep every fact, number, unit, date, name and product exactly. Do not add facts or opinions.
 - A forecast or judgment that came from the report becomes a plain expectation ("2026 sales are expected to ...", "Demand is expected to ...") or, for a company claim, "the company says" only if the claim is promotional and cannot be stated as fact (for example "the only domestic supplier").
-- A sentence that is only about the source itself (what document it is, that it was AI generated, that it does not mention something, chart versus text discrepancies) becomes an empty string.
+- Remove sentences that are only about the source itself (what document it is, that it was AI generated, that it does not mention something, chart versus text discrepancies). If nothing is left, return an empty string.
 - Plain, concise American English. No em dashes, no en dashes, no middle dots, no double quotes, no semicolons unless needed.
-- Return ONLY a JSON array of strings, the same length and order as the input."""
+- Return ONLY a JSON array of strings, one rewritten paragraph per input paragraph, same length and order."""
 
 
 def load(p, d):
@@ -57,6 +57,7 @@ def strings(o):
 
 
 def collect():
+    """출처를 가리키는 표현이 있는 영문 문단 (build_stocks.tidy_en을 거친 뒤의 모양 그대로)"""
     import build_stocks as B
     out = set()
     for f in glob.glob("screener_cache/profiles/*.json"):
@@ -65,10 +66,19 @@ def collect():
         for k in FIELDS:
             for s in strings(d.get(k)):
                 s = B.tidy_en(s, typ) or ""
-                for sen in SPLIT.split(s.strip()):
-                    if META.search(sen):
-                        out.add(sen)
+                if META.search(s):
+                    out.add(s)
     return sorted(out)
+
+
+NUM = re.compile(r"\d[\d,.]*")
+
+
+def same_numbers(a, b):
+    """고친 글에 원문 숫자가 모두 남아 있는지 (뺀 문장의 숫자는 예외로 두지 않음: 숫자가 사라지면 원문 유지)"""
+    na = {x.rstrip(".,") for x in NUM.findall(a)}
+    nb = {x.rstrip(".,") for x in NUM.findall(b)}
+    return na <= nb
 
 
 def rewrite(batch):
@@ -103,7 +113,7 @@ def main():
     limit = int(os.environ.get("STYLE_MAX", "40000"))
     todo = todo[:limit]
     print(f"[style] 고칠 문장 {len(todo)}개 (기존 {len(cache)}개)", flush=True)
-    batches = [todo[i:i + 40] for i in range(0, len(todo), 40)]
+    batches = [todo[i:i + 12] for i in range(0, len(todo), 12)]
     done = [0]
 
     def job(b):
@@ -112,8 +122,10 @@ def main():
             return
         for a, x in zip(b, res):
             x = BAD.sub(lambda m: "," if m.group(0) in "\u2014\u2013" else ("" if m.group(0) != "\u00b7" else ","), x).strip()
-            if META.search(x) and x:
+            if x and META.search(x):
                 continue                     # 아직 출처를 가리키면 쓰지 않음 (다음 실행에서 다시)
+            if x and not same_numbers(a, x):
+                continue                     # 숫자가 빠지거나 바뀌면 원문 유지
             cache[a] = x
         done[0] += 1
         if done[0] % 50 == 0:

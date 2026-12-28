@@ -742,15 +742,10 @@ _SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
 
 
 def restyle(t):
-    """출처를 가리키는 문장(the source says, according to the report 등)을 fix_profile_style.py가 고친 문장으로. 빈 문장은 뺌"""
-    if not t or not isinstance(t, str) or not STYLE:
+    """출처를 가리키는 표현이 있는 문단을 fix_profile_style.py가 고친 문단으로 (표에 없으면 그대로)"""
+    if not t or not isinstance(t, str):
         return t
-    out = []
-    for sen in _SPLIT.split(t.strip()):
-        x = STYLE.get(sen, sen)
-        if x:
-            out.append(x)
-    return " ".join(out)
+    return STYLE.get(t, t)
 
 
 def lead_name(p, name, ko):
@@ -1008,16 +1003,16 @@ def exports_html(t):
     items = ", ".join(dict.fromkeys(h["item_en"] for h in c["hs6"]))
     rows = "".join(f'<tr><td class="l">HS {esc(h["hs6"])}</td><td class="v">{esc(h["item_en"])}</td></tr>' for h in c["hs6"])
     rows += "".join(f'<tr><td class="l">Plant</td><td class="v">{esc(s["sgg"] if s["sgg"] != "*" else "")} {esc(s["sido"])}{" (head office address)" if s["source"] != "factory" else ""}</td></tr>' for s in c["sites"])
-    shared = (f'<p class="ex-n">The same customs cell is also mapped to {len(c["peer_codes"])} other listed '
-              f'compan{"y" if len(c["peer_codes"]) == 1 else "ies"}; the cell is split by annual revenue and other exporters may be mixed in.</p>') if c["shared_cell"] else ""
-    return f'''<div class="blk" id="exports"><div class="h">Export Estimate (Korea Customs Service, by plant region)</div>
+    shared = (f'<p class="ex-n">The same district and HS code is also matched to {len(c["peer_codes"])} other listed '
+              f'compan{"y" if len(c["peer_codes"]) == 1 else "ies"}, so the total is split by revenue.</p>') if c["shared_cell"] else ""
+    return f'''<div class="blk" id="exports"><div class="h">Export Estimate</div>
     <table class="st ex"><tbody>
       <tr><td class="l">Grade</td><td class="v">{c["grade"]}, {g}</td><td class="l">Latest ({mon(a)})</td><td class="v">${f(c["latest_usd"])}M</td><td class="l">YoY</td><td class="v">{pc(c["yoy_pct"])}</td></tr>
       <tr><td class="l">3M YoY</td><td class="v">{pc(c["yoy_3m_pct"])}</td><td class="l">Last 12 Months</td><td class="v">${f(c["ttm_usd"])}M</td><td class="l">Capture</td><td class="v">{c["capture_ratio"] * 100:,.1f}% of revenue</td></tr>
     </tbody></table>
     <svg class="ex-b" width="{len(vals) * 12}" height="42" role="img" aria-label="Estimated monthly exports, last 24 months">{bars}</svg>
     <table class="st ex"><tbody>{rows}</tbody></table>
-    {shared}<p class="ex-n">Estimate: Korea Customs Service monthly exports by sigungu and HS6 code ({esc(items)}), counted where goods are made, attributed to {esc(c["name_en"])} through the plant locations and products in its DART business report. Not the company's confirmed export value; may be revised. <a href="exports.html?v=firm&amp;code={t}">Monthly table and chart</a></p></div>'''
+    {shared}<p class="ex-n">Estimated from Korea Customs Service exports by district and HS code ({esc(items)}), matched to the plant locations in {esc(c["name_en"])}'s DART filings. Not company reported. <a href="exports.html?v=firm&amp;code={t}">Monthly data</a></p></div>'''
 
 
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
