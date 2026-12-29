@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=2" />
+<link rel="stylesheet" href="fv.css?v=4" />
 <style>
 /* Exports: built only from components already measured on finviz.com/groups (filter row 36px, view tabs 28px, styled-table-new, 859x290 chart frame) */
 .wrap{width:95%;max-width:1920px;margin:0 auto}
@@ -95,6 +95,7 @@ table.gt tr.tot td{font-weight:600}
 <meta name="google-adsense-account" content="ca-pub-6607259439200306" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
 <script type="application/ld+json" id="ld-dataset">{"@context":"https://schema.org","@type":"Dataset","name":"Korea exports: 10-day provisional exports and monthly exports by industry","description":"Korean exports from Korea Customs Service data: cumulative 10-day provisional exports for the total and the 10 major items from 2016-01 (thousand US dollars), and monthly exports of 15 industries defined by export nature codes from 2010-01 (US dollars). Monthly values are final through 2026-11.","url":"https://koreanstocks.net/exports.html","sameAs":"https://koreanstocks.net/ko/exports.html","keywords":["Korea exports","Korea Customs Service","10-day exports","semiconductor exports","export statistics","Semiconductors","Steel products","Passenger cars","Petroleum products","Wireless communication devices","Ships","Auto parts","Computer peripherals","Precision instruments","Home appliances"],"isAccessibleForFree":true,"creator":{"@type":"GovernmentOrganization","name":"Korea Customs Service","url":"https://www.customs.go.kr/"},"publisher":{"@type":"Organization","name":"koreanstocks","url":"https://koreanstocks.net/"},"isBasedOn":["https://www.data.go.kr/data/15157908/openapi.do","https://www.data.go.kr/data/15102109/openapi.do","https://www.data.go.kr/data/15102108/openapi.do"],"spatialCoverage":{"@type":"Place","name":"South Korea"},"temporalCoverage":"2010-01/2026-12","dateModified":"2026-12-26","variableMeasured":[{"@type":"PropertyValue","name":"10-day provisional exports, cumulative","unitText":"thousand US dollars"},{"@type":"PropertyValue","name":"Monthly exports by industry","unitText":"US dollars"}],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://koreanstocks.net/exports_prov.json","name":"10-day provisional exports"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://koreanstocks.net/exports_monthly.json","name":"Monthly exports by industry"}]}</script>
+<link rel="alternate" type="application/rss+xml" title="koreanstocks" href="https://koreanstocks.net/feed.xml" />
 </head>
 <body>
 <!--fv:top-->
@@ -157,13 +158,13 @@ table.gt tr.tot td{font-weight:600}
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
-<script src="fv.js?v=2"></script>
+<script src="fv.js?v=4"></script>
 <script>
 (function(){
   var F = window.FV, T = F.T, E = F.esc, KO = F.KO, $ = function(s){ return document.querySelector(s); };
   var P = new URLSearchParams(location.search), V0 = {ind: 1, prov: 1, hs: 1, firm: 1}, view = V0[P.get("v")] ? P.get("v") : "co";
   var cQ = P.get("v") ? "" : (P.get("q") || "");
-  var FIRM = null, FA = {}, fSort = "latest_usd", fDir = -1, fQ = P.get("q") || "", fG = P.get("g") || "", fS = "", selFirm = P.get("code") || "";
+  var FIRM = null, FA = {}, fSort = ({yoy: "yoy", y3: "y3", ttm: "ttm"})[P.get("fo")] || "latest_usd", fDir = -1, fQ = P.get("q") || "", fG = P.get("g") || "", fS = "", selFirm = P.get("code") || "";
   var CO, CA = {}, HSD, PROV, MON, PA = {}, MA = {}, ITEMS, INDS, sortKey = null, sortDir = -1, selItem = P.get("i") || "total", rng = "all";
 
   function ym_add(ym, n){ var t = Math.floor(ym / 100) * 12 + ym % 100 - 1 + n; return Math.floor(t / 12) * 100 + t % 12 + 1; }

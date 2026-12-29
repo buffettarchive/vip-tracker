@@ -529,7 +529,7 @@ def shell():
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=2" />
+<link rel="stylesheet" href="fv.css?v=4" />
 """
     header = top("stock", False, "__SELF__")
     return head, header, foot(False)
@@ -698,6 +698,39 @@ def purpose_en(x):
     return "Other"
 
 
+ENT_EN = {"저축은행": "Savings Bank", "은행": "Bank", "증권": "Securities", "손해보험": "General Insurance", "생명보험": "Life Insurance", "생명": "Life Insurance", "보험": "Insurance",
+          "캐피탈": "Capital", "카드": "Card", "자산운용": "Asset Management", "투자증권": "Securities", "부동산신탁": "Real Estate Trust", "신탁": "Trust",
+          "인베스트먼트": "Investment", "파트너스": "Partners", "홀딩스": "Holdings", "지주": "Holdings", "전자": "Electronics", "건설": "Construction", "화학": "Chemical",
+          "제약": "Pharmaceutical", "바이오": "Bio", "에너지": "Energy", "중공업": "Heavy Industries", "물산": "C&T", "상사": "Trading", "통신": "Telecom", "재단": "Foundation", "항공": "Aviation", "장학재단": "Scholarship Foundation", "문화재단": "Cultural Foundation"}
+BRAND_EN = {"삼성": "Samsung", "현대": "Hyundai", "국민": "Kookmin", "신한": "Shinhan", "하나": "Hana", "우리": "Woori", "한화": "Hanwha", "롯데": "Lotte", "농협": "NongHyup",
+            "미래에셋": "Mirae Asset", "한국투자": "Korea Investment", "교보": "Kyobo", "대신": "Daishin", "키움": "Kiwoom", "기업": "Industrial", "엘지": "LG", "에스케이": "SK",
+            "라이프": "Life", "글로벌": "Global", "코리아": "Korea", "한국": "Korea", "테크": "Tech", "솔루션": "Solutions", "시스템": "Systems", "엔터테인먼트": "Entertainment",
+            "모빌리티": "Mobility", "인터내셔널": "International", "아시아": "Asia", "디지털": "Digital", "네트웍스": "Networks", "서비스": "Services", "푸드": "Foods", "케미칼": "Chemical"}
+_BRAND = re.compile("|".join(sorted(BRAND_EN, key=len, reverse=True)))
+
+
+def stem_en(stem):
+    """회사명 앞부분: 그룹명과 외래어는 영문 표기, 나머지 한글은 로마자. 라틴 문자 묶음과 띄어 씀"""
+    out = []
+    for tok in re.findall(r"[A-Za-z0-9&.]+|[가-힣]+", stem):
+        if re.match(r"[가-힣]", tok):
+            parts, i = [], 0
+            for m in _BRAND.finditer(tok):
+                if m.start() > i:
+                    parts.append(roman_entity(tok[i:m.start()]).replace(" ", ""))
+                parts.append(BRAND_EN[m.group(0)])
+                i = m.end()
+            if i < len(tok):
+                parts.append(roman_entity(tok[i:]).replace(" ", ""))
+            out.extend(parts)
+        else:
+            out.append(tok)
+    return " ".join(out)
+
+
+ENT_SUFFIX = re.compile("(" + "|".join(sorted(ENT_EN, key=len, reverse=True)) + ")$")
+
+
 def who_en(x):
     """사람 이름은 영문 이름 사전이나 로마자, 법인은 상장사 영문명. 둘 다 아니면 한글 그대로"""
     x = re.sub(r"\s*\(주\s*\d+(?:\s*,\s*\d+)*\)", "", (x or "")).strip()      # 사업보고서 각주 표시 (주1), (주2) 제거
@@ -705,6 +738,14 @@ def who_en(x):
         return ""
     if EN.get("names", {}).get(x):
         return EN["names"][x]
+    m_ = ENT_SUFFIX.search(re.sub(r"\s+", "", x))
+    if m_ and re.fullmatch(r"[가-힣A-Za-z0-9&]+", re.sub(r"\s+", "", x)) and not EN.get("names", {}).get(x):
+        k_ = re.sub(r"\s+|㈜|\(주\)|주식회사", "", x)
+        if k_ in KO2EN:
+            return KO2EN[k_]
+        stem = k_[:m_.start()]
+        st_en = KO2EN.get(stem) or stem_en(stem)
+        return re.sub(r"\b(\w+) \1\b", r"\1", (st_en + " " + ENT_EN[m_.group(0)]).strip())
     if re.fullmatch(r"[가-힣]{2,4}", x):
         return roman_person(x)
     k = re.sub(r"\s+|㈜|\(주\)|주식회사", "", x)
@@ -762,7 +803,7 @@ def gov_html(c, r):
     kp = [("Largest shareholder group", f'{total:.2f}%' if total is not None else "-", f'{len(hs)} holders'),
           ("Largest single holder", esc(who_en(largest[0])) if largest else "-", f'{largest[2]:.2f}%' if largest and largest[2] is not None else ""),
           ("Treasury shares", f'{tsy:.2f}%' if tsy is not None else "-", "of issued shares"),
-          ("Minority shareholders", f'{mino:.2f}%' if mino is not None else "-", "of shares, per DART")]
+          ("Minority shareholders", f'{mino:.2f}%' if mino is not None else "-", "of shares")]
     kp_html = '<div class="kp">' + "".join(f'<div><div class="k">{k}</div><div class="v">{v}<small>{s}</small></div></div>' for k, v, s in kp) + "</div>"
     hrows = "".join(f'<tr><td class="ell2" title="{esc(h[0])}">{esc(who_en(h[0]))}</td><td class="ell2">{esc(rel_en(h[1]))}</td><td class="r">{"" if h[3] is None else f"{h[3]:,.0f}"}</td><td class="r">{"-" if h[2] is None else f"{h[2]:.2f}%"}</td></tr>' for h in hs[:14])
     htab = ('<table class="st bd"><colgroup><col><col style="width:170px"><col style="width:110px"><col style="width:70px"></colgroup>'
@@ -790,7 +831,7 @@ def gov_html(c, r):
         itab = ('<table class="st bd" style="margin-top:12px"><colgroup><col><col style="width:110px"><col style="width:70px"><col style="width:120px"></colgroup>'
                 f'<thead><tr><th>Stakes in Other Companies ({esc(g.get("invest_as_of") or "")})</th><th>Purpose</th><th class="r">Stake</th><th class="r">Book (KRW bn)</th></tr></thead><tbody>' + irows + '</tbody></table>')
     return (f'<div class="blk" id="governance"><div class="ttl2" style="padding:0 0 6px">Ownership and Governance <span style="font-weight:400;color:var(--mut)">'
-            f'{esc(g.get("as_of") or "")} periodic report, DART</span></div>{kp_html}<div class="gv"><div>{htab}</div><div>{etab}{itab}</div></div></div>')
+            f'{esc(g.get("as_of") or "")}</span></div>{kp_html}<div class="gv"><div>{htab}</div><div>{etab}{itab}</div></div></div>')
 
 
 PROF_COL = ["#2f91ef", "#8f6ef0", "#22b3c2", "#34c062", "#e8892c", "#b65fa3", "#a8915e", "#676f85"]
@@ -1167,14 +1208,14 @@ def static_is(sd):
         if unit == "mln":
             return f"{x / 1e6:,.2f}"
         return f"{x / 1e9:,.2f}"
-    h = '<tr class="hd"><td class="n">KRW Billions</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("p") or "")}</td>' for p in P) + "</tr>"
+    h = '<tr class="hd"><td class="n" data-unit="krwb">KRW Billions</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("p") or "")}</td>' for p in P) + "</tr>"
     h += '<tr><td class="n">Period End Date</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("end") or "-")}</td>' for p in P) + "</tr>"
     for lab, key, k, unit in IS_ROWS:
         vals = [v.get(key) for v in V]
         if all(x is None for x in vals):
             continue
         h += f'<tr class="{"k" if k == 1 else ""}"><td class="n">{lab}</td><td class="sp"></td>' + "".join(
-            f'<td class="vv{" neg" if (x is not None and x < 0) else ""}">{fmt(x, unit)}</td>' for x in vals) + "</tr>"
+            f'<td class="vv{" neg" if (x is not None and x < 0) else ""}"{"" if unit else f" data-k={chr(34)}{x if x is not None else chr(32).strip()}{chr(34)}"}>{fmt(x, unit)}</td>' for x in vals) + "</tr>"
     return h
 
 
@@ -1192,7 +1233,7 @@ def static_tbl(sd, rows):
     P = (sd or {}).get("y") or []
     if not P:
         return ""
-    h = '<tr class="hd"><td class="n">KRW Billions</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("p") or "")}</td>' for p in P) + "</tr>"
+    h = '<tr class="hd"><td class="n" data-unit="krwb">KRW Billions</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("p") or "")}</td>' for p in P) + "</tr>"
     h += '<tr><td class="n">Period End Date</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("end") or "-")}</td>' for p in P) + "</tr>"
     n = 0
     for lab, key, k in rows:
@@ -1201,7 +1242,7 @@ def static_tbl(sd, rows):
             continue
         n += 1
         h += f'<tr class="{"k" if k else ""}"><td class="n">{lab}</td><td class="sp"></td>' + "".join(
-            f'<td class="vv{" neg" if (x is not None and x < 0) else ""}">{"-" if x is None else f"{x / 1e9:,.2f}"}</td>' for x in vals) + "</tr>"
+            f'<td class="vv{" neg" if (x is not None and x < 0) else ""}" data-k="{"" if x is None else x}">{"-" if x is None else f"{x / 1e9:,.2f}"}</td>' for x in vals) + "</tr>"
     return h if n else ""
 
 
@@ -1220,7 +1261,8 @@ def sub_pages(r, sd):
         bs, cf = static_tbl(sd, BS_ROWS), static_tbl(sd, CF_ROWS)
         yrs = [p.get("p") for p in (sd.get("y") or []) if p.get("p")]
         span = f"{yrs[-1]} to {yrs[0]}" if len(yrs) > 1 else (yrs[0] if yrs else "")
-        body = (f'<div class="blk"><div class="h">Income Statement</div><div class="stw"><table class="stt">{is_}</table></div></div>'
+        body = ('<div class="stf" style="text-align:right;margin:0 0 8px"><button type="button" data-cur aria-label="Currency"></button></div>'
+                f'<div class="blk"><div class="h">Income Statement</div><div class="stw"><table class="stt">{is_}</table></div></div>'
                 + (f'<div class="blk"><div class="h">Balance Sheet</div><div class="stw"><table class="stt">{bs}</table></div></div>' if bs else "")
                 + (f'<div class="blk"><div class="h">Cash Flow</div><div class="stw"><table class="stt">{cf}</table></div></div>' if cf else "")
                 )
@@ -1264,7 +1306,7 @@ def sub_pages(r, sd):
   {body}
 </main>
 {FOOTER}
-<script src="fv.js?v=2"></script>
+<script src="fv.js?v=4"></script>
 </body>
 </html>
 """
@@ -1286,6 +1328,40 @@ def sgg_en(x):
         r = roman_entity(stem).replace(" ", "")
         out.append(r + {"시": "", "군": " County", "구": "-gu", "": ""}[suf])
     return " ".join(out)
+
+
+ROWS_T = {}           # 종목 -> 스크리너 행 (비교 표용)
+# 미국 거래소에 상장된 ADR (예탁증서). 회사가 공시한 상장 사실만
+ADR = {"105560": ("KB", "NYSE"), "055550": ("SHG", "NYSE"), "316140": ("WF", "NYSE"), "005490": ("PKX", "NYSE"), "015760": ("KEP", "NYSE"),
+       "030200": ("KT", "NYSE"), "017670": ("SKM", "NYSE"), "034220": ("LPL", "NYSE")}
+
+
+def compare_html(t):
+    """같은 업종 비교 표 (Peers와 같은 종목). 가격이 들어가는 값은 전일 종가 기준이라 하루 한 번만 바뀜"""
+    me = ROWS_T.get(t)
+    peers = [x for x in PEERS.get(t, []) if x in ROWS_T][:8]
+    if not me or not peers:
+        return ""
+    def k(r):
+        return (r.get("prev") / r["price"]) if r.get("prev") and r.get("price") else 1
+    def cap(r):
+        v = (r.get("mcap_usd") or 0) * k(r)
+        return "-" if not v else (f"${v / 1e9:,.2f}B" if v >= 1e9 else f"${v / 1e6:,.0f}M")
+    def ratio(r, f):
+        v = r.get(f)
+        return "-" if v is None or v <= 0 else f"{v * k(r):,.2f}"
+    def pc(v):
+        return "-" if v is None else f'<span class="{"up" if v > 0 else "dn" if v < 0 else ""}">{v:,.2f}%</span>'
+    pn = lambda v: "-" if v is None else f"{v:,.2f}%"
+    rows = []
+    for x in [t] + peers:
+        r = ROWS_T[x]
+        nm = esc(r.get("name") or "")
+        rows.append(f'<tr{" class=me" if x == t else ""}><td><a href="stock/{x}/">{x}</a></td><td class="ell2">{nm}</td><td class="r">{cap(r)}</td><td class="r">{ratio(r, "pe")}</td>'
+                    f'<td class="r">{ratio(r, "pb")}</td><td class="r">{pn(r.get("roe"))}</td><td class="r">{pn(r.get("om"))}</td><td class="r">{pc(r.get("sg"))}</td><td class="r">{pn(r.get("dy"))}</td></tr>')
+    return ('<div class="blk" id="compare"><table class="st bd ins"><colgroup><col style="width:8%"><col><col style="width:11%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:10%"><col style="width:8%"></colgroup>'
+            '<thead><tr><th>Compare</th><th>Company</th><th class="r">Market Cap</th><th class="r">P/E</th><th class="r">P/B</th><th class="r">ROE</th><th class="r">Oper. Margin</th><th class="r">Sales Y/Y</th><th class="r">Dividend %</th></tr></thead><tbody>'
+            + "".join(rows) + '</tbody></table><div class="stf"><button class="ex" type="button" data-copy="#compare table">Copy Table</button></div></div>')
 
 
 def exports_html(t):
@@ -1372,7 +1448,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     co_link = f'<a class="co" href="{esc(hm)}" target="_blank" rel="noopener nofollow">{esc(name)}</a>' if hm and re.match(r"https?://[\w.-]+", hm) else f'<span class="co">{esc(name)}</span>'
     logo = f'<span class="logo" style="position:relative">{esc(t[0])}<img src="{LOGO.format(t)}" alt="" loading="lazy" style="position:absolute;inset:0" onerror="this.remove()"></span>'
     tabs = [("overview", "Overview"), ("statements", "Financials"), ("news", "News")] + ([("analyst", "Analyst Ratings")] if cs.get("hist") else []) + \
-           ([("insiders", "Insider Trading")] if ins else []) + ([("contracts", "Contracts")] if CONTRACTS.get(t) else []) + ([("governance", "Governance")] if g.get("holders") else []) + [("profile", "Profile")]
+           ([("insiders", "Insider Trading")] if ins else []) + ([("contracts", "Contracts")] if CONTRACTS.get(t) else []) + ([("compare", "Compare")] if t in ROWS_T and any(x in ROWS_T for x in PEERS.get(t, [])) else []) + ([("governance", "Governance")] if g.get("holders") else []) + [("profile", "Profile")]
     tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs) + (
         f'<a href="/stock/{t}/#exports">Exports</a>' if t in EXPFIRM else f'<a href="exports.html?i={t}">Exports</a>' if t in EXPCO else "")
     cap = r.get("mcap") or 0
@@ -1490,7 +1566,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         if fye:
             bits.append(f"Its fiscal year ends in {fye}.")
         prof_block = f'<div class="bp"><p>{" ".join(bits)}</p></div>' + prof_block
-    facts = [("Company", f'{esc(name)} <span lang="ko">{esc(ko)}</span>'), ("Listing", f"{r['x']}: {t}"), ("Industry", esc(", ".join(x for x in (r["sec"], r["ind"]) if x)))]
+    facts = [("Company", f'{esc(name)} <span lang="ko">{esc(ko)}</span>'), ("Listing", f"{r['x']}: {t}" + (f", {ADR[t][1]}: {ADR[t][0]} (ADR)" if t in ADR else "")), ("Industry", esc(", ".join(x for x in (r["sec"], r["ind"]) if x)))]
     ceos = ceo_names((ifo or {}).get("ceo"))
     if ceos:
         facts.append(("Chief executive", esc(", ".join(ceos))))
@@ -1563,6 +1639,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     <div class="stc"><span class="lk"><a href="#" data-s="is" class="on">Income Statement</a> &bull; <a href="#" data-s="bs">Balance Sheet</a> &bull; <a href="#" data-s="cf">Cash Flow</a></span>
       <div class="rt"><div class="seg" data-g="dm"><p>Data</p><button type="button" data-v="g">YoY Growth</button><button type="button" data-v="p">YoY Growth %</button></div>
       <div class="seg" data-g="tf"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div>
+      <button type="button" data-cur aria-label="Currency"></button>
+      <button class="ex" type="button" data-copy="#stt">Copy Table</button>
       <button class="ex" type="button" id="csv"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.25 1h1.5v7.19l2.47-2.47 1.06 1.06L8 11.06 3.72 6.78l1.06-1.06 2.47 2.47zM2 13h12v1.5H2z"/></svg>Export</button></div></div>
     <div class="stw"><table class="stt" id="stt">{static_is(sd)}</table></div>
 {f'<div class="stf"><a href="stock/{t}/financials/">Annual Statements</a></div>' if t in SUB else ""}
@@ -1570,14 +1648,15 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   {exports_html(t).replace('">Monthly Data</a></p>', f'">Monthly Data</a>' + (f' | <a href="stock/{t}/exports/">Export Estimates</a>' if t in SUB else "") + "</p>")}
   {ins_html}
   {contracts_html(t) + (f'<div class="stf"><a href="stock/{t}/contracts/">All {len(CONTRACTS[t])} supply contracts</a></div>' if t in SUB and CONTRACTS.get(t) else "")}
+  {compare_html(t)}
   {gov_html(c, r)}
   <div class="blk" id="profile">{prof_block}{facts_html}</div>
   <div class="ad" data-ad="wide" hidden style="margin-top:16px"></div>
   <script type="application/json" id="qd">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </main>
 {FOOTER}
-<script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=13"></script>
+<script src="fv.js?v=4"></script>
+<script src="stock/stock.js?v=14"></script>
 </body>
 </html>
 """
@@ -1655,6 +1734,7 @@ def main():
     global PEERS
     PEERS = peerlib.build(rows, load(f"{CACHE}/peers_manual.json", {}) or {}, load(f"{CACHE}/biz_text.json", {}) or {})
     NAMES.update({r["t"]: r.get("name") or r.get("ko") or "" for r in rows})
+    ROWS_T.update({r["t"]: r for r in rows})
     for r in rows:
         if r.get("name"):
             BOX[r["t"]] = (r["name"], r.get("ind") or "", slug(r.get("ind")), r["t"] + (".KS" if r["x"] == "KOSPI" else ".KQ"))

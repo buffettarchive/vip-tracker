@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="fv.css?v=2" />
+<link rel="stylesheet" href="fv.css?v=4" />
 <style>
 /* Home: finviz.com home page geometry. Content is at most 1425px wide and centered; the right column is fixed at 414px and the left column takes the rest (995px at 1440px, 840px at 1280px) */
 .fv-page.home-p{max-width:1425px;margin:0 auto;padding:16px 0 0}
@@ -48,6 +48,9 @@
 .ixc.x4{display:none}
 /* finviz.com shows a fourth chart (Russell 2000 through IWM) from 1465px and spreads the charts edge to edge */
 @media (min-width:1465px){.charts{justify-content:space-between;margin-left:0;width:100%}.ixc.x4{display:block}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.chips a{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:#22262f;color:#dbdee6;font-size:12px;text-decoration:none}
+.chips a:hover{background:#2c303b;color:#fff}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);margin:0}
 .stats>div{display:flex;justify-content:center}
 .ms{width:230px;margin-bottom:12px}
@@ -134,6 +137,7 @@ table.mk td{height:21px}
 </style>
 <meta name="google-adsense-account" content="ca-pub-6607259439200306" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
+<link rel="alternate" type="application/rss+xml" title="koreanstocks" href="https://koreanstocks.net/feed.xml" />
 </head>
 <body>
 <!--fv:top-->
@@ -184,6 +188,7 @@ table.mk td{height:21px}
     <div class="ixc"><canvas id="ix2" aria-label="USD/KRW daily chart"></canvas></div>
     <div class="ixc x4"><canvas id="ix3" aria-label="Korea 10-year government bond yield daily chart"></canvas></div>
   </div>
+  <nav class="chips" id="chips" aria-label="Quick screens"></nav>
   <div class="stats" id="stats"></div>
   <div class="row2">
     <div class="card sig2"><table class="st sg" id="sigL"></table><table class="st sg" id="sigR"></table></div>
@@ -234,11 +239,19 @@ table.mk td{height:21px}
 </footer>
 <!--/fv:foot-->
 
-<script src="fv.js?v=2"></script>
+<script src="fv.js?v=4"></script>
 <script src="fvmap.js?v=2"></script>
 <script>
 (function(){
   var F = window.FV, KO = F.KO, T = F.T, E = F.esc;
+  (function(){
+    var P = KO ? "ko/" : "", C = [
+      ["Value-up", "밸류업", "stock/495850/"], ["Buybacks", "자사주 매입", P + "screener.html?s=netcash"], ["Export Surge", "수출 급증", P + "exports.html?v=firm&g=B&fo=yoy"],
+      ["New Contracts", "신규 공급계약", P + "screener.html?s=ctnew"], ["Insider Buys", "내부자 매수", P + "screener.html?s=ibuy"], ["Insider Clusters", "내부자 집중 매수", P + "screener.html?s=cluster"],
+      ["Upgrades", "투자의견 상향", P + "screener.html?s=upg"], ["New Highs", "신고가", P + "screener.html?s=high"]];
+    var el = document.getElementById("chips");
+    if (el) el.innerHTML = C.map(function(c){ return '<a href="' + c[2] + '">' + T(c[0], c[1]) + "</a>"; }).join("");
+  })();
   var WORKER = "https://dart-pdf.harold08.workers.dev";
   var bust = "?t=" + Math.floor(Date.now() / 300000);
   function j(u){ return fetch(u + bust).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }

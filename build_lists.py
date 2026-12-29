@@ -74,7 +74,7 @@ def page(slug, title, desc, body, canon):
 <!--fv:foot-->
 {foot}
 <!--/fv:foot-->
-<script src="fv.js?v=2"></script>
+<script src="fv.js?v=4"></script>
 </body>
 </html>
 """
@@ -113,7 +113,7 @@ def main():
                       f'<td>{won(mc) if mc else "-"}</td><td>{usd(mu) if mu else "-"}</td><td>{r["prev"]:,.0f}</td><td>{f"{pe:,.2f}" if pe else "-"}</td>'
                       f'<td>{won(r["sales"]) if r.get("sales") else "-"}</td><td class="{"up" if py and py > 0 else "dn" if py and py < 0 else ""}">{f"{py:,.2f}%" if py is not None else "-"}</td>'
                       + (extra[1](r) if extra else "") + "</tr>")
-        return f"<table><thead>{th}</thead><tbody>{''.join(tr)}</tbody></table>"
+        return f'<table id="lt"><thead>{th}</thead><tbody>{"".join(tr)}</tbody></table><p class="rel"><button class="ex" type="button" data-copy="#lt">Copy Table</button></p>'
 
     ind_map, sec_map = listslug.targets(rows)
     cur_slugs = {s for s, _, _, _ in LISTS}
@@ -166,9 +166,7 @@ def main():
             return f'<td>{usd(c["ttm_usd"])}</td><td>{y}</td><td>{esc(c["hs6"][0]["item_en"])}</td>'
         extra = ("<th>Exports, 12M ($)</th><th>Exports YoY</th><th>Main Export</th>", ex_cells)
         ym = f"{ex_asof // 100}-{ex_asof % 100:02d}"
-        lead = (f"The {len(items)} Korean listed companies with the largest estimated exports over the last 12 months, through {ym}. "
-                "Estimates match Korea Customs Service exports by district and HS code to each company's plant locations and products in DART filings. "
-                "Only companies with an A or B confidence grade are listed.")
+        lead = f"The {len(items)} Korean listed companies with the largest estimated exports over the last 12 months, through {ym}."
         body = f"<h1>Korean Export Stocks</h1><p class=\"lead\">{lead}</p>" + table(items, extra) + f'<p class="rel"><a href="exports.html?v=firm">All company export estimates</a></p>' + rel("export-stocks")
         groups.setdefault("Theme", []).append(("export-stocks", "Korean Export Stocks", len(items)))
         os.makedirs("docs/list/export-stocks", exist_ok=True)

@@ -138,3 +138,8 @@ table.st.bd th{padding:2px 1px}
 #ks-gbtn{display:flex;justify-content:center;min-height:44px;color-scheme:light}
 /* The Google button is a light-scheme iframe; under the dark page scheme Chrome paints it on an opaque white box */
 .ks-x{position:absolute;right:10px;top:8px;border:0;background:none;color:#a3a8b9;font-size:22px;cursor:pointer}
+button[data-copy]{height:24px;display:inline-flex;align-items:center;padding:0 8px;border-radius:6px;border:.67px solid transparent;background:#353945;color:var(--tx,#dbdee6);font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+button[data-copy]:hover{background:#3f4452}
+button[data-cur]{height:24px;display:inline-flex;align-items:center;gap:0;padding:0;border-radius:6px;border:.67px solid #4c5263;background:transparent;font:inherit;font-size:12px;cursor:pointer;overflow:hidden}
+button[data-cur] span{padding:0 8px;line-height:22px;color:#a3a8b9}
+button[data-cur] span.on{background:#353945;color:#fff}

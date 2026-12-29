@@ -378,7 +378,7 @@
   function statements(){
     var tb = $("stt"); if (!tb || !ST) return;
     var P = TF === "y" ? (ST.ttm && SEC !== "bs" ? [ST.ttm] : []).concat(ST.y) : ST.q, V = P.map(derived), lag = TF === "y" ? 1 : 4;
-    var h = '<tr class="hd"><td class="n">Period</td><td class="sp"></td>' + P.map(function(p){ return '<td class="vv">' + p.p + '</td>'; }).join("") + '</tr>' +
+    var h = '<tr class="hd"><td class="n" data-unit="krwb">KRW Billions</td><td class="sp"></td>' + P.map(function(p){ return '<td class="vv">' + p.p + '</td>'; }).join("") + '</tr>' +
       '<tr><td class="n">Period End Date</td><td class="sp"></td>' + P.map(function(p){ return '<td class="vv">' + (p.end || "-") + '</td>'; }).join("") + '</tr>';
     ROWS[SEC].forEach(function(r){
       var key = r[1], unit = r[3], raw = V.map(function(v){ return v[key]; });
@@ -390,9 +390,9 @@
         return DM === "g" ? x - base : (base ? (x - base) / Math.abs(base) * 100 : null);
       });
       var u = DM === "p" && unit !== "pct" ? "pct" : unit;
-      h += '<tr class="' + (r[2] === 1 ? "k" : "") + '"><td class="n">' + r[0] + '</td><td class="sp">' + spark(raw.slice().reverse()) + '</td>' + shown.map(function(x){ return '<td class="vv' + (x != null && x < 0 ? " neg" : "") + '">' + fmtv(x, u) + '</td>'; }).join("") + '</tr>';
+      h += '<tr class="' + (r[2] === 1 ? "k" : "") + '"><td class="n">' + r[0] + '</td><td class="sp">' + spark(raw.slice().reverse()) + '</td>' + shown.map(function(x){ return '<td class="vv' + (x != null && x < 0 ? " neg" : "") + '"' + (u ? "" : ' data-k="' + (x == null ? "" : x) + '"') + '>' + fmtv(x, u) + '</td>'; }).join("") + '</tr>';
     });
-    if (h.split("<tr").length <= 3) h += '<tr><td class="n">Not yet collected from DART for this company</td><td class="sp"></td>' + P.map(function(){ return '<td class="vv">-</td>'; }).join("") + '</tr>';
+    if (h.split("<tr").length <= 3) h += '<tr><td class="n">No data</td><td class="sp"></td>' + P.map(function(){ return '<td class="vv">-</td>'; }).join("") + '</tr>';
     tb.innerHTML = h;
   }
   [].forEach.call(document.querySelectorAll(".stc .lk a"), function(a){ a.onclick = function(e){ e.preventDefault(); SEC = a.getAttribute("data-s"); document.querySelectorAll(".stc .lk a").forEach(function(x){ x.classList.toggle("on", x === a); }); statements(); }; });

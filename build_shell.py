@@ -95,8 +95,13 @@ def foot(ko):
 ADS_HEAD = '<meta name="google-adsense-account" content="ca-pub-6607259439200306" />\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>\n'
 
 
+RSS_LINK = '<link rel="alternate" type="application/rss+xml" title="koreanstocks" href="https://koreanstocks.net/feed.xml" />\n'
+
+
 def ads_head(html):
-    """AdSense 코드를 head에 한 번만 (심사와 광고 단위가 이 코드를 씀)"""
+    """AdSense 코드와 RSS 링크를 head에 한 번만 (심사와 광고 단위가 이 코드를 씀)"""
+    if "application/rss+xml" not in html:
+        html = html.replace("</head>", RSS_LINK + "</head>", 1)
     if "google-adsense-account" in html:
         return html
     return html.replace("</head>", ADS_HEAD + "</head>", 1)

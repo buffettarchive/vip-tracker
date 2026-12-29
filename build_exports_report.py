@@ -70,7 +70,7 @@ def main():
             f'<tr><td><a href="stock/{x["code"]}/">{esc(x["name_en"])}</a></td><td>{x["code"]}</td><td>{x["grade"]}</td><td>{x["ttm_usd"] / 1e6:,.1f}</td><td>{pct(x["yoy_pct"])}</td></tr>' for x in lst) + "</table>")
     body = (f"<h1>{esc(title)}</h1><p>Exports for {span_txt} were ${tot[1] / 1e6:,.1f}B against ${tot[2] / 1e6:,.1f}B a year earlier. "
             f"</p>"
-            f"<table>{t}</table>" + "".join(sec) +
+            f'<table id="rt">{t}</table><p class="sm"><button class="ex" type="button" data-copy="#rt">Copy Table</button></p>' + "".join(sec) +
             '<p class="sm"><a href="exports.html">All Export Data</a></p>')
     head, header, foot = shell()
     key = f"{ym // 100}-{ym % 100:02d}-{sp}"
@@ -90,7 +90,7 @@ def main():
 <!--fv:foot-->
 {foot}
 <!--/fv:foot-->
-<script src="fv.js?v=2"></script>
+<script src="fv.js?v=4"></script>
 </body>
 </html>
 """

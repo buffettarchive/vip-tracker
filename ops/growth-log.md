@@ -381,3 +381,30 @@ Before -> After
   - 숫자 없는 출처 문장(The source does not state...)과 자료 품평 문장(a discrepancy in the source 등)은 문장째 지움.
   - 그 밖에는 숫자가 하나라도 바뀌면 원문 유지.
   - 결과: 211 → 69페이지.
+
+## 2026-12-30 실이용자 묶음 (P0 1, 2와 P1, P2)
+
+- P0-1 종목 머리말 분류 줄 링크 (0abeb992f):
+  - South Korea → screener.html?f=geo_0
+  - 시가총액 구간 → f=cap_N
+  - 거래소 → f=exch_N
+  - 구간은 Finviz처럼 달러 기준(Mega 200B, Large 10B, Mid 2B, Small 300M, Micro 50M). 원화 기준이던 Large, Mid 구분을 스크리너 필터와 같게 맞춤.
+- P0-2 뉴스 빈 칸 (0abeb992f): 뉴스 표 자리에 최근 DART 공시 30건을 Finviz 뉴스 형식(날짜, 제목, (DART))으로 페이지 HTML에 넣음. 뉴스가 있으면 stock.js가 뉴스로 바꿈. 검색엔진도 읽음.
+- P1-4 KRW, USD 전환: 종목 페이지 재무표와 하위 재무 페이지에 KRW | USD 단추.
+  - 값 칸은 원 단위 값(data-k)을 담고, USD면 market.json의 USD/KRW로 백만 달러 표시.
+  - 선택은 브라우저에 저장. 연간, 분기, YoY 전환으로 표를 다시 그려도 유지. EPS, 비율, 주식 수 행은 바꾸지 않음.
+  - 확인: 삼성전자 TTM 매출 594,463.49 KRW Billions → 446,149.89 USD Millions (환율 1,332.43).
+  - 스크리너 전체 전환은 다음 단계(진행).
+- P1-5 US Access: 미국 ADR 상장 8종목(KB, SHG, WF, PKX, KEP, KT, SKM, LPL)의 Listing 칸에 NYSE 티커.
+  - EWY 편입, 비중은 iShares 보유 종목 파일 수집이 필요해 보류.
+  - 해외 브로커 거래 가능 여부는 확인 가능한 자료가 없어 넣지 않음(정확도 우선).
+- P1-6 Compare: 종목 페이지에 Compare 탭과 표(Peers와 같은 종목 최대 8곳).
+  - 칸: 시가총액($), P/E, P/B, ROE, 영업이익률, 매출 Y/Y, 배당수익률.
+  - 가격이 들어가는 값은 전일 종가 기준이라 하루 한 번만 바뀜.
+- P1-7 홈 칩: Value-up(KODEX Korea Value-up 구성), Buybacks, Export Surge(기업별 수출 B등급 전년 대비 순), New Contracts, Insider Buys, Insider Clusters, Upgrades, New Highs. 한국어판은 한글 표기.
+- P2-8 RSS: docs/feed.xml(모든 페이지 head에 rel=alternate), 복사용 한 줄 초안 docs/feed-latest.txt. i18n 주기마다 갱신. 외부 게시 없음.
+  - 항목: 최신 수출 발표 요약, 최근 7일 내부자 장내 매수(건수, 합계, 상위 10), 최근 7일 매출 대비 10% 이상 공급계약(상위 10).
+- P2-9 Copy Table: Markdown 표 복사 단추(페이지 주소 포함). 재무표, Compare, 수출 발표 요약, 종목 목록 페이지에 넣음.
+- 기타:
+  - 지배구조 머리 periodic report, DART와 per DART 삭제. 수출 종목 목록 첫 문단의 추정 방법 설명 삭제. 재무표 빈 행 Not yet collected from DART... → No data.
+  - 법인 이름 영문화: 국민은행 → Kookmin Bank, KB라이프생명 → KB Life Insurance (그룹명, 외래어, 업종 낱말 사전). 예전 Kook Min-eun-haeng처럼 사람 이름으로 잘못 읽던 것.

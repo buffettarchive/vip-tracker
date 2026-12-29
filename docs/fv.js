@@ -97,5 +97,52 @@
     "스포츠서울":"Sports Seoul","마이데일리":"MyDaily","스포츠조선":"Sports Chosun"};
   function org(n){ n = String(n || "").trim(); return KO ? n : ORG[n] || ORG[n.replace(/\s+/g, "")] || n; }
 
+
+  // Copy Table: buttons with data-copy="CSS selector of a table" copy it as a Markdown table (pastes cleanly into Reddit, Discord, Notion, Sheets)
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-copy]"); if (!b) return;
+    var tb = document.querySelector(b.getAttribute("data-copy")); if (!tb) return;
+    var rows = [].slice.call(tb.querySelectorAll("tr")).filter(function(r){ return r.offsetParent !== null; }).map(function(r){
+      return [].slice.call(r.children).map(function(c){ return c.innerText.replace(/\s+/g, " ").replace(/\|/g, "/").trim(); }); }).filter(function(r){ return r.join("").length; });
+    if (!rows.length) return;
+    var n = Math.max.apply(null, rows.map(function(r){ return r.length; }));
+    var line = function(r){ while (r.length < n) r.push(""); return "| " + r.join(" | ") + " |"; };
+    var md = [line(rows[0]), "|" + Array(n + 1).join(" --- |")].concat(rows.slice(1).map(line)).join("\n") + "\n\n" + location.href.split("#")[0];
+    var done = function(){ var t = b.textContent; b.textContent = KO ? "복사됨" : "Copied"; setTimeout(function(){ b.textContent = t; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md).then(done, function(){});
+    else { var ta = document.createElement("textarea"); ta.value = md; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (x) {} ta.remove(); }
+  });
+
+  // KRW / USD: statement tables (cells with data-k = value in won, header cell data-unit="krwb") switch between KRW billions and USD millions
+  (function(){
+    var cur = "KRW", fx = null, busy = false;
+    try { cur = localStorage.getItem("ks_cur") === "USD" ? "USD" : "KRW"; } catch (x) {}
+    var fmt = function(v){ return v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+    function apply(){
+      if (busy) return; busy = true;
+      var usd = cur === "USD" && fx;
+      [].forEach.call(document.querySelectorAll('[data-unit="krwb"]'), function(c){ c.textContent = usd ? "USD Millions" : "KRW Billions"; });
+      [].forEach.call(document.querySelectorAll("td[data-k]"), function(c){ var k = c.getAttribute("data-k"); if (k === "" || isNaN(+k)) return; var v = usd ? +k / fx / 1e6 : +k / 1e9; var t = fmt(v); if (c.textContent !== t) c.textContent = t; });
+      [].forEach.call(document.querySelectorAll("[data-cur]"), function(b){ b.innerHTML = '<span class="' + (cur === "KRW" ? "on" : "") + '">KRW</span><span class="' + (cur === "USD" ? "on" : "") + '">USD</span>'; });
+      busy = false;
+    }
+    function getFx(cb){
+      if (fx) return cb();
+      fetch("/market.json").then(function(r){ return r.json(); }).then(function(m){ var q = m && m.quotes && m.quotes["USD/KRW"]; fx = q && (q.price || q.prev_close) || null; cb(); }).catch(function(){ cb(); });
+    }
+    document.addEventListener("click", function(e){
+      var b = e.target.closest && e.target.closest("[data-cur]"); if (!b) return;
+      cur = cur === "KRW" ? "USD" : "KRW";
+      try { localStorage.setItem("ks_cur", cur); } catch (x) {}
+      getFx(apply);
+    });
+    var go = function(){
+      if (!document.querySelector("[data-cur]")) return;
+      if (cur === "USD") getFx(apply); else apply();
+      var t = null;
+      new MutationObserver(function(){ if (busy || cur !== "USD") return; clearTimeout(t); t = setTimeout(apply, 50); }).observe(document.body, {childList: true, subtree: true});
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  })();
   window.FV = { org: org, KO: KO, T: T, esc: esc, vol: vol, pct: pct, spct: spct, price: price, cls: cls, stock: stock, kst: kst };
 })();
