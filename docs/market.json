@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T08:34:44Z",
+  "updated_at": "2026-12-29T09:34:42Z",
   "quotes": {
     "KOSPI": {
       "price": 5238.44,
@@ -20,10 +20,10 @@
       "change_pct": -0.16
     },
     "USD/KRW": {
-      "price": 1329.16,
+      "price": 1329.58,
       "prev_close": 1333.25,
-      "change": -4.09,
-      "change_pct": -0.31
+      "change": -3.67,
+      "change_pct": -0.28
     },
     "KOSPI 200": {
       "price": 800.17,
@@ -62,40 +62,40 @@
       "change_pct": 0.25
     },
     "Crude Oil": {
-      "price": 80.65,
+      "price": 80.95,
       "prev_close": 79.89,
-      "change": 0.76,
-      "change_pct": 0.95
+      "change": 1.06,
+      "change_pct": 1.33
     },
     "Gold": {
-      "price": 3633.6,
+      "price": 3627.9,
       "prev_close": 3603.1,
-      "change": 30.5,
-      "change_pct": 0.85
+      "change": 24.8,
+      "change_pct": 0.69
     },
     "JPY/KRW": {
-      "price": 8.16,
+      "price": 8.15,
       "prev_close": 8.22,
       "change": -0.07,
-      "change_pct": -0.82
+      "change_pct": -0.9
     },
     "EUR/KRW": {
-      "price": 1418.5,
+      "price": 1418.9,
       "prev_close": 1427.5,
-      "change": -9.0,
-      "change_pct": -0.63
+      "change": -8.6,
+      "change_pct": -0.6
     },
     "CNY/KRW": {
-      "price": 199.38,
+      "price": 199.4,
       "prev_close": 200.25,
-      "change": -0.86,
-      "change_pct": -0.43
+      "change": -0.85,
+      "change_pct": -0.42
     },
     "USD/JPY": {
-      "price": 162.63,
+      "price": 162.72,
       "prev_close": 161.91,
-      "change": 0.73,
-      "change_pct": 0.45
+      "change": 0.81,
+      "change_pct": 0.5
     },
     "10-Year Treasury": {
       "price": 5.04,
@@ -2106,7 +2106,7 @@
         1336.33,
         1336.25,
         1333.25,
-        1329.16
+        1329.58
       ],
       "src": "Yahoo Finance"
     },
@@ -3785,7 +3785,7 @@
         1336.33,
         1336.25,
         1333.25,
-        1329.22
+        1329.83
       ],
       "src": "Yahoo Finance"
     }
