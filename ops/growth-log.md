@@ -371,3 +371,13 @@ Before -> After
 - 제목: 모든 종목을 {Name} ({code}.KS/.KQ) Stock Price and Quote로 통일. Jejuair → Jeju Air (DART 영문명 보정).
 - 사이트맵: sitemap-pages가 lists.json(빌드 순서상 한 주기 늦음) 대신 docs/list 디렉터리에서 직접 읽음. /list/ 75개 + 목록 첫 화면 = 76.
 - 상위 200에서 빠진 종목의 하위 주소는 빌드 때 지움(064760 등).
+
+## 2026-12-30 P0 3번 잔여
+
+- ipo 누락(002410 범양건영, 083660 CSA 코스믹): 두 곳 다 Yahoo 월봉이 없음(정리매매 구간). 네이버 월봉 전체 기간으로 보충하게 고치고(4b72d6716) naver_stock 실행. 다음 스크리너 빌드부터 반영.
+- 한세예스24홀딩스: 서울 주소는 찾은 글에 공장, 제조, 생산, 플랜트가 있을 때만 사업장으로 씀(강남구 본사 제외, 4b72d6716). 기업별 수출 force 재수집 실행.
+- 출처 표현: 낱말 단위로 지우는 desource 추가.
+  - 예: , according to the report / which the source describes as → described as / the report says that / (share as stated in the report)
+  - 숫자 없는 출처 문장(The source does not state...)과 자료 품평 문장(a discrepancy in the source 등)은 문장째 지움.
+  - 그 밖에는 숫자가 하나라도 바뀌면 원문 유지.
+  - 결과: 211 → 69페이지.

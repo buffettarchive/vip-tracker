@@ -899,11 +899,43 @@ def nodash(s):
     return re.sub(r"\s*\u2014\s*", ", ", s)
 
 
+_SRC = r"(?:the (?:source|report|filing|business report|annual report|document))"
+_DESRC = [
+    (re.compile(r"\s*\((?:share )?(?:as stated in|per|according to|from|cover page of) " + _SRC + r"\)", re.I), ""),
+    (re.compile(r",?\s*(?:according to|as stated in|as described in|per) " + _SRC + r"(?=[.,;:)]|$)", re.I), ""),
+    (re.compile(r"\b(?:,\s*)?(?:which|that) " + _SRC + r" (?:describes|views|calls|presents|cites|lists|characterizes|identifies) (?:it |them )?as\b", re.I), ", described as"),
+    (re.compile(r"\b(?:described|presented|cited|listed|characterized|identified|viewed|named) (?:by|in) " + _SRC + r" as\b", re.I), "described as"),
+    (re.compile(r"\b" + _SRC + r" (?:says|states|notes|reports|mentions|indicates|explains|adds) (?:that )?", re.I), ""),
+    (re.compile(r"\b(?:data )?cited in " + _SRC + r"\b", re.I), "data"),
+    (re.compile(r"\bIn " + _SRC + r"(?:&#x27;|')s ", re.I), "In the "),
+    (re.compile(r"\b(?:as )?(?:stated|noted|reported|mentioned|shown|described) in " + _SRC + r",?\s*", re.I), ""),
+    (re.compile(r"\s*\((?:as stated in|per|according to|from|cover page of) " + _SRC + r"\)", re.I), ""),
+    (re.compile(r"\s*\(share as stated in " + _SRC + r"\)", re.I), ""),
+]
+_SRC_SENT = re.compile(r"[^.]*\b" + _SRC + r"\b[^.]*\.\s*", re.I)
+
+
+def desource(t):
+    """출처 표현을 낱말 단위로 지움. 숫자는 하나도 바꾸지 않음 (숫자가 달라지면 원문 유지). 숫자 없는 출처 문장(The source does not state...)은 문장째"""
+    if not t or not isinstance(t, str) or not re.search(_SRC, t, re.I):
+        return t
+    # 출처끼리 숫자가 다르다는 식의 메타 문장은 숫자가 있어도 문장째 (사실이 아니라 자료 품평)
+    t = re.sub(r"[^.]*\b(?:discrepanc|inconsistent|differ slightly|figures differ|labels the period|within the source|in the source)[^.]*\.\s*", "", t, flags=re.I).strip() or t
+    x = t
+    for rx, rp in _DESRC:
+        x = rx.sub(rp, x)
+    x = _SRC_SENT.sub(lambda m: "" if not re.search(r"\d", m.group(0)) else m.group(0), x)
+    x = re.sub(r"\s{2,}", " ", x).replace(" ,", ",").replace(" .", ".").strip()
+    x = re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), x)
+    num = lambda s_: sorted(x_.rstrip(".,") for x_ in re.findall(r"\d[\d,.]*", s_))
+    return x if x and num(x) == num(t) else t
+
+
 def restyle(t):
-    """출처를 가리키는 표현이 있는 문단을 fix_profile_style.py가 고친 문단으로 (표에 없으면 그대로)"""
+    """출처를 가리키는 표현이 있는 문단을 fix_profile_style.py가 고친 문단으로 (표에 없으면 그대로), 그래도 남은 출처 표현은 desource로"""
     if not t or not isinstance(t, str):
         return t
-    return STYLE.get(t, t)
+    return desource(STYLE.get(t, t))
 
 
 def lead_name(p, name, ko):
