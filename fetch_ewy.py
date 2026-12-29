@@ -28,8 +28,20 @@ def main():
         print("상품 페이지", pg.status_code, pg.url, "CSV 링크", url)
     except Exception as e:
         print("상품 페이지 실패", e)
-    r = requests.get(url, headers=H, timeout=60) if url else requests.get(URL, params={"fileType": "csv", "fileName": "EWY_holdings", "dataType": "fund"}, headers=H, timeout=60)
-    print("HTTP", r.status_code, len(r.text), repr(r.text[:200]))
+    cands = ([url] if url else []) + [f"https://www.ishares.com/us/products/239681/{slug}/1467271812596.ajax?fileType=csv&fileName=EWY_holdings&dataType=fund"
+                                      for slug in ("ishares-msci-south-korea-capped-etf", "ishares-msci-south-korea-etf", "fund")]
+    r = None
+    for u in cands:
+        try:
+            r = requests.get(u, headers=H, timeout=60)
+        except Exception as e:
+            print("실패", u, e)
+            continue
+        print("HTTP", r.status_code, len(r.text), u, repr(r.text[:80]))
+        if r.status_code == 200 and "Ticker," in r.text[:5000]:
+            break
+    if r is None:
+        sys.exit(0)
     if r.status_code != 200:
         sys.exit(0)
     text = r.text.lstrip("\ufeff")
