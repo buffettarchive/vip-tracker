@@ -9,6 +9,7 @@ ETF 고유 항목(운용사, 기초지수, 총보수, 순자산, 자금 유입, 
 자료: docs/etf.json, screener_cache/etf_raw.json, screener_cache/etf_en.json (fetch_etf.py가 만듦)
 """
 import json
+import os
 import re
 from urllib.parse import quote
 
@@ -101,6 +102,23 @@ def main():
     print(f"[build_etfs] ETF 페이지 {len(rows)}개 중 {changed}개 갱신")
 
 
+LIST_KW = [("semiconductor-stocks", r"semiconductor|chip"), ("battery-stocks", r"battery|2nd battery|secondary"), ("defense-stocks", r"defen[cs]e|aerospace"),
+           ("shipbuilding-stocks", r"shipbuild|shipping|ship"), ("biotech-stocks", r"bio"), ("pharmaceutical-stocks", r"pharma|healthcare"), ("beauty-cosmetics-stocks", r"cosmetic|beauty"),
+           ("entertainment-kpop-stocks", r"entertainment|k-pop|media|content"), ("game-stocks", r"game"), ("auto-stocks", r"auto|car|vehicle|mobility"), ("steel-stocks", r"steel|metal"),
+           ("chemical-stocks", r"chemical"), ("display-stocks", r"display"), ("bank-stocks", r"bank|financ")]
+
+
+def related_list(r):
+    """국내 주식 ETF의 테마, 섹터와 맞는 종목 목록 페이지 (/list/)"""
+    if (r.get("region") or "").lower() not in ("south korea", "korea", ""):
+        return None
+    txt = " ".join(str(r.get(k) or "") for k in ("sect", "tag", "name", "idx")).lower()
+    for slug_, rx in LIST_KW:
+        if re.search(rx, txt) and os.path.exists(f"docs/list/{slug_}/index.html"):
+            return slug_
+    return None
+
+
 def holding_name(nm, D, ko_t, ko_en):
     """구성종목 이름: 국내 상장 종목이면 영문명과 주식 페이지 링크, 아니면 규칙과 번역 사전"""
     from fetch_etf import hold_rule, tick_of
@@ -130,9 +148,16 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
     t, name, ko = r["t"], r.get("name") or r.get("ko"), r.get("ko")
     w = raw.get("wise") or {}
     idx = r.get("idx")
-    title = f"{name} ({t}) ETF Price, Holdings and Fund Flows | koreanstocks"
+    title = f"{name} ({t}.KS) ETF Price, Holdings and Fund Flows | koreanstocks"
     summ = (D.get("summary") or {}).get((raw.get("summary") or "").strip())
-    desc = f"{name} ({ko}, KOSPI: {t}) ETF: price, chart, holdings, fund flows, expense ratio and returns" + (f", tracking the {idx}" if idx else "") + ". In English."
+    # 검색 설명문: 숫자 먼저 (순자산 달러, 보수, 1년 수익률, 분배율), 180자 이내
+    nums_ = ([f"AUM {big(r.get('aum_usd'), '$')}"] if r.get("aum_usd") else []) + ([f"expense ratio {r['fee']:.4g}%"] if r.get("fee") is not None else []) + \
+            ([f"1-year return {r['r1y']:+.2f}%"] if r.get("r1y") is not None else []) + ([f"dividend yield {r['dy']:.2f}%"] if r.get("dy") else [])
+    desc = f"{name} ({t}.KS) ETF: " + ", ".join(nums_) + "." + (f" Tracks the {idx}." if idx else "") + " Holdings and fund flows in English."
+    if len(desc) > 180:
+        desc = f"{name} ({t}.KS) ETF: " + ", ".join(nums_) + ". Holdings and fund flows in English."
+    if len(desc) > 180:
+        desc = f"{name} ({t}.KS) ETF: " + ", ".join(nums_) + "."
     lev = r.get("lev")
     hedge = "Hedged" if re.search(r"\(H\)|\(합성 H\)|H\)$", ko or "") else "-"
     cu = w.get("cu") or []
@@ -185,7 +210,7 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
         top_html = ('<div class="th"><div class="hh">' + ("Top 10 Holdings" if weighted else "Holdings, Largest by Shares per CU") + '</div><table class="st bd"><colgroup><col><col style="width:22%"><col style="width:24%"></colgroup>'
                     '<thead><tr><th>Name</th><th class="r">% Holdings</th><th class="r">Shares per CU</th></tr></thead><tbody>' + "".join(trs) + "</tbody></table>"
                     + (f'<p class="hn">{"Percent of portfolio in top 10 holdings " + format(top10w, ".2f") + " %. " if top10w else ""}{n0(r.get("nh"))} holdings in total. '
-                       f'Creation unit basket as of {date_en(asof)}.{"" if weighted else " Weights are not published for this fund; shares are per creation unit (CU)."}</p>') + "</div>")
+                       '</p>') + "</div>")
     hold_html = f'<div class="blk eh" id="holdings"><div class="hbk"><div class="hh0">Holdings Breakdown</div>{hb or "<p class=hn>No breakdown published.</p>"}</div>{top_html}</div>' if (hb or top_html) else ""
     # 자금 유입 (네이버 누적 순유입, 기간별)
     per_f = [("1W", "1w"), ("1M", "1m"), ("3M", "3m"), ("6M", "6m"), ("YTD", "Ytd"), ("1Y", "1y")]
@@ -203,6 +228,9 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
            (f'<span>{esc(r.get("region"))}</span>' if r.get("region") else "") + f'<span>{esc(r.get("asset") or "")}</span><a href="etf.html">KOSPI</a>'
     facts = [("ETF", esc(name) + (f' <span lang="ko">{esc(ko)}</span>' if ko and ko != name else "")), ("Listing", f"KOSPI: {t}"), ("Sponsor", esc(r.get("iss") or "-")), ("Index", esc(idx or "-")),
              ("Inception", date_en(raw.get("listed")))]
+    rl = related_list(r)
+    if rl:
+        facts.append(("Related Stocks", f'<a href="/list/{rl}/">{esc(rl.replace("-stocks", "").replace("-", " ").title())} stocks</a>'))
     url = (w.get("url") or "").strip()
     if url:
         u = url if url.startswith("http") else "https://" + url

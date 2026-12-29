@@ -127,9 +127,24 @@ def main():
     titles["export-stocks"] = "Korean Export Stocks"
     sec_of = {r.get("ind"): r.get("sec") for r in rows if r.get("ind") and r.get("sec")}
 
+    # 주제와 맞는 국내 ETF (순자산 큰 순서 5개)
+    try:
+        from build_etfs import related_list
+        ej = json.load(open("docs/etf.json", encoding="utf-8"))
+        ers = [dict(zip(ej["meta"]["fields"], x)) for x in ej["rows"]]
+    except Exception:
+        related_list, ers = None, []
+    etf_by = {}
+    for e in sorted(ers, key=lambda e: -(e.get("aum") or 0)):
+        k_ = related_list(e) if related_list else None
+        if k_ and len(etf_by.setdefault(k_, [])) < 5:
+            etf_by[k_].append(e)
+
     def rel(me, sec=None):
         """같은 섹터의 다른 업종 목록과 섹터 목록, 주제 목록 (Finviz 종목 페이지 분류 줄처럼 상위, 같은 층 이동)"""
         out = []
+        if etf_by.get(me):
+            out.append('<p class="rel">Related ETFs: ' + "".join(f'<a href="stock/{e["t"]}/">{esc(e.get("name") or e["t"])}</a>' for e in etf_by[me]) + "</p>")
         if sec and sec in sec_map:
             sib = sorted({ind_map[i] for i, sc in sec_of.items() if sc == sec and i in ind_map} - {me})
             out.append(f'<p class="rel">{esc(sec)}: <a href="list/{sec_map[sec]}/">{esc(titles.get(sec_map[sec], sec))}</a>' +

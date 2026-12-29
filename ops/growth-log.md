@@ -567,3 +567,13 @@ Before -> After
   - 상위 600 모두 180자 이내. 넘치면 마지막 문장을 뺌.
   - 출처 표현 0. 남은 검색어 일치는 outsourced, evaporation sources, OZ Report 같은 일반 낱말뿐.
   - 예: Nota (486990.KQ) stock: ₩19,490 ($14.65), market cap $312.43M. Financials and insider trades in English.
+- 2 ETF 1,206 페이지:
+  - 제목: {Name} ({code}.KS) ETF Price, Holdings and Fund Flows로 종목과 같은 티커 표기.
+  - 설명문: 숫자 먼저, 180자 이내, 출처 표현과 한글 0.
+    - Before: KODEX 200 (KODEX 200, KOSPI: 069500) ETF: price, chart, holdings, fund flows, expense ratio and returns, tracking the KOSPI 200. In English.
+    - After: KODEX 200 (069500.KS) ETF: AUM $15.67B, expense ratio 0.15%, 1-year return +35.93%, dividend yield 2.25%. Tracks the KOSPI 200. Holdings and fund flows in English.
+  - 보유 종목 표 아래 부연 문장 삭제: Creation unit basket as of..., Weights are not published for this fund...
+  - 내부 링크:
+    - 국내 주식 테마 ETF 193곳에 Related Stocks(예: KODEX Semiconductor → /list/semiconductor-stocks/).
+    - /list/ 주제 페이지에 Related ETFs(순자산 상위 5).
+    - 보유 종목 → 종목 페이지, 종목 → Held by ETF 링크는 기존.
