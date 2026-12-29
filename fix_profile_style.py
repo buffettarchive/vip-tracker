@@ -31,7 +31,7 @@ def needs(text):
     return bool(META.search(text) or STRONG.search(text) or len(AIW.findall(text)) >= 2)
 
 
-FIELDS = ("tagline", "overview", "products", "customers", "competition", "governance", "points", "risks")
+FIELDS = ("tagline", "overview", "products", "customers", "competition", "milestones", "segments", "governance", "points", "risks")
 
 SYSTEM = """You edit company profile paragraphs for a US-style stock research website (think Finviz or StockAnalysis company profiles).
 Each input paragraph refers to its own source somewhere (for example "the source says", "according to the report", "the report expects", "the company describes it as", "Source:").
