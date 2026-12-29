@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T13:39+09:00",
+  "updated_at": "2026-12-29T13:49+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261229000241",
+  "last_seen": "20261229000256",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -21,6 +21,25 @@
     "20261229000165"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261229000256",
+      "rcept_dt": "2026-12-29",
+      "corp_name": "자연과환경",
+      "stock_code": "043910",
+      "market": "KOSDAQ",
+      "corp_code": "00418379",
+      "repror": "데이터테크놀로지",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "1,181,719",
+      "total_cnt": "1,181,719",
+      "irds_rate": "10.10",
+      "hold_rate": "10.10",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261229000256&dcm_no=11725387",
+      "dcm_no": "11725387"
+    },
     {
       "rcept_no": "20261229000241",
       "rcept_dt": "2026-12-29",
