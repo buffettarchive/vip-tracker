@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T11:09+09:00",
+  "updated_at": "2026-12-29T11:19+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261229000126",
+  "last_seen": "20261229000150",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -16,9 +16,48 @@
     "20261229000096",
     "20261229000109",
     "20261229000114",
-    "20261229000117"
+    "20261229000117",
+    "20261229000140"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261229000150",
+      "rcept_dt": "2026-12-29",
+      "corp_name": "디지틀조선",
+      "stock_code": "033130",
+      "market": "KOSDAQ",
+      "corp_code": "00231442",
+      "repror": "박현일",
+      "ofcps": "이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "3,000",
+      "total_cnt": "3,000",
+      "irds_rate": "0.01",
+      "hold_rate": "0.01",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261229000150&dcm_no=11724998",
+      "dcm_no": "11724998"
+    },
+    {
+      "rcept_no": "20261229000143",
+      "rcept_dt": "2026-12-29",
+      "corp_name": "매커스",
+      "stock_code": "093520",
+      "market": "KOSDAQ",
+      "corp_code": "00596677",
+      "repror": "TheMiriStrategicEmergingMarketsFundLP",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "50,200",
+      "total_cnt": "1,482,888",
+      "irds_rate": "0.42",
+      "hold_rate": "12.46",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261229000143&dcm_no=11724981",
+      "dcm_no": "11724981"
+    },
     {
       "rcept_no": "20261229000126",
       "rcept_dt": "2026-12-29",
