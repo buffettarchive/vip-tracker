@@ -7,6 +7,7 @@
 import html
 import json
 import os
+import re
 
 from build_stocks import shell, write_if_changed, SITE, esc
 import listslug
@@ -57,6 +58,22 @@ def usd(v):
     return "$" + (f"{v / 1e9:,.2f}B" if a >= 1e9 else f"{v / 1e6:,.0f}M")
 
 
+def ld_list(title, desc, canon, body):
+    """CollectionPage + ItemList (표에 있는 종목 순서대로 50개)"""
+    seen, items = set(), []
+    for t, nm in re.findall(r'href="stock/([0-9A-Z]{6})/">([^<]+)</a>', body):
+        if t in seen or nm == t:
+            continue
+        seen.add(t)
+        items.append({"@type": "ListItem", "position": len(items) + 1, "url": f"{SITE}/stock/{t}/", "name": html.unescape(nm)})
+        if len(items) >= 50:
+            break
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": canon}
+    if items:
+        ld["mainEntity"] = {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}
+    return json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+
+
 def page(slug, title, desc, body, canon):
     head, header, foot = shell()
     h = head + f"""<title>{esc(title)} | koreanstocks</title>
@@ -65,6 +82,7 @@ def page(slug, title, desc, body, canon):
 <meta property="og:title" content="{esc(title)}" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{canon}" />
+<script type="application/ld+json">{ld_list(title, desc, canon, body)}</script>
 {CSS}</head>
 <body>
 <!--fv:top-->

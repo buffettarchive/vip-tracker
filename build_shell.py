@@ -151,6 +151,9 @@ def make_etf():
     html = html.replace("koreanstocks.net/screener.html", "koreanstocks.net/etf.html").replace("koreanstocks.net/ko/screener.html", "koreanstocks.net/ko/etf.html")
     html = html.replace('<base href="/" />', '<base href="/" />\n<script>window.KS_ETF = 1;</script>', 1)
     html = html.replace('aria-label="My Stock Presets"', 'aria-label="My ETF Presets"')
+    html = html.replace('"name":"Korean Stock Screener"', '"name":"Korean ETF Screener"').replace(
+        '"description":"Screen every KOSPI and KOSDAQ stock by valuation, financials, technicals and ownership, in English."',
+        '"description":"Screen every ETF listed in Korea by sponsor, expense ratio, assets, fund flows and returns, in English."')
     html = re.sub(r'<h1([^>]*)>[^<]*</h1>', r'<h1\1>Korean ETF Screener</h1>', html, count=1)
     open("docs/etf.html", "w", encoding="utf-8").write("<!-- 자동 생성 파일입니다. 수정은 screener.html에서 하고 build_shell.py를 실행하세요 -->\n" + html.split("\n", 1)[1] if html.startswith("<!--") else "<!-- 자동 생성 파일입니다. 수정은 screener.html에서 하고 build_shell.py를 실행하세요 -->\n" + html)
 

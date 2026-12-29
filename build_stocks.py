@@ -1577,6 +1577,7 @@ def compare_pages():
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="{esc(title)}" />
 <meta name="twitter:description" content="{esc(desc)}" />
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": canon, "about": [{"@type": "Corporation", "name": ROWS_T[x].get("name"), "tickerSymbol": f"KRX:{x}", "url": f"{SITE}/stock/{x}/"} for x in ts if x in ROWS_T]}, ensure_ascii=False).replace("</", "<\\/")}</script>
 {CMP_CSS}
 </head>
 <body>

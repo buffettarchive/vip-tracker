@@ -80,7 +80,9 @@ def main():
 <meta name="description" content="{esc(one.replace(' and the KRX stocks most exposed:', '. Top KRX stocks by estimated exports.'))}" />
 <link rel="canonical" href="{canon}" />
 <meta property="og:title" content="{esc(title)}" />
+<meta property="og:description" content="{esc(one.replace(' and the KRX stocks most exposed:', '. Top KRX stocks by estimated exports.'))}" />
 <meta property="og:url" content="{canon}" />
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": one.replace(" and the KRX stocks most exposed:", ". Top KRX stocks by estimated exports."), "url": canon, "about": {"@type": "Thing", "name": "Korea exports"}}, ensure_ascii=False)}</script>
 {CSS}</head>
 <body>
 <!--fv:top-->

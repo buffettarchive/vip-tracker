@@ -577,3 +577,12 @@ Before -> After
     - 국내 주식 테마 ETF 193곳에 Related Stocks(예: KODEX Semiconductor → /list/semiconductor-stocks/).
     - /list/ 주제 페이지에 Related ETFs(순자산 상위 5).
     - 보유 종목 → 종목 페이지, 종목 → Held by ETF 링크는 기존.
+- 3-2 구조화 데이터, OG 점검: 상위 100 종목, /compare/ 230, /exports-report/ 2, /list/ 76, 허브 5.
+  - canonical, description, og:title, og:description, og:url, og:image 누락 0. JSON-LD 파싱 오류 0.
+  - 채운 것:
+    - /compare/: WebPage + 비교 종목 Corporation(tickerSymbol KRX).
+    - /list/: CollectionPage + ItemList(표 순서 50종목).
+    - /exports-report/: og:description, WebPage.
+    - 스크리너: WebApplication(무료).
+    - 내부자: WebPage.
+    - ETF 스크리너: 주식 스크리너 이름이 복제돼 있던 JSON-LD를 Korean ETF Screener로 바로잡음.
