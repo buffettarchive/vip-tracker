@@ -76,7 +76,7 @@
     var hit = L.filter(function(x){ return x[0] === code; })[0];
     if (hit && location.pathname !== "/stock/" + code + "/"){ location.replace("/stock/" + code + "/"); return; }
     document.querySelector(".nf h1").textContent = "No page for " + code;
-    document.querySelector(".nf p").innerHTML = "This company is not covered yet. It may be newly listed, suspended or delisted. Search another company above, or see its filings on <a href=\"https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=" + code + "\" target=\"_blank\" rel=\"noopener\">DART</a>.";
+    document.querySelector(".nf p").innerHTML = "This company is not covered yet. It may be newly listed, suspended or delisted. Search another company above, or see <a href=\"https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=" + code + "\" target=\"_blank\" rel=\"noopener\">its filings</a>.";
   }).catch(function(){});
 })();
 </script>

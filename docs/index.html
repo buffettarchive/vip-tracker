@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="naver-site-verification" content="6a07b5913b5ed5318875354c39e3d21ce086e524" />
 <title>koreanstocks - Korean Stock Screener, Market Map and Insider Trading</title>
-<meta name="description" content="Korean stock market in English: KOSPI and KOSDAQ charts, heatmap, top gainers and losers, and a quote page for every ticker, such as Samsung Electronics 005930 and SK hynix 000660, with share price, chart and DART filings." />
+<meta name="description" content="Korean stock market in English: KOSPI and KOSDAQ charts, heatmap, top gainers and losers, and a quote page for every ticker, such as Samsung Electronics 005930 and SK hynix 000660, with share price, chart and filings." />
 <link rel="canonical" href="https://koreanstocks.net/" />
 <link rel="alternate" hreflang="en" href="https://koreanstocks.net/" />
 <link rel="alternate" hreflang="ko" href="https://koreanstocks.net/ko/" />
@@ -219,13 +219,13 @@ table.mk td{height:21px}
   <div class="row4">
     <table class="st bd mk" id="mkI"></table>
     <div class="ipo" id="ipo" hidden></div>
-    <div class="first" id="first"><b>First Time Here?</b><span>Screen every KOSPI and KOSDAQ stock with English data from KRX and DART filings.</span><div class="bt"><a href="screener.html">Open the Screener</a><button type="button" id="fclose">Close</button></div></div>
+    <div class="first" id="first"><b>First Time Here?</b><span>Screen every KOSPI and KOSDAQ stock in English.</span><div class="bt"><a href="screener.html">Open the Screener</a><button type="button" id="fclose">Close</button></div></div>
     <table class="st bd mk" id="mkF"></table>
   </div>
   <section class="elite" id="elite" hidden>
     <button type="button" class="ex" id="eclose" aria-label="Close">&times;</button>
     <h2 id="e-h">Smarter Korean Stock Research Starts with Elite</h2>
-    <p id="e-p">Ten years of DART financial statements, saved screens and watchlists, CSV export and no ads.</p>
+    <p id="e-p">Ten years of financial statements, saved screens and watchlists, CSV export and no ads.</p>
     <a class="ecta" href="pricing.html" id="e-a">Subscribe to Elite</a>
   </section>
 </main>
@@ -641,7 +641,7 @@ table.mk td{height:21px}
     var b = document.getElementById("elite"), until = 0; try { until = +localStorage.getItem("ks_elite_x") || 0; } catch(e){}
     var u = null; try { u = JSON.parse(localStorage.getItem("ks_user") || "null"); } catch(e){}
     if (Date.now() < until || (u && u.plan === "elite")) return;
-    if (KO){ document.getElementById("e-h").textContent = "더 똑똑한 한국 주식 리서치, Elite에서 시작하세요"; document.getElementById("e-p").textContent = "10년치 DART 재무제표, 저장 스크린과 관심종목, CSV 내보내기, 광고 없음."; document.getElementById("e-a").textContent = "Elite 구독"; }
+    if (KO){ document.getElementById("e-h").textContent = "더 똑똑한 한국 주식 리서치, Elite에서 시작하세요"; document.getElementById("e-p").textContent = "10년치 재무제표, 저장 스크린과 관심종목, CSV 내보내기, 광고 없음."; document.getElementById("e-a").textContent = "Elite 구독"; }
     b.hidden = false;
     document.getElementById("eclose").onclick = function(){ b.hidden = true; try { localStorage.setItem("ks_elite_x", String(Date.now() + 30 * 864e5)); } catch(e){} };
   })();

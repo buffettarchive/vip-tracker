@@ -353,7 +353,7 @@ def sub2(x, y):
 
 def fin_html(ft, *_):
     if not ft:
-        return '<p class="empty">DART has no annual financial statements in Korean won for this company yet.</p>'
+        return '<p class="empty">No annual financial statements yet.</p>'
     cols = ft["cols"]
     ny = sum(1 for c in cols if c["kind"] == "y")
     nq = len(cols) - ny
@@ -466,7 +466,7 @@ def insider_html(items):
     if not items:
         return '<p class="empty">No open market purchases by insiders on record.</p>'
     h = ['<div class="tw"><table class="lst cut"><thead><tr><th class="l">Date</th><th class="l">Insider</th><th class="l">Position</th>'
-         '<th class="l">Type</th><th>Shares bought</th><th>Stake after</th><th class="l">DART</th></tr></thead><tbody>']
+         '<th class="l">Type</th><th>Shares bought</th><th>Stake after</th><th class="l">Filing</th></tr></thead><tbody>']
     for i, x in enumerate(items[:200]):
         hold = pct(x.get("hold_rate")) if (float(x.get("hold_rate") or 0) > 0) else "-"
         h.append(f'<tr{tr(i)}><td class="l">{date_en(x["rcept_dt"])}</td><td class="l">{esc(person(x.get("repror")))}</td><td class="l">{esc(role_en(x))}</td>'
@@ -479,7 +479,7 @@ def fund_html(items):
     if not items:
         return '<p class="empty">None of the funds we track has filed a 5% stake report on this company.</p>'
     h = ['<div class="tw"><table class="lst cut"><thead><tr><th class="l">Date</th><th class="l">Fund</th><th class="l">Filing</th>'
-         '<th>Stake before</th><th>Stake after</th><th class="l">DART</th></tr></thead><tbody>']
+         '<th>Stake before</th><th>Stake after</th><th class="l">Filing</th></tr></thead><tbody>']
     for i, x in enumerate(items[:200]):
         f = FIRM_EN.get(x.get("firm"), x.get("firm"))
         h.append(f'<tr{tr(i)}><td class="l">{date_en(x["rcept_dt"])}</td><td class="l">{esc(f)}</td><td class="l">{KIND_EN.get(x.get("kind"), "Stake report")}</td>'
@@ -492,7 +492,7 @@ def buyback_html(items):
     if not items:
         return '<p class="empty">No share buyback decisions on record.</p>'
     h = ['<div class="tw"><table class="lst cut"><thead><tr><th class="l">Date</th><th class="l">Decision</th><th>Common shares</th>'
-         '<th>Amount (KRW billion)</th><th class="l">Purpose</th><th class="l">DART</th></tr></thead><tbody>']
+         '<th>Amount (KRW billion)</th><th class="l">Purpose</th><th class="l">Filing</th></tr></thead><tbody>']
     for i, x in enumerate(items[:200]):
         kind = {"취득": "Buyback", "소각": "Cancellation"}.get(x.get("type"), "Treasury shares")
         why = EN.get("text", {}).get(x.get("acq_purpose") or "", "") if x.get("acq_purpose") else ""
@@ -587,8 +587,8 @@ def contracts_html(t, n=15):
                     f'<td class="c">{date_short(c.get("start") or "") or "-"}</td><td class="c">{date_short(c.get("end") or "") or "-"}</td><td class="c">{st}</td>'
                     f'<td class="r">{link(c.get("rno_last") or c.get("rno"), date_short(c.get("upd") or c["d"]))}</td></tr>')
     return ('<div class="blk" id="contracts"><table class="st bd ins"><colgroup><col style="width:8%"><col style="width:24%"><col style="width:18%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col></colgroup>'
-            '<thead><tr><th>Supply Contracts</th><th>Contract</th><th>Counterparty</th><th class="r" title="Contract amount in the DART filing, KRW. * revised by a later amended filing">Amount</th>'
-            '<th class="r" title="Contract amount as a share of the latest annual revenue, as stated in the filing">% of Sales</th><th class="c">Start</th><th class="c">End</th><th class="c">Status</th><th class="r">DART Filing</th></tr></thead><tbody>'
+            '<thead><tr><th>Supply Contracts</th><th>Contract</th><th>Counterparty</th><th class="r">Amount</th>'
+            '<th class="r">% of Sales</th><th class="c">Start</th><th class="c">End</th><th class="c">Status</th><th class="r">Filing</th></tr></thead><tbody>'
             + "".join(rows) + "</tbody></table></div>")
 
 
@@ -953,15 +953,19 @@ _DESRC = [
     (re.compile(r"\s*\((?:as stated in|per|according to|from|cover page of) " + _SRC + r"\)", re.I), ""),
     (re.compile(r"\s*\(share as stated in " + _SRC + r"\)", re.I), ""),
 ]
-_SRC_SENT = re.compile(r"[^.]*\b" + _SRC + r"\b[^.]*\.\s*", re.I)
+_SRC_SENT = re.compile(r"(?:(?<=^)|(?<=[.!?] ))(?:[^.]|\.(?=\d))*?\b" + _SRC + r"\b(?:[^.]|\.(?=\d))*\.\s*", re.I)
 
 
 def desource(t):
     """출처 표현을 낱말 단위로 지움. 숫자는 하나도 바꾸지 않음 (숫자가 달라지면 원문 유지). 숫자 없는 출처 문장(The source does not state...)은 문장째"""
-    if not t or not isinstance(t, str) or not re.search(_SRC, t, re.I):
+    if not t or not isinstance(t, str):
+        return t
+    t = re.sub(r"\b(?:the |a |an )?DART (?=(?:filing|disclosure|report|business report|annual report|registration)s?\b)", lambda m: "a " if m.group(0).lower().startswith("a ") else ("the " if m.group(0).lower().startswith("the ") else ""), t)
+    t = re.sub(r",?\s*(?:on|in|via|from|to) DART\b", "", t)
+    if not re.search(_SRC, t, re.I):
         return t
     # 출처끼리 숫자가 다르다는 식의 메타 문장은 숫자가 있어도 문장째 (사실이 아니라 자료 품평)
-    t = re.sub(r"[^.]*\b(?:discrepanc|inconsistent|differ slightly|figures differ|labels the period|within the source|in the source)[^.]*\.\s*", "", t, flags=re.I).strip() or t
+    t = re.sub(r"(?:(?<=^)|(?<=[.!?] ))(?:[^.]|\.(?=\d))*?\b(?:discrepanc|inconsistent|differ slightly|figures differ|labels the period|within the source|in the source|report body|the cover gives|cover page gives)(?:[^.]|\.(?=\d))*\.\s*", "", t, flags=re.I).strip() or t
     x = t
     for rx, rp in _DESRC:
         x = rx.sub(rp, x)
@@ -1030,13 +1034,6 @@ def profile_html(t, name, ko, prof, notes, lang="en"):
     if prof.get("milestones"):
         b.append("<h3>Milestones</h3><ul>" + "".join(f'<li><b>{esc(str(x.get("year") or ""))}</b> {esc(L(x))}</li>' for x in prof["milestones"] if L(x)) + "</ul>")
     b.append("</div></div>")
-    src = prof.get("source") or {}
-    if src.get("type") == "kirs":
-        b.append(f'<div class="src">Written by koreanstocks from facts in the Korea IR Service (KIRS) research report of {esc(date_en(src.get("date", "").replace("-", "")))}'
-                 + (f', <a href="{esc(src["page"])}" target="_blank" rel="noopener nofollow">source report</a>' if src.get("page") else "") + ". Forecasts are the report's view.</div>")
-    elif src.get("type") == "dart":
-        b.append(f'<div class="src">Written by koreanstocks from the business section of the ' + ("DART registration statement filed for the listing" if src.get("doc") == "prospectus" else "latest DART annual report") + ''
-                 + (f', <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo={esc(src["rcept_no"])}" target="_blank" rel="noopener">original filing</a>' if src.get("rcept_no") else "") + ".</div>")
     b.append("</div>")
     out.append("".join(b))
     return "".join(out)
@@ -1087,9 +1084,8 @@ def insider_static(names, path="docs/insider.html", n=50):
         return
     d_ = lambda d: (lambda x: f"{INS_MON[int(x[4:6]) - 1]} {x[6:8]} '{x[2:4]}" if len(x) >= 8 else "-")(str(d or "").replace("-", ""))
     n0 = lambda v: f"{abs(v):,.0f}" if v is not None else ""
-    tip = "Date of the change as reported to DART. For trades on the exchange this is the settlement date, two business days after the trade."
     h = ['<colgroup><col style="width:7.1%"><col style="width:20%"><col style="width:20%"><col style="width:5.9%"><col style="width:8.2%"><col style="width:5.9%"><col style="width:8.2%"><col style="width:8.2%"><col style="width:8.2%"><col style="width:8.3%"></colgroup>',
-         f'<thead><tr><th>Ticker</th><th>Owner</th><th>Relationship</th><th title="{tip}">Date</th><th class="c">Transaction</th><th class="r">Cost</th><th class="r">#Shares</th><th class="r">Value (KRW)</th><th class="r">#Shares Total</th><th class="c">DART Filing</th></tr></thead><tbody>']
+         f'<thead><tr><th>Ticker</th><th>Owner</th><th>Relationship</th><th>Date</th><th class="c">Transaction</th><th class="r">Cost</th><th class="r">#Shares</th><th class="r">Value (KRW)</th><th class="r">#Shares Total</th><th class="c">Filing</th></tr></thead><tbody>']
     for r in buys:
         val = abs((r[8] or 0) * (r[9] or 0))
         go = f"/stock/{r[2]}/"
@@ -1267,7 +1263,7 @@ def sub_pages(r, sd):
                 + (f'<div class="blk"><div class="h">Cash Flow</div><div class="stw"><table class="stt">{cf}</table></div></div>' if cf else "")
                 )
         pages["financials"] = ("Financials", f"{name} ({yt}) Financial Statements: Income Statement, Balance Sheet, Cash Flow",
-                               f"{name} ({ko}, {r['x']}:{t}) annual income statement, balance sheet and cash flow{', ' + span if span else ''}, in KRW billions from DART filings in English.", body)
+                               f"{name} ({ko}, {r['x']}:{t}) annual income statement, balance sheet and cash flow{', ' + span if span else ''}, in KRW billions.", body)
     if t in EXPFIRM:
         c = EXPFIRM[t][0]
         pages["exports"] = ("Exports", f"{name} ({yt}) Monthly Export Estimates",
@@ -1275,7 +1271,7 @@ def sub_pages(r, sd):
     if CONTRACTS.get(t):
         L = CONTRACTS[t]
         pages["contracts"] = ("Contracts", f"{name} ({yt}) Supply Contracts",
-                              f"{name} ({ko}) supply contracts disclosed on DART: {len(L)} filing{'s' if len(L) != 1 else ''}, with counterparty, amount, share of sales and term.", contracts_html(t, n=200))
+                              f"{name} ({ko}) supply contracts: {len(L)} filing{'s' if len(L) != 1 else ''}, with counterparty, amount, share of sales and term.", contracts_html(t, n=200))
     for kind in ("financials", "exports", "contracts"):
         path = f"{OUT_DIR}/{t}/{kind}/index.html"
         if kind not in pages:
@@ -1403,7 +1399,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     cs = CONS.get(t) or {}
     tagline = ((prof or {}).get("tagline") or {}).get("en") if prof else None
     desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, " + (esc(tagline) + ". " if tagline else "") +
-            "Business profile, revenue mix, ownership and governance, financial statements from DART, analyst targets and insider trading, in English.")
+            "Business profile, revenue mix, ownership and governance, financial statements, analyst targets and insider trading, in English.")
     yt = f"{t}.{'KS' if r['x'] == 'KOSPI' else 'KQ'}"
     title = f"{name} ({yt}) Stock Price and Quote | koreanstocks"      # 모든 종목 같은 형식 (야후식 티커)     # 회사명 + stock 검색어 (GSC: hybe stock, sk square stock)와 거래소:코드 검색어     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
     # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
@@ -1503,7 +1499,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     if ins_rows:
         ins_html = ('<div class="blk" id="insiders"><div class="iv"><div class="ttl">Insider Buying Volume</div><div class="cw"><canvas id="ivc"></canvas></div></div>'
                     '<table class="st bd ins"><colgroup><col style="width:18%"><col style="width:17%"><col style="width:8%"><col style="width:11%"><col><col><col><col><col style="width:9%"></colgroup>'
-                    '<thead><tr><th>Insider Trading</th><th>Relationship</th><th title="Date of the change as reported to DART. For trades on the exchange this is the settlement date, two business days after the trade.">Date</th><th class="c">Transaction</th><th class="r">#Shares</th><th class="r">#Shares Total</th><th class="r">% Bought</th><th class="r">% Owned</th><th class="r">DART Filing</th></tr></thead><tbody>'
+                    '<thead><tr><th>Insider Trading</th><th>Relationship</th><th>Date</th><th class="c">Transaction</th><th class="r">#Shares</th><th class="r">#Shares Total</th><th class="r">% Bought</th><th class="r">% Owned</th><th class="r">Filing</th></tr></thead><tbody>'
                     + "".join(ins_rows) + "</tbody></table></div>")
     # 페이지 자료 (재무, 내부자 매수, 공시, 컨센서스)
     fl = FILINGS.get(t) or []
@@ -1513,7 +1509,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     nws_rows = []
     for d, no, nm, en, who in fl[:30]:
         day = f"{_mon[int(d[4:6]) - 1]}-{d[6:8]}-{d[2:4]}"
-        nws_rows.append(f'<tr><td class="t">{day if day != _last else ""}</td><td><a href="{dart(no)}" target="_blank" rel="noopener" title="{esc(nm)}">{esc(en or nm)}</a><span class="s">(DART)</span></td></tr>')
+        nws_rows.append(f'<tr><td class="t">{day if day != _last else ""}</td><td><a href="{dart(no)}" target="_blank" rel="noopener" title="{esc(nm)}">{esc(en or nm)}</a></td></tr>')
         _last = day
     nws_static = "".join(nws_rows)
     data = {"st": sd, "ins": [[ymd(x["rcept_dt"]), float(str(x.get("irds_cnt") or 0).replace(",", "") or 0)] for x in ins[:300]],
@@ -1557,7 +1553,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         if cls_:
             bits.append(f"In the koreanstocks screener it is classified under {esc(cls_)}.")
         if legal and legal.lower() != name.lower():
-            bits.append(f"Its English name in DART filings is {esc(legal.rstrip('.'))}.")
+            bits.append(f"Its registered English name is {esc(legal.rstrip('.'))}.")
         ceos_ = ceo_names((ifo or {}).get("ceo"))
         if re.fullmatch(r"\d{8}", est):
             bits.append(f"The company was established on {date_en(est)}" + (f" and its {ceo_txt(ceos_)}." if ceos_ else "."))
@@ -1582,7 +1578,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     hold_tk = "".join(f'<span class="tkh"{boxover(e)}><a class="tk" href="/stock/{e}/">{e}</a></span>' if e in BOX else f'<a class="tk" href="/stock/{e}/" title="{esc((HELDBY["etfs"].get(e) or [""])[0])}: {w:.2f}%">{e}</a>' for e, w in hb[:8])
     has = [("business profile", bool(prof and (prof.get("overview") or {}).get("en"))),
            ("revenue mix", bool((prof and (prof.get("segments") or {}).get("items")) or data.get("dseg") or data.get("dreg"))),
-           ("ownership and governance", bool(g.get("holders"))), ("financial statements from DART", bool(sd)),
+           ("ownership and governance", bool(g.get("holders"))), ("financial statements", bool(sd)),
            ("analyst targets", bool(cs.get("hist"))), ("insider trading", bool(ins))]
     have = [k for k, v in has if v]
     # 검색 결과 설명문: 회사가 하는 일(사업 개요 한 줄)과 전일 종가 기준 시가총액, P/E를 앞에 (검색 CTR 개선, 값은 하루 한 번만 바뀜)
@@ -1594,7 +1590,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         usd = r["prev"] * r["mcap_usd"] / r["mcap"]
         px_ = f"Share price \u20a9{pre['prev']} (${usd:,.2f})"
         nums = ", ".join(x for x in (px_, (f"market cap {pre['mcap']} ({pre.get('mcap_usd', '')})" if pre.get("mcap") else ""), (f"P/E {pre['pe']}" if pre.get("pe") else "")) if x)
-        extra = "Financials from DART filings in English" + (", monthly export estimates" if t in EXPFIRM else "") + " and insider trades."
+        extra = "Financial statements in English" + (", monthly export estimates" if t in EXPFIRM else "") + " and insider trades."
         desc = (f"{name} ({ko}) stock ticker: {yt} ({r['x']}:{t}). " + nums + " at the previous close. " + extra)
     else:
         desc = (f"{name} ({ko}) stock ticker: {t} on {r['x']} (KRX:{t}). " + (nums + " at the previous close. " if nums else "") +
@@ -1632,7 +1628,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   <div class="fa" id="fa"><div class="hd"><div class="seg" data-g="fa"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div></div>
     <div class="box"><div><canvas data-f="eps"></canvas></div><div><canvas data-f="rev"></canvas></div><div><canvas data-f="shs"></canvas></div></div></div>
   {ana_html}
-  <div class="blk nw cut" id="news"{'' if nws_static else ' hidden'}><div class="l"><table><tbody id="nws">{nws_static}</tbody></table></div><div class="r"><div class="ad" data-ad="rect" hidden style="margin-bottom:10px"></div><div class="h">Latest Filings (DART)</div><div class="bx"><table class="st"><tbody id="filr"></tbody></table></div></div></div>
+  <div class="blk nw cut" id="news"{'' if nws_static else ' hidden'}><div class="l"><table><tbody id="nws">{nws_static}</tbody></table></div><div class="r"><div class="ad" data-ad="rect" hidden style="margin-bottom:10px"></div><div class="h">Latest Filings</div><div class="bx"><table class="st"><tbody id="filr"></tbody></table></div></div></div>
   <button class="more" type="button" id="newsmore" hidden><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 6l3.5 3.5L11.5 6z"/></svg>Show Previous News</button>
   <div class="blk" id="statements"{'' if sd else ' hidden'}>
     <div class="sk" id="sk"><div class="hd"><span>Revenue &amp; Expenses Breakdown</span><label>Fiscal Year <select id="sky"></select></label></div><div class="cv"><canvas id="skc"></canvas></div></div>

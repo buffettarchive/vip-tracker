@@ -18,7 +18,7 @@ NAV = [("index.html", "./", "Home", "홈"), ("screener.html", "screener.html", "
 # 한국어판 메타 정보 (제목, 설명)
 KO_META = {
     "index.html": ("koreanstocks - 한국 주식 스크리너, 시장 지도, 내부자 거래",
-                   "코스피와 코스닥 지수 차트, 시장 지도, 상승과 하락 상위, 이상 거래량, 신고가, DART 내부자 매수를 한 화면에서 봅니다."),
+                   "코스피와 코스닥 지수 차트, 시장 지도, 상승과 하락 상위, 이상 거래량, 신고가, 내부자 매수를 한 화면에서 봅니다."),
     "screener.html": ("한국 주식 스크리너 | koreanstocks",
                       "코스피와 코스닥 전 종목을 시가총액, 밸류에이션, 재무, 기술적 지표, 내부자 매수로 걸러 봅니다."),
     "etf.html": ("한국 ETF 스크리너 | koreanstocks",
@@ -28,7 +28,7 @@ KO_META = {
     "groups.html": ("업종별 수익률 | koreanstocks",
                     "한국 상장사의 섹터, 업종, 시가총액, 시장별 수익률과 밸류에이션을 비교합니다."),
     "insider.html": ("내부자 거래 | koreanstocks",
-                     "한국 상장사 임원과 주요주주의 매수, 매도, 스톡옵션 행사 등 소유상황보고를 DART에서 모아 최신순으로 보여줍니다."),
+                     "한국 상장사 임원과 주요주주의 매수, 매도, 스톡옵션 행사 등 소유상황보고를 모아 최신순으로 보여줍니다."),
     "news.html": ("한국 증시 뉴스 | koreanstocks",
                   "국내 증시 주요 뉴스, 많이 본 종목 뉴스, 해외 증시 뉴스와 증권사 기업 분석 리포트를 한 화면에서 봅니다."),
     "404.html": ("페이지를 찾을 수 없습니다 | koreanstocks", ""),
@@ -37,8 +37,8 @@ KO_META = {
     "charts.html": ("차트 | koreanstocks", "한국 주식과 ETF 차트를 여러 개 나란히 비교합니다: 캔들, 이동평균, 거래량, 분봉부터 월봉까지."),
     "watchlist.html": ("관심종목 | koreanstocks", "한국 주식과 ETF를 관심종목 목록으로 지켜봅니다: 현재가, 등락률, 거래량, PER, 시가총액, 수익률."),
     "portfolio.html": ("포트폴리오 | koreanstocks", "보유한 한국 주식과 ETF의 매입금액, 평가금액, 손익을 원화나 달러로 추적합니다."),
-    "calendar.html": ("실적, 배당, 경제지표 일정 | koreanstocks", "DART에 제출된 잠정실적(매출, 영업이익), 배당결정(기준일, 지급일), 한국과 미국 경제지표 발표 일정을 봅니다."),
-    "pricing.html": ("요금제: koreanstocks Elite", "무료 요금제와 Elite 비교: 10년 DART 재무제표, 스몰캡 분석 노트 전문, 광고 없음, CSV 내보내기."),
+    "calendar.html": ("실적, 배당, 경제지표 일정 | koreanstocks", "잠정실적(매출, 영업이익), 배당결정(기준일, 지급일), 한국과 미국 경제지표 발표 일정을 봅니다."),
+    "pricing.html": ("요금제: koreanstocks Elite", "무료 요금제와 Elite 비교: 10년 재무제표, 스몰캡 분석 노트 전문, 광고 없음, CSV 내보내기."),
     "account.html": ("계정 | koreanstocks", "koreanstocks 계정과 Elite 구독."),
 }
 

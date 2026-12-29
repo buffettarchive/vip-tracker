@@ -5,14 +5,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1440" />
 <title>요금제: koreanstocks Elite</title>
-<meta name="description" content="무료 요금제와 Elite 비교: 10년 DART 재무제표, 스몰캡 분석 노트 전문, 광고 없음, CSV 내보내기." />
+<meta name="description" content="무료 요금제와 Elite 비교: 10년 재무제표, 스몰캡 분석 노트 전문, 광고 없음, CSV 내보내기." />
 <link rel="canonical" href="https://koreanstocks.net/ko/pricing.html" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <meta name="theme-color" content="#353945" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="koreanstocks" />
 <meta property="og:title" content="요금제: koreanstocks Elite" />
-<meta property="og:description" content="무료 요금제와 Elite 비교: 10년 DART 재무제표, 스몰캡 분석 노트 전문, 광고 없음, CSV 내보내기." />
+<meta property="og:description" content="무료 요금제와 Elite 비교: 10년 재무제표, 스몰캡 분석 노트 전문, 광고 없음, CSV 내보내기." />
 <meta property="og:url" content="https://koreanstocks.net/ko/pricing.html" />
 <meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
@@ -122,7 +122,7 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
 <main class="pr">
   <section class="hero">
     <h1 id="t-h1">Korean stocks, without the language barrier</h1>
-    <p id="t-sub">Elite gives you ten years of DART financial statements, every Korean filings filter in the Stock Screener, an ad free site and CSV export.</p>
+    <p id="t-sub">Elite gives you ten years of financial statements, every Korean filings filter in the Stock Screener, an ad free site and CSV export.</p>
     <p id="t-soon" class="soon">Elite is launching soon. Until then every feature on the site, Elite features included, is free to use.</p>
     <a class="cta" href="#subscribe" id="t-cta">Subscribe to Elite</a>
   </section>
@@ -145,7 +145,7 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
   var $ = function(s){ return document.querySelector(s); }, per = "y";
   var M = C.monthly || 19, Y = C.yearly || 190, save = Math.round((1 - Y / (M * 12)) * 100);
   $("#save").textContent = T("Save " + save + "%", save + "% 할인");
-  var FEATS = [["Ten years of statements","10년 재무제표","Income statement, balance sheet and cash flow from DART filings for up to ten fiscal years, quarterly and annual.","DART 공시 기반 손익계산서, 재무상태표, 현금흐름표를 최대 10개 사업연도까지, 분기와 연간으로 봅니다."],
+  var FEATS = [["Ten years of statements","10년 재무제표","Income statement, balance sheet and cash flow for up to ten fiscal years, quarterly and annual.","손익계산서, 재무상태표, 현금흐름표를 최대 10개 사업연도까지, 분기와 연간으로 봅니다."],
     ["Every VIP filter","한국 전용 필터 전체","Screen on Korean filings and flows: insider buying, buybacks and cancellations, 5% fund stakes, foreign ownership and foreign net buying.","한국 공시와 수급으로 종목을 거릅니다: 내부자 매수, 자사주 매입과 소각, 펀드 5% 지분, 외국인 지분율과 외국인 순매수."],
     ["Ad free, with exports","광고 없음과 내보내기","No ads anywhere on the site, and CSV export of screens, statements and insider trades for your own models.","사이트 전체 광고가 사라지고, 스크린, 재무제표, 내부자 거래를 CSV로 내보냅니다."]];
   $("#feats").innerHTML = FEATS.map(function(f){ return '<div class="feat"><b>' + T(f[0], f[1]) + '</b><span>' + T(f[2], f[3]) + '</span></div>'; }).join("");
@@ -200,7 +200,7 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
   var FAQ = [["How does billing work?","결제는 어떻게 하나요?","Payments are handled by Paddle, our reseller and Merchant of Record. You can pay by card, PayPal, Apple Pay or Google Pay, and Korean customers can also use KakaoPay, Naver Pay and Korean cards. We never see your card details.","결제는 판매 대행사(Merchant of Record)인 Paddle이 처리합니다. 카드, PayPal, Apple Pay, Google Pay로 결제할 수 있고 한국 고객은 카카오페이, 네이버페이, 국내 카드도 쓸 수 있습니다. 카드 정보는 저희에게 저장되지 않습니다."],
     ["Can I cancel anytime?","언제든 해지할 수 있나요?","Yes. Cancel from your account page and Elite stays on until the end of the period you paid for. Refunds are available within 14 days of any charge.","네. 계정 페이지에서 해지하면 결제한 기간이 끝날 때까지 Elite가 유지됩니다. 결제 후 14일 안에는 환불받을 수 있습니다."]];
   $("#faq").innerHTML = '<h3>' + T("Frequently Asked Questions", "자주 묻는 질문") + '</h3>' + FAQ.map(function(q){ return '<details><summary>' + T(q[0], q[1]) + '</summary><p>' + T(q[2], q[3]) + '</p></details>'; }).join("") + '<p style="margin-top:16px;text-align:center;color:#676f85;font-size:12px">' + T("By subscribing you agree to the ", "구독하면 ") + '<a href="terms.html" style="color:#57aefb">' + T("Terms of Service", "이용약관") + '</a>' + T(" and ", "과 ") + '<a href="refund.html" style="color:#57aefb">' + T("Refund Policy", "환불 정책") + '</a>' + T(".", "에 동의합니다.") + '</p>';
-  ["t-h1","t-sub","t-soon","t-cta","t-become"].forEach(function(id){ var el = $("#" + id); var ko = {"t-h1":"언어 장벽 없는 한국 주식","t-sub":"Elite는 10년치 DART 재무제표, 주식 스크리너의 한국 공시 필터 전체, 광고 없는 화면, CSV 내보내기를 제공합니다.","t-soon":"Elite는 곧 출시됩니다. 그때까지 Elite 기능을 포함한 사이트의 모든 기능을 무료로 쓸 수 있습니다.","t-cta":"Elite 구독","t-become":"Elite 투자자가 되세요"}[id]; if (KO && ko && !el.dataset.soon) el.textContent = ko; });
+  ["t-h1","t-sub","t-soon","t-cta","t-become"].forEach(function(id){ var el = $("#" + id); var ko = {"t-h1":"언어 장벽 없는 한국 주식","t-sub":"Elite는 10년치 재무제표, 주식 스크리너의 한국 공시 필터 전체, 광고 없는 화면, CSV 내보내기를 제공합니다.","t-soon":"Elite는 곧 출시됩니다. 그때까지 Elite 기능을 포함한 사이트의 모든 기능을 무료로 쓸 수 있습니다.","t-cta":"Elite 구독","t-become":"Elite 투자자가 되세요"}[id]; if (KO && ko && !el.dataset.soon) el.textContent = ko; });
 })();
 </script>
 

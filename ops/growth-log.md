@@ -408,3 +408,30 @@ Before -> After
 - 기타:
   - 지배구조 머리 periodic report, DART와 per DART 삭제. 수출 종목 목록 첫 문단의 추정 방법 설명 삭제. 재무표 빈 행 Not yet collected from DART... → No data.
   - 법인 이름 영문화: 국민은행 → Kookmin Bank, KB라이프생명 → KB Life Insurance (그룹명, 외래어, 업종 낱말 사전). 예전 Kook Min-eun-haeng처럼 사람 이름으로 잘못 읽던 것.
+
+## 2026-12-30 0순위 확장: DART, 출처 문구 전수 삭제 (본문, 메타, 툴팁, 한글판)
+
+- 종목 페이지:
+  - 소개 하단 Written by koreanstocks from the business section of the latest DART annual report... 줄 삭제 (KIRS 출처 줄 포함)
+  - Ownership and Governance ... periodic report, DART → 분기 표기만
+  - 뉴스 표 공시 줄의 (DART) 삭제, Latest Filings (DART) → Latest Filings
+  - 표 머리 DART, DART Filing → Filing (공시 원문 링크는 그대로)
+  - 툴팁 삭제: Date of the change as reported to DART..., Contract amount as a share..., Contract amount in the DART filing...
+  - meta description: from DART filings, financial statements from DART, supply contracts disclosed on DART 삭제
+  - 빈 재무표 문구 DART has no annual financial statements... → No annual financial statements yet.
+  - 프로필 본문: A DART filing → A filing, on/in/via DART 삭제
+  - 출처 문장 정리 규칙 보강(report body, the cover gives 등)
+- 문장 경계 버그 수정: 317c2a5a7에서 넣은 자료 품평 문장 삭제 규칙이 73.7 같은 소수점을 문장 끝으로 잘못 읽어 문장 일부만 지울 수 있었음. 소수점을 문장 끝으로 보지 않게 고치고 전 종목 다시 빌드. 종목 페이지는 빌드 때마다 원자료에서 다시 만들어지므로 이번 빌드로 모두 바로잡힘.
+- 화면 공통:
+  - 홈: Screen every KOSPI and KOSDAQ stock in English., Ten years of financial statements (한글판 10년치 재무제표)
+  - 내부자 제목과 메타: Latest Insider Buying, ... reported to DART 삭제, 표 머리 DART Filing → Filing (한글 DART 공시 → 공시)
+  - 캘린더 표 머리 DART → Filing / 공시, 메타 filed on DART 삭제
+  - 요금제: DART financial statements → financial statements, DART 공시 기반 삭제
+  - 스크리너 필터 설명: filed on DART, DART filings → filed, filings
+  - 문의: We check it against the DART filing → We check it and correct it.
+  - 404: see its filings on DART → see its filings (링크 유지)
+  - 한글판 메타(KO_META): DART에서 모아, DART에 제출된, 10년 DART 재무제표, DART 내부자 매수 → DART 삭제
+- 남긴 것:
+  - 이용약관, 개인정보 처리방침의 자료 출처 조항 (법적 문서)
+  - ETF 기초지수 설명처럼 지수 산출 방법을 말하는 본문 1곳 (479850)
+- 결과: 화면, 메타, 툴팁의 DART 출처 표기는 정적 페이지 기준 0 (위 예외 제외). 출처 표현이 남은 종목 페이지 69 → 68.
