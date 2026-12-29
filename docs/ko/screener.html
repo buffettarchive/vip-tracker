@@ -134,6 +134,9 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 #fpanel:not([hidden]){min-height:180px}
 #vtabs{min-height:28px}
 .rpanel{min-height:540px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;min-height:24px;margin:0 0 8px}
+.pchips a{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:#22262f;color:#dbdee6;font-size:12px;text-decoration:none}
+.pchips a:hover{background:#2c303b;color:#fff}
 </style>
 <meta name="google-adsense-account" content="ca-pub-6607259439200306" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
@@ -183,6 +186,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   <h1 style="position:absolute;left:-9999px">한국 주식 스크리너</h1>
   <p id="dek" hidden></p>
 
+  <nav class="pchips" id="pchips" aria-label="Investor presets"></nav>
   <div class="scr" id="scr">
     <div class="bar">
       <select class="ctl" id="preset" aria-label="My Stock Presets"></select>
@@ -924,6 +928,18 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     [].forEach.call($(sel).querySelectorAll("button[data-p]"), function(b){ b.onclick = function(){ page = +b.getAttribute("data-p"); sync(); if (!compact) $("#scr").scrollIntoView(); }; });
   }
   document.addEventListener("ks:cur", function(){ if (D.length) sync(); });
+  // Investor presets (stocks only): one click screens
+  (function(){
+    var el = document.getElementById("pchips"); if (!el || ETFM) { if (el) el.remove(); return; }
+    var P = KO ? "/ko/" : "/", C = [
+      ["High Dividend", "고배당", P + "screener.html?f=fa_div_2&o=-dy"], ["Low P/E", "저PER", P + "screener.html?f=fa_pe_0&o=pe"],
+      ["Insider Buying", "내부자 매수", P + "screener.html?s=ibuy"], ["Buybacks", "자사주 매입", P + "screener.html?s=netcash"], ["New Contracts", "신규 공급계약", P + "screener.html?s=ctnew"],
+      ["Export Growers", "수출 증가", P + "exports.html?v=firm&g=B&fo=yoy"], ["US ADRs", "미국 ADR", P + "screener.html?t=105560,055550,316140,005490,015760,030200,017670,034220"],
+      ["EWY Holdings", "EWY 편입 종목", "#ewy"]];
+    el.innerHTML = C.map(function(c){ return '<a href="' + c[2] + '">' + (KO ? c[1] : c[0]) + "</a>"; }).join("");
+    var ew = el.querySelector('a[href="#ewy"]');
+    fetch("/ewy.json").then(function(r){ return r.json(); }).then(function(j){ var ts = Object.keys(j.w || {}).slice(0, 80); if (ts.length) ew.href = P + "screener.html?t=" + ts.join(","); else ew.remove(); }).catch(function(){ ew.remove(); });
+  })();
   function sync(){
     $("#order").value = order; $("#dir").value = dir; $("#signal").value = signal; if ($("#tickers").value.trim() !== tick) $("#tickers").value = tick;
     Object.keys(F).forEach(function(id){ if (!OPTS[id] || !OPTS[id][F[id]]) delete F[id]; });
