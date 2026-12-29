@@ -1291,6 +1291,32 @@ CF_ROWS = [("Cash from Operating Activities", "cfo", 1), ("Depreciation", "dep",
            ("Cash from Investing Activities", "cfi", 1), ("Dividends Paid", "div_paid", 0), ("Share Buybacks", "buyback", 0), ("Cash from Financing Activities", "cff", 1)]
 
 
+def cagr_html(sd):
+    """연평균 성장률 (최근 사업연도 기준 3년, 5년). 사업연도가 빠짐없이 이어지고 시작과 끝 값이 모두 양수일 때만 (추정 없음)"""
+    ys = (sd or {}).get("y") or []
+    yr = lambda p: int(re.search(r"(\d{4})", p.get("p") or "0").group(1)) if re.search(r"\d{4}", p.get("p") or "") else None
+    def g(key, n):
+        if len(ys) <= n:
+            return None
+        if any(yr(ys[i]) is None or yr(ys[i]) - yr(ys[i + 1]) != 1 for i in range(n)):
+            return None
+        a, b = (ys[n].get("v") or {}).get(key), (ys[0].get("v") or {}).get(key)
+        if not a or not b or a <= 0 or b <= 0:
+            return None
+        return ((b / a) ** (1 / n) - 1) * 100
+    rows = []
+    for lab, key in (("Revenue", "rev"), ("Operating Income", "op"), ("Net Income", "ni"), ("EPS", "eps")):
+        v3, v5 = g(key, 3), g(key, 5)
+        if v3 is None and v5 is None:
+            continue
+        f = lambda v: "-" if v is None else f'<span class="{"up" if v > 0 else "dn" if v < 0 else ""}">{v:,.2f}%</span>'
+        rows.append(f'<tr><td class="l">{lab}</td><td class="v">{f(v3)}</td><td class="v">{f(v5)}</td></tr>')
+    if not rows:
+        return ""
+    base = ys[0].get("p") or ""
+    return (f'<table class="st cagr"><thead><tr><th class="l">Growth Rate (CAGR) to {esc(base)}</th><th class="v">3 Years</th><th class="v">5 Years</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
+
+
 def static_tbl(sd, rows):
     """대차대조표, 현금흐름표 연간 표 (원 단위 원자료를 10억 원으로). 계산 행(순차입금 등)은 넣지 않고 공시 계정만"""
     P = (sd or {}).get("y") or []
@@ -1326,6 +1352,7 @@ def sub_pages(r, sd):
         yrs = [p.get("p") for p in (sd.get("y") or []) if p.get("p")]
         span = f"{yrs[-1]} to {yrs[0]}" if len(yrs) > 1 else (yrs[0] if yrs else "")
         body = ('<div class="stf" style="text-align:right;margin:0 0 8px"><button type="button" data-cur aria-label="Currency"></button></div>'
+                + cagr_html(sd) +
                 f'<div class="blk"><div class="h">Income Statement</div><div class="stw"><table class="stt">{is_}</table></div></div>'
                 + (f'<div class="blk"><div class="h">Balance Sheet</div><div class="stw"><table class="stt">{bs}</table></div></div>' if bs else "")
                 + (f'<div class="blk"><div class="h">Cash Flow</div><div class="stw"><table class="stt">{cf}</table></div></div>' if cf else "")
@@ -1863,6 +1890,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
       <button class="ex" type="button" data-copy="#stt">Copy Table</button>
       <button class="ex" type="button" id="csv"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.25 1h1.5v7.19l2.47-2.47 1.06 1.06L8 11.06 3.72 6.78l1.06-1.06 2.47 2.47zM2 13h12v1.5H2z"/></svg>Export</button></div></div>
     <div class="stw"><table class="stt" id="stt">{static_is(sd)}</table></div>
+    {cagr_html(sd)}
 {f'<div class="stf"><a href="stock/{t}/financials/">Annual Statements</a></div>' if t in SUB else ""}
   </div>
   {exports_html(t).replace('">Monthly Data</a> |', f'">Monthly Data</a>' + (f' | <a href="stock/{t}/exports/">Export Estimates</a>' if t in SUB else "") + " |")}

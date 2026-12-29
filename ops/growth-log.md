@@ -536,3 +536,10 @@ Before -> After
 - 2-3 llms.txt 새로 씀:
   - 넣은 것: /compare/(?t= 공유, 228 짝 페이지), /exports-report/, /list/ 75개, /feed.xml, /ewy.json, EWY Weight, ADR, 상위 200 하위 주소.
   - 뺀 것: DART와 출처, 면책, 지연 문구, 인용 안내.
+- 3-1 성장률: 종목 페이지 재무표 아래와 하위 재무 페이지 위에 Growth Rate (CAGR) to FY 2025 표(3 Years, 5 Years).
+  - 대상: Revenue, Operating Income, Net Income, EPS.
+  - 사업연도가 빠짐없이 이어지고 시작과 끝 값이 모두 양수일 때만 계산. 추정 없음.
+  - 확인: 삼성전자 매출 FY2022 302.2T → FY2025 333.6T = 3.35%, FY2020 236.8T → FY2025 = 7.09%.
+- 3-2 관심종목: 목록에 종목이 있으면 Compare(목록 앞 12종목으로 /compare/?t=), Export CSV, Copy Table 단추.
+  - CSV 칸: ticker, company, price_krw, change_pct, pe, market_cap_usd, dividend_pct, perf_week, perf_ytd, perf_year.
+  - 가져오기는 기존 Add Tickers 칸에 코드나 이름을 쉼표로 붙여 넣으면 됨. 표 머리를 누르면 정렬(기존).

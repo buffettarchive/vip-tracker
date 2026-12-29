@@ -155,3 +155,7 @@ button[data-cur] span.on{background:#353945;color:#fff}
 #cmpgo{height:24px;display:inline-flex;align-items:center;padding:0 8px;border-radius:6px;border:.67px solid transparent;background:#353945;color:#dbdee6;font:inherit;font-size:12px;font-weight:500;cursor:pointer}
 .popc{font-size:12px;color:#a3a8b9;margin:6px 6px 0}
 .popc a{margin-left:12px}
+.cagr{width:auto;min-width:420px;margin:12px 0 0;font-size:12px;border-collapse:collapse}
+.cagr th,.cagr td{padding:3px 10px;border-bottom:1px solid #2c303b;text-align:right}
+.cagr th.l,.cagr td.l{text-align:left;color:#a3a8b9;font-weight:500}
+.cagr .up{color:var(--up,#00c853)}.cagr .dn{color:var(--dn,#fb5057)}

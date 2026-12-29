@@ -166,7 +166,8 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
         + '<td>' + pc(r.pw) + '</td><td>' + pc(r.pytd) + '</td><td>' + pc(r.py) + '</td><td>' + pc(r.hi52) + '</td><td><button class="x" data-x="' + o.i + '" title="' + T("Remove", "삭제") + '">&times;</button></td></tr>'; }).join("")
       || '<tr class="none"><td colspan="' + COLS.length + '">' + T("Add tickers above: codes, English or Korean names.", "위에 종목 코드, 영문명, 한글명을 넣어 추가하세요.") + '</td></tr>';
     app.innerHTML = '<div class="lt">' + tabs + '</div><div class="desc" id="desc" contenteditable="true" data-ph="' + T("Add a description", "설명 추가") + '">' + E(w.d || "") + '</div>'
-      + '<div class="add"><input id="tin" style="width:320px" placeholder="005930, SK hynix, KODEX 200" aria-label="' + T("Tickers", "종목") + '"><button class="bt" id="addb" type="button">' + T("Add Tickers", "종목 추가") + '</button><span class="msg" id="msg"></span></div>'
+      + '<div class="add"><input id="tin" style="width:320px" placeholder="005930, SK hynix, KODEX 200" aria-label="' + T("Tickers", "종목") + '"><button class="bt" id="addb" type="button">' + T("Add Tickers", "종목 추가") + '</button><span class="msg" id="msg"></span>'
+      + (w.t.length ? '<span style="flex:1"></span><a class="bt" href="' + (KO ? "/ko/compare/" : "/compare/") + '?t=' + w.t.slice(0, 12).map(function(p){ return p[0]; }).join(",") + '">' + T("Compare", "비교") + '</a><button class="bt" id="csvb" type="button">' + T("Export CSV", "CSV 내보내기") + '</button><button class="bt" type="button" data-copy="table.wl">' + T("Copy Table", "표 복사") + '</button>' : "") + '</div>'
       + '<table class="wl">' + head + '<tbody>' + body + '</tbody></table>';
     [].forEach.call(document.querySelectorAll(".lt a"), function(a){ a.onclick = function(){ cur = +a.getAttribute("data-i"); draw(); }; a.ondblclick = rename; });
     $("#plus").onclick = function(){ if (W.length >= lim.lists){ msg(T("Free accounts keep " + lim.lists + " watchlist. Elite keeps 20.", "무료는 목록 " + lim.lists + "개, Elite는 20개까지입니다.")); return; } W.push({n: T("My watchlist ", "내 관심종목 ") + (W.length + 1), d: "", t: []}); cur = W.length - 1; save(); draw(); };
@@ -184,6 +185,13 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
       if (!res.bad.length && w.t.length > n0) msg(T("Added ", "추가: ") + (w.t.length - n0), true);
     }
     $("#addb").onclick = add; $("#tin").onkeydown = function(e){ if (e.key === "Enter") add(); };
+    if ($("#csvb")) $("#csvb").onclick = function(){
+      var q = function(v){ v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      var lines = [["ticker", "company", "price_krw", "change_pct", "pe", "market_cap_usd", "dividend_pct", "perf_week", "perf_ytd", "perf_year"].join(",")].concat(rows.map(function(o){ var r = o.r;
+        return [r.t, KO ? (r.ko || r.name) : (r.name || r.ko), r.price, r.chg, r.pe, r.mcap_usd == null ? null : Math.round(r.mcap_usd), r.dy, r.pw, r.pytd, r.py].map(q).join(","); }));
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n") + "\n"], {type: "text/csv"}));
+      a.download = (w.n || "watchlist").replace(/[^A-Za-z0-9가-힣 _-]/g, "").trim().replace(/\s+/g, "-") + ".csv"; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 3000);
+    };
     [].forEach.call(document.querySelectorAll("table.wl .x"), function(b){ b.onclick = function(){ w.t.splice(+b.getAttribute("data-x"), 1); save(); draw(); }; });
     [].forEach.call(document.querySelectorAll("table.wl .fl"), function(f){ f.onclick = function(){ var p = w.t[+f.getAttribute("data-f")]; p[1] = ((p[1] || 0) + 1) % FLAGS.length; save(); draw(); }; });
     [].forEach.call(document.querySelectorAll("table.wl th[data-k]"), function(th){ th.onclick = function(){ var k = th.getAttribute("data-k"); if (k === "fl" || k === "x") return; if (sortK === k) sortD = -sortD; else { sortK = k; sortD = (k === "t" || k === "name") ? 1 : -1; } draw(); }; });
