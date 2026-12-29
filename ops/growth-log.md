@@ -459,3 +459,18 @@ Before -> After
   - 기록이 없으면 줄을 내지 않음.
 - 2-2 Compare 종목 추가: 비교 표 아래 입력칸. 종목코드, 영문명, 한글명으로 아무 종목이나 추가하면 같은 칸으로 행이 붙음.
   - 확인: 현대차 페이지에 hybe 입력 → 352820 Hybe 행 추가.
+- 2-3 내부 링크:
+  - 홈 칩에 Exports Report(/exports-report/)와 Stock Lists(/list/) 추가.
+  - 수출 추정이 있는 종목 페이지 수출 블록에 Latest Export Release 링크.
+  - 종목 페이지의 섹터, 업종 → /list/ 링크(8868a3405)는 유지.
+  - sitemap-pages: /list/ 76줄(목록 75 + 첫 화면), /exports-report/ 2줄. 빠진 것 없음.
+- 2-4 모바일, 영문 점검 (iPhone 13 크기로 23개 화면):
+  - 홈만 viewport가 device-width라 머리말과 표가 가로로 잘림(문서 폭 1,285px). 다른 화면처럼 1440 고정으로 맞춤(Finviz와 같은 방식).
+  - 수출 기업별 탭 표가 데스크톱에서도 2,734px로 넘침. Plant Region과 HS6 Item 칸을 260px에서 말줄임(전체는 마우스오버)하고 표를 가로 스크롤 상자에 넣음 → 1,368px.
+  - 화면 글자의 AI 문체 낱말 검사: ETF 상품명의 Leveraged 말고는 0.
+  - 영문 회사명 보정(DART 표기를 회사가 쓰는 표기로): Kia, HYBE, Samsung Electro-Mechanics, POSCO Future M, Kumho Petrochemical, Vatech, Industrial Bank of Korea, Nara Mold & Die.
+- 출처 표현:
+  - 문체 정리 재실행(52591332566) 뒤 66 → 47페이지.
+  - 규칙 추가: (not broken down in the source) 같은 괄호, business details not in the source text, per the source table.
+  - 매출 구성 항목 이름과 JSON-LD 설명(tagline)에도 같은 정리를 적용 → 45.
+  - 남은 것은 The source gives / The source says 처럼 문장을 다시 써야 하는 경우. 문체 정리를 한 번 더 실행.

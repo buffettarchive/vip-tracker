@@ -942,6 +942,9 @@ def nodash(s):
 
 _SRC = r"(?:the (?:source|report|filing|business report|annual report|document))"
 _DESRC = [
+    (re.compile(r"\s*\([^()]*\b(?:in|by|from|of) the source(?: text| table| report)?[^()]*\)", re.I), ""),
+    (re.compile(r",?\s*(?:with )?(?:business )?details not (?:in|given in|described in|stated in) the source(?: text)?", re.I), ""),
+    (re.compile(r"\s*\bper the source(?: table| text)?\b", re.I), ""),
     (re.compile(r"\s*\((?:share )?(?:as stated in|per|according to|from|cover page of) " + _SRC + r"\)", re.I), ""),
     (re.compile(r",?\s*(?:according to|as stated in|as described in|per) " + _SRC + r"(?=[.,;:)]|$)", re.I), ""),
     (re.compile(r"\b(?:,\s*)?(?:which|that) " + _SRC + r" (?:describes|views|calls|presents|cites|lists|characterizes|identifies) (?:it |them )?as\b", re.I), ", described as"),
@@ -1382,7 +1385,7 @@ def exports_html(t):
     </tbody></table>
     <svg class="ex-b" width="{len(vals) * 12}" height="42" role="img" aria-label="Estimated monthly exports, last 24 months">{bars}</svg>
     <table class="st ex"><tbody>{rows}</tbody></table>
-    <p class="ex-n"><a href="exports.html?v=firm&amp;code={t}">Monthly Data</a></p></div>'''
+    <p class="ex-n"><a href="exports.html?v=firm&amp;code={t}">Monthly Data</a> | <a href="exports-report/">Latest Export Release</a></p></div>'''
 
 
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
@@ -1398,7 +1401,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     sd = stmtlib.mask(stmtlib.stmt_data(c, ft, lambda y, rc: cache_json(f"shares_{y}_{rc}").get(c)), (XC.get(t) or {}).get("bad"))
     g = GOV.get(c) or {}
     cs = CONS.get(t) or {}
-    tagline = ((prof or {}).get("tagline") or {}).get("en") if prof else None
+    tagline = restyle(tidy_en(((prof or {}).get("tagline") or {}).get("en"), ((prof or {}).get("source") or {}).get("type"))) if prof else None
     desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, " + (esc(tagline) + ". " if tagline else "") +
             "Business profile, revenue mix, ownership and governance, financial statements, analyst targets and insider trading, in English.")
     yt = f"{t}.{'KS' if r['x'] == 'KOSPI' else 'KQ'}"
@@ -1538,7 +1541,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         items.sort(key=lambda x: -x[1])
         if len(items) > 8:
             items = items[:7] + [["Other", sum(x[1] for x in items[7:])]]
-        data["dseg" if k == "seg" else "dreg"] = {"year": str(bz["fy"]), "items": [[n, round(p, 3)] for n, p in items], "src": "DART business report"}
+        data["dseg" if k == "seg" else "dreg"] = {"year": str(bz["fy"]), "items": [[desource(n), round(p, 3)] for n, p in items]}
     ld = {"@context": "https://schema.org", "@type": "Corporation", "name": name, "alternateName": [ko, yt], "tickerSymbol": f"{r['x']}:{t}", "url": f"{SITE}/stock/{t}/",
           "address": {"@type": "PostalAddress", "addressCountry": "KR"}}
     if tagline:
@@ -1645,7 +1648,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     <div class="stw"><table class="stt" id="stt">{static_is(sd)}</table></div>
 {f'<div class="stf"><a href="stock/{t}/financials/">Annual Statements</a></div>' if t in SUB else ""}
   </div>
-  {exports_html(t).replace('">Monthly Data</a></p>', f'">Monthly Data</a>' + (f' | <a href="stock/{t}/exports/">Export Estimates</a>' if t in SUB else "") + "</p>")}
+  {exports_html(t).replace('">Monthly Data</a> |', f'">Monthly Data</a>' + (f' | <a href="stock/{t}/exports/">Export Estimates</a>' if t in SUB else "") + " |")}
   {ins_html}
   {contracts_html(t) + (f'<div class="stf"><a href="stock/{t}/contracts/">All {len(CONTRACTS[t])} supply contracts</a></div>' if t in SUB and CONTRACTS.get(t) else "")}
   {compare_html(t)}

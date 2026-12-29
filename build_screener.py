@@ -903,7 +903,8 @@ def tidy_latin(name):
 
 
 # DART 영문명을 그대로 쓰면 틀리는 경우 (회사가 쓰는 영문 표기)
-NAME_FIX = {"089590": "Jeju Air"}
+NAME_FIX = {"089590": "Jeju Air", "000270": "Kia", "352820": "HYBE", "009150": "Samsung Electro-Mechanics", "003670": "POSCO Future M",
+            "011780": "Kumho Petrochemical", "043150": "Vatech", "024110": "Industrial Bank of Korea", "051490": "Nara Mold & Die"}
 
 
 def tidy_company(eng):

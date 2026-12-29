@@ -91,6 +91,8 @@ table.gt tr.tot td{font-weight:600}
 .fdh{font-size:14px;color:#c3c6d0;margin-top:6px}.fdh b{color:#f3f3f5;font-weight:600}
 .fdk{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0;font-size:13px}.fdk i{font-style:normal;color:#868ea5;margin-right:6px}
 .fdr{font-size:12px;color:#a3a8b9;margin:6px 0;line-height:18px}
+#view{overflow-x:auto}
+#view .gt td{max-width:260px;overflow:hidden;text-overflow:ellipsis}
 </style>
 <meta name="google-adsense-account" content="ca-pub-6607259439200306" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
@@ -357,7 +359,7 @@ table.gt tr.tot td{font-weight:600}
       (list.length ? list.map(function(r, i){ var c = r.c;
         return '<tr class="' + (c.code === selFirm ? "sel" : "") + '"><td>' + (i + 1) + '</td><td style="text-align:left"><a data-f="' + c.code + '">' + E(r.name) + '</a></td><td style="text-align:left"><a href="stock/' + c.code + '/">' + c.code + "</a></td><td>" + gBadge(c.grade) + "</td>" +
           '<td style="text-align:left" title="HS ' + c.hs6.map(function(h){ return h.hs6; }).join(", ") + '">' + E(c.hs6.map(function(h){ return KO ? h.item_ko : h.item_en; }).filter(function(x, j, a){ return a.indexOf(x) === j; }).join(", ")) + "</td>" +
-          '<td style="text-align:left">' + E(c.sites.map(function(s){ return KO ? (s.sgg === "*" ? s.sido : s.sgg) : (s.sgg === "*" ? (s.sido_en || s.sido) : (s.sgg_en || s.sgg)); }).join(", ")) + "</td>" +
+          '<td style="text-align:left" title="' + E(c.sites.map(function(s){ return KO ? s.sgg : (s.sgg_en || s.sgg); }).join(", ")) + '">' + E(c.sites.map(function(s){ return KO ? (s.sgg === "*" ? s.sido : s.sgg) : (s.sgg === "*" ? (s.sido_en || s.sido) : (s.sgg_en || s.sgg)); }).join(", ")) + "</td>" +
           '<td title="' + raw(c.latest_usd) + '">' + amtM(c.latest_usd) + '</td><td class="' + cls(r.yoy) + '">' + pct(r.yoy) + '</td><td class="' + cls(r.y3) + '">' + pct(r.y3) + '</td><td title="' + raw(c.ttm_usd) + '">' + amtM(c.ttm_usd) + "</td><td>" + pct(c.capture_ratio * 100) + '</td><td><canvas width="96" height="18" data-fs="' + c.code + '"></canvas></td></tr>'; }).join("")
         : '<tr><td colspan="12" style="text-align:center">' + T("No companies match", "조건에 맞는 기업이 없습니다") + "</td></tr>") + "</tbody></table>";
     [].forEach.call($("#view").querySelectorAll("th"), function(th){ var k = th.dataset.k; if (k === "no" || k === "sp" || k === "item" || k === "region") return;

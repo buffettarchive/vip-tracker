@@ -3,7 +3,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=1440" />
 <meta name="naver-site-verification" content="6a07b5913b5ed5318875354c39e3d21ce086e524" />
 <title>koreanstocks - 한국 주식 스크리너, 시장 지도, 내부자 거래</title>
 <meta name="description" content="코스피와 코스닥 지수 차트, 시장 지도, 상승과 하락 상위, 이상 거래량, 신고가, 내부자 매수를 한 화면에서 봅니다." />
@@ -248,7 +248,8 @@ table.mk td{height:21px}
     var P = KO ? "ko/" : "", C = [
       ["Value-up", "밸류업", "stock/495850/"], ["Buybacks", "자사주 매입", P + "screener.html?s=netcash"], ["Export Surge", "수출 급증", P + "exports.html?v=firm&g=B&fo=yoy"],
       ["New Contracts", "신규 공급계약", P + "screener.html?s=ctnew"], ["Insider Buys", "내부자 매수", P + "screener.html?s=ibuy"], ["Insider Clusters", "내부자 집중 매수", P + "screener.html?s=cluster"],
-      ["Upgrades", "투자의견 상향", P + "screener.html?s=upg"], ["New Highs", "신고가", P + "screener.html?s=high"]];
+      ["Upgrades", "투자의견 상향", P + "screener.html?s=upg"], ["New Highs", "신고가", P + "screener.html?s=high"],
+      ["Exports Report", "수출 발표 요약", "/exports-report/"], ["Stock Lists", "종목 목록", "/list/"]];
     var el = document.getElementById("chips");
     if (el) el.innerHTML = C.map(function(c){ return '<a href="' + c[2] + '">' + T(c[0], c[1]) + "</a>"; }).join("");
   })();
