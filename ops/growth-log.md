@@ -586,3 +586,11 @@ Before -> After
     - 스크리너: WebApplication(무료).
     - 내부자: WebPage.
     - ETF 스크리너: 주식 스크리너 이름이 복제돼 있던 JSON-LD를 Korean ETF Screener로 바로잡음.
+- 4-1 스크리너 투자자 프리셋 칩(주식 스크리너, 영문과 한국어. ETF 스크리너에는 없음):
+  - High Dividend(배당 5% 초과 222종목), Low P/E(15 미만 963종목), Insider Buying, Buybacks, New Contracts.
+  - Export Growers(기업별 수출 B등급 전년 대비 순), US ADRs(8종목), EWY Holdings(ewy.json 종목, 스크리너에 있는 74종목).
+  - 홈 칩 8개는 기존.
+- 4-2 /exports-report/ 첫 화면 요약 칸: Exports, YoY, 전월 같은 기간 대비(vs Nov 1 to 20), Top Gainers YoY 3, Top Decliners YoY 3.
+  - 품목 표에 MoM 칸 추가.
+  - 모두 관세청 10일 단위 원자료로 계산. 3억 달러 미만 품목은 상위, 하위 목록에서 뺌. 기업 추정치는 요약에 넣지 않음.
+  - 예(12월 1~20일): $78.9B, +83.5%, vs Nov 1 to 20 +1.9%, 상승 Computer peripherals +382.2%, Semiconductors +237.3%, Petroleum products +36.1%, 하락 Home appliances -12.7%, Precision instruments -11.3%, Wireless communication devices -5.3%.

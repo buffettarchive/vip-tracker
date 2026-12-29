@@ -20,6 +20,10 @@ CSS = """<style>
 .rw th:first-child,.rw td:first-child{text-align:left}
 .rw .up{color:var(--up)}.rw .dn{color:var(--dn)}
 .rw .sm{color:var(--mut);font-size:12px}
+.rw .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 14px}
+.rw .tl{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#22262f;font-size:13px;line-height:19px}
+.rw .tl span{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
+.rw .tl b{font-weight:500}
 </style>
 """
 
@@ -44,10 +48,12 @@ def main():
         cos = []
     y, m = divmod(ym, 100)
     span_txt = {"10": f"{MON[m - 1]} 1 to 10, {y}", "20": f"{MON[m - 1]} 1 to 20, {y}", "full": f"{MON[m - 1]} {y}"}[sp]
+    pmo = ym - 1 if ym % 100 > 1 else ym - 100 + 11        # 전월 (같은 누적 구간)
     rows = []
     for it in items:
         v, p = A.get((ym, sp, it["id"])), A.get((py, sp, it["id"]))
         rows.append((it, v, p, (v / p - 1) * 100 if (v and p) else None))
+    MOM = {it["id"]: ((A[(ym, sp, it["id"])] / A[(pmo, sp, it["id"])] - 1) * 100 if A.get((ym, sp, it["id"])) and A.get((pmo, sp, it["id"])) else None) for it in items}
     tot = rows[0]
     movers = sorted([r for r in rows[1:] if r[3] is not None and r[1] >= 300000], key=lambda r: -r[3])
     lead_item = movers[0] if movers else None
@@ -55,8 +61,8 @@ def main():
     one = (f"Korea exports {span_txt}: ${tot[1] / 1e6:,.1f}B, {tot[3]:+.1f}% y/y. "
            + (f"{lead_item[0]['en']} {lead_item[3]:+.1f}%. " if lead_item else "")
            + "Customs data and the KRX stocks most exposed:")
-    t = "<tr><th>Item</th><th>Exports ($M)</th><th>Year Ago ($M)</th><th>YoY</th><th>Share</th></tr>" + "".join(
-        f'<tr><td>{esc(it["en"])}</td><td>{v / 1e3:,.1f}</td><td>{p / 1e3:,.1f}</td><td>{pct(c)}</td><td>{"" if it["id"] == "total" else f"{v / tot[1] * 100:.1f}%"}</td></tr>'
+    t = "<tr><th>Item</th><th>Exports ($M)</th><th>Year Ago ($M)</th><th>YoY</th><th>MoM</th><th>Share</th></tr>" + "".join(
+        f'<tr><td>{esc(it["en"])}</td><td>{v / 1e3:,.1f}</td><td>{p / 1e3:,.1f}</td><td>{pct(c)}</td><td>{pct(MOM.get(it["id"]))}</td><td>{"" if it["id"] == "total" else f"{v / tot[1] * 100:.1f}%"}</td></tr>'
         for it, v, p, c in rows if v and p)
     sec = []
     for it, v, p, c in sorted(rows[1:], key=lambda r: -(r[1] or 0)):
@@ -68,7 +74,15 @@ def main():
             continue
         sec.append(f"<h2>{esc(it['en'])} {pct(c)}</h2><table><tr><th>Company</th><th>Ticker</th><th>Grade</th><th>Est. Exports, 12M ($M)</th><th>Est. YoY, Latest Month</th></tr>" + "".join(
             f'<tr><td><a href="stock/{x["code"]}/">{esc(x["name_en"])}</a></td><td>{x["code"]}</td><td>{x["grade"]}</td><td>{x["ttm_usd"] / 1e6:,.1f}</td><td>{pct(x["yoy_pct"])}</td></tr>' for x in lst) + "</table>")
-    body = (f"<h1>{esc(title)}</h1><p>Exports for {span_txt} were ${tot[1] / 1e6:,.1f}B against ${tot[2] / 1e6:,.1f}B a year earlier. "
+    big_ = [r for r in rows[1:] if r[3] is not None and (r[1] or 0) >= 300000]
+    up_ = sorted(big_, key=lambda r: -r[3])[:3]
+    dn_ = [r for r in sorted(big_, key=lambda r: r[3])[:3] if r[3] < 0]
+    pmn = MON[pmo % 100 - 1][:3] + ({"10": " 1 to 10", "20": " 1 to 20"}.get(sp, ""))
+    tile = lambda lab, val: f'<div class="tl"><span>{lab}</span><b>{val}</b></div>'
+    summary = ('<div class="tiles">' + tile("Exports", f"${tot[1] / 1e6:,.1f}B") + tile("YoY", pct(tot[3])) + tile(f"vs {pmn}", pct(MOM.get("total")))
+               + tile("Top Gainers, YoY", "<br>".join(f"{esc(r[0]['en'])} {pct(r[3])}" for r in up_) or "-")
+               + tile("Top Decliners, YoY", "<br>".join(f"{esc(r[0]['en'])} {pct(r[3])}" for r in dn_) or "-") + "</div>")
+    body = (f"<h1>{esc(title)}</h1>" + summary + f"<p>Exports for {span_txt} were ${tot[1] / 1e6:,.1f}B against ${tot[2] / 1e6:,.1f}B a year earlier. "
             f"</p>"
             f'<table id="rt">{t}</table><p class="sm"><button class="ex" type="button" data-copy="#rt">Copy Table</button></p>' + "".join(sec) +
             '<p class="sm"><a href="exports.html">All Export Data</a></p>')
