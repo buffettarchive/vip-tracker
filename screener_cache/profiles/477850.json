@@ -1,99 +1,139 @@
 {
  "tagline": {
-  "en": "Industrial AI platform (Runway) and AI consulting for manufacturers and defense clients",
-  "ko": "제조와 국방 고객을 위한 산업 특화 AI 플랫폼 Runway와 AI 컨설팅 서비스이다"
+  "en": "Builds on-site AI models and sells the Runway AI OS for factories and defense",
+  "ko": "공장과 국방 현장에 맞춘 AI 모델을 개발하고 AI 운영체제 Runway를 공급하는 기업이다"
  },
  "overview": {
   "en": [
-   "MakinaRocks sells industrial AI solutions built on its own technology for developing and operating AI in closed network environments. Its main product is the Runway AI platform, which covers the AI lifecycle from data management through model training, deployment, operation and monitoring. The filing says Runway can run on cloud, on-premise and hybrid infrastructure, including closed networks. The company also provides AI consulting, which analyzes customer problems and supplies task-specific industrial AI models.",
-   "The company earns revenue from Runway hardware and license sales and from AI consulting services, sold through direct sales. FY2025 revenue was KRW 11.46bn, of which Runway hardware and license sales made up 36% (KRW 4.13bn) and AI consulting services 64% (KRW 7.32bn). FY2024 revenue was KRW 8.29bn and FY2023 revenue was KRW 5.21bn. As of the filing date, the order backlog was KRW 14.21bn across 47 contracts, including 4 Runway contracts, 31 AI consulting contracts and 12 combined Runway and AI consulting contracts.",
-   "The filing names Samsung, Hyundai Motor, SK On, LG Electronics, LG Energy Solution, Doosan Enerbility, Applied Materials, ASM, Honda and Yokogawa as customers, and says it focuses on manufacturing and defense. The filing does not state a market share or rank. It says the company is the only AI platform company selected for the Defense Acquisition Program Administration's 'Defense Innovation Company 100' program."
+   "Makina Rocks (KOSDAQ 477850) was founded in December 2017 as an industry-focused AI company. It spun out of SK Telecom's ICT Technology Institute, where staff had run AI projects for semiconductor equipment. The company builds AI models for specific sites on GPU servers that customers own, and it supplies its AI operating system Runway on top. Its main customers are manufacturers and defense bodies, where data cannot leave the site. It listed on KOSDAQ on 20 May 2026.",
+   "Revenue comes from two lines. Runway is sold as an annual subscription to manufacturers and as a perpetual license to defense customers, and license revenue is recognized when the software is installed. AI consulting, which builds the custom models, is recognized over the project period, usually 3 to 6 months, or 1 to 2 years for large projects of KRW 2.0bn or more. FY2025 revenue was KRW 11.5bn, with Runway at 36% and AI consulting at 64%. In 3Q26 year to date, Runway was 12% and AI consulting 88%, because Runway revenue is concentrated in the fourth quarter.",
+   "The company defines its market as enterprise AI platforms, which the source places within closed network MLOps. Palantir is the competitor the company names as most direct. The Japan subsidiary, MakinaRocks KK, was set up in April 2025, and the US subsidiary is dormant with its investment and receivables fully impaired."
   ],
   "ko": [
-   "마키나락스는 폐쇄망 등 특수한 환경에서 산업 특화 AI를 개발하고 운영할 수 있는 자체 기술을 바탕으로 산업 현장의 문제를 해결하는 AI 솔루션 기업이다. 주력 제품은 AI 플랫폼 Runway이며, 데이터 관리부터 모델 학습, 배포, 운영, 모니터링까지 AI 전 생애주기를 통합 제공하는 플랫폼이다. 증권신고서에 따르면 Runway는 클라우드, 온프레미스, 하이브리드 환경과 폐쇄망에서 활용할 수 있다. 여기에 고객의 문제를 분석하고 용도별 산업 특화 AI 모델을 공급하는 AI 컨설팅 서비스를 함께 제공한다.",
-   "수익은 Runway의 하드웨어 및 라이선스 판매와 AI 컨설팅 용역 제공에서 발생하며, 판매는 직접 영업 방식으로 이루어진다. 2025년도 매출액은 11,459,476천원이었으며, Runway 하드웨어 및 라이선스 판매가 36%(4,134,920천원), AI 컨설팅이 64%(7,324,556천원)를 차지했다. 2024년도 매출액은 8,293,903천원, 2023년도 매출액은 5,206,035천원이다. 증권신고서 제출일 현재 수주잔고는 14,212,310,208원이며 47건이다. 이 중 Runway 4건, AI 컨설팅 31건, Runway와 AI 컨설팅 복합 12건이다.",
-   "증권신고서는 삼성, 현대자동차, SK On, LG전자, LG에너지솔루션, 두산에너빌리티, 어플라이드 머터리얼즈, ASM, 혼다, 요코가와를 고객으로 확보했다고 밝혔으며, 제조와 국방을 중심으로 사업을 펼친다고 밝혔다. 시장 점유율이나 순위는 제시되지 않았다. 방위사업청의 '방산혁신기업 100'에 AI 플랫폼 기업으로는 유일하게 선정되었다고 밝혔다."
+   "마키나락스는 2017년 12월 설립된 산업 특화 AI 기업이며, SK텔레콤 ICT기술원에서 반도체 장비 AI 과제를 수행하던 인력이 사내벤처 형태로 독립해 출발했다. 고객이 보유한 GPU 서버 위에 현장 맞춤형 AI 모델을 개발하고, 그 위에 AI 운영체제 Runway를 공급한다. 주요 고객은 데이터를 외부로 내보낼 수 없는 제조 기업과 국방 기관이다. 2026년 5월 20일 코스닥에 상장했다.",
+   "매출은 두 갈래로 나뉜다. Runway는 제조 고객에게는 연간 구독, 국방 고객에게는 영구 라이선스 형태로 공급되며, 라이선스 매출은 소프트웨어를 설치한 시점에 인식된다. 고객 과제에 맞춘 AI 모델을 만드는 AI 컨설팅은 진행률에 따라 기간에 걸쳐 인식되며, 통상 3~6개월, 20억 원 이상 대형 과제는 1~2년이다. 2025년 매출은 115억 원이었고, Runway 비중 36%, AI 컨설팅 비중 64%였다. 2026년 3분기 누적으로는 Runway 12%, AI 컨설팅 88%였으며, Runway 매출이 4분기에 몰리는 탓에 분기 누적 비중이 연간 비중보다 낮게 나타났다.",
+   "회사는 시장을 엔터프라이즈 AI 플랫폼으로 정의하며, 자료는 이를 폐쇄망 MLOps 시장으로 분류했다. 회사가 가장 직접적인 경쟁자로 꼽는 곳은 팔란티어다. 일본 법인 MakinaRocks KK는 2025년 4월 설립됐고, 미국 법인은 휴면 상태이며 출자금과 채권, 대여금을 전액 손상 처리했다."
   ]
  },
- "segments": null,
+ "segments": {
+  "basis": {
+   "en": "3Q26 YTD revenue share",
+   "ko": "2026년 3분기 누적 매출 비중"
+  },
+  "items": [
+   {
+    "en": "AI consulting",
+    "ko": "AI 컨설팅",
+    "pct": 88
+   },
+   {
+    "en": "Runway AI OS",
+    "ko": "AI 운영체제 Runway",
+    "pct": 12
+   }
+  ]
+ },
  "products": [
   {
-   "en": "Runway: enterprise AI platform covering data management, model development and training, deployment, operation and monitoring, with support for closed networks, on-premise and hybrid infrastructure, sold as hardware and license sales.",
-   "ko": "Runway: 데이터 관리, 모델 개발과 학습, 배포, 운영과 모니터링을 통합하고 폐쇄망, 온프레미스, 하이브리드 인프라를 지원하는 기업용 AI 플랫폼이며, 하드웨어 및 라이선스 판매 방식으로 공급된다."
+   "en": "Runway, an AI operating system that covers data management, model development and training, deployment, operation and monitoring, and user permissions and audit logs in one environment. It can be installed in cloud, on-premises or air-gapped networks. Runway revenue includes bundled server hardware, which was KRW 1.8bn of the KRW 4.1bn Runway revenue in FY2025.",
+   "ko": "Runway는 데이터 관리, 모델 개발과 학습, 배포, 운영과 모니터링, 사용자 권한과 감사 기록 관리를 하나의 환경에서 처리하는 AI 운영체제다. 클라우드, 자체 서버, 외부 인터넷이 차단된 폐쇄망에 설치된다. Runway 매출에는 함께 공급된 서버 등 하드웨어가 포함되며, 2025년 Runway 매출 41억 원 중 18억 원이 하드웨어 매출이었다."
   },
   {
-   "en": "AI consulting: analysis of customer problems and supply of task-specific industrial AI models, covering production optimization, equipment anomaly detection and predictive maintenance, quality inspection automation, demand forecasting and supply chain optimization.",
-   "ko": "AI 컨설팅: 고객의 문제를 분석하고 특정 업무용 산업 특화 AI 모델을 공급하는 용역이며, 생산 공정 최적화, 설비 이상 탐지와 예지보전, 품질 검사 자동화, 수요 예측과 공급망 최적화 등을 다룬다."
+   "en": "AI solution supply, which builds an on-site AI solution and supplies it with Runway so that the customer can keep operating the AI. Revenue rose from KRW 0.3bn in 3Q25 YTD to KRW 3.1bn in 3Q26 YTD.",
+   "ko": "AI 솔루션 공급은 고객 현장에 맞춘 AI 솔루션을 구축하고, 구축한 AI를 계속 운영할 수 있도록 Runway와 함께 공급하는 사업이다. 매출은 2025년 3분기 누적 3억 원에서 2026년 3분기 누적 31억 원으로 증가했다."
   },
   {
-   "en": "AI-based PLC code and drawing analysis: a candidate SaaS service that the company says it identified and tested in the market, with full commercialization planned.",
-   "ko": "AI 기반 PLC 코드 및 설계도면 분석: 회사가 사업화 가능 영역으로 발굴해 시장에서 테스트했다고 밝힌 SaaS 후보 서비스이며, 본격적인 사업화가 계획되어 있다."
+   "en": "Specialized AI solution R&D, which develops AI models for on-site problems that existing methods could not solve, such as process optimization, equipment anomaly detection, predictive maintenance, quality inspection and weapons system intelligence. 3Q26 YTD revenue was KRW 9.4bn, and the order backlog at end-September 2026 was KRW 3.1bn.",
+   "ko": "특화 AI 솔루션 연구개발은 기존 방식으로 해결되지 않던 고객의 현장 난제를 풀기 위해 AI 모델을 연구하고 개발하는 용역이다. 공정 최적화, 설비 이상탐지와 예지보전, 품질 검사 자동화, 무기체계 지능화 등이 대상이다. 2026년 3분기 누적 매출은 94억 원이었고, 9월 말 수주잔고는 31억 원이었다."
+  },
+  {
+   "en": "Defense MLSecOps projects, including an MLSecOps environment contract with the Agency for Defense Development worth KRW 1.8bn, a generative AI search and operations pilot for KJCCS worth KRW 1.2bn, a shipboard equipment chatbot prototype worth KRW 0.2bn, and a GOP operational support system worth KRW 2.3bn running from December 2025 to October 2028.",
+   "ko": "국방 MLSecOps 과제로는 국방과학연구소와의 MLSecOps 환경 구축 계약 18억 원, 국군지휘통신사령부 KJCCS 정보검색과 운영 실증 12억 원, 함정용 장비 운용 챗봇 시작품 2억 원, K-AIP 기반 GOP 작전지원체계 개발 23억 원(2025년 12월~2028년 10월)이 있다."
   }
  ],
  "customers": {
-  "en": "The filing names Samsung, Hyundai Motor, SK On, LG Electronics, LG Energy Solution, Doosan Enerbility, Applied Materials, ASM, Honda and Yokogawa as customers, and says it focuses on manufacturing and defense. In the top-customer table, customers at 10% or more of annual revenue appear as Customer 1, 2 and 3, with FY2025 shares of 14%, 11% and 10%. The table notes that the top customers differ by period.",
-  "ko": "증권신고서는 삼성, 현대자동차, SK On, LG전자, LG에너지솔루션, 두산에너빌리티, 어플라이드 머터리얼즈, ASM, 혼다, 요코가와를 고객으로 확보했다고 밝혔으며, 제조와 국방을 중심으로 한다고 밝혔다. 연도별 매출액의 10% 이상을 차지한 주요 매출처는 표에서 고객1, 고객2, 고객3으로 표기되었으며, 2025년도 비중은 각각 14%, 11%, 10%이다. 매출처의 순서와 구성은 시기별로 달라진다고 밝혔다."
+  "en": "Manufacturers, where the report expects AI solution use to expand at Samsung Display and Hyundai Motor Group affiliates. Defense customers include the Agency for Defense Development, the Joint Chiefs of Staff and the Navy, with 13 defense project references as of November 2026. Early service clients named in the company history include GS Caltex, SK On and Samsung Electro-Mechanics. Overseas revenue was KRW 2.0bn, or 14%, in 3Q26 YTD, almost all from specialized AI R&D.",
+  "ko": "제조 고객으로는 삼성디스플레이와 현대차그룹 계열사가 언급됐으며, 보고서는 이들 기업의 AI 솔루션 적용이 확대될 것으로 전망했다. 국방 고객으로는 국방과학연구소, 합동참모본부, 해군 등이 있으며 2026년 11월 기준 국방 사업 레퍼런스는 13건이다. 창업 초기 용역 고객으로는 GS칼텍스, SK온, 삼성전기가 연혁에 언급됐다. 2026년 3분기 누적 해외 매출은 20억 원(전체의 14%)이었고, 거의 모두 특화 AI 솔루션 연구개발에서 발생했다."
  },
  "competition": {
-  "en": "No market share or rank is stated in the filing. The filing names Palantir's AIP, an enterprise AI platform that connects large language models with existing corporate data and systems, as a leading overseas product to compare with Runway. The filing says the company is the only AI platform company selected for the Defense Acquisition Program Administration's 'Defense Innovation Company 100' program.",
-  "ko": "증권신고서에는 시장 점유율이나 순위가 제시되지 않았다. 해외 대표 경쟁 제품으로 팔란티어의 기업용 AI 플랫폼 AIP를 Runway와 비교 대상으로 들었다. 방위사업청의 '방산혁신기업 100'에 AI 플랫폼 기업으로는 유일하게 선정되었다고 밝혔다."
+  "en": "The report places the company among a small group of domestic firms with some scale in closed network AI OS products, alongside Lablup, which focuses on the infrastructure layer. The company names Palantir as its most direct competitor, citing top-level security certification and full closed network support in government and defense. Its positioning chart also includes C3.ai, Dataiku, DataRobot, H2O.ai, Cognite, AWS, Microsoft Azure, Google Cloud, Vessel AI, Lablup and Aprica. The chart was prepared by the company, so positions reflect its own view. Per the company analysis, its average selling price is within 20% of three main domestic rivals, while Dataiku's average price in Korea is about 83% higher than the company's.",
+  "ko": "보고서는 마키나락스를 폐쇄망 AI 운영체제를 제품으로 공급하는 국내 일정 규모 기업 두 곳 중 하나로 꼽았으며, 다른 한 곳은 인프라 계층 중심의 래블업이다. 회사가 가장 직접적인 경쟁자로 꼽는 팔란티어는 최고 수준의 보안 인증과 완전 폐쇄망 지원 역량으로 정부와 국방 시장에서 확고한 지위를 확보하고 있다. 경쟁 구도 차트에는 C3.ai, Dataiku, DataRobot, H2O.ai, Cognite, AWS, Microsoft Azure, Google Cloud, 베슬에이아이, 래블업, 에이프리카가 포함됐다. 차트는 회사가 작성한 자료이므로 위치에는 회사의 시각이 반영돼 있다. 회사 분석에 따르면 국내 주요 경쟁사 3곳과의 평균 판매가격 차이는 최대 20% 이내이고, 국내에 진출한 Dataiku의 평균 판매가격은 회사보다 약 83% 높다."
  },
  "milestones": [
   {
    "year": "2017",
-   "en": "AI consulting service has a stated production (sales) start date of December 2017.",
-   "ko": "AI 컨설팅 서비스의 생산(판매) 개시일이 2017년 12월이다."
+   "en": "Founded in December 2017 as an internal venture spun out of SK Telecom's ICT Technology Institute, providing per-project AI services to manufacturers.",
+   "ko": "2017년 12월 SK텔레콤 ICT기술원 사내벤처에서 독립해 설립되었고, 제조 기업을 대상으로 과제별 AI 용역을 수행했다."
+  },
+  {
+   "year": "2018",
+   "en": "Set up the US subsidiary MakinaRocks, Inc. in March 2018.",
+   "ko": "2018년 3월 미국 법인 MakinaRocks, Inc.를 설립했다."
   },
   {
    "year": "2022",
-   "en": "Runway has a stated production (sales) start date of October 2022.",
-   "ko": "Runway의 생산(판매) 개시일이 2022년 10월이다."
+   "en": "Launched the AI operating system Runway in October, combining data management, model training, deployment and operation into one software product.",
+   "ko": "2022년 10월 데이터 관리, 모델 학습, 배포, 운영 기능을 하나로 묶은 AI 운영체제 Runway를 출시했다."
+  },
+  {
+   "year": "2023",
+   "en": "Selected as an AI 100 company by the global market research firm CB Insights.",
+   "ko": "2023년 글로벌 시장조사업체 CB Insights의 AI 100 기업에 선정됐다."
   },
   {
    "year": "2025",
-   "en": "The filing reports 425 inbound lead conversions and 3,964 total inbound contacts for 2025, according to internal data, HubSpot and Google Analytics.",
-   "ko": "2025년 인바운드 리드 전환 수는 425이며, 총 유입 컨택 수는 3,964이다."
+   "en": "Began defense business with an MLSecOps environment contract with the Agency for Defense Development worth KRW 1.8bn. Set up the Japan subsidiary MakinaRocks KK in April.",
+   "ko": "국방과학연구소와 18억 원 규모 MLSecOps 환경 구축 계약을 맺으며 국방 사업을 본격화했고, 4월에 일본 법인 MakinaRocks KK를 설립했다."
+  },
+  {
+   "year": "2026",
+   "en": "Listed on KOSDAQ on 20 May 2026.",
+   "ko": "2026년 5월 20일 코스닥에 상장했다."
   }
  ],
  "points": [
   {
-   "en": "The filing says the company identified SaaS candidate areas such as AI-based PLC code analysis and drawing analysis through more than 80 specialized AI solution projects with global manufacturers over the past seven years, and tested them in the market.",
-   "ko": "증권신고서는 지난 7년간 글로벌 제조 기업과 80건 이상의 특화 AI 솔루션을 협업하며 AI 기반 PLC 코드 분석과 설계도면 분석 등 SaaS 사업화 가능 영역을 발굴해 시장에 테스트했다고 밝혔다."
+   "en": "The report highlights manufacturing AI moving from pilots to wider adoption, with Samsung Display and Hyundai Motor Group affiliates expanding AI solution use and government support projects being won. It expects this to lead to additional Runway license revenue.",
+   "ko": "보고서는 제조 AI가 실증 단계에서 확산 단계로 넘어가고 있다고 짚었다. 삼성디스플레이와 현대차그룹 계열사의 AI 솔루션 적용 확대와 정부 지원 사업 수주가 Runway의 추가 라이선스 매출로 이어질 것으로 전망했다."
   },
   {
-   "en": "The filing says the company plans full commercialization of validated services and a wider solution lineup.",
-   "ko": "증권신고서는 검증된 서비스의 본격적인 사업화와 솔루션 라인업 확대를 계획하고 있다고 밝혔다."
+   "en": "The report says the company's AI capability proven in manufacturing is extending into defense, with 13 defense project references as of November 2026 and a commercialized MLSecOps offering.",
+   "ko": "보고서는 제조 현장에서 검증된 AI 역량이 국방으로 확장되고 있다고 평가했다. 2026년 11월 기준 국방 사업 레퍼런스는 13건이며, 국내 최초로 MLSecOps를 상용화했다고 밝혔다."
   },
   {
-   "en": "The filing says on-device AI is at an early market stage, with commercialization planned gradually according to market maturity and technology readiness.",
-   "ko": "증권신고서는 온디바이스 AI가 아직 초기 시장이라 시장 성숙도와 기술 완성도에 따라 점진적으로 상용화를 추진할 계획이라고 밝혔다."
+   "en": "The report expects 2026 revenue of KRW 22.3bn, up 95% year on year, driven by AI consulting and Runway growth. It also expects the operating loss to widen slightly to KRW 8.8bn because one-off costs increase.",
+   "ko": "보고서는 2026년 매출이 223억 원으로 전년 대비 95% 증가할 것으로 기대했다. 다만 일회성 비용이 늘어 영업손실은 88억 원으로 전년 대비 소폭 확대될 것으로 예상했다."
   },
   {
-   "en": "The filing reports 66,989 active homepage users in 2025, up 29.7% year on year, and attributes the increase to visitor growth and SEO.",
-   "ko": "증권신고서는 2025년 홈페이지 활성 사용자 수가 66,989이며 전년 대비 29.7% 증가했고, 방문자 증가와 SEO 강화의 영향이라고 밝혔다."
+   "en": "The report notes the company trades at a high PSR of 12.7x on 2026F, which it says is justified only by sustained revenue growth. It expects a move to profit to be feasible if revenue keeps growing, given a fixed cost base driven by personnel costs.",
+   "ko": "보고서는 2026년 추정 기준 PSR 12.7배의 높은 구간에서 거래되고 있다고 짚었다. 이를 정당화하려면 지속적인 매출 성장이 필요하며, 인건비 중심의 고정비 구조상 외형이 계속 성장하면 흑자 전환이 수월할 것으로 전망했다."
   }
  ],
  "risks": [
   {
-   "en": "The filing says on-device AI is an early market, so the timing of commercialization depends on market maturity and the company's technology readiness.",
-   "ko": "증권신고서는 온디바이스 AI가 아직 초기 시장이라 상용화 시점이 시장 성숙도와 기술 완성도에 따라 좌우된다고 밝혔다."
+   "en": "The report says the company is expected to keep posting losses, and that a high PSR requires continued sales growth to be justified.",
+   "ko": "보고서는 적자 지속이 예상되는 가운데 높은 PSR을 정당화하려면 지속적인 매출 성장이 필요하다고 밝혔다."
   },
   {
-   "en": "The filing says the defense market has high entry barriers because of closed network environments, long procurement processes and high security requirements.",
-   "ko": "증권신고서는 국방 시장이 폐쇄망 환경, 장기적인 획득 절차, 높은 보안 요건 때문에 진입 장벽이 높다고 밝혔다."
+   "en": "The report says the key question is turning closed network and defense AI adoption into actual revenue growth.",
+   "ko": "보고서는 폐쇄망 기반 제조와 국방 AI 도입 확대를 실제 매출 성장으로 연결하는 것이 관건이라고 밝혔다."
   },
   {
-   "en": "The filing says customers' purchase decisions depend on trust in the company's technology and on verification through actual application cases.",
-   "ko": "증권신고서는 고객의 구매 결정에서 기술력에 대한 신뢰와 실제 적용 사례를 통한 검증이 중요한 요소로 작용한다고 밝혔다."
+   "en": "The report notes that Runway revenue is concentrated in the fourth quarter, so quarter-to-date revenue mix can look different from the full-year mix.",
+   "ko": "보고서는 Runway 매출이 4분기에 집중되어 분기 누적 매출 비중이 연간 비중과 다르게 나타날 수 있다고 밝혔다."
   }
  ],
- "governance": null,
+ "governance": {
+  "en": "The largest shareholder is Yoon Seong-ho, the CEO, who held 10.27% as of end-September 2026. Co-founders Sim Sang-woo (6.84%) and Lim Yong-seop (6.84%), along with two registered directors, bring the largest shareholder and related parties to 25.72%. The second largest shareholder is Lee Jae-hyuk, a former CEO, with 6.88%, who is not a related party. Yoon, Sim, Lim and Lee must hold all their shares for three years from listing, and the two registered directors for one year. Employee stock ownership holds 1.24%.",
+  "ko": "최대주주는 윤성호 대표이사로 2026년 9월 말 기준 지분 10.27%를 보유하고 있다. 공동창업자인 심상우 기술개발총괄(6.84%)과 임용섭 AI 연구개발총괄(6.84%), 등기임원 2인을 포함한 최대주주 및 특수관계인 지분율은 25.72%다. 2대주주는 특수관계인에 속하지 않는 이재혁 전 대표이사(6.88%)다. 윤성호 대표이사, 심상우, 임용섭 총괄, 이재혁 전 대표이사 4인은 보유 지분 전량을 상장일로부터 3년간, 등기임원 2인은 1년간 의무보유한다. 우리사주조합은 1.24%를 보유하고 있다."
+ },
  "source": {
-  "type": "dart",
-  "rcept_no": "20260504000342",
-  "checked": "2026-12-25",
-  "doc": "prospectus"
+  "type": "kirs",
+  "id": "98936",
+  "date": "2026-12-29",
+  "title": "제조, 국방 AI 플랫폼 기업",
+  "page": "https://m.stock.naver.com/research/company/98936"
  },
  "model": "claude-haiku-5-5",
- "written": "2026-12-25"
+ "written": "2026-12-30"
 }
