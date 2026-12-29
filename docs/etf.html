@@ -969,9 +969,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   function notes(){
     var up = META.updated ? new Date(META.updated) : null, ad = META.asof ? new Date(META.asof + "T00:00:00+09:00") : up;
     var dstr = function(d){ return d.toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Seoul"}); };
-    if (ETFM){ $("#dek").textContent = "All " + D.length.toLocaleString("en-US") + " ETFs listed on the Korea Exchange, with assets, fees, fund flows and returns from Naver Finance and prices from the daily close" + (META.asof ? " (data as of " + String(META.asof).slice(0, 10) + ")." : "."); return; }
-    $("#dek").textContent = "All " + META.count.toLocaleString("en-US") + " KOSPI and KOSDAQ stocks, filtered the way Finviz filters US stocks, with filters built on Korean insider, fund and buyback filings." +
-      (META.intraday && up ? " Prices as of " + up.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit", timeZone:"Asia/Seoul"}) + " Seoul time on " + dstr(up) + ", during trading." : ad ? " Prices as of the close on " + dstr(ad) + "." : "");
+    $("#dek").hidden = true;            // 소개 문장 없음 (Finviz 스크리너처럼 바로 표)
   }
 
   readUrl();

@@ -245,6 +245,9 @@ table.mk td{height:21px}
 <script>
 (function(){
   var F = window.FV, KO = F.KO, T = F.T, E = F.esc;
+  (function(){ var f = document.getElementById("first"); if (!f || !KO) return;
+    f.querySelector("b").textContent = "처음 오셨나요?"; f.querySelector("span").textContent = "코스피, 코스닥 전 종목을 한 화면에서 거릅니다.";
+    var a = f.querySelector(".bt a"); a.textContent = "스크리너 열기"; a.setAttribute("href", "ko/screener.html"); f.querySelector("#fclose").textContent = "닫기"; })();
   (function(){
     var P = KO ? "ko/" : "", C = [
       ["Value-up", "밸류업", "stock/495850/"], ["Buybacks", "자사주 매입", P + "screener.html?s=netcash"], ["Export Surge", "수출 급증", P + "exports.html?v=firm&g=B&fo=yoy"],
@@ -586,11 +589,16 @@ table.mk td{height:21px}
     function v(x, u, sc){ if (x == null) return ""; var n = Number(x); return (isFinite(n) ? n.toLocaleString("en-US", {maximumFractionDigits: 2}) : E(x)) + (sc || "") + (u === "%" ? "%" : ""); }
     function forp(p){ var m = String(p || "").match(/^([A-Z][a-z]{2})\w* \d{4}$/); return m ? m[1] : E(p || ""); }
     function bars(i){ var n = i > 0 ? 3 : i < 0 ? 1 : 2; return '<svg width="17" height="11" viewBox="0 0 17 11" aria-label="' + ["Low", "Medium", "High"][n - 1] + '">' + [0, 1, 2].map(function(k){ return '<rect x="' + (k * 6) + '" y="' + (7 - k * 3.5) + '" width="4" height="' + (4 + k * 3.5) + '" rx=".5" fill="' + (k < n ? "#c3c6d0" : "#4c5263") + '"/>'; }).join("") + '</svg>'; }
+    var ECON_KO = {"Consumer Confidence": "소비자심리지수", "Composite Business Sentiment Index": "기업경기실사지수", "Industrial Production MoM": "산업생산 전월비", "Industrial Production YoY": "산업생산 전년비",
+      "Retail Sales MoM": "소매판매 전월비", "Services Output MoM": "서비스업생산 전월비", "Consumer Price Index": "소비자물가지수", "Inflation Rate YoY": "소비자물가 전년비", "Inflation Rate MoM": "소비자물가 전월비",
+      "Exports YoY": "수출 전년비", "Imports YoY": "수입 전년비", "Balance of Trade": "무역수지", "Current Account": "경상수지", "S&P Global Manufacturing PMI": "S&P 글로벌 제조업 PMI",
+      "Foreign Exchange Reserves": "외환보유액", "Export Prices YoY": "수출물가 전년비", "Import Prices YoY": "수입물가 전년비", "Unemployment Rate": "실업률", "Broad Money": "광의통화(M2)",
+      "L Money Supply YoY": "광의유동성(L) 전년비", "Interest Rate Decision": "기준금리 결정", "LSEG/Ipsos Primary Consumer Sentiment Index": "LSEG/입소스 소비자심리지수", "GDP Growth Rate YoY Adv": "GDP 성장률 전년비(속보)", "GDP Growth Rate QoQ Adv": "GDP 성장률 전기비(속보)"};
     j("econ.json").then(function(J){
       var rows = (J.rows || []).filter(function(r){ return r[1] === "KR" && new Date((r[0] + 9 * 3600) * 1000).toISOString().slice(0, 10) === today; });
       var body = rows.length ? rows.slice(0, 8).map(function(r, i){
         var d = new Date((r[0] + 9 * 3600) * 1000), h = d.getUTCHours(), tm = ("0" + (h % 12 || 12)).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + " " + (h < 12 ? "AM" : "PM");
-        return '<tr><td>' + (i ? "" : dlabel) + '</td><td class="r">' + tm + '</td><td class="c">' + bars(r[8]) + '</td><td class="ell">' + E(r[2]) + '</td><td>' + forp(r[3]) + '</td><td class="r">' + v(r[4], r[7], r[9]) + '</td><td class="r">' + v(r[5], r[7], r[9]) + '</td><td class="r">' + v(r[6], r[7], r[9]) + '</td></tr>';
+        return '<tr><td>' + (i ? "" : dlabel) + '</td><td class="r">' + tm + '</td><td class="c">' + bars(r[8]) + '</td><td class="ell">' + E(KO ? (ECON_KO[r[2]] || r[2]) : r[2]) + '</td><td>' + forp(r[3]) + '</td><td class="r">' + v(r[4], r[7], r[9]) + '</td><td class="r">' + v(r[5], r[7], r[9]) + '</td><td class="r">' + v(r[6], r[7], r[9]) + '</td></tr>';
       }).join("") : '<tr><td>' + dlabel + '</td><td colspan="7" class="c">' + T("No economic releases today", "오늘 발표되는 경제지표 없음") + '</td></tr>';
       document.getElementById("mf").innerHTML = cols + head + '<tbody>' + body + '</tbody>';
     }).catch(function(){ document.getElementById("mf").innerHTML = cols + head + '<tbody><tr><td>' + dlabel + '</td><td colspan="7" class="c">' + T("No economic releases today", "오늘 발표되는 경제지표 없음") + '</td></tr></tbody>'; });

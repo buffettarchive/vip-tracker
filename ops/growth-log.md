@@ -605,3 +605,12 @@ Before -> After
   - 결과: 종목, ETF, 하위 주소, /list/, /exports-report/, /compare/, 허브의 화면 글자에서 source, DART, 지연, 원화 단위 누출 0. 영문판 본문 한글 0.
 - 1 시가총액 601~1,000위도 숫자 우선 설명문(102~180자, 한글과 출처 0).
   - 예: Great Rich Technologies (900290.KQ) stock: ₩2,630 ($1.97), market cap $159.61M, P/E 2.63. Financials and insider trades in English.
+- 2 한국어판 점검 (/ko/, /ko/screener.html, /ko/compare/, /ko/insider.html, /ko/etf.html, /ko/exports.html, /ko/map.html, /ko/calendar.html, /ko/watchlist.html):
+  - 출처, 지연, 부연설명 낱말 0. 콘솔 오류 0. 프리셋 칩 8개(고배당 ~ EWY 편입 종목), USD 전환(시가총액($), 주가($)), 홈 칩 11개 동작 확인.
+  - /ko/exports-report/, /ko/etf-screener.html이라는 주소는 없음. 수출 발표 요약은 영문만 있고, ETF 스크리너 한국어판은 /ko/etf.html.
+  - 고친 것:
+    - 스크리너, ETF 스크리너 표 위 소개 문장 삭제(영문, 한국어 공통).
+      - ETF: ... fund flows and returns from Naver Finance and prices from the daily close
+      - 주식: ... filtered the way Finviz filters US stocks, with filters built on Korean insider, fund and buyback filings.
+    - 한국어 홈의 First Time Here? 상자를 한국어로: 처음 오셨나요? / 스크리너 열기 / 닫기.
+    - 한국어 홈 경제지표 이름 24개를 한국어로. 예: Retail Sales MoM → 소매판매 전월비, Interest Rate Decision → 기준금리 결정.
