@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T13:29+09:00",
+  "updated_at": "2026-12-29T13:39+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261229000229",
+  "last_seen": "20261229000241",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -21,6 +21,25 @@
     "20261229000165"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261229000241",
+      "rcept_dt": "2026-12-29",
+      "corp_name": "삼성중공업",
+      "stock_code": "010140",
+      "market": "KOSPI",
+      "corp_code": "00126478",
+      "repror": "정영진",
+      "ofcps": "상무",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "1,281",
+      "total_cnt": "1,281",
+      "irds_rate": "0.00",
+      "hold_rate": "0.00",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261229000241&dcm_no=11725340",
+      "dcm_no": "11725340"
+    },
     {
       "rcept_no": "20261229000229",
       "rcept_dt": "2026-12-29",
