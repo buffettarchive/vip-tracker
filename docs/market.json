@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T12:34:44Z",
+  "updated_at": "2026-12-29T13:34:54Z",
   "quotes": {
     "KOSPI": {
       "price": 5238.44,
@@ -20,10 +20,10 @@
       "change_pct": -0.16
     },
     "USD/KRW": {
-      "price": 1331.35,
+      "price": 1331.16,
       "prev_close": 1333.25,
-      "change": -1.9,
-      "change_pct": -0.14
+      "change": -2.09,
+      "change_pct": -0.16
     },
     "KOSPI 200": {
       "price": 800.17,
@@ -62,40 +62,40 @@
       "change_pct": 0.25
     },
     "Crude Oil": {
-      "price": 80.01,
+      "price": 79.77,
       "prev_close": 79.89,
-      "change": 0.12,
-      "change_pct": 0.15
+      "change": -0.12,
+      "change_pct": -0.15
     },
     "Gold": {
-      "price": 3603.9,
+      "price": 3603.6,
       "prev_close": 3603.1,
-      "change": 0.8,
-      "change_pct": 0.02
+      "change": 0.5,
+      "change_pct": 0.01
     },
     "JPY/KRW": {
       "price": 8.16,
       "prev_close": 8.22,
-      "change": -0.07,
-      "change_pct": -0.82
+      "change": -0.06,
+      "change_pct": -0.77
     },
     "EUR/KRW": {
-      "price": 1420.0,
+      "price": 1419.3,
       "prev_close": 1427.5,
-      "change": -7.5,
-      "change_pct": -0.53
+      "change": -8.2,
+      "change_pct": -0.57
     },
     "CNY/KRW": {
-      "price": 199.49,
+      "price": 199.54,
       "prev_close": 200.25,
-      "change": -0.76,
-      "change_pct": -0.38
+      "change": -0.71,
+      "change_pct": -0.35
     },
     "USD/JPY": {
-      "price": 162.77,
+      "price": 162.71,
       "prev_close": 161.91,
-      "change": 0.86,
-      "change_pct": 0.53
+      "change": 0.81,
+      "change_pct": 0.5
     },
     "10-Year Treasury": {
       "price": 5.04,
@@ -2106,7 +2106,7 @@
         1336.33,
         1336.25,
         1333.25,
-        1331.35
+        1331.54
       ],
       "src": "Yahoo Finance"
     },
@@ -3785,7 +3785,7 @@
         1336.33,
         1336.25,
         1333.25,
-        1331.35
+        1331.54
       ],
       "src": "Yahoo Finance"
     }
