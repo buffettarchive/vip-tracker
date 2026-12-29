@@ -1,81 +1,88 @@
-"""fetch_ewy.py - iShares MSCI South Korea ETF (EWY) 보유 종목과 비중 -> docs/ewy.json
+"""fetch_ewy.py - iShares MSCI South Korea ETF (EWY) 보유 종목 비중 -> docs/ewy.json
 
-iShares 공식 보유 종목 CSV. 받지 못하거나 형식이 다르면 기존 파일을 그대로 둔다 (잘못된 비중을 내지 않게).
-출력: {"asof": "YYYY-MM-DD", "n": 보유 종목 수, "w": {"005930": 22.1, ...}}  (w는 비중 %, 주식만)
+공식 공개 자료인 SEC EDGAR의 N-PORT 보고서(펀드가 SEC에 내는 보유 종목 보고)를 씀.
+  1) www.sec.gov/files/company_tickers_mf.json 에서 EWY의 CIK, series id
+  2) data.sec.gov/submissions/CIK##########.json 에서 NPORT-P 제출 목록 (최신순)
+  3) 각 제출의 primary_doc.xml에서 seriesId가 EWY인 것 하나: 보유 종목 ISIN(KR7xxxxxx...)과 pctVal(순자산 대비 %)
+SEC 규칙대로 User-Agent에 연락처를 넣고 초당 10건 안으로 부른다. 점검을 통과하지 못하면 기존 파일을 그대로 둔다.
+출력: {"asof": 보고 기준일, "n": 종목 수, "w": {"005930": 22.1, ...}}
 """
-import csv
-import datetime as dt
-import io
 import json
 import re
 import sys
+import time
+import xml.etree.ElementTree as ET
 
 import requests
 
-URL = "https://www.ishares.com/us/products/239681/ishares-msci-south-korea-etf/1467271812596.ajax"
+UA = {"User-Agent": "koreanstocks.net data contact@koreanstocks.net", "Accept-Encoding": "gzip, deflate"}
 OUT = "docs/ewy.json"
 
 
+def get(url, **kw):
+    time.sleep(0.15)
+    r = requests.get(url, headers=UA, timeout=60, **kw)
+    r.raise_for_status()
+    return r
+
+
+def local(tag):
+    return tag.split("}", 1)[-1]
+
+
 def main():
-    H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept": "text/csv,text/html,*/*"}
-    # 상품 페이지에서 보유 종목 CSV 링크를 찾음 (주소의 이름 부분이 바뀌어도 되게)
-    url = None
-    try:
-        pg = requests.get("https://www.ishares.com/us/products/239681/", headers=H, timeout=60)
-        m = re.search(r'href="([^"]*\.ajax\?fileType=csv[^"]*dataType=fund[^"]*)"', pg.text)
-        if m:
-            url = "https://www.ishares.com" + m.group(1).replace("&amp;", "&") if m.group(1).startswith("/") else m.group(1).replace("&amp;", "&")
-        print("상품 페이지", pg.status_code, pg.url, "CSV 링크", url)
-    except Exception as e:
-        print("상품 페이지 실패", e)
-    cands = ([url] if url else []) + [f"https://www.ishares.com/us/products/239681/{slug}/1467271812596.ajax?fileType=csv&fileName=EWY_holdings&dataType=fund"
-                                      for slug in ("ishares-msci-south-korea-capped-etf", "ishares-msci-south-korea-etf", "fund")]
-    r = None
-    for u in cands:
+    mf = get("https://www.sec.gov/files/company_tickers_mf.json").json()
+    f = mf["fields"]
+    row = next((dict(zip(f, x)) for x in mf["data"] if dict(zip(f, x)).get("symbol") == "EWY"), None)
+    if not row:
+        print("EWY를 찾지 못함")
+        sys.exit(0)
+    cik, sid = int(row["cik"]), row["seriesId"]
+    print("CIK", cik, "series", sid)
+    sub = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json").json()
+    rec = sub["filings"]["recent"]
+    cands = [(rec["accessionNumber"][i], rec["reportDate"][i], rec["primaryDocument"][i]) for i in range(len(rec["form"])) if rec["form"][i] == "NPORT-P"]
+    print("NPORT-P 제출", len(cands))
+    for acc, rdate, doc in cands[:400]:
+        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/primary_doc.xml"
         try:
-            r = requests.get(u, headers=H, timeout=60)
+            x = get(url).content
         except Exception as e:
-            print("실패", u, e)
+            print("실패", acc, e)
             continue
-        print("HTTP", r.status_code, len(r.text), u, repr(r.text[:80]))
-        if r.status_code == 200 and "Ticker," in r.text[:5000]:
-            break
-    if r is None:
-        sys.exit(0)
-    if r.status_code != 200:
-        sys.exit(0)
-    text = r.text.lstrip("\ufeff")
-    lines = text.splitlines()
-    asof = None
-    for ln in lines[:12]:
-        m = re.search(r'Fund Holdings as of,"?([A-Za-z]{3} \d{1,2}, \d{4})', ln)
-        if m:
-            asof = dt.datetime.strptime(m.group(1), "%b %d, %Y").date().isoformat()
-    start = next((i for i, ln in enumerate(lines) if ln.startswith("Ticker,")), None)
-    if start is None:
-        print("형식이 다름: Ticker 머리 행 없음")
-        sys.exit(0)
-    w, total = {}, 0.0
-    for row in csv.DictReader(io.StringIO("\n".join(lines[start:]))):
-        t = (row.get("Ticker") or "").strip()
-        if (row.get("Asset Class") or "").strip() != "Equity":
+        if sid.encode() not in x[:20000]:
             continue
-        try:
-            wt = float((row.get("Weight (%)") or "").replace(",", ""))
-        except ValueError:
-            continue
-        total += wt
-        if re.fullmatch(r"\d{1,6}", t):
-            w[t.zfill(6)] = round(wt, 2)
-        elif re.fullmatch(r"[0-9A-Z]{6}", t):
-            w[t] = round(wt, 2)
-    # 점검: 주식 비중 합이 90~101%이고 종목이 30곳 이상이어야 씀
-    print(f"종목 {len(w)}곳, 주식 비중 합 {total:.2f}%, 기준일 {asof}")
-    if len(w) < 30 or not (90 <= total <= 101) or not asof:
-        print("점검 실패: 파일을 바꾸지 않음")
-        sys.exit(0)
-    json.dump({"asof": asof, "n": len(w), "w": dict(sorted(w.items(), key=lambda x: -x[1]))}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print("상위", list(w.items())[:5])
+        root = ET.fromstring(x)
+        w, total = {}, 0.0
+        for el in root.iter():
+            if local(el.tag) != "invstOrSec":
+                continue
+            d = {local(c.tag): c for c in el}
+            try:
+                pct = float(d["pctVal"].text)
+            except Exception:
+                continue
+            isin = None
+            ids = d.get("identifiers")
+            if ids is not None:
+                for c in ids.iter():
+                    if local(c.tag) == "isin":
+                        isin = c.get("value")
+            ac = (d.get("assetCat").text if d.get("assetCat") is not None else "")
+            if ac != "EC":
+                continue
+            total += pct
+            if isin and re.fullmatch(r"KR7[0-9A-Z]{6}[0-9A-Z]{3}", isin):
+                code = isin[3:9]
+                w[code] = round(w.get(code, 0) + pct, 2)
+        print(f"{acc} 기준일 {rdate}: 종목 {len(w)}곳, 주식 비중 합 {total:.2f}%")
+        if len(w) < 30 or not (90 <= total <= 101):
+            print("점검 실패: 파일을 바꾸지 않음")
+            sys.exit(0)
+        json.dump({"asof": rdate, "n": len(w), "w": dict(sorted(w.items(), key=lambda t: -t[1]))}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print("상위", list(sorted(w.items(), key=lambda t: -t[1]))[:5])
+        return
+    print("EWY N-PORT를 찾지 못함")
 
 
 if __name__ == "__main__":
