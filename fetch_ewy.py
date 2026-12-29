@@ -17,9 +17,19 @@ OUT = "docs/ewy.json"
 
 
 def main():
-    r = requests.get(URL, params={"fileType": "csv", "fileName": "EWY_holdings", "dataType": "fund"},
-                     headers={"User-Agent": "Mozilla/5.0 (compatible; koreanstocks.net)"}, timeout=60)
-    print("HTTP", r.status_code, len(r.text))
+    H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept": "text/csv,text/html,*/*"}
+    # 상품 페이지에서 보유 종목 CSV 링크를 찾음 (주소의 이름 부분이 바뀌어도 되게)
+    url = None
+    try:
+        pg = requests.get("https://www.ishares.com/us/products/239681/", headers=H, timeout=60)
+        m = re.search(r'href="([^"]*\.ajax\?fileType=csv[^"]*dataType=fund[^"]*)"', pg.text)
+        if m:
+            url = "https://www.ishares.com" + m.group(1).replace("&amp;", "&") if m.group(1).startswith("/") else m.group(1).replace("&amp;", "&")
+        print("상품 페이지", pg.status_code, pg.url, "CSV 링크", url)
+    except Exception as e:
+        print("상품 페이지 실패", e)
+    r = requests.get(url, headers=H, timeout=60) if url else requests.get(URL, params={"fileType": "csv", "fileName": "EWY_holdings", "dataType": "fund"}, headers=H, timeout=60)
+    print("HTTP", r.status_code, len(r.text), repr(r.text[:200]))
     if r.status_code != 200:
         sys.exit(0)
     text = r.text.lstrip("\ufeff")

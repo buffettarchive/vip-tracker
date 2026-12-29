@@ -1326,6 +1326,7 @@ def sgg_en(x):
     return " ".join(out)
 
 
+EWY = {}              # iShares EWY 비중 (docs/ewy.json, fetch_ewy.py)
 ROWS_T = {}           # 종목 -> 스크리너 행 (비교 표용)
 # 미국 거래소에 상장된 ADR (예탁증서). 회사가 공시한 상장 사실만
 ADR = {"105560": ("KB", "NYSE"), "055550": ("SHG", "NYSE"), "316140": ("WF", "NYSE"), "005490": ("PKX", "NYSE"), "015760": ("KEP", "NYSE"),
@@ -1563,6 +1564,9 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
             bits.append(f"Its fiscal year ends in {fye}.")
         prof_block = f'<div class="bp"><p>{" ".join(bits)}</p></div>' + prof_block
     facts = [("Company", f'{esc(name)} <span lang="ko">{esc(ko)}</span>'), ("Listing", f"{r['x']}: {t}" + (f", {ADR[t][1]}: {ADR[t][0]} (ADR)" if t in ADR else "")), ("Industry", esc(", ".join(x for x in (r["sec"], r["ind"]) if x)))]
+    ew = (EWY.get("w") or {}).get(t)
+    if ew is not None:
+        facts.append(("EWY Weight", f"{ew:.2f}%"))
     ceos = ceo_names((ifo or {}).get("ceo"))
     if ceos:
         facts.append(("Chief executive", esc(", ".join(ceos))))
@@ -1731,6 +1735,7 @@ def main():
     PEERS = peerlib.build(rows, load(f"{CACHE}/peers_manual.json", {}) or {}, load(f"{CACHE}/biz_text.json", {}) or {})
     NAMES.update({r["t"]: r.get("name") or r.get("ko") or "" for r in rows})
     ROWS_T.update({r["t"]: r for r in rows})
+    EWY.update(load("docs/ewy.json", {}) or {})
     for r in rows:
         if r.get("name"):
             BOX[r["t"]] = (r["name"], r.get("ind") or "", slug(r.get("ind")), r["t"] + (".KS" if r["x"] == "KOSPI" else ".KQ"))
