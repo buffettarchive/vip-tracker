@@ -1302,7 +1302,7 @@ def sub_pages(r, sd):
   {body}
 </main>
 {FOOTER}
-<script src="fv.js?v=4"></script>
+<script src="fv.js?v=5"></script>
 </body>
 </html>
 """
@@ -1651,7 +1651,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   <script type="application/json" id="qd">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </main>
 {FOOTER}
-<script src="fv.js?v=4"></script>
+<script src="fv.js?v=5"></script>
 <script src="stock/stock.js?v=14"></script>
 </body>
 </html>

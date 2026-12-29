@@ -118,6 +118,7 @@
     var cur = "KRW", fx = null, busy = false;
     try { cur = localStorage.getItem("ks_cur") === "USD" ? "USD" : "KRW"; } catch (x) {}
     var fmt = function(v){ return v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+    window.KS_CUR = function(){ return cur; };
     function apply(){
       if (busy) return; busy = true;
       var usd = cur === "USD" && fx;
@@ -134,7 +135,7 @@
       var b = e.target.closest && e.target.closest("[data-cur]"); if (!b) return;
       cur = cur === "KRW" ? "USD" : "KRW";
       try { localStorage.setItem("ks_cur", cur); } catch (x) {}
-      getFx(apply);
+      getFx(function(){ apply(); try { document.dispatchEvent(new CustomEvent("ks:cur", {detail: cur})); } catch (x) {} });
     });
     var go = function(){
       if (!document.querySelector("[data-cur]")) return;

@@ -188,6 +188,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       <select class="ctl" id="signal"></select>
       <label for="tickers">Tickers</label>
       <span class="tk"><input class="ctl" id="tickers" type="text" placeholder="" autocomplete="off" spellcheck="false" /><button class="btn-i" type="button" id="tgo" aria-label="Apply tickers"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M6 3.5 10.5 8 6 12.5 5 11.4 8.4 8 5 4.6z"/></svg></button></span>
+      <button type="button" data-cur aria-label="Currency"></button>
       <button class="btn-s on" type="button" id="toggle" aria-expanded="true">Filters <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M1 7 5 3l4 4z"/></svg></button>
     </div>
     <div class="psave" id="pform" hidden><input class="ctl" id="pname" maxlength="40" placeholder="Preset name" /><button class="btn-s" type="button" id="pok">Save</button><button class="btn-s" type="button" id="pdel">Delete selected</button><button class="btn-s" type="button" id="pcancel">Cancel</button></div>
@@ -221,7 +222,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
-<script src="fv.js?v=4"></script>
+<script src="fv.js?v=5"></script>
 <script src="fvmap.js?v=2"></script>
 <script>
 (function(){
@@ -233,6 +234,12 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   function f2(v){ return v == null ? "-" : v.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}); }
   function f1(v){ return v == null ? "-" : v.toLocaleString("en-US", {minimumFractionDigits:1, maximumFractionDigits:1}); }
   function int(v){ return v == null ? "-" : Math.round(v).toLocaleString("en-US"); }
+  // KRW / USD (same switch and saved choice as the quote page statements): money columns in won or dollars
+  function U(){ return !ETFM && window.KS_CUR && KS_CUR() === "USD" && META && META.fx; }
+  var ULAB = {mcap_usd:"Market Cap ($)", price:"Price ($)", sales:"Sales ($M)", op:"Op Inc ($M)", ni:"Net Inc ($M)", eq:"Equity ($M)", bb90:"Buyback 90D ($M)", tgt:"Target ($)", ctv90:"Contract Amt 90D ($M)", eps:"EPS FY ($)"};
+  var KLAB = {mcap_usd:"Market Cap (KRW)"};
+  function hl(k){ return ETFM ? C[k][0] : U() ? (ULAB[k] || C[k][0]) : (KLAB[k] || C[k][0]); }
+  function usdm(v){ return v == null ? "-" : f1(v / META.fx / 1e6); }
   function pc(v){ return v == null ? "-" : '<span class="' + (v > 0 ? "up" : v < 0 ? "dn" : "") + '">' + f2(v) + '%</span>'; }
   function pn(v){ return v == null ? "-" : f2(v) + "%"; }
   function big(v){ if (v == null) return "-"; var a = Math.abs(v); return a >= 1e12 ? f2(v/1e12) + "T" : a >= 1e9 ? f2(v/1e9) + "B" : a >= 1e6 ? f2(v/1e6) + "M" : a >= 1e3 ? f2(v/1e3) + "K" : int(v); }
@@ -428,7 +435,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     "Any":"전체","None (all stocks)":"없음 (전 종목)","Top Gainers":"상승률 상위","Top Losers":"하락률 상위","New High":"신고가","New Low":"신저가","Most Active":"거래량 상위","Unusual Volume":"이상 거래량","Most Volatile":"변동성 상위","Overbought":"과매수","Oversold":"과매도","Up Gaps":"상승 갭","Down Gaps":"하락 갭","Insider Buying Cluster":"내부자 집단 매수","Buyback Announced":"자사주 매입 공시","Price Crossed SMA50 Above":"50일선 상향 돌파","Golden Cross (SMA50 above SMA200)":"골든크로스","Death Cross (SMA50 below SMA200)":"데드크로스",
     "Horizontal S/R":"수평 지지, 저항","TL Resistance":"추세선 저항","TL Support":"추세선 지지","Wedge Up":"상승 쐐기","Wedge Down":"하락 쐐기","Triangle Ascending":"상승 삼각형","Triangle Descending":"하락 삼각형","Wedge":"쐐기","Channel Up":"상승 채널","Channel Down":"하락 채널","Double Top":"이중 천장","Double Bottom":"이중 바닥","Multiple Top":"다중 천장","Multiple Bottom":"다중 바닥","Head & Shoulders":"헤드앤숄더","Head & Shoulders Inverse":"역헤드앤숄더",
     "Long Lower Shadow":"긴 아래꼬리","Long Upper Shadow":"긴 위꼬리","Hammer":"망치형","Inverted Hammer":"역망치형","Hanging Man":"교수형","Spinning Top White":"팽이형 양봉","Spinning Top Black":"팽이형 음봉","Doji":"도지","Dragonfly Doji":"잠자리 도지","Gravestone Doji":"비석 도지","Marubozu White":"장대 양봉","Marubozu Black":"장대 음봉","Bullish Engulfing":"상승 장악형","Bearish Engulfing":"하락 장악형",
-    "Ticker":"종목코드","Technology":"기술","Industrials":"산업재","Consumer Cyclical":"경기소비재","Consumer Defensive":"필수소비재","Healthcare":"헬스케어","Financial":"금융","Communication Services":"커뮤니케이션","Basic Materials":"소재","Energy":"에너지","Utilities":"유틸리티","Real Estate":"부동산","Company":"회사","Market Cap ($)":"시가총액($)","Price (KRW)":"주가(원)","Volume":"거래량","No.":"번호","Order by":"정렬","Signal":"신호","Reset Filters":"필터 초기화","Filters":"필터","Export":"내보내기","Foreign Ownership":"외국인 지분율","Institutional Transactions":"기관 순매수 (20일)","Forward P/E":"예상 PER","PEG":"PEG","EPS Growth Next Year":"내년 EPS 성장률","All-Time High/Low":"사상 최고가, 최저가","News Keywords":"공시 키워드","IPO Date":"상장일","Earnings":"실적","Dividend":"배당","Share Buyback":"자사주 매입","Share Cancellation":"자사주 소각","M&A, Split or Asset Deal":"인수합병, 분할, 자산 거래","Supply Contract":"공급계약","Rights Offering":"유상증자","Convertible Bonds":"전환사채 등","Change in Control":"최대주주 변경","Lawsuit":"소송","Shareholder Meeting":"주주총회","Trading Halt or Warning":"거래정지, 관리종목","In the last week":"최근 1주","In the last month":"최근 1개월","In the last quarter":"최근 3개월","In the last year":"최근 1년","In the last 2 years":"최근 2년","In the last 3 years":"최근 3년","In the last 5 years":"최근 5년","More than a year ago":"1년 이상 전","More than 5 years ago":"5년 이상 전","More than 10 years ago":"10년 이상 전","More than 15 years ago":"15년 이상 전","More than 20 years ago":"20년 이상 전"};
+    "Ticker":"종목코드","Technology":"기술","Industrials":"산업재","Consumer Cyclical":"경기소비재","Consumer Defensive":"필수소비재","Healthcare":"헬스케어","Financial":"금융","Communication Services":"커뮤니케이션","Basic Materials":"소재","Energy":"에너지","Utilities":"유틸리티","Real Estate":"부동산","Company":"회사","Market Cap ($)":"시가총액($)","Market Cap (KRW)":"시가총액(원)","Price ($)":"주가($)","Sales ($M)":"매출(백만 달러)","Op Inc ($M)":"영업이익(백만 달러)","Net Inc ($M)":"순이익(백만 달러)","Equity ($M)":"자본(백만 달러)","Buyback 90D ($M)":"자사주 매입 90일(백만 달러)","Target ($)":"목표가($)","Contract Amt 90D ($M)":"계약 금액 90일(백만 달러)","EPS FY ($)":"EPS($)","Price (KRW)":"주가(원)","Volume":"거래량","No.":"번호","Order by":"정렬","Signal":"신호","Reset Filters":"필터 초기화","Filters":"필터","Export":"내보내기","Foreign Ownership":"외국인 지분율","Institutional Transactions":"기관 순매수 (20일)","Forward P/E":"예상 PER","PEG":"PEG","EPS Growth Next Year":"내년 EPS 성장률","All-Time High/Low":"사상 최고가, 최저가","News Keywords":"공시 키워드","IPO Date":"상장일","Earnings":"실적","Dividend":"배당","Share Buyback":"자사주 매입","Share Cancellation":"자사주 소각","M&A, Split or Asset Deal":"인수합병, 분할, 자산 거래","Supply Contract":"공급계약","Rights Offering":"유상증자","Convertible Bonds":"전환사채 등","Change in Control":"최대주주 변경","Lawsuit":"소송","Shareholder Meeting":"주주총회","Trading Halt or Warning":"거래정지, 관리종목","In the last week":"최근 1주","In the last month":"최근 1개월","In the last quarter":"최근 3개월","In the last year":"최근 1년","In the last 2 years":"최근 2년","In the last 3 years":"최근 3년","In the last 5 years":"최근 5년","More than a year ago":"1년 이상 전","More than 5 years ago":"5년 이상 전","More than 10 years ago":"10년 이상 전","More than 15 years ago":"15년 이상 전","More than 20 years ago":"20년 이상 전"};
   var KR = [[/^Over (.+)$/, "$1 초과"], [/^Under (.+)$/, "$1 미만"], [/^Positive \(>0%?\)$/, "양수"], [/^Negative \(<0%?\)$/, "음수"], [/^Positive Low \(0-10%\)$/, "0~10%"], [/^High \(>(.+)\)$/, "높음 ($1 초과)"], [/^Low \(<(.+)\)$/, "낮음 ($1 미만)"], [/^Very High \(>(.+)\)$/, "매우 높음 ($1 초과)"],
     [/^Very Positive \(>(.+)\)$/, "매우 높음 ($1 초과)"], [/^Very Negative \(<(.+)\)$/, "매우 낮음 ($1 미만)"], [/^Profitable \(>0\)$/, "흑자"], [/^None \(0%\)$/, "없음 (0%)"], [/^Up$/, "상승"], [/^Down$/, "하락"], [/^Up (.+)$/, "$1 이상 상승"], [/^Down (.+)$/, "$1 이상 하락"],
     [/^Today (.+)$/, "오늘 $1"], [/^Week (.+)$/, "1주 $1"], [/^Month (.+)$/, "1개월 $1"], [/^Quarter (.+)$/, "3개월 $1"], [/^Half (.+)$/, "6개월 $1"], [/^Year (.+)$/, "1년 $1"], [/^YTD (.+)$/, "연초 이후 $1"], [/^3 Year (.+)$/, "3년 $1"], [/^5 Year (.+)$/, "5년 $1"],
@@ -532,16 +539,16 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       case "sec": return esc(KO ? kt(r.sec) : r.sec);
       case "ind": case "x": return esc(r[k]);
       case "fs": return r.fs === "CFS" ? "Consolidated" : r.fs === "OFS" ? "Separate" : "-";
-      case "mcap_usd": return big(r.mcap_usd);
-      case "price": return '<span class="' + (r.chg > 0 ? "up" : r.chg < 0 ? "dn" : "") + '">' + int(r.price) + '</span>';
+      case "mcap_usd": return U() ? big(r.mcap_usd) : big(r.mcap);
+      case "price": return '<span class="' + (r.chg > 0 ? "up" : r.chg < 0 ? "dn" : "") + '">' + (U() ? f2(r.price / META.fx) : int(r.price)) + '</span>';
       case "chg": case "pw": case "pm": case "pq": case "ph": case "py": case "pytd": case "sg": case "nig": case "sg3": case "sg_ytd": case "opg_ytd": case "open_chg": case "gap": return pc(r[k]);
       case "dy": case "roa": case "roe": case "om": case "nm": case "tsy": case "hold": case "volw": case "volm": case "sma20": case "sma50": case "sma200": case "hi52": case "lo52":
         return k.indexOf("sma") === 0 || k === "hi52" || k === "lo52" ? pc(r[k]) : pn(r[k]);
       case "vol": case "avgvol": case "shs": case "ish90": return r[k] == null ? "-" : big(r[k]);
-      case "sales": case "op": case "ni": case "eq": return krwbn(r[k]);
-      case "bb90": return r.bb90 ? (r.bb90 < 1e10 ? f2(r.bb90 / 1e9) : krwbn(r.bb90)) : "-";
+      case "sales": case "op": case "ni": case "eq": return U() ? usdm(r[k]) : krwbn(r[k]);
+      case "bb90": return r.bb90 ? (U() ? usdm(r.bb90) : r.bb90 < 1e10 ? f2(r.bb90 / 1e9) : krwbn(r.bb90)) : "-";
       case "i30": case "i90": case "ct90": return r[k] ? String(r[k]) : "-";
-      case "ctv90": return r.ctv90 ? krwbn(r.ctv90) : "-";
+      case "ctv90": return r.ctv90 ? (U() ? usdm(r.ctv90) : krwbn(r.ctv90)) : "-";
       case "ctp90": return r.ctp90 == null ? "-" : f2(r.ctp90) + "%";
       case "ctd": return r.ctd || "-";
       case "pat": return r.pat ? esc((PATTERNS.filter(function(p){ return p[0] === r.pat; })[0] || ["", r.pat])[1]) : "-";
@@ -553,8 +560,8 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       case "fr": return pn(r.fr);
       case "fr20": case "itr": return pc(r[k]);
       case "shsf": return r.shs ? big(r.shs * (r.flt != null ? r.flt / 100 : 1)) : "-";
-      case "eps": return r.eps == null ? "-" : int(r.eps);
-      case "tgt": return r.tgt ? int(r.tgt) : "-";
+      case "eps": return r.eps == null ? "-" : U() ? f2(r.eps / META.fx) : int(r.eps);
+      case "tgt": return r.tgt ? (U() ? f2(r.tgt / META.fx) : int(r.tgt)) : "-";
       case "ups": return r.tgt && r.price ? pc((r.tgt / r.price - 1) * 100) : "-";
       case "rec": return r.rec == null ? "-" : f2(r.rec);
       case "nan": return r.nan ? String(r.nan) : "-";
@@ -752,7 +759,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     $("#total").textContent = "#" + (list.length ? start + 1 : 0) + " / " + list.length.toLocaleString("en-US") + " Total";
     var head = '<thead><tr>' + cols.map(function(k){
       var sk = SORTKEY[k] || k, cls = (C[k][1] || "") + (sk === order && k !== "n" ? " s " + dir : "");
-      return '<th class="' + cls + '" data-k="' + k + '">' + kt(C[k][0]) + '</th>';
+      return '<th class="' + cls + '" data-k="' + k + '">' + kt(hl(k)) + '</th>';
     }).join("") + '</tr></thead>';
     var body = list.slice(start, start + per).map(function(r, i){
       return '<tr>' + cols.map(function(k){ return '<td class="' + (C[k][1] || "") + '">' + (k === "n" ? start + i + 1 : cell(k, r)) + '</td>'; }).join("") + '</tr>';
@@ -910,6 +917,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     $(sel).innerHTML = h;
     [].forEach.call($(sel).querySelectorAll("button[data-p]"), function(b){ b.onclick = function(){ page = +b.getAttribute("data-p"); sync(); if (!compact) $("#scr").scrollIntoView(); }; });
   }
+  document.addEventListener("ks:cur", function(){ if (D.length) sync(); });
   function sync(){
     $("#order").value = order; $("#dir").value = dir; $("#signal").value = signal; if ($("#tickers").value.trim() !== tick) $("#tickers").value = tick;
     Object.keys(F).forEach(function(id){ if (!OPTS[id] || !OPTS[id][F[id]]) delete F[id]; });

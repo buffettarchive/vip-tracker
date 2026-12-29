@@ -74,7 +74,7 @@ def page(slug, title, desc, body, canon):
 <!--fv:foot-->
 {foot}
 <!--/fv:foot-->
-<script src="fv.js?v=4"></script>
+<script src="fv.js?v=5"></script>
 </body>
 </html>
 """
