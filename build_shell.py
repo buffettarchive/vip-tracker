@@ -86,11 +86,8 @@ def top(page, ko, self_url=None):
 def foot(ko):
     pre = "ko/" if ko else ""
     links = '<span></span>'.join([f'<a href="{pre}{h}">{k if ko else en}</a>' for f, h, en, k in NAV[1:]] + (['<a href="list/">Stock Lists</a>'] if not ko else []) + ['<a href="contact.html">' + ("문의" if ko else "Contact") + '</a>', '<a href="privacy.html">' + ("개인정보 처리방침" if ko else "Privacy") + '</a>'])
-    note = ("한국거래소 시세는 지연 시세입니다. 공시는 DART." if ko
-            else "Korea Exchange quotes delayed. Filings from DART.")
     return f'''<footer class="fv-foot">
   <div class="links">{links}</div>
-  <p>{note}</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>'''
 

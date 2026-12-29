@@ -332,3 +332,42 @@ Before -> After
   - 수정: 받아들인 문단만 끝으로 표시. 그 824개는 표시를 풀고 다시 실행.
 - 재실행 52431443350: 824개 중 149개 받아들임. 출처 표현이 남은 종목 페이지 262 → 211.
 - 남은 문단은 출처 없이 쓰면 숫자가 빠지거나 바뀌는 경우가 대부분. 숫자 보존 검사를 지키려고 원문을 유지함(정확도 우선).
+
+## 2026-12-30 0순위: 부연 설명, 출처, 지연 안내 문구 전면 삭제, 영어판 한글 제거
+
+화진 님 지시: 사이트에서 추가 정보, 부연 설명, 출처 문구를 전부 없앨 것.
+
+- 지운 것 (원천 템플릿과 빌드 스크립트, 영문과 /ko/ 양쪽):
+  - 꼬리말: Korea Exchange quotes delayed. Filings from DART. / 한국거래소 시세는 지연 시세입니다. 공시는 DART. (build_shell, 전 페이지)
+  - 차트, 관심종목, 포트폴리오 하단 안내 (지연 시세, 브라우저 저장 안내)
+  - 내부자(3곳), 실적, 배당 캘린더, 뉴스 하단 설명 문장
+  - 요금제: Market data Delayed 행, 시세가 실시간인가요, 데이터 출처는 어디인가요 FAQ
+  - 수출:
+    - Definitions 패널 전체와 Data: Korea Customs Service via data.go.kr 줄
+    - Estimated from... Not company reported 배너, 셀 공유 설명 배너
+    - 종목별 탭의 nationwide 설명, 기준월 요약 문장(링크만 남김)
+    - 등급 괄호 설명, 등급 근거 줄, 포착률 계산식
+    - 사업장 표의 근거와 찾은 글 칸
+  - 종목 페이지:
+    - Values in KRW billions 줄. 단위는 표 머리 칸(KRW Billions)으로 옮김.
+    - 수출 블록의 Estimated from... Not company reported, 셀 공유 설명, 등급 괄호 설명, of revenue, (head office address)
+  - 하위 주소 재무 페이지의 Values in... filed with DART 줄
+  - 수출 발표 요약 페이지의 Cumulative... Working day..., Company figures are estimates... 문장
+  - 재무표 CSV 끝줄 Source: DART
+- 법적 예외 없음: data.go.kr 관세청 API 이용허락범위가 제한 없음이라 출처 표시 의무가 없어 Data: 줄도 지움.
+- 영어판 화면의 한글:
+  - 종목과 ETF 페이지 15,826곳 → 0곳. lang=ko 회사명 표시와 마우스오버 원문은 유지.
+  - 고친 예:
+    - 출자 목적(경영참여 → Control, 단순투자 → Investment, 진출, 확장 → Business, 그 밖 → Other)
+    - 직위(미등기임원 → Non-Registered Executive, 대표집행임원 → CEO, 본부장 → Division Head 등)
+    - 프로필 괄호 풀이 (줄자) 삭제
+    - 상장사 이름 → 영문명, 제46기 → 46th fiscal year, A사 → Company A
+    - 공시 머리 [발행조건확정] → [Final Terms]
+    - 그 밖의 고유명사 → 로마자
+  - 공급계약: 계약명이 없는 공시에서 비고가 계약명으로 나가던 것을 계약 구분으로 바꿈.
+    - 예: 삼성전자 테슬라 계약. Before: The recent revenue in item 2 is based on... After: Other sales and supply contracts
+  - 수출 기업별 탭 사업장: 영문 지명(Suwon, Gyeonggi). exports_company.json에 sido_en, sgg_en 추가.
+  - 내부자 페이지 12/29 신규 보고자 한글 이름: insider_all.json 갱신(17시대) 뒤 i18n이 아직 돌지 않아서임. i18n을 바로 실행해 반영.
+- 제목: 모든 종목을 {Name} ({code}.KS/.KQ) Stock Price and Quote로 통일. Jejuair → Jeju Air (DART 영문명 보정).
+- 사이트맵: sitemap-pages가 lists.json(빌드 순서상 한 주기 늦음) 대신 docs/list 디렉터리에서 직접 읽음. /list/ 75개 + 목록 첫 화면 = 76.
+- 상위 200에서 빠진 종목의 하위 주소는 빌드 때 지움(064760 등).

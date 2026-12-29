@@ -20,6 +20,7 @@
 0 과 결측: 확정월(asof) 이하의 달은 전국 자료가 공표된 달이다. 그 달 응답에 어떤 시군구 행이 없으면 그 시군구의 그 HS6 수출이 없던 달(0)로 본다.
 진행 중인 달과 확정 전 달은 쓰지 않는다. 값을 추정해 채우지 않는다.
 """
+from build_stocks import SIDO_EN, sgg_en
 import datetime as dt
 import json
 import math
@@ -502,7 +503,8 @@ def main():
         sites_used = {}
         for x in cl:
             s = x["site"]
-            sites_used.setdefault((s["sido_cd"], s["sgg"]), {"sido_cd": s["sido_cd"], "sido": SIDO_NAMES.get(s["sido_cd"], [""])[0], "sgg": s["sgg"], "evidence": s["at"][:20], "source": cand[t]["basis"]})
+            sites_used.setdefault((s["sido_cd"], s["sgg"]), {"sido_cd": s["sido_cd"], "sido": SIDO_NAMES.get(s["sido_cd"], [""])[0], "sgg": s["sgg"],
+                                                                "sido_en": SIDO_EN.get(s["sido_cd"], ""), "sgg_en": sgg_en(s["sgg"]), "evidence": s["at"][:20], "source": cand[t]["basis"]})
         ent = {
             "code": t, "name": r["ko"], "name_en": r["name"], "market": r["x"], "sector": r.get("sec"),
             "grade": g, "grade_reasons": why, "shared_cell": n_mapped > 1, "n_mapped": n_mapped, "peer_codes": peers[:12],

@@ -133,7 +133,6 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
 <!--fv:foot-->
 <footer class="fv-foot">
   <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="exports.html">Exports</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="list/">Stock Lists</a><span></span><a href="contact.html">Contact</a><span></span><a href="privacy.html">Privacy</a></div>
-  <p>Korea Exchange quotes delayed. Filings from DART.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
@@ -217,7 +216,6 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
       h += '<tr class="' + rowCls(r) + '" data-href="' + go + '"><td><a class="tkc" href="' + go + '" title="' + E(corpName(r[2], r[3])) + '">' + logo(r[2]) + '<b>' + r[2] + '</b></a></td><td title="' + E(r[4]) + '"><a href="insider.html?oc=' + encodeURIComponent(r[4]) + '&t=' + r[2] + '">' + E(owner(r[4])) + '</a></td><td title="' + E(r[5] || "") + '">' + E(relEn(r[5])) + '</td><td>' + dt(r[6] || r[1]) + '</td><td class="c">' + (KO ? TYPEKO[r[7]] || r[7] : r[7]) + '</td><td class="r">' + (r[8] ? n0(Math.abs(r[8])) : "") + '</td><td class="r">' + n0(Math.abs(r[9] || 0)) + '</td><td class="r">' + (r[8] ? n0(val(r)) : "") + '</td><td class="r">' + n0(r[10]) + '</td><td class="c"><a href="' + dart(r[0]) + '" target="_blank" rel="noopener">' + dt(r[1]) + '</a></td></tr>';
     });
     $("#tbl").innerHTML = h + '</tbody>';
-    $("#note").textContent = T("Every change reported in DART insider ownership filings (directors, officers and major shareholders). Cost is the price per share in the filing; value is shares times cost.", "DART 임원, 주요주주 특정증권등 소유상황보고서의 모든 변동입니다. 단가는 공시에 적힌 주당 가격이고, 금액은 주식 수에 단가를 곱한 값입니다.");
   }
   function managers(){
     controls([]);
@@ -229,7 +227,6 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
         h += '<tr class="' + (ch > 0 ? "buy1" : ch < 0 ? "sale1" : "") + '" data-href="' + go + '"><td><a class="tkc" href="' + go + '">' + logo(x.stock_code) + '<b>' + x.stock_code + '</b></a></td><td>' + E(KO ? x.firm : EN.names[x.firm] || x.firm) + '</td><td>' + E(corpName(x.stock_code, x.corp_name)) + '</td><td>' + dt(x.rcept_dt) + '</td><td class="c">' + E(KO ? x.report_resn || x.kind || "" : ({"매수":"Buy","매도":"Sale"}[x.kind] || EN.names[x.report_resn] || x.kind || "")) + '</td><td class="r">' + (isNaN(s) ? "" : s.toFixed(2) + "%") + '</td><td class="r">' + (ch == null ? "" : (ch > 0 ? "+" : "") + ch.toFixed(2) + "%p") + '</td><td class="r">' + n0(parseFloat(x.stkqy)) + '</td><td class="c"><a href="' + dart(x.rcept_no) + '" target="_blank" rel="noopener">' + dt(x.rcept_dt) + '</a></td></tr>';
       });
       $("#tbl").innerHTML = h + '</tbody>';
-      $("#note").textContent = T("Holdings of 5% or more reported by the asset managers koreanstocks follows, from DART.", "koreanstocks가 추적하는 운용사의 5% 이상 지분 공시입니다 (DART).");
     });
   }
   function buybacks(){
@@ -243,7 +240,6 @@ tr.sale1 .tkc b,tr.sale2 .tkc b{color:#fd8487} tr.gift1 .tkc b,tr.gift2 .tkc b{c
         h += '<tr class="' + (x.type === "취득" || x.type === "소각" ? "buy1" : x.type === "처분" ? "sale1" : "") + '"' + (t ? ' data-href="' + F.stock(t) + '"' : '') + '><td>' + (t ? '<a class="tkc" href="' + F.stock(t) + '">' + logo(t) + '<b>' + t + '</b></a>' : '') + '</td><td>' + E(KO ? x.corp_name : EN.corp[x.corp_name] || x.corp_name) + '</td><td>' + dt(x.rcept_dt) + '</td><td class="c">' + T(ty[0], ty[1]) + '</td><td class="r">' + n0(x.shares_common) + '</td><td class="r">' + n0(x.amount_common) + '</td><td>' + E(KO ? x.acq_method || "" : (x.acq_method || "").indexOf("장내") >= 0 ? "Open market" : (x.acq_method || "").indexOf("신탁") >= 0 ? "Trust" : x.acq_method ? "Other" : "") + '</td><td class="c"><a href="' + (x.dart_url || dart(x.rcept_no)) + '" target="_blank" rel="noopener">' + dt(x.rcept_dt) + '</a></td></tr>';
       });
       $("#tbl").innerHTML = h + '</tbody>';
-      $("#note").textContent = T("Treasury share purchases, disposals and cancellations decided by boards, from DART.", "이사회가 결정한 자기주식 취득, 처분, 소각 공시입니다 (DART).");
     });
   }
   // insider_all.json keeps recent weeks only; for one owner, add the older open market purchases from insider.json (same DART filings)

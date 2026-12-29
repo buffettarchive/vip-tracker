@@ -122,12 +122,10 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
 <main class="wrap">
   <h1 style="position:absolute;left:-9999px">Watchlist</h1>
   <div id="app"></div>
-  <p class="lnote" id="note"></p>
 </main>
 <!--fv:foot-->
 <footer class="fv-foot">
   <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="exports.html">Exports</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="list/">Stock Lists</a><span></span><a href="contact.html">Contact</a><span></span><a href="privacy.html">Privacy</a></div>
-  <p>Korea Exchange quotes delayed. Filings from DART.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
@@ -194,7 +192,6 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
     var add = new URLSearchParams(location.search).get("add");
     if (add && q.map[add]){ if (!W.length) W.push({n: T("My watchlist 1", "내 관심종목 1"), d: "", t: []}); var w = W[0]; if (!w.t.some(function(p){ return p[0] === add; }) && w.t.length < L.limits().items) w.t.push([add, 0]); save(); history.replaceState(null, "", "watchlist.html"); }
     draw();
-    $("#note").textContent = T("Watchlists are saved in this browser. Prices are delayed" + (q.asof ? ", as of " + String(q.asof).replace("T", " ").slice(0, 16) + " Seoul time" : "") + ".", "목록은 이 브라우저에 저장됩니다. 시세는 지연 시세입니다.");
   });
 })();
 </script>

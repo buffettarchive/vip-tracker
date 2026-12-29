@@ -127,7 +127,6 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
 <!--fv:foot-->
 <footer class="fv-foot">
   <div class="links"><a href="ko/screener.html">주식 스크리너</a><span></span><a href="ko/etf.html">ETF 스크리너</a><span></span><a href="ko/map.html">지도</a><span></span><a href="ko/charts.html">차트</a><span></span><a href="ko/news.html">뉴스</a><span></span><a href="ko/groups.html">업종</a><span></span><a href="ko/exports.html">수출</a><span></span><a href="ko/insider.html">내부자</a><span></span><a href="ko/watchlist.html">관심종목</a><span></span><a href="ko/portfolio.html">포트폴리오</a><span></span><a href="ko/calendar.html">일정</a><span></span><a href="contact.html">문의</a><span></span><a href="privacy.html">개인정보 처리방침</a></div>
-  <p>한국거래소 시세는 지연 시세입니다. 공시는 DART.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
@@ -199,7 +198,6 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
         + (irs.length ? '<h2 style="margin:22px 0 6px;font-size:16px;line-height:24px;font-weight:600;color:#f3f3f5">' + T("Earnings Calls and Investor Meetings", "실적 발표회와 기업설명회") + '</h2><table class="ct">' + ircols + irhead + '<tbody>' + irbody + '</tbody></table>' : '');
       $("#tools").innerHTML = '<button type="button" id="exp">' + T("Export", "내보내기") + '</button>';
       $("#exp").onclick = function(){ exportCsv(["date","ticker","company","period","revenue_krw","revenue_yoy_pct","op_income_krw","op_income_yoy_pct","net_income_krw","net_income_yoy_pct","dart"], list.map(function(x){ var n = N[x[1]] || {}; return [x[0], x[1], n.name || "", x[2], x[4], x[6], x[8], x[10], x[12], x[14], x[16]]; }), "korea-earnings-" + day + ".csv"); };
-      $("#note").textContent = T("Korean companies rarely announce earnings dates in advance. This calendar lists preliminary results on the day they were filed on DART, with figures for the period as filed (consolidated when both are filed; net income attributable to owners of the parent where reported), and investor meetings announced on DART, including scheduled earnings calls.", "한국 기업은 실적 발표일을 미리 알리지 않는 경우가 많아, DART에 잠정실적 공시가 제출된 날짜로 보여 줍니다(연결과 별도가 모두 있으면 연결 기준, 순이익은 지배주주 순이익 우선). DART에 공시된 기업설명회와 예정된 실적 발표회도 함께 보여 줍니다.");
     }).catch(function(){ dayBoxes({}); $("#out").innerHTML = '<table class="ct"><tbody><tr class="none"><td>' + T("The earnings calendar is loading with the next update.", "다음 갱신 때 불러옵니다.") + '</td></tr></tbody></table>'; });
   }
 
@@ -223,7 +221,6 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
       $("#out").innerHTML = '<table class="ct">' + cols + head + '<tbody>' + body + '</tbody></table>';
       $("#tools").innerHTML = '<button type="button" id="exp">' + T("Export", "내보내기") + '</button>';
       $("#exp").onclick = function(){ exportCsv(["record_date","ticker","company","dividend_krw","type","yield_pct","payment_date","dart"], list.map(function(x){ var n = N[x.t] || {}; return [x.rec, x.t, n.name || "", x.dps, x.kind, x.yld, x.pay, x.no]; }), "korea-dividends-" + day + ".csv"); };
-      $("#note").textContent = T("Days are dividend record dates (배당기준일) from DART dividend decisions. Under Korean settlement, shares must be bought by the business day before the record date to receive the dividend. Yield is the market-price yield stated in the filing.", "날짜는 DART 배당결정 공시의 배당기준일입니다. 배당을 받으려면 기준일 전 영업일까지 매수해야 합니다. 시가배당률은 공시에 적힌 값입니다.");
     }).catch(function(){ dayBoxes({}); $("#out").innerHTML = '<table class="ct"><tbody><tr class="none"><td>' + T("The dividend calendar is loading with the next update.", "다음 갱신 때 불러옵니다.") + '</td></tr></tbody></table>'; });
   }
 
@@ -244,7 +241,6 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
           + (L.map(function(p){ var r = p[0], d = p[1], h = d.getUTCHours(); return '<tr><td>' + ((h % 12 || 12) + ":" + ("0" + d.getUTCMinutes()).slice(-2) + " " + (h < 12 ? "AM" : "PM")) + '</td><td>' + E(r[2]) + '</td><td class="c">' + bars(r[8]) + '</td><td>' + forp(r[3]) + '</td><td class="r">' + v(r[4], r[7], r[9]) + '</td><td class="r">' + v(r[5], r[7], r[9]) + '</td><td class="r">' + v(r[6], r[7], r[9]) + '</td></tr>'; }).join("")
           || '<tr class="none"><td colspan="7">' + T("No economic releases", "발표되는 지표 없음") + '</td></tr>') + '</tbody></table>';
       }).join("");
-      $("#note").textContent = T("Times are " + (ctry === "US" ? "US Eastern" : "Seoul") + " time. Release schedule and figures from the TradingView economic calendar.", (ctry === "US" ? "미국 동부" : "서울") + " 시각 기준. 발표 일정과 수치는 TradingView 경제 캘린더 자료입니다.");
     }).catch(function(){ $("#out").innerHTML = '<table class="ct"><tbody><tr class="none"><td>' + T("The economic calendar is loading with the next update.", "다음 갱신 때 불러옵니다.") + '</td></tr></tbody></table>'; });
   }
 })();

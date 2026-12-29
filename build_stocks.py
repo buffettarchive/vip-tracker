@@ -75,7 +75,11 @@ def filer_en(who):
 
 def org_en(x):
     x = (x or "").strip()
-    return ORG_EN.get(x) or ORG_EN.get(x.replace(" ", "")) or x
+    v = ORG_EN.get(x) or ORG_EN.get(x.replace(" ", ""))
+    if v:
+        return v
+    # 사전에 없는 국내 기관은 로마자 (영어판에 한글을 내지 않음)
+    return roman_entity(re.sub(r"\s+", "", x)) if re.search(r"[가-힣]", x) else x
 
 
 def rating_en(x):
@@ -558,7 +562,8 @@ def contracts_html(t, n=15):
     for c in L[:n]:
         # 영어판에 한글을 그대로 내지 않음: 번역 전 계약명은 계약 구분(영문)으로, 상대방은 괄호 안 영문명이 있으면 그것, 없으면 -. 원문은 마우스오버로
         name = c.get("name") or ""
-        if not name or HANGUL.search(name):
+        # 계약명이 없는 공시는 비고 칸이 계약명으로 잡힘 (예: 삼성전자 2025-07-28 테슬라 계약): 계약 구분으로
+        if not name or HANGUL.search(name) or (c.get("note") and c.get("name_ko") == c.get("note")) or len(name) > 120:
             name = c.get("type_en") or "Supply contract"
         cp = c.get("cp_en") or c.get("cp") or "-"
         if HANGUL.search(cp):
@@ -601,11 +606,14 @@ REL_EN = {"본인": "Self", "최대주주 본인": "Largest shareholder", "최�
           "등기임원": "Registered officer", "미등기임원": "Officer", "재단": "Foundation", "비영리법인": "Non-profit", "최대주주": "Largest shareholder",
           "최대주주의 임원": "Officer", "최대주주의 계열회사": "Affiliate", "자기주식": "Treasury shares", "손자": "Grandchild", "손녀": "Grandchild", "며느리": "Daughter-in-law",
           "사위": "Son-in-law", "처": "Spouse", "남편": "Spouse", "제수": "Relative", "조카": "Nephew or niece", "질녀": "Niece", "외손": "Grandchild", "기타": "Other"}
-TITLE_EN = [("대표이사 회장", "Chairman and CEO"), ("대표이사 부회장", "Vice Chairman and CEO"), ("대표이사 사장", "President and CEO"), ("대표이사", "CEO"),
+TITLE_EN = [("미등기임원", "Non-Registered Executive"), ("대표집행임원", "CEO"), ("대표 집행임원", "CEO"), ("집행임원", "Executive Officer"), ("상무보", "Director"),
+            ("대표이사 회장", "Chairman and CEO"), ("대표이사 부회장", "Vice Chairman and CEO"), ("대표이사 사장", "President and CEO"), ("대표이사", "CEO"),
             ("명예회장", "Honorary Chairman"), ("부회장", "Vice Chairman"), ("회장", "Chairman"), ("부사장", "EVP"), ("사장", "President"), ("전무", "Senior Managing Director"),
             ("상무", "Managing Director"), ("위촉임원", "Contract Executive"), ("이사회 의장", "Board Chair"), ("사외이사", "Independent Director"), ("독립이사", "Independent Director"),
             ("기타비상무이사", "Non-Executive Director"), ("감사위원", "Audit Committee Member"), ("상근감사", "Statutory Auditor"), ("감사", "Statutory Auditor"),
-            ("사내이사", "Executive Director"), ("이사", "Director"), ("고문", "Adviser"), ("상무보", "Director")]
+            ("사내이사", "Executive Director"), ("이사", "Director"), ("고문", "Adviser"), ("연구소장", "Head of R&D"), ("공장장", "Plant Manager"),
+            ("본부장", "Division Head"), ("부문장", "Division Head"), ("사업부장", "Division Head"), ("센터장", "Center Head"), ("실장", "Head"), ("그룹장", "Group Head"),
+            ("팀장", "Team Head"), ("소장", "Head"), ("담당", "Head"), ("경영리더", "Executive"), ("임원", "Executive"), ("CEO", "CEO"), ("CFO", "CFO"), ("CTO", "CTO")]
 
 
 # 관계 칸 영문화. 한 글자 키(자, 부, 모, 처)는 정확히 같을 때만 쓴다
@@ -667,7 +675,27 @@ def title_en(x):
     for k, v in TITLE_EN:
         if k in x:
             return v
+    if re.search(r"[가-힣]", x):
+        return "Executive"                 # 임원 표의 직위 칸이므로 사전에 없는 한글 직위는 일반 명칭으로 (원문은 마우스오버)
     return x or "-"
+
+
+def purpose_en(x):
+    """타법인 출자 목적: 공시 원문이 회사마다 달라 낱말로 분류 (원문은 마우스오버)"""
+    k = re.sub(r"\s+", "", x or "")
+    if not k:
+        return "-"
+    if not re.search(r"[가-힣]", k):
+        return x
+    if "경영" in k or "지배" in k:
+        return "Control"
+    if "종속" in k or "자회사" in k or "계열" in k:
+        return "Subsidiary"
+    if re.search(r"진출|확장|확대|다각화|신규사업|사업관련|사업협력|협력|제휴|시너지|전략|설립|사업", k):
+        return "Business"
+    if "투자" in k or "지분" in k or "펀드" in k:
+        return "Investment"
+    return "Other"
 
 
 def who_en(x):
@@ -682,7 +710,8 @@ def who_en(x):
     k = re.sub(r"\s+|㈜|\(주\)|주식회사", "", x)
     if k in KO2EN:
         return KO2EN[k]
-    best = max((ko for ko in KO2EN if len(ko) >= 3 and k.startswith(ko)), key=len, default=None)
+    KO2EN_ = globals().get("KO2EN") or {}
+    best = max((ko for ko in KO2EN_ if len(ko) >= 3 and k.startswith(ko)), key=len, default=None)
     return KO2EN[best] if best else (roman_entity(x) if "roman_entity" in globals() else x)
 
 
@@ -756,7 +785,7 @@ def gov_html(c, r):
     inv = sorted([x for x in (g.get("invest") or []) if x[2] is not None], key=lambda x: -(x[3] or 0))[:10]
     itab = ""
     if inv:
-        irows = "".join(f'<tr><td class="ell2" title="{esc(x[0])}">{esc(who_en(x[0]))}</td><td class="ell2">{esc({"경영참여": "Control", "단순투자": "Investment", "일반투자": "Investment"}.get((x[1] or "").replace(" ", ""), x[1] or "-"))}</td>'
+        irows = "".join(f'<tr><td class="ell2" title="{esc(x[0])}">{esc(who_en(x[0]))}</td><td class="ell2"><span title="{esc(x[1] or "")}">{esc(purpose_en(x[1]))}</span></td>'
                         f'<td class="r">{x[2]:.2f}%</td><td class="r">{"-" if x[3] is None else f"{x[3] / 1e9:,.1f}"}</td></tr>' for x in inv)
         itab = ('<table class="st bd" style="margin-top:12px"><colgroup><col><col style="width:110px"><col style="width:70px"><col style="width:120px"></colgroup>'
                 f'<thead><tr><th>Stakes in Other Companies ({esc(g.get("invest_as_of") or "")})</th><th>Purpose</th><th class="r">Stake</th><th class="r">Book (KRW bn)</th></tr></thead><tbody>' + irows + '</tbody></table>')
@@ -801,6 +830,67 @@ def tidy_en(txt, typ):
 
 STYLE = {}
 _SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
+
+
+DART_TAG = {"발행조건확정": "Final Terms", "정정제출요구": "Amendment Requested", "정정명령부과": "Amendment Ordered", "기재정정": "Amended", "첨부정정": "Amended Attachment",
+            "첨부추가": "Additional Attachment", "변경등록": "Changed", "연장결정": "Extended", "자회사의 주요경영사항": "Subsidiary"}
+KO_WORDS = {"고객": "customers", "의약품": "pharmaceuticals", "제품": "products", "상품": "merchandise", "기타": "other", "원재료": "raw materials", "매출": "sales",
+            "수출": "exports", "내수": "domestic", "합계": "total", "계": "total", "용역": "services", "임대": "leasing", "공사": "construction", "브랜드": "brand", "투자": "Investment", "단순투자": "Investment", "일반투자": "Investment", "경영참여": "Control", "경영참가": "Control", "사업관련": "Business", "주식회사": "", "㈜": "", "(주)": ""}
+_KO_RUN = re.compile(r"[A-Za-z0-9&.+-]*[가-힣][가-힣A-Za-z0-9&.+-]*")
+_KO_PAR = re.compile(r"\s*\((?=[^()]*[가-힣])[^()]*\)")
+_KEEP = re.compile(r'<script\b.*?</script>|<style\b.*?</style>|<head>.*?</head>|<(span|td|div|p|a|h1|small)\b[^>]*lang="ko"[^>]*>.*?</\1>', re.S)
+
+
+def _ord(n):
+    n = int(n)
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def _ko_word(w):
+    k = re.sub(r"\s+", "", w)
+    if k in KO_WORDS:
+        return KO_WORDS[k]
+    if k in KO2EN:
+        return KO2EN[k]
+    nm_ = ((globals().get("EN") or {}).get("names") or {}).get(k)
+    if nm_:
+        return nm_
+    m = re.fullmatch(r"([A-Z])사", k)
+    if m:
+        return f"Company {m.group(1)}"
+    m = re.fullmatch(r"제(\d+)기", k)
+    if m:
+        return f"{_ord(m.group(1))} fiscal year"
+    best = max((ko for ko in KO2EN if len(ko) >= 3 and k.startswith(ko)), key=len, default=None)
+    if best:
+        return KO2EN[best] + k[len(best):] if not re.search(r"[가-힣]", k[len(best):]) else KO2EN[best]
+    # 남은 고유명사: 라틴 문자는 두고 한글 부분만 로마자
+    return re.sub(r"[가-힣]+", lambda m_: roman_entity(m_.group(0)).replace(" ", ""), k)
+
+
+def _ko_text(t):
+    if not re.search(r"[가-힣]", t):
+        return t
+    t = re.sub(r"\[([^\]]*[가-힣][^\]]*)\]\s*", lambda m: f"[{DART_TAG[m.group(1)]}] " if m.group(1) in DART_TAG else "", t)
+    t = _KO_PAR.sub("", t)
+    t = re.sub(r"제\s*(\d+)\s*기", lambda m: f"{_ord(m.group(1))} fiscal year", t)
+    t = _KO_RUN.sub(lambda m: _ko_word(m.group(0)), t)
+    return re.sub(r"[가-힣]+", "", re.sub(r"  +", " ", t))
+
+
+def en_only(html_):
+    """영어판 페이지의 화면 글자에 한글을 남기지 않음 (lang=ko 표시 칸, 스크립트, 속성값은 그대로).
+    한글 괄호 풀이는 지우고, 상장사 이름은 영문명, 제N기는 Nth fiscal year, A사는 Company A, 그 밖의 고유명사는 로마자"""
+    keep = []
+    def stash(m):
+        keep.append(m.group(0))
+        return f"\x00{len(keep) - 1}\x00"
+    h = _KEEP.sub(stash, html_)
+    parts = re.split(r"(<[^>]+>)", h)
+    for i in range(0, len(parts), 2):
+        parts[i] = _ko_text(parts[i])
+    h = "".join(parts)
+    return re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m.group(1))], h)
 
 
 def nodash(s):
@@ -1045,7 +1135,7 @@ def static_is(sd):
         if unit == "mln":
             return f"{x / 1e6:,.2f}"
         return f"{x / 1e9:,.2f}"
-    h = '<tr class="hd"><td class="n">Period</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("p") or "")}</td>' for p in P) + "</tr>"
+    h = '<tr class="hd"><td class="n">KRW Billions</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("p") or "")}</td>' for p in P) + "</tr>"
     h += '<tr><td class="n">Period End Date</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("end") or "-")}</td>' for p in P) + "</tr>"
     for lab, key, k, unit in IS_ROWS:
         vals = [v.get(key) for v in V]
@@ -1070,7 +1160,7 @@ def static_tbl(sd, rows):
     P = (sd or {}).get("y") or []
     if not P:
         return ""
-    h = '<tr class="hd"><td class="n">Period</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("p") or "")}</td>' for p in P) + "</tr>"
+    h = '<tr class="hd"><td class="n">KRW Billions</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("p") or "")}</td>' for p in P) + "</tr>"
     h += '<tr><td class="n">Period End Date</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("end") or "-")}</td>' for p in P) + "</tr>"
     n = 0
     for lab, key, k in rows:
@@ -1101,7 +1191,7 @@ def sub_pages(r, sd):
         body = (f'<div class="blk"><div class="h">Income Statement</div><div class="stw"><table class="stt">{is_}</table></div></div>'
                 + (f'<div class="blk"><div class="h">Balance Sheet</div><div class="stw"><table class="stt">{bs}</table></div></div>' if bs else "")
                 + (f'<div class="blk"><div class="h">Cash Flow</div><div class="stw"><table class="stt">{cf}</table></div></div>' if cf else "")
-                + f'<div class="stf">Values in KRW billions except per share data. {fsn} financial statements filed with DART.</div>')
+                )
         pages["financials"] = ("Financials", f"{name} ({yt}) Financial Statements: Income Statement, Balance Sheet, Cash Flow",
                                f"{name} ({ko}, {r['x']}:{t}) annual income statement, balance sheet and cash flow{', ' + span if span else ''}, in KRW billions from DART filings in English.", body)
     if t in EXPFIRM:
@@ -1146,7 +1236,7 @@ def sub_pages(r, sd):
 </body>
 </html>
 """
-        write_if_changed(path, nodash(html_))
+        write_if_changed(path, en_only(nodash(html_)))
     return [k for k in ("financials", "exports", "contracts") if k in pages]
 
 
@@ -1177,20 +1267,17 @@ def exports_html(t):
     pc = lambda v: "-" if v is None else f'<span class="{"up" if v > 0 else "dn" if v < 0 else ""}">{v:,.2f}%</span>'
     mx = max(vals) if vals and max(vals) > 0 else 1
     bars = "".join(f'<rect x="{i * 12}" y="{40 - v / mx * 38:.1f}" width="9" height="{v / mx * 38:.1f}" fill="#57aefb"/>' for i, v in enumerate(vals))
-    g = {"A": "Sole or oligopoly (higher confidence)", "B": "Major exporter (may be mixed)", "C": "Reference only (likely mixed)"}[c["grade"]]
     items = ", ".join(dict.fromkeys(h["item_en"] for h in c["hs6"]))
     rows = "".join(f'<tr><td class="l">HS {esc(h["hs6"])}</td><td class="v">{esc(h["item_en"])}</td></tr>' for h in c["hs6"])
-    rows += "".join(f'<tr><td class="l">Plant</td><td class="v" title="{esc(s["sgg"] if s["sgg"] != "*" else "")} {esc(s["sido"])}">{esc(", ".join(x for x in (sgg_en(s["sgg"]), SIDO_EN.get(s["sido_cd"], "")) if x))}{" (head office address)" if s["source"] != "factory" else ""}</td></tr>' for s in c["sites"])
-    shared = (f'<p class="ex-n">The same district and HS code is also matched to {len(c["peer_codes"])} other listed '
-              f'compan{"y" if len(c["peer_codes"]) == 1 else "ies"}, so the total is split by revenue.</p>') if c["shared_cell"] else ""
+    rows += "".join(f'<tr><td class="l">Plant</td><td class="v" title="{esc(s["sgg"] if s["sgg"] != "*" else "")} {esc(s["sido"])}">{esc(", ".join(x for x in (sgg_en(s["sgg"]), SIDO_EN.get(s["sido_cd"], "")) if x))}</td></tr>' for s in c["sites"])
     return f'''<div class="blk" id="exports"><div class="h">Export Estimate</div>
     <table class="st ex"><tbody>
-      <tr><td class="l">Grade</td><td class="v">{c["grade"]}, {g}</td><td class="l">Latest ({mon(a)})</td><td class="v">${f(c["latest_usd"])}M</td><td class="l">YoY</td><td class="v">{pc(c["yoy_pct"])}</td></tr>
-      <tr><td class="l">3M YoY</td><td class="v">{pc(c["yoy_3m_pct"])}</td><td class="l">Last 12 Months</td><td class="v">${f(c["ttm_usd"])}M</td><td class="l">Capture</td><td class="v">{c["capture_ratio"] * 100:,.1f}% of revenue</td></tr>
+      <tr><td class="l">Grade</td><td class="v">{c["grade"]}</td><td class="l">Latest ({mon(a)})</td><td class="v">${f(c["latest_usd"])}M</td><td class="l">YoY</td><td class="v">{pc(c["yoy_pct"])}</td></tr>
+      <tr><td class="l">3M YoY</td><td class="v">{pc(c["yoy_3m_pct"])}</td><td class="l">Last 12 Months</td><td class="v">${f(c["ttm_usd"])}M</td><td class="l">Capture</td><td class="v">{c["capture_ratio"] * 100:,.1f}%</td></tr>
     </tbody></table>
     <svg class="ex-b" width="{len(vals) * 12}" height="42" role="img" aria-label="Estimated monthly exports, last 24 months">{bars}</svg>
     <table class="st ex"><tbody>{rows}</tbody></table>
-    {shared}<p class="ex-n">Estimated from Korea Customs Service exports by district and HS code ({esc(items)}), matched to plant locations in the company's DART filings. Not company reported. <a href="exports.html?v=firm&amp;code={t}">Monthly data</a></p></div>'''
+    <p class="ex-n"><a href="exports.html?v=firm&amp;code={t}">Monthly Data</a></p></div>'''
 
 
 def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
@@ -1210,7 +1297,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, " + (esc(tagline) + ". " if tagline else "") +
             "Business profile, revenue mix, ownership and governance, financial statements from DART, analyst targets and insider trading, in English.")
     yt = f"{t}.{'KS' if r['x'] == 'KOSPI' else 'KQ'}"
-    title = (f"{name} ({yt}) Stock Price and Quote | koreanstocks" if t in TOP else f"{name} Stock Price and Quote ({r['x']}:{t}) | koreanstocks")     # 회사명 + stock 검색어 (GSC: hybe stock, sk square stock)와 거래소:코드 검색어     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
+    title = f"{name} ({yt}) Stock Price and Quote | koreanstocks"      # 모든 종목 같은 형식 (야후식 티커)     # 회사명 + stock 검색어 (GSC: hybe stock, sk square stock)와 거래소:코드 검색어     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
     # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
     S = lambda v: "static:" + v
     snap_cols = [
@@ -1446,9 +1533,9 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
       <div class="seg" data-g="tf"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div>
       <button class="ex" type="button" id="csv"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.25 1h1.5v7.19l2.47-2.47 1.06 1.06L8 11.06 3.72 6.78l1.06-1.06 2.47 2.47zM2 13h12v1.5H2z"/></svg>Export</button></div></div>
     <div class="stw"><table class="stt" id="stt">{static_is(sd)}</table></div>
-    <div class="stf">Values in KRW billions. {"Consolidated" if (r.get("fs") == "CFS") else "Separate"} financial statements.{f' <a href="stock/{t}/financials/">Annual statements</a>' if t in SUB else ""}</div>
+{f'<div class="stf"><a href="stock/{t}/financials/">Annual Statements</a></div>' if t in SUB else ""}
   </div>
-  {exports_html(t).replace('">Monthly data</a></p>', f'">Monthly data</a>' + (f' | <a href="stock/{t}/exports/">Export estimate page</a>' if t in SUB else "") + "</p>")}
+  {exports_html(t).replace('">Monthly Data</a></p>', f'">Monthly Data</a>' + (f' | <a href="stock/{t}/exports/">Export Estimates</a>' if t in SUB else "") + "</p>")}
   {ins_html}
   {contracts_html(t) + (f'<div class="stf"><a href="stock/{t}/contracts/">All {len(CONTRACTS[t])} supply contracts</a></div>' if t in SUB and CONTRACTS.get(t) else "")}
   {gov_html(c, r)}
@@ -1583,7 +1670,7 @@ def main():
             continue
         ifo = info.get(c, {})
         ft = financial_table(c, fy, ifo.get("acc"))
-        text = nodash(page(r, c, ifo, ft, INS.get(c, []), FUNDS.get(c, []), BBS.get(c, []), divs.get(c), holders.get(c), slug(r.get("ind"))))
+        text = en_only(nodash(page(r, c, ifo, ft, INS.get(c, []), FUNDS.get(c, []), BBS.get(c, []), divs.get(c), holders.get(c), slug(r.get("ind")))))
         if r["t"] in SUB:
             SUBS[r["t"]] = sub_pages(r, stmtlib.mask(stmtlib.stmt_data(c, ft, lambda y, rc: cache_json(f"shares_{y}_{rc}").get(c)), (XC.get(r["t"]) or {}).get("bad")))
         if write_if_changed(f"{OUT_DIR}/{r['t']}/index.html", text):
@@ -1597,6 +1684,15 @@ def main():
     except Exception as e:
         print("[build_stocks] insider 정적 표 실패:", e)
 
+    # 상위 200에서 빠진 종목의 하위 주소는 지움 (낡은 페이지가 남지 않게)
+    import shutil
+    for d in glob.glob(f"{OUT_DIR}/*/"):
+        t_ = os.path.basename(os.path.dirname(d))
+        if t_ not in SUB:
+            for k in ("financials", "exports", "contracts"):
+                if os.path.isdir(f"{d}{k}"):
+                    shutil.rmtree(f"{d}{k}")
+
     # 3) 사이트맵: 기본 페이지 + 종목 페이지
     base = [("/", "hourly", "1.0"), ("/screener.html", "daily", "0.9"), ("/etf.html", "daily", "0.9"), ("/news.html", "hourly", "0.8"), ("/calendar.html", "daily", "0.8"), ("/charts.html", "weekly", "0.6"), ("/map.html", "hourly", "0.9"), ("/groups.html", "daily", "0.8"), ("/exports.html", "daily", "0.8"), ("/ko/exports.html", "daily", "0.7"),
             ("/insider.html", "hourly", "0.9"), ("/ko/", "hourly", "0.8"), ("/ko/screener.html", "daily", "0.7"), ("/ko/map.html", "hourly", "0.7"),
@@ -1604,7 +1700,8 @@ def main():
     # 사이트맵을 페이지, 종목, ETF 세 파일로 나누고 sitemap.xml은 색인(index) 파일. ETF는 순자산 큰 순서, 상위 200개만 우선순위를 높임
     def url(loc, lm=None, f="daily", pr="0.7"):
         return f"  <url>\n    <loc>{SITE}{loc.replace('&', '&amp;')}</loc>" + (f"\n    <lastmod>{lm}</lastmod>" if lm else "") + f"\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>"
-    lists = load("docs/list/lists.json", []) or []
+    # 목록 페이지는 디렉터리에서 직접 (lists.json은 build_lists가 이 빌드 뒤에 갱신하므로 한 주기 늦음)
+    lists = sorted({os.path.basename(os.path.dirname(d)) for d in glob.glob("docs/list/*/index.html")} | set(load("docs/list/lists.json", []) or []))
     pages = [url(p, None, f, pr) for p, f, pr in base] + [url("/list/", None, "daily", "0.7")] + [url(f"/list/{x}/", None, "daily", "0.8") for x in lists] + [url("/exports-report/", None, "daily", "0.7")] + [url(f"/exports-report/{os.path.basename(os.path.dirname(d))}/", None, "monthly", "0.5") for d in sorted(glob.glob("docs/exports-report/*/index.html"))]
     stocks = [url(f"/stock/{r['t']}/", LASTMOD.get(r["t"])) for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)) if by_t.get(r["t"])]
     stocks += [url(f"/stock/{t}/{k}/", None, "weekly", "0.5") for t in sorted(SUBS) for k in SUBS[t]]

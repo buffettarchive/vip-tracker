@@ -133,7 +133,6 @@ table.rt tr:last-child td:last-child{border-radius:0 0 6px 0}
 <!--fv:foot-->
 <footer class="fv-foot">
   <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="exports.html">Exports</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="list/">Stock Lists</a><span></span><a href="contact.html">Contact</a><span></span><a href="privacy.html">Privacy</a></div>
-  <p>Korea Exchange quotes delayed. Filings from DART.</p>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
@@ -193,7 +192,6 @@ table.rt tr:last-child td:last-child{border-radius:0 0 6px 0}
     var draw = function(){ $("#right").className = "nt rt" + (by === "source" ? " bys" : ""); $("#right").innerHTML = researchRows(N.research || []); };
     draw();
     [].forEach.call(document.querySelectorAll("#vb button"), function(b){ b.onclick = function(){ by = b.getAttribute("data-b"); [].forEach.call(document.querySelectorAll("#vb button"), function(x){ x.classList.toggle("on", x === b); }); draw(); history.replaceState(null, "", "news.html?v=" + tab + (by !== "time" ? "&by=" + by : "")); }; });
-    $("#note").textContent = T("Headlines from Korean news outlets through Naver Finance, machine translated into English; the original Korean headline shows on hover. Research titles are from Korean brokers' company reports.", "네이버 증권에 올라온 국내 언론사 기사 제목입니다. 리포트는 국내 증권사 기업 분석 리포트입니다.");
   }).catch(function(){ $("#left").innerHTML = newsRows([]); $("#right").innerHTML = researchRows([]); });
 })();
 </script>

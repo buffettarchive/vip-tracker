@@ -902,6 +902,10 @@ def tidy_latin(name):
     return name
 
 
+# DART 영문명을 그대로 쓰면 틀리는 경우 (회사가 쓰는 영문 표기)
+NAME_FIX = {"089590": "Jeju Air"}
+
+
 def tidy_company(eng):
     e = re.sub(r"\s+", " ", (eng or "").replace("\u00a0", " ")).strip()
     for _ in range(2):
@@ -1268,7 +1272,7 @@ def main():
         dps = (divs.get(c) or {}).get("dps")
         sg = sig.get(c, {})
         row = {
-            "t": v["stock"], "name": en_name(EN.get(c), tidy_company(v.get("en") or ifo.get("en"))) or v["ko"], "ko": v["ko"], "x": "KOSPI" if ifo["cls"] == "Y" else "KOSDAQ",
+            "t": v["stock"], "name": NAME_FIX.get(v["stock"]) or en_name(EN.get(c), tidy_company(v.get("en") or ifo.get("en"))) or v["ko"], "ko": v["ko"], "x": "KOSPI" if ifo["cls"] == "Y" else "KOSDAQ",
             "sec": sec, "ind": ind, "indk": indk, "mcap": mcap, "mcap_usd": mcap / fx if (mcap and fx) else None,
             "price": price, "chg": tc.get("chg"), "vol": tc.get("vol"), "avgvol": tc.get("avgvol"), "relvol": tc.get("relvol"),
             "pe": ratio(mcap, ni) if (ni and ni > 0) else None, "ps": ratio(mcap, sales) if (sales and sales > 0) else None,

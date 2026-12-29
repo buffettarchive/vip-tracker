@@ -401,7 +401,7 @@
   [].forEach.call(document.querySelectorAll('.seg[data-g="tf"] button'), function(b){ b.onclick = function(){ TF = b.getAttribute("data-v"); b.parentNode.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); }); statements(); }; });
   if ($("csv")) $("csv").onclick = function(){
     var rows = [].map.call($("stt").querySelectorAll("tr"), function(tr){ return [].filter.call(tr.children, function(td){ return !td.classList.contains("sp"); }).map(function(td){ var s = td.textContent.replace(/,/g, ""); return /[",]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(","); });
-    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.join("\n") + "\nvalues in KRW billion unless noted. Source: DART\n"], {type: "text/csv"})); a.download = T + "-" + SEC + "-" + TF + ".csv"; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 3000);
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.join("\n") + "\n"], {type: "text/csv"})); a.download = T + "-" + SEC + "-" + TF + ".csv"; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 3000);
   };
   statements();
 

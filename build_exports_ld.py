@@ -49,12 +49,9 @@ def main():
         ],
     }
     block = '<script type="application/ld+json" id="ld-dataset">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
-    summary = (f"<p>Data through {ym(lt['ym'])} {span} for 10-day exports (thousand US dollars) and {ym(mon['asof'])} for monthly exports by industry "
-               f"(final through {ym(mon['final_through'])}, US dollars). Industries: {html.escape(', '.join(inds))}. Data: Korea Customs Service. <a href=\"exports-report/\">Latest release summary</a></p>")
-    span_ko = {"10": "1~10일", "20": "1~20일", "full": "월간"}[lt["span"]]
-    inds_ko = [x["ko"] for x in mon["industries"]]
-    summary_ko = (f"<p>자료 기준: 10일 단위 수출 {ym(lt['ym'])} {span_ko} (천 달러), 업종별 월간 수출 {ym(mon['asof'])} ({ym(mon['final_through'])}까지 확정, 달러). "
-                  f"업종: {html.escape(', '.join(inds_ko))}. 자료: 관세청.</p>")
+    # 화면과 검색엔진 모두 요약 문구 없이 최신 발표 요약 링크만
+    summary = '<p><a href="exports-report/">Latest Release Summary</a></p>'
+    summary_ko = '<p><a href="exports-report/">최신 발표 요약</a></p>'
     s = open(P, encoding="utf-8").read()
     n = s
     if 'id="ld-dataset"' in n:
