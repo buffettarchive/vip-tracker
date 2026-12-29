@@ -159,3 +159,8 @@ button[data-cur] span.on{background:#353945;color:#fff}
 .cagr th,.cagr td{padding:3px 10px;border-bottom:1px solid #2c303b;text-align:right}
 .cagr th.l,.cagr td.l{text-align:left;color:#a3a8b9;font-weight:500}
 .cagr .up{color:var(--up,#00c853)}.cagr .dn{color:var(--dn,#fb5057)}
+.vind{width:100%;font-size:12px;border-collapse:collapse}
+.vind th,.vind td{padding:4px 8px;border-bottom:1px solid #2c303b;text-align:right;white-space:nowrap}
+.vind th.l,.vind td.l{text-align:left;color:#a3a8b9}
+.vind td.b{width:22%;text-align:left}
+.vind td.b i{display:inline-block;height:8px;border-radius:2px;vertical-align:middle}

@@ -1437,6 +1437,47 @@ ADR = {"105560": ("KB", "NYSE"), "055550": ("SHG", "NYSE"), "316140": ("WF", "NY
        "030200": ("KT", "NYSE"), "017670": ("SKM", "NYSE"), "034220": ("LPL", "NYSE")}
 
 
+IND_MED = {}          # 업종 -> {pe, pb, ps, roe, om, n}: 전일 종가 기준 중앙값 (양수만)
+
+
+def ind_medians(rows):
+    import statistics
+    by = {}
+    for r in rows:
+        if r.get("ind"):
+            by.setdefault(r["ind"], []).append(r)
+    k = lambda r: (r.get("prev") / r["price"]) if r.get("prev") and r.get("price") else 1
+    for ind, rs in by.items():
+        out = {"n": len(rs)}
+        for f, scale in (("pe", True), ("pb", True), ("ps", True), ("roe", False), ("om", False)):
+            vals = [(r[f] * k(r) if scale else r[f]) for r in rs if r.get(f) is not None and (r[f] > 0 or not scale)]
+            out[f] = statistics.median(vals) if len(vals) >= 5 else None
+        IND_MED[ind] = out
+
+
+def valuation_html(t):
+    """밸류에이션을 같은 업종 중앙값과 나란히 (P/E, P/B, P/S, ROE, 영업이익률). 업종 종목 5곳 이상일 때만"""
+    r = ROWS_T.get(t)
+    med = IND_MED.get((r or {}).get("ind"))
+    if not r or not med:
+        return ""
+    k = (r.get("prev") / r["price"]) if r.get("prev") and r.get("price") else 1
+    rows = []
+    for lab, f, scale, pctf in (("P/E", "pe", True, False), ("P/B", "pb", True, False), ("P/S", "ps", True, False), ("ROE", "roe", False, True), ("Oper. Margin", "om", False, True)):
+        v, m = r.get(f), med.get(f)
+        if v is None or m is None or (scale and v <= 0):
+            continue
+        v = v * k if scale else v
+        fmt = (lambda x: f"{x:,.2f}%") if pctf else (lambda x: f"{x:,.2f}")
+        hi = max(abs(v), abs(m)) or 1
+        bar = lambda x, c: f'<i style="width:{min(100, abs(x) / hi * 100):.0f}%;background:{c}"></i>'
+        rows.append(f'<tr><td class="l">{lab}</td><td class="v">{fmt(v)}</td><td class="b">{bar(v, "#57aefb")}</td><td class="v">{fmt(m)}</td><td class="b">{bar(m, "#6b7280")}</td></tr>')
+    if not rows:
+        return ""
+    return (f'<div class="blk" id="valuation"><table class="st vind"><thead><tr><th class="l">Valuation vs Industry</th><th class="v">{esc(t)}</th><th></th>'
+            f'<th class="v">Industry Median</th><th></th></tr></thead><tbody>' + "".join(rows) + f'</tbody></table><div class="stf">{esc(r.get("ind") or "")}, {med["n"]} companies</div></div>')
+
+
 def compare_html(t):
     """같은 업종 비교 표 (Peers와 같은 종목). 가격이 들어가는 값은 전일 종가 기준이라 하루 한 번만 바뀜"""
     me = ROWS_T.get(t)
@@ -1920,6 +1961,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   {exports_html(t).replace('">Monthly Data</a> |', f'">Monthly Data</a>' + (f' | <a href="stock/{t}/exports/">Export Estimates</a>' if t in SUB else "") + " |")}
   {ins_html}
   {contracts_html(t) + (f'<div class="stf"><a href="stock/{t}/contracts/">All {len(CONTRACTS[t])} supply contracts</a></div>' if t in SUB and CONTRACTS.get(t) else "")}
+  {valuation_html(t)}
   {compare_html(t)}
   {gov_html(c, r)}
   <div class="blk" id="profile">{prof_block}{facts_html}</div>
@@ -2009,6 +2051,7 @@ def main():
     NAMES.update({r["t"]: r.get("name") or r.get("ko") or "" for r in rows})
     ROWS_T.update({r["t"]: r for r in rows})
     EWY.update(load("docs/ewy.json", {}) or {})
+    ind_medians(rows)
     for r in rows:
         if r.get("name"):
             BOX[r["t"]] = (r["name"], r.get("ind") or "", slug(r.get("ind")), r["t"] + (".KS" if r["x"] == "KOSPI" else ".KQ"))

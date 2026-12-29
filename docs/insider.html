@@ -148,7 +148,8 @@ main.wrap{min-height:1400px}
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   function dt(d){ d = String(d || "").replace(/-/g, ""); if (d.length < 8) return "-"; return KO ? d.slice(2,4) + "." + d.slice(4,6) + "." + d.slice(6,8) : MON[+d.slice(4,6)-1] + " " + d.slice(6,8) + " '" + d.slice(2,4); }
   function n0(v){ return v == null || isNaN(v) ? "" : Math.round(v).toLocaleString("en-US"); }
-  var P = new URLSearchParams(location.search), tab = P.get("tab") || "insiders", view = P.get("v") || "latest", tc = P.get("tc") || "all", ord = P.get("o") || "";
+  var P = new URLSearchParams(location.search), tab = P.get("tab") || "insiders", view = P.get("v") || "latest", tc = P.get("tc") || "all", ord = P.get("o") || "", mv = +(P.get("mv") || 0), FX = 0;
+  var FXP = fetch("/market.json").then(function(r){ return r.json(); }).then(function(m){ var q = m && m.quotes && m.quotes["USD/KRW"]; FX = q && (q.price || q.prev_close) || 0; }).catch(function(){});
   // Owner view as finviz.com/insidertrading?oc=: every filing by one insider. oc is the DART filer name, t keeps namesakes at other companies apart
   var OC = P.get("oc") || "", OT = P.get("t") || "";
   if (OC) view = "owner_only";
@@ -183,9 +184,10 @@ main.wrap{min-height:1400px}
     $("#views").innerHTML = [["latest","Latest Insider Trading","최근 내부자 거래"],["top","Top Insider Trading Recent Week","최근 1주 주요 내부자 거래"],["owner","Top 10% Owner Trading Recent Week","최근 1주 10% 이상 주주 거래"]]
       .map(function(x){ return '<a class="fvb' + (x[0] === view ? " on" : "") + '" href="insider.html?v=' + x[0] + (tc !== "all" ? "&tc=" + tc : "") + '">' + T(x[1], x[2]) + '</a>'; }).join("");
     var ticks = list.map(function(r){ return r[2]; }).filter(function(t, i, a){ return a.indexOf(t) === i; }).slice(0, 200).join(",");
-    $("#ctl").innerHTML = '<span>' + T("Filter", "필터") + '</span><select id="tc">' + [["all","All Transactions","전체 거래"],["buy","Buy Transactions","매수 거래"],["sale","Sale Transactions","매도 거래"]].map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === tc ? " selected" : "") + '>' + T(o[1], o[2]) + '</option>'; }).join("") + '</select>' +
+    $("#ctl").innerHTML = '<span>' + T("Filter", "필터") + '</span><select id="tc">' + [["all","All Transactions","전체 거래"],["buy","Buy Transactions","매수 거래"],["sale","Sale Transactions","매도 거래"]].map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === tc ? " selected" : "") + '>' + T(o[1], o[2]) + '</option>'; }).join("") + '</select>' + '<select id="mv" aria-label="' + T("Value", "금액") + '">' + [[0, "Any Value", "전체 금액"], [1e5, "Over $100K", "10만 달러 이상"], [1e6, "Over $1M", "100만 달러 이상"], [1e7, "Over $10M", "1,000만 달러 이상"]].map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === mv ? " selected" : "") + ">" + T(o[1], o[2]) + "</option>"; }).join("") + "</select>" +
       '<a class="fvb" href="screener.html?t=' + ticks + '"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 2h12v12H2zm1.5 1.5v3h9v-3zm0 4.5v4.5h4V8zm5.5 0v4.5h3.5V8z"/></svg>' + T("Open in Screener", "스크리너에서 열기") + '</a>' +
-      '<button class="fvb" type="button" id="exp"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M7.25 1h1.5v7.4l2.7-2.7 1.06 1.06L8 11.27 3.49 6.76 4.55 5.7l2.7 2.7zM2 13h12v1.5H2z"/></svg>' + T("Export", "내보내기") + '</button>';
+      '<button class="fvb" type="button" id="exp"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M7.25 1h1.5v7.4l2.7-2.7 1.06 1.06L8 11.27 3.49 6.76 4.55 5.7l2.7 2.7zM2 13h12v1.5H2z"/></svg>' + T("Export", "내보내기") + '</button><button class="fvb" type="button" data-copy="#tbl">' + T("Copy Table", "표 복사") + '</button>';
+    $("#mv").onchange = function(){ var q = new URLSearchParams(location.search); if (+this.value) q.set("mv", this.value); else q.delete("mv"); location.search = q.toString(); };
     $("#tc").onchange = function(){ location.href = "insider.html?" + (OC ? "oc=" + encodeURIComponent(OC) + (OT ? "&t=" + OT : "") : "v=" + view) + (this.value !== "all" ? "&tc=" + this.value : ""); };
     $("#exp").onclick = function(){
       var csv = [["Ticker","Company","Owner","Relationship","Date","Transaction","Cost (KRW)","Shares","Value (KRW)","Shares Total","Filing"]].concat(list.map(function(r){ return [r[2], corpName(r[2], r[3]), owner(r[4]), relEn(r[5]), r[6], r[7], r[8], r[9], (r[8] || 0) * Math.abs(r[9] || 0), r[10], dart(r[0])]; }))
@@ -196,6 +198,7 @@ main.wrap{min-height:1400px}
   function insiders(){
     var list = ROWS.filter(function(r){ return tc === "all" || (tc === "buy" ? r[7] === "Buy" : r[7] === "Sale"); });
     var val = function(r){ return Math.abs((r[8] || 0) * (r[9] || 0)); };
+    if (mv && FX) list = list.filter(function(r){ return val(r) / FX >= mv; });
     if (view !== "latest" && !OC){
       var cut = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
       list = list.filter(function(r){ var own = /10%|주요주주|최대주주/.test(r[5] || ""); return r[1] >= cut && (r[7] === "Buy" || r[7] === "Sale") && (view === "owner" ? own && val(r) >= 1.4e9 : !own && val(r) >= 1.4e8); })
@@ -268,7 +271,7 @@ main.wrap{min-height:1400px}
     return j("insider_all.json").then(function(d){ ROWS = d.rows || []; if (OC) return ownerHist(); }).catch(function(){
       // until the full feed is built, fall back to the open market purchases file
       return j("insider.json").then(function(d){ ROWS = (d.disclosures || []).map(function(x){ var q = parseFloat(String(x.irds_cnt).replace(/,/g, "")); return [x.rcept_no, x.rcept_dt, x.stock_code, x.corp_name, x.repror, [x.ofcps, x.main_shrholdr].filter(function(v){ return v && v !== "-"; }).join(", "), x.rcept_dt, "Buy", null, q, parseFloat(String(x.total_cnt).replace(/,/g, "")), x.method]; }).sort(function(a, b){ return a[0] < b[0] ? 1 : -1; }); });
-    }).then(insiders);
+    }).then(function(){ return FXP; }).then(insiders);
   });
 })();
 </script>

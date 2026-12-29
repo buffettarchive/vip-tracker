@@ -614,3 +614,10 @@ Before -> After
       - 주식: ... filtered the way Finviz filters US stocks, with filters built on Korean insider, fund and buyback filings.
     - 한국어 홈의 First Time Here? 상자를 한국어로: 처음 오셨나요? / 스크리너 열기 / 닫기.
     - 한국어 홈 경제지표 이름 24개를 한국어로. 예: Retail Sales MoM → 소매판매 전월비, Interest Rate Decision → 기준금리 결정.
+- 3-1 종목 페이지 Valuation vs Industry: P/E, P/B, P/S, ROE, 영업이익률을 같은 업종 중앙값과 막대로 나란히. Compare 블록 위.
+  - 중앙값은 업종 종목 5곳 이상일 때만. 비율은 양수만, 가격이 들어가는 값은 전일 종가 기준. 추정 없음.
+  - 예: 삼성전자 P/E 5.53, 업종(Semiconductors & Equipment, 176곳) 중앙값 15.36.
+- 3-2 내부자 화면(영문, 한국어):
+  - 금액 필터 추가: Any Value, Over $100K, Over $1M, Over $10M. 주소 ?mv=로 공유됨. 달러 환산은 market.json의 USD/KRW.
+  - Copy Table 단추 추가. 매수, 매도 전환(?tc=)과 CSV 내보내기는 기존.
+  - 확인: 전체 300행, Over $1M 252행, 매수 Over $10M 9행.
