@@ -196,9 +196,7 @@ if CONFIRM.search(txt):
 # 10~11 출처
 if not any("15134343" in s for s in m["sources"]):
     crit("출처에 15134343 없음")
-page = open("docs/exports.html", encoding="utf-8").read()
-if "exports_company.json" in page and "15134343" not in page:
-    crit("페이지에 기업별 출처 각주 없음")
+# 화면의 출처 각주는 2026-12-30 화진 님 지시로 없앰 (data.go.kr 이용허락범위 제한 없음). 자료 파일 meta.sources만 검사
 
 # 단위 앵커: 전국 HS6 854232 2026-10 수출 34,327,932,301달러 (data.go.kr 15101609 품목별, 2026-12-26 실호출). 시군구 천 달러 합 x 1000과 행 수 x 1000달러 안
 tot, nrow, sid = 0, 0, set()
