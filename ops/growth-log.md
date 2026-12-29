@@ -500,3 +500,11 @@ Before -> After
   - After: Samsung Electronics (005930.KS) stock: ₩178,700 ($134.34), market cap $795.23B, P/E 5.53, dividend yield 0.92%. Financials, export estimates and insider trades in English. (113~180자, 검색 결과에서 잘리기 전에 숫자가 모두 보이게)
   - 가격이 들어가는 값은 전일 종가 기준이라 하루 한 번만 바뀜.
   - GSC: 사이트맵 주소는 그대로라 다시 제출할 필요 없음. 새 /compare/ 230 URL이 sitemap-pages에 들어 있음.
+- 2-3 EWY 비중: SEC EDGAR N-PORT로 해결.
+  - fetch_ewy.py 흐름: company_tickers_mf.json에서 EWY(CIK 930667, series S000004258) → submissions의 NPORT-P → primary_doc.xml.
+  - 주식(EC)의 ISIN KR7xxxxxx를 종목코드로 바꾸고 pctVal을 비중으로 씀.
+  - SEC 규칙대로 User-Agent에 연락처, 초당 10건 이하. 우회 수집 없음.
+  - 결과: 2026-08-31 기준 76종목, 주식 비중 합 98.33%. 상위는 삼성전자 22.13%, SK하이닉스 20.96%, SK스퀘어 3.17%, 삼성전기 2.96%, KB금융 2.10%.
+  - 종목 페이지 Profile 칸에 EWY Weight (Aug 2026): 22.13%로 표시(76종목).
+  - N-PORT는 월말 기준이고 약 60일 뒤 공개되어 몇 달 늦음. 그래서 칸 이름에 기준 달을 넣음.
+  - ewy.yml을 매주 월요일 자동 실행으로 되돌림. 로컬 CSV 수동 반영은 필요 없어짐.

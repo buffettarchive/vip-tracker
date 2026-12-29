@@ -1718,7 +1718,9 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     facts = [("Company", f'{esc(name)} <span lang="ko">{esc(ko)}</span>'), ("Listing", f"{r['x']}: {t}" + (f", {ADR[t][1]}: {ADR[t][0]} (ADR)" if t in ADR else "")), ("Industry", esc(", ".join(x for x in (r["sec"], r["ind"]) if x)))]
     ew = (EWY.get("w") or {}).get(t)
     if ew is not None:
-        facts.append(("EWY Weight", f"{ew:.2f}%"))
+        a_ = EWY.get("asof") or ""
+        mon_ = (["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(a_[5:7]) - 1] + " " + a_[:4]) if re.match(r"\d{4}-\d{2}", a_) else ""
+        facts.append((f"EWY Weight ({mon_})" if mon_ else "EWY Weight", f"{ew:.2f}%"))
     ceos = ceo_names((ifo or {}).get("ceo"))
     if ceos:
         facts.append(("Chief executive", esc(", ".join(ceos))))
