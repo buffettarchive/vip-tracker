@@ -1,0 +1,31 @@
+name: EWY 보유 종목
+
+# iShares MSCI South Korea ETF 보유 종목과 비중 (미국 장 마감 뒤, 한국시간 화~토 09:20)
+on:
+  schedule:
+    - cron: '20 0 * * 2-6'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python fetch_ewy.py
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -e docs/ewy.json ] && git add docs/ewy.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "ewy: iShares EWY holdings"
+            for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 9; done
+          fi
