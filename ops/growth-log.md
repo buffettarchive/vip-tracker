@@ -323,3 +323,10 @@ Before -> After
 - 벤치마크: Finviz NVDA 종목 페이지(/stock?t=NVDA). 머리말 분류 줄 Technology, Semiconductors, USA, Mega, NASD가 모두 스크리너 필터 링크(우리는 South Korea, Large가 링크 없는 글자). 뉴스 표 100행. 탭 Overview, Compare, Short Interest, Financials, Options, Filings, Dilution. title NVDA - NVIDIA Corp Stock Price and Quote, meta description은 일반 문구.
 - 한 일: 종목 페이지 지배구조 표의 관계 칸에 한글이 그대로 6,218칸(타인 1,741, 없음 1,107 등) 나가던 것과 오역 935칸을 고침. 원인은 한 글자 키(자, 부, 모, 처)를 부분 일치로 써서 특수관계자, 공동보유자, 출자자가 Child, 모회사가 Mother, 숙부가 Father로 나옴. 한 글자 키는 정확히 같을 때만, 타인과 해당 없음류는 None, 상동은 윗줄 값, 못 옮긴 236칸은 -(원문 한글 노출 0). 2,540개 페이지 재빌드.
 - 제안(미실행): 1) GSC에서 sitemap.xml 다시 제출(분할 뒤 미독) 2) 머리말 분류 줄 South Korea, Large를 Finviz처럼 스크리너 필터 링크로 3) 회사명 + stock 검색어 40~55위 종목(hugel, jeju air, nongshim, hybe)에 뉴스 없음 빈 칸 대신 최근 공시 목록을 뉴스 표 자리에 Finviz 뉴스 표 형식으로.
+
+## 2026-12-29 문체 정리 3차 (milestones, segments)
+
+- 실행 52422319939: 성공. 1,006문단 처리, 표 19,266개, JSON 정상.
+- 출처 표현이 남은 종목 페이지: 618 → 262.
+- 남은 원인: 다시 쓴 글에 출처 표현이 남거나 숫자가 바뀌어 버린 문단 824개가 처리 끝으로 표시돼 다시 시도되지 않았음.
+  - 수정: 받아들인 문단만 끝으로 표시. 그 824개는 표시를 풀고 다시 실행.

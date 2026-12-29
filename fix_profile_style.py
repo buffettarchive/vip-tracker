@@ -155,13 +155,13 @@ def main():
 
     def apply(b, res):
         for a, x in zip(b, res):
-            done2.add(a)
             x = BAD.sub(lambda m: "," if m.group(0) in "\u2014\u2013" else ("" if m.group(0) != "\u00b7" else ","), x).strip()
             if x and META.search(x):
                 continue                     # 아직 출처를 가리키면 쓰지 않음 (다음 실행에서 다시)
             if x and not same_numbers(cache.get(a, a), x):
                 continue                     # 숫자가 빠지거나 바뀌면 원문 유지
             cache[a] = x
+            done2.add(a)                     # 받아들인 것만 끝난 것으로 (출처 표현이 남거나 숫자가 바뀌어 버린 문단은 다음 실행에서 다시)
 
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(job, batches))
