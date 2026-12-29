@@ -48,9 +48,10 @@
 .ixc.x4{display:none}
 /* finviz.com shows a fourth chart (Russell 2000 through IWM) from 1465px and spreads the charts edge to edge */
 @media (min-width:1465px){.charts{justify-content:space-between;margin-left:0;width:100%}.ixc.x4{display:block}}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.chips{min-height:24px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
 .chips a{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:#22262f;color:#dbdee6;font-size:12px;text-decoration:none}
 .chips a:hover{background:#2c303b;color:#fff}
+#stats{min-height:62px}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);margin:0}
 .stats>div{display:flex;justify-content:center}
 .ms{width:230px;margin-bottom:12px}
