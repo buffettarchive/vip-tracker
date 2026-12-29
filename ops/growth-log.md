@@ -294,3 +294,20 @@ Before -> After
 - 남은 출처 표현은 종목 페이지 618곳. 대부분 연혁(Milestones)과 매출 구성 제목(Revenue Mix, ... the source)으로, 문체 정리 대상 필드에 없었음.
   - 예: Launched ... in March 2024, according to the report.
 - 수정: 대상 필드에 milestones와 segments를 넣고 한 번 더 실행.
+
+## 2026-12-29 1차 4번: 상위 200 종목 하위 주소, 영어판에 남은 한글 정리
+
+- 시가총액 상위 200 종목에 하위 주소를 만듦.
+  - /stock/<코드>/financials/ (199곳): 연간 손익계산서(TTM 포함), 대차대조표, 현금흐름표. 10억 원 단위, 공시 계정만.
+  - /stock/<코드>/exports/ (75곳): 기업별 수출 추정.
+  - /stock/<코드>/contracts/ (75곳): 공급계약 전부. 시세 페이지에는 15건까지만 나옴.
+- 각 페이지: 자기 주소를 canonical로, BreadcrumbList, 시세와 형제 페이지 탭. 자료가 없으면 만들지 않고, 있던 것은 지움.
+- 시세 페이지 해당 섹션에서 링크(Annual statements, Export estimate page, All N supply contracts). sitemap-stocks에 349개 추가.
+- 영어판에 그대로 나가던 한글:
+  - 수출 추정 사업장. Before: 수원시 경기도. After: Suwon, Gyeonggi (원문은 마우스오버).
+  - 공급계약 계약명 1,049건, 상대방 544건.
+    - Before: 계약명 칸에 공시 비고 원문(- 상기 2항의 계약금액은 USD ...), 상대방 테슬라(Tesla, Inc.).
+    - After: Other sales and supply contracts, Tesla, Inc.
+    - 번역 전에는 계약 구분(영문)과 괄호 안 영문명을 쓰고, 없으면 -.
+- 번역이 밀린 원인: DeepL 월 한도를 다 썼고, Gemini는 첫 모델의 일일 한도에서 실행을 멈춤.
+  - 무료 일일 한도는 모델마다 따로라서 다음 모델로 넘어가게 고침 (trlib). 새 계정이나 결제는 없음.

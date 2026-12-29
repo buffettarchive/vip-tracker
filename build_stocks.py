@@ -544,16 +544,25 @@ def krw_short(v):
     return f"₩{v / 1e12:,.2f}T" if a >= 1e12 else f"₩{v / 1e9:,.2f}B" if a >= 1e9 else f"₩{v / 1e6:,.0f}M"
 
 
-def contracts_html(t):
+HANGUL = re.compile("[\uac00-\ud7a3]")
+
+
+def contracts_html(t, n=15):
     """공급계약 표: 공시 표의 값 그대로 (금액은 원화, 매출액 대비는 공시가 적은 비율). 기재정정으로 금액이 바뀌면 최초 금액을 hover로"""
     L = CONTRACTS.get(t) or []
     if not L:
         return ""
     today = dt.date.today().isoformat()
     rows = []
-    for c in L[:15]:
-        name = c.get("name") or c.get("name_ko") or "-"
+    for c in L[:n]:
+        # 영어판에 한글을 그대로 내지 않음: 번역 전 계약명은 계약 구분(영문)으로, 상대방은 괄호 안 영문명이 있으면 그것, 없으면 -. 원문은 마우스오버로
+        name = c.get("name") or ""
+        if not name or HANGUL.search(name):
+            name = c.get("type_en") or "Supply contract"
         cp = c.get("cp_en") or c.get("cp") or "-"
+        if HANGUL.search(cp):
+            m_ = re.search(r"\(([A-Za-z][^()가-힣]*)\)", cp)
+            cp = m_.group(1).strip() if m_ else "-"
         if cp in ("-", "") and c.get("defer"):
             cp = f"Undisclosed until {date_short(c['defer'])}"
         if c.get("cancel"):
@@ -996,6 +1005,116 @@ def static_is(sd):
     return h
 
 
+BS_ROWS = [("Cash and Cash Equivalents", "cash", 0), ("Short-Term Investments", "sti", 0), ("Trade Receivables", "recv", 0), ("Inventories", "inv", 0), ("Total Current Assets", "ca", 1),
+           ("Property, Plant and Equipment", "ppe", 0), ("Intangible Assets", "intang", 0), ("Total Non-Current Assets", "nca", 1), ("Total Assets", "assets", 1), ("Trade Payables", "pay", 0),
+           ("Short-Term Borrowings", "std", 0), ("Current Portion of Long-Term Debt", "cltd", 0), ("Total Current Liabilities", "cl", 1), ("Bonds", "bonds", 0), ("Long-Term Borrowings", "ltd", 0),
+           ("Total Non-Current Liabilities", "ncl", 1), ("Total Liabilities", "liab", 1), ("Share Capital", "capstock", 0), ("Retained Earnings", "re", 0), ("Treasury Stock", "tsy", 0),
+           ("Equity to Owners of the Parent", "eq_own", 0), ("Non-Controlling Interests", "nci", 0), ("Total Equity", "eq", 1)]
+CF_ROWS = [("Cash from Operating Activities", "cfo", 1), ("Depreciation", "dep", 0), ("Amortization", "amort", 0), ("Capital Expenditures", "capex", 0), ("Purchase of Intangibles", "capex_i", 0),
+           ("Cash from Investing Activities", "cfi", 1), ("Dividends Paid", "div_paid", 0), ("Share Buybacks", "buyback", 0), ("Cash from Financing Activities", "cff", 1)]
+
+
+def static_tbl(sd, rows):
+    """대차대조표, 현금흐름표 연간 표 (원 단위 원자료를 10억 원으로). 계산 행(순차입금 등)은 넣지 않고 공시 계정만"""
+    P = (sd or {}).get("y") or []
+    if not P:
+        return ""
+    h = '<tr class="hd"><td class="n">Period</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("p") or "")}</td>' for p in P) + "</tr>"
+    h += '<tr><td class="n">Period End Date</td><td class="sp"></td>' + "".join(f'<td class="vv">{esc(p.get("end") or "-")}</td>' for p in P) + "</tr>"
+    n = 0
+    for lab, key, k in rows:
+        vals = [(p.get("v") or {}).get(key) for p in P]
+        if all(x is None for x in vals):
+            continue
+        n += 1
+        h += f'<tr class="{"k" if k else ""}"><td class="n">{lab}</td><td class="sp"></td>' + "".join(
+            f'<td class="vv{" neg" if (x is not None and x < 0) else ""}">{"-" if x is None else f"{x / 1e9:,.2f}"}</td>' for x in vals) + "</tr>"
+    return h if n else ""
+
+
+SUBS = {}
+SUB = set()            # 시가총액 상위 200: /stock/<코드>/financials/, /exports/, /contracts/ 하위 주소
+
+
+def sub_pages(r, sd):
+    """상위 종목의 하위 주소. 각 페이지는 자기 주소가 canonical, 시세 페이지와 형제 페이지로 링크. 자료가 없는 페이지는 만들지 않음(있던 것은 지움)"""
+    t, name, ko = r["t"], r["name"], r["ko"]
+    yt = f"{t}.{'KS' if r['x'] == 'KOSPI' else 'KQ'}"
+    fsn = "Consolidated" if r.get("fs") == "CFS" else "Separate"
+    pages = {}
+    is_ = static_is(sd)
+    if is_:
+        bs, cf = static_tbl(sd, BS_ROWS), static_tbl(sd, CF_ROWS)
+        yrs = [p.get("p") for p in (sd.get("y") or []) if p.get("p")]
+        span = f"{yrs[-1]} to {yrs[0]}" if len(yrs) > 1 else (yrs[0] if yrs else "")
+        body = (f'<div class="blk"><div class="h">Income Statement</div><div class="stw"><table class="stt">{is_}</table></div></div>'
+                + (f'<div class="blk"><div class="h">Balance Sheet</div><div class="stw"><table class="stt">{bs}</table></div></div>' if bs else "")
+                + (f'<div class="blk"><div class="h">Cash Flow</div><div class="stw"><table class="stt">{cf}</table></div></div>' if cf else "")
+                + f'<div class="stf">Values in KRW billions except per share data. {fsn} financial statements filed with DART.</div>')
+        pages["financials"] = ("Financials", f"{name} ({yt}) Financial Statements: Income Statement, Balance Sheet, Cash Flow",
+                               f"{name} ({ko}, {r['x']}:{t}) annual income statement, balance sheet and cash flow{', ' + span if span else ''}, in KRW billions from DART filings in English.", body)
+    if t in EXPFIRM:
+        c = EXPFIRM[t][0]
+        pages["exports"] = ("Exports", f"{name} ({yt}) Monthly Export Estimates",
+                            f"{name} ({ko}) estimated monthly exports in US dollars, grade {c['grade']}, from Korea Customs Service exports by district and HS code matched to its plants.", exports_html(t))
+    if CONTRACTS.get(t):
+        L = CONTRACTS[t]
+        pages["contracts"] = ("Contracts", f"{name} ({yt}) Supply Contracts",
+                              f"{name} ({ko}) supply contracts disclosed on DART: {len(L)} filing{'s' if len(L) != 1 else ''}, with counterparty, amount, share of sales and term.", contracts_html(t, n=200))
+    for kind in ("financials", "exports", "contracts"):
+        path = f"{OUT_DIR}/{t}/{kind}/index.html"
+        if kind not in pages:
+            if os.path.exists(path):
+                os.remove(path)
+            continue
+        lab, title, desc, body = pages[kind]
+        canon = f"{SITE}/stock/{t}/{kind}/"
+        tabs = f'<a href="stock/{t}/">Quote</a>' + "".join(f'<a href="stock/{t}/{k}/"{" class=on" if k == kind else ""}>{pages[k][0]}</a>' for k in ("financials", "exports", "contracts") if k in pages)
+        ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Stocks", "item": SITE + "/screener.html"},
+            {"@type": "ListItem", "position": 2, "name": f"{name} ({t})", "item": f"{SITE}/stock/{t}/"},
+            {"@type": "ListItem", "position": 3, "name": lab, "item": canon}]}
+        html_ = HEAD + f"""<title>{esc(title)} | koreanstocks</title>
+<meta name="description" content="{esc(desc)}" />
+<link rel="canonical" href="{canon}" />
+<meta property="og:title" content="{esc(title)}" />
+<meta property="og:description" content="{esc(desc)}" />
+<meta property="og:url" content="{canon}" />
+<link rel="stylesheet" href="stock/stock.css?v=9" />
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{ADS_HEAD}</head>
+<body>
+{HEADER.replace("__SELF__", f"/stock/{t}/{kind}/")}
+<main class="qp">
+  <div class="qh"><div class="ql"><h1 class="hq"><span class="tk">{t}</span><a href="stock/{t}/">{esc(name)}</a><span class="ko" lang="ko">{esc(ko)}</span></h1></div></div>
+  <div class="qtabs"><nav aria-label="Sections">{tabs}</nav></div>
+  {body}
+</main>
+{FOOTER}
+<script src="fv.js?v=2"></script>
+</body>
+</html>
+"""
+        write_if_changed(path, nodash(html_))
+    return [k for k in ("financials", "exports", "contracts") if k in pages]
+
+
+SIDO_EN = {"11": "Seoul", "12": "Gwangju and South Jeolla", "26": "Busan", "27": "Daegu", "28": "Incheon", "29": "Gwangju", "30": "Daejeon", "31": "Ulsan", "36": "Sejong",
+           "41": "Gyeonggi", "43": "North Chungcheong", "44": "South Chungcheong", "46": "South Jeolla", "47": "North Gyeongsang", "48": "South Gyeongsang", "50": "Jeju", "51": "Gangwon", "52": "North Jeolla"}
+
+
+def sgg_en(x):
+    """시군구 이름을 로마자로: 수원시 -> Suwon, 용인시 기흥구 -> Yongin Giheung-gu, 음성군 -> Eumseong County"""
+    out = []
+    for w in (x or "").split():
+        if w == "*":
+            continue
+        stem, suf = (w[:-1], w[-1]) if len(w) > 2 and w[-1] in "시군구" else (w, "")
+        r = roman_entity(stem).replace(" ", "")
+        out.append(r + {"시": "", "군": " County", "구": "-gu", "": ""}[suf])
+    return " ".join(out)
+
+
 def exports_html(t):
     """기업별 수출 추정 섹션 (exports_company.json에 있는 종목만). 정적 HTML: 등급, 최신 월, 전년 대비, 12개월, 포착률, 24개월 막대, HS6와 공장"""
     if t not in EXPFIRM:
@@ -1010,7 +1129,7 @@ def exports_html(t):
     g = {"A": "Sole or oligopoly (higher confidence)", "B": "Major exporter (may be mixed)", "C": "Reference only (likely mixed)"}[c["grade"]]
     items = ", ".join(dict.fromkeys(h["item_en"] for h in c["hs6"]))
     rows = "".join(f'<tr><td class="l">HS {esc(h["hs6"])}</td><td class="v">{esc(h["item_en"])}</td></tr>' for h in c["hs6"])
-    rows += "".join(f'<tr><td class="l">Plant</td><td class="v">{esc(s["sgg"] if s["sgg"] != "*" else "")} {esc(s["sido"])}{" (head office address)" if s["source"] != "factory" else ""}</td></tr>' for s in c["sites"])
+    rows += "".join(f'<tr><td class="l">Plant</td><td class="v" title="{esc(s["sgg"] if s["sgg"] != "*" else "")} {esc(s["sido"])}">{esc(", ".join(x for x in (sgg_en(s["sgg"]), SIDO_EN.get(s["sido_cd"], "")) if x))}{" (head office address)" if s["source"] != "factory" else ""}</td></tr>' for s in c["sites"])
     shared = (f'<p class="ex-n">The same district and HS code is also matched to {len(c["peer_codes"])} other listed '
               f'compan{"y" if len(c["peer_codes"]) == 1 else "ies"}, so the total is split by revenue.</p>') if c["shared_cell"] else ""
     return f'''<div class="blk" id="exports"><div class="h">Export Estimate</div>
@@ -1263,11 +1382,11 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
       <div class="seg" data-g="tf"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div>
       <button class="ex" type="button" id="csv"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.25 1h1.5v7.19l2.47-2.47 1.06 1.06L8 11.06 3.72 6.78l1.06-1.06 2.47 2.47zM2 13h12v1.5H2z"/></svg>Export</button></div></div>
     <div class="stw"><table class="stt" id="stt">{static_is(sd)}</table></div>
-    <div class="stf">Values in KRW billions. {"Consolidated" if (r.get("fs") == "CFS") else "Separate"} financial statements.</div>
+    <div class="stf">Values in KRW billions. {"Consolidated" if (r.get("fs") == "CFS") else "Separate"} financial statements.{f' <a href="stock/{t}/financials/">Annual statements</a>' if t in SUB else ""}</div>
   </div>
-  {exports_html(t)}
+  {exports_html(t).replace('">Monthly data</a></p>', f'">Monthly data</a>' + (f' | <a href="stock/{t}/exports/">Export estimate page</a>' if t in SUB else "") + "</p>")}
   {ins_html}
-  {contracts_html(t)}
+  {contracts_html(t) + (f'<div class="stf"><a href="stock/{t}/contracts/">All {len(CONTRACTS[t])} supply contracts</a></div>' if t in SUB and CONTRACTS.get(t) else "")}
   {gov_html(c, r)}
   <div class="blk" id="profile">{prof_block}{facts_html}</div>
   <div class="ad" data-ad="wide" hidden style="margin-top:16px"></div>
@@ -1291,6 +1410,7 @@ def main():
     rows = [dict(zip(F, x)) for x in scr["rows"]]
     TOP.clear()
     TOP.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:100])
+    SUB.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:200])
     fy = scr["meta"].get("fy") or dt.date.today().year - 1
     corps = load(f"{CACHE}/corps.json", {})
     info = load(f"{CACHE}/company.json", {})
@@ -1397,6 +1517,8 @@ def main():
         ifo = info.get(c, {})
         ft = financial_table(c, fy, ifo.get("acc"))
         text = nodash(page(r, c, ifo, ft, INS.get(c, []), FUNDS.get(c, []), BBS.get(c, []), divs.get(c), holders.get(c), slug(r.get("ind"))))
+        if r["t"] in SUB:
+            SUBS[r["t"]] = sub_pages(r, stmtlib.mask(stmtlib.stmt_data(c, ft, lambda y, rc: cache_json(f"shares_{y}_{rc}").get(c)), (XC.get(r["t"]) or {}).get("bad")))
         if write_if_changed(f"{OUT_DIR}/{r['t']}/index.html", text):
             changed += 1
             LASTMOD[r["t"]] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
@@ -1418,6 +1540,7 @@ def main():
     lists = load("docs/list/lists.json", []) or []
     pages = [url(p, None, f, pr) for p, f, pr in base] + [url("/list/", None, "daily", "0.7")] + [url(f"/list/{x}/", None, "daily", "0.8") for x in lists] + [url("/exports-report/", None, "daily", "0.7")] + [url(f"/exports-report/{os.path.basename(os.path.dirname(d))}/", None, "monthly", "0.5") for d in sorted(glob.glob("docs/exports-report/*/index.html"))]
     stocks = [url(f"/stock/{r['t']}/", LASTMOD.get(r["t"])) for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)) if by_t.get(r["t"])]
+    stocks += [url(f"/stock/{t}/{k}/", None, "weekly", "0.5") for t in sorted(SUBS) for k in SUBS[t]]
     etfs = [url(f"/stock/{e['t']}/", LASTMOD.get(e["t"]), "daily", "0.6" if i < 200 else "0.3")
             for i, e in enumerate(sorted(erows, key=lambda e: -(e.get("aum") or 0)))]
     us = lambda xs: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(xs) + "\n</urlset>\n"

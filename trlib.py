@@ -108,9 +108,10 @@ def _gemini(chunk):
             m = re.search(r'"retryDelay":\s*"(\d+)', r.text)
             d = min(int(m.group(1)) if m else 30, 60)
             if "PerDay" in r.text or "per day" in r.text.lower():
-                print("[Gemini] 일일 한도 도달, 이번 실행 중단")
-                _state["gemini"] = False
-                return None
+                # 무료 일일 한도는 모델마다 따로: 다음 모델로 (모두 쓰면 이번 실행 중단)
+                print(f"[Gemini] {model} 일일 한도 도달, 다음 모델")
+                _state["model"] += 1
+                continue
             print(f"[Gemini] HTTP {r.status_code}, {d}초 후 재시도")
             time.sleep(d)
             continue
