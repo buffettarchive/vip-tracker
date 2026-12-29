@@ -143,3 +143,13 @@ button[data-copy]:hover{background:#3f4452}
 button[data-cur]{height:24px;display:inline-flex;align-items:center;gap:0;padding:0;border-radius:6px;border:.67px solid #4c5263;background:transparent;font:inherit;font-size:12px;cursor:pointer;overflow:hidden}
 button[data-cur] span{padding:0 8px;line-height:22px;color:#a3a8b9}
 button[data-cur] span.on{background:#353945;color:#fff}
+.fv-recent{background:#1d2029;border-bottom:1px solid var(--line,#353945)}
+.fv-rc{width:95%;max-width:1920px;margin:0 auto;padding:3px 8px;display:flex;align-items:center;gap:10px;overflow-x:auto;white-space:nowrap;font-size:12px;line-height:20px}
+.fv-rc b{color:#a3a8b9;font-weight:500;margin-left:6px}
+.fv-rc b:first-child{margin-left:0}
+.fv-rc a{color:#57aefb;text-decoration:none}
+.fv-rc b a{color:#a3a8b9}
+.cmpa{display:flex;align-items:center;gap:6px;margin-top:6px}
+.cmpa input{height:24px;width:200px;padding:0 8px;border-radius:6px;border:.67px solid #4c5263;background:#22262f;color:#dbdee6;font:inherit;font-size:12px}
+.cmpa{justify-content:flex-end}
+#cmpgo{height:24px;display:inline-flex;align-items:center;padding:0 8px;border-radius:6px;border:.67px solid transparent;background:#353945;color:#dbdee6;font:inherit;font-size:12px;font-weight:500;cursor:pointer}

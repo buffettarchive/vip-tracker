@@ -529,7 +529,7 @@ def shell():
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=4" />
+<link rel="stylesheet" href="fv.css?v=5" />
 """
     header = top("stock", False, "__SELF__")
     return head, header, foot(False)
@@ -1302,7 +1302,7 @@ def sub_pages(r, sd):
   {body}
 </main>
 {FOOTER}
-<script src="fv.js?v=5"></script>
+<script src="fv.js?v=6"></script>
 </body>
 </html>
 """
@@ -1358,7 +1358,7 @@ def compare_html(t):
                     f'<td class="r">{ratio(r, "pb")}</td><td class="r">{pn(r.get("roe"))}</td><td class="r">{pn(r.get("om"))}</td><td class="r">{pc(r.get("sg"))}</td><td class="r">{pn(r.get("dy"))}</td></tr>')
     return ('<div class="blk" id="compare"><table class="st bd ins"><colgroup><col style="width:8%"><col><col style="width:11%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:10%"><col style="width:8%"></colgroup>'
             '<thead><tr><th>Compare</th><th>Company</th><th class="r">Market Cap</th><th class="r">P/E</th><th class="r">P/B</th><th class="r">ROE</th><th class="r">Oper. Margin</th><th class="r">Sales Y/Y</th><th class="r">Dividend %</th></tr></thead><tbody>'
-            + "".join(rows) + '</tbody></table><div class="stf"><button class="ex" type="button" data-copy="#compare table">Copy Table</button></div></div>')
+            + "".join(rows) + '</tbody></table><div class="stf cmpa"><input type="text" id="cmpq" placeholder="Add ticker or company" autocomplete="off" spellcheck="false" maxlength="40" aria-label="Add a stock to compare"><button class="ex" type="button" id="cmpgo">Add</button> <button class="ex" type="button" data-copy="#compare table">Copy Table</button></div></div>')
 
 
 def exports_html(t):
@@ -1655,7 +1655,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   <script type="application/json" id="qd">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </main>
 {FOOTER}
-<script src="fv.js?v=5"></script>
+<script src="fv.js?v=6"></script>
 <script src="stock/stock.js?v=14"></script>
 </body>
 </html>

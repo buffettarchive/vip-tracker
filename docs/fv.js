@@ -145,5 +145,52 @@
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   })();
+
+  // Recently viewed quotes and the first watchlist, one row under the menu (saved in this browser, no sign in)
+  (function(){
+    var rd = function(k, d){ try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (x) { return d; } };
+    var b = document.body, t = b && b.getAttribute("data-t");
+    var R = rd("ks_recent", []).filter(function(x){ return typeof x === "string" && /^[0-9A-Z]{6}$/.test(x); });   // stock.js keeps this list
+    var W = rd("ks_wl", []), wt = (W[0] && W[0].t || []).map(function(x){ return x[0]; }).slice(0, 8);
+    var rs = R.filter(function(x){ return x !== t; }).slice(0, 8);
+    var nav = document.querySelector(".fv-nav");
+    if (!nav || (!rs.length && !wt.length)) return;
+    var a = function(x){ return '<a href="/stock/' + x + '/">' + x + "</a>"; };
+    var d = document.createElement("div"); d.className = "fv-recent";
+    d.innerHTML = '<div class="fv-rc">' + (rs.length ? "<b>" + (KO ? "최근 본 종목" : "Recent") + "</b>" + rs.map(a).join("") : "") +
+      (wt.length ? '<b><a href="' + (KO ? "/ko/" : "/") + 'watchlist.html">' + (KO ? "관심종목" : "Watchlist") + "</a></b>" + wt.map(a).join("") : "") + "</div>";
+    nav.parentNode.insertBefore(d, nav.nextSibling);
+  })();
+
+  // Compare: add any Korean stock to the peer table on a quote page (same columns, current values)
+  (function(){
+    var box = document.getElementById("compare"), q = document.getElementById("cmpq"), go = document.getElementById("cmpgo");
+    if (!box || !q || !go) return;
+    var M = null, P = null;
+    var load = function(){ if (P) return P; P = fetch("/screener.json").then(function(r){ return r.json(); }).then(function(j){ var f = j.meta.fields; M = j.rows.map(function(a){ var o = {}; for (var i = 0; i < f.length; i++) o[f[i]] = a[i]; return o; }); }); return P; };
+    var n2 = function(v){ return v == null || v <= 0 ? "-" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+    var pn = function(v){ return v == null ? "-" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + "%"; };
+    var cap = function(v){ return !v ? "-" : v >= 1e9 ? "$" + (v / 1e9).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + "B" : "$" + Math.round(v / 1e6).toLocaleString("en-US") + "M"; };
+    var add = function(){
+      var s = q.value.trim(); if (!s) return;
+      load().then(function(){
+        var u = s.toUpperCase(), k = s.toLowerCase().replace(/[\s.,&()\-]/g, ""), best = null;
+        M.forEach(function(r){
+          var en = String(r.name || "").toLowerCase().replace(/[\s.,&()\-]/g, ""), ko = String(r.ko || "").replace(/\s/g, "");
+          var sc = r.t === u || en === k || ko === s.replace(/\s/g, "") ? 0 : en.indexOf(k) === 0 || ko.indexOf(s.replace(/\s/g, "")) === 0 ? 1 : en.indexOf(k) >= 0 ? 2 : 9;
+          if (sc < 9 && (!best || sc < best[0] || (sc === best[0] && (r.mcap || 0) > (best[1].mcap || 0)))) best = [sc, r];
+        });
+        if (!best) { q.value = ""; q.placeholder = KO ? "찾지 못함" : "Not found"; return; }
+        var r = best[1], tb = box.querySelector("tbody");
+        if (tb.querySelector('a[href="stock/' + r.t + '/"]')) { q.value = ""; return; }
+        var sg = r.sg == null ? "-" : '<span class="' + (r.sg > 0 ? "up" : r.sg < 0 ? "dn" : "") + '">' + pn(r.sg) + "</span>";
+        var tr = document.createElement("tr");
+        tr.innerHTML = '<td><a href="stock/' + r.t + '/">' + r.t + '</a></td><td class="ell2">' + esc(r.name || "") + '</td><td class="r">' + cap(r.mcap_usd) + '</td><td class="r">' + n2(r.pe) + '</td><td class="r">' + n2(r.pb) + '</td><td class="r">' + pn(r.roe) + '</td><td class="r">' + pn(r.om) + '</td><td class="r">' + sg + '</td><td class="r">' + pn(r.dy) + "</td>";
+        tb.appendChild(tr); q.value = "";
+      });
+    };
+    go.onclick = add;
+    q.addEventListener("keydown", function(e){ if (e.key === "Enter") add(); });
+  })();
   window.FV = { org: org, KO: KO, T: T, esc: esc, vol: vol, pct: pct, spct: spct, price: price, cls: cls, stock: stock, kst: kst };
 })();
