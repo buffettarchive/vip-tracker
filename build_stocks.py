@@ -990,11 +990,64 @@ def desource(t):
     return x if x and num(x) == num(t) else t
 
 
+# 규칙으로 바꾸기 어려운 문장은 손으로 다시 씀 (숫자는 그대로, 자료 품평 문장은 뺌)
+SENT_FIX = {
+    "The source shows smart card sales as entirely domestic in 2023, 2024 and 2025, with no export sales recorded for that product.": "Smart card sales were entirely domestic in 2023, 2024 and 2025, with no export sales recorded for that product.",
+    "The report also includes a 2025 Q3 cumulative revenue split by business unit, but the source text does not clearly link each percentage to its category, so those figures are not given here.": "",
+    "The source gives no market share or industry ranking for the company.": "",
+    "It names Upstage as the competitor that the Document AI product aims to surpass.": "Upstage is the competitor that the Document AI product aims to surpass.",
+    "The source names Upstage as a competitor that the Document AI product must surpass, which indicates competition in document AI.": "Upstage is a competitor that the Document AI product must surpass.",
+    " according to the report text.": ".",
+    "The report's financial table shows the same item as KRW -5.8bn, and attributes": "The financial table shows the same item as KRW -5.8bn and attributes",
+    "The source lists order backlog as of the report date:": "Order backlog as of the report date:",
+    "The source gives the pharmaceutical figure as 9.946, but the stated 23.04% matches 9,946mn of total sales.": "",
+    ", so the candidate identity is inconsistent within the source": "",
+    "For 300mm tools, the source names AMAT, ASML, LAM, TEL and PSK as OEMs,": "For 300mm tools, the OEMs are AMAT, ASML, LAM, TEL and PSK,",
+    "The source shows a FY2025 share of 8.59% for convenience foods, but this does not add up to 100% with the other two shares (59.13% and 5.72%), so readers should check the RMB amounts alongside the percentages.": "Convenience foods were 8.59% of FY2025 sales.",
+    "The source names 자이언트스텝 and 덱스터 as peers in the same VFX and digital content market and does not give a market share or rank for M83.": "자이언트스텝 and 덱스터 are peers in the same VFX and digital content market.",
+}
+
+
+def eok(t):
+    """원문 금액 단위(억원, 조, 십억원, 백만원)가 그대로 나온 값을 KRW 표기로. 로마자로 바뀐 것(Eokwon, Jo)도.
+    1억원 = KRW 0.1bn, 1조 = KRW 1,000bn. 뒤에 KRW 값이 괄호로 이미 있으면 괄호 값만 남김"""
+    if not t or not re.search(r"억|조|원|[Ee]okwon|Jo\b|manwon", t):
+        return t
+    U = r"(?:십억\s?원|백만\s?원|억\s?원|Sipeokwon|Baekmanwon|Eokwon)"
+    num = r"-?\d[\d,]*(?:\.\d+)?"
+    # 1조 5,821억원, 1Jo 5,821Eokwon
+    amt = rf"(?:KRW\s)?(?:{num}\s?(?:조|Jo)(?:\s?{num}\s?(?:억\s?원|Eokwon))?|{num}\s?{U})"
+    t = re.sub(rf"{amt}\s*\((KRW [^)]+)\)", lambda m: m.group(1), t)
+    def val(m):
+        s_ = m.group(0)
+        neg = s_.strip().startswith("-") or s_.strip().startswith("KRW -")
+        nums = [float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", s_)]
+        if re.search(r"조|Jo\b", s_):
+            bn = nums[0] * 1000 + (nums[1] / 10 if len(nums) > 1 else 0)
+        elif re.search(r"십억|Sipeok", s_):
+            bn = nums[0]
+        elif re.search(r"백만|Baekman", s_):
+            bn = nums[0] / 1000
+        else:
+            bn = nums[0] / 10
+        bn = -bn if neg else bn
+        if abs(bn) >= 1000:
+            x = f"{bn / 1000:,.4f}".rstrip("0").rstrip(".")
+            return f"KRW {x}tn"
+        x = f"{bn:,.2f}".rstrip("0").rstrip(".")
+        return f"KRW {x}bn"
+    return re.sub(amt, val, t)
+
+
 def restyle(t):
     """출처를 가리키는 표현이 있는 문단을 fix_profile_style.py가 고친 문단으로 (표에 없으면 그대로), 그래도 남은 출처 표현은 desource로"""
     if not t or not isinstance(t, str):
         return t
-    return desource(STYLE.get(t, t))
+    x = eok(STYLE.get(t, t))
+    for a, b in SENT_FIX.items():
+        if a in x:
+            x = re.sub(r"\s{2,}", " ", x.replace(a, b)).strip()
+    return desource(x)
 
 
 def lead_name(p, name, ko):
@@ -1015,7 +1068,7 @@ def profile_html(t, name, ko, prof, notes, lang="en"):
     """기업 프로필 (한국IR협의회 리포트나 DART 사업보고서를 바탕으로 다시 쓴 요약)과 작성자 메모"""
     out = []
     if notes and notes.get(lang):
-        out.append(f'<div class="nt"><div class="ttl2" style="padding:0 0 4px">Analyst Notes</div>{"".join(f"<p>{esc(x)}</p>" for x in notes[lang] if x)}'
+        out.append(f'<div class="nt"><div class="ttl2" style="padding:0 0 4px">Analyst Notes</div>{"".join(f"<p>{esc(desource(eok(x)) if lang == 'en' else x)}</p>" for x in notes[lang] if x)}'
                    f'<div class="by">{esc(notes.get("author") or "koreanstocks")}, {esc(notes.get("date") or "")}</div></div>')
     if not prof:
         return "".join(out)

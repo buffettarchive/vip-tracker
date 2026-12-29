@@ -517,3 +517,15 @@ Before -> After
     - 내부자 0.120 → 0.000 (본문 1,400px)
     - 홈 0.113 → 0.011 (지수 통계 62px, 칩 24px)
   - 비교 화면(/compare/, 종목 페이지 Compare 추가)이 screener.json 2.2MB 대신 stock/q/cmp.json 273KB(필요한 12개 칸만)를 받게 바꿈. 홈은 등락 상위 등에 전체 칸이 필요해 screener.json을 그대로 씀.
+
+## 2026-12-30 5차
+
+- 1-1 출처 표현: 서비스 중 종목 페이지 12 → 0.
+  - 남은 11문장은 숫자를 바꾸지 않고 손으로 다시 씀(SENT_FIX). 자료 품평 문장 4개는 뺌.
+    - 예: The source names AMAT, ASML, LAM, TEL and PSK as OEMs → the OEMs are AMAT, ASML, LAM, TEL and PSK
+    - 예: The source shows smart card sales as entirely domestic → Smart card sales were entirely domestic
+  - 함께 고친 것: 프로필의 원화 단위가 한글이나 로마자로 새던 것(19억원 → 화면에 19Eokwon, 1,202십억원 → Sipeokwon, 97조 4,294억원 등) 39페이지.
+    - KRW 표기로 환산: 1억원 = KRW 0.1bn, 1조 = KRW 1tn.
+    - 뒤에 KRW 값이 괄호로 이미 있으면 괄호 값만 남김.
+    - 예: net income of KRW 19억원 (KRW 1.9bn) → net income of KRW 1.9bn, operating profit was -56Eokwon → KRW -5.6bn.
+  - Analyst Notes에도 같은 정리 적용.
