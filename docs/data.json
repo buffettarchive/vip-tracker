@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T11:09+09:00",
+  "updated_at": "2026-12-29T11:14+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -18,8 +18,23 @@
     "Terton",
     "Safkhet"
   ],
-  "last_seen": "20261229000143",
+  "last_seen": "20261229000159",
   "disclosures": [
+    {
+      "rcept_no": "20261229000153",
+      "rcept_dt": "2026-12-29",
+      "firm": "미리캐피탈",
+      "corp_name": "한국알콜",
+      "stock_code": "017890",
+      "corp_code": "00158565",
+      "stkrt": "17.07",
+      "stkrt_prev": "16.26",
+      "stkqy": "3528133",
+      "report_resn": "장내매수",
+      "purpose": "",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "kind": "매수"
+    },
     {
       "rcept_no": "20261229000143",
       "rcept_dt": "2026-12-29",
