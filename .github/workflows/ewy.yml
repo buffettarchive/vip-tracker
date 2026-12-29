@@ -1,9 +1,8 @@
 name: EWY 보유 종목
 
 # iShares MSCI South Korea ETF 보유 종목과 비중 (미국 장 마감 뒤, 한국시간 화~토 09:20)
+# 2026-12-30: iShares가 GitHub 서버의 요청에 CSV 대신 HTML을 줘서 받지 못함. 일정 실행은 끄고 수동 실행만 둠
 on:
-  schedule:
-    - cron: '20 0 * * 2-6'
   workflow_dispatch: {}
 
 permissions:

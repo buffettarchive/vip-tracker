@@ -20,7 +20,7 @@ sys.path.insert(0, ".")
 KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 MODEL = os.environ.get("STYLE_MODEL", "claude-haiku-5-5")
 OUT = "screener_cache/profile_style.json"
-META = re.compile(r"\b(the source|the report|this report|according to|Source\b|report's|source's|reports? (?:say|says|said|states|notes|expects|estimates|projects|describes)|describes? (?:it|itself|them|this|the company) as|the filing|the company states|states that|is described as|the business report|annual report|IR report|KIRS|the document|the analyst report|research report)", re.I)
+META = re.compile(r"\b(the source|the report|this report|according to|\bSources?:|report's|source's|reports? (?:say|says|said|states|notes|expects|estimates|projects|describes)|describes? (?:it|itself|them|this|the company) as|the filing|the company states|states that|is described as|the business report|annual report|IR report|KIRS|the document|the analyst report|research report)", re.I)
 SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
 # 출처 표현이 없어도 AI 문체 낱말이 있는 문단도 다시 씀 (humanizer 규칙). 낱말 하나만으로는 오탐이 많아 두 개 이상이거나 강한 표현일 때만
 AIW = re.compile(r"\b(delve|leverag(?:e|es|ing)|underscor(?:e|es|ing)|notably|robust|showcas(?:e|es|ing)|pivotal|realm|landscape|foster(?:s|ing)?|navigat(?:e|es|ing)|comprehensive|cutting-edge|seamless(?:ly)?|serves as|stands as|boasts?|testament|tapestry|intricate|crucial|additionally|it is worth noting|meaningful|enduring|groundbreaking|highlighting|reflecting|not just)\b", re.I)
