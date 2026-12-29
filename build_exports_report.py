@@ -90,7 +90,7 @@ def main():
 <!--fv:foot-->
 {foot}
 <!--/fv:foot-->
-<script src="fv.js?v=6"></script>
+<script src="fv.js?v=7"></script>
 </body>
 </html>
 """
