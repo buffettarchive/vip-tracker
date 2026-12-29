@@ -1309,6 +1309,7 @@ def static_tbl(sd, rows):
     return h if n else ""
 
 
+TOP300 = set()        # 시가총액 상위 300: 검색 설명문을 숫자 위주로
 SUBS = {}
 SUB = set()            # 시가총액 상위 200: /stock/<코드>/financials/, /exports/, /contracts/ 하위 주소
 
@@ -1417,6 +1418,9 @@ def compare_html(t):
     def pc(v):
         return "-" if v is None else f'<span class="{"up" if v > 0 else "dn" if v < 0 else ""}">{v:,.2f}%</span>'
     pn = lambda v: "-" if v is None else f"{v:,.2f}%"
+    mine = [x for x in CMP_SLUGS if t in x.split("-vs-")][:5]
+    pop = ('<div class="popc">Popular Comparisons: ' + "".join(
+        f'<a href="/compare/{x}/">{esc(ROWS_T[x.split("-vs-")[0]].get("name"))} vs {esc(ROWS_T[x.split("-vs-")[1]].get("name"))}</a>' for x in mine) + "</div>") if mine else ""
     rows = []
     for x in [t] + peers:
         r = ROWS_T[x]
@@ -1425,7 +1429,7 @@ def compare_html(t):
                     f'<td class="r">{ratio(r, "pb")}</td><td class="r">{pn(r.get("roe"))}</td><td class="r">{pn(r.get("om"))}</td><td class="r">{pc(r.get("sg"))}</td><td class="r">{pn(r.get("dy"))}</td></tr>')
     return ('<div class="blk" id="compare"><table class="st bd ins"><colgroup><col style="width:8%"><col><col style="width:11%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:10%"><col style="width:8%"></colgroup>'
             '<thead><tr><th>Compare</th><th>Company</th><th class="r">Market Cap</th><th class="r">P/E</th><th class="r">P/B</th><th class="r">ROE</th><th class="r">Oper. Margin</th><th class="r">Sales Y/Y</th><th class="r">Dividend %</th></tr></thead><tbody>'
-            + "".join(rows) + '</tbody></table><div class="stf cmpa"><input type="text" id="cmpq" placeholder="Add ticker or company" autocomplete="off" spellcheck="false" maxlength="40" aria-label="Add a stock to compare"><button class="ex" type="button" id="cmpgo">Add</button> <button class="ex" type="button" data-copy="#compare table">Copy Table</button> <a href="/compare/?t=' + ",".join([t] + peers) + '">Open in Compare</a></div></div>')
+            + "".join(rows) + '</tbody></table>' + pop + '<div class="stf cmpa"><input type="text" id="cmpq" placeholder="Add ticker or company" autocomplete="off" spellcheck="false" maxlength="40" aria-label="Add a stock to compare"><button class="ex" type="button" id="cmpgo">Add</button> <button class="ex" type="button" data-copy="#compare table">Copy Table</button> <a href="/compare/?t=' + ",".join([t] + peers) + '">Open in Compare</a></div></div>')
 
 CMP_JS = r"""<script>
 (function(){
@@ -1481,6 +1485,17 @@ CMP_CSS = """<style>
 .cw .rm{height:20px;padding:0 6px;background:transparent;color:#a3a8b9}
 .cw .rel a{margin-right:14px}
 </style>"""
+
+
+CMP_SLUGS = []        # 비교 짝 페이지 (a-vs-b), main에서 계산
+
+
+def cmp_pairs():
+    pairs = set()
+    for t in sorted(TOP):
+        for p_ in [x for x in PEERS.get(t, []) if x in ROWS_T][:3]:
+            pairs.add(tuple(sorted((t, p_), key=lambda x: -(ROWS_T[x].get("mcap") or 0))))
+    return [f"{a}-vs-{b}" for a, b in sorted(pairs)]
 
 
 def compare_pages():
@@ -1546,13 +1561,9 @@ def compare_pages():
                                                      h1="Compare Korean Stocks")))
     write_if_changed("docs/ko/compare/index.html", page(top5, f"{SITE}/ko/compare/", "한국 주식 비교", "코스피, 코스닥 종목을 시가총액, PER, PBR, ROE, 이익률, 매출 증가율, 배당수익률로 나란히 비교하고 링크로 공유합니다.", ko=True, h1="한국 주식 비교"))
     # 짝 페이지
-    pairs = set()
-    for t in sorted(TOP):
-        for p_ in [x for x in PEERS.get(t, []) if x in ROWS_T][:3]:
-            pairs.add(tuple(sorted((t, p_), key=lambda x: -(ROWS_T[x].get("mcap") or 0))))
     keep = set()
-    for a, b in sorted(pairs):
-        slug_ = f"{a}-vs-{b}"
+    for slug_ in CMP_SLUGS:
+        a, b = slug_.split("-vs-")
         keep.add(slug_)
         na, nb = ROWS_T[a].get("name"), ROWS_T[b].get("name")
         title = f"{na} vs {nb} Stock Comparison"
@@ -1797,7 +1808,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     # 티커와 전일 종가를 맨 앞에 (검색어 stock ticker for samsung, samsung share price: 1~2위인데 클릭 0)
     px_ = f"Share price \u20a9{pre['prev']}" if pre.get("prev") else ""
     nums = ", ".join(x for x in (px_, (f"market cap {pre['mcap']}" if pre.get("mcap") else ""), (f"P/E {pre['pe']}" if pre.get("pe") else "")) if x)
-    if t in TOP and pre.get("prev") and r.get("mcap_usd") and r.get("mcap"):
+    if t in TOP300 and pre.get("prev") and r.get("mcap_usd") and r.get("mcap"):
         usd = r["prev"] * r["mcap_usd"] / r["mcap"]
         px_ = f"Share price \u20a9{pre['prev']} (${usd:,.2f})"
         nums = ", ".join(x for x in (px_, (f"market cap {pre['mcap']} ({pre.get('mcap_usd', '')})" if pre.get("mcap") else ""), (f"P/E {pre['pe']}" if pre.get("pe") else "")) if x)
@@ -1881,6 +1892,7 @@ def main():
     rows = [dict(zip(F, x)) for x in scr["rows"]]
     TOP.clear()
     TOP.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:100])
+    TOP300.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:300])
     SUB.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:200])
     LIST_IND.clear(); LIST_SEC.clear()
     _i, _s = listslug.targets(rows)
@@ -1983,6 +1995,7 @@ def main():
     srch += [[e["t"], e.get("name") or "", e.get("ko") or "", "ETF", e.get("cat") or ""] for e in erows if e["t"] not in seen]
     write_if_changed(f"{OUT_DIR}/search.json", json.dumps(srch, ensure_ascii=False, separators=(",", ":")))
 
+    CMP_SLUGS[:] = cmp_pairs()
     # 2) 종목 페이지: 내용이 바뀐 것만 다시 씀
     changed = 0
     LASTMOD = load(f"{CACHE}/page_lastmod.json", {}) or {}

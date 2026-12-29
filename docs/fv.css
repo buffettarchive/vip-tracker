@@ -153,3 +153,5 @@ button[data-cur] span.on{background:#353945;color:#fff}
 .cmpa input{height:24px;width:200px;padding:0 8px;border-radius:6px;border:.67px solid #4c5263;background:#22262f;color:#dbdee6;font:inherit;font-size:12px}
 .cmpa{justify-content:flex-end}
 #cmpgo{height:24px;display:inline-flex;align-items:center;padding:0 8px;border-radius:6px;border:.67px solid transparent;background:#353945;color:#dbdee6;font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.popc{font-size:12px;color:#a3a8b9;margin:6px 6px 0}
+.popc a{margin-left:12px}

@@ -529,3 +529,10 @@ Before -> After
     - 뒤에 KRW 값이 괄호로 이미 있으면 괄호 값만 남김.
     - 예: net income of KRW 19억원 (KRW 1.9bn) → net income of KRW 1.9bn, operating profit was -56Eokwon → KRW -5.6bn.
   - Analyst Notes에도 같은 정리 적용.
+- 2-1 Popular Comparisons: 종목 페이지 Compare 표 아래에 그 종목이 든 짝 페이지 최대 5개를 정적 링크로 둠(크롤러가 228 짝 페이지를 찾게).
+  - 예: 005930 → Samsung Electronics vs SK hynix, vs HANMI Semiconductor, vs SK Square.
+- 2-2 시가총액 101~300위도 상위 100과 같은 설명문 형식으로 바꿈. 상위 300 설명문 101~180자, 출처 표현 0.
+  - 예: Hotel Shilla (008770.KS) stock: ₩35,250 ($26.50), market cap $1.04B, P/E 27.16. Financials and insider trades in English.
+- 2-3 llms.txt 새로 씀:
+  - 넣은 것: /compare/(?t= 공유, 228 짝 페이지), /exports-report/, /list/ 75개, /feed.xml, /ewy.json, EWY Weight, ADR, 상위 200 하위 주소.
+  - 뺀 것: DART와 출처, 면책, 지연 문구, 인용 안내.
