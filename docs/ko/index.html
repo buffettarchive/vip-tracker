@@ -249,7 +249,7 @@ table.mk td{height:21px}
       ["Value-up", "밸류업", "stock/495850/"], ["Buybacks", "자사주 매입", P + "screener.html?s=netcash"], ["Export Surge", "수출 급증", P + "exports.html?v=firm&g=B&fo=yoy"],
       ["New Contracts", "신규 공급계약", P + "screener.html?s=ctnew"], ["Insider Buys", "내부자 매수", P + "screener.html?s=ibuy"], ["Insider Clusters", "내부자 집중 매수", P + "screener.html?s=cluster"],
       ["Upgrades", "투자의견 상향", P + "screener.html?s=upg"], ["New Highs", "신고가", P + "screener.html?s=high"],
-      ["Exports Report", "수출 발표 요약", "/exports-report/"], ["Stock Lists", "종목 목록", "/list/"]];
+      ["Exports Report", "수출 발표 요약", "/exports-report/"], ["Stock Lists", "종목 목록", "/list/"], ["Compare", "종목 비교", KO ? "/ko/compare/" : "/compare/"]];
     var el = document.getElementById("chips");
     if (el) el.innerHTML = C.map(function(c){ return '<a href="' + c[2] + '">' + T(c[0], c[1]) + "</a>"; }).join("");
   })();

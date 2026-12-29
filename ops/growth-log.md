@@ -474,3 +474,23 @@ Before -> After
   - 규칙 추가: (not broken down in the source) 같은 괄호, business details not in the source text, per the source table.
   - 매출 구성 항목 이름과 JSON-LD 설명(tagline)에도 같은 정리를 적용 → 45.
   - 남은 것은 The source gives / The source says 처럼 문장을 다시 써야 하는 경우. 문체 정리를 한 번 더 실행.
+
+## 2026-12-30 4차
+
+- 1-1 출처 표현: 서비스 중 종목 페이지 45 → 12.
+  - 규칙 기반으로 고침: the source describes X as → X is, the source expects X to → X is expected to, the source gives a dividend yield of → The dividend yield is, which the source attributes to → attributed to, ..., but the source does not ... 절 삭제.
+  - 자료 품평 문장(gives two different, gives both, writes the, in one section, cover table 등)은 문장째 지움.
+  - report date, report period는 출처 표현으로 보지 않게 함(No long-term supply contracts: as of the report date...가 통째로 지워지던 것).
+  - 매출 구성 그래프 항목 이름에도 같은 정리 적용.
+  - 남은 12곳은 The source names X as Y 같은 문장으로, 규칙으로 바꾸면 문법이 깨짐. 문체 정리를 다시 실행(재시도 대상).
+  - 커밋 333b5a2b4.
+- 1-2 한세예스24홀딩스: f29e16cc3 자료로 다시 빌드한 /stock/016450/ 수출 블록에 Plant: Paju, Gyeonggi 한 줄만 남음(강남구 없음). 검증 CRIT 0.
+  - 종목 페이지 한국어판은 따로 없고 /ko/screener.html?t=016450로 이어짐.
+- 2-1 Compare 공유 페이지:
+  - /compare/?t=005930,000660,352820 형식. 최대 12종목, 추가, 삭제, Copy Link, Copy Table. 주소가 바뀌면 페이지 제목도 Samsung Electronics vs SK hynix vs HYBE Stock Comparison으로 바뀜.
+  - 링크 미리보기(OG, Twitter)용 짝 페이지 228개: 상위 100 종목과 업종 상위 3곳, /compare/005930-vs-000660/.
+    - 제목: Samsung Electronics vs SK hynix Stock Comparison
+    - 설명: 두 종목의 시가총액, P/E, 배당수익률
+    - 표 값은 전일 종가 기준으로 페이지에 들어 있고, 화면에서는 최신 값으로 다시 그림.
+  - 한국어판 /ko/compare/.
+  - sitemap-pages에 230 URL 추가. 종목 페이지 Compare 블록에 Open in Compare 링크, 홈 칩에 Compare 추가.

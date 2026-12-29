@@ -18,6 +18,7 @@ import stmtlib
 from urllib.parse import quote
 import peerlib
 from build_shell import ADS_HEAD
+import build_shell
 
 SITE = "https://koreanstocks.net"
 OUT_DIR = "docs/stock"
@@ -1371,7 +1372,145 @@ def compare_html(t):
                     f'<td class="r">{ratio(r, "pb")}</td><td class="r">{pn(r.get("roe"))}</td><td class="r">{pn(r.get("om"))}</td><td class="r">{pc(r.get("sg"))}</td><td class="r">{pn(r.get("dy"))}</td></tr>')
     return ('<div class="blk" id="compare"><table class="st bd ins"><colgroup><col style="width:8%"><col><col style="width:11%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:10%"><col style="width:8%"></colgroup>'
             '<thead><tr><th>Compare</th><th>Company</th><th class="r">Market Cap</th><th class="r">P/E</th><th class="r">P/B</th><th class="r">ROE</th><th class="r">Oper. Margin</th><th class="r">Sales Y/Y</th><th class="r">Dividend %</th></tr></thead><tbody>'
-            + "".join(rows) + '</tbody></table><div class="stf cmpa"><input type="text" id="cmpq" placeholder="Add ticker or company" autocomplete="off" spellcheck="false" maxlength="40" aria-label="Add a stock to compare"><button class="ex" type="button" id="cmpgo">Add</button> <button class="ex" type="button" data-copy="#compare table">Copy Table</button></div></div>')
+            + "".join(rows) + '</tbody></table><div class="stf cmpa"><input type="text" id="cmpq" placeholder="Add ticker or company" autocomplete="off" spellcheck="false" maxlength="40" aria-label="Add a stock to compare"><button class="ex" type="button" id="cmpgo">Add</button> <button class="ex" type="button" data-copy="#compare table">Copy Table</button> <a href="/compare/?t=' + ",".join([t] + peers) + '">Open in Compare</a></div></div>')
+
+CMP_JS = r"""<script>
+(function(){
+  var KO = document.documentElement.lang === "ko", T = function(e, k){ return KO ? k : e; };
+  var P = new URLSearchParams(location.search), box = document.getElementById("cmp"), tb = box.querySelector("tbody");
+  var cur = (P.get("t") || box.getAttribute("data-t") || "").toUpperCase().split(/[\s,]+/).filter(function(x){ return /^[0-9A-Z]{6}$/.test(x); }).slice(0, 12);
+  var M = null, map = {}, dirty = false;
+  var n2 = function(v){ return v == null || v <= 0 ? "-" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+  var pn = function(v){ return v == null ? "-" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + "%"; };
+  var pc = function(v){ return v == null ? "-" : '<span class="' + (v > 0 ? "up" : v < 0 ? "dn" : "") + '">' + pn(v) + "</span>"; };
+  var cap = function(v){ return !v ? "-" : v >= 1e9 ? "$" + (v / 1e9).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + "B" : "$" + Math.round(v / 1e6).toLocaleString("en-US") + "M"; };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  function draw(){
+    tb.innerHTML = cur.filter(function(t){ return map[t]; }).map(function(t){ var r = map[t];
+      return '<tr><td><a href="/stock/' + t + '/">' + t + '</a></td><td class="l">' + esc(KO && r.ko ? r.ko : r.name) + '</td><td>' + cap(r.mcap_usd) + "</td><td>" + n2(r.pe) + "</td><td>" + n2(r.pb) + "</td><td>" + pn(r.roe) + "</td><td>" + pn(r.om) + "</td><td>" + pc(r.sg) + "</td><td>" + pn(r.dy) + "</td><td>" + pc(r.py) + '</td><td><button type="button" class="rm" data-t="' + t + '" aria-label="Remove">&times;</button></td></tr>'; }).join("");
+    var q = cur.join(","); if (dirty || P.get("t")) history.replaceState(null, "", location.pathname + (q ? "?t=" + q : ""));
+    if (dirty || P.get("t")) document.title = cur.map(function(t){ return map[t] ? (KO && map[t].ko ? map[t].ko : map[t].name) : t; }).join(" vs ") + T(" Stock Comparison | koreanstocks", " 종목 비교 | koreanstocks");
+  }
+  fetch("/screener.json").then(function(r){ return r.json(); }).then(function(j){
+    var f = j.meta.fields; M = j.rows.map(function(a){ var o = {}; for (var i = 0; i < f.length; i++) o[f[i]] = a[i]; return o; }); M.forEach(function(r){ map[r.t] = r; });
+    draw();
+  });
+  function add(){
+    var q = document.getElementById("cq"), s = q.value.trim(); if (!s || !M) return;
+    var u = s.toUpperCase(), k = s.toLowerCase().replace(/[\s.,&()\-]/g, ""), best = null;
+    M.forEach(function(r){ var en = String(r.name || "").toLowerCase().replace(/[\s.,&()\-]/g, ""), ko = String(r.ko || "").replace(/\s/g, "");
+      var sc = r.t === u || en === k || ko === s.replace(/\s/g, "") ? 0 : en.indexOf(k) === 0 || ko.indexOf(s.replace(/\s/g, "")) === 0 ? 1 : en.indexOf(k) >= 0 ? 2 : 9;
+      if (sc < 9 && (!best || sc < best[0] || (sc === best[0] && (r.mcap || 0) > (best[1].mcap || 0)))) best = [sc, r]; });
+    q.value = ""; if (!best) { q.placeholder = T("Not found", "찾지 못함"); return; }
+    if (cur.indexOf(best[1].t) < 0 && cur.length < 12) cur.push(best[1].t); dirty = true; draw();
+  }
+  document.getElementById("cgo").onclick = add;
+  document.getElementById("cq").addEventListener("keydown", function(e){ if (e.key === "Enter") add(); });
+  tb.addEventListener("click", function(e){ var b = e.target.closest(".rm"); if (!b) return; cur = cur.filter(function(t){ return t !== b.getAttribute("data-t"); }); dirty = true; draw(); });
+  document.getElementById("clink").onclick = function(){ var u = location.origin + location.pathname.replace(/[^/]*$/, "") + "?t=" + cur.join(","), b = this;
+    var done = function(){ b.textContent = T("Copied", "복사됨"); setTimeout(function(){ b.textContent = T("Copy Link", "링크 복사"); }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, function(){}); };
+})();
+</script>"""
+
+CMP_CSS = """<style>
+.cw{width:95%;max-width:1200px;margin:0 auto;padding:16px 0 28px;font-size:14px}
+.cw h1{font-size:22px;line-height:30px;font-weight:600;margin:4px 0 4px}
+.cw .lead{color:var(--mut);font-size:13px;margin:0 0 12px}
+.cw table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
+.cw th{padding:5px 8px;color:#c3c6d0;font-weight:500;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.cw td{padding:6px 8px;text-align:right;border-bottom:1px solid #2c303b;white-space:nowrap}
+.cw th:nth-child(-n+2),.cw td:nth-child(-n+2){text-align:left}
+.cw .up{color:var(--up)}.cw .dn{color:var(--dn)}
+.cw .bar{display:flex;gap:6px;align-items:center;margin:12px 0}
+.cw .bar input{height:26px;width:240px;padding:0 8px;border-radius:6px;border:.67px solid #4c5263;background:#22262f;color:#dbdee6;font:inherit;font-size:13px}
+.cw .bar button,.cw .rm{height:26px;padding:0 10px;border-radius:6px;border:0;background:#353945;color:#dbdee6;font:inherit;font-size:12px;cursor:pointer}
+.cw .rm{height:20px;padding:0 6px;background:transparent;color:#a3a8b9}
+.cw .rel a{margin-right:14px}
+</style>"""
+
+
+def compare_pages():
+    """비교 페이지: /compare/ (?t=로 아무 종목이나), 상위 100 종목과 업종 상위 3곳의 짝 페이지 /compare/<a>-vs-<b>/ (검색어 samsung vs sk hynix, 링크 미리보기용 제목과 설명)"""
+    head, header, foot = HEAD, HEADER, FOOTER
+    def k(r):
+        return (r.get("prev") / r["price"]) if r.get("prev") and r.get("price") else 1
+    def cap(r):
+        v = (r.get("mcap_usd") or 0) * k(r)
+        return "-" if not v else (f"${v / 1e9:,.2f}B" if v >= 1e9 else f"${v / 1e6:,.0f}M")
+    def ratio(r, f):
+        v = r.get(f)
+        return "-" if v is None or v <= 0 else f"{v * k(r):,.2f}"
+    pn = lambda v: "-" if v is None else f"{v:,.2f}%"
+    pc = lambda v: "-" if v is None else f'<span class="{"up" if v > 0 else "dn" if v < 0 else ""}">{v:,.2f}%</span>'
+    def table(ts, ko=False):
+        rows = "".join(
+            f'<tr><td><a href="/stock/{t}/">{t}</a></td><td class="l">{esc((ROWS_T[t].get("ko") if ko else None) or ROWS_T[t].get("name") or "")}</td><td>{cap(ROWS_T[t])}</td><td>{ratio(ROWS_T[t], "pe")}</td><td>{ratio(ROWS_T[t], "pb")}</td>'
+            f'<td>{pn(ROWS_T[t].get("roe"))}</td><td>{pn(ROWS_T[t].get("om"))}</td><td>{pc(ROWS_T[t].get("sg"))}</td><td>{pn(ROWS_T[t].get("dy"))}</td><td>-</td><td></td></tr>' for t in ts)
+        th = (["종목코드", "회사", "시가총액", "PER", "PBR", "ROE", "영업이익률", "매출 증가율", "배당수익률", "1년 수익률", ""] if ko else
+              ["Ticker", "Company", "Market Cap", "P/E", "P/B", "ROE", "Oper. Margin", "Sales Y/Y", "Dividend %", "Perf Year", ""])
+        return f'<table id="cmpt"><thead><tr>{"".join(f"<th>{x}</th>" for x in th)}</tr></thead><tbody>{rows}</tbody></table>'
+    def page(ts, canon, title, desc, ko=False, h1=None, rel=""):
+        pre = "/ko" if ko else ""
+        body = (f'<main class="cw" id="cmp" data-t="{",".join(ts)}"><h1>{esc(h1 or title)}</h1>'
+                f'<div class="bar"><input id="cq" type="text" placeholder="{"종목코드나 회사명 추가" if ko else "Add ticker or company"}" autocomplete="off" spellcheck="false" maxlength="40"><button type="button" id="cgo">{"추가" if ko else "Add"}</button>'
+                f'<button type="button" id="clink">{"링크 복사" if ko else "Copy Link"}</button><button type="button" data-copy="#cmpt">{"표 복사" if ko else "Copy Table"}</button></div>'
+                + table(ts, ko) + (f'<p class="rel">{rel}</p>' if rel else "") + "</main>")
+        h = head.replace('<html lang="en">', '<html lang="ko">') if ko else head
+        return h + f"""<title>{esc(title)} | koreanstocks</title>
+<meta name="description" content="{esc(desc)}" />
+<link rel="canonical" href="{canon}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{esc(title)}" />
+<meta property="og:description" content="{esc(desc)}" />
+<meta property="og:url" content="{canon}" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="{esc(title)}" />
+<meta name="twitter:description" content="{esc(desc)}" />
+{CMP_CSS}
+</head>
+<body>
+{(build_shell.top("compare", True, "/compare/") if ko else header.replace("__SELF__", canon.replace(SITE, "")))}
+{body}
+{(build_shell.foot(True) if ko else FOOTER)}
+<script src="fv.js?v=6"></script>
+{CMP_JS}
+</body>
+</html>
+"""
+    def summ(t):
+        r = ROWS_T[t]
+        bits = [f"{r.get('name')} market cap {cap(r)}"]
+        if ratio(r, "pe") != "-":
+            bits.append(f"P/E {ratio(r, 'pe')}")
+        if r.get("dy"):
+            bits.append(f"dividend yield {r['dy']:,.2f}%")
+        return ", ".join(bits)
+    out = []
+    # 기본 페이지 (영문, 한국어): 시가총액 상위 5
+    top5 = [r["t"] for r in sorted(ROWS_T.values(), key=lambda r: -(r.get("mcap") or 0))[:5]]
+    write_if_changed("docs/compare/index.html", nodash(page(top5, f"{SITE}/compare/", "Compare Korean Stocks", "Compare Korean stocks side by side: market cap, P/E, P/B, ROE, margins, sales growth and dividend yield. Add any KOSPI or KOSDAQ stock and share the link.",
+                                                     h1="Compare Korean Stocks")))
+    write_if_changed("docs/ko/compare/index.html", page(top5, f"{SITE}/ko/compare/", "한국 주식 비교", "코스피, 코스닥 종목을 시가총액, PER, PBR, ROE, 이익률, 매출 증가율, 배당수익률로 나란히 비교하고 링크로 공유합니다.", ko=True, h1="한국 주식 비교"))
+    # 짝 페이지
+    pairs = set()
+    for t in sorted(TOP):
+        for p_ in [x for x in PEERS.get(t, []) if x in ROWS_T][:3]:
+            pairs.add(tuple(sorted((t, p_), key=lambda x: -(ROWS_T[x].get("mcap") or 0))))
+    keep = set()
+    for a, b in sorted(pairs):
+        slug_ = f"{a}-vs-{b}"
+        keep.add(slug_)
+        na, nb = ROWS_T[a].get("name"), ROWS_T[b].get("name")
+        title = f"{na} vs {nb} Stock Comparison"
+        desc = f"{na} ({a}) vs {nb} ({b}): {summ(a)}; {summ(b)}. ROE, margins and sales growth side by side."
+        rel = f'<a href="/stock/{a}/">{esc(na)} quote</a><a href="/stock/{b}/">{esc(nb)} quote</a><a href="/compare/">Compare other stocks</a>'
+        write_if_changed(f"docs/compare/{slug_}/index.html", nodash(page([a, b], f"{SITE}/compare/{slug_}/", title, desc, rel=rel)))
+    for d in glob.glob("docs/compare/*-vs-*/"):
+        if os.path.basename(os.path.dirname(d)) not in keep:
+            import shutil
+            shutil.rmtree(d)
+    return sorted(keep)
 
 
 def exports_html(t):
@@ -1810,6 +1949,7 @@ def main():
     except Exception as e:
         print("[build_stocks] insider 정적 표 실패:", e)
 
+    CMP_PAIRS = compare_pages()
     # 상위 200에서 빠진 종목의 하위 주소는 지움 (낡은 페이지가 남지 않게)
     import shutil
     for d in glob.glob(f"{OUT_DIR}/*/"):
@@ -1831,6 +1971,7 @@ def main():
     pages = [url(p, None, f, pr) for p, f, pr in base] + [url("/list/", None, "daily", "0.7")] + [url(f"/list/{x}/", None, "daily", "0.8") for x in lists] + [url("/exports-report/", None, "daily", "0.7")] + [url(f"/exports-report/{os.path.basename(os.path.dirname(d))}/", None, "monthly", "0.5") for d in sorted(glob.glob("docs/exports-report/*/index.html"))]
     stocks = [url(f"/stock/{r['t']}/", LASTMOD.get(r["t"])) for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)) if by_t.get(r["t"])]
     stocks += [url(f"/stock/{t}/{k}/", None, "weekly", "0.5") for t in sorted(SUBS) for k in SUBS[t]]
+    pages += [url("/compare/", None, "daily", "0.6"), url("/ko/compare/", None, "daily", "0.5")] + [url(f"/compare/{x}/", None, "weekly", "0.5") for x in CMP_PAIRS]
     etfs = [url(f"/stock/{e['t']}/", LASTMOD.get(e["t"]), "daily", "0.6" if i < 200 else "0.3")
             for i, e in enumerate(sorted(erows, key=lambda e: -(e.get("aum") or 0)))]
     us = lambda xs: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(xs) + "\n</urlset>\n"
