@@ -167,7 +167,7 @@
     var box = document.getElementById("compare"), q = document.getElementById("cmpq"), go = document.getElementById("cmpgo");
     if (!box || !q || !go) return;
     var M = null, P = null;
-    var load = function(){ if (P) return P; P = fetch("/screener.json").then(function(r){ return r.json(); }).then(function(j){ var f = j.meta.fields; M = j.rows.map(function(a){ var o = {}; for (var i = 0; i < f.length; i++) o[f[i]] = a[i]; return o; }); }); return P; };
+    var load = function(){ if (P) return P; P = fetch("/stock/q/cmp.json").then(function(r){ return r.json(); }).then(function(j){ var f = j.meta.fields; M = j.rows.map(function(a){ var o = {}; for (var i = 0; i < f.length; i++) o[f[i]] = a[i]; return o; }); }); return P; };
     var n2 = function(v){ return v == null || v <= 0 ? "-" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
     var pn = function(v){ return v == null ? "-" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + "%"; };
     var cap = function(v){ return !v ? "-" : v >= 1e9 ? "$" + (v / 1e9).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + "B" : "$" + Math.round(v / 1e6).toLocaleString("en-US") + "M"; };

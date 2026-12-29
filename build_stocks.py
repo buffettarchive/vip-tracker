@@ -1316,7 +1316,7 @@ def sub_pages(r, sd):
   {body}
 </main>
 {FOOTER}
-<script src="fv.js?v=6"></script>
+<script src="fv.js?v=7"></script>
 </body>
 </html>
 """
@@ -1391,7 +1391,7 @@ CMP_JS = r"""<script>
     var q = cur.join(","); if (dirty || P.get("t")) history.replaceState(null, "", location.pathname + (q ? "?t=" + q : ""));
     if (dirty || P.get("t")) document.title = cur.map(function(t){ return map[t] ? (KO && map[t].ko ? map[t].ko : map[t].name) : t; }).join(" vs ") + T(" Stock Comparison | koreanstocks", " 종목 비교 | koreanstocks");
   }
-  fetch("/screener.json").then(function(r){ return r.json(); }).then(function(j){
+  fetch("/stock/q/cmp.json").then(function(r){ return r.json(); }).then(function(j){
     var f = j.meta.fields; M = j.rows.map(function(a){ var o = {}; for (var i = 0; i < f.length; i++) o[f[i]] = a[i]; return o; }); M.forEach(function(r){ map[r.t] = r; });
     draw();
   });
@@ -1473,7 +1473,7 @@ def compare_pages():
 {(build_shell.top("compare", True, "/compare/") if ko else header.replace("__SELF__", canon.replace(SITE, "")))}
 {body}
 {(build_shell.foot(True) if ko else FOOTER)}
-<script src="fv.js?v=6"></script>
+<script src="fv.js?v=7"></script>
 {CMP_JS}
 </body>
 </html>
@@ -1811,7 +1811,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   <script type="application/json" id="qd">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </main>
 {FOOTER}
-<script src="fv.js?v=6"></script>
+<script src="fv.js?v=7"></script>
 <script src="stock/stock.js?v=14"></script>
 </body>
 </html>
@@ -1954,6 +1954,9 @@ def main():
         print("[build_stocks] insider 정적 표 실패:", e)
 
     CMP_PAIRS = compare_pages()
+    # 비교 화면용 가벼운 자료 (screener.json 2MB 대신)
+    CF = ["t", "name", "ko", "mcap", "mcap_usd", "pe", "pb", "roe", "om", "sg", "dy", "py"]
+    write_if_changed(f"{Q_DIR}/cmp.json", json.dumps({"meta": {"fields": CF}, "rows": [[r.get(k) for k in CF] for r in rows]}, ensure_ascii=False, separators=(",", ":")))
     # 상위 200에서 빠진 종목의 하위 주소는 지움 (낡은 페이지가 남지 않게)
     import shutil
     for d in glob.glob(f"{OUT_DIR}/*/"):
