@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T15:49+09:00",
+  "updated_at": "2026-12-29T15:59+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261229000498",
+  "last_seen": "20261229000520",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -31,9 +31,48 @@
     "20261229000479",
     "20261229000487",
     "20261229000489",
-    "20261229000495"
+    "20261229000495",
+    "20261229000508"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261229000520",
+      "rcept_dt": "2026-12-29",
+      "corp_name": "제놀루션",
+      "stock_code": "225220",
+      "market": "KOSDAQ",
+      "corp_code": "01062177",
+      "repror": "김민이",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "86,650",
+      "total_cnt": "815,371",
+      "irds_rate": "0.45",
+      "hold_rate": "4.25",
+      "method": "장외매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261229000520&dcm_no=11726390",
+      "dcm_no": "11726390"
+    },
+    {
+      "rcept_no": "20261229000514",
+      "rcept_dt": "2026-12-29",
+      "corp_name": "티쓰리",
+      "stock_code": "204610",
+      "market": "KOSDAQ",
+      "corp_code": "00609661",
+      "repror": "정진호",
+      "ofcps": "이사",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "2,300",
+      "total_cnt": "378,300",
+      "irds_rate": "0.00",
+      "hold_rate": "0.67",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261229000514&dcm_no=11726377",
+      "dcm_no": "11726377"
+    },
     {
       "rcept_no": "20261229000498",
       "rcept_dt": "2026-12-29",
