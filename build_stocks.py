@@ -1488,6 +1488,17 @@ CMP_JS = r"""<script>
     q.value = ""; if (!best) { q.placeholder = T("Not found", "찾지 못함"); return; }
     if (cur.indexOf(best[1].t) < 0 && cur.length < 12) cur.push(best[1].t); dirty = true; draw();
   }
+  // 표 머리를 누르면 그 칸으로 정렬 (숫자는 큰 값부터, 회사명은 가나다)
+  var sk = -1, sd = -1;
+  box.querySelector("thead").addEventListener("click", function(e){
+    var th = e.target.closest("th"); if (!th || !M) return; var i = th.cellIndex; if (i > 9) return;
+    sd = sk === i ? -sd : (i === 1 ? 1 : -1); sk = i;
+    var num = function(t){ var m = String(t).replace(/,/g, "").match(/-?\d+(\.\d+)?/); if (!m) return null; var v = +m[0]; return /B$/.test(t) ? v * 1e3 : v; };
+    var rs = [].slice.call(tb.rows);
+    rs.sort(function(a, b){ var x = a.cells[i].textContent, y = b.cells[i].textContent;
+      if (i === 1) return x.localeCompare(y) * sd; var p = num(x), q = num(y); if (p == null) return 1; if (q == null) return -1; return (p - q) * sd; });
+    cur = rs.map(function(r){ return r.cells[0].textContent.trim(); }); rs.forEach(function(r){ tb.appendChild(r); });
+  });
   document.getElementById("cgo").onclick = add;
   document.getElementById("cq").addEventListener("keydown", function(e){ if (e.key === "Enter") add(); });
   tb.addEventListener("click", function(e){ var b = e.target.closest(".rm"); if (!b) return; cur = cur.filter(function(t){ return t !== b.getAttribute("data-t"); }); dirty = true; draw(); });
@@ -1502,7 +1513,7 @@ CMP_CSS = """<style>
 .cw h1{font-size:22px;line-height:30px;font-weight:600;margin:4px 0 4px}
 .cw .lead{color:var(--mut);font-size:13px;margin:0 0 12px}
 .cw table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}
-.cw th{padding:5px 8px;color:#c3c6d0;font-weight:500;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.cw th{padding:5px 8px;color:#c3c6d0;font-weight:500;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer}
 .cw td{padding:6px 8px;text-align:right;border-bottom:1px solid #2c303b;white-space:nowrap}
 .cw th:nth-child(-n+2),.cw td:nth-child(-n+2){text-align:left}
 .cw .up{color:var(--up)}.cw .dn{color:var(--dn)}

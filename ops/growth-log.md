@@ -543,3 +543,14 @@ Before -> After
 - 3-2 관심종목: 목록에 종목이 있으면 Compare(목록 앞 12종목으로 /compare/?t=), Export CSV, Copy Table 단추.
   - CSV 칸: ticker, company, price_krw, change_pct, pe, market_cap_usd, dividend_pct, perf_week, perf_ytd, perf_year.
   - 가져오기는 기존 Add Tickers 칸에 코드나 이름을 쉼표로 붙여 넣으면 됨. 표 머리를 누르면 정렬(기존).
+- 3-3 미세 결함:
+  - 빈 값은 Finviz처럼 하이픈(-)으로 통일. em dash(—)는 사이트 규칙상 쓰지 않음.
+  - 화면 15곳 점검: NaN, undefined, null, Infinity, — 표기 0.
+  - 고친 것:
+    - 내부자 표에서 Cost, Value, Relationship이 비어 있던 행(15, 15, 19칸) → -
+    - 비교 페이지 표 머리를 누르면 정렬(숫자는 큰 값부터, 회사명은 가나다 순). 정렬 순서가 Copy Link 주소에도 반영됨.
+  - 그대로 둔 것: 재무표 스파크라인 칸, 경제지표의 발표 전 Actual 칸, 수출 요약 Total 행의 Share 칸(Finviz와 같은 빈칸).
+- 4 신규 페이지 점검(/compare/, 짝 페이지, /ko/compare/, /exports-report/, /list/ 3곳, /insider.html, /ko/insider.html):
+  - 화면 글자와 meta에 source, DART, 지연, 부연설명, AI 문체 낱말 0.
+  - 문서 폭 1440 고정(모바일은 데스크톱 화면을 축소해 보여 줌, 다른 화면과 같음). 잘린 표 0, 콘솔 오류 0.
+- 빌드 뒤 검증: exports_company_check CRIT 0, exports_check CRIT 0.
