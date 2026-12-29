@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T13:14+09:00",
+  "updated_at": "2026-12-29T13:39+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -18,8 +18,23 @@
     "Terton",
     "Safkhet"
   ],
-  "last_seen": "20261229000229",
+  "last_seen": "20261229000268",
   "disclosures": [
+    {
+      "rcept_no": "20261229000268",
+      "rcept_dt": "2026-12-29",
+      "firm": "미리캐피탈",
+      "corp_name": "이엔에프테크놀로지",
+      "stock_code": "102710",
+      "corp_code": "00530185",
+      "stkrt": "9.66",
+      "stkrt_prev": "8.14",
+      "stkqy": "1379970",
+      "report_resn": "장내매수",
+      "purpose": "일반투자",
+      "report_nm": "주식등의대량보유상황보고서(약식)",
+      "kind": "매수"
+    },
     {
       "rcept_no": "20261229000153",
       "rcept_dt": "2026-12-29",
