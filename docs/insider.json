@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T15:44+09:00",
+  "updated_at": "2026-12-29T15:49+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261229000472",
+  "last_seen": "20261229000498",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -27,9 +27,51 @@
     "20261229000438",
     "20261229000442",
     "20261229000466",
-    "20261229000472"
+    "20261229000472",
+    "20261229000479",
+    "20261229000487",
+    "20261229000489",
+    "20261229000495"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261229000498",
+      "rcept_dt": "2026-12-29",
+      "corp_name": "이노뎁",
+      "stock_code": "303530",
+      "market": "KOSDAQ",
+      "corp_code": "01264872",
+      "repror": "안태호",
+      "ofcps": "사장",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "2,800",
+      "total_cnt": "12,501",
+      "irds_rate": "0.04",
+      "hold_rate": "0.17",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261229000498&dcm_no=11726279",
+      "dcm_no": "11726279"
+    },
+    {
+      "rcept_no": "20261229000493",
+      "rcept_dt": "2026-12-29",
+      "corp_name": "LIG디펜스앤에어로스페이스",
+      "stock_code": "079550",
+      "market": "KOSPI",
+      "corp_code": "00503668",
+      "repror": "국민연금공단",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "2,222,855",
+      "total_cnt": "2,222,855",
+      "irds_rate": "10.10",
+      "hold_rate": "10.10",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261229000493&dcm_no=11726267",
+      "dcm_no": "11726267"
+    },
     {
       "rcept_no": "20261229000447",
       "rcept_dt": "2026-12-29",
