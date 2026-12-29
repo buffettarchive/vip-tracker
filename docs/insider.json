@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T16:14+09:00",
+  "updated_at": "2026-12-29T16:19+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261229000538",
+  "last_seen": "20261229000565",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -34,9 +34,49 @@
     "20261229000495",
     "20261229000508",
     "20261229000526",
-    "20261229000530"
+    "20261229000530",
+    "20261229000543",
+    "20261229000551"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261229000565",
+      "rcept_dt": "2026-12-29",
+      "corp_name": "큐캐피탈",
+      "stock_code": "016600",
+      "market": "KOSDAQ",
+      "corp_code": "00267942",
+      "repror": "황희연",
+      "ofcps": "대표이사",
+      "rgist": "등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "1,300",
+      "total_cnt": "62,500",
+      "irds_rate": "0.01",
+      "hold_rate": "0.45",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261229000565&dcm_no=11726621",
+      "dcm_no": "11726621"
+    },
+    {
+      "rcept_no": "20261229000550",
+      "rcept_dt": "2026-12-29",
+      "corp_name": "코리아에프티",
+      "stock_code": "123410",
+      "market": "KOSDAQ",
+      "corp_code": "00803425",
+      "repror": "홍현정",
+      "ofcps": "이사",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "500",
+      "total_cnt": "10,000",
+      "irds_rate": "0.00",
+      "hold_rate": "0.04",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261229000550&dcm_no=11726563",
+      "dcm_no": "11726563"
+    },
     {
       "rcept_no": "20261229000538",
       "rcept_dt": "2026-12-29",
