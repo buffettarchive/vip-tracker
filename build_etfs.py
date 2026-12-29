@@ -248,7 +248,7 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
     logo = f'<span class="logo" style="position:relative">{esc((name or t)[0])}</span>'
     ld = {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "alternateName": ko, "tickerSymbol": f"KOSPI:{t}", "url": f"{SITE}/stock/{t}/"}
     # Peers written into the page as plain links, same markup stock.js used to add
-    peer_tk = "".join(f'<a class="tk" href="stock/{p}/" title="{esc(nm or "")}"><i>{p[0]}<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{p}.svg" alt="" loading="lazy" onerror="this.remove()"></i>{p}</a>' for p, nm in peers)
+    peer_tk = "".join(f'<a class="tk" href="stock/{p}/" title="{esc(nm or "")}"><i>{p[0]}<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{p}.svg" alt="" width="14" height="14" loading="lazy" onerror="this.remove()"></i>{p}</a>' for p, nm in peers)
     data = {"peers": peers, "fil": []}
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />

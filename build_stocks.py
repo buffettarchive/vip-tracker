@@ -1885,7 +1885,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     # Held by: ETFs holding the stock, largest weight first (finviz.com shows ETFs here)
     hb = (HELDBY.get("by") or {}).get(t) or []
     # Peers: written into the page like finviz.com (plain links in the HTML), same markup stock.js used to add
-    peer_tk = "".join((f'<span class="tkh"{boxover(e)}>' if e in BOX else '') + f'<a class="tk" href="stock/{e}/"' + ('' if e in BOX else f' title="{esc(NAMES.get(e, ""))}"') + f'><i>{e[0]}<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{e}.svg" alt="" loading="lazy" onerror="this.remove()"></i>{e}</a>' + ('</span>' if e in BOX else '') for e in PEERS.get(t, []))
+    peer_tk = "".join((f'<span class="tkh"{boxover(e)}>' if e in BOX else '') + f'<a class="tk" href="stock/{e}/"' + ('' if e in BOX else f' title="{esc(NAMES.get(e, ""))}"') + f'><i>{e[0]}<img src="https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{e}.svg" alt="" width="14" height="14" loading="lazy" onerror="this.remove()"></i>{e}</a>' + ('</span>' if e in BOX else '') for e in PEERS.get(t, []))
     hold_tk = "".join(f'<span class="tkh"{boxover(e)}><a class="tk" href="/stock/{e}/">{e}</a></span>' if e in BOX else f'<a class="tk" href="/stock/{e}/" title="{esc((HELDBY["etfs"].get(e) or [""])[0])}: {w:.2f}%">{e}</a>' for e, w in hb[:8])
     has = [("business profile", bool(prof and (prof.get("overview") or {}).get("en"))),
            ("revenue mix", bool((prof and (prof.get("segments") or {}).get("items")) or data.get("dseg") or data.get("dreg"))),
@@ -1956,7 +1956,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
       <button class="ex" type="button" id="csv"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.25 1h1.5v7.19l2.47-2.47 1.06 1.06L8 11.06 3.72 6.78l1.06-1.06 2.47 2.47zM2 13h12v1.5H2z"/></svg>Export</button></div></div>
     <div class="stw"><table class="stt" id="stt">{static_is(sd)}</table></div>
     {cagr_html(sd)}
-{f'<div class="stf"><a href="stock/{t}/financials/">Annual Statements</a></div>' if t in SUB else ""}
+{f'<div class="stf"><a href="stock/{t}/financials/">Annual Statements</a></div>' if t in SUB and static_is(sd) else ""}
   </div>
   {exports_html(t).replace('">Monthly Data</a> |', f'">Monthly Data</a>' + (f' | <a href="stock/{t}/exports/">Export Estimates</a>' if t in SUB else "") + " |")}
   {ins_html}

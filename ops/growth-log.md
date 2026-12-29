@@ -621,3 +621,8 @@ Before -> After
   - 금액 필터 추가: Any Value, Over $100K, Over $1M, Over $10M. 주소 ?mv=로 공유됨. 달러 환산은 market.json의 USD/KRW.
   - Copy Table 단추 추가. 매수, 매도 전환(?tc=)과 CSV 내보내기는 기존.
   - 확인: 전체 300행, Over $1M 252행, 매수 Over $10M 9행.
+- 4 접근성, 속도:
+  - 이미지 alt 누락 0. 종목 칩 로고 720개에 width, height(14) 속성 추가(CSS 크기와 같음).
+  - 스크리너: 필터 12개 동시 적용 25ms, 정렬 2ms, 보기 탭 6개 전환 10ms.
+  - 내부 링크 전수(4,475개 파일, 링크 302,316개) 404 1건: 088980 Annual Statements 링크. 재무 표가 없는 종목에도 링크가 나가던 것을 고쳐 0.
+- 빌드 뒤 검증: CRIT 0.
