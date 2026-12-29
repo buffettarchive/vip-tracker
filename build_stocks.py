@@ -605,14 +605,58 @@ TITLE_EN = [("대표이사 회장", "Chairman and CEO"), ("대표이사 부회�
             ("사내이사", "Executive Director"), ("이사", "Director"), ("고문", "Adviser"), ("상무보", "Director")]
 
 
+# 관계 칸 영문화. 한 글자 키(자, 부, 모, 처)는 정확히 같을 때만 쓴다
+# (부분 일치로 쓰면 특수관계자 -> Child, 모회사 -> Mother, 부사장 -> Father 같은 오역이 남)
+REL_NONE = {"타인", "없음", "해당사항없음", "관계없음", "해당없음", "무", "무관", "해당무", "해당사항무", "비해당", "제3자"}
+REL_EXACT = {"제": "Sibling", "매": "Sibling", "형": "Sibling", "동생": "Sibling", "누나": "Sibling", "오빠": "Sibling", "언니": "Sibling", "남동생": "Sibling", "여동생": "Sibling",
+             "형수": "Sister-in-law", "제수": "Sister-in-law", "매부": "Brother-in-law", "매형": "Brother-in-law", "처남": "Brother-in-law", "처제": "Sister-in-law", "처형": "Sister-in-law",
+             "숙부": "Uncle", "삼촌": "Uncle", "백부": "Uncle", "고모": "Aunt", "이모": "Aunt", "사촌": "Cousin", "자매": "Sibling", "부부": "Spouse",
+             "본인": "Self", "법인": "Corporation", "주주": "Shareholder", "주요주주": "Major shareholder", "직원": "Employee", "임직원": "Employee",
+             "직계비속": "Lineal descendant", "직계존속": "Lineal ascendant", "자사주": "Treasury shares", "자기주식": "Treasury shares", "모회사": "Parent company",
+             "지배회사": "Parent company", "자회사": "Subsidiary", "종속회사": "Subsidiary", "공동보유자": "Joint holder", "출자자": "Investor", "출자법인": "Investor",
+             "대표이사": "CEO", "사내이사": "Executive Director", "등기이사": "Director", "이사": "Director", "감사": "Statutory Auditor", "감사위원": "Audit Committee Member",
+             "사외이사": "Independent Director", "독립이사": "Independent Director", "기타비상무이사": "Non-Executive Director",
+             "남매": "Sibling", "누이": "Sibling", "가족": "Family", "녀": "Child", "딸": "Child", "아들": "Child", "자(子)": "Child", "손주": "Grandchild", "손": "Grandchild",
+             "동서": "In-law", "장모": "In-law", "장인": "In-law", "자부": "Daughter-in-law", "질": "Nephew or niece", "외당질": "Relative", "대주주": "Major shareholder",
+             "상무": "Managing Director", "상무이사": "Managing Director", "전무": "Senior Managing Director", "회장": "Chairman", "부사장": "EVP", "사장": "President",
+             "상근감사": "Statutory Auditor", "미등기이사": "Officer", "미등기사내이사": "Officer", "관계기업": "Affiliate", "관계법인": "Affiliate", "비상장법인": "Corporation", "특수": "Related party", "매제": "Brother-in-law", "자(姉)": "Sibling", "부(父)": "Father", "동일인": "Self", "관계없음.": "None", "독립(사외)이사": "Independent Director", "지배주주": "Controlling shareholder", "대표자": "Representative", "대표": "Representative"}
+REL_PART = [("형제의자녀", "Nephew or niece"), ("손자", "Grandchild"), ("손녀", "Grandchild"), ("출자한회사", "Investee officer"), ("사촌", "Cousin"), ("비등기", "Officer"), ("미등기", "Officer"), ("특수관계", "Related party"), ("특별관계", "Related party"), ("특관자", "Related party"), ("계열회사임원", "Affiliate officer"), ("자회사", "Subsidiary officer"),
+            ("계열", "Affiliate"), ("관계회사", "Affiliate"), ("관계사", "Affiliate"), ("공동보유", "Joint holder"), ("출자", "Investee officer"),
+            ("혈족", "Relative"), ("인척", "In-law"), ("친족", "Relative"), ("친인척", "Relative"), ("친척", "Relative"), ("배우자", "Spouse"), ("자녀", "Child"),
+            ("손자", "Grandchild"), ("손녀", "Grandchild"), ("외손", "Grandchild"), ("며느리", "Daughter-in-law"), ("사위", "Son-in-law"), ("조카", "Nephew or niece"),
+            ("부친", "Father"), ("모친", "Mother"), ("형제", "Sibling"), ("재단", "Foundation"), ("비영리", "Non-profit"),
+            ("독립이사", "Independent Director"), ("사외이사", "Independent Director"), ("감사위원", "Audit Committee Member"), ("대표이사", "CEO"),
+            ("미등기임원", "Officer"), ("등기임원", "Registered officer"), ("임원", "Officer"), ("임직원", "Employee"), ("직원", "Employee"), ("본인", "Self")]
+
+
 def rel_en(x):
-    x = (x or "").strip()
-    if x in REL_EN:
-        return REL_EN[x]
-    for k, v in REL_EN.items():
-        if k in x:
+    raw = (x or "").strip()
+    s = re.sub(r"\s+", "", raw)
+    if not s:
+        return "-"
+    if s in REL_NONE or s.startswith("해당사항") or s.startswith("해당없"):
+        return "None"
+    if s in REL_EN:
+        return REL_EN[s]
+    if s in REL_EXACT:
+        return REL_EXACT[s]
+    m = re.fullmatch(r"최대주주의?(.+)", s)
+    if m:
+        t = re.sub(r"\(.*\)$", "", m.group(1))
+        v = REL_EXACT.get(t) or REL_EN.get(t)
+        if v and v not in ("Largest shareholder", "Self"):
             return v
-    return x or "-"
+    if "계열" in s and ("임원" in s or "이사" in s):
+        return "Affiliate officer"
+    for k, v in REL_PART:
+        if k in s:
+            return v
+    if re.fullmatch(r"[가-힣]{2,4}(녀|자|子|딸|아들)", s):
+        return "Child"
+    for k, v in REL_EN.items():
+        if len(k) >= 2 and k in s:
+            return v
+    return raw if not re.search(r"[가-힣]", raw) else "-"
 
 
 def title_en(x):
@@ -694,8 +738,12 @@ def gov_html(c, r):
     ex = g.get("execs") or []
     fam_names = {h[0] for h in fam}
     erows = []
+    prev_rel = None
     for e in ex[:16]:
         nm, ttl, reg, fte, duty, rel = e[0], e[1], e[2], e[3], e[4], e[5]
+        if re.sub(r"\s+", "", rel or "") in ("상동", "〃", "\"") and prev_rel is not None:
+            rel = prev_rel
+        prev_rel = rel
         own = " owner family" if nm in fam_names else ""
         erows.append(f'<tr><td class="ell2">{esc(who_en(nm))}{"<small style=color:var(--link)> (holder)</small>" if own else ""}</td><td class="ell2">{esc(title_en(ttl))}</td>'
                      f'<td>{"Board" if "이사" in (reg or "") and "미등기" not in (reg or "") else "Officer"}{", outside" if any(x in (reg or "") for x in ("사외", "독립")) else ""}</td>'

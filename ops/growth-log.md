@@ -311,3 +311,15 @@ Before -> After
     - 번역 전에는 계약 구분(영문)과 괄호 안 영문명을 쓰고, 없으면 -.
 - 번역이 밀린 원인: DeepL 월 한도를 다 썼고, Gemini는 첫 모델의 일일 한도에서 실행을 멈춤.
   - 무료 일일 한도는 모델마다 따로라서 다음 모델로 넘어가게 고침 (trlib). 새 계정이나 결제는 없음.
+
+## 2026-12-29 일일 성장 업무
+- 해외 실제 이용자(GA4, 12/28 하루): 1명 (Colima 멕시코, direct, /ko/screener.html 7pv, 참여 1분 00초). Xiamen 1명은 참여 세션이지만 참여 0초(/stock/273640/ 3pv)라 참고로만. 전일(12/27) 0명. 제외: London 8(비참여 0초), Council Bluffs 1, Santa Clara 1(비참여, /stock/273640/). google/organic 0.
+- 28일(12/1~12/28): 전체 활성 222, 참여 세션 111 중 한국 84, 해외 27. 미국 97명 중 참여 8(평균 3초).
+- 한국(12/28): 활성 10, 참여 세션 9, 평균 2분 50초. /ko/screener.html 위주.
+- Search Console: 12/28 클릭 0, 노출 18, 순위 32.7(전부 해외, 미국 10). 12/27 클릭 0, 노출 30(전일 잠정 14에서 갱신), 순위 31.2. 28일(12/1~12/28) 클릭 18, 노출 4.2천, CTR 0.4%, 순위 11.7.
+- 검색어(12/28): krx: 016360 30.0, nongshim stock 35.0, kinx stock 41.0, jntc stock 49.0, jeju air stock 52.0, hybe corporation stock 53.0, hugel stock 54.0, samsung c&t stock 55.0.
+- 색인: 생성 2.55천, 미생성 1.28천(발견됨 미색인 1,264, 대체 16, robots.txt 차단 3, 리디렉션 1). 사이트맵 마지막 읽음 12/25(분할 사이트맵 색인 이후 아직 안 읽음).
+- 28일 노출 페이지에 삭제된 /guru.html(노출 53, 순위 29.4)과 /ko/dashboard.html?view=insider(클릭 2)가 남아 있음. 둘 다 홈과 내부자로 이동 처리돼 있음 확인.
+- 벤치마크: Finviz NVDA 종목 페이지(/stock?t=NVDA). 머리말 분류 줄 Technology, Semiconductors, USA, Mega, NASD가 모두 스크리너 필터 링크(우리는 South Korea, Large가 링크 없는 글자). 뉴스 표 100행. 탭 Overview, Compare, Short Interest, Financials, Options, Filings, Dilution. title NVDA - NVIDIA Corp Stock Price and Quote, meta description은 일반 문구.
+- 한 일: 종목 페이지 지배구조 표의 관계 칸에 한글이 그대로 6,218칸(타인 1,741, 없음 1,107 등) 나가던 것과 오역 935칸을 고침. 원인은 한 글자 키(자, 부, 모, 처)를 부분 일치로 써서 특수관계자, 공동보유자, 출자자가 Child, 모회사가 Mother, 숙부가 Father로 나옴. 한 글자 키는 정확히 같을 때만, 타인과 해당 없음류는 None, 상동은 윗줄 값, 못 옮긴 236칸은 -(원문 한글 노출 0). 2,540개 페이지 재빌드.
+- 제안(미실행): 1) GSC에서 sitemap.xml 다시 제출(분할 뒤 미독) 2) 머리말 분류 줄 South Korea, Large를 Finviz처럼 스크리너 필터 링크로 3) 회사명 + stock 검색어 40~55위 종목(hugel, jeju air, nongshim, hybe)에 뉴스 없음 빈 칸 대신 최근 공시 목록을 뉴스 표 자리에 Finviz 뉴스 표 형식으로.
