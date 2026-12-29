@@ -940,8 +940,16 @@ def nodash(s):
     return re.sub(r"\s*\u2014\s*", ", ", s)
 
 
-_SRC = r"(?:the (?:source|report|filing|business report|annual report|document))"
+_SRC = r"(?:the (?:source|report|filing|business report|annual report|document))(?! date| period| year| of revenue| technology|s? of )"
 _DESRC = [
+    (re.compile(r"\b[Tt]he source describes (.+?) as ", re.S), lambda m: m.group(1) + " is "),
+    (re.compile(r",? (?:but|and) the source does not [^.;]*"), ""),
+    (re.compile(r"\b[Tt]he source(?:&#x27;|')s ([a-z]+ table) "), lambda m: "The " + m.group(1) + " "),
+    (re.compile(r"\b[Tt]he source (?:gives|shows) (?:a |an |the )?((?:\d{4}F? )?dividend yield) of\b"), lambda m: "The " + m.group(1) + " is"),
+    (re.compile(r"\b[Tt]he source expects (.+?) to\b"), lambda m: m.group(1) + " is expected to"),
+    (re.compile(r"\bwhich the source attributes to\b"), "attributed to"),
+    (re.compile(r"\bwhich the source puts at\b"), "estimated at"),
+    (re.compile(r"\b[Tt]he source (?:also )?(?:says|states|notes|reports|mentions|indicates|explains|adds) (?:that )?"), ""),
     (re.compile(r"\s*\([^()]*\b(?:in|by|from|of) the source(?: text| table| report)?[^()]*\)", re.I), ""),
     (re.compile(r",?\s*(?:with )?(?:business )?details not (?:in|given in|described in|stated in) the source(?: text)?", re.I), ""),
     (re.compile(r"\s*\bper the source(?: table| text)?\b", re.I), ""),
@@ -968,7 +976,9 @@ def desource(t):
     if not re.search(_SRC, t, re.I):
         return t
     # 출처끼리 숫자가 다르다는 식의 메타 문장은 숫자가 있어도 문장째 (사실이 아니라 자료 품평)
-    t = re.sub(r"(?:(?<=^)|(?<=[.!?] ))(?:[^.]|\.(?=\d))*?\b(?:discrepanc|inconsistent|differ slightly|figures differ|labels the period|within the source|in the source|report body|the cover gives|cover page gives)(?:[^.]|\.(?=\d))*\.\s*", "", t, flags=re.I).strip() or t
+    t = re.sub(r"(?:(?<=^)|(?<=[.!?] ))(?:[^.]|\.(?=\d))*?\b(?:discrepanc|inconsistent|differ slightly|figures differ|labels the period|within the source|in the source|report body|the cover gives|cover page gives|gives two different|gives both|writes the|in one section|own characteri[sz]ation|not defined in the source|cover table)(?:[^.]|\.(?=\d))*\.\s*", "", t, flags=re.I).strip()
+    if not t:
+        return ""
     x = t
     for rx, rp in _DESRC:
         x = rx.sub(rp, x)
@@ -1523,7 +1533,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     seg = (prof or {}).get("segments") or {}
     yr = re.search(r"(20\d\d)", ((seg.get("basis") or {}).get("en") or ""))
     if seg.get("items") and yr:
-        data["seg"] = {"year": yr.group(1), "items": [[x.get("en") or "", x.get("pct")] for x in seg["items"] if x.get("pct")]}
+        data["seg"] = {"year": yr.group(1), "items": [[desource(x.get("en") or ""), x.get("pct")] for x in seg["items"] if x.get("pct")]}
     # 사업보고서 매출 표의 부문별, 지역별 매출: 표 합계가 같은 해 DART 손익계산서 매출액과 2% 안에서 맞을 때만
     bz = BIZ.get(t) or {}
     revs = {y["p"].replace("FY ", ""): (y.get("v") or {}).get("rev") for y in ((sd or {}).get("y") or [])}
