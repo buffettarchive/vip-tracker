@@ -554,3 +554,16 @@ Before -> After
   - 화면 글자와 meta에 source, DART, 지연, 부연설명, AI 문체 낱말 0.
   - 문서 폭 1440 고정(모바일은 데스크톱 화면을 축소해 보여 줌, 다른 화면과 같음). 잘린 표 0, 콘솔 오류 0.
 - 빌드 뒤 검증: exports_company_check CRIT 0, exports_check CRIT 0.
+
+## 2026-12-30 6차
+
+- 1 영문판 한글, 원화 단위 전수 검사. 대상: 종목 2,559 + ETF 1,206 + 하위 354 + /list/ 76 + /exports-report/ 2 + /compare/ 229.
+  - 본문에 보이는 한글: 0.
+  - 원화 단위 누출: 452190 한 곳에서 천원 단위가 로마자로 새고 있었음(34,370,305Cheonwon). 천원 환산을 추가 → KRW 34.37bn. 이제 0.
+  - meta description의 한글 7건과 KIRS 리포트 꼬리(per a 2024 KIRS report)를 없앰.
+    - 예: 궁중비책 → Gungjungbichaek. 상위 600 밖 종목의 설명문에 한글 회사명을 괄호로 넣던 것도 뺌.
+  - 남긴 것: 머리말의 한글 회사명(lang=ko 표시)과 JSON-LD alternateName. 한글 이름 검색용이고 화면 문장이 아님.
+- 3-1 시가총액 301~600위도 숫자 우선 설명문.
+  - 상위 600 모두 180자 이내. 넘치면 마지막 문장을 뺌.
+  - 출처 표현 0. 남은 검색어 일치는 outsourced, evaporation sources, OZ Report 같은 일반 낱말뿐.
+  - 예: Nota (486990.KQ) stock: ₩19,490 ($14.65), market cap $312.43M. Financials and insider trades in English.

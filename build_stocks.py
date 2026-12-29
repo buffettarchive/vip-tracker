@@ -974,12 +974,14 @@ def desource(t):
         return t
     t = re.sub(r"\b(?:the |a |an )?DART (?=(?:filing|disclosure|report|business report|annual report|registration)s?\b)", lambda m: "a " if m.group(0).lower().startswith("a ") else ("the " if m.group(0).lower().startswith("the ") else ""), t)
     t = re.sub(r",?\s*(?:on|in|via|from|to) DART\b", "", t)
-    if not re.search(_SRC, t, re.I):
+    if not re.search(_SRC + r"|KIRS|Korea IR Service", t, re.I):
         return t
     # 출처끼리 숫자가 다르다는 식의 메타 문장은 숫자가 있어도 문장째 (사실이 아니라 자료 품평)
     t = re.sub(r"(?:(?<=^)|(?<=[.!?] ))(?:[^.]|\.(?=\d))*?\b(?:discrepanc|inconsistent|differ slightly|figures differ|labels the period|within the source|in the source|report body|the cover gives|cover page gives|gives two different|gives both|writes the|in one section|own characteri[sz]ation|not defined in the source|cover table)(?:[^.]|\.(?=\d))*\.\s*", "", t, flags=re.I).strip()
     if not t:
         return ""
+    # 리포트 출처 꼬리(per a 2024 KIRS report)는 연도 숫자가 있어도 지움 (사실이 아니라 출처)
+    t = re.sub(r",?\s*(?:per|according to|from|in|based on) (?:a |an |the )?(?:\d{4} )?(?:KIRS|Korea IR Service)(?: research)? report(?: (?:of|dated|from) [A-Z]?[a-z]* ?\d{0,4})?", "", t, flags=re.I)
     x = t
     for rx, rp in _DESRC:
         x = rx.sub(rp, x)
@@ -1011,9 +1013,9 @@ SENT_FIX = {
 def eok(t):
     """원문 금액 단위(억원, 조, 십억원, 백만원)가 그대로 나온 값을 KRW 표기로. 로마자로 바뀐 것(Eokwon, Jo)도.
     1억원 = KRW 0.1bn, 1조 = KRW 1,000bn. 뒤에 KRW 값이 괄호로 이미 있으면 괄호 값만 남김"""
-    if not t or not re.search(r"억|조|원|[Ee]okwon|Jo\b|manwon", t):
+    if not t or not re.search(r"억|조|원|[Ee]okwon|Jo\b|manwon|Cheonwon", t):
         return t
-    U = r"(?:십억\s?원|백만\s?원|억\s?원|Sipeokwon|Baekmanwon|Eokwon)"
+    U = r"(?:십억\s?원|백만\s?원|천\s?원|억\s?원|Sipeokwon|Baekmanwon|Cheonwon|Eokwon)"
     num = r"-?\d[\d,]*(?:\.\d+)?"
     # 1조 5,821억원, 1Jo 5,821Eokwon
     amt = rf"(?:KRW\s)?(?:{num}\s?(?:조|Jo)(?:\s?{num}\s?(?:억\s?원|Eokwon))?|{num}\s?{U})"
@@ -1028,6 +1030,8 @@ def eok(t):
             bn = nums[0]
         elif re.search(r"백만|Baekman", s_):
             bn = nums[0] / 1000
+        elif re.search(r"천\s?원|Cheonwon", s_):
+            bn = nums[0] / 1e6
         else:
             bn = nums[0] / 10
         bn = -bn if neg else bn
@@ -1854,10 +1858,13 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         dy_ = r["dy"] * r["price"] / r["prev"] if r.get("dy") and r.get("price") and r.get("prev") else None     # 전일 종가 기준 (장중에 바뀌지 않게)
         parts = [f"\u20a9{pre['prev']} (${usd:,.2f})", f"market cap {pre.get('mcap_usd') or pre.get('mcap')}"] + ([f"P/E {pre['pe']}"] if pre.get("pe") else []) + ([f"dividend yield {dy_:,.2f}%"] if dy_ else [])
         desc = f"{name} ({yt}) stock: " + ", ".join(parts) + ". " + extra
+        if len(desc) > 180:
+            desc = f"{name} ({yt}) stock: " + ", ".join(parts) + "."
     else:
-        desc = (f"{name} ({ko}) stock ticker: {t} on {r['x']} (KRX:{t}). " + (nums + " at the previous close. " if nums else "") +
+        desc = (f"{name} ({yt}) stock ticker: {t} on {r['x']}. " + (nums + " at the previous close. " if nums else "") +
             (tagline.rstrip(".") + ". " if tagline else "") +
             "Chart" + (", " + ", ".join(have[:-1]) + (" and " if len(have) > 1 else "") + have[-1] if have else "") + " in English.")
+    desc = _ko_text(desource(desc))          # 검색 설명문에도 한글, 출처 표현을 남기지 않음
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
 <link rel="canonical" href="{SITE}/stock/{t}/" />
@@ -1931,7 +1938,7 @@ def main():
     rows = [dict(zip(F, x)) for x in scr["rows"]]
     TOP.clear()
     TOP.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:100])
-    TOP300.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:300])
+    TOP300.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:600])      # 이름은 300이지만 상위 600까지 (6차)
     SUB.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:200])
     LIST_IND.clear(); LIST_SEC.clear()
     _i, _s = listslug.targets(rows)
