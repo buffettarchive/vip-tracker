@@ -973,7 +973,7 @@ def desource(t):
     if not t or not isinstance(t, str):
         return t
     t = re.sub(r"\b(?:the |a |an )?DART (?=(?:filing|disclosure|report|business report|annual report|registration)s?\b)", lambda m: "a " if m.group(0).lower().startswith("a ") else ("the " if m.group(0).lower().startswith("the ") else ""), t)
-    t = re.sub(r",?\s*(?:on|in|via|from|to) DART\b", "", t)
+    t = re.sub(r",?\s*(?:on|in|via|from|to|per) DART(?: data| filings?)?\b", "", t)
     if not re.search(_SRC + r"|KIRS|Korea IR Service", t, re.I):
         return t
     # 출처끼리 숫자가 다르다는 식의 메타 문장은 숫자가 있어도 문장째 (사실이 아니라 자료 품평)
@@ -1013,9 +1013,9 @@ SENT_FIX = {
 def eok(t):
     """원문 금액 단위(억원, 조, 십억원, 백만원)가 그대로 나온 값을 KRW 표기로. 로마자로 바뀐 것(Eokwon, Jo)도.
     1억원 = KRW 0.1bn, 1조 = KRW 1,000bn. 뒤에 KRW 값이 괄호로 이미 있으면 괄호 값만 남김"""
-    if not t or not re.search(r"억|조|원|[Ee]okwon|Jo\b|manwon|Cheonwon", t):
+    if not t or not re.search(r"억|조|원|[Ee]okwon|Jo\b|[Mm]anwon|Cheonwon", t):
         return t
-    U = r"(?:십억\s?원|백만\s?원|천\s?원|억\s?원|Sipeokwon|Baekmanwon|Cheonwon|Eokwon)"
+    U = r"(?:십억\s?원|백만\s?원|천\s?원|억\s?원|만\s?원|Sipeokwon|Baekmanwon|Cheonwon|Eokwon|Manwon)"
     num = r"-?\d[\d,]*(?:\.\d+)?"
     # 1조 5,821억원, 1Jo 5,821Eokwon
     amt = rf"(?:KRW\s)?(?:{num}\s?(?:조|Jo)(?:\s?{num}\s?(?:억\s?원|Eokwon))?|{num}\s?{U})"
@@ -1032,12 +1032,17 @@ def eok(t):
             bn = nums[0] / 1000
         elif re.search(r"천\s?원|Cheonwon", s_):
             bn = nums[0] / 1e6
+        elif re.search(r"만\s?원|Manwon", s_):
+            bn = nums[0] / 1e5
         else:
             bn = nums[0] / 10
         bn = -bn if neg else bn
         if abs(bn) >= 1000:
             x = f"{bn / 1000:,.4f}".rstrip("0").rstrip(".")
             return f"KRW {x}tn"
+        if abs(bn) < 1:
+            x = f"{bn * 1000:,.2f}".rstrip("0").rstrip(".")
+            return f"KRW {x}mn"
         x = f"{bn:,.2f}".rstrip("0").rstrip(".")
         return f"KRW {x}bn"
     return re.sub(amt, val, t)
@@ -1939,7 +1944,7 @@ def main():
     rows = [dict(zip(F, x)) for x in scr["rows"]]
     TOP.clear()
     TOP.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:100])
-    TOP300.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:600])      # 이름은 300이지만 상위 600까지 (6차)
+    TOP300.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:1000])      # 이름은 300이지만 상위 1,000까지 (7차)
     SUB.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:200])
     LIST_IND.clear(); LIST_SEC.clear()
     _i, _s = listslug.targets(rows)

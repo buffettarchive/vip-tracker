@@ -594,3 +594,14 @@ Before -> After
   - 품목 표에 MoM 칸 추가.
   - 모두 관세청 10일 단위 원자료로 계산. 3억 달러 미만 품목은 상위, 하위 목록에서 뺌. 기업 추정치는 요약에 넣지 않음.
   - 예(12월 1~20일): $78.9B, +83.5%, vs Nov 1 to 20 +1.9%, 상승 Computer peripherals +382.2%, Semiconductors +237.3%, Petroleum products +36.1%, 하락 Home appliances -12.7%, Precision instruments -11.3%, Wireless communication devices -5.3%.
+
+## 2026-12-30 7차
+
+- 0순위 재검증. 자동 갱신(research 9f596aa1d, f3b07bdf7, i18n 956311434) 뒤 다시 빌드하고 전수 검사.
+  - 새로 들어온 프로필 문장에서 per DART 2건 발견 → 삭제 규칙에 per DART, per DART data 추가.
+    - 예: (as of end 1Q25, per DART) → (as of end 1Q25)
+  - 만원 단위 105Manwon 1건 → KRW 1.05mn. 만원 환산 추가. 1bn 미만은 mn으로 표기.
+  - 상장폐지 등으로 다시 빌드되지 않는 옛 종목 페이지 4곳의 출처 문장도 같은 규칙으로 정리.
+  - 결과: 종목, ETF, 하위 주소, /list/, /exports-report/, /compare/, 허브의 화면 글자에서 source, DART, 지연, 원화 단위 누출 0. 영문판 본문 한글 0.
+- 1 시가총액 601~1,000위도 숫자 우선 설명문(102~180자, 한글과 출처 0).
+  - 예: Great Rich Technologies (900290.KQ) stock: ₩2,630 ($1.97), market cap $159.61M, P/E 2.63. Financials and insider trades in English.
