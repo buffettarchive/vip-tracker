@@ -1254,10 +1254,13 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs) + (
         f'<a href="/stock/{t}/#exports">Exports</a>' if t in EXPFIRM else f'<a href="exports.html?i={t}">Exports</a>' if t in EXPCO else "")
     cap = r.get("mcap") or 0
-    size = "Large" if cap >= 10e12 else "Mid" if cap >= 1e12 else "Small" if cap >= 200e9 else "Micro"
+    # Finviz처럼 달러 시가총액 구간 (스크리너 Market Cap. 필터와 같은 경계, 같은 순서)
+    cu = r.get("mcap_usd") or 0
+    szi = 0 if cu >= 200e9 else 1 if cu >= 10e9 else 2 if cu >= 2e9 else 3 if cu >= 300e6 else 4 if cu >= 50e6 else 5
+    size = ("Mega", "Large", "Mid", "Small", "Micro", "Nano")[szi]
     cats = (f'<a href="screener.html?sec={quote(r["sec"] or "")}">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
            (f'<a href="screener.html?ind={quote(r["ind"] or "")}">{esc(r["ind"] or "")}</a>' if r.get("ind") else "") + \
-           f'<span>South Korea</span><span>{size}</span><a href="map.html?m={r["x"].lower()}">{r["x"]}</a>'
+           f'<a href="screener.html?f=geo_0">South Korea</a><a href="screener.html?f=cap_{szi}">{size}</a><a href="screener.html?f=exch_{0 if r["x"] == "KOSPI" else 1}">{r["x"]}</a>'
     # 애널리스트 (한경 컨센서스)
     ana_html = ""
     if cs.get("hist"):
@@ -1305,6 +1308,15 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
                     + "".join(ins_rows) + "</tbody></table></div>")
     # 페이지 자료 (재무, 내부자 매수, 공시, 컨센서스)
     fl = FILINGS.get(t) or []
+    # 뉴스 표 자리에 최근 DART 공시를 정적 HTML로 (뉴스가 없는 종목도 빈 칸이 아니게, 검색엔진도 읽음). 뉴스가 오면 stock.js가 뉴스로 바꿈
+    _mon = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    _last = ""
+    nws_rows = []
+    for d, no, nm, en, who in fl[:30]:
+        day = f"{_mon[int(d[4:6]) - 1]}-{d[6:8]}-{d[2:4]}"
+        nws_rows.append(f'<tr><td class="t">{day if day != _last else ""}</td><td><a href="{dart(no)}" target="_blank" rel="noopener" title="{esc(nm)}">{esc(en or nm)}</a><span class="s">(DART)</span></td></tr>')
+        _last = day
+    nws_static = "".join(nws_rows)
     data = {"st": sd, "ins": [[ymd(x["rcept_dt"]), float(str(x.get("irds_cnt") or 0).replace(",", "") or 0)] for x in ins[:300]],
             "fil": [[d, no, en] for d, no, nm, en, who in fl[:40]], "ed": [d for d, no, nm, en, who in fl if "잠정)실적" in nm.replace(" ", "")][:8],
             "rt": [[h["d"], h["act"]] for h in (cs.get("hist") or [])][:30],
@@ -1421,7 +1433,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   <div class="fa" id="fa"><div class="hd"><div class="seg" data-g="fa"><p>Timeframe</p><button type="button" data-v="y" class="on">Annual</button><button type="button" data-v="q">Quarterly</button></div></div>
     <div class="box"><div><canvas data-f="eps"></canvas></div><div><canvas data-f="rev"></canvas></div><div><canvas data-f="shs"></canvas></div></div></div>
   {ana_html}
-  <div class="blk nw cut" id="news" hidden><div class="l"><table><tbody id="nws"></tbody></table></div><div class="r"><div class="ad" data-ad="rect" hidden style="margin-bottom:10px"></div><div class="h">Latest Filings (DART)</div><div class="bx"><table class="st"><tbody id="filr"></tbody></table></div></div></div>
+  <div class="blk nw cut" id="news"{'' if nws_static else ' hidden'}><div class="l"><table><tbody id="nws">{nws_static}</tbody></table></div><div class="r"><div class="ad" data-ad="rect" hidden style="margin-bottom:10px"></div><div class="h">Latest Filings (DART)</div><div class="bx"><table class="st"><tbody id="filr"></tbody></table></div></div></div>
   <button class="more" type="button" id="newsmore" hidden><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 6l3.5 3.5L11.5 6z"/></svg>Show Previous News</button>
   <div class="blk" id="statements"{'' if sd else ' hidden'}>
     <div class="sk" id="sk"><div class="hd"><span>Revenue &amp; Expenses Breakdown</span><label>Fiscal Year <select id="sky"></select></label></div><div class="cv"><canvas id="skc"></canvas></div></div>
@@ -1442,7 +1454,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 </main>
 {FOOTER}
 <script src="fv.js?v=2"></script>
-<script src="stock/stock.js?v=12"></script>
+<script src="stock/stock.js?v=13"></script>
 </body>
 </html>
 """

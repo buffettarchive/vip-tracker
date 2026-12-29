@@ -178,6 +178,7 @@
     if (!it.length && !fil.length) return;
     $("news").hidden = false;
     var last = "", seenDay = {};
+    if (!it.length && $("nws").children.length) return;     // 뉴스가 없으면 페이지에 들어 있는 DART 공시 목록을 그대로 둠
     $("nws").innerHTML = it.map(function(x){
       var day = x.d ? stamp(x.d) : "", tm = x.d ? (day !== last ? day + " " : "") + clock(x.d) : "", first = !seenDay[day]; last = day; seenDay[day] = 1;
       var rc = first && x.d ? reaction(x.d) : null, badge = rc != null && Math.abs(rc) >= 3 ? '<span class="bg ' + (rc > 0 ? "u" : "d") + '">' + (rc > 0 ? "+" : "") + num(rc, 2) + '%</span>' : "";
