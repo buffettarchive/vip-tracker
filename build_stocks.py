@@ -1746,8 +1746,10 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
         usd = r["prev"] * r["mcap_usd"] / r["mcap"]
         px_ = f"Share price \u20a9{pre['prev']} (${usd:,.2f})"
         nums = ", ".join(x for x in (px_, (f"market cap {pre['mcap']} ({pre.get('mcap_usd', '')})" if pre.get("mcap") else ""), (f"P/E {pre['pe']}" if pre.get("pe") else "")) if x)
-        extra = "Financial statements in English" + (", monthly export estimates" if t in EXPFIRM else "") + " and insider trades."
-        desc = (f"{name} ({ko}) stock ticker: {yt} ({r['x']}:{t}). " + nums + " at the previous close. " + extra)
+        extra = "Financials" + (", export estimates" if t in EXPFIRM else "") + " and insider trades in English."
+        dy_ = r["dy"] * r["price"] / r["prev"] if r.get("dy") and r.get("price") and r.get("prev") else None     # 전일 종가 기준 (장중에 바뀌지 않게)
+        parts = [f"\u20a9{pre['prev']} (${usd:,.2f})", f"market cap {pre.get('mcap_usd') or pre.get('mcap')}"] + ([f"P/E {pre['pe']}"] if pre.get("pe") else []) + ([f"dividend yield {dy_:,.2f}%"] if dy_ else [])
+        desc = f"{name} ({yt}) stock: " + ", ".join(parts) + ". " + extra
     else:
         desc = (f"{name} ({ko}) stock ticker: {t} on {r['x']} (KRX:{t}). " + (nums + " at the previous close. " if nums else "") +
             (tagline.rstrip(".") + ". " if tagline else "") +

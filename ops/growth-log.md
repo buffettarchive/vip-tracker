@@ -494,3 +494,9 @@ Before -> After
     - 표 값은 전일 종가 기준으로 페이지에 들어 있고, 화면에서는 최신 값으로 다시 그림.
   - 한국어판 /ko/compare/.
   - sitemap-pages에 230 URL 추가. 종목 페이지 Compare 블록에 Open in Compare 링크, 홈 칩에 Compare 추가.
+- 2-2 상위 100 대형주 title, description 점검:
+  - 출처 표현(DART, source) 0. title 최대 97자.
+  - Before: Samsung Electronics (삼성전자) stock ticker: 005930.KS (KOSPI:005930). Share price ₩178,700 ($134.34), market cap ₩1,057.84T ($795.23B), P/E 5.53 at the previous close. Financial statements in English, monthly export estimates and insider trades. (182~250자)
+  - After: Samsung Electronics (005930.KS) stock: ₩178,700 ($134.34), market cap $795.23B, P/E 5.53, dividend yield 0.92%. Financials, export estimates and insider trades in English. (113~180자, 검색 결과에서 잘리기 전에 숫자가 모두 보이게)
+  - 가격이 들어가는 값은 전일 종가 기준이라 하루 한 번만 바뀜.
+  - GSC: 사이트맵 주소는 그대로라 다시 제출할 필요 없음. 새 /compare/ 230 URL이 sitemap-pages에 들어 있음.
