@@ -9,6 +9,7 @@ import json
 import os
 
 from build_stocks import shell, write_if_changed, SITE, esc
+import listslug
 
 LISTS = [
     # slug, 제목, 설명 한 줄의 명사구, 조건
@@ -41,6 +42,7 @@ CSS = """<style>
 .lw .rel a{margin-right:14px}
 .lw .up{color:var(--up)}.lw .dn{color:var(--dn)}
 .lw ul.li{columns:3;font-size:14px;line-height:26px;padding-left:18px}
+.lw h2{font-size:12px;line-height:20px;font-weight:600;color:var(--tx);margin:16px 0 4px}
 </style>
 """
 
@@ -113,10 +115,31 @@ def main():
                       + (extra[1](r) if extra else "") + "</tr>")
         return f"<table><thead>{th}</thead><tbody>{''.join(tr)}</tbody></table>"
 
-    all_lists = [(s, t) for s, t, _, _ in LISTS] + [("export-stocks", "Korean Export Stocks")]
-    rel = lambda me: '<p class="rel">More lists: ' + "".join(f'<a href="list/{s}/">{esc(t)}</a>' for s, t in all_lists if s != me) + '<a href="list/">All lists</a></p>'
-    for slug, title, noun, cond in LISTS:
-        items = sorted([r for r in rows if r.get("ind") and r.get("prev") and cond(r)], key=lambda r: -(r.get("mcap") or 0))
+    ind_map, sec_map = listslug.targets(rows)
+    cur_slugs = {s for s, _, _, _ in LISTS}
+    # 큐레이션 목록이 없는 업종은 자동 목록 (stockanalysis.com/stocks/industry/<업종>/ 같은 업종별 전체 목록)
+    AUTO = [(sl, f"Korean {ind} Stocks", f"companies in the {ind} industry", (lambda i: lambda r: r["ind"] == i)(ind), ind)
+            for ind, sl in sorted(ind_map.items()) if sl not in cur_slugs]
+    SECT = [(sl, f"Korean {sec} Sector Stocks", f"companies in the {sec} sector", (lambda x: lambda r: r.get("sec") == x)(sec), sec)
+            for sec, sl in sorted(sec_map.items()) if sl.endswith("-sector-stocks")]
+    titles = {s: t for s, t, _, _ in LISTS}
+    titles.update({s: t for s, t, _, _, _ in AUTO + SECT})
+    titles["export-stocks"] = "Korean Export Stocks"
+    sec_of = {r.get("ind"): r.get("sec") for r in rows if r.get("ind") and r.get("sec")}
+
+    def rel(me, sec=None):
+        """같은 섹터의 다른 업종 목록과 섹터 목록, 주제 목록 (Finviz 종목 페이지 분류 줄처럼 상위, 같은 층 이동)"""
+        out = []
+        if sec and sec in sec_map:
+            sib = sorted({ind_map[i] for i, sc in sec_of.items() if sc == sec and i in ind_map} - {me})
+            out.append(f'<p class="rel">{esc(sec)}: <a href="list/{sec_map[sec]}/">{esc(titles.get(sec_map[sec], sec))}</a>' +
+                       "".join(f'<a href="list/{x}/">{esc(titles[x])}</a>' for x in sib if x in titles) + '</p>')
+        out.append('<p class="rel">More lists: ' + "".join(f'<a href="list/{s}/">{esc(t)}</a>' for s, t, _, _ in LISTS if s != me) +
+                   '<a href="list/export-stocks/">Korean Export Stocks</a><a href="list/">All lists</a></p>')
+        return "".join(out)
+    groups = {}
+    for slug, title, noun, cond, *grp in [x + ("Theme",) for x in LISTS] + [x[:4] + ("Industry",) for x in AUTO] + [x[:4] + ("Sector",) for x in SECT]:
+        items = sorted([r for r in rows if r.get("ind") and r.get("prev") and cond(r)], key=lambda r: -(prev_vals(r)[0] or 0))
         if len(items) < 5:
             continue
         tot = sum((prev_vals(r)[0] or 0) for r in items)
@@ -124,12 +147,14 @@ def main():
         top3 = ", ".join(n3[:-1]) + " and " + n3[-1]
         lead = (f"{len(items)} {noun} listed on KOSPI and KOSDAQ, ranked by market cap. The largest are {esc(top3)}. "
                 f"Combined market cap {won(tot)}. Prices as of the {asof} close.")
-        body = f"<h1>{esc(title)}</h1><p class=\"lead\">{lead}</p>" + table(items) + rel(slug)
+        sec = sec_of.get(next((r["ind"] for r in items), None))
+        body = f"<h1>{esc(title)}</h1><p class=\"lead\">{lead}</p>" + table(items) + rel(slug, sec)
         canon = f"{SITE}/list/{slug}/"
         desc = f"{title} on KOSPI and KOSDAQ: {len(items)} companies by market cap, including {top3}. Price, P/E, revenue and 1-year return."
         os.makedirs(f"docs/list/{slug}", exist_ok=True)
         write_if_changed(f"docs/list/{slug}/index.html", page(slug, f"{title}: Full List by Market Cap", desc, body, canon))
         made.append((slug, title, len(items)))
+        groups.setdefault(grp[0], []).append((slug, title, len(items)))
     # 수출 상위 종목: 기업별 수출 추정 A, B 등급, 최근 12개월 추정 수출액 순
     if ex:
         items = [r for r in rows if r["t"] in ex and ex[r["t"]]["grade"] in ("A", "B") and r.get("prev")]
@@ -145,12 +170,14 @@ def main():
                 "Estimates match Korea Customs Service exports by district and HS code to each company's plant locations and products in DART filings. "
                 "Only companies with an A or B confidence grade are listed.")
         body = f"<h1>Korean Export Stocks</h1><p class=\"lead\">{lead}</p>" + table(items, extra) + f'<p class="rel"><a href="exports.html?v=firm">All company export estimates</a></p>' + rel("export-stocks")
+        groups.setdefault("Theme", []).append(("export-stocks", "Korean Export Stocks", len(items)))
         os.makedirs("docs/list/export-stocks", exist_ok=True)
         write_if_changed("docs/list/export-stocks/index.html", page("export-stocks", "Korean Export Stocks: Largest Exporters by Estimated Exports",
                          f"Korean listed companies ranked by estimated monthly exports from customs data, including {', '.join(r['name'] for r in items[:3])}.", body, f"{SITE}/list/export-stocks/"))
         made.append(("export-stocks", "Korean Export Stocks", len(items)))
-    idx = "<h1>Korean Stock Lists</h1><p class=\"lead\">Lists of Korean stocks by industry and theme, ranked by market cap.</p><ul class=\"li\">" + \
-          "".join(f'<li><a href="list/{s}/">{esc(t)}</a> ({n})</li>' for s, t, n in made) + "</ul>"
+    idx = "<h1>Korean Stock Lists</h1><p class=\"lead\">Lists of Korean stocks by theme, sector and industry, ranked by market cap.</p>" + "".join(
+        f'<h2>By {g}</h2><ul class="li">' + "".join(f'<li><a href="list/{s}/">{esc(t)}</a> ({n})</li>' for s, t, n in sorted(groups[g], key=lambda x: x[1])) + "</ul>"
+        for g in ("Theme", "Sector", "Industry") if groups.get(g))
     os.makedirs("docs/list", exist_ok=True)
     write_if_changed("docs/list/index.html", page("", "Korean Stock Lists by Industry and Theme", "Lists of Korean stocks on KOSPI and KOSDAQ by industry and theme: semiconductors, batteries, defense, shipbuilding, biotech, beauty, K-pop and more.", idx, f"{SITE}/list/"))
     json.dump([s for s, _, _ in made], open("docs/list/lists.json", "w"))

@@ -10,6 +10,7 @@ build_stocks.py - 종목별 페이지 (docs/stock/<종목코드>/index.html) 와
 
 입력: docs/screener.json, screener_cache/*, docs/insider.json, docs/data.json, docs/archive.json, docs/buyback.json, docs/i18n_en.json
 """
+import listslug
 import os, re, json, html, datetime as dt
 import glob
 from build_i18n import roman_person, roman_entity
@@ -590,6 +591,8 @@ EXPFIRM = {}
 TOP = set()            # 시가총액 상위 100 (제목과 설명문에 야후식 티커 005930.KS, 원화와 달러 가격)           # 기업별 수출 추정 (docs/exports_company.json): 종목 -> (요약, 월별 값)
 BIZ = {}
 BIZ_EN = {}
+LIST_IND = {}   # 업종 -> /list/ 주소 (listslug.py). 종목 머리말 분류 줄이 스크리너 필터(robots 차단) 대신 색인되는 목록 페이지로 연결
+LIST_SEC = {}
 IDXSET = {}
 LOGO = "https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock{}.svg"
 REL_EN = {"본인": "Self", "최대주주 본인": "Largest shareholder", "최대주주본인": "Largest shareholder", "배우자": "Spouse", "자녀": "Child", "자": "Child", "子": "Child",
@@ -1254,12 +1257,13 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     tabs_html = "".join(f'<a href="/stock/{t}/#{k}"{" class=on" if k == "overview" else ""}>{v}</a>' for k, v in tabs) + (
         f'<a href="/stock/{t}/#exports">Exports</a>' if t in EXPFIRM else f'<a href="exports.html?i={t}">Exports</a>' if t in EXPCO else "")
     cap = r.get("mcap") or 0
-    # Finviz처럼 달러 시가총액 구간 (스크리너 Market Cap. 필터와 같은 경계, 같은 순서)
     cu = r.get("mcap_usd") or 0
     szi = 0 if cu >= 200e9 else 1 if cu >= 10e9 else 2 if cu >= 2e9 else 3 if cu >= 300e6 else 4 if cu >= 50e6 else 5
     size = ("Mega", "Large", "Mid", "Small", "Micro", "Nano")[szi]
-    cats = (f'<a href="screener.html?sec={quote(r["sec"] or "")}">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
-           (f'<a href="screener.html?ind={quote(r["ind"] or "")}">{esc(r["ind"] or "")}</a>' if r.get("ind") else "") + \
+    sec_h = f'list/{LIST_SEC[r["sec"]]}/' if r.get("sec") in LIST_SEC else f'screener.html?sec={quote(r.get("sec") or "")}'
+    ind_h = f'list/{LIST_IND[r["ind"]]}/' if r.get("ind") in LIST_IND else f'screener.html?ind={quote(r.get("ind") or "")}'
+    cats = (f'<a href="{sec_h}">{esc(r["sec"] or "")}</a>' if r.get("sec") else "") + \
+           (f'<a href="{ind_h}">{esc(r["ind"] or "")}</a>' if r.get("ind") else "") + \
            f'<a href="screener.html?f=geo_0">South Korea</a><a href="screener.html?f=cap_{szi}">{size}</a><a href="screener.html?f=exch_{0 if r["x"] == "KOSPI" else 1}">{r["x"]}</a>'
     # 애널리스트 (한경 컨센서스)
     ana_html = ""
@@ -1471,6 +1475,9 @@ def main():
     TOP.clear()
     TOP.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:100])
     SUB.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:200])
+    LIST_IND.clear(); LIST_SEC.clear()
+    _i, _s = listslug.targets(rows)
+    LIST_IND.update(_i); LIST_SEC.update(_s)
     fy = scr["meta"].get("fy") or dt.date.today().year - 1
     corps = load(f"{CACHE}/corps.json", {})
     info = load(f"{CACHE}/company.json", {})
