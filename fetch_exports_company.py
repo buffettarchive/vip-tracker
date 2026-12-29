@@ -331,7 +331,9 @@ def main():
         r = rows.get(t)
         if not r:
             continue
-        fac = find_sites(v.get("fac"))
+        # 서울 주소는 본사나 영업소인 경우가 대부분 (한세예스24홀딩스: 서울시 강남구가 공장으로 잡혀 강남구 자동차 부품 수출 전체가 붙음).
+        # 서울은 찾은 글에 공장, 제조, 생산이 있을 때만 사업장으로 씀
+        fac = [f_ for f_ in find_sites(v.get("fac")) if f_["sido_cd"] != "11" or re.search(r"공장|제조|생산|플랜트", f_.get("at") or "")]
         basis = "factory"
         if not fac:
             fac = find_sites(v.get("adres"))

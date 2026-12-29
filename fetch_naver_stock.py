@@ -128,7 +128,30 @@ def themes():
     return out
 
 
+def naver_alltime(t):
+    """Yahoo가 월봉을 주지 않는 종목(정리매매, 오래 거래정지 후 재개 등): 네이버 월봉 전체 기간에서 최고가, 최저가, 첫 달"""
+    try:
+        j = S.get(f"https://api.stock.naver.com/chart/domestic/item/{t}/month",
+                  params={"startDateTime": "198001010000", "endDateTime": dt.date.today().strftime("%Y%m%d") + "2359"}, timeout=25).json()
+        rows = [x for x in j or [] if x.get("localDate")]
+        if not rows:
+            return None
+        hi = [x["highPrice"] for x in rows if x.get("highPrice")]
+        lo = [x["lowPrice"] for x in rows if x.get("lowPrice")]
+        d = rows[0]["localDate"]
+        return {"ath": max(hi) if hi else None, "atl": min(lo) if lo else None, "first": f"{d[:4]}-{d[4:6]}-{d[6:8]}", "src": "naver"}
+    except Exception:
+        return None
+
+
 def alltime(t, x):
+    r_ = _alltime_yahoo(t, x)
+    if r_[1] and r_[1].get("first"):
+        return r_
+    return t, naver_alltime(t) or r_[1]
+
+
+def _alltime_yahoo(t, x):
     sym = t + (".KS" if x == "KOSPI" else ".KQ")
     try:
         r = S.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}", params={"range": "max", "interval": "1mo"}, timeout=25)
