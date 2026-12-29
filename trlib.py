@@ -96,9 +96,13 @@ def _gemini(chunk):
         }
         try:
             r = S.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                       headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"}, json=body, timeout=90)
+                       headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"}, json=body, timeout=120)
         except Exception as e:
             print("[Gemini] 오류", e)
+            # 시간 초과는 묶음이 커서인 경우가 많음: 반으로 나눠 다시 (같은 묶음을 그대로 재시도하지 않음)
+            if "timed out" in str(e).lower() and len(chunk) > 4:
+                h = len(chunk) // 2
+                return (_gemini(chunk[:h]) or [None] * h) + (_gemini(chunk[h:]) or [None] * (len(chunk) - h))
             continue
         if r.status_code == 404:
             print(f"[Gemini] {model} 없음, 다음 모델")
