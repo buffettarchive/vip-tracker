@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30T17:29+09:00",
+  "updated_at": "2026-12-30T17:50+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261230000999",
+  "last_seen": "20261230001023",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -167,6 +167,23 @@
     "20261230000999"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261230001023",
+      "rcept_dt": "2026-12-30",
+      "corp_name": "에이프로",
+      "stock_code": "262260",
+      "market": "KOSDAQ",
+      "corp_code": "00604268",
+      "repror": "김영두",
+      "ofcps": "부사장",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "4,764",
+      "total_cnt": "7,764",
+      "irds_rate": "0.03",
+      "hold_rate": "0.05",
+      "method": "장내매수"
+    },
     {
       "rcept_no": "20261230000902",
       "rcept_dt": "2026-12-30",
