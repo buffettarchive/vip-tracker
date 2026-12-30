@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T16:44+09:00",
+  "updated_at": "2026-12-30T16:54+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -18,8 +18,23 @@
     "Terton",
     "Safkhet"
   ],
-  "last_seen": "20261230000911",
+  "last_seen": "20261230000927",
   "disclosures": [
+    {
+      "rcept_no": "20261230000920",
+      "rcept_dt": "2026-12-30",
+      "firm": "Dalton",
+      "corp_name": "콜마홀딩스",
+      "stock_code": "024720",
+      "corp_code": "00203290",
+      "stkrt": "7.72",
+      "stkrt_prev": "6.72",
+      "stkqy": "2647465",
+      "report_resn": "장내매수",
+      "purpose": "경영권",
+      "report_nm": "주식등의대량보유상황보고서(일반)",
+      "kind": "매수"
+    },
     {
       "rcept_no": "20261230000910",
       "rcept_dt": "2026-12-30",
