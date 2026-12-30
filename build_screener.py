@@ -1249,6 +1249,7 @@ def main():
     DIV2 = load(f"div2_{fy}_11011.json", {}) or {}
     out_rows, suspect = [], 0
     eps_fix = [0]       # 4분기 합 EPS 부호가 같은 기간 순이익과 달라 바꾼 종목 수
+    shs_fix = [0]       # 거래소 상장주식수로 바꾼 종목 수
     for c in codes:
         tc = tech.get(c)
         if not tc or not tc.get("price"):
@@ -1282,6 +1283,15 @@ def main():
                 issued = round(fix or est)
                 tr_ = sh.get("treasury")
                 sh = dict(sh, issued=issued, treasury=(tr_ / f_ if f_ and tr_ else (tr_ if tr_ is not None and tr_ < issued else None)))
+        # 상장주식수: DART 분기, 사업보고서의 발행주식 총수는 보고서 기준일 뒤의 자사주 소각, 유상증자, 전환 상장을 모름
+        # (삼성전자 소각 뒤 DART 59.20억 주 대 거래소 58.60억 주, 시가총액 1% 넘게 크게 나옴). 네이버 증권 시가총액 / 같은 응답의 현재가로
+        # 거래소 상장주식수를 구해 0.3% 넘게 다르면 그 값. 시가총액이 억 원 단위로 반올림돼 있어 500억 원 이상 종목만 (반올림 오차 0.1% 이하)
+        mvc = (NAV.get(v["stock"]) or {}).get("mvc")
+        if nvm and mvc and nvm >= 5e10 and issued:
+            listed = round(nvm / mvc)
+            if 0.8 <= issued / listed <= 1.25 and abs(issued / listed - 1) > 0.003:
+                shs_fix[0] += 1
+                issued = listed
         mcap = price * issued if issued else None
         sales, op, ni = g(a, "sales"), g(a, "op"), g(a, "ni")
         eq, assets, liab = g(r, "equity"), g(r, "assets"), g(r, "liab")
@@ -1523,6 +1533,7 @@ def main():
         json.dump({"meta": meta, "rows": out_rows}, f, ensure_ascii=False, separators=(",", ":"))
     log(f"저장 {OUT}: {len(out_rows)}종목, DART 호출 {_calls}건")
     log(f"EPS 부호 보정 {eps_fix[0]}종목 (4분기 합 EPS와 같은 기간 순이익 부호 불일치)")
+    log(f"상장주식수 보정 {shs_fix[0]}종목 (DART 발행주식 총수와 거래소 상장주식수 0.3% 넘게 차이)")
     try:
         import collib
         collib.write_cols("docs/screener.c.json", meta, out_rows)
