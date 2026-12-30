@@ -1287,11 +1287,13 @@ def main():
         # (삼성전자 소각 뒤 DART 59.20억 주 대 거래소 58.60억 주, 시가총액 1% 넘게 크게 나옴). 네이버 증권 시가총액 / 같은 응답의 현재가로
         # 거래소 상장주식수를 구해 0.3% 넘게 다르면 그 값. 시가총액이 억 원 단위로 반올림돼 있어 500억 원 이상 종목만 (반올림 오차 0.1% 이하)
         # 네이버 종가(mvc)가 이 행의 현재가나 전일 종가와 1% 안에서 같을 때만 (같은 날 시가총액이라는 확인). 무상증자, 유상증자, 소각이 반영된 거래소 주식 수
+        shs_ratio = 1.0
         mvc = (NAV.get(v["stock"]) or {}).get("mvc")
         if nvm and mvc and nvm >= 5e10 and issued and any(x and abs(mvc / x - 1) <= 0.01 for x in (price, tc.get("prev"))):
             krx_n = round(nvm / mvc)
             if 1 / 2.5 <= issued / krx_n <= 2.5 and abs(issued / krx_n - 1) > 0.003:
                 shs_fix[0] += 1
+                shs_ratio = krx_n / issued
                 tr_ = sh.get("treasury")
                 sh = dict(sh, issued=krx_n, treasury=(tr_ if tr_ is not None and tr_ < krx_n else None))
                 issued = krx_n
@@ -1460,6 +1462,10 @@ def main():
         # 분기 보고서의 주당이익이 누적, 3개월 열을 섞어 적었거나 단위가 틀린 경우: 같은 4개 분기 순이익과 부호가 다르면
         # 4분기 합 EPS를 쓰지 않고 네이버 증권 EPS(부호가 순이익과 같을 때), 그것도 아니면 비움 (씨테크 -457원, 순이익 +139억 원 등).
         # 4분기 합 EPS가 없어 사업연도 EPS가 남은 경우도 같음 (팩커스 사업연도 502원, 최근 4분기 순이익 -26억 원)
+        # 무상증자, 대규모 유상증자 등으로 주식 수가 15% 넘게 바뀌었으면 보고서 EPS는 옛 주식 수 기준: 네이버 증권 EPS(같은 부호)로
+        ne0 = (nv or {}).get("eps")
+        if abs(shs_ratio - 1) > 0.15 and ne0 and row.get("eps") and (ne0 > 0) == (row["eps"] > 0):
+            row["eps"] = ne0
         et = row.get("eps")
         if nchk and et and (nchk > 0) != (et > 0):
             ne_ = (nv or {}).get("eps")
