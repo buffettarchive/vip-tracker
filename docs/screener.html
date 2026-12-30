@@ -212,6 +212,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     <span class="total" id="total">Loading</span>
     <span class="sp"></span>
     <button class="btn-s" type="button" id="export">Export</button>
+    <button class="btn-s" type="button" data-copy="#res">Copy Table</button>
     <div class="pager" id="ptop"></div>
   </div>
   <div class="tw"><table class="res" id="res"></table></div>
@@ -243,10 +244,10 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   function f1(v){ return v == null ? "-" : v.toLocaleString("en-US", {minimumFractionDigits:1, maximumFractionDigits:1}); }
   function int(v){ return v == null ? "-" : Math.round(v).toLocaleString("en-US"); }
   // KRW / USD (same switch and saved choice as the quote page statements): money columns in won or dollars
-  function U(){ return !ETFM && window.KS_CUR && KS_CUR() === "USD" && META && META.fx; }
+  function U(){ return window.KS_CUR && KS_CUR() === "USD" && META && META.fx; }
   var ULAB = {mcap_usd:"Market Cap ($)", price:"Price ($)", sales:"Sales ($M)", op:"Op Inc ($M)", ni:"Net Inc ($M)", eq:"Equity ($M)", bb90:"Buyback 90D ($M)", tgt:"Target ($)", ctv90:"Contract Amt 90D ($M)", eps:"EPS FY ($)"};
-  var KLAB = {mcap_usd:"Market Cap (KRW)"};
-  function hl(k){ return ETFM ? C[k][0] : U() ? (ULAB[k] || C[k][0]) : (KLAB[k] || C[k][0]); }
+  var KLAB = {mcap_usd:"Market Cap (KRW)", aum_usd:"AUM (KRW)"};
+  function hl(k){ return U() ? (ULAB[k] || C[k][0]) : (KLAB[k] || C[k][0]); }
   function usdm(v){ return v == null ? "-" : f1(v / META.fx / 1e6); }
   function pc(v){ return v == null ? "-" : '<span class="' + (v > 0 ? "up" : v < 0 ? "dn" : "") + '">' + f2(v) + '%</span>'; }
   function pn(v){ return v == null ? "-" : f2(v) + "%"; }
@@ -443,7 +444,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     "Any":"전체","None (all stocks)":"없음 (전 종목)","Top Gainers":"상승률 상위","Top Losers":"하락률 상위","New High":"신고가","New Low":"신저가","Most Active":"거래량 상위","Unusual Volume":"이상 거래량","Most Volatile":"변동성 상위","Overbought":"과매수","Oversold":"과매도","Up Gaps":"상승 갭","Down Gaps":"하락 갭","Insider Buying Cluster":"내부자 집단 매수","Buyback Announced":"자사주 매입 공시","Price Crossed SMA50 Above":"50일선 상향 돌파","Golden Cross (SMA50 above SMA200)":"골든크로스","Death Cross (SMA50 below SMA200)":"데드크로스",
     "Horizontal S/R":"수평 지지, 저항","TL Resistance":"추세선 저항","TL Support":"추세선 지지","Wedge Up":"상승 쐐기","Wedge Down":"하락 쐐기","Triangle Ascending":"상승 삼각형","Triangle Descending":"하락 삼각형","Wedge":"쐐기","Channel Up":"상승 채널","Channel Down":"하락 채널","Double Top":"이중 천장","Double Bottom":"이중 바닥","Multiple Top":"다중 천장","Multiple Bottom":"다중 바닥","Head & Shoulders":"헤드앤숄더","Head & Shoulders Inverse":"역헤드앤숄더",
     "Long Lower Shadow":"긴 아래꼬리","Long Upper Shadow":"긴 위꼬리","Hammer":"망치형","Inverted Hammer":"역망치형","Hanging Man":"교수형","Spinning Top White":"팽이형 양봉","Spinning Top Black":"팽이형 음봉","Doji":"도지","Dragonfly Doji":"잠자리 도지","Gravestone Doji":"비석 도지","Marubozu White":"장대 양봉","Marubozu Black":"장대 음봉","Bullish Engulfing":"상승 장악형","Bearish Engulfing":"하락 장악형",
-    "Ticker":"종목코드","Technology":"기술","Industrials":"산업재","Consumer Cyclical":"경기소비재","Consumer Defensive":"필수소비재","Healthcare":"헬스케어","Financial":"금융","Communication Services":"커뮤니케이션","Basic Materials":"소재","Energy":"에너지","Utilities":"유틸리티","Real Estate":"부동산","Company":"회사","Market Cap ($)":"시가총액($)","Market Cap (KRW)":"시가총액(원)","Price ($)":"주가($)","Sales ($M)":"매출(백만 달러)","Op Inc ($M)":"영업이익(백만 달러)","Net Inc ($M)":"순이익(백만 달러)","Equity ($M)":"자본(백만 달러)","Buyback 90D ($M)":"자사주 매입 90일(백만 달러)","Target ($)":"목표가($)","Contract Amt 90D ($M)":"계약 금액 90일(백만 달러)","EPS FY ($)":"EPS($)","Price (KRW)":"주가(원)","Volume":"거래량","No.":"번호","Order by":"정렬","Signal":"신호","Reset Filters":"필터 초기화","Filters":"필터","Export":"내보내기","Foreign Ownership":"외국인 지분율","Institutional Transactions":"기관 순매수 (20일)","Forward P/E":"예상 PER","PEG":"PEG","EPS Growth Next Year":"내년 EPS 성장률","All-Time High/Low":"사상 최고가, 최저가","News Keywords":"공시 키워드","IPO Date":"상장일","Earnings":"실적","Dividend":"배당","Share Buyback":"자사주 매입","Share Cancellation":"자사주 소각","M&A, Split or Asset Deal":"인수합병, 분할, 자산 거래","Supply Contract":"공급계약","Rights Offering":"유상증자","Convertible Bonds":"전환사채 등","Change in Control":"최대주주 변경","Lawsuit":"소송","Shareholder Meeting":"주주총회","Trading Halt or Warning":"거래정지, 관리종목","In the last week":"최근 1주","In the last month":"최근 1개월","In the last quarter":"최근 3개월","In the last year":"최근 1년","In the last 2 years":"최근 2년","In the last 3 years":"최근 3년","In the last 5 years":"최근 5년","More than a year ago":"1년 이상 전","More than 5 years ago":"5년 이상 전","More than 10 years ago":"10년 이상 전","More than 15 years ago":"15년 이상 전","More than 20 years ago":"20년 이상 전"};
+    "Ticker":"종목코드","Technology":"기술","Industrials":"산업재","Consumer Cyclical":"경기소비재","Consumer Defensive":"필수소비재","Healthcare":"헬스케어","Financial":"금융","Communication Services":"커뮤니케이션","Basic Materials":"소재","Energy":"에너지","Utilities":"유틸리티","Real Estate":"부동산","Company":"회사","Market Cap ($)":"시가총액($)","Market Cap (KRW)":"시가총액(원)","AUM (KRW)":"순자산(원)","ETF Name":"ETF 이름","Single Category":"카테고리","Tags":"태그","Region":"지역","Price ($)":"주가($)","Sales ($M)":"매출(백만 달러)","Op Inc ($M)":"영업이익(백만 달러)","Net Inc ($M)":"순이익(백만 달러)","Equity ($M)":"자본(백만 달러)","Buyback 90D ($M)":"자사주 매입 90일(백만 달러)","Target ($)":"목표가($)","Contract Amt 90D ($M)":"계약 금액 90일(백만 달러)","EPS FY ($)":"EPS($)","Price (KRW)":"주가(원)","Volume":"거래량","No.":"번호","Order by":"정렬","Signal":"신호","Reset Filters":"필터 초기화","Filters":"필터","Export":"내보내기","Foreign Ownership":"외국인 지분율","Institutional Transactions":"기관 순매수 (20일)","Forward P/E":"예상 PER","PEG":"PEG","EPS Growth Next Year":"내년 EPS 성장률","All-Time High/Low":"사상 최고가, 최저가","News Keywords":"공시 키워드","IPO Date":"상장일","Earnings":"실적","Dividend":"배당","Share Buyback":"자사주 매입","Share Cancellation":"자사주 소각","M&A, Split or Asset Deal":"인수합병, 분할, 자산 거래","Supply Contract":"공급계약","Rights Offering":"유상증자","Convertible Bonds":"전환사채 등","Change in Control":"최대주주 변경","Lawsuit":"소송","Shareholder Meeting":"주주총회","Trading Halt or Warning":"거래정지, 관리종목","In the last week":"최근 1주","In the last month":"최근 1개월","In the last quarter":"최근 3개월","In the last year":"최근 1년","In the last 2 years":"최근 2년","In the last 3 years":"최근 3년","In the last 5 years":"최근 5년","More than a year ago":"1년 이상 전","More than 5 years ago":"5년 이상 전","More than 10 years ago":"10년 이상 전","More than 15 years ago":"15년 이상 전","More than 20 years ago":"20년 이상 전"};
   var KR = [[/^Over (.+)$/, "$1 초과"], [/^Under (.+)$/, "$1 미만"], [/^Positive \(>0%?\)$/, "양수"], [/^Negative \(<0%?\)$/, "음수"], [/^Positive Low \(0-10%\)$/, "0~10%"], [/^High \(>(.+)\)$/, "높음 ($1 초과)"], [/^Low \(<(.+)\)$/, "낮음 ($1 미만)"], [/^Very High \(>(.+)\)$/, "매우 높음 ($1 초과)"],
     [/^Very Positive \(>(.+)\)$/, "매우 높음 ($1 초과)"], [/^Very Negative \(<(.+)\)$/, "매우 낮음 ($1 미만)"], [/^Profitable \(>0\)$/, "흑자"], [/^None \(0%\)$/, "없음 (0%)"], [/^Up$/, "상승"], [/^Down$/, "하락"], [/^Up (.+)$/, "$1 이상 상승"], [/^Down (.+)$/, "$1 이상 하락"],
     [/^Today (.+)$/, "오늘 $1"], [/^Week (.+)$/, "1주 $1"], [/^Month (.+)$/, "1개월 $1"], [/^Quarter (.+)$/, "3개월 $1"], [/^Half (.+)$/, "6개월 $1"], [/^Year (.+)$/, "1년 $1"], [/^YTD (.+)$/, "연초 이후 $1"], [/^3 Year (.+)$/, "3년 $1"], [/^5 Year (.+)$/, "5년 $1"],
@@ -533,7 +534,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       case "tag": return esc((KO ? r.tagk : r.tag) || "-");
       case "iss": return esc((KO ? r.issk : r.iss) || "-");
       case "idx": return esc((KO ? r.idxk : r.idx) || "-");
-      case "aum_usd": return big(r.aum_usd);
+      case "aum_usd": return U() ? big(r.aum_usd) : big(r.aum);
       case "f1m": case "f3m": case "fytd": case "r1y": case "r3y": case "r5y": case "pmtd": case "p10y": case "dev": return pc(r[k]);
       case "fee": return r.fee == null ? "-" : (r.fee < 0.1 ? (+r.fee.toFixed(4)) : f2(r.fee)) + "%";
       case "te": return pn(r.te);
@@ -959,7 +960,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     var q = function(v){ v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var csv = cols.join(",") + "\n" + LAST.map(function(r){ return cols.map(function(k){ return q(r[k]); }).join(","); }).join("\n");
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], {type:"text/csv"}));
-    a.download = "korean-stocks-screener-" + (META.updated || "").slice(0, 10) + ".csv"; document.body.appendChild(a); a.click();
+    a.download = (ETFM ? "korean-etf-screener-" : "korean-stocks-screener-") + String(META.updated || META.asof || new Date().toISOString()).slice(0, 10) + ".csv"; document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 5000);
     if (window.gtag) gtag("event", "screener_export", { rows: LAST.length });
   }
