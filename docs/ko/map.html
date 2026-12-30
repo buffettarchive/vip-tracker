@@ -116,7 +116,7 @@
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
-<script src="fv.js?v=11"></script>
+<script src="fv.js?v=12"></script>
 <script src="fvmap.js?v=2"></script>
 <script>
 (function(){
@@ -146,7 +146,7 @@
   $("#filters").addEventListener("click", function(e){ var a = e.target.closest("a[data-m]"); if (!a) return; e.preventDefault(); mk = a.getAttribute("data-m"); draw(); });
   $("#tf").onchange = function(){ tf = this.value; draw(); };
   window.addEventListener("resize", function(){ hm.layout(); hm.paint(); });
-  fetch("screener.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ return r.json(); }).then(function(S){
+  (window.FV && FV.screenerData ? FV.screenerData() : fetch("screener.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ return r.json(); })).then(function(S){
     var f = S.meta.fields;
     ROWS = S.rows.map(function(a){ var o = {}; f.forEach(function(k, i){ o[k] = a[i]; }); return o; }).filter(function(r){ return r.price; });
     draw();

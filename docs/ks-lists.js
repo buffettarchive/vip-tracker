@@ -13,12 +13,16 @@
     if (Q) return Promise.resolve(Q);
     if (QP) return QP;
     var t = "?ts=" + Math.floor(Date.now() / 600000);
-    var one = function(u, etf){ return fetch(u + t).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    // 열 단위 파일(screener.c.json, etf.c.json)을 먼저, 없거나 깨지면 행 단위 파일
+    var cols = function(j){ var C = j && j.cols; if (!C || !j.meta || C.length !== j.meta.fields.length) throw 0; var n = C.length ? C[0].length : 0, rows = new Array(n);
+      for (var i = 0; i < n; i++){ var a = new Array(C.length); for (var k = 0; k < C.length; k++) a[k] = C[k][i]; rows[i] = a; } return {meta: j.meta, rows: rows}; };
+    var get2 = function(u){ return fetch(u.replace(".json", ".c.json") + t).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(cols).catch(function(){ return fetch(u + t).then(function(r){ return r.ok ? r.json() : null; }); }); };
+    var one = function(u, etf){ return get2(u).then(function(j){
       if (!j) return [];
       var f = j.meta.fields;
       return j.rows.map(function(a){ var o = {}; for (var i = 0; i < f.length; i++) o[f[i]] = a[i]; o.etf = etf; if (etf){ o.mcap = o.aum; o.mcap_usd = o.aum_usd; o.x = "ETF"; if (!o.name) o.name = o.ko; } return o; });
     }).catch(function(){ return []; }); };
-    QP = Promise.all([fetch("screener.json" + t).then(function(r){ return r.json(); }).catch(function(){ return null; }), one("etf.json", true)]).then(function(r){
+    QP = Promise.all([get2("screener.json").catch(function(){ return null; }), one("etf.json", true)]).then(function(r){
       var m = {}, s = r[0], fx = s && s.meta && s.meta.fx;
       if (s){ var f = s.meta.fields; s.rows.forEach(function(a){ var o = {}; for (var i = 0; i < f.length; i++) o[f[i]] = a[i]; m[o.t] = o; }); }
       r[1].forEach(function(o){ if (!m[o.t]) m[o.t] = o; });

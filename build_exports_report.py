@@ -111,7 +111,7 @@ def main():
 <!--fv:foot-->
 {foot}
 <!--/fv:foot-->
-<script src="fv.js?v=11"></script>
+<script src="fv.js?v=12"></script>
 </body>
 </html>
 """

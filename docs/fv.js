@@ -276,5 +276,15 @@
     go.onclick = add;
     q.addEventListener("keydown", function(e){ if (e.key === "Enter") add(); });
   })();
-  window.FV = { org: org, KO: KO, T: T, esc: esc, vol: vol, pct: pct, spct: spct, price: price, cls: cls, stock: stock, kst: kst };
+  // 스크리너 자료 {meta, rows}: 열 단위 파일(gzip 약 20% 작음)을 먼저, 없거나 깨지면 행 단위 파일
+  function screenerData(ts){
+    var q = "?t=" + (ts || Math.floor(Date.now() / 300000));
+    return fetch(ROOT + "screener.c.json" + q).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(j){
+      var C = j.cols; if (!C || !j.meta || C.length !== j.meta.fields.length) throw 0;
+      var n = C.length ? C[0].length : 0, rows = new Array(n);
+      for (var i = 0; i < n; i++){ var a = new Array(C.length); for (var k = 0; k < C.length; k++) a[k] = C[k][i]; rows[i] = a; }
+      return {meta: j.meta, rows: rows};
+    }).catch(function(){ return fetch(ROOT + "screener.json" + q).then(function(r){ return r.json(); }); });
+  }
+  window.FV = { org: org, KO: KO, T: T, esc: esc, vol: vol, pct: pct, spct: spct, price: price, cls: cls, stock: stock, kst: kst, screenerData: screenerData };
 })();

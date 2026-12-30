@@ -312,7 +312,7 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
   <script type="application/json" id="qd">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </main>
 {footer}
-<script src="fv.js?v=11"></script>
+<script src="fv.js?v=12"></script>
 <script src="stock/stock.js?v=12"></script>
 </body>
 </html>

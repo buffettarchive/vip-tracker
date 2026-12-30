@@ -168,7 +168,7 @@ table.gt .up{color:#34c062} table.gt .dn{color:#fb5057}
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
-<script src="fv.js?v=11"></script>
+<script src="fv.js?v=12"></script>
 <script src="fvmap.js?v=3"></script>
 <script>
 (function(){
@@ -466,7 +466,7 @@ table.gt .up{color:#34c062} table.gt .dn{color:#fb5057}
     else maps(data);
     if (window.KS_ADFILL) window.KS_ADFILL();   // ad boxes drawn after page load
   }
-  fetch("screener.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ return r.json(); }).then(function(S){
+  (window.FV && FV.screenerData ? FV.screenerData() : fetch("screener.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ return r.json(); })).then(function(S){
     var f = S.meta.fields; META = S.meta;
     ROWS = S.rows.map(function(a){ var o = {}; f.forEach(function(k, i){ o[k] = a[i]; }); return o; }).filter(function(r){ return r.price; });
     ROWS.forEach(function(r){ if (r.ind && !IND[r.ind]) IND[r.ind] = {sec: r.sec, indk: r.indk}; });

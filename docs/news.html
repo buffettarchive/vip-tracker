@@ -47,6 +47,10 @@
 .vb{display:flex;align-items:center;gap:3px;color:#a3a8b9;font-size:12px}
 .vb span{margin-right:6px}
 .vb button{height:24px;padding:0 6px;border-radius:6px;border:.67px solid transparent;background:transparent;color:#c3c6d0;font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.nf{display:flex;align-items:center;gap:12px;margin:10px 0 12px}
+.nf input[type=search]{width:320px;height:30px;padding:0 10px;border-radius:6px;border:.67px solid #4c5263;background:#2c303b;color:#f3f3f5;font:inherit;font-size:13px}
+.nf label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#c3c6d0;cursor:pointer}.nf label input{margin:0;accent-color:#1c6fd1}
+.nf .n{font-size:12px;color:#a3a8b9}
 .vb button.on{border-color:#2f91ef;background:rgba(107,114,128,.3);color:#f3f3f5}
 table.nt{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:12px;font-weight:420}
 table.nt td{background:#22262f;border-top:.67px solid #353945;line-height:20px;height:26.7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -129,6 +133,7 @@ table.rt tr:last-child td:last-child{border-radius:0 0 6px 0}
 <div class="ntb"><div class="in" id="ntabs"></div></div>
 <main class="wrap">
   <h1 style="position:absolute;left:-9999px">Korean stock market news</h1>
+  <div class="nf" id="nf"></div>
   <div class="ncols">
     <section><div class="nh"><h2 id="lh">News</h2></div><table class="nt" id="left"></table></section>
     <section><div class="nh"><h2 id="rh">Research</h2><div class="vb" id="vb"></div></div><table class="nt rt" id="right"></table></section>
@@ -141,14 +146,31 @@ table.rt tr:last-child td:last-child{border-radius:0 0 6px 0}
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
-<script src="fv.js?v=11"></script>
+<script src="fv.js?v=12"></script>
 <script>
 (function(){
   var F = window.FV, KO = F.KO, T = F.T, E = F.esc, $ = function(s){ return document.querySelector(s); };
   var P = new URLSearchParams(location.search), tab = P.get("v") || "market", by = P.get("by") || "time";
+  // 검색어(?q=)와 My Watchlist(?wl=1): 헤드라인은 제목, 매체, 리포트는 제목, 회사, 종목코드, 증권사에서 찾음.
+  // 관심종목 헤드라인은 제목에 든 회사 이름(한글명, 4자 이상 영문명)으로 찾음
+  var q = (P.get("q") || "").trim(), WL = {}, nWL = 0, WN = [];
+  try { (JSON.parse(localStorage.getItem("ks_wl") || "[]") || []).forEach(function(l){ (l.t || []).forEach(function(x){ var k = x && (x[0] || x); if (k && !WL[k]){ WL[k] = 1; nWL++; } }); }); } catch (e) {}
+  var wlOnly = nWL > 0 && (P.get("wl") === "1" || (P.get("wl") !== "0" && (function(){ try { return localStorage.getItem("ks_news_wl") === "1"; } catch (e) { return false; } })()));
+  function lc(v){ return String(v || "").toLowerCase(); }
+  function hitNews(x){
+    var t = lc(x[2]) + " " + lc(x[3]) + " " + lc(x[1]) + " " + lc(SRCEN[x[1]]);
+    if (q && t.indexOf(lc(q)) < 0) return false;
+    if (wlOnly && !WN.some(function(n){ return n.re.test(n.ko ? x[2] : (x[3] || "")); })) return false;
+    return true;
+  }
+  function hitRes(r){
+    if (q && (lc(r[4]) + " " + lc(r[5]) + " " + lc(r[3]) + " " + lc(r[2]) + " " + lc(r[1]) + " " + lc(BROKER[r[1]])).indexOf(lc(q)) < 0) return false;
+    return !wlOnly || !!WL[r[2]];
+  }
+  function syncUrl(){ var p = new URLSearchParams(location.search); if (q) p.set("q", q); else p.delete("q"); if (nWL) p.set("wl", wlOnly ? "1" : "0"); history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p.toString() : "")); }
   var TABS = [["market","Market News","시장 뉴스"],["stocks","Most Read","많이 본 뉴스"],["breaking","Breaking News","실시간 속보"]];
   if (!TABS.some(function(t){ return t[0] === tab; })) tab = "market";
-  $("#ntabs").innerHTML = TABS.map(function(t){ return '<a href="news.html?v=' + t[0] + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + T(t[1], t[2]) + '</a>'; }).join("");
+  $("#ntabs").innerHTML = TABS.map(function(t){ return '<a href="news.html?v=' + t[0] + (q ? "&q=" + encodeURIComponent(q) : "") + (wlOnly ? "&wl=1" : "") + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + T(t[1], t[2]) + '</a>'; }).join("");
   // two letter source marks in the 22px square where finviz.com shows the outlet logo
   var SRC = {"한국경제":"HK","매일경제":"MK","머니투데이":"MT","이데일리":"ED","연합뉴스":"YN","서울경제":"SE","아시아경제":"AE","파이낸셜뉴스":"FN","헤럴드경제":"HD","조선비즈":"CB","뉴스1":"N1","뉴시스":"NS","비즈워치":"BW","한국경제TV":"WT","SBS Biz":"SB","조선일보":"CS","중앙일보":"JA","동아일보":"DA","한겨레":"HG","경향신문":"KH","데일리안":"DL","머니S":"MS","이투데이":"ET","블로터":"BL","디지털타임스":"DT","전자신문":"EN","노컷뉴스":"NC","YTN":"YT","KBS":"KB","MBC":"MB","SBS":"SB","인포스탁":"IS"};
   var SRCEN = {"한국경제":"Korea Economic Daily","매일경제":"Maeil Business","머니투데이":"Money Today","이데일리":"Edaily","연합뉴스":"Yonhap","서울경제":"Seoul Economic Daily","아시아경제":"Asia Economy","파이낸셜뉴스":"Financial News","헤럴드경제":"Herald Business","조선비즈":"Chosun Biz","뉴스1":"News1","뉴시스":"Newsis","비즈워치":"BizWatch","한국경제TV":"WOW TV","조선일보":"Chosun Ilbo","중앙일보":"JoongAng","동아일보":"Dong-A","머니S":"Money S","이투데이":"eToday","디지털타임스":"Digital Times","전자신문":"Electronic Times","인포스탁":"Infostock"};
@@ -158,7 +180,7 @@ table.rt tr:last-child td:last-child{border-radius:0 0 6px 0}
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   function day(ep){ var d = kst(ep); return KO ? (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일" : MON[d.getUTCMonth()] + "-" + ("0" + d.getUTCDate()).slice(-2) + "-" + String(d.getUTCFullYear()).slice(2); }
   function newsRows(list){
-    if (!list.length) return '<tr class="empty"><td colspan="3">' + T("News is loading with the next update.", "다음 갱신 때 뉴스를 불러옵니다.") + '</td></tr>';
+    if (!list.length) return '<tr class="empty"><td colspan="3">' + ((q || wlOnly) ? T("No headlines match.", "맞는 뉴스가 없습니다.") : T("News is loading with the next update.", "다음 갱신 때 뉴스를 불러옵니다.")) + '</td></tr>';
     var h = "", last = "", today = day(Date.now() / 1000);
     list.forEach(function(x){
       var dk = x[0] ? day(x[0]) : "";
@@ -188,14 +210,33 @@ table.rt tr:last-child td:last-child{border-radius:0 0 6px 0}
         + '<td class="lk">' + (r[6] ? '<a href="' + E(r[6]) + '" target="_blank" rel="noopener" title="' + E(r[4] || "") + '">' + E(title || "") + '</a>' : E(title || "")) + '</td>'
         + '<td class="rk">' + E(rk) + '</td></tr>';
     });
-    return list.length ? h : '<tr class="empty"><td colspan="4">' + T("No recent reports.", "최근 리포트가 없습니다.") + '</td></tr>';
+    return list.length ? h : '<tr class="empty"><td colspan="4">' + ((q || wlOnly) ? T("No reports match.", "맞는 리포트가 없습니다.") : T("No recent reports.", "최근 리포트가 없습니다.")) + '</td></tr>';
   }
   $("#lh").textContent = T("News", "뉴스"); $("#rh").textContent = T("Research", "증권사 리포트");
   $("#vb").innerHTML = '<span>' + T("View by", "보기") + '</span>' + [["time","Time","시간"],["source","Source","증권사"]].map(function(x){ return '<button type="button" data-b="' + x[0] + '"' + (x[0] === by ? ' class="on"' : '') + '>' + T(x[1], x[2]) + '</button>'; }).join("");
   fetch("news.json?t=" + Math.floor(Date.now() / 300000)).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(N){
-    $("#left").innerHTML = newsRows(N[tab] || []);
-    var draw = function(){ $("#right").className = "nt rt" + (by === "source" ? " bys" : ""); $("#right").innerHTML = researchRows(N.research || []); };
-    draw();
+    var NL = N[tab] || [], RL = N.research || [];
+    var draw = function(){
+      var a = NL.filter(hitNews), b = RL.filter(hitRes);
+      $("#left").innerHTML = newsRows(a);
+      $("#right").className = "nt rt" + (by === "source" ? " bys" : ""); $("#right").innerHTML = researchRows(b);
+      var n = $("#nn"); if (n) n.textContent = (q || wlOnly) ? T(a.length + " headlines, " + b.length + " reports", "뉴스 " + a.length + "건, 리포트 " + b.length + "건") : "";
+    };
+    $("#nf").innerHTML = '<input type="search" id="nq" placeholder="' + E(T("Filter headlines and reports", "뉴스, 리포트 검색")) + '" aria-label="' + E(T("Filter headlines and reports", "뉴스, 리포트 검색")) + '" value="' + E(q) + '">'
+      + (nWL ? '<label><input type="checkbox" id="nwl"' + (wlOnly ? " checked" : "") + '> ' + T("My Watchlist", "내 관심종목") + '</label>' : '') + '<span class="n" id="nn"></span>';
+    var tmr = null;
+    $("#nq").addEventListener("input", function(){ var v = this.value; clearTimeout(tmr); tmr = setTimeout(function(){ q = v.trim(); syncUrl(); draw(); }, 150); });
+    var wc = $("#nwl"), names = function(){
+      if (!wlOnly || WN.length) return Promise.resolve();
+      return fetch("/stock/search.json").then(function(r){ return r.json(); }).then(function(L){
+        var esc = function(v){ return v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+        L.forEach(function(r){ if (!WL[r[0]]) return;
+          if (r[2] && r[2].length >= 2) WN.push({ko: 1, re: new RegExp(esc(r[2]))});
+          if (r[1] && r[1].replace(/[^A-Za-z]/g, "").length >= 4) WN.push({ko: 0, re: new RegExp("\\b" + esc(r[1]) + "\\b", "i")}); });
+      }).catch(function(){});
+    };
+    if (wc) wc.onchange = function(){ wlOnly = this.checked; try { localStorage.setItem("ks_news_wl", wlOnly ? "1" : "0"); } catch (e) {} syncUrl(); names().then(draw); };
+    names().then(draw);
     [].forEach.call(document.querySelectorAll("#vb button"), function(b){ b.onclick = function(){ by = b.getAttribute("data-b"); [].forEach.call(document.querySelectorAll("#vb button"), function(x){ x.classList.toggle("on", x === b); }); draw(); history.replaceState(null, "", "news.html?v=" + tab + (by !== "time" ? "&by=" + by : "")); }; });
   }).catch(function(){ $("#left").innerHTML = newsRows([]); $("#right").innerHTML = researchRows([]); });
 })();

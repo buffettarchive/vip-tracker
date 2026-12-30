@@ -862,3 +862,18 @@ Before -> After
   - 관심종목 요약(평균 P/E 등)은 넣지 않음: 표의 P/E, 배당, 수익률 칸과 Compare로 충분.
 - 3 자율 선정: 한국어판 링크가 영문판으로 빠지는 문제 전체 정리. 페이지들이 base href="/"라 "screener.html?s=gain" 같은 상대 주소가 영문판을 가리켰음. 한국어 홈의 신호 표 링크, 그룹의 섹터 링크, 지도와 뉴스 탭, 내부자의 Open in Screener, 로고 등. fv.js에서 한국어판이 있는 화면으로 가는 링크만 /ko/로 바꿈(누르거나 새 탭으로 열 때), English 전환 링크는 그대로. 한국어판 18화면을 훑어 영문판으로 빠지는 링크 0(전환 링크 제외), 홈, 뉴스, 지도, 그룹, 내부자, 일정에서 눌러 한국어판에 머무는 것 확인.
 - 검증: 종목 하위 화면 콘솔 32개 오류 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0, em dash 0. fv.js v=11, ks-lists.js v=3.
+
+## 2026-12-30 17차
+- 1 뉴스(/news.html, /ko/news.html):
+  - 이미 있음: 세 탭, 리포트 Time, Source 보기, 머리말 검색, RSS.
+  - 추가: 검색창 하나로 헤드라인(제목 영문, 한글, 매체)과 리포트(제목, 회사, 종목코드, 증권사)를 함께 거름. 주소(?q=)에 남아 그대로 공유됨. 거르면 건수 표시(뉴스 n건, 리포트 n건).
+  - 추가: My Watchlist(내 관심종목). 리포트는 종목코드로, 헤드라인은 제목에 든 회사 이름(한글명, 4자 이상 영문명)으로 찾음. 주소(?wl=1)와 브라우저에 기억. 예: SK hynix, Samsung Electronics, NAVER가 든 관심종목이면 헤드라인 23건, 리포트 4건.
+  - 탭을 옮겨도 검색어, 관심종목 조건 유지. 한국어판 탭 링크는 16차 처리로 한국어판에 머묾.
+  - 별도 공유 단추는 넣지 않음: 조건이 주소에 남아 주소를 그대로 보내면 됨.
+- 2 지도, 그룹, 수출 통계(영문, 한국어):
+  - 콘솔 오류 0, 화면 NaN, undefined 0, 같은 JSON 중복 요청 0, 한국어판 링크 이탈 0(16차 처리).
+  - 지도, 그룹이 screener.json 전체(gzip 약 820KB)를 받던 것을 열 단위 screener.c.json(약 640KB)으로(fv.js의 공용 함수, 없으면 screener.json). 지도 그림과 그룹 표가 원래 파일로 그린 것과 같음(8개 화면 비교).
+  - 수출 통계는 화면마다 필요한 파일만 받음(gzip 합계 약 400KB). 문제 없음.
+  - 모바일 넘침: 사이트 전체가 Finviz처럼 1440px 고정 화면이라 해당 없음.
+- 3 자율 선정: 관심종목, 포트폴리오, 차트 화면의 시세(ks-lists.js)도 screener.c.json, etf.c.json으로(gzip 약 1,180KB → 935KB). 화면 내용은 같음. 그 밖의 큰 개선점은 이번 점검에서 더 보이지 않음.
+- 검증: 종목 하위 화면 콘솔 32개 오류 0, 한국어판 18화면 링크 이탈 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0, em dash 0. fv.js v=12, ks-lists.js v=4.
