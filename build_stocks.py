@@ -897,6 +897,8 @@ def _ko_word(w):
     k = re.sub(r"\s+", "", w)
     if k in KO_WORDS:
         return KO_WORDS[k]
+    if w in ENTITY_EN or k in ENTITY_EN:
+        return ENTITY_EN.get(w) or ENTITY_EN[k]
     if k in KO2EN:
         return KO2EN[k]
     nm_ = ((globals().get("EN") or {}).get("names") or {}).get(k)

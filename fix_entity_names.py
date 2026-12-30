@@ -37,6 +37,36 @@ def main():
                 continue
             if re.search(r"[a-z]{9,}", en) and ko not in cache:
                 want.add(ko)
+    # 영문 프로필 글 속 한글 이름 (화면에서는 로마자로 바뀜): 상장사가 아닌 4자 이상 한글 덩어리
+    run = re.compile(r"[A-Za-z0-9&.+-]*[가-힣][가-힣A-Za-z0-9&.+-]*")
+    listed = set()
+    try:
+        scr = json.load(open("docs/screener.json", encoding="utf-8"))
+        listed = {re.sub(r"\s+", "", r[2]) for r in scr["rows"] if r[2]}
+    except Exception:
+        pass
+    def strings(o):
+        if isinstance(o, str):
+            yield o
+        elif isinstance(o, list):
+            for x in o:
+                yield from strings(x)
+        elif isinstance(o, dict):
+            for k, v in o.items():
+                if k != "ko":
+                    yield from strings(v)
+    for f in glob.glob("screener_cache/profiles/*.json") + glob.glob("screener_cache/notes/*.json"):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        for x in strings(d):
+            for m in run.findall(x):
+                k = m.strip(".,")
+                if re.search(r"\d", k) and re.search(r"원|억|조|만", k):
+                    continue                          # 금액 단위는 빌드에서 KRW로 바꿈
+                if len(re.sub(r"[^가-힣]", "", k)) >= 3 and k not in listed and k not in cache and not re.fullmatch(r"[가-힣]{2,4}", k):
+                    want.add(k)
     want = sorted(want)
     print(f"번역할 이름 {len(want)}개 (기존 {len(cache)}개)")
     for i in range(0, len(want), 200):
