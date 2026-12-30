@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T13:34:41Z",
+  "updated_at": "2026-12-30T14:35:19Z",
   "quotes": {
     "KOSPI": {
       "price": 5177.8,
@@ -14,16 +14,16 @@
       "change_pct": 2.27
     },
     "S&P 500": {
-      "price": 7393.4,
-      "prev_close": 7418.97,
-      "change": -25.57,
-      "change_pct": -0.34
+      "price": 7390.47,
+      "prev_close": 7393.4,
+      "change": -2.93,
+      "change_pct": -0.04
     },
     "USD/KRW": {
-      "price": 1332.98,
+      "price": 1333.33,
       "prev_close": 1337.14,
-      "change": -4.16,
-      "change_pct": -0.31
+      "change": -3.81,
+      "change_pct": -0.28
     },
     "KOSPI 200": {
       "price": 786.79,
@@ -32,16 +32,16 @@
       "change_pct": -1.67
     },
     "Nasdaq 100": {
-      "price": 27755.77,
-      "prev_close": 27924.63,
-      "change": -168.86,
-      "change_pct": -0.6
+      "price": 27785.63,
+      "prev_close": 27755.77,
+      "change": 29.86,
+      "change_pct": 0.11
     },
     "Dow": {
-      "price": 50455.94,
-      "prev_close": 50481.92,
-      "change": -25.98,
-      "change_pct": -0.05
+      "price": 50444.79,
+      "prev_close": 50455.94,
+      "change": -11.15,
+      "change_pct": -0.02
     },
     "Nikkei 225": {
       "price": 61060.46,
@@ -62,46 +62,46 @@
       "change_pct": 0.59
     },
     "Crude Oil": {
-      "price": 77.01,
+      "price": 77.28,
       "prev_close": 78.93,
-      "change": -1.92,
-      "change_pct": -2.43
+      "change": -1.65,
+      "change_pct": -2.09
     },
     "Gold": {
-      "price": 3536.1,
+      "price": 3556.0,
       "prev_close": 3564.2,
-      "change": -28.1,
-      "change_pct": -0.79
+      "change": -8.2,
+      "change_pct": -0.23
     },
     "JPY/KRW": {
-      "price": 8.18,
+      "price": 8.19,
       "prev_close": 8.22,
       "change": -0.04,
-      "change_pct": -0.53
+      "change_pct": -0.46
     },
     "EUR/KRW": {
-      "price": 1412.8,
+      "price": 1413.9,
       "prev_close": 1426.75,
-      "change": -13.95,
-      "change_pct": -0.98
+      "change": -12.85,
+      "change_pct": -0.9
     },
     "CNY/KRW": {
-      "price": 200.05,
+      "price": 200.04,
       "prev_close": 199.46,
-      "change": 0.59,
+      "change": 0.58,
       "change_pct": 0.29
     },
     "USD/JPY": {
-      "price": 162.46,
+      "price": 162.29,
       "prev_close": 162.58,
-      "change": -0.12,
-      "change_pct": -0.08
+      "change": -0.29,
+      "change_pct": -0.18
     },
     "10-Year Treasury": {
-      "price": 5.06,
-      "prev_close": 5.04,
-      "change": 0.03,
-      "change_pct": 0.56
+      "price": 5.08,
+      "prev_close": 5.06,
+      "change": 0.02,
+      "change_pct": 0.32
     },
     "Korea 10Y": {
       "price": 3.681,
@@ -2106,7 +2106,7 @@
         1336.25,
         1333.25,
         1337.14,
-        1333.04
+        1333.33
       ],
       "src": "Yahoo Finance"
     },
@@ -3787,7 +3787,7 @@
         1336.25,
         1333.25,
         1337.14,
-        1333.04
+        1333.69
       ],
       "src": "Yahoo Finance"
     }
