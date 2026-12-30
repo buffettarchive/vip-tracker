@@ -911,3 +911,8 @@ Before -> After
   - 사이트맵, 목록 첫 화면(By Customer), titles.json 검색, 종목 페이지 Stock Lists, llms.txt 연결. 목록 94 → 98.
 - 검증: 종목 하위 화면 콘솔 32개 오류 0, 스크린 변화 영문, 한국어 오류 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현(DART, customs data) 0, em dash 0.
 - 커밋: 0f92d79eb1(19차 본 작업), IndexNow 실행은 i18n 52777670603.
+
+## 2026-12-31 사용자 지시(개선 가능한 것 모두, 정확성 유지)
+
+- 제안 1 실행: 시가총액 상위 20 종목 title을 StockAnalysis 형식으로 시험. 예: Samsung Biologics (KRX:207940) Stock Price, Chart & News | koreanstocks. 21위 이하는 기존(회사명 (코드.KS) Stock Price and Quote). 1/14 무렵 상위 20과 21~100위 CTR 비교.
+- 제안 3 확인: 최대주주 이름 로마자 표기는 이미 바로잡혀 있음(YM Tech 최대주주 Cactus Buyout No. 9 Investment Association). 종목 페이지 전체에서 je N Ho, Tujajohap, Hapjahoesa류 로마자 0.

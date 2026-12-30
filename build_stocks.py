@@ -598,6 +598,7 @@ def contracts_html(t, n=15):
 
 
 EXPFIRM = {}
+TOP20 = set()
 TOP = set()            # 시가총액 상위 100 (제목과 설명문에 야후식 티커 005930.KS, 원화와 달러 가격)           # 기업별 수출 추정 (docs/exports_company.json): 종목 -> (요약, 월별 값)
 BIZ = {}
 BIZ_EN = {}
@@ -1874,7 +1875,11 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, " + (esc(tagline) + ". " if tagline else "") +
             "Business profile, revenue mix, ownership and governance, financial statements, analyst targets and insider trading, in English.")
     yt = f"{t}.{'KS' if r['x'] == 'KOSPI' else 'KQ'}"
-    title = f"{name} ({yt}) Stock Price and Quote | koreanstocks"      # 모든 종목 같은 형식 (야후식 티커)
+    if t in TOP20:
+        # 시가총액 상위 20은 stockanalysis.com 종목 페이지 제목 형식(KRX:코드)으로 시험 (2026-12-31부터 2주, 21~100위와 CTR 비교)
+        title = f"{name} (KRX:{t}) Stock Price, Chart & News | koreanstocks"
+    else:
+        title = f"{name} ({yt}) Stock Price and Quote | koreanstocks"      # 야후식 티커
     if t in TITLE_TEST:      # 2주 비교 시험 (ops/title-test.json): 상위 20 대형주만 StockAnalysis 형식
         title = f"{name} (KRX:{t}) Stock Price, Chart & News | koreanstocks"     # 회사명 + stock 검색어 (GSC: hybe stock, sk square stock)와 거래소:코드 검색어     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
     # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
@@ -2163,6 +2168,7 @@ def main():
     rows = [dict(zip(F, x)) for x in scr["rows"]]
     TOP.clear()
     TOP.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:100])
+    TOP20.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:20])
     TOP300.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:1000])      # 이름은 300이지만 상위 1,000까지 (7차)
     SUB.update(r["t"] for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0))[:200])
     LIST_IND.clear(); LIST_SEC.clear()
