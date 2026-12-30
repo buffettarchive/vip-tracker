@@ -5,7 +5,8 @@
 ## Main pages
 
 - [Stock screener](https://koreanstocks.net/screener.html): every KOSPI and KOSDAQ stock with valuation, financial, technical and ownership columns, in KRW or USD. Korean: https://koreanstocks.net/ko/screener.html
-- [ETF screener](https://koreanstocks.net/etf.html): every ETF listed in Korea by sponsor, expense ratio, assets, flows and returns.
+- [ETF screener](https://koreanstocks.net/etf.html): every ETF listed in Korea by sponsor, expense ratio, assets, flows and returns. Korean: https://koreanstocks.net/ko/etf.html
+- Screener presets: high dividend, low P/E, insider buying, buybacks, new supply contracts, export growers, US ADRs and EWY holdings.
 - [Market map](https://koreanstocks.net/map.html): KOSPI and KOSDAQ stocks by sector and industry, sized by market cap and colored by change.
 - [Groups](https://koreanstocks.net/groups.html): performance and valuation by sector, industry, market cap class and exchange.
 - [Insider trading](https://koreanstocks.net/insider.html): purchases and sales by executives and major shareholders, newest first.
@@ -26,7 +27,8 @@
 ## Company quote pages
 
 - URL pattern: https://koreanstocks.net/stock/{six-digit code}/ , for example https://koreanstocks.net/stock/005930/ (Samsung Electronics).
-- Snapshot table (market cap, P/E, P/S, P/B, EV/EBITDA, margins, growth, ownership), annual and quarterly income statement, balance sheet and cash flow, business profile, peer comparison, insider trades, supply contracts, analyst targets, governance and, where available, monthly export estimates.
+- Snapshot table (market cap, P/E, P/S, P/B, EV/EBITDA, margins, growth, ownership), annual and quarterly income statement, balance sheet and cash flow with 3 and 5 year growth rates, valuation against the industry median (P/E, P/B, P/S, P/FCF, ROE, operating margin, dividend yield, debt/equity), business profile, peer comparison, insider trades, supply contracts, analyst targets, governance and, where available, monthly export estimates.
+- Financial tables and the screeners switch between KRW and USD.
 - EWY Weight: the stock's weight in the iShares MSCI South Korea ETF (EWY), with the month of the holdings report.
 - NYSE ADR tickers are shown for the eight Korean companies with US ADRs.
 - The 200 largest stocks also have /financials/, /exports/ and /contracts/ pages, for example https://koreanstocks.net/stock/005930/financials/

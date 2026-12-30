@@ -9,4 +9,24 @@ Disallow: /ko/etf.html?
 Disallow: /watchlist.html?
 Disallow: /ko/watchlist.html?
 
+# AI search and answer engines: same access as everyone else
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /screener.html?
+Disallow: /ko/screener.html?
+Disallow: /etf.html?
+Disallow: /ko/etf.html?
+Disallow: /watchlist.html?
+Disallow: /ko/watchlist.html?
+
 Sitemap: https://koreanstocks.net/sitemap.xml

@@ -2167,7 +2167,27 @@ def main():
             ("/insider.html", "hourly", "0.9"), ("/ko/", "hourly", "0.8"), ("/ko/screener.html", "daily", "0.7"), ("/ko/map.html", "hourly", "0.7"),
             ("/ko/groups.html", "daily", "0.7"), ("/ko/insider.html", "hourly", "0.8"), ("/pricing.html", "monthly", "0.4"), ("/contact.html", "yearly", "0.3")]
     # 사이트맵을 페이지, 종목, ETF 세 파일로 나누고 sitemap.xml은 색인(index) 파일. ETF는 순자산 큰 순서, 상위 200개만 우선순위를 높임
+    # lastmod: 파일 내용이 실제로 바뀐 날 (주소별 내용 해시를 저장해 두고 비교). 종목 페이지는 기존 page_lastmod.json
+    import hashlib
+    ULM = load(f"{CACHE}/url_lastmod.json", {}) or {}
+    today_ = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+
+    def lm_of(loc):
+        fp = "docs" + loc + ("index.html" if loc.endswith("/") else "")
+        try:
+            h = hashlib.md5(open(fp, "rb").read()).hexdigest()[:12]
+        except Exception:
+            return None
+        old_ = ULM.get(loc)
+        if not old_ or old_[0] != h:
+            ULM[loc] = [h, today_]
+        return ULM[loc][1]
+
     def url(loc, lm=None, f="daily", pr="0.7"):
+        if lm is None and not loc.startswith("/stock/"):
+            lm = lm_of(loc)
+        elif lm is None:
+            lm = lm_of(loc)
         return f"  <url>\n    <loc>{SITE}{loc.replace('&', '&amp;')}</loc>" + (f"\n    <lastmod>{lm}</lastmod>" if lm else "") + f"\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>"
     # 목록 페이지는 디렉터리에서 직접 (lists.json은 build_lists가 이 빌드 뒤에 갱신하므로 한 주기 늦음)
     lists = sorted({os.path.basename(os.path.dirname(d)) for d in glob.glob("docs/list/*/index.html")} | set(load("docs/list/lists.json", []) or []))
@@ -2178,6 +2198,7 @@ def main():
     etfs = [url(f"/stock/{e['t']}/", LASTMOD.get(e["t"]), "daily", "0.6" if i < 200 else "0.3")
             for i, e in enumerate(sorted(erows, key=lambda e: -(e.get("aum") or 0)))]
     us = lambda xs: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(xs) + "\n</urlset>\n"
+    write_if_changed(f"{CACHE}/url_lastmod.json", json.dumps(ULM, ensure_ascii=False, separators=(",", ":"), sort_keys=True))
     write_if_changed("docs/sitemap-pages.xml", us(pages))
     write_if_changed("docs/sitemap-stocks.xml", us(stocks))
     write_if_changed("docs/sitemap-etf.xml", us(etfs))
