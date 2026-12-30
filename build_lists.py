@@ -336,6 +336,27 @@ def main():
         write_if_changed(f"docs/list/{slug_}/index.html", page(slug_, f"{title_}: {len(items_)} Funds", f"{lead_}: {top3_} and more, with AUM, expense ratio, dividend yield, 1-year return and flows.", body, f"{SITE}/list/{slug_}/"))
         groups.setdefault("ETF", []).append((slug_, title_, len(items_)))
         made.append((slug_, title_, len(items_)))
+    # 모든 ETF 목록: 분류별 (ETF 종목 페이지가 허브에서 한 번에 연결되게)
+    if ers:
+        by_c = {}
+        for e in ers:
+            by_c.setdefault(e.get("cat") or "Other", []).append(e)
+        cats_ = sorted(by_c, key=lambda c: (-len(by_c[c]), c))
+        COLS2 = [("AUM ($)", au_), ("Expense", fee_), ("1Y Return", lambda e: pc_(e.get("r1y")))]
+        def cat_table(items, k):
+            th = "<tr><th>Symbol</th><th>ETF Name</th>" + "".join(f"<th>{c[0]}</th>" for c in COLS2) + "</tr>"
+            tr = "".join(f'<tr><td><a href="stock/{e["t"]}/">{e["t"]}</a></td><td><a href="stock/{e["t"]}/">{esc(e.get("name") or e["t"])}</a></td>' + "".join(f"<td>{c[1](e)}</td>" for c in COLS2) + "</tr>" for e in items)
+            return f'<table id="c{k}"><thead>{th}</thead><tbody>{tr}</tbody></table>'
+        toc = '<p class="rel">' + "".join(f'<a href="list/all-korean-etfs/#c{i}">{esc(c)} ({len(by_c[c])})</a>' for i, c in enumerate(cats_)) + "</p>"
+        body = (f"<h1>All Korean ETFs</h1><p class=\"lead\">All {len(ers)} ETFs listed on the Korea Exchange in {len(cats_)} categories, each ranked by assets under management.</p>" + toc
+                + "".join(f"<h2>{esc(c)}</h2>" + cat_table(sorted(by_c[c], key=lambda e: -(e.get("aum_usd") or 0)), i) for i, c in enumerate(cats_))
+                + '<p class="rel"><a href="etf.html">ETF Screener</a><a href="list/">All lists</a>' + "".join(f'<a href="list/{x[0]}/">{esc(x[1])}</a>' for x in ETF_LISTS) + "</p>")
+        top3_ = ", ".join(e.get("name") or e["t"] for e in sorted(ers, key=lambda e: -(e.get("aum_usd") or 0))[:3])
+        os.makedirs("docs/list/all-korean-etfs", exist_ok=True)
+        write_if_changed("docs/list/all-korean-etfs/index.html", page("all-korean-etfs", f"All Korean ETFs: {len(ers)} Funds by Category",
+                         f"All {len(ers)} ETFs listed in Korea by category, with AUM, expense ratio and 1-year return, including {top3_}.", body, f"{SITE}/list/all-korean-etfs/"))
+        groups.setdefault("ETF", []).append(("all-korean-etfs", "All Korean ETFs", len(ers)))
+        made.append(("all-korean-etfs", "All Korean ETFs", len(ers)))
     idx = "<h1>Korean Stock Lists</h1><p class=\"lead\">Lists of Korean stocks by theme, sector and industry, ranked by market cap.</p>" + "".join(
         f'<h2>By {g}</h2><ul class="li">' + "".join(f'<li><a href="list/{s}/">{esc(t)}</a> ({n})</li>' for s, t, n in sorted(groups[g], key=lambda x: x[1])) + "</ul>"
         for g in ("Theme", "Factor", "ETF", "Sector", "Industry") if groups.get(g))

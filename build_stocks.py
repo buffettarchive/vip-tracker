@@ -951,6 +951,27 @@ ROM_FIX = [(re.compile(a), b) for a, b in (
     (r"\bDART data show the ", "the "),
     (r"\bThe DART list shows a (cash or stock dividend decision) disclosed on ", r"A \1 was disclosed on "),
     (r"\bDART business reports\b", "business reports"),
+    # 원문에 없다는 말 (불필요한 부연): 괄호 메모, 덧붙인 꼬리, 그것만 말하는 짧은 문장
+    (r"\s*\((?:unit|units|period|date|year|basis|timing|currency|amount)s? (?:not|is not|was not) (?:stated|given|specified|disclosed)\)", ""),
+    (r",? listed alphabetically(?=[.,;])", ""),
+    (r",? without naming (?:the )?(?:peers|companies|customers|competitors)(?=[.,;])", ""),
+    (r",? though no (?:figure|number|amount|share) is (?:given|disclosed|stated)(?=[.,;])", ""),
+    (r"(?:(?<=[.!?] )|^)(?:[A-Z][\w'&,-]*(?: [\w'&,-]+){0,6}) (?:is|are|was|were) not (?:disclosed|stated|specified|given)\.(?: |$)", ""),
+    (r"\b(is|are) named as (peers|competitors|a peer|a competitor)\b", r"\1 \2"),
+    (r"\b(is|are) cited as\b", r"\1"),
+    (r",? though (?:the )?(?:period for this figure|individual split|split|exact figure|figure|amount|period|base period)(?: [\w ]{0,20})? (?:is|are) not (?:specified|stated|disclosed|given)(?=[.,;])", ""),
+    (r",\s*(?:base )?period not specified(?:\s*\([^)]{0,120}\))?", ""),
+    (r",? and no (?:competitors|peers|customers) are named(?=[.,;])", ""),
+    (r",? and [^,.;]{0,60}? (?:is|are) not (?:disclosed|stated|specified)(?: [^,.;]{0,40})?(?=\.)", ""),
+    # 숫자 없이 "공개되지 않음, 나오지 않음"만 말하는 문장은 통째로
+    (r"(?:(?<=[.!?] )|^)(?=[^.!?]{0,240}\b(?:not (?:disclosed|stated|specified)|[Nn]o figure is (?:given|available|disclosed)|[Nn]o competitors are named)\b)[^.!?]{1,240}[.!?](?: |$)",
+     lambda m: m.group(0) if re.search(r"\d", html.unescape(m.group(0))) else ""),
+    (r",? (?:but|though) no (?:figure|number|share) is (?:given|disclosed|stated)(?=[.,;])", ""),
+    (r",? without naming (?:any |specific |their |the )?[\w ]{0,30}?(?=[.,;])", ""),
+    (r",? with the period not (?:specified|stated)(?=[.,;])", ""),
+    (r",? for a period not specified,", ","),
+    (r"^\s*Not stated\s*$", "-"),
+    (r",? though the basis for that ranking is not disclosed(?=[.,;])", ""),
     (r"\bKCC Jeongbo Telecom\b", "KCC Information & Communication"),
     (r"KRW [\d,]+ million\.\.\. as listed in the order table in units of Eokwon, (KRW [\d,.]+bn)\.", r"\1."),
     (r"\bEneojisinsaneopjeonmuntujasamotuja Trust\b", "Energy New Industry Private Investment Trust"),
@@ -987,6 +1008,7 @@ def en_only(html_):
     for i in range(0, len(parts), 2):
         parts[i] = rom_fix(_ko_text(parts[i]))
     h = "".join(parts)
+    h = re.sub(r"<(li|p)>\s*</\1>", "", h)                 # 위 정리로 비게 된 항목
     return re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m.group(1))], h)
 
 
@@ -2338,6 +2360,7 @@ def main():
                     h2 = h2.replace('<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />', '<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />\n<meta name="twitter:card" content="summary_large_image" />', 1)
                 ps_ = re.split(r"(<[^>]+>)", h2)
                 h2 = "".join(rom_fix(x) if i % 2 == 0 else x for i, x in enumerate(ps_))
+                h2 = h2.replace('href="vip.html"', 'href="screener.html"').replace(">VIP Screener<", ">Stock Screener<")      # 옛 메뉴의 VIP Screener는 스크리너로 옮겨짐
                 if h2 != h:
                     open(f, "w", encoding="utf-8").write(h2)
     except Exception as e:

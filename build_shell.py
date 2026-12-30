@@ -133,6 +133,7 @@ def to_ko(html, page):
     html = re.sub(r'<link rel="canonical" href="[^"]*" />', f'<link rel="canonical" href="{url}" />', html, count=1)
     html = re.sub(r'<meta property="og:url" content="[^"]*" />', f'<meta property="og:url" content="{url}" />', html, count=1)
     html = html.replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="ko_KR" />')
+    html = html.replace('<p class="etl">ETF Lists: ', '<p class="etl">ETF 목록: ')
     html = html.replace('aria-label="Market map"', 'aria-label="시장 지도"').replace('aria-label="Sort direction"', 'aria-label="정렬 방향"')
     html = html.replace('content="koreanstocks: Korean stock screener, market map and quotes"', 'content="koreanstocks: 한국 주식 스크리너, 시장 지도, 시세"')
     # 한글 글꼴 (Pretendard)
@@ -157,6 +158,13 @@ def make_etf():
         '"description":"Screen every KOSPI and KOSDAQ stock by valuation, financials, technicals and ownership, in English."',
         '"description":"Screen every ETF listed in Korea by sponsor, expense ratio, assets, fund flows and returns, in English."')
     html = re.sub(r'<h1([^>]*)>[^<]*</h1>', r'<h1\1>Korean ETF Screener</h1>', html, count=1)
+    # 표가 스크립트로만 그려지므로, 검색엔진이 ETF 종목 페이지에 닿게 정적 목록 링크 (ETF 목록 6개와 전체 ETF 목록)
+    lists = [("all-korean-etfs", "All Korean ETFs"), ("largest-korean-etfs", "Largest Korean ETFs"), ("korean-dividend-etfs", "Korean Dividend ETFs"),
+             ("low-fee-korean-etfs", "Lowest Fee Korean ETFs"), ("top-return-korean-etfs", "Best Performing Korean ETFs"), ("korean-bond-etfs", "Korean Bond ETFs"),
+             ("korean-etf-inflows", "Korean ETFs With the Biggest Inflows")]
+    nav = '<p class="etl">ETF Lists: ' + "".join(f'<a href="/list/{a}/">{b}</a>' for a, b in lists) + "</p>"
+    html = html.replace("  </section>\n</main>", "  " + nav + "\n  </section>\n</main>", 1)
+    html = html.replace("</style>", ".etl{margin:14px 0 0;font-size:13px;line-height:22px;color:var(--mut)}.etl a{margin-left:12px}\n</style>", 1)
     open("docs/etf.html", "w", encoding="utf-8").write("<!-- 자동 생성 파일입니다. 수정은 screener.html에서 하고 build_shell.py를 실행하세요 -->\n" + html.split("\n", 1)[1] if html.startswith("<!--") else "<!-- 자동 생성 파일입니다. 수정은 screener.html에서 하고 build_shell.py를 실행하세요 -->\n" + html)
 
 

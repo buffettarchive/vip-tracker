@@ -251,7 +251,8 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
     rl = related_list(r)
     if rl:
         facts.append(("Related Stocks", f'<a href="/list/{rl}/">{esc(rl.replace("-stocks", "").replace("-", " ").title())} stocks</a>'))
-    el = etf_lists_of(t)[:3]
+    el_all = etf_lists_of(t)
+    el = [x for x in el_all if x[0] != "all-korean-etfs"][:2] + [x for x in el_all if x[0] == "all-korean-etfs"]
     if el:
         facts.append(("ETF Lists", ", ".join(f'<a href="/list/{a}/">{esc(b)}</a>' for a, b in el)))
     url = (w.get("url") or "").strip()
