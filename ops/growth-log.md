@@ -779,3 +779,22 @@ Before -> After
   - Compare 230페이지의 og:type 중복과 twitter:card summary를 고침.
   - 4,489개 HTML 전수: og:title, og:description, og:image, og:type, og:url, twitter:card 각 1개, 출처, DART, em dash 0.
 - 검증: ipo null 0, exports_check CRIT 0, exports_company_check CRIT 0. 화면 출처 표현 0. 영문 로마자 30건(고유명사만, 10차와 같음).
+
+## 2026-12-30 12차
+- 1 순이익(ni)과 EPS 부호가 다른 333종목 전수 감사 (ops/ni_eps_audit.py):
+  - 정의: ni = 직전 사업연도(FY 2025) 당기순이익(지배+비지배), eps = 최근 4개 분기 기본주당이익 합(TTM, 지배주주 귀속).
+  - 분류: 기간 차이 268, 비지배지분 차이 15(전체 순이익과 지배주주 순이익 부호가 다름: LG Energy Solution FY 전체 +808억, 지배 -1.07조), 네이버 EPS 대체(기존 3배 규칙) 10, 진짜 오류 39, 자료 없음 1.
+  - 진짜 오류 39건: 분기 보고서 주당이익의 누적과 3개월 열이 섞였거나 주식병합 전후 기준이 섞여 4분기 합 EPS 부호가 같은 4분기 순이익과 반대. 표본 예: Citech EPS -457원 대 순이익 +139억, KBI Dongkook -399원 대 +166억, S Connect -243원 대 +116억, CK Solution +764원 대 -264억, Koas +2,101원 대 -58억, Pulmuone Corporate -819원 대 +44억, Hyosung Chemical -159,710원.
+  - 표본 36건을 네이버 증권 EPS와 대조: 33건은 네이버 EPS 부호가 같은 기간 순이익과 같음.
+  - 파이프라인 수정(build_screener, stmtlib): EPS 부호가 같은 기간 지배주주 순이익과 다르면 네이버 EPS(부호가 맞을 때)로 바꾸고, 아니면 비움(P/E도 비움). 4분기 합 EPS가 없어 사업연도 EPS가 남은 경우도 같은 점검. 적자 쪽 EPS도 네이버와 3배 넘게 차이 나면 네이버 값(Hyosung Chemical -159,710원 → -2,860원). 실행마다 보정 종목 수를 로그에 남김(최종 57종목, 팩커스처럼 사업연도 EPS만 남던 1종목 포함).
+  - ops/ks_data_qa.py 새로 만듦. screener.yml에서 스크리너 빌드 뒤 실행. CRIT: 상장일 없음, EPS 0 이하인데 P/E 있음, P/E와 현재가/EPS 불일치. WARN: EPS와 같은 기간 순이익 부호 불일치. 결과: CRIT 0, WARN 56 → 0(스크리너 재실행 52677463639).
+  - 남은 기간 차이 약 300건은 오류가 아님. 라벨을 맞춤: 스크리너 EPS FY → EPS (ttm)(값이 원래 최근 4분기), Sales, Op Inc, Net Inc → Sales FY, Op Inc FY, Net Inc FY, 매출, 순이익 증가율 → Sales Y/Y FY, Net Inc Y/Y FY. 종목 페이지 Income → Income FY, Sales → Sales FY, EPS Y/Y TTM과 Sales Y/Y TTM(값은 사업연도) → EPS Y/Y FY, Sales Y/Y FY. 한국어판 라벨도 같이(EPS(최근 4분기), 순이익(사업연도, 십억원) 등).
+- 2-1 팩터 목록 4개 추가(목록 86 → 90, titles.json 검색, 사이트맵, 종목 페이지 Stock Lists 자동):
+  - net-cash-korean-stocks: 금융 제외, 최근 분기 재무상태표의 현금성자산 + 단기금융상품 - 차입금, 사채 순(P/C, Debt/Eq와 같은 계정). Net Cash, % of Market Cap 칸.
+  - low-debt-korean-stocks: 금융 제외, Debt/Eq 0.1 이하, 시가총액 순.
+  - high-operating-margin-korean-stocks: 금융 제외, 매출 500억원 이상, 영업이익률 20~100%(지주사 지분법 이익으로 100%를 넘는 값 제외) 79개.
+  - fastest-growing-korean-stocks: 매출 500억원 이상, 두 사업연도 전체를 상장 상태로 보낸 종목의 FY 매출 증가율 순(분할 신설 회사의 부분 연도 기저 제외).
+- 2-2 스크리너, ETF, 내부자 화면: 같은 JSON 중복 요청 0. 로컬 기준 첫 화면 0.6~0.9초(내부자 2.6초는 외부 로고 대기 포함), 표 머리 정렬 80~95ms. heldby.json과 search.json은 각각 필터, 이름 표시에 필요하고 search.json은 머리말 검색과 같은 주소라 캐시를 같이 씀. 바꾼 것 없음.
+- 2-3 크롤링, 피드: 사이트맵 3개 XML 파싱 정상, 4,461 주소, 중복 0, 404 0, noindex 0, lastmod 형식 오류 0. canonical 불일치 1건(/exports-report/가 최신 보관 주소를 canonical로 가리킴)은 사이트맵에서 /exports-report/를 빼고 보관 주소만 남김. 11차, 12차 목록 9개 사이트맵 반영. feed.xml 파싱 정상, 3건, 중복 0. robots.txt 정상. llms.txt 목록 설명을 90개와 팩터 목록으로 고침.
+- 2-4 종목 하위 화면 콘솔 점검: /stock/005930/(Statements, Insiders, Governance, Exports, Contracts 탭 포함), /financials/, /exports/, /contracts/, /stock/000660/, /stock/069500/, /compare/, /ko/, /ko/screener.html, /ko/compare/, /ko/insider.html을 KRW, USD 각각: 콘솔 오류 0, 화면 NaN, undefined, null, Infinity 0. 종목 페이지는 영문판만 있고 내부자, 지분은 하위 주소가 아니라 탭(#insiders, #governance)이라 탭으로 점검.
+- 검증: ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0.
