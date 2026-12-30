@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=6" />
+<link rel="stylesheet" href="fv.css?v=7" />
 <style>
 /* Screener: finviz.com/screener (dark), measured at 1440px in December 2026.
    Toolbar with 24px controls, centered segmented filter tabs, five column filter grid,
@@ -195,7 +195,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       <button class="btn-i" type="button" id="psave" title="Save the current screen as a preset"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M11.3 1.3a1 1 0 0 1 1.4 0l2 2a1 1 0 0 1 0 1.4L6 13.4 2 14l.6-4z"/></svg></button>
       <label for="order">Order by</label>
       <select class="ctl" id="order"></select>
-      <select class="ctl" id="dir"><option value="asc">Asc</option><option value="desc">Desc</option></select>
+      <select class="ctl" id="dir" aria-label="Sort direction"><option value="asc">Asc</option><option value="desc">Desc</option></select>
       <label for="signal">Signal</label>
       <select class="ctl" id="signal"></select>
       <label for="tickers">Tickers</label>
@@ -987,11 +987,22 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
 
   readUrl();
   $("#res").innerHTML = '<tbody><tr class="none"><td>' + (ETFM ? "Loading Korean ETFs" : "Loading KOSPI and KOSDAQ stocks") + '</td></tr></tbody>';
+  // 열 단위 파일(screener.c.json, etf.c.json)이 전송량이 작음. 없거나 읽지 못하면 행 단위 파일로
+  function loadCols(){
+    return fetch((ETFM ? "etf.c.json" : "screener.c.json") + "?ts=" + Math.floor(Date.now() / 600000)).then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(j){
+      var C = j.cols;
+      if (!C || !j.meta || C.length !== j.meta.fields.length) throw new Error("cols");
+      var n = C.length ? C[0].length : 0, rows = new Array(n);
+      for (var i = 0; i < n; i++){ var a = new Array(C.length); for (var k = 0; k < C.length; k++) a[k] = C[k][i]; rows[i] = a; }
+      return {meta: j.meta, rows: rows};
+    });
+  }
   function load(tries){
+    if (!tries) return loadCols().catch(function(){ return load(1); });
     var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 20000);
     return fetch((ETFM ? "etf.json" : "screener.json") + "?ts=" + Math.floor(Date.now() / 600000) + (tries ? "&r=" + tries : ""), ctl ? {signal: ctl.signal} : {}).then(function(r){
       clearTimeout(timer); if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
-    }).catch(function(e){ clearTimeout(timer); if (tries < 2) return new Promise(function(ok){ setTimeout(ok, 1500); }).then(function(){ return load(tries + 1); }); throw e; });
+    }).catch(function(e){ clearTimeout(timer); if (tries < 3) return new Promise(function(ok){ setTimeout(ok, 1500); }).then(function(){ return load(tries + 1); }); throw e; });
   }
   var thP = fetch("themes.json?t=" + Math.floor(Date.now() / 3600000)).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; });
   var hbP = ETFM ? Promise.resolve({}) : fetch("heldby.json?t=" + Math.floor(Date.now() / 3600000)).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; });

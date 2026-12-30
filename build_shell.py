@@ -133,6 +133,7 @@ def to_ko(html, page):
     html = re.sub(r'<link rel="canonical" href="[^"]*" />', f'<link rel="canonical" href="{url}" />', html, count=1)
     html = re.sub(r'<meta property="og:url" content="[^"]*" />', f'<meta property="og:url" content="{url}" />', html, count=1)
     html = html.replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="ko_KR" />')
+    html = html.replace('aria-label="Market map"', 'aria-label="시장 지도"').replace('aria-label="Sort direction"', 'aria-label="정렬 방향"')
     html = html.replace('content="koreanstocks: Korean stock screener, market map and quotes"', 'content="koreanstocks: 한국 주식 스크리너, 시장 지도, 시세"')
     # 한글 글꼴 (Pretendard)
     html = html.replace('<link rel="stylesheet" href="fv.css',

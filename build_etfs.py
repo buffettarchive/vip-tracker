@@ -233,7 +233,8 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
         facts.append(("Related Stocks", f'<a href="/list/{rl}/">{esc(rl.replace("-stocks", "").replace("-", " ").title())} stocks</a>'))
     url = (w.get("url") or "").strip()
     if url:
-        u = url if url.startswith("http") else "https://" + url
+        u = re.sub(r"^(https?)/+", r"\1://", url)                 # 원문에 콜론이 빠진 주소 (http//www.kodex.com/)
+        u = u if re.match(r"https?://", u) else "https://" + u.lstrip("/")
         facts.append(("Website", f'<a href="{esc(u)}" target="_blank" rel="noopener nofollow">{esc(re.sub(r"^https?://(www\\.)?", "", u).rstrip("/"))}</a>'))
     if summ:
         # 운용사 설명 번역문 정리: 원문의 <br> 줄바꿈 표시, 'Please note that' 같은 안내문 투

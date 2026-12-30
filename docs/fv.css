@@ -3,9 +3,9 @@
    Font: IBM Plex Sans. Tables 12px, header 46px, navigation bar 34px. */
 :root{
   --bg:#22262f; --bar:#353945; --line:#4c5263; --line2:rgba(124,130,152,.3);
-  --tx:#f3f3f5; --tx2:#c3c6d0; --mut:#a3a8b9; --mut2:#676f85;
+  --tx:#f3f3f5; --tx2:#c3c6d0; --mut:#a3a8b9; --mut2:#8a91a3;
   --link:#57aefb; --up:#34c062; --dn:#fb5057; --dn2:#fd8487;
-  --upbar:#00a449; --dnbar:#fb5057; --input:#2c303b; --foot:#14161d; --btn:#2f91ef;
+  --upbar:#00a449; --dnbar:#fb5057; --input:#2c303b; --foot:#14161d; --btn:#1c6fd1;
   --row:#2a2e39;
 }
 *{box-sizing:border-box}
@@ -123,8 +123,8 @@ table.st.bd th{padding:2px 1px}
 .ks-acct button,.ks-acct a{font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none}
 .ks-login{background:none;border:0;color:#f3f3f5;padding:0 6px;height:32px}
 .ks-login:hover{color:#57aefb}
-.ks-signup{height:32px;padding:0 12px;border:0;border-radius:6px;background:#2f91ef;color:#fff}
-.ks-signup:hover{background:#4aa3f5}
+.ks-signup{height:32px;padding:0 12px;border:0;border-radius:6px;background:#1c6fd1;color:#fff}
+.ks-signup:hover{background:#2a7fe0}
 .ks-up{height:28px;display:inline-flex;align-items:center;padding:0 10px;border-radius:6px;background:#7c3aed;color:#fff}
 .ks-elite{height:22px;display:inline-flex;align-items:center;padding:0 8px;border-radius:11px;background:rgba(124,58,237,.25);color:#c4b5fd;font-size:12px;font-weight:600}
 .ks-me{width:30px;height:30px;border-radius:50%;border:1px solid #4c5263;background:#353945;color:#f3f3f5;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0}
@@ -169,3 +169,7 @@ button[data-cur] span.on{background:#353945;color:#fff}
 .vind th.l,.vind td.l{text-align:left;color:#a3a8b9}
 .vind td.b{width:22%;text-align:left}
 .vind td.b i{display:inline-block;height:8px;border-radius:2px;vertical-align:middle}
+
+/* Keyboard focus ring (mouse clicks keep the plain look) */
+:focus-visible{outline:2px solid #57aefb;outline-offset:2px}
+.fv-search input:focus-visible{outline:none;border-color:#57aefb}

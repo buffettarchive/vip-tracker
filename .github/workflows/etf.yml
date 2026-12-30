@@ -35,7 +35,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add screener_cache/etf_missing.json screener_cache/etf_en.json screener_cache/etf_hold.json 2>/dev/null || true
-          git add docs/etf.json docs/heldby.json screener_cache/etf_raw.json docs/stock
+          git add docs/etf.json docs/etf.c.json docs/heldby.json screener_cache/etf_raw.json docs/stock
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "etf: screener data"
             for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; git rebase --abort 2>/dev/null; sleep 9; done

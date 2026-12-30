@@ -1523,6 +1523,11 @@ def main():
         json.dump({"meta": meta, "rows": out_rows}, f, ensure_ascii=False, separators=(",", ":"))
     log(f"저장 {OUT}: {len(out_rows)}종목, DART 호출 {_calls}건")
     log(f"EPS 부호 보정 {eps_fix[0]}종목 (4분기 합 EPS와 같은 기간 순이익 부호 불일치)")
+    try:
+        import collib
+        collib.write_cols("docs/screener.c.json", meta, out_rows)
+    except Exception as e:
+        log(f"screener.c.json 실패: {e}")
     # 홈 화면용 가벼운 자료 (screener.json의 일부 칸만: 시장 통계, 신호 표, 지도, 신규 상장, 실적 발표)
     try:
         HOME_F = ["t", "name", "ko", "x", "sec", "ind", "mcap", "price", "chg", "vol", "relvol", "hi52", "lo52", "high", "low", "sma50", "sma200",

@@ -534,7 +534,7 @@ def shell():
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=6" />
+<link rel="stylesheet" href="fv.css?v=7" />
 """
     header = top("stock", False, "__SELF__")
     return head, header, foot(False)
@@ -1489,7 +1489,7 @@ def sub_pages(r, sd):
 <meta property="og:title" content="{esc(title)}" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{canon}" />
-<link rel="stylesheet" href="stock/stock.css?v=9" />
+<link rel="stylesheet" href="stock/stock.css?v=10" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {ADS_HEAD}</head>
 <body>
@@ -2068,7 +2068,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <meta property="og:title" content="{esc(name)} ({t}) | koreanstocks" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{SITE}/stock/{t}/" />
-<link rel="stylesheet" href="stock/stock.css?v=9" />
+<link rel="stylesheet" href="stock/stock.css?v=10" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(bc_ld, ensure_ascii=False)}</script>
 {ADS_HEAD}</head>

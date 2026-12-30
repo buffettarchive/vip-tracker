@@ -798,3 +798,24 @@ Before -> After
 - 2-3 크롤링, 피드: 사이트맵 3개 XML 파싱 정상, 4,461 주소, 중복 0, 404 0, noindex 0, lastmod 형식 오류 0. canonical 불일치 1건(/exports-report/가 최신 보관 주소를 canonical로 가리킴)은 사이트맵에서 /exports-report/를 빼고 보관 주소만 남김. 11차, 12차 목록 9개 사이트맵 반영. feed.xml 파싱 정상, 3건, 중복 0. robots.txt 정상. llms.txt 목록 설명을 90개와 팩터 목록으로 고침.
 - 2-4 종목 하위 화면 콘솔 점검: /stock/005930/(Statements, Insiders, Governance, Exports, Contracts 탭 포함), /financials/, /exports/, /contracts/, /stock/000660/, /stock/069500/, /compare/, /ko/, /ko/screener.html, /ko/compare/, /ko/insider.html을 KRW, USD 각각: 콘솔 오류 0, 화면 NaN, undefined, null, Infinity 0. 종목 페이지는 영문판만 있고 내부자, 지분은 하위 주소가 아니라 탭(#insiders, #governance)이라 탭으로 점검.
 - 검증: ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0.
+
+## 2026-12-30 13차
+- 1 /list/ 테마 허브 3개 추가(목록 90 → 93). 후보 중 semiconductor, defense, biotech(bio), battery(EV battery)는 이미 있어 건너뜀:
+  - kosdaq-150-stocks: KOSDAQ 150 추종 ETF(229200) 보유 종목. 보유 종목이 정확히 150개일 때만 만듦(지금 150).
+  - ai-stocks (Korean AI Stocks): 네이버 테마 지능형로봇/인공지능(AI), AI 챗봇, 온디바이스 AI, 의료AI 중 하나라도 든 종목 138개.
+  - small-cap-stocks: 전일 종가 시가총액 3억~20억 달러(스크리너 Small 구간과 같음) 376개.
+  - kospi-200은 KODEX 200 보유 종목이 198개라 지수 200종목과 정확히 맞지 않아 만들지 않음.
+  - 모두 Copy Table, 사이트맵, titles.json 검색, 종목 페이지 Stock Lists 자동 연결. 지수 목록은 "listed on KOSPI and KOSDAQ" 문구를 빼도록 머리글 고침.
+- 2 스크리너, ETF, 내부자 전송량(gzip 실측, 중복 요청 0):
+  - 전: /screener.html 940KB(screener.json 809KB), /etf.html 399KB(etf.json 332KB), /insider.html 228KB.
+  - 열 단위 파일 추가: docs/screener.c.json, docs/etf.c.json({"meta", "cols"}, collib.py). build_screener, fetch_etf가 행 단위 파일과 같이 씀. 화면은 열 단위를 먼저 읽고 없거나 깨지면 행 단위로. gzip 기준 screener 817 → 631KB, etf 333 → 270KB(약 20% 감소). 행 단위 파일을 읽는 파이썬 스크립트와 다른 화면은 그대로.
+  - 영문, 한국어 스크리너는 모든 보기 탭 글자가 행 단위로 그린 것과 같음. ETF는 -0.00이 0.00으로 나오는 차이만 있음.
+  - heldby.json(63KB)은 Index 필터(KOSPI 200 등)에 필요, search.json(79KB)은 내부자 화면 영문명과 머리말 검색이 같은 주소라 그대로.
+- 3 접근성(axe-core WCAG 2 A/AA, /, /ko/, /screener.html, /ko/screener.html, /stock/005930/, /compare/, /ko/compare/, /exports-report/):
+  - 전: 색 대비 2~6건(가입 단추, 홈 Screener 단추, 상승, 하락 알약, 꼬리말, 종목 페이지 흐린 글자), 이름 없는 링크 1(홈 지도 캔버스), 이름 없는 select 1(정렬 방향).
+  - 고침: 흐린 글자 #676f85 → #8a91a3(어두운 배경 대비 4.8 이상), 파란 단추 #2f91ef → #1c6fd1(흰 글자 대비 4.95), 알약 #00843a, #d4373e, 탭 구분 글자 색, 지도 링크 aria-label(시장 지도), 정렬 select aria-label(정렬 방향). 키보드 포커스 링(:focus-visible) 추가. fv.css v=7, stock.css v=10.
+  - 후: 8화면 모두 위반 0. html lang(en, ko), 이미지 alt 이상 없음.
+- 4 전체 QA:
+  - 사이트맵 4,468 주소, 중복 0, 404 0, canonical 불일치 0. 13차 목록 3개 반영. feed.xml 3건 정상. llms.txt 27개 주소 404 0, 목록 설명을 93개와 AI, KOSDAQ 150, 소형주로 고침.
+  - 전체 HTML 내부 링크 점검에서 ETF 1곳(433970)의 홈페이지 주소가 http//www.kodex.com/(콜론 빠짐)이라 build_etfs에서 바로잡음.
+  - 화면 출처 표현 0, em dash 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, ipo null 0.

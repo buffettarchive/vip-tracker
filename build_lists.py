@@ -133,6 +133,20 @@ def main():
                       + (extra[1](r) if extra else "") + "</tr>")
         return f'<table id="lt"><thead>{th}</thead><tbody>{"".join(tr)}</tbody></table><p class="rel"><button class="ex" type="button" data-copy="#lt">Copy Table</button></p>'
 
+    # 지수 구성(지수 추종 ETF 보유 종목), 네이버 AI 테마, 시가총액 구간으로 만드는 주제 목록
+    try:
+        hb_idx = (json.load(open("docs/heldby.json", encoding="utf-8")).get("idx") or {})
+    except Exception:
+        hb_idx = {}
+    k150 = set(hb_idx.get("KOSDAQ 150") or [])
+    AI_TH = {"99", "529", "545", "543"}       # 지능형로봇/인공지능(AI), AI 챗봇, 온디바이스 AI, 의료AI
+    def small_cap(r):
+        mc, mu, _ = prev_vals(r)
+        return mu is not None and 300e6 <= mu < 2e9
+    if len(k150) == 150:
+        LISTS.append(("kosdaq-150-stocks", "KOSDAQ 150 Stocks", "members of the KOSDAQ 150 index", lambda r: r["t"] in k150))
+    LISTS.append(("ai-stocks", "Korean AI Stocks", "artificial intelligence, AI chip, on-device AI, chatbot and medical AI companies", lambda r: bool(AI_TH & set(r.get("th") or []))))
+    LISTS.append(("small-cap-stocks", "Korean Small Cap Stocks", "small cap stocks with market cap between $300 million and $2 billion", small_cap))
     ind_map, sec_map = listslug.targets(rows)
     cur_slugs = {s for s, _, _, _ in LISTS}
     # 큐레이션 목록이 없는 업종은 자동 목록 (stockanalysis.com/stocks/industry/<업종>/ 같은 업종별 전체 목록)
@@ -178,12 +192,13 @@ def main():
         tot = sum((prev_vals(r)[0] or 0) for r in items)
         n3 = [r["name"] for r in items[:3]]
         top3 = ", ".join(n3[:-1]) + " and " + n3[-1]
-        lead = (f"{len(items)} {noun} listed on KOSPI and KOSDAQ, ranked by market cap. The largest are {esc(top3)}. "
+        where = "" if " index" in noun else " listed on KOSPI and KOSDAQ"
+        lead = (f"{len(items)} {noun}{where}, ranked by market cap. The largest are {esc(top3)}. "
                 f"Combined market cap {won(tot)}. Prices as of the {asof} close.")
         sec = sec_of.get(next((r["ind"] for r in items), None))
         body = f"<h1>{esc(title)}</h1><p class=\"lead\">{lead}</p>" + table(items) + rel(slug, sec)
         canon = f"{SITE}/list/{slug}/"
-        desc = f"{title} on KOSPI and KOSDAQ: {len(items)} companies by market cap, including {top3}. Price, P/E, revenue and 1-year return."
+        desc = f"{title}{'' if ' index' in noun else ' on KOSPI and KOSDAQ'}: {len(items)} companies by market cap, including {top3}. Price, P/E, revenue and 1-year return."
         os.makedirs(f"docs/list/{slug}", exist_ok=True)
         write_if_changed(f"docs/list/{slug}/index.html", page(slug, f"{title}: Full List by Market Cap", desc, body, canon))
         made.append((slug, title, len(items)))

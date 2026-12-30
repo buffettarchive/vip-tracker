@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="fv.css?v=6" />
+<link rel="stylesheet" href="fv.css?v=7" />
 
 <meta name="google-adsense-account" content="ca-pub-6607259439200306" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
@@ -103,14 +103,14 @@ table.cmp td:nth-child(3){text-align:center;background:#22262f;font-weight:600;p
 table.cmp tr.grp td{padding-top:24px;border-top:0;color:#a3a8b9;font-size:13px;font-weight:700;letter-spacing:.04em}
 table.cmp tr.grp td:nth-child(3){font-weight:700}
 table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
-.no{color:#676f85}.yes{color:#a78bfa}
+.no{color:#8a91a3}.yes{color:#a78bfa}
 .sub{margin:56px auto 0;max-width:420px;padding:24px;border:1px solid #4c5263;border-radius:12px;background:#22262f;text-align:center}
 .sub .tg{display:inline-flex;margin-bottom:16px;padding:3px;border-radius:8px;background:#2c303b}
 .sub .tg button{height:30px;padding:0 14px;border:0;border-radius:6px;background:none;color:#a3a8b9;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .sub .tg button.on{background:#353945;color:#f3f3f5}
 .sub .tg i{margin-left:6px;font-style:normal;color:#34c062;font-size:11px}
 .sub .pz{font-size:36px;font-weight:700;line-height:44px}
-.sub .pz s{margin-right:8px;color:#676f85;font-size:20px;font-weight:500}
+.sub .pz s{margin-right:8px;color:#8a91a3;font-size:20px;font-weight:500}
 .sub .pn{margin:4px 0 16px;color:#a3a8b9;font-size:13px}
 .sub ul{margin:0 0 20px;padding:0;list-style:none;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px}
 .sub li:before{content:"\2713";color:#a78bfa;margin-right:6px}
@@ -203,7 +203,7 @@ table.cmp tr:last-child td:nth-child(3){border-radius:0 0 12px 12px}
   if (!ready) $("#msg").textContent = T("Launching soon.", "곧 엽니다.");
   var FAQ = [["How does billing work?","결제는 어떻게 하나요?","Payments are handled by Paddle, our reseller and Merchant of Record. You can pay by card, PayPal, Apple Pay or Google Pay, and Korean customers can also use KakaoPay, Naver Pay and Korean cards. We never see your card details.","결제는 판매 대행사(Merchant of Record)인 Paddle이 처리합니다. 카드, PayPal, Apple Pay, Google Pay로 결제할 수 있고 한국 고객은 카카오페이, 네이버페이, 국내 카드도 쓸 수 있습니다. 카드 정보는 저희에게 저장되지 않습니다."],
     ["Can I cancel anytime?","언제든 해지할 수 있나요?","Yes. Cancel from your account page and Elite stays on until the end of the period you paid for. Refunds are available within 14 days of any charge.","네. 계정 페이지에서 해지하면 결제한 기간이 끝날 때까지 Elite가 유지됩니다. 결제 후 14일 안에는 환불받을 수 있습니다."]];
-  $("#faq").innerHTML = '<h3>' + T("Frequently Asked Questions", "자주 묻는 질문") + '</h3>' + FAQ.map(function(q){ return '<details><summary>' + T(q[0], q[1]) + '</summary><p>' + T(q[2], q[3]) + '</p></details>'; }).join("") + '<p style="margin-top:16px;text-align:center;color:#676f85;font-size:12px">' + T("By subscribing you agree to the ", "구독하면 ") + '<a href="terms.html" style="color:#57aefb">' + T("Terms of Service", "이용약관") + '</a>' + T(" and ", "과 ") + '<a href="refund.html" style="color:#57aefb">' + T("Refund Policy", "환불 정책") + '</a>' + T(".", "에 동의합니다.") + '</p>';
+  $("#faq").innerHTML = '<h3>' + T("Frequently Asked Questions", "자주 묻는 질문") + '</h3>' + FAQ.map(function(q){ return '<details><summary>' + T(q[0], q[1]) + '</summary><p>' + T(q[2], q[3]) + '</p></details>'; }).join("") + '<p style="margin-top:16px;text-align:center;color:#8a91a3;font-size:12px">' + T("By subscribing you agree to the ", "구독하면 ") + '<a href="terms.html" style="color:#57aefb">' + T("Terms of Service", "이용약관") + '</a>' + T(" and ", "과 ") + '<a href="refund.html" style="color:#57aefb">' + T("Refund Policy", "환불 정책") + '</a>' + T(".", "에 동의합니다.") + '</p>';
   ["t-h1","t-sub","t-soon","t-cta","t-become"].forEach(function(id){ var el = $("#" + id); var ko = {"t-h1":"언어 장벽 없는 한국 주식","t-sub":"Elite는 10년치 재무제표, 주식 스크리너의 한국 공시 필터 전체, 광고 없는 화면, CSV 내보내기를 제공합니다.","t-soon":"Elite는 곧 출시됩니다. 그때까지 Elite 기능을 포함한 사이트의 모든 기능을 무료로 쓸 수 있습니다.","t-cta":"Elite 구독","t-become":"Elite 투자자가 되세요"}[id]; if (KO && ko && !el.dataset.soon) el.textContent = ko; });
 })();
 </script>

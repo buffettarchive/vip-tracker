@@ -164,7 +164,7 @@
 
 /* Statements */
 .stc{display:flex;justify-content:space-between;align-items:center;height:28px;margin-top:10px}
-.stc .lk{font-size:12px;line-height:16px;color:#353945}
+.stc .lk{font-size:12px;line-height:16px;color:var(--mut2)}
 .stc .lk a{color:var(--link)} .stc .lk a.on{font-weight:600}
 .stc .rt{display:flex;align-items:center;gap:20px}
 .stc .ex{height:24px;display:inline-flex;align-items:center;gap:6px;padding:0 8px;border-radius:6px;border:.67px solid transparent;background:#353945;color:var(--tx);font:inherit;font-size:12px;font-weight:500;cursor:pointer}

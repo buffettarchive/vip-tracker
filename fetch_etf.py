@@ -521,6 +521,11 @@ def build():
               open("docs/heldby.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     meta = {"fields": fields, "asof": R["asof"], "fx": fx, "n": len(rows)}
     json.dump({"meta": meta, "rows": rows}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    try:
+        import collib
+        collib.write_cols("docs/etf.c.json", meta, rows)
+    except Exception as e:
+        print("etf.c.json 실패:", e)
     log(f"docs/etf.json {len(rows)}개, 사전에 없는 표기 {len(missing)}개")
     if missing:
         json.dump(sorted(missing), open("screener_cache/etf_missing.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
