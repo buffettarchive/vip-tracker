@@ -633,3 +633,15 @@ Before -> After
   - 그 실행에서 Gemini 첫 모델의 일일 한도로 멈추는 일은 없었음. 번역 대상 3,109개, 시간 초과(90초) 6번.
 - 영문판에 한글로 남은 계약: 계약명 1,049 → 208, 상대방 544 → 0. 화면에서는 번역 전 계약명 대신 영문 계약 구분이 나감(기존 처리).
 - 수정: Gemini 시간 초과 때 같은 묶음을 다시 보내지 않고 반으로 나눠 보냄. 대기 시간 90 → 120초(trlib).
+
+## 2026-12-30 일일 성장 업무
+
+- 해외 실제 이용자(GA4, 12/29 하루): 엄격 기준 0명. 참여 세션이 있는 해외 3명은 Santa Clara 21초(/stock/273640/, 12/28에도 같은 페이지, 재방문, 실리콘밸리 데이터센터 지역이라 보류), Dublin(아일랜드) 7초, Fort Worth 1초. 제외: Ashburn, Council Bluffs(데이터센터), Bengaluru(비참여 1초). 전일(12/28) 1명(Colima). 국가: 미국 4(참여 세션 2, 평균 7초), 인도 1, 아일랜드 1. 채널: Direct 31, AI Assistant 2, Organic Social 2, Unassigned 2, google/organic 0.
+- 28일(12/2~12/29): 전체 활성 224, 참여 세션 121 중 한국 92, 해외 29. 미국 98명 중 참여 10(평균 3초).
+- 한국(12/29): 활성 12, 참여 세션 10, 평균 2분 14초. 페이지는 /ko/screener.html 4분 09초, /screener.html 1분 01초.
+- Search Console: 12/28(최신) 클릭 0, 노출 34, 순위 23.4. 12/27 클릭 0, 노출 30, 순위 31.2. 해외 노출 31(미국 16, 영국 4). 28일(12/1~12/28) 클릭 18, 노출 4.22천, CTR 0.4%, 순위 11.8.
+- 검색어(12/28): samsung biologics 노출 3 순위 3.0, "samsung biologics" 2.0, 나머지 회사명 + stock 30~56위. 페이지 /stock/207940/ 2.8, /stock/005380/ 1.0, /stock/373220/ 1.5 등 1~10위인데 클릭 0.
+- 색인: 생성 2.55천, 미생성 1.28천(발견됨 미색인 1,264). 보고서 갱신 12/25에서 멈춤. 사이트맵: sitemap.xml 12/30 재제출, 12/30 읽음, 발견 4,156. feed.xml 4.
+- 벤치마크: StockAnalysis 삼성바이오로직스(/quote/krx/207940/) title Samsung Biologics (KRX:207940) Stock Price, Chart & News, JSON-LD WebPage, Corporation(tickerSymbol KRX:207940), BreadcrumbList(Home > Exchanges > ...). Finviz AMD 종목 페이지 머리말 분류 줄 아래 최신 뉴스 한 줄, Peers, Held by 줄(우리에게 이미 있음 확인), JSON-LD 없음.
+- 한 일: 종목 페이지 본 주소 2,558곳에 BreadcrumbList JSON-LD 추가(Stocks > 업종 /list/ 페이지 > 회사명 (코드)). 하위 주소(financials 등)는 기존에 있었고 본 주소만 빠져 있었음. 화면 변화 없음. JSON 파싱 오류 0.
+- 제안(미실행): 1) 1~3위인데 클릭 0인 대형주(207940, 005380, 373220) title을 StockAnalysis처럼 회사명 (KRX:코드) Stock Price, Chart & News 형식 시험(상위 20종목만 2주 비교) 2) GSC URL 검사로 상위 20 종목 페이지 색인 요청(발견됨 미색인 1,264 해소) 3) 지배구조 표 최대주주 이름의 로마자 표기(Kaekteoseubaiautje9Ho Investment Association 등)를 영문 펀드명으로 번역.

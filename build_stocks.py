@@ -1912,6 +1912,13 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
             (tagline.rstrip(".") + ". " if tagline else "") +
             "Chart" + (", " + ", ".join(have[:-1]) + (" and " if len(have) > 1 else "") + have[-1] if have else "") + " in English.")
     desc = _ko_text(desource(desc))          # 검색 설명문에도 한글, 출처 표현을 남기지 않음
+    # 이동 경로 구조화 데이터 (stockanalysis.com 종목 페이지의 BreadcrumbList와 같은 방식, 하위 주소와 같은 첫 단계)
+    bc_items = [("Stocks", SITE + "/screener.html")]
+    if r.get("sec") in LIST_SEC:
+        bc_items.append((r["sec"], f"{SITE}/list/{LIST_SEC[r['sec']]}/"))
+    bc_items.append((f"{name} ({t})", f"{SITE}/stock/{t}/"))
+    bc_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n_, "item": u_} for i, (n_, u_) in enumerate(bc_items)]}
     body = f"""<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
 <link rel="canonical" href="{SITE}/stock/{t}/" />
@@ -1920,6 +1927,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
 <meta property="og:url" content="{SITE}/stock/{t}/" />
 <link rel="stylesheet" href="stock/stock.css?v=9" />
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(bc_ld, ensure_ascii=False)}</script>
 {ADS_HEAD}</head>
 <body data-t="{t}" data-sym="{sym}" data-en="{esc(re.sub(r"[^A-Za-z0-9 .&'-]", "", name).strip())}" data-q="{q_slug}" data-ind="{esc(r['ind'] or '')}" data-x="{r['x']}">
 {HEADER.replace("__SELF__", f"/stock/{t}/").replace('href="/ko/" data-lang="ko"', f'href="/ko/screener.html?t={t}" rel="nofollow" data-lang="ko"')}
