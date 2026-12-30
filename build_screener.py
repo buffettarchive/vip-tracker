@@ -582,6 +582,12 @@ def naver_first(code):
         ds = sorted(x["localDate"] for x in (j or []) if x.get("localDate"))
         if ds:
             out = f"{ds[0][:4]}-{ds[0][4:6]}-{ds[0][6:8]}"
+            # 월봉 날짜는 달의 첫 거래일이 아닐 수 있음: 그 달 일봉에서 첫 거래일
+            jd = S.get(f"https://api.stock.naver.com/chart/domestic/item/{code}/day",
+                       params={"startDateTime": ds[0][:6] + "010000", "endDateTime": ds[0][:6] + "312359"}, timeout=20).json()
+            dd = sorted(x["localDate"] for x in (jd or []) if x.get("localDate"))
+            if dd and dd[0][:6] == ds[0][:6]:
+                out = f"{dd[0][:4]}-{dd[0][4:6]}-{dd[0][6:8]}"
     except Exception:
         out = None
     NAVER_FIRST[code] = out
