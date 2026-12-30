@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T09:04+09:00",
+  "updated_at": "2026-12-30T09:54+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -18,8 +18,23 @@
     "Terton",
     "Safkhet"
   ],
-  "last_seen": "20261230000002",
+  "last_seen": "20261230000168",
   "disclosures": [
+    {
+      "rcept_no": "20261230000168",
+      "rcept_dt": "2026-12-30",
+      "firm": "미리캐피탈",
+      "corp_name": "슈프리마",
+      "stock_code": "236200",
+      "corp_code": "01124653",
+      "stkrt": "6.37",
+      "stkrt_prev": "",
+      "stkqy": "444336",
+      "report_resn": "장내매수",
+      "purpose": "일반투자",
+      "report_nm": "주식등의대량보유상황보고서(약식)",
+      "kind": "매수(신규)"
+    },
     {
       "rcept_no": "20261229000268",
       "rcept_dt": "2026-12-29",
