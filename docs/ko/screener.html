@@ -53,6 +53,10 @@
 #toggle{display:inline-flex;align-items:center;gap:6px;padding:0 8px}
 #toggle[aria-expanded="false"] svg{transform:rotate(180deg)}
 .psave{display:flex;gap:6px;padding:0 6px 6px}
+.chg{margin:6px 0 8px;padding:7px 10px;border:.67px solid #4c5263;border-radius:6px;background:#22262f;font-size:13px;line-height:20px;color:#c3c6d0}
+.chg b{font-weight:600;color:#f3f3f5}.chg .ad{color:#34c062}.chg .rm{color:#fb5057}.chg a{margin-right:8px}
+td.nw a::after{content:"NEW";margin-left:5px;padding:0 4px;border-radius:3px;background:#1c6fd1;color:#fff;font-size:10px;line-height:14px;font-weight:600;vertical-align:1px}
+html[lang=ko] td.nw a::after{content:"신규"}
 .psave input{width:220px}
 .ctl{height:24px;border:.67px solid var(--fv-line);border-radius:6px;background:var(--bg);padding:0 8px;color:var(--fv-text)}
 select.ctl{padding-right:22px;-webkit-appearance:none;appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath d='m5 9 7 7 7-7' fill='none' stroke='%23c3c6d0' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 7px center;cursor:pointer;text-overflow:ellipsis}
@@ -222,6 +226,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     <button class="btn-s" type="button" id="clink">Copy Link</button>
     <div class="pager" id="ptop"></div>
   </div>
+  <div class="chg" id="chg" hidden></div>
   <div class="tw"><table class="res" id="res"></table></div>
   <div id="alt" hidden></div>
   <div class="bpager">
@@ -780,8 +785,37 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     return out;
   }
   var LAST = [];
+  // 내 스크린 변화: 저장한 스크린을 다시 열면 직전 자료일 결과와 비교해 새로 들어온 종목(NEW)과 빠진 종목 (이 브라우저에만 저장)
+  var NEWT = {};
+  function critKey(q){ var p = new URLSearchParams(q || ""), o = []; p.forEach(function(v, k){ if (k === "f" || k === "s" || k === "t" || k.indexOf("f.") === 0) o.push(k + "=" + (k === "f" ? v.split(",").sort().join(",") : v)); }); return o.sort().join("&"); }
+  function screenChanges(list){
+    NEWT = {}; var box = $("#chg"); if (!box) return;
+    var P; try { P = JSON.parse(localStorage.getItem(ETFM ? "ks_presets_etf" : "ks_presets") || "[]"); } catch (e) { P = []; }
+    var key = critKey(location.search), pr = key ? P.filter(function(p){ return critKey(p.q) === key; })[0] : null;
+    if (!pr || !META){ box.hidden = true; return; }
+    var SK = ETFM ? "ks_scr_snap_etf" : "ks_scr_snap", S = {}; try { S = JSON.parse(localStorage.getItem(SK) || "{}") || {}; } catch (e) {}
+    var d = String(META.asof || "").slice(0, 10), now = list.map(function(r){ return r.t; }), e = S[pr.n];
+    if (!e || e.k !== key) e = {k: key, cur: {d: d, t: now}};
+    else if (e.cur.d !== d){ e.prev = e.cur; e.cur = {d: d, t: now}; }
+    else e.cur.t = now;
+    S[pr.n] = e; var names = Object.keys(S); if (names.length > 30) names.slice(0, names.length - 30).forEach(function(n){ delete S[n]; });
+    try { localStorage.setItem(SK, JSON.stringify(S)); } catch (x) {}
+    if (!e.prev){ box.hidden = true; return; }
+    var was = {}; e.prev.t.forEach(function(t){ was[t] = 1; }); var is = {}; now.forEach(function(t){ is[t] = 1; });
+    var add = now.filter(function(t){ return !was[t]; }), out = e.prev.t.filter(function(t){ return !is[t]; });
+    add.forEach(function(t){ NEWT[t] = 1; });
+    var nm = {}; D.forEach(function(r){ nm[r.t] = KO && r.ko ? r.ko : r.name; });
+    var lk = function(t){ return '<a href="' + href(t) + '">' + t + (nm[t] ? " " + esc(nm[t]) : "") + '</a>'; };
+    var md = function(x){ var m = +x.slice(5, 7), dd = +x.slice(8, 10); return KO ? m + "월 " + dd + "일" : ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + " " + dd; };
+    box.innerHTML = '<b>' + esc(pr.n) + '</b> ' + T_("since " + md(e.prev.d), md(e.prev.d) + " 대비") + ': '
+      + (add.length || out.length ? '<span class="ad">' + T_(add.length + " new", "신규 " + add.length) + '</span>, <span class="rm">' + T_(out.length + " removed", "제외 " + out.length) + '</span>'
+        + (add.length ? '<br>' + T_("New: ", "신규: ") + add.slice(0, 12).map(lk).join("") + (add.length > 12 ? " +" + (add.length - 12) : "") : "")
+        + (out.length ? '<br>' + T_("Removed: ", "제외: ") + out.slice(0, 12).map(lk).join("") + (out.length > 12 ? " +" + (out.length - 12) : "") : "")
+        : T_("no changes", "변화 없음"));
+    box.hidden = false;
+  }
   function render(){
-    var list = results(); LAST = list;
+    var list = results(); LAST = list; screenChanges(list);
     var pages = Math.max(1, Math.ceil(list.length / per)); if (page > pages) page = pages;
     var start = (page - 1) * per, cols = VIEWS.filter(function(v){ return v[0] === view; })[0][2];
     if (view === "custom") cols = customCols();
@@ -793,7 +827,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       return '<th class="' + cls + '" data-k="' + k + '">' + kt(hl(k)) + '</th>';
     }).join("") + '</tr></thead>';
     var body = list.slice(start, start + per).map(function(r, i){
-      return '<tr>' + cols.map(function(k){ return '<td class="' + (C[k][1] || "") + '">' + (k === "n" ? start + i + 1 : cell(k, r)) + '</td>'; }).join("") + '</tr>';
+      return '<tr>' + cols.map(function(k){ return '<td class="' + (C[k][1] || "") + (k === "t" && NEWT[r.t] ? " nw" : "") + '">' + (k === "n" ? start + i + 1 : cell(k, r)) + '</td>'; }).join("") + '</tr>';
     }).join("") || '<tr class="none"><td colspan="' + cols.length + '">' + noneMsg() + '</td></tr>';
     $("#res").innerHTML = head + '<tbody>' + body + '</tbody>';
     [].forEach.call(document.querySelectorAll("#res th"), function(th){

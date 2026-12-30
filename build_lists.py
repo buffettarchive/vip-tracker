@@ -219,7 +219,7 @@ def main():
         groups.setdefault("Theme", []).append(("export-stocks", "Korean Export Stocks", len(items)))
         os.makedirs("docs/list/export-stocks", exist_ok=True)
         write_if_changed("docs/list/export-stocks/index.html", page("export-stocks", "Korean Export Stocks: Largest Exporters by Estimated Exports",
-                         f"Korean listed companies ranked by estimated monthly exports from customs data, including {', '.join(r['name'] for r in items[:3])}.", body, f"{SITE}/list/export-stocks/"))
+                         f"Korean listed companies ranked by estimated monthly exports, including {', '.join(r['name'] for r in items[:3])}.", body, f"{SITE}/list/export-stocks/"))
         made.append(("export-stocks", "Korean Export Stocks", len(items)))
     # 팩터 목록 (해외 투자자 검색어: high roe korean stocks, low pe korean stocks, korean dividend stocks, insider buying, buybacks)
     # 모두 전일 종가 기준, 시가총액 1천억원 이상. ROE, P/E 목록은 순이익, EPS, 자본, ROE 부호가 서로 맞는 종목만. 내부자 매수와 자사주 취득은 최근 90일 공시 합계
@@ -336,6 +336,56 @@ def main():
         write_if_changed(f"docs/list/{slug_}/index.html", page(slug_, f"{title_}: {len(items_)} Funds", f"{lead_}: {top3_} and more, with AUM, expense ratio, dividend yield, 1-year return and flows.", body, f"{SITE}/list/{slug_}/"))
         groups.setdefault("ETF", []).append((slug_, title_, len(items_)))
         made.append((slug_, title_, len(items_)))
+    # 질문형 허브 'Korean suppliers to X': 공급계약 공시의 계약상대방이 그 회사로 적힌 상장사만 (ops/supplier_hubs.json 규칙)
+    try:
+        SH = json.load(open("ops/supplier_hubs.json", encoding="utf-8"))
+        CB = (json.load(open("screener_cache/contracts.json", encoding="utf-8")).get("by") or {})
+    except Exception as e:
+        SH, CB = {"hubs": []}, {}
+        print("[build_lists] 공급사 허브 건너뜀:", e)
+    def cp_norm(x):
+        x = re.sub(r"\([^)]*\)|（[^）]*）", "", x or "")
+        return re.sub(r"㈜|주식회사|\(주\)|[\s,.]|\b(?:Co|Ltd|Inc|Corp|Corporation|Company)\b", "", x, flags=re.I)
+    rowmap = {r["t"]: r for r in rows if r.get("prev")}
+    sup_made = []
+    for hb in SH.get("hubs", []):
+        want = {cp_norm(n).lower() for n in hb["names"]}
+        hits = {}
+        for t_, lst_ in CB.items():
+            if t_ not in rowmap or t_ in hb.get("exclude_t", []):
+                continue
+            for c in lst_:
+                if c.get("d", "") < SH.get("since", "2023-01-01") or not c.get("cp"):
+                    continue
+                full = (c.get("cp") or "")
+                en_in = re.findall(r"\(([^)]*)\)", full)
+                if cp_norm(full).lower() in want or any(cp_norm(e).lower() in want for e in en_in):
+                    hits.setdefault(t_, []).append(c)
+        if len(hits) < 3:
+            continue
+        items_ = sorted(sorted(hits, key=lambda t: -(prev_vals(rowmap[t])[0] or 0)), key=lambda t: max(c["d"] for c in hits[t]), reverse=True)
+        def cells(r, H=hits):
+            cs = sorted(H[r["t"]], key=lambda c: c["d"], reverse=True)
+            tot = sum(c.get("amt") or 0 for c in cs)
+            href_ = f'stock/{r["t"]}/contracts/' if os.path.isfile(f'docs/stock/{r["t"]}/contracts/index.html') else f'stock/{r["t"]}/#contracts'
+            return (f'<td><a href="{href_}">{len(cs)}</a></td><td>{cs[0]["d"]}</td><td>{won(cs[0]["amt"]) if cs[0].get("amt") else "-"}</td>'
+                    f'<td>{won(tot) if tot else "-"}</td><td>{esc(cs[0].get("name") or "-")}</td>')
+        extra_ = ("<th>Contracts</th><th>Latest</th><th>Latest Amount</th><th>Total Amount</th><th>Latest Contract</th>", cells)
+        cust = hb["customer"]
+        title_ = f"Korean Suppliers to {cust}"
+        rs_ = [rowmap[t] for t in items_]
+        n3 = [r["name"] for r in rs_[:3]]
+        top3_ = ", ".join(n3[:-1]) + " and " + n3[-1]
+        lead = (f"{len(rs_)} companies listed on KOSPI and KOSDAQ that reported supply or sales contracts with {esc(cust)} since {SH.get('since', '2023-01-01')[:4]}, "
+                f"most recent first. Prices as of the {asof} close.")
+        others = "".join(f'<a href="list/{x[0]}/">{esc(x[1])}</a>' for x in sup_made)
+        body = f"<h1>{esc(title_)}</h1><p class=\"lead\">{lead}</p>" + table(rs_, extra_) + f'<p class="rel">More lists: {others}<a href="list/">All lists</a></p>'
+        os.makedirs(f"docs/list/{hb['slug']}", exist_ok=True)
+        write_if_changed(f"docs/list/{hb['slug']}/index.html", page(hb["slug"], f"{title_}: {len(rs_)} Companies With Contracts",
+                         f"{title_}: {top3_} and {len(rs_) - 3} more KRX-listed companies with reported supply contracts, with contract dates and amounts.", body, f"{SITE}/list/{hb['slug']}/"))
+        sup_made.append((hb["slug"], title_, len(rs_)))
+        groups.setdefault("Customer", []).append((hb["slug"], title_, len(rs_)))
+        made.append((hb["slug"], title_, len(rs_)))
     # 모든 ETF 목록: 분류별 (ETF 종목 페이지가 허브에서 한 번에 연결되게)
     if ers:
         by_c = {}
@@ -359,7 +409,7 @@ def main():
         made.append(("all-korean-etfs", "All Korean ETFs", len(ers)))
     idx = "<h1>Korean Stock Lists</h1><p class=\"lead\">Lists of Korean stocks by theme, sector and industry, ranked by market cap.</p>" + "".join(
         f'<h2>By {g}</h2><ul class="li">' + "".join(f'<li><a href="list/{s}/">{esc(t)}</a> ({n})</li>' for s, t, n in sorted(groups[g], key=lambda x: x[1])) + "</ul>"
-        for g in ("Theme", "Factor", "ETF", "Sector", "Industry") if groups.get(g))
+        for g in ("Theme", "Factor", "Customer", "ETF", "Sector", "Industry") if groups.get(g))
     os.makedirs("docs/list", exist_ok=True)
     write_if_changed("docs/list/index.html", page("", "Korean Stock Lists by Industry and Theme", "Lists of Korean stocks on KOSPI and KOSDAQ by industry and theme: semiconductors, batteries, defense, shipbuilding, biotech, beauty, K-pop and more.", idx, f"{SITE}/list/"))
     json.dump([s for s, _, _ in made], open("docs/list/lists.json", "w"))

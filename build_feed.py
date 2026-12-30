@@ -51,7 +51,7 @@ def main():
         pass
     m = re.search(r"(https://\S+/exports-report/([^/]+)/)$", lt)
     if m:
-        title = lt[:lt.index(" Customs data")] if " Customs data" in lt else lt.replace(m.group(1), "").strip()
+        title = lt[:lt.index(" The KRX stocks")] if " The KRX stocks" in lt else lt[:lt.index(" Customs data")] if " Customs data" in lt else lt.replace(m.group(1), "").strip()
         items.append({"title": title, "link": m.group(1), "guid": m.group(1), "date": now, "desc": title})
 
     # 2) 내부자 장내 매수 상위 10
@@ -110,6 +110,11 @@ def main():
         pass
     open("docs/feed.xml", "w", encoding="utf-8").write(xml)
     drafts = [f"{i['title'].rstrip('.')}. {i['link']}" for i in items]
+    # 수출 발표 공유 이미지 (영문, 한국어): 게시할 때 첨부
+    if m:
+        for fn in ("share.png", "share-ko.png"):
+            if os.path.exists(f"docs/exports-report/{m.group(2)}/{fn}"):
+                drafts.append(f"Image: {m.group(1)}{fn}")
     open("docs/feed-latest.txt", "w", encoding="utf-8").write("\n".join(drafts) + "\n")
     print(f"[feed] 항목 {len(items)}개 + 이전 {len(old)}개")
     for d in drafts:

@@ -38,7 +38,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install requests
+      - run: pip install requests pillow
+      - name: 수출 발표 공유 이미지용 글꼴 (새 발표의 이미지가 아직 없을 때만)
+        run: |
+          K=$(python -c "import json;l=json.load(open('docs/exports_prov.json'))['meta']['latest'];print(f\"{l['ym']//100}-{l['ym']%100:02d}-{l['span']}\")" 2>/dev/null || true)
+          if [ -n "$K" ] && [ ! -f "docs/exports-report/$K/share-ko.png" ]; then
+            sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core >/dev/null 2>&1 || true
+          fi
       - name: 번역 사전 생성
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}

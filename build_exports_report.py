@@ -65,7 +65,7 @@ def main():
     title = f"Korea Exports {span_txt}: {tot[3]:+.1f}% Year on Year" if tot[3] is not None else f"Korea Exports {span_txt}"
     one = (f"Korea exports {span_txt}: ${tot[1] / 1e6:,.1f}B, {tot[3]:+.1f}% y/y. "
            + (f"{lead_item[0]['en']} {lead_item[3]:+.1f}%. " if lead_item else "")
-           + "Customs data and the KRX stocks most exposed:")
+           + "The KRX stocks most exposed:")
     t = "<tr><th>Item</th><th>Exports ($M)</th><th>Year Ago ($M)</th><th>YoY</th><th>MoM</th><th>Share</th></tr>" + "".join(
         f'<tr><td>{esc(it["en"])}</td><td>{v / 1e3:,.1f}</td><td>{p / 1e3:,.1f}</td><td>{pct(c)}</td><td>{pct(MOM.get(it["id"]))}</td><td>{"" if it["id"] == "total" else f"{v / tot[1] * 100:.1f}%"}</td></tr>'
         for it, v, p, c in rows if v and p)
@@ -95,13 +95,15 @@ def main():
     key = f"{ym // 100}-{ym % 100:02d}-{sp}"
 
     def html(canon):
-        return head + f"""<title>{esc(title)} | koreanstocks</title>
-<meta name="description" content="{esc(one.replace(' and the KRX stocks most exposed:', '. Top KRX stocks by estimated exports.'))}" />
+        img = f"{canon}share.png"
+        h_ = head.replace('content="https://koreanstocks.net/og-image-v2.png"', f'content="{img}"') if os.path.exists(f"docs/exports-report/{key}/share.png") else head
+        return h_ + f"""<title>{esc(title)} | koreanstocks</title>
+<meta name="description" content="{esc(one.replace(' The KRX stocks most exposed:', ' Top KRX stocks by estimated exports.'))}" />
 <link rel="canonical" href="{canon}" />
 <meta property="og:title" content="{esc(title)}" />
-<meta property="og:description" content="{esc(one.replace(' and the KRX stocks most exposed:', '. Top KRX stocks by estimated exports.'))}" />
+<meta property="og:description" content="{esc(one.replace(' The KRX stocks most exposed:', ' Top KRX stocks by estimated exports.'))}" />
 <meta property="og:url" content="{canon}" />
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": one.replace(" and the KRX stocks most exposed:", ". Top KRX stocks by estimated exports."), "url": canon, "about": {"@type": "Thing", "name": "Korea exports"}}, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": one.replace(" The KRX stocks most exposed:", " Top KRX stocks by estimated exports."), "url": canon, "about": {"@type": "Thing", "name": "Korea exports"}}, ensure_ascii=False)}</script>
 {CSS}</head>
 <body>
 <!--fv:top-->
@@ -117,6 +119,39 @@ def main():
 """
     canon = f"{SITE}/exports-report/{key}/"
     os.makedirs(f"docs/exports-report/{key}", exist_ok=True)
+    # 공유용 이미지 (영문, 한국어): 품목별 전년 대비 상위 8개(수출액 순)와 가장 큰 품목의 수출 추정 상위 5개 종목
+    try:
+        import sharepng
+        top_items = sorted([r for r in rows[1:] if r[3] is not None and r[1]], key=lambda r: -r[1])[:8]
+        lead = top_items[0][0] if top_items else None
+        codes = nat.get(lead["id"], set()) if lead else set()
+        lst = sorted([x for x in cos if x["hs6"] and x["hs6"][0]["nature"] in codes and sum(h["nature"] in codes for h in x["hs6"]) * 2 >= len(x["hs6"]) and x["ttm_usd"]], key=lambda x: -x["ttm_usd"])[:5]
+        span_ko = {"10": f"{y}년 {m}월 1~10일", "20": f"{y}년 {m}월 1~20일", "full": f"{y}년 {m}월"}[sp]
+        for lang, fn in (("en", "share.png"), ("ko", "share-ko.png")):
+            if not sharepng.has_font(lang):
+                continue
+            out = f"docs/exports-report/{key}/{fn}"
+            tmp = out + ".tmp"
+            sharepng.make(tmp, lang,
+                          f"Korea exports, {span_txt}" if lang == "en" else f"한국 수출, {span_ko}",
+                          tot[1] * 1e3, tot[3], [((it["en"] if lang == "en" else it.get("ko") or it["en"]), c) for it, v, p, c in top_items],
+                          [(x["code"], x["name_en"] if lang == "en" else x["name"], x["ttm_usd"]) for x in lst],
+                          (f"Largest exporters: {lead['en']}" if lang == "en" else f"{lead.get('ko') or lead['en']} 수출 상위 종목") if lead else "")
+            # 같은 그림이면 파일을 바꾸지 않음 (커밋 반복 방지)
+            old = open(out, "rb").read() if os.path.exists(out) else None
+            from PIL import Image, ImageChops
+            same = old is not None and ImageChops.difference(Image.open(out).convert("RGB"), Image.open(tmp).convert("RGB")).getbbox() is None
+            if same:
+                os.remove(tmp)
+            else:
+                os.replace(tmp, out)
+        if os.path.exists(f"docs/exports-report/{key}/share.png"):
+            import shutil
+            for fn in ("share.png", "share-ko.png"):
+                if os.path.exists(f"docs/exports-report/{key}/{fn}"):
+                    shutil.copyfile(f"docs/exports-report/{key}/{fn}", f"docs/exports-report/{fn}")
+    except Exception as e:
+        print("[exports_report] 공유 이미지 건너뜀:", e)
     write_if_changed(f"docs/exports-report/{key}/index.html", html(canon))
     write_if_changed("docs/exports-report/index.html", html(canon))         # 최신 = 보관 주소를 표준으로
     write_if_changed("docs/exports-report/latest.txt", f"{one} {canon}\n")
