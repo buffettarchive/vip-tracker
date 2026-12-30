@@ -1445,6 +1445,23 @@ ADR = {"105560": ("KB", "NYSE"), "055550": ("SHG", "NYSE"), "316140": ("WF", "NY
        "030200": ("KT", "NYSE"), "017670": ("SKM", "NYSE"), "034220": ("LPL", "NYSE")}
 
 
+LIST_OF = {}          # 종목 -> [(목록 주소, 제목)]: 주제 목록 (/list/ 표에 든 종목)
+
+
+def load_lists():
+    import html as _h
+    themes = set(load("docs/list/lists.json", []) or [])
+    for f in glob.glob("docs/list/*/index.html"):
+        slug_ = os.path.basename(os.path.dirname(f))
+        if slug_ not in themes:
+            continue                      # 섹터, 업종 목록은 머리말 분류 줄에서 이미 연결
+        s_ = open(f, encoding="utf-8").read()
+        m = re.search(r"<h1>(.*?)</h1>", s_)
+        title_ = _h.unescape(m.group(1)) if m else slug_
+        for t_ in dict.fromkeys(re.findall(r'href="stock/([0-9A-Z]{6})/"', s_)):
+            LIST_OF.setdefault(t_, []).append((slug_, title_))
+
+
 IND_MED = {}          # 업종 -> {pe, pb, ps, roe, om, n}: 전일 종가 기준 중앙값 (양수만)
 
 
@@ -1524,6 +1541,9 @@ def compare_html(t):
     mine = [x for x in CMP_SLUGS if t in x.split("-vs-")][:5]
     pop = ('<div class="popc">Popular Comparisons: ' + "".join(
         f'<a href="/compare/{x}/">{esc(ROWS_T[x.split("-vs-")[0]].get("name"))} vs {esc(ROWS_T[x.split("-vs-")[1]].get("name"))}</a>' for x in mine) + "</div>") if mine else ""
+    lst_ = LIST_OF.get(t, [])[:4]
+    if lst_:
+        pop += '<div class="popc">Stock Lists: ' + "".join(f'<a href="/list/{a}/">{esc(b)}</a>' for a, b in lst_) + "</div>"
     rows = []
     for x in [t] + peers:
         r = ROWS_T[x]
@@ -2089,6 +2109,7 @@ def main():
     EWY.update(load("docs/ewy.json", {}) or {})
     ENTITY_EN.update(load(f"{CACHE}/entity_en.json", {}) or {})
     ind_medians(rows)
+    load_lists()
     for r in rows:
         if r.get("name"):
             BOX[r["t"]] = (r["name"], r.get("ind") or "", slug(r.get("ind")), r["t"] + (".KS" if r["x"] == "KOSPI" else ".KQ"))

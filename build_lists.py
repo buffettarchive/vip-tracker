@@ -206,9 +206,40 @@ def main():
         write_if_changed("docs/list/export-stocks/index.html", page("export-stocks", "Korean Export Stocks: Largest Exporters by Estimated Exports",
                          f"Korean listed companies ranked by estimated monthly exports from customs data, including {', '.join(r['name'] for r in items[:3])}.", body, f"{SITE}/list/export-stocks/"))
         made.append(("export-stocks", "Korean Export Stocks", len(items)))
+    # ETF 목록 (해외 투자자 검색어: korean dividend etf, largest korea etf, korea etf inflows)
+    def etf_table(items, cols):
+        th = "<tr><th>No.</th><th>Symbol</th><th>ETF Name</th>" + "".join(f"<th>{c[0]}</th>" for c in cols) + "</tr>"
+        tr = "".join(f'<tr><td>{i}</td><td><a href="stock/{e["t"]}/">{e["t"]}</a></td><td><a href="stock/{e["t"]}/">{esc(e.get("name") or e["t"])}</a></td>'
+                     + "".join(f"<td>{c[1](e)}</td>" for c in cols) + "</tr>" for i, e in enumerate(items, 1))
+        return f'<table id="lt"><thead>{th}</thead><tbody>{tr}</tbody></table><p class="rel"><button class="ex" type="button" data-copy="#lt">Copy Table</button></p>'
+    pc_ = lambda v: "-" if v is None else f"{v:+,.2f}%"
+    pn_ = lambda v: "-" if v is None else f"{v:,.2f}%"
+    au_ = lambda e: usd(e["aum_usd"]) if e.get("aum_usd") else "-"
+    fee_ = lambda e: "-" if e.get("fee") is None else f'{e["fee"]:.4g}%'
+    COLS = [("AUM ($)", au_), ("Expense", fee_), ("Dividend", lambda e: pn_(e.get("dy"))), ("1Y Return", lambda e: pc_(e.get("r1y"))), ("Flows 1M", lambda e: pc_(e.get("f1m")))]
+    kr_eq = [e for e in ers if e.get("tab") in ("Korea Market Index", "Korea Sector and Theme") and (e.get("asset") or "") == "Equity" and (e.get("lev") in (None, 1))]
+    asof_ = (ej.get("meta") or {}).get("asof") if isinstance(ej, dict) else None
+    ETF_LISTS = [
+        ("korean-dividend-etfs", "Korean Dividend ETFs", "Korean equity ETFs ranked by dividend yield",
+         sorted([e for e in kr_eq if e.get("dy") and (e.get("aum_usd") or 0) >= 10e6], key=lambda e: -e["dy"])[:50]),
+        ("largest-korean-etfs", "Largest Korean ETFs", "ETFs listed in Korea ranked by assets under management",
+         sorted([e for e in ers if e.get("aum_usd")], key=lambda e: -e["aum_usd"])[:50]),
+        ("korean-etf-inflows", "Korean Equity ETFs With the Biggest Inflows", "Equity ETFs listed in Korea ranked by one-month fund flows as a percent of assets",
+         sorted([e for e in ers if e.get("f1m") is not None and (e.get("aum_usd") or 0) >= 50e6 and (e.get("asset") or "") == "Equity"], key=lambda e: -e["f1m"])[:50]),
+    ]
+    for slug_, title_, lead_, items_ in ETF_LISTS:
+        if not items_:
+            continue
+        top3_ = ", ".join(e.get("name") or e["t"] for e in items_[:3])
+        lead = f"{lead_}. The top three are {esc(top3_)}."
+        body = f"<h1>{esc(title_)}</h1><p class=\"lead\">{lead}</p>" + etf_table(items_, COLS) + '<p class="rel"><a href="etf.html">ETF Screener</a><a href="list/">All lists</a>' + "".join(f'<a href="list/{x[0]}/">{esc(x[1])}</a>' for x in ETF_LISTS if x[0] != slug_) + "</p>"
+        os.makedirs(f"docs/list/{slug_}", exist_ok=True)
+        write_if_changed(f"docs/list/{slug_}/index.html", page(slug_, f"{title_}: {len(items_)} Funds", f"{lead_}: {top3_} and more, with AUM, expense ratio, dividend yield, 1-year return and flows.", body, f"{SITE}/list/{slug_}/"))
+        groups.setdefault("ETF", []).append((slug_, title_, len(items_)))
+        made.append((slug_, title_, len(items_)))
     idx = "<h1>Korean Stock Lists</h1><p class=\"lead\">Lists of Korean stocks by theme, sector and industry, ranked by market cap.</p>" + "".join(
         f'<h2>By {g}</h2><ul class="li">' + "".join(f'<li><a href="list/{s}/">{esc(t)}</a> ({n})</li>' for s, t, n in sorted(groups[g], key=lambda x: x[1])) + "</ul>"
-        for g in ("Theme", "Sector", "Industry") if groups.get(g))
+        for g in ("Theme", "ETF", "Sector", "Industry") if groups.get(g))
     os.makedirs("docs/list", exist_ok=True)
     write_if_changed("docs/list/index.html", page("", "Korean Stock Lists by Industry and Theme", "Lists of Korean stocks on KOSPI and KOSDAQ by industry and theme: semiconductors, batteries, defense, shipbuilding, biotech, beauty, K-pop and more.", idx, f"{SITE}/list/"))
     json.dump([s for s, _, _ in made], open("docs/list/lists.json", "w"))

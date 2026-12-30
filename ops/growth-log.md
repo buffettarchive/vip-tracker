@@ -676,3 +676,36 @@ Before -> After
     - 한국어: 종목 비교, 종목 목록, RSS
     - 홈 칩, 종목 페이지 Popular Comparisons와 Latest Export Release 링크는 기존. 내부 링크 404 0.
   - 7) ops/gsc-priority-20.txt: 홈, 스크리너, 수출 발표 요약, 비교(첫 화면, Samsung vs SK hynix), 종목 목록(첫 화면, 반도체), ETF 스크리너, 시가총액 상위 12 종목.
+
+## 2026-12-30 9차
+
+- 1-1 기관, 펀드 영문명: names.yml 첫 실행(52658710991) 성공. 7,008개 중 7,004개 번역, 남은 4개는 손으로.
+  - 샘플 점검(20개 이상): 대부분 자연스러움.
+    - 캑터스스페셜시츄에이션제1호사모투자합자회사 → Cactus Special Situation No. 1 Private Equity Fund
+    - 건설공제조합 → Construction Guarantee
+    - 소프트웨어공제조합 → Software Mutual Aid Association
+    - (주)매일방송 → Maeil Broadcasting Network
+    - 오라이언 명품 코스닥벤처 일반 사모투자신탁 제149호 → Orion Luxury KOSDAQ Venture Private Equity Fund No. 149
+  - 표 칸의 로마자 덩어리 이름: 7,008 → 0.
+  - 프로필 본문 속 한글 이름(예: Kaekteoseubaiautje6Ho PEF)도 같은 사전을 쓰게 함. 본문 이름 수집을 추가해 names.yml을 다시 실행 중.
+- 1-2 복구된 3종목 화면 점검: 048550, 900140, 489480.
+  - ipo: 2001-01-18, 2010-11-30, 2024-12-11 (첫 달 일봉의 첫 거래일).
+  - 제목, 설명문, 머리말, 차트 영역, 스냅숏 값(51~63칸) 정상. 콘솔 오류 0. screener.json ipo null 0.
+- 2-3 Valuation vs Industry에 P/FCF, Dividend %, Debt/Eq 추가 (1a7668df6).
+  - 회사 값이 없거나 적자라 뜻이 없으면 - 로 표시하고 업종 중앙값은 그대로 보임.
+  - 배당수익률은 0%인 종목도 중앙값에 넣음. 예: 카카오 Dividend 0.24% vs 1.67%.
+- 2-4 AI 검색:
+  - robots.txt: 모든 크롤러 허용은 그대로. OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, Perplexity-User, ClaudeBot, Claude-User, Claude-SearchBot, Google-Extended, Applebot-Extended, Bingbot을 같은 규칙으로 명시.
+  - llms.txt: KRW/USD 전환, 3년과 5년 성장률, 업종 중앙값 비교, 스크리너 프리셋, ETF 한국어판 추가.
+  - sitemap lastmod: 종목 말고는 lastmod가 없었음. 이제 모든 주소(페이지 326, 종목과 하위 2,916, ETF 1,206)에 내용 해시가 실제로 바뀐 날을 씀(screener_cache/url_lastmod.json). (d55028554)
+- 2-5 내부 링크:
+  - 종목 페이지 Compare 아래에 Stock Lists(그 종목이 든 주제 목록 최대 4개) 추가.
+  - 시가총액 21~100위 80곳 중 78곳에 Popular Comparisons와 Stock Lists가 모두 있음. 2곳은 업종 비교 상대나 주제 목록이 없음.
+  - 영문판 전역 재유입 검사(source, DART 표기, 지연 시세, em dash, 원화 단위): 0.
+- 2-6 ETF 허브 목록 3개(/list/, ETF 스크리너 칩, 목록 첫 화면 By ETF):
+  - /list/korean-dividend-etfs/: 국내 주식 ETF 배당수익률 순 50, 순자산 $10M 이상.
+  - /list/largest-korean-etfs/: 순자산 상위 50.
+  - /list/korean-etf-inflows/: 주식 ETF 1개월 자금 유입률 상위 50, 순자산 $50M 이상.
+  - 칸: AUM ($), Expense, Dividend, 1Y Return, Flows 1M. Copy Table 포함.
+  - 외국인, 개인 순매수 상위는 ETF별 투자자 수급 자료가 없어 만들지 않음.
+- 검증: ipo null 0, exports_company_check CRIT 0, exports_check CRIT 0.
