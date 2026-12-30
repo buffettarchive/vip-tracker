@@ -1854,12 +1854,12 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
     S = lambda v: "static:" + v
     snap_cols = [
-        [("Index", S(", ".join(k for k in ("KOSPI 200", "KOSDAQ 150", "KRX 300") if t in IDXSET.get(k, ())) or "-")), ("Market Cap", "mcap"), ("Enterprise Value", "ev"), ("Income", "ni"), ("Sales", "sales"), ("Book/sh", "bvps"), ("Cash/sh", "cps"),
+        [("Index", S(", ".join(k for k in ("KOSPI 200", "KOSDAQ 150", "KRX 300") if t in IDXSET.get(k, ())) or "-")), ("Market Cap", "mcap"), ("Enterprise Value", "ev"), ("Income FY", "ni"), ("Sales FY", "sales"), ("Book/sh", "bvps"), ("Cash/sh", "cps"),
          ("Dividend FY", S(f"{div['dps']:,.0f}" if div and div.get("dps") else "-")), ("Dividend %", "dy"), ("Dividend Gr. 1Y", "dg1"), ("Payout", "pay"),
          ("Market Cap ($)", "mcap_usd"), ("Fiscal Year End", S(fye or "-")), ("Founded", S(date_en(est) if re.fullmatch(r"\d{8}", est) else "-"))],
         [("P/E", "pe"), ("Industry P/E", "medpe"), ("P/S", "ps"), ("P/B", "pb"), ("P/C", "pc"), ("P/FCF", "pfcf"), ("EV/EBITDA", "evebitda"), ("EV/Sales", "evsales"),
          ("Quick Ratio", "qr"), ("Current Ratio", "cur"), ("Debt/Eq", "de"), ("LT Debt/Eq", "ltde"), ("Treasury %", "tsy"), ("Float %", "flt")],
-        [("EPS (ttm)", "eps"), ("EPS Y/Y TTM", "epsg"), ("Income Y/Y", "nig"), ("Sales Y/Y TTM", "sg"), ("Sales past 2Y", "sg3"), ("Sales Q/Q", "sq"), ("Oper. Inc Q/Q", "oq"),
+        [("EPS (ttm)", "eps"), ("EPS Y/Y FY", "epsg"), ("Income Y/Y FY", "nig"), ("Sales Y/Y FY", "sg"), ("Sales past 2Y", "sg3"), ("Sales Q/Q", "sq"), ("Oper. Inc Q/Q", "oq"),
          ("Income Q/Q", "nq"), ("Sales YTD", "sg_ytd"), ("Oper. Inc YTD", "opg_ytd"), ("Earnings", "ed"), ("Statements", "fs"), ("Target Price", "tgt"), ("Analysts 90D", "nan")],
         [("Insider Own", "hold"), ("Insider Buys 30D", "i30"), ("Insider Buys 90D", "i90"), ("Bought 90D", "ish90"), ("Minority Own", S(f'{g["minority"]["shares_rate"]:.2f}%' if (g.get("minority") or {}).get("shares_rate") is not None else "-")),
          ("ROA", "roa"), ("ROE", "roe"), ("Gross Margin", "gm"), ("Oper. Margin", "om"), ("Profit Margin", "nm"), ("SMA20", "sma20"), ("SMA50", "sma50"), ("SMA200", "sma200"), ("Recom", "rec")],
@@ -2310,7 +2310,7 @@ def main():
         return f"  <url>\n    <loc>{SITE}{loc.replace('&', '&amp;')}</loc>" + (f"\n    <lastmod>{lm}</lastmod>" if lm else "") + f"\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>"
     # 목록 페이지는 디렉터리에서 직접 (lists.json은 build_lists가 이 빌드 뒤에 갱신하므로 한 주기 늦음)
     lists = sorted({os.path.basename(os.path.dirname(d)) for d in glob.glob("docs/list/*/index.html")} | set(load("docs/list/lists.json", []) or []))
-    pages = [url(p, None, f, pr) for p, f, pr in base] + [url("/list/", None, "daily", "0.7")] + [url(f"/list/{x}/", None, "daily", "0.8") for x in lists] + [url("/exports-report/", None, "daily", "0.7")] + [url(f"/exports-report/{os.path.basename(os.path.dirname(d))}/", None, "monthly", "0.5") for d in sorted(glob.glob("docs/exports-report/*/index.html"))]
+    pages = [url(p, None, f, pr) for p, f, pr in base] + [url("/list/", None, "daily", "0.7")] + [url(f"/list/{x}/", None, "daily", "0.8") for x in lists] + [url(f"/exports-report/{os.path.basename(os.path.dirname(d))}/", None, "monthly", "0.7") for d in sorted(glob.glob("docs/exports-report/*/index.html"))]
     stocks = [url(f"/stock/{r['t']}/", LASTMOD.get(r["t"])) for r in sorted(rows, key=lambda r: -(r.get("mcap") or 0)) if by_t.get(r["t"])]
     stocks += [url(f"/stock/{t}/{k}/", None, "weekly", "0.5") for t in sorted(SUBS) for k in SUBS[t]]
     pages += [url("/compare/", None, "daily", "0.6"), url("/ko/compare/", None, "daily", "0.5")] + [url(f"/compare/{x}/", None, "weekly", "0.5") for x in CMP_PAIRS]

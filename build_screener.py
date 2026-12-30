@@ -1248,6 +1248,7 @@ def main():
     FULLA = load(f"full_{fy}_11011.json", {}) or {}
     DIV2 = load(f"div2_{fy}_11011.json", {}) or {}
     out_rows, suspect = [], 0
+    eps_fix = [0]       # 4분기 합 EPS 부호가 같은 기간 순이익과 달라 바꾼 종목 수
     for c in codes:
         tc = tech.get(c)
         if not tc or not tc.get("price"):
@@ -1440,8 +1441,15 @@ def main():
         # Finviz와 같은 정의: EPS (ttm) = 최근 4개 분기 기본주당이익 합, P/E = 현재가 / EPS (ttm). EPS가 0 이하면 P/E 없음
         # (예전: P/E는 시가총액 / 연간 순이익, EPS는 연간 기본주당이익이라 같은 화면에서 0.96과 3.41처럼 어긋났음)
         et = row.pop("eps_ttm", None)
+        nchk = row.pop("ni_ttm_chk", None)
         if et is not None:
             row["eps"] = et
+            # 분기 보고서의 주당이익이 누적, 3개월 열을 섞어 적었거나 단위가 틀린 경우: 같은 4개 분기 순이익과 부호가 다르면
+            # 4분기 합 EPS를 쓰지 않고 네이버 증권 EPS(부호가 순이익과 같을 때), 그것도 아니면 비움 (씨테크 -457원, 순이익 +139억 원 등)
+            if nchk and et and (nchk > 0) != (et > 0):
+                ne_ = (nv or {}).get("eps")
+                row["eps"] = ne_ if (ne_ and (ne_ > 0) == (nchk > 0)) else None
+                eps_fix[0] += 1
         if row.get("eps") is not None and row.get("mcap"):        # 시가총액 의심으로 배수를 비운 종목은 그대로 둠
             row["pe"] = round(price / row["eps"], 2) if (price and row["eps"] > 0) else None
         elif row.get("eps") is None:
@@ -1452,6 +1460,8 @@ def main():
         if ne and row.get("eps") and row["eps"] > 0 and ne > 0 and not (1 / 3 <= row["eps"] / ne <= 3) and row.get("mcap"):
             row["eps"] = ne
             row["pe"] = round(price / ne, 2)
+        elif ne and row.get("eps") and row["eps"] < 0 and ne < 0 and not (1 / 3 <= row["eps"] / ne <= 3):
+            row["eps"] = ne                                        # 적자 쪽도 같은 기준 (효성화학 -159,710원 대 네이버 -2,860원)
         if not row.get("pe"):
             row["peg"] = None
         elif row.get("epsny") and row["epsny"] >= 1 and row["pe"] <= 1000:
@@ -1510,6 +1520,7 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"meta": meta, "rows": out_rows}, f, ensure_ascii=False, separators=(",", ":"))
     log(f"저장 {OUT}: {len(out_rows)}종목, DART 호출 {_calls}건")
+    log(f"EPS 부호 보정 {eps_fix[0]}종목 (4분기 합 EPS와 같은 기간 순이익 부호 불일치)")
     # 홈 화면용 가벼운 자료 (screener.json의 일부 칸만: 시장 통계, 신호 표, 지도, 신규 상장, 실적 발표)
     try:
         HOME_F = ["t", "name", "ko", "x", "sec", "ind", "mcap", "price", "chg", "vol", "relvol", "hi52", "lo52", "high", "low", "sma50", "sma200",

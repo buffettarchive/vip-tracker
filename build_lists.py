@@ -234,6 +234,43 @@ def main():
          ("<th>Buyback 90D</th><th>% of Market Cap</th>", lambda r: f'<td>{won(r["bb90"])}</td><td>{pct_(r["bb90"] / prev_vals(r)[0] * 100)}</td>')),
     ]
     fy_ = sc["meta"].get("fy") or ""
+    # 순현금 (현금성자산 + 단기금융상품 - 차입금, 사채): 최근 분기 재무상태표, P/C와 Debt/Eq 화면과 같은 계정
+    netc = {}
+    try:
+        import stmtlib
+        stmtlib.stmt_load()
+        c_of = {v["stock"]: c for c, v in json.load(open("screener_cache/corps.json", encoding="utf-8")).items()}
+        for r in big:
+            if r.get("sec") == "Financial" or not c_of.get(r["t"]):
+                continue
+            sd_ = stmtlib.stmt_data(c_of[r["t"]], None, None)
+            if not sd_:
+                continue
+            bs = sd_["q"][0]["v"] if sd_["q"] else (sd_["y"][0]["v"] if sd_["y"] else {})
+            if bs.get("cash") is None or not any(bs.get(k) is not None for k in ("std", "cltd", "bonds", "ltd")):
+                continue
+            netc[r["t"]] = (bs.get("cash") or 0) + (bs.get("sti") or 0) - sum(bs.get(k) or 0 for k in ("std", "cltd", "bonds", "ltd"))
+    except Exception as e:
+        print("[build_lists] 순현금 건너뜀:", e)
+    nonfin = [r for r in big if r.get("sec") != "Financial"]
+    FACT += [
+        ("net-cash-korean-stocks", "Korean Stocks With the Most Net Cash",
+         "Korean non-financial stocks with market cap over KRW 100bn ranked by net cash, cash and short-term investments minus debt, from the latest quarterly balance sheet",
+         sorted([r for r in nonfin if (netc.get(r["t"]) or 0) > 0], key=lambda r: -netc[r["t"]])[:100],
+         ("<th>Net Cash</th><th>% of Market Cap</th>", lambda r: f'<td>{won(netc[r["t"]])}</td><td>{pct_(netc[r["t"]] / prev_vals(r)[0] * 100)}</td>')),
+        ("low-debt-korean-stocks", "Korean Stocks With Low Debt",
+         "Korean non-financial stocks with market cap over KRW 100bn and debt below 10% of equity, ranked by market cap",
+         sorted([r for r in nonfin if r.get("de") is not None and r["de"] <= 0.1 and (r.get("eq") or 0) > 0], key=lambda r: -(prev_vals(r)[0] or 0))[:100],
+         ("<th>Debt/Eq</th><th>ROE</th>", lambda r: f'<td>{r["de"]:,.2f}</td><td>{pct_(r.get("roe"))}</td>')),
+        ("high-operating-margin-korean-stocks", "Korean Stocks With the Highest Operating Margin",
+         "Korean non-financial stocks with market cap over KRW 100bn and revenue over KRW 50bn ranked by operating margin for FY {fy}",
+         sorted([r for r in nonfin if 20 <= (r.get("om") or 0) <= 100 and (r.get("sales") or 0) >= 5e10], key=lambda r: -r["om"])[:100],
+         ("<th>Oper. Margin</th><th>Profit Margin</th>", lambda r: f'<td>{pct_(r.get("om"))}</td><td>{pct_(r.get("nm"))}</td>')),
+        ("fastest-growing-korean-stocks", "Fastest Growing Korean Stocks",
+         "Korean stocks listed for at least two full fiscal years with market cap over KRW 100bn and revenue over KRW 50bn, ranked by revenue growth for FY {fy}",
+         sorted([r for r in big if r.get("sg") is not None and r["sg"] > 0 and (r.get("sales") or 0) >= 5e10 and (r.get("ipo") or "9") < f"{int(fy_ or 2025) - 1}-01-01"], key=lambda r: -r["sg"])[:100],
+         ("<th>Sales Y/Y FY</th><th>Oper. Margin</th>", lambda r: f'<td>{pct_(r.get("sg"))}</td><td>{pct_(r.get("om"))}</td>')),
+    ]
     for slug_, title_, lead_, items_, extra_ in FACT:
         if len(items_) < 5:
             continue

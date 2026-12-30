@@ -48,6 +48,10 @@ jobs:
           DART_BUDGET: ${{ inputs.dart_budget || '14000' }}
           DART_MINUTES: ${{ inputs.dart_minutes || '110' }}
         run: python build_screener.py
+      - name: 자료 점검 (EPS 부호, P/E, 상장일)
+        if: always()
+        continue-on-error: true
+        run: python ops/ks_data_qa.py
       - name: 종목 페이지와 업종별 시세 묶음
         if: always()
         run: python build_stocks.py
