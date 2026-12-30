@@ -645,3 +645,34 @@ Before -> After
 - 벤치마크: StockAnalysis 삼성바이오로직스(/quote/krx/207940/) title Samsung Biologics (KRX:207940) Stock Price, Chart & News, JSON-LD WebPage, Corporation(tickerSymbol KRX:207940), BreadcrumbList(Home > Exchanges > ...). Finviz AMD 종목 페이지 머리말 분류 줄 아래 최신 뉴스 한 줄, Peers, Held by 줄(우리에게 이미 있음 확인), JSON-LD 없음.
 - 한 일: 종목 페이지 본 주소 2,558곳에 BreadcrumbList JSON-LD 추가(Stocks > 업종 /list/ 페이지 > 회사명 (코드)). 하위 주소(financials 등)는 기존에 있었고 본 주소만 빠져 있었음. 화면 변화 없음. JSON 파싱 오류 0.
 - 제안(미실행): 1) 1~3위인데 클릭 0인 대형주(207940, 005380, 373220) title을 StockAnalysis처럼 회사명 (KRX:코드) Stock Price, Chart & News 형식 시험(상위 20종목만 2주 비교) 2) GSC URL 검사로 상위 20 종목 페이지 색인 요청(발견됨 미색인 1,264 해소) 3) 지배구조 표 최대주주 이름의 로마자 표기(Kaekteoseubaiautje9Ho Investment Association 등)를 영문 펀드명으로 번역.
+
+## 2026-12-30 8차
+
+- 0순위 ipo null 3건 (048550 SM Culture & Contents, 900140 LVMC Holdings, 489480 Kiwoom No.11 SPAC):
+  - 원인: 세 종목 모두 Yahoo 월봉 전체 기간(alltime.json)에 없음. 상장 1년 안 일봉 보충 규칙에도 걸리지 않음.
+  - 수정: 스크리너 빌드에서 그래도 비면 네이버 월봉 전체 기간의 첫 달을 찾고, 그 달 일봉에서 첫 거래일을 씀. 시세를 받지 못해 직전 행을 쓰는 종목도 같게. (1013852013, f9fa29f3b1)
+  - 스크리너 price 실행(52658252656) 뒤 screener.json(2,561종목) ipo null 0.
+  - ks_data_qa.py는 저장소에 없는 피클 쪽 스크립트라 같은 항목(ipo null/0)을 직접 세어 확인.
+- 1순위:
+  - 1) title 2주 시험 시작(2026-12-30 ~ 2027-01-13). 시가총액 상위 20 종목만 Samsung Biologics (KRX:207940) Stock Price, Chart & News 형식.
+    - 207940, 005380, 373220 포함. 대상 목록과 비교 방법은 ops/title-test.json.
+    - 나머지 종목은 {Name} ({code}.KS) Stock Price and Quote.
+  - 2) 기관, 펀드 이름 영문화:
+    - 종목 페이지 표에서 원문이 한글인데 화면이 로마자 덩어리인 이름 7,008개 발견. 예: 캑터스스페셜시츄에이션제1호사모투자합자회사 → Kaekteoseuseupesyeolsichyueisyeonje1Ho PEF, 건설공제조합 → Geonseolgongjejohap.
+    - fix_entity_names.py와 names.yml(매주 월요일, 수동 실행 가능)로 Gemini가 영문 기관명으로 번역해 screener_cache/entity_en.json에 쌓음. who_en, org_en이 이 사전을 먼저 씀.
+    - 번역 규칙: 투자조합 Investment Association, 제N호 No. N, 캑터스 Cactus 같은 외래어 되돌리기, 한국거래소 Korea Exchange 같은 공식 영문명.
+    - 첫 실행 진행 중. 끝나면 15분 주기 빌드로 반영.
+  - 3) 공급계약 한글 잔여 208건: 확인해 보니 208건 모두 공시에 계약명 자체가 없음(name_ko 비어 있음, 상대방은 0건). 번역할 원문이 없고, 화면에는 영문 계약 구분(예: Other sales and supply contracts)이 나감. 영어판 한글 노출 0.
+    - 공급계약 정기 실행은 12/29 04:24 UTC 뒤로 아직 돌지 않음(GitHub 예약 지연).
+- 2순위:
+  - 4) ETF 스크리너(영문, 한국어):
+    - 정렬, 필터 43개, Export CSV 동작 확인.
+    - 추가: 주식과 ETF 스크리너 모두에 Copy Table. ETF 주가와 순자산 KRW/USD 전환.
+    - 고친 것: ETF CSV 파일 이름 korean-stocks-screener-.csv → korean-etf-screener-2026-12-30.csv. 한국어 ETF 표 머리 ETF Name, Single Category, Tags, Region → ETF 이름, 카테고리, 태그, 지역.
+  - 5) 모바일(iPhone 13) 핵심 화면 /stock/005930/, /compare/ 짝 페이지, /exports-report/, /etf.html, 홈: 가로 넘침 0, CLS 0.000, 높이 14px 미만 터치 대상 0.
+    - 모든 화면이 Finviz처럼 1440px 화면을 축소해 보여 주는 방식이라, 실제 손가락 크기 기준 터치 영역은 확대해서 쓰는 전제. 반응형 전환은 화면 구조를 바꾸는 큰 작업이라 이번에는 하지 않음.
+  - 6) 꼬리말 링크 추가(전 페이지):
+    - 영문: Stock Lists, Compare, Exports Report, RSS
+    - 한국어: 종목 비교, 종목 목록, RSS
+    - 홈 칩, 종목 페이지 Popular Comparisons와 Latest Export Release 링크는 기존. 내부 링크 404 0.
+  - 7) ops/gsc-priority-20.txt: 홈, 스크리너, 수출 발표 요약, 비교(첫 화면, Samsung vs SK hynix), 종목 목록(첫 화면, 반도체), ETF 스크리너, 시가총액 상위 12 종목.
