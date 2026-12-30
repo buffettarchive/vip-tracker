@@ -28,51 +28,90 @@
   }
   status(); setInterval(status, 30000);
 
-  // Ticker search: code, English name or Korean name
-  var LIST = null, loading = null;
+  // Ticker search: code, English name, Korean name, Korean initials (ㅅㅅㅈㅈ), common short names, plus stock lists
+  var LIST = null, LISTS = [], loading = null;
   function load(){
     if (LIST) return Promise.resolve(LIST);
-    if (!loading) loading = fetch(ROOT + "stock/search.json").then(function(r){ return r.json(); }).then(function(d){ LIST = d; return d; }).catch(function(){ loading = null; return []; });
+    if (!loading) loading = Promise.all([
+      fetch(ROOT + "stock/search.json").then(function(r){ return r.json(); }),
+      fetch(ROOT + "list/titles.json").then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; })
+    ]).then(function(a){ LIST = a[0]; LISTS = a[1] || []; return LIST; }).catch(function(){ loading = null; return []; });
     return loading;
   }
   function norm(s){ return String(s || "").toLowerCase().replace(/[\s.,&()\-]/g, ""); }
+  var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  function cho(s){ var o = ""; for (var i = 0; i < s.length; i++){ var c = s.charCodeAt(i) - 0xAC00; o += (c >= 0 && c < 11172) ? CHO[Math.floor(c / 588)] : s[i]; } return o; }
+  // Short names people type (Korean market slang and English abbreviations)
+  var ALIAS = {"삼전":"005930","하닉":"000660","하이닉스":"000660","삼바":"207940","엘엔솔":"373220","엘솔":"373220","lges":"373220","현차":"005380","기아차":"000270","셀트":"068270",
+    "포스코":"005490","posco":"005490","네이버":"035420","카카오뱅크":"323410","카뱅":"323410","한화에어로":"012450","두산에너빌":"034020",
+    "hmm":"011200","kepco":"015760","kbfg":"105560","shg":"055550"};
   function find(q){
     q = q.trim(); if (!q || !LIST) return [];
-    var n = norm(q), out = [];
+    var n = norm(q), isCho = /^[ㄱ-ㅎ]+$/.test(n), al = ALIAS[n], out = [];
     for (var i = 0; i < LIST.length; i++){
       var r = LIST[i], t = r[0], en = norm(r[1]), ko = norm(r[2]), s = -1;
-      if (t === q) s = 0;
-      else if (t.indexOf(n) === 0) s = 1;
+      if (t === q.toUpperCase() || (al && t === al)) s = 0;
+      else if (t.indexOf(n.toUpperCase()) === 0) s = 1;
+      else if (isCho){ var c = cho(ko); if (c.indexOf(n) === 0) s = 2; else if (c.indexOf(n) > 0) s = 4; }
       else if (en.indexOf(n) === 0 || ko.indexOf(n) === 0) s = 2;
-      else if (en.indexOf(n) > 0 || ko.indexOf(n) > 0) s = 3;
+      else if ((" " + String(r[1]).toLowerCase()).indexOf(" " + q.toLowerCase()) >= 0) s = 3;
+      else if (en.indexOf(n) > 0 || ko.indexOf(n) > 0) s = 4;
       if (s >= 0) out.push([s, i, r]);
     }
     out.sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
-    return out.slice(0, 10).map(function(x){ return x[2]; });
+    return out.slice(0, 8).map(function(x){ return x[2]; });
   }
+  function findLists(q){
+    var w = q.trim().toLowerCase().split(/\s+/).filter(function(x){ return x.length > 1 && !/^(korean|korea|stocks?|etfs?|the|of|and)$/.test(x); });
+    if (!w.length) return [];
+    return LISTS.filter(function(l){ var t = l[1].toLowerCase(); return w.every(function(x){ return t.indexOf(x.replace(/s$/, "")) >= 0; }); }).slice(0, 3);
+  }
+  var RSK = "ks_rs";
+  function rsGet(){ try { var v = JSON.parse(localStorage.getItem(RSK) || "[]"); return Array.isArray(v) ? v.filter(function(x){ return typeof x === "string" && /^[0-9A-Z]{6}$/.test(x); }) : []; } catch (e){ return []; } }
+  function rsAdd(t){ try { var v = rsGet().filter(function(x){ return x !== t; }); v.unshift(t); localStorage.setItem(RSK, JSON.stringify(v.slice(0, 8))); } catch (e){} }
   var box = document.querySelector(".fv-search");
   if (box){
-    var inp = box.querySelector("input"), sr = box.querySelector(".fv-sr"), act = 0, res = [];
+    var inp = box.querySelector("input"), sr = box.querySelector(".fv-sr"), act = 0, items = [];
+    inp.setAttribute("autocomplete", "off"); inp.setAttribute("role", "combobox"); inp.setAttribute("aria-autocomplete", "list"); inp.setAttribute("aria-expanded", "false");
+    sr.setAttribute("role", "listbox");
+    var byT = function(t){ for (var i = 0; i < LIST.length; i++) if (LIST[i][0] === t) return LIST[i]; return null; };
+    var row = function(r){ return '<span class="t">' + r[0] + '</span><span class="n">' + esc(KO ? (r[2] || r[1]) : r[1]) + (KO ? "" : ' <span class="k">' + esc(r[2]) + '</span>') + '</span><span class="k">' + esc(r[3]) + '</span>'; };
+    function open(on){ sr.classList.toggle("open", on); inp.setAttribute("aria-expanded", on ? "true" : "false"); }
     function draw(){
-      if (!inp.value.trim()){ sr.classList.remove("open"); return; }
-      res = find(inp.value); act = 0;
-      sr.innerHTML = res.length ? res.map(function(r, i){
-        return '<a href="' + stock(r[0]) + '"' + (i === 0 ? ' class="on"' : '') + '><span class="t">' + r[0] + '</span><span class="n">' + esc(KO ? (r[2] || r[1]) : r[1]) + (KO ? "" : ' <span class="k">' + esc(r[2]) + '</span>') + '</span><span class="k">' + esc(r[3]) + '</span></a>';
-      }).join("") : '<div class="empty">' + T("No matches", "검색 결과가 없습니다") + '</div>';
-      sr.classList.add("open");
+      var q = inp.value.trim(), h = "";
+      items = [];
+      if (!q){
+        var rs = rsGet().map(byT).filter(Boolean).slice(0, 6);
+        if (!rs.length){ open(false); return; }
+        h = '<div class="hd">' + T("Recent searches", "최근 검색") + '<button type="button" class="clr">' + T("Clear", "지우기") + '</button></div>';
+        rs.forEach(function(r){ items.push({href: stock(r[0]), t: r[0]}); h += '<a href="' + stock(r[0]) + '" data-t="' + r[0] + '">' + row(r) + '</a>'; });
+      } else {
+        var ls = findLists(q), res = find(q).slice(0, ls.length ? 6 : 8);
+        res.forEach(function(r){ items.push({href: stock(r[0]), t: r[0]}); h += '<a href="' + stock(r[0]) + '" data-t="' + r[0] + '">' + row(r) + '</a>'; });
+        if (ls.length){
+          h += '<div class="hd">' + T("Stock lists", "종목 목록") + '</div>';
+          ls.forEach(function(l){ items.push({href: ROOT + "list/" + l[0] + "/"}); h += '<a class="ls" href="' + ROOT + "list/" + l[0] + '/"><span class="t">' + T("List", "목록") + '</span><span class="n">' + esc(l[1]) + '</span><span class="k">' + l[2] + '</span></a>'; });
+        }
+        if (!items.length) h = '<div class="empty">' + T("No matches for ", "검색 결과 없음: ") + '<b>' + esc(q) + '</b>. ' + T("Try a 6-digit code, an English or Korean name, or ", "6자리 코드, 영문이나 한글 이름으로 찾거나 ") + '<a href="' + ROOT + (KO ? "ko/" : "") + 'screener.html">' + T("open the screener", "스크리너에서 찾아 보세요") + '</a>.</div>';
+      }
+      sr.innerHTML = h; act = 0; mark(); open(true);
+      var c = sr.querySelector(".clr"); if (c) c.addEventListener("mousedown", function(e){ e.preventDefault(); try { localStorage.removeItem(RSK); } catch (x){} open(false); });
     }
-    function mark(){ [].forEach.call(sr.querySelectorAll("a"), function(a, i){ a.classList.toggle("on", i === act); }); }
+    function mark(){ [].forEach.call(sr.querySelectorAll("a[href]:not(.empty a)"), function(a, i){ a.classList.toggle("on", i === act); a.setAttribute("role", "option"); a.setAttribute("aria-selected", i === act ? "true" : "false"); }); }
+    function go(i){ var it = items[i]; if (!it) return; if (it.t) rsAdd(it.t); if (window.gtag) gtag("event", "search", {search_term: inp.value}); location.href = it.href; }
+    sr.addEventListener("mouseover", function(e){ var a = e.target.closest && e.target.closest("a"); if (!a) return; var L = [].slice.call(sr.querySelectorAll("a[href]:not(.empty a)")), i = L.indexOf(a); if (i >= 0){ act = i; mark(); } });
+    sr.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("a[data-t]"); if (a) rsAdd(a.getAttribute("data-t")); });
     inp.addEventListener("focus", function(){ load().then(draw); });
     inp.addEventListener("input", function(){ load().then(draw); });
     inp.addEventListener("keydown", function(e){
-      if (e.key === "ArrowDown" && res.length){ act = (act + 1) % res.length; mark(); e.preventDefault(); }
-      else if (e.key === "ArrowUp" && res.length){ act = (act - 1 + res.length) % res.length; mark(); e.preventDefault(); }
-      else if (e.key === "Enter"){
-        e.preventDefault();
-        load().then(function(){ res = find(inp.value); if (res.length){ if (window.gtag) gtag("event", "search", {search_term: inp.value}); location.href = stock(res[Math.min(act, res.length - 1)][0]); } });
-      } else if (e.key === "Escape"){ sr.classList.remove("open"); inp.blur(); }
+      if (e.isComposing || e.keyCode === 229) return;          // 한글 입력 중의 Enter, 방향키는 입력기 몫
+      var n = items.length;
+      if (e.key === "ArrowDown"){ if (!sr.classList.contains("open")) { load().then(draw); } else if (n){ act = (act + 1) % n; mark(); } e.preventDefault(); }
+      else if (e.key === "ArrowUp" && n){ act = (act - 1 + n) % n; mark(); e.preventDefault(); }
+      else if (e.key === "Enter"){ e.preventDefault(); load().then(function(){ if (!sr.classList.contains("open")) draw(); go(Math.min(act, items.length - 1)); }); }
+      else if (e.key === "Escape"){ if (sr.classList.contains("open")) open(false); else { inp.value = ""; inp.blur(); } }
     });
-    document.addEventListener("click", function(e){ if (!box.contains(e.target)) sr.classList.remove("open"); });
+    document.addEventListener("click", function(e){ if (!box.contains(e.target)) open(false); });
     document.addEventListener("keydown", function(e){
       if (e.key === "/" && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); inp.focus(); }
     });

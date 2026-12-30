@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/insider_all.json screener_cache/insider_all_state.json
+          git add docs/insider_all.json docs/insider_home.json screener_cache/insider_all_state.json
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "insider: all transactions"
             for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; sleep 9; done

@@ -92,7 +92,7 @@ def page(slug, title, desc, body, canon):
 <!--fv:foot-->
 {foot}
 <!--/fv:foot-->
-<script src="fv.js?v=7"></script>
+<script src="fv.js?v=8"></script>
 </body>
 </html>
 """
@@ -206,6 +206,47 @@ def main():
         write_if_changed("docs/list/export-stocks/index.html", page("export-stocks", "Korean Export Stocks: Largest Exporters by Estimated Exports",
                          f"Korean listed companies ranked by estimated monthly exports from customs data, including {', '.join(r['name'] for r in items[:3])}.", body, f"{SITE}/list/export-stocks/"))
         made.append(("export-stocks", "Korean Export Stocks", len(items)))
+    # 팩터 목록 (해외 투자자 검색어: high roe korean stocks, low pe korean stocks, korean dividend stocks, insider buying, buybacks)
+    # 모두 전일 종가 기준, 시가총액 1천억원 이상. ROE, P/E 목록은 순이익, EPS, 자본, ROE 부호가 서로 맞는 종목만. 내부자 매수와 자사주 취득은 최근 90일 공시 합계
+    big = [r for r in rows if r.get("ind") and r.get("prev") and (prev_vals(r)[0] or 0) >= 1e11]
+    pct_ = lambda v: "-" if v is None else f"{v:,.2f}%"
+    dy_prev = lambda r: r["dy"] * r["price"] / r["prev"] if (r.get("dy") and r.get("price") and r.get("prev")) else None
+    FACT = [
+        ("high-roe-korean-stocks", "Korean Stocks With the Highest ROE",
+         "Korean stocks with market cap over KRW 100bn ranked by return on equity for FY {fy}",
+         sorted([r for r in big if (r.get("roe") or 0) >= 15 and (r.get("ni") or 0) > 0 and (r.get("eps") or 0) > 0 and (r.get("eq") or 0) > 0], key=lambda r: -r["roe"])[:100],
+         ("<th>ROE</th><th>Oper. Margin</th>", lambda r: f'<td>{pct_(r.get("roe"))}</td><td>{pct_(r.get("om"))}</td>')),
+        ("low-pe-korean-stocks", "Korean Stocks With the Lowest P/E",
+         "Korean stocks with market cap over KRW 100bn and positive earnings ranked by P/E, lowest first",
+         sorted([r for r in big if prev_vals(r)[2] and prev_vals(r)[2] > 0 and (r.get("eq") or 0) > 0 and (r.get("roe") or 0) > 0 and (r.get("ni") or 0) > 0], key=lambda r: prev_vals(r)[2])[:100],
+         ("<th>P/B</th><th>ROE</th>", lambda r: f'<td>{"-" if not r.get("pb") else f"{r["pb"] * r["prev"] / r["price"]:,.2f}"}</td><td>{pct_(r.get("roe"))}</td>')),
+        ("high-dividend-korean-stocks", "Korean High Dividend Stocks",
+         "Korean stocks with market cap over KRW 100bn ranked by dividend yield",
+         sorted([r for r in big if (dy_prev(r) or 0) > 0], key=lambda r: -dy_prev(r))[:100],
+         ("<th>Dividend %</th><th>Payout</th>", lambda r: f'<td>{pct_(dy_prev(r))}</td><td>{pct_(r.get("pay"))}</td>')),
+        ("insider-buying-korean-stocks", "Korean Stocks With Insider Buying",
+         "Korean stocks with market cap over KRW 100bn where officers or major shareholders reported share purchases in the last 90 days, ranked by number of buyers",
+         sorted([r for r in big if (r.get("i90") or 0) > 0 and (r.get("ish90") or 0) > 0], key=lambda r: (-r["i90"], -(prev_vals(r)[0] or 0)))[:100],
+         ("<th>Insiders 90D</th><th>Shares Bought 90D</th>", lambda r: f'<td>{r["i90"]}</td><td>{r["ish90"]:,.0f}</td>')),
+        ("share-buyback-korean-stocks", "Korean Stocks Buying Back Shares",
+         "Korean stocks with market cap over KRW 100bn that announced share repurchases in the last 90 days, ranked by amount",
+         sorted([r for r in big if (r.get("bb90") or 0) > 0], key=lambda r: -r["bb90"])[:100],
+         ("<th>Buyback 90D</th><th>% of Market Cap</th>", lambda r: f'<td>{won(r["bb90"])}</td><td>{pct_(r["bb90"] / prev_vals(r)[0] * 100)}</td>')),
+    ]
+    fy_ = sc["meta"].get("fy") or ""
+    for slug_, title_, lead_, items_, extra_ in FACT:
+        if len(items_) < 5:
+            continue
+        lead_ = lead_.format(fy=fy_)
+        n3 = [r["name"] for r in items_[:3]]
+        top3_ = ", ".join(n3[:-1]) + " and " + n3[-1]
+        lead = f"{len(items_)} {lead_}. The top three are {esc(top3_)}. Prices as of the {asof} close."
+        others = "".join(f'<a href="list/{x[0]}/">{esc(x[1])}</a>' for x in FACT if x[0] != slug_)
+        body = f"<h1>{esc(title_)}</h1><p class=\"lead\">{lead}</p>" + table(items_, extra_) + f'<p class="rel">More lists: {others}<a href="screener.html">Stock Screener</a><a href="list/">All lists</a></p>'
+        os.makedirs(f"docs/list/{slug_}", exist_ok=True)
+        write_if_changed(f"docs/list/{slug_}/index.html", page(slug_, f"{title_}: Top {len(items_)}", f"{title_}: {top3_} and more. {lead_}, with price, P/E, revenue and 1-year return.", body, f"{SITE}/list/{slug_}/"))
+        groups.setdefault("Factor", []).append((slug_, title_, len(items_)))
+        made.append((slug_, title_, len(items_)))
     # ETF 목록 (해외 투자자 검색어: korean dividend etf, largest korea etf, korea etf inflows)
     def etf_table(items, cols):
         th = "<tr><th>No.</th><th>Symbol</th><th>ETF Name</th>" + "".join(f"<th>{c[0]}</th>" for c in cols) + "</tr>"
@@ -245,10 +286,12 @@ def main():
         made.append((slug_, title_, len(items_)))
     idx = "<h1>Korean Stock Lists</h1><p class=\"lead\">Lists of Korean stocks by theme, sector and industry, ranked by market cap.</p>" + "".join(
         f'<h2>By {g}</h2><ul class="li">' + "".join(f'<li><a href="list/{s}/">{esc(t)}</a> ({n})</li>' for s, t, n in sorted(groups[g], key=lambda x: x[1])) + "</ul>"
-        for g in ("Theme", "ETF", "Sector", "Industry") if groups.get(g))
+        for g in ("Theme", "Factor", "ETF", "Sector", "Industry") if groups.get(g))
     os.makedirs("docs/list", exist_ok=True)
     write_if_changed("docs/list/index.html", page("", "Korean Stock Lists by Industry and Theme", "Lists of Korean stocks on KOSPI and KOSDAQ by industry and theme: semiconductors, batteries, defense, shipbuilding, biotech, beauty, K-pop and more.", idx, f"{SITE}/list/"))
     json.dump([s for s, _, _ in made], open("docs/list/lists.json", "w"))
+    # 머리말 검색창의 목록 결과용 (slug, 제목, 종목 수)
+    write_if_changed("docs/list/titles.json", json.dumps([[s, t, n] for s, t, n in made], ensure_ascii=False, separators=(",", ":")))
     print(f"[build_lists] 목록 {len(made)}개")
 
 

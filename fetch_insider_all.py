@@ -217,6 +217,10 @@ def main():
     os.makedirs("docs", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"updated": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="minutes"), "rows": rows}, f, ensure_ascii=False, separators=(",", ":"))
+    # 홈 화면용: 최근 10일 거래만 (홈은 최신 6건과 7일 상위 거래만 씀)
+    c10 = (today - dt.timedelta(days=10)).isoformat()
+    with open("docs/insider_home.json", "w", encoding="utf-8") as f:
+        json.dump({"updated": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="minutes"), "rows": [r for r in rows if r[1] >= c10]}, f, ensure_ascii=False, separators=(",", ":"))
     ys = (today - dt.timedelta(days=DAYS + 10)).strftime("%Y%m%d")
     st["seen"] = sorted(r for r in seen if r[:8] >= ys)
     with open(STATE, "w", encoding="utf-8") as f:

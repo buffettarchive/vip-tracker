@@ -8,6 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="koreanstocks" />
 <meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="koreanstocks: Korean stock screener, market map and quotes" />
+<meta name="twitter:card" content="summary_large_image" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -20,15 +24,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=5" />
+<link rel="stylesheet" href="fv.css?v=6" />
 <title>Hanjinkal vs Jeju Air Stock Comparison | koreanstocks</title>
 <meta name="description" content="Hanjinkal (180640) vs Jeju Air (089590): Hanjinkal market cap $8.38B, P/E 35.12, dividend yield 0.22%; Jeju Air market cap $573M, P/E 5.13. ROE, margins and sales growth side by side." />
 <link rel="canonical" href="https://koreanstocks.net/compare/180640-vs-089590/" />
-<meta property="og:type" content="website" />
 <meta property="og:title" content="Hanjinkal vs Jeju Air Stock Comparison" />
 <meta property="og:description" content="Hanjinkal (180640) vs Jeju Air (089590): Hanjinkal market cap $8.38B, P/E 35.12, dividend yield 0.22%; Jeju Air market cap $573M, P/E 5.13. ROE, margins and sales growth side by side." />
 <meta property="og:url" content="https://koreanstocks.net/compare/180640-vs-089590/" />
-<meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Hanjinkal vs Jeju Air Stock Comparison" />
 <meta name="twitter:description" content="Hanjinkal (180640) vs Jeju Air (089590): Hanjinkal market cap $8.38B, P/E 35.12, dividend yield 0.22%; Jeju Air market cap $573M, P/E 5.13. ROE, margins and sales growth side by side." />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Hanjinkal vs Jeju Air Stock Comparison", "description": "Hanjinkal (180640) vs Jeju Air (089590): Hanjinkal market cap $8.38B, P/E 35.12, dividend yield 0.22%; Jeju Air market cap $573M, P/E 5.13. ROE, margins and sales growth side by side.", "url": "https://koreanstocks.net/compare/180640-vs-089590/", "about": [{"@type": "Corporation", "name": "Hanjinkal", "tickerSymbol": "KRX:180640", "url": "https://koreanstocks.net/stock/180640/"}, {"@type": "Corporation", "name": "Jeju Air", "tickerSymbol": "KRX:089590", "url": "https://koreanstocks.net/stock/089590/"}]}</script>
@@ -43,6 +45,7 @@
 .cw .up{color:var(--up)}.cw .dn{color:var(--dn)}
 .cw .bar{display:flex;gap:6px;align-items:center;margin:12px 0}
 .cw .bar input{height:26px;width:240px;padding:0 8px;border-radius:6px;border:.67px solid #4c5263;background:#22262f;color:#dbdee6;font:inherit;font-size:13px}
+.cw .sug{height:24px;padding:0 10px;margin:0 4px 4px 0;border-radius:6px;border:0;background:#353945;color:#dbdee6;font:inherit;font-size:12px;cursor:pointer}
 .cw .bar button,.cw .rm{height:26px;padding:0 10px;border-radius:6px;border:0;background:#353945;color:#dbdee6;font:inherit;font-size:12px;cursor:pointer}
 .cw .rm{height:20px;padding:0 6px;background:transparent;color:#a3a8b9}
 .cw .rel a{margin-right:14px}
@@ -90,7 +93,7 @@
   <div class="links"><a href="screener.html">Stock Screener</a><span></span><a href="etf.html">ETF Screener</a><span></span><a href="map.html">Maps</a><span></span><a href="charts.html">Charts</a><span></span><a href="news.html">News</a><span></span><a href="groups.html">Groups</a><span></span><a href="exports.html">Exports</a><span></span><a href="insider.html">Insider</a><span></span><a href="watchlist.html">Watchlist</a><span></span><a href="portfolio.html">Portfolio</a><span></span><a href="calendar.html">Calendar</a><span></span><a href="list/">Stock Lists</a><span></span><a href="compare/">Compare</a><span></span><a href="exports-report/">Exports Report</a><span></span><a href="feed.xml">RSS</a><span></span><a href="contact.html">Contact</a><span></span><a href="privacy.html">Privacy</a></div>
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
-<script src="fv.js?v=7"></script>
+<script src="fv.js?v=8"></script>
 <script>
 (function(){
   var KO = document.documentElement.lang === "ko", T = function(e, k){ return KO ? k : e; };
@@ -105,6 +108,15 @@
   function draw(){
     tb.innerHTML = cur.filter(function(t){ return map[t]; }).map(function(t){ var r = map[t];
       return '<tr><td><a href="/stock/' + t + '/">' + t + '</a></td><td class="l">' + esc(KO && r.ko ? r.ko : r.name) + '</td><td>' + cap(r.mcap_usd) + "</td><td>" + n2(r.pe) + "</td><td>" + n2(r.pb) + "</td><td>" + pn(r.roe) + "</td><td>" + pn(r.om) + "</td><td>" + pc(r.sg) + "</td><td>" + pn(r.dy) + "</td><td>" + pc(r.py) + '</td><td><button type="button" class="rm" data-t="' + t + '" aria-label="Remove">&times;</button></td></tr>'; }).join("");
+    // 한 종목만 있으면 같은 업종 시가총액 상위로 바로 추가하는 단추, 하나도 없으면 대형주
+    var hint = document.getElementById("chint"); if (!hint){ hint = document.createElement("p"); hint.id = "chint"; hint.className = "rel"; box.querySelector("table").after(hint); }
+    var have = cur.filter(function(t){ return map[t]; });
+    if (have.length < 2 && M){
+      var me = have[0] && map[have[0]], sug = M.filter(function(r){ return have.indexOf(r.t) < 0 && (!me || r.ind === me.ind); }).sort(function(a, b){ return (b.mcap || 0) - (a.mcap || 0); }).slice(0, 4);
+      hint.innerHTML = (have.length ? T("Add one more stock to compare. Same industry: ", "비교할 종목을 하나 더 추가하세요. 같은 업종: ") : T("No stocks yet. Start with: ", "비교할 종목이 없습니다. 추천: ")) +
+        sug.map(function(r){ return '<button type="button" class="sug" data-t="' + r.t + '">+ ' + esc(KO && r.ko ? r.ko : r.name) + '</button>'; }).join(" ");
+      hint.hidden = false;
+    } else hint.hidden = true;
     var q = cur.join(","); if (dirty || P.get("t")) history.replaceState(null, "", location.pathname + (q ? "?t=" + q : ""));
     if (dirty || P.get("t")) document.title = cur.map(function(t){ return map[t] ? (KO && map[t].ko ? map[t].ko : map[t].name) : t; }).join(" vs ") + T(" Stock Comparison | koreanstocks", " 종목 비교 | koreanstocks");
   }
@@ -134,6 +146,7 @@
   });
   document.getElementById("cgo").onclick = add;
   document.getElementById("cq").addEventListener("keydown", function(e){ if (e.key === "Enter") add(); });
+  box.addEventListener("click", function(e){ var b = e.target.closest(".sug"); if (!b) return; var t = b.getAttribute("data-t"); if (cur.indexOf(t) < 0) cur.push(t); dirty = true; draw(); });
   tb.addEventListener("click", function(e){ var b = e.target.closest(".rm"); if (!b) return; cur = cur.filter(function(t){ return t !== b.getAttribute("data-t"); }); dirty = true; draw(); });
   document.getElementById("clink").onclick = function(){ var u = location.origin + location.pathname.replace(/[^/]*$/, "") + "?t=" + cur.join(","), b = this;
     var done = function(){ b.textContent = T("Copied", "복사됨"); setTimeout(function(){ b.textContent = T("Copy Link", "링크 복사"); }, 1500); };

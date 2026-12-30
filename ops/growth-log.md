@@ -749,3 +749,33 @@ Before -> After
   - [ ] 시험군 CTR이 대조군보다 뚜렷이 높으면 전 종목에 적용, 비슷하거나 낮으면 원래 형식으로 되돌림. 결과와 결정을 이 로그에 기록.
   - [ ] 하위 페이지 숫자 우선 설명문(12/30), 새 ETF 허브 3개의 노출 시작 여부와 색인 상태도 같이 확인.
 - 검증: ipo null 0, exports_check CRIT 0, exports_company_check CRIT 0.
+
+## 2026-12-30 11차
+- 1 머리말 검색 자동완성 (fv.js v=8, fv.css v=6):
+  - 찾는 법: 티커(005930), 영문명(Samsung, SK, KODEX, TIGER), 한글명, 초성(ㅅㅅㅈㅈ → 삼성전자), 단어 첫머리(hynix → SK hynix), 약칭(삼전, 하닉, 삼바, 엘솔, 현차, 카뱅, LGES, KEPCO, HMM 등 손으로 정한 것만).
+  - 키보드: ↑/↓, Enter(한글 조합 중 Enter는 무시), Esc(1번 닫기, 2번 지우기), 닫힌 상태에서 ↓로 열기. 마우스를 올리면 선택도 따라감. combobox, listbox ARIA.
+  - 최근 검색: 검색창을 비운 채 누르면 최근 고른 종목 6개(localStorage ks_rs)와 지우기 단추.
+  - 목록 결과: docs/list/titles.json(build_lists)으로 semiconductor, high dividend 같은 검색어에 /list/ 허브를 따로 보여 줌(종목 6개 + 목록 최대 3개).
+  - 결과 없음: 검색어를 보여 주고 코드나 이름으로 다시 찾게 하거나 스크리너로 보냄(영, 한).
+- 2 팩터 목록 5개 (/list/, 목록 첫 화면 By Factor, 사이트맵, 종목 페이지 Stock Lists 자동 연결). 전일 종가 기준, 시가총액 1천억원 이상:
+  - high-roe-korean-stocks: ROE 15% 이상 100개. 순이익, EPS, 자본이 모두 양수인 종목만(자본잠식이나 EPS 부호가 다른 행 제외).
+  - low-pe-korean-stocks: P/E 낮은 순 100개. 자본, ROE, 순이익 양수만.
+  - high-dividend-korean-stocks: 배당수익률 순 100개(직전 사업연도 DPS 기준, 특별배당 포함 원자료 그대로).
+  - insider-buying-korean-stocks: 최근 90일 내부자 매수 보고 인원 순 100개.
+  - share-buyback-korean-stocks: 최근 90일 자사주 취득 결정 금액 순(현재 55개, 시가총액 대비 % 칸).
+  - 모두 Copy Table. 목록 81 → 86.
+  - 참고: screener.json에서 순이익(ni)과 EPS 부호가 다른 종목이 333개. 기간 차이(최근 4분기와 사업연도)로 보임. 원자료는 그대로 두고 목록에서만 제외함.
+- 3 속도, 전송량:
+  - 홈: screener.json 전체(2.27MB, gzip 약 820KB) 대신 홈이 쓰는 26개 칸만 담은 docs/home.json(gzip 약 190KB)을 build_screener가 같이 씀. 내부자 표도 insider_all.json 대신 최근 10일분 docs/insider_home.json(fetch_insider_all이 같이 씀). 둘 다 실패하면 원래 파일로 대체. 로컬 측정 홈 전송량 약 2.4MB → 1.4MB. 영문, 한국어 홈 화면 결과는 원래 파일로 그린 것과 글자 단위로 같음.
+  - 안 쓰는 파일 삭제: docs/ks.js, docs/ks.css(참조 0).
+  - 캐시 무효화: fv.js v=7 → 8, fv.css v=5 → 6. 상장폐지 옛 페이지 9곳은 v=2로 남아 있던 것도 맞춤.
+  - screener.json은 스크리너가 모든 칸을 씀(동적 이름 포함). 줄이지 않음.
+- 4 빈 상태:
+  - 스크리너, ETF 스크리너 결과 0건: 조건에 맞는 종목(ETF)이 없다는 안내와 조건 초기화 단추(영, 한).
+  - Compare에 1종목만 있을 때: 같은 업종 시가총액 상위 4종목을 + 단추로 바로 추가. 0종목이면 대형주 추천. cmp.json에 업종(ind) 칸 추가.
+  - 관심종목, 포트폴리오 빈 화면과 404는 이미 안내와 다음 행동 단추가 있어 그대로 둠. Annual Statements 링크는 자료가 있을 때만 나감(기존).
+- 5 소셜 미리보기:
+  - 모든 페이지에 twitter:card summary_large_image, og:image:width 1200, og:image:height 630, og:image:alt(한국어판은 한글). og-image-v2.png 1200×630 확인.
+  - Compare 230페이지의 og:type 중복과 twitter:card summary를 고침.
+  - 4,489개 HTML 전수: og:title, og:description, og:image, og:type, og:url, twitter:card 각 1개, 출처, DART, em dash 0.
+- 검증: ipo null 0, exports_check CRIT 0, exports_company_check CRIT 0. 화면 출처 표현 0. 영문 로마자 30건(고유명사만, 10차와 같음).

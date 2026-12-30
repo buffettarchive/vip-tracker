@@ -518,6 +518,10 @@ def shell():
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="koreanstocks" />
 <meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="koreanstocks: Korean stock screener, market map and quotes" />
+<meta name="twitter:card" content="summary_large_image" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6B17RZ2E78"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -530,7 +534,7 @@ def shell():
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=5" />
+<link rel="stylesheet" href="fv.css?v=6" />
 """
     header = top("stock", False, "__SELF__")
     return head, header, foot(False)
@@ -1496,7 +1500,7 @@ def sub_pages(r, sd):
   {body}
 </main>
 {FOOTER}
-<script src="fv.js?v=7"></script>
+<script src="fv.js?v=8"></script>
 </body>
 </html>
 """
@@ -1650,6 +1654,15 @@ CMP_JS = r"""<script>
   function draw(){
     tb.innerHTML = cur.filter(function(t){ return map[t]; }).map(function(t){ var r = map[t];
       return '<tr><td><a href="/stock/' + t + '/">' + t + '</a></td><td class="l">' + esc(KO && r.ko ? r.ko : r.name) + '</td><td>' + cap(r.mcap_usd) + "</td><td>" + n2(r.pe) + "</td><td>" + n2(r.pb) + "</td><td>" + pn(r.roe) + "</td><td>" + pn(r.om) + "</td><td>" + pc(r.sg) + "</td><td>" + pn(r.dy) + "</td><td>" + pc(r.py) + '</td><td><button type="button" class="rm" data-t="' + t + '" aria-label="Remove">&times;</button></td></tr>'; }).join("");
+    // 한 종목만 있으면 같은 업종 시가총액 상위로 바로 추가하는 단추, 하나도 없으면 대형주
+    var hint = document.getElementById("chint"); if (!hint){ hint = document.createElement("p"); hint.id = "chint"; hint.className = "rel"; box.querySelector("table").after(hint); }
+    var have = cur.filter(function(t){ return map[t]; });
+    if (have.length < 2 && M){
+      var me = have[0] && map[have[0]], sug = M.filter(function(r){ return have.indexOf(r.t) < 0 && (!me || r.ind === me.ind); }).sort(function(a, b){ return (b.mcap || 0) - (a.mcap || 0); }).slice(0, 4);
+      hint.innerHTML = (have.length ? T("Add one more stock to compare. Same industry: ", "비교할 종목을 하나 더 추가하세요. 같은 업종: ") : T("No stocks yet. Start with: ", "비교할 종목이 없습니다. 추천: ")) +
+        sug.map(function(r){ return '<button type="button" class="sug" data-t="' + r.t + '">+ ' + esc(KO && r.ko ? r.ko : r.name) + '</button>'; }).join(" ");
+      hint.hidden = false;
+    } else hint.hidden = true;
     var q = cur.join(","); if (dirty || P.get("t")) history.replaceState(null, "", location.pathname + (q ? "?t=" + q : ""));
     if (dirty || P.get("t")) document.title = cur.map(function(t){ return map[t] ? (KO && map[t].ko ? map[t].ko : map[t].name) : t; }).join(" vs ") + T(" Stock Comparison | koreanstocks", " 종목 비교 | koreanstocks");
   }
@@ -1679,6 +1692,7 @@ CMP_JS = r"""<script>
   });
   document.getElementById("cgo").onclick = add;
   document.getElementById("cq").addEventListener("keydown", function(e){ if (e.key === "Enter") add(); });
+  box.addEventListener("click", function(e){ var b = e.target.closest(".sug"); if (!b) return; var t = b.getAttribute("data-t"); if (cur.indexOf(t) < 0) cur.push(t); dirty = true; draw(); });
   tb.addEventListener("click", function(e){ var b = e.target.closest(".rm"); if (!b) return; cur = cur.filter(function(t){ return t !== b.getAttribute("data-t"); }); dirty = true; draw(); });
   document.getElementById("clink").onclick = function(){ var u = location.origin + location.pathname.replace(/[^/]*$/, "") + "?t=" + cur.join(","), b = this;
     var done = function(){ b.textContent = T("Copied", "복사됨"); setTimeout(function(){ b.textContent = T("Copy Link", "링크 복사"); }, 1500); };
@@ -1697,6 +1711,7 @@ CMP_CSS = """<style>
 .cw .up{color:var(--up)}.cw .dn{color:var(--dn)}
 .cw .bar{display:flex;gap:6px;align-items:center;margin:12px 0}
 .cw .bar input{height:26px;width:240px;padding:0 8px;border-radius:6px;border:.67px solid #4c5263;background:#22262f;color:#dbdee6;font:inherit;font-size:13px}
+.cw .sug{height:24px;padding:0 10px;margin:0 4px 4px 0;border-radius:6px;border:0;background:#353945;color:#dbdee6;font:inherit;font-size:12px;cursor:pointer}
 .cw .bar button,.cw .rm{height:26px;padding:0 10px;border-radius:6px;border:0;background:#353945;color:#dbdee6;font:inherit;font-size:12px;cursor:pointer}
 .cw .rm{height:20px;padding:0 6px;background:transparent;color:#a3a8b9}
 .cw .rel a{margin-right:14px}
@@ -1740,15 +1755,13 @@ def compare_pages():
                 f'<div class="bar"><input id="cq" type="text" placeholder="{"종목코드나 회사명 추가" if ko else "Add ticker or company"}" autocomplete="off" spellcheck="false" maxlength="40"><button type="button" id="cgo">{"추가" if ko else "Add"}</button>'
                 f'<button type="button" id="clink">{"링크 복사" if ko else "Copy Link"}</button><button type="button" data-copy="#cmpt">{"표 복사" if ko else "Copy Table"}</button></div>'
                 + table(ts, ko) + (f'<p class="rel">{rel}</p>' if rel else "") + "</main>")
-        h = head.replace('<html lang="en">', '<html lang="ko">') if ko else head
+        h = head.replace('<html lang="en">', '<html lang="ko">').replace('content="koreanstocks: Korean stock screener, market map and quotes"', 'content="koreanstocks: 한국 주식 스크리너, 시장 지도, 시세"') if ko else head
         return h + f"""<title>{esc(title)} | koreanstocks</title>
 <meta name="description" content="{esc(desc)}" />
 <link rel="canonical" href="{canon}" />
-<meta property="og:type" content="website" />
 <meta property="og:title" content="{esc(title)}" />
 <meta property="og:description" content="{esc(desc)}" />
 <meta property="og:url" content="{canon}" />
-<meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="{esc(title)}" />
 <meta name="twitter:description" content="{esc(desc)}" />
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": canon, "about": [{"@type": "Corporation", "name": ROWS_T[x].get("name"), "tickerSymbol": f"KRX:{x}", "url": f"{SITE}/stock/{x}/"} for x in ts if x in ROWS_T]}, ensure_ascii=False).replace("</", "<\\/")}</script>
@@ -1758,7 +1771,7 @@ def compare_pages():
 {(build_shell.top("compare", True, "/compare/") if ko else header.replace("__SELF__", canon.replace(SITE, "")))}
 {body}
 {(build_shell.foot(True) if ko else FOOTER)}
-<script src="fv.js?v=7"></script>
+<script src="fv.js?v=8"></script>
 {CMP_JS}
 </body>
 </html>
@@ -2107,7 +2120,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   <script type="application/json" id="qd">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </main>
 {FOOTER}
-<script src="fv.js?v=7"></script>
+<script src="fv.js?v=8"></script>
 <script src="stock/stock.js?v=14"></script>
 </body>
 </html>
@@ -2257,7 +2270,7 @@ def main():
     CMP_PAIRS = compare_pages()
     write_if_changed(f"{CACHE}/entity_miss.json", json.dumps(sorted(ENTITY_MISS), ensure_ascii=False, indent=0))
     # 비교 화면용 가벼운 자료 (screener.json 2MB 대신)
-    CF = ["t", "name", "ko", "mcap", "mcap_usd", "pe", "pb", "roe", "om", "sg", "dy", "py"]
+    CF = ["t", "name", "ko", "mcap", "mcap_usd", "pe", "pb", "roe", "om", "sg", "dy", "py", "ind"]
     write_if_changed(f"{Q_DIR}/cmp.json", json.dumps({"meta": {"fields": CF}, "rows": [[r.get(k) for k in CF] for r in rows]}, ensure_ascii=False, separators=(",", ":")))
     # 상위 200에서 빠진 종목의 하위 주소는 지움 (낡은 페이지가 남지 않게)
     import shutil
@@ -2321,6 +2334,8 @@ def main():
                     continue
                 h = open(f, encoding="utf-8").read()
                 h2 = h if 'name="robots"' in h else h.replace("<head>", '<head>\n<meta name="robots" content="noindex" />', 1)
+                if "twitter:card" not in h2:
+                    h2 = h2.replace('<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />', '<meta property="og:image" content="https://koreanstocks.net/og-image-v2.png" />\n<meta name="twitter:card" content="summary_large_image" />', 1)
                 ps_ = re.split(r"(<[^>]+>)", h2)
                 h2 = "".join(rom_fix(x) if i % 2 == 0 else x for i, x in enumerate(ps_))
                 if h2 != h:

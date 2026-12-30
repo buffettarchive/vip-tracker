@@ -35,7 +35,12 @@ a:hover{text-decoration:underline}
 .fv-sr a .k{color:var(--mut);font-size:12px;white-space:nowrap}
 .fv-sr a .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fv-sr a.on,.fv-sr a:hover{background:#3a3f4d;text-decoration:none}
-.fv-sr .empty{padding:6px 12px;color:var(--mut)}
+.fv-sr .empty{padding:6px 12px;color:var(--mut);white-space:normal}
+.fv-sr .empty a{display:inline;padding:0;color:var(--link)}
+.fv-sr .hd{display:flex;justify-content:space-between;align-items:center;padding:6px 12px 2px;color:var(--mut);font-size:11px;line-height:16px;text-transform:uppercase;letter-spacing:.04em}
+.fv-sr .hd .clr{background:none;border:0;color:var(--link);font:inherit;font-size:11px;cursor:pointer;padding:0;text-transform:none}
+.fv-sr a.ls .t{color:var(--mut);font-weight:500}
+@media (max-width:600px){.fv-sr{width:calc(100vw - 24px)}}
 .fv-flex{flex:1}
 .fv-lang{display:flex;align-items:center;gap:10px;font-size:12px;line-height:16px}
 .fv-lang a{color:var(--mut)}
