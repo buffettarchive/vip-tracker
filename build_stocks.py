@@ -732,6 +732,7 @@ def stem_en(stem):
 ENT_SUFFIX = re.compile("(" + "|".join(sorted(ENT_EN, key=len, reverse=True)) + ")$")
 
 
+ENTITY_MISS = set()    # 사전에 없어 로마자로 나간 한글 이름 (screener_cache/entity_miss.json)
 ENTITY_EN = {}         # screener_cache/entity_en.json (fix_entity_names.py): 기관, 펀드 이름 영문
 
 
@@ -759,7 +760,11 @@ def who_en(x):
         return KO2EN[k]
     KO2EN_ = globals().get("KO2EN") or {}
     best = max((ko for ko in KO2EN_ if len(ko) >= 3 and k.startswith(ko)), key=len, default=None)
-    return KO2EN[best] if best else (roman_entity(x) if "roman_entity" in globals() else x)
+    if best:
+        return KO2EN[best]
+    if re.search(r"[가-힣]{3,}", x):
+        ENTITY_MISS.add(x)
+    return roman_entity(x) if "roman_entity" in globals() else x
 
 
 CEO_TITLE = re.compile(r"(?:\d+\s*인\s*)?(?:(?:각자|공동|단독)\s*)?(?:대표\s*집행\s*임원|대표\s*이사|대표(?=\s|$|,))(?:\s*(?:부회장|회장|사장)(?=\s|$|,))?")
@@ -913,7 +918,9 @@ def _ko_word(w):
     best = max((ko for ko in KO2EN if len(ko) >= 3 and k.startswith(ko)), key=len, default=None)
     if best:
         return KO2EN[best] + k[len(best):] if not re.search(r"[가-힣]", k[len(best):]) else KO2EN[best]
-    # 남은 고유명사: 라틴 문자는 두고 한글 부분만 로마자
+    # 남은 고유명사: 라틴 문자는 두고 한글 부분만 로마자. 다음 번역(fix_entity_names.py)을 위해 기록
+    if len(re.sub(r"[^가-힣]", "", k)) >= 3:
+        ENTITY_MISS.add(w.strip())
     return re.sub(r"[가-힣]+", lambda m_: roman_entity(m_.group(0)).replace(" ", ""), k)
 
 
@@ -2173,6 +2180,7 @@ def main():
         print("[build_stocks] insider 정적 표 실패:", e)
 
     CMP_PAIRS = compare_pages()
+    write_if_changed(f"{CACHE}/entity_miss.json", json.dumps(sorted(ENTITY_MISS), ensure_ascii=False, indent=0))
     # 비교 화면용 가벼운 자료 (screener.json 2MB 대신)
     CF = ["t", "name", "ko", "mcap", "mcap_usd", "pe", "pb", "roe", "om", "sg", "dy", "py"]
     write_if_changed(f"{Q_DIR}/cmp.json", json.dumps({"meta": {"fields": CF}, "rows": [[r.get(k) for k in CF] for r in rows]}, ensure_ascii=False, separators=(",", ":")))

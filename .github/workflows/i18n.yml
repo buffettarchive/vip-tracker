@@ -55,7 +55,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # build_stocks.py가 바뀐 페이지의 날짜를 적는 추적 파일도 함께 커밋 (빠지면 unstaged로 남아 git pull --rebase가 거부함)
-          git add docs/i18n_en.json docs/ko docs/stock docs/list docs/compare docs/exports-report docs/feed.xml docs/feed-latest.txt docs/sitemap*.xml screener_cache/page_lastmod.json screener_cache/url_lastmod.json
+          git add docs/i18n_en.json docs/ko docs/stock docs/list docs/compare docs/exports-report docs/feed.xml docs/feed-latest.txt docs/sitemap*.xml screener_cache/page_lastmod.json screener_cache/url_lastmod.json screener_cache/entity_miss.json
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

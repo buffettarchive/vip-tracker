@@ -67,6 +67,13 @@ def main():
                     continue                          # 금액 단위는 빌드에서 KRW로 바꿈
                 if len(re.sub(r"[^가-힣]", "", k)) >= 3 and k not in listed and k not in cache and not re.fullmatch(r"[가-힣]{2,4}", k):
                     want.add(k)
+    # 빌드에서 사전에 없어 로마자로 나간 이름 (build_stocks.ENTITY_MISS)
+    try:
+        for k in json.load(open("screener_cache/entity_miss.json", encoding="utf-8")):
+            if k not in cache and not re.fullmatch(r"[가-힣]{2,4}", k.strip()):
+                want.add(k)
+    except Exception:
+        pass
     want = sorted(want)
     print(f"번역할 이름 {len(want)}개 (기존 {len(cache)}개)")
     for i in range(0, len(want), 200):
