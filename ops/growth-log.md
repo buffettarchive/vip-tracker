@@ -715,3 +715,37 @@ Before -> After
 - 표 칸 로마자 덩어리 이름 7,008 → 0. 프로필 본문도 반영: Kaekteoseubaiautje6Ho PEF → Cactus Buyout No. 6 Private Equity Fund (012700).
 - 애널리스트 기관 서울평가정보가 로마자(Seoulpyeonggajeongbo)로 100페이지에 나가던 것 → Seoul Credit Rating & Information.
 - screener.json ipo null 0. 048550 2001-01-18, 900140 2010-11-30, 489480 2024-12-11 (첫 거래일).
+
+## 2026-12-30 10차
+- 1 영문 품질 마지막 정리 (영문 HTML, JSON 전체 스캔. 대상 패턴: je숫자ho, johap, gongje, pyeongga, jeongbo, samo, tuja, giha, sanup, eokwon, cheonwon, manwon, hoesa, gongsa 등):
+  - 빌드 때 로마자로 떨어지는 이름을 screener_cache/entity_miss.json에 기록(eef9332a7). names.yml 3차(52666644749) 성공. entity_en.json 8,853 → 10,870.
+  - 번역문에 남은 한국어 일반명사는 최종 화면 글자에서 영어로(build_stocks ROM_FIX): Samotuja Hapjahoesa → Private Equity Fund, JeNHo → No. N, Johap → Fund, Yuhangongsa → Co., Ltd., Jutaekgongsa → Korea National Housing Corporation, 사업다각화와 투자목적 → Business, Investment 등. 상장폐지로 다시 빌드되지 않는 옛 페이지 9곳에도 같은 처리.
+  - 한국기술신용평가 → Korea Technology Credit Bureau(애널리스트 기관 칸 25곳), 005710 Daewonsanup → Daewon San Up(NAME_FIX), Hanguk Jeongbo Tongsin → Korea Information & Communications, KCC Jeongbo Telecom → KCC Information & Communication.
+  - 결과: 361건(94종) → 30건(11종). 남은 30건은 모두 고유명사(Samoh Pharm, Samo Pharmachem, Samontana 상표, Samoa 국가, Seokwon Industries 옛 상호, Hongik Deokwon, ALGIHAZ, Jeongbon Medical, Sigongsa 출판사, E-Shin Sanup 펀드명, 005710 JSON-LD legalName). 일반명사 로마자 0.
+  - 같이 고친 출처 표현 5곳: per the filing as of, DART data show, The DART list shows, DART business reports(ETF 2곳). 화면 DART, 출처 표현 0(약관, 개인정보처리방침의 법적 문구와 Doosan Robotics의 Dart-Suite 제품명 제외).
+- 2 ETF 허브 3개 추가(4de55c4e05): /list/low-fee-korean-etfs/, /list/top-return-korean-etfs/, /list/korean-bond-etfs/. Copy Table, Related Stocks 링크, ETF 스크리너 칩, 사이트맵 자동 포함 확인. 목록 81개.
+- 3 종목 하위 페이지 354곳 SEO: canonical, BreadcrumbList, og:image, og 태그 모두 있음. description을 숫자 우선으로(97859d96a2):
+  - financials: Samsung Electronics (005930.KS) financials: FY 2025 revenue KRW 333.61T, operating income KRW 43.60T, net income KRW 45.21T.
+  - exports: ... exports: $33.34B in Nov 2026, +316.5% YoY, $248.65B over 12 months. Monthly export estimates, grade B.
+  - contracts: ... supply contracts: 1 filing, latest KRW 22.76T on 28 Jul 2025 (7.60% of sales). ...
+  - 길이 104~180자, 한글, DART, 출처 0.
+- 4 한국어판 동등성 (/ko/screener.html, /ko/etf.html, /ko/compare/) (3353eca3ca):
+  - 단추: 프리셋 저장 폼의 Save, Delete selected, Cancel, Copy Table이 영어로 남아 있던 것 → 저장, 선택 삭제, 취소, 표 복사. ETF 보기 탭 Analytics → 분석.
+  - 컬럼명: 기본 외 보기(재무, 지분, 수익률, 기술적, 통계)의 영어 머리글 48개 → 한글(유동비율, 1주 수익률, 52주 고가 대비, 총보수, 운용사, 괴리율, 중앙값 등).
+  - 필터 선택지: 업종 79개, ETF 자산 유형 6, 카테고리 30, 지역, 과세, 테마 29, 시가총액 구간, 수익률 구간(3 Years +10% → 3년 +10%), 목표가 구간 등 한글. 표의 업종, ETF 카테고리 칸과 연결, 별도 표기도 한글. 남은 영어는 ETF 이름, 기초지수, 펀드 이름 같은 고유명사.
+  - KRW/USD 전환(USD에서 Price ($), AUM ($) 포함), Copy Table, CSV 이름(korean-stocks-screener-날짜.csv, korean-etf-screener-날짜.csv) 영문판과 같음. /ko/compare/ 단추(추가, 링크 복사, 표 복사)와 컬럼명 정상. 영문, 한국어 4화면 콘솔 오류 0.
+- 5 성과 기준선 (12/30 1~9차 요약):
+  - 0순위: 부연 설명, 출처, 지연 시세 안내 문구 전면 삭제. 영어판 화면 한글 0, 원화 단위 영문 표기.
+  - 검색: 상위 1,000종목, ETF 1,206, 하위 354 숫자 우선 설명문. BreadcrumbList(본 주소 2,558 포함). sitemap lastmod 내용 기준. llms.txt, robots AI 크롤러 그룹. RSS.
+  - 새 페이지: /compare/와 짝 페이지 228, /list/ 81, /exports-report/, Popular Comparisons 내부 링크.
+  - 기능: KRW/USD 전환(종목, 스크리너, ETF), Copy Table, 최근 본 종목과 관심종목 바, Compare 추가, 투자자 프리셋 칩, Valuation vs Industry(8개 지표), CAGR 표, EWY 비중(SEC N-PORT), 내부자 금액 필터.
+  - 자료: ipo null 0(네이버 월봉, 일봉 보충), 기관, 펀드 영문명 10,870.
+  - 12/29 기준 수치: GSC 28일(12/1~12/28) 클릭 18, 노출 4.22천, CTR 0.4%, 평균 순위 11.8. 색인 생성 2.55천, 미생성 1.28천. GA4 28일 활성 224, 해외 참여 세션 29.
+- 2027-01-13 제목 시험 종료 때 확인할 것 (ops/title-test.json, 상위 20종목 KRX:코드 Stock Price, Chart & News):
+  - [ ] GSC 페이지 필터로 20개 본 주소의 클릭, 노출, CTR, 평균 순위를 12/16~12/29와 12/30~1/13로 나눠 비교.
+  - [ ] 같은 기간 나머지 종목 본 주소(대조군, .KS 형식) 합계도 같은 방식으로 비교해 사이트 전체 변화와 구분.
+  - [ ] 순위가 1~10위인데 클릭 0이던 207940, 005380, 373220의 CTR 변화를 따로 기록.
+  - [ ] 검색 결과 실제 제목이 바뀐 형식으로 나오는지(구글이 제목을 고쳐 쓰는지) 20개 중 표본 5개 확인.
+  - [ ] 시험군 CTR이 대조군보다 뚜렷이 높으면 전 종목에 적용, 비슷하거나 낮으면 원래 형식으로 되돌림. 결과와 결정을 이 로그에 기록.
+  - [ ] 하위 페이지 숫자 우선 설명문(12/30), 새 ETF 허브 3개의 노출 시작 여부와 색인 상태도 같이 확인.
+- 검증: ipo null 0, exports_check CRIT 0, exports_company_check CRIT 0.

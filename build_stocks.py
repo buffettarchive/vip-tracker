@@ -934,6 +934,43 @@ def _ko_text(t):
     return re.sub(r"[가-힣]+", "", re.sub(r"  +", " ", t))
 
 
+# 번역문과 로마자 표기에 남은 한국어 일반명사 (회사 형태, 펀드 형태, 공시 용어)를 영어로
+ROM_FIX = [(re.compile(a), b) for a, b in (
+    (r"\bDaewon ?[Ss]anup\b", "Daewon San Up"),
+    (r"\bHangukgisulsinyongpyeongga\b", "Korea Technology Credit Bureau"),
+    (r"\bHanguk Jeongbo Tongsin\b", "Korea Information & Communications"),
+    (r"\bYuhangongsa\b", "Co., Ltd."),
+    (r"\bM&(?:amp;)?A;A Samotuja Hapjahoesa\b", "M&A Private Equity Fund"),
+    (r"\bSamotuja Hapjahoesa\b", "Private Equity Fund"),
+    (r"\bPrivate Equity Hapjahoesa\b", "Private Equity Fund"),
+    (r" per the filing as of ", " as of "),
+    (r"\bDART data show the ", "the "),
+    (r"\bThe DART list shows a (cash or stock dividend decision) disclosed on ", r"A \1 was disclosed on "),
+    (r"\bDART business reports\b", "business reports"),
+    (r"\bKCC Jeongbo Telecom\b", "KCC Information & Communication"),
+    (r"KRW [\d,]+ million\.\.\. as listed in the order table in units of Eokwon, (KRW [\d,.]+bn)\.", r"\1."),
+    (r"\bEneojisinsaneopjeonmuntujasamotuja Trust\b", "Energy New Industry Private Investment Trust"),
+    (r"\bSamotuja Trust\b", "Private Investment Trust"),
+    (r"\bEkseualpi1Hojohap\b", "XRP No. 1 Fund"),
+    (r"\bJe(\d+)Ho\b", r"No. \1"),
+    (r"\bJohap\b", "Fund"),
+    (r"\bDaehan Haeun Gongsa\b", "Korea Shipping Corporation"),
+    (r"\bJutaekgongsa\b", "Korea National Housing Corporation"),
+    (r"\bYuhanhoesa Horaijeun\b", "Horizon LLC"),
+    (r"\bUri Cheotgeupyeo Sinyongdaechul\b", "Woori First Salary Credit Loan"),
+    (r"\bUri Jugeorae\b", "Woori Main Bank"),
+    (r"\bSaeopdagakhwa\b", "Business"),
+    (r"\bTujamokjeok\b", "Investment"),
+    (r"from the KRW 10bnDae range into the several hundred Eokwon range", "from about KRW 10bn to several tens of billions of won"),
+)]
+
+
+def rom_fix(t):
+    for a, b in ROM_FIX:
+        t = a.sub(b, t)
+    return t
+
+
 def en_only(html_):
     """영어판 페이지의 화면 글자에 한글을 남기지 않음 (lang=ko 표시 칸, 스크립트, 속성값은 그대로).
     한글 괄호 풀이는 지우고, 상장사 이름은 영문명, 제N기는 Nth fiscal year, A사는 Company A, 그 밖의 고유명사는 로마자"""
@@ -944,7 +981,7 @@ def en_only(html_):
     h = _KEEP.sub(stash, html_)
     parts = re.split(r"(<[^>]+>)", h)
     for i in range(0, len(parts), 2):
-        parts[i] = _ko_text(parts[i])
+        parts[i] = rom_fix(_ko_text(parts[i]))
     h = "".join(parts)
     return re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m.group(1))], h)
 
@@ -2283,8 +2320,11 @@ def main():
                 if c in live or not os.path.isfile(f):
                     continue
                 h = open(f, encoding="utf-8").read()
-                if 'name="robots"' not in h:
-                    open(f, "w", encoding="utf-8").write(h.replace("<head>", '<head>\n<meta name="robots" content="noindex" />', 1))
+                h2 = h if 'name="robots"' in h else h.replace("<head>", '<head>\n<meta name="robots" content="noindex" />', 1)
+                ps_ = re.split(r"(<[^>]+>)", h2)
+                h2 = "".join(rom_fix(x) if i % 2 == 0 else x for i, x in enumerate(ps_))
+                if h2 != h:
+                    open(f, "w", encoding="utf-8").write(h2)
     except Exception as e:
         print("[build_stocks] 옛 페이지 noindex 건너뜀:", e)
     print(f"[build_stocks] 종목 페이지 {len(rows)}개 중 {changed}개 갱신, 시세 묶음 {len(shards)}개 중 {qn}개 갱신")
