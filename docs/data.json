@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T15:59+09:00",
+  "updated_at": "2026-12-30T16:44+09:00",
   "is_seed": false,
   "firms": [
     "브이아이피자산운용",
@@ -18,8 +18,23 @@
     "Terton",
     "Safkhet"
   ],
-  "last_seen": "20261230000754",
+  "last_seen": "20261230000911",
   "disclosures": [
+    {
+      "rcept_no": "20261230000910",
+      "rcept_dt": "2026-12-30",
+      "firm": "피델리티",
+      "corp_name": "GST",
+      "stock_code": "083450",
+      "corp_code": "00540863",
+      "stkrt": "4.08",
+      "stkrt_prev": "5.50",
+      "stkqy": "751024",
+      "report_resn": "장내매도",
+      "purpose": "단순투자",
+      "report_nm": "주식등의대량보유상황보고서(약식)",
+      "kind": "매도"
+    },
     {
       "rcept_no": "20261230000168",
       "rcept_dt": "2026-12-30",
