@@ -849,4 +849,4 @@ Before -> After
   - Watchlist 단추가 관심종목 화면으로 넘어가 종목 페이지를 떠나던 것 → 그 자리에서 추가, 빼기(In Watchlist, 노란 별). 무료 한도가 적용될 때 목록이 차 있으면 예전처럼 관심종목 화면으로. 관심종목 화면, 최근 본 종목 줄과 같은 저장소(ks_wl).
   - Compare(같은 업종 시가총액 상위와 표, Open in Compare 한 번에)는 이미 있음. 페이지 링크 복사는 주소창으로 충분해 추가하지 않음.
 - 4 자율 선정: 위 일정 화면의 관심종목, .ics와 전송량 감소(3번 항목 포함 재방문용 묶음으로 처리).
-- 검증: 일정 영문, 한국어 관심종목, .ics(3건, 공휴일 없는 종일 일정과 시각 일정 형식 확인), 종목 하위 화면 콘솔 32개 오류 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0, em dash 0. fv.js v=10.
+- 검증: 일정 영문, 한국어 관심종목, .ics(3건, 종일 일정 형식 확인), 종목 하위 화면 콘솔 32개 오류 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0, em dash 0. fv.js v=10.
