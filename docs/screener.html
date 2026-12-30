@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=7" />
+<link rel="stylesheet" href="fv.css?v=8" />
 <style>
 /* Screener: finviz.com/screener (dark), measured at 1440px in December 2026.
    Toolbar with 24px controls, centered segmented filter tabs, five column filter grid,
@@ -217,6 +217,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     <span class="sp"></span>
     <button class="btn-s" type="button" id="export">Export</button>
     <button class="btn-s" type="button" data-copy="#res">Copy Table</button>
+    <button class="btn-s" type="button" id="clink">Copy Link</button>
     <div class="pager" id="ptop"></div>
   </div>
   <div class="tw"><table class="res" id="res"></table></div>
@@ -235,7 +236,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
-<script src="fv.js?v=8"></script>
+<script src="fv.js?v=9"></script>
 <script src="fvmap.js?v=2"></script>
 <script>
 (function(){
@@ -650,27 +651,27 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       D.forEach(function(r){ var seen = {}; (r.th || []).forEach(function(no){ var t = TH[no]; if (!t) return; var k = f.dyn === "theme" ? (t[2] || "Other") : no; if (seen[k]) return; seen[k] = 1; cnt[k] = (cnt[k] || 0) + 1; }); });
       var lab = function(k){ return f.dyn === "theme" ? kt(k) : (KO ? TH[k][0] : (TH[k][1] || TH[k][0])); };
       return Object.keys(cnt).sort(function(a, b){ return lab(a).localeCompare(lab(b)); }).map(function(k){
-        return [lab(k) + " (" + cnt[k] + ")", function(r){ return (r.th || []).some(function(no){ return f.dyn === "theme" ? TH[no] && TH[no][2] === k : no === k; }); }];
+        return [lab(k) + " (" + cnt[k] + ")", function(r){ return (r.th || []).some(function(no){ return f.dyn === "theme" ? TH[no] && TH[no][2] === k : no === k; }); }, k];
       });
     }
     if (f.dyn === "sec" || f.dyn === "ind" || f.gen){
-      var k = (KO && f.kok) ? f.kok : f.dyn, seen = {};
-      D.forEach(function(r){ if (r[k]) seen[r[k]] = (seen[r[k]] || 0) + 1; });
-      return Object.keys(seen).sort().map(function(v){ return [(k === "sec" ? kt(v) : (KO && KD[v]) || v) + " (" + seen[v] + ")", eq(k, v)]; });
+      var k = (KO && f.kok) ? f.kok : f.dyn, seen = {}, en = {};
+      D.forEach(function(r){ if (r[k]){ seen[r[k]] = (seen[r[k]] || 0) + 1; if (!en[r[k]]) en[r[k]] = r[f.dyn] || r[k]; } });
+      return Object.keys(seen).sort().map(function(v){ return [(k === "sec" ? kt(v) : (KO && KD[v]) || v) + " (" + seen[v] + ")", eq(k, v), en[v]]; });
     }
     if (f.dyn === "idx"){
-      return Object.keys(HB.idx || {}).filter(function(k){ return (HB.idx[k] || []).length; }).map(function(k){ var set = {}; HB.idx[k].forEach(function(t){ set[t] = 1; }); return [k, function(r){ return !!set[r.t]; }]; });
+      return Object.keys(HB.idx || {}).filter(function(k){ return (HB.idx[k] || []).length; }).map(function(k){ var set = {}; HB.idx[k].forEach(function(t){ set[t] = 1; }); return [k, function(r){ return !!set[r.t]; }, k]; });
     }
     if (f.dyn === "heldby"){
       var es = Object.keys(HB.etfs || {}).sort(function(a, b){ return (HB.etfs[b][1] || 0) - (HB.etfs[a][1] || 0); });
       var held = {}; Object.keys(HB.by || {}).forEach(function(t){ held[t] = {}; HB.by[t].forEach(function(p){ held[t][p[0]] = p[1]; }); });
-      return [[kt("Any ETF"), function(r){ return !!held[r.t]; }], [kt("No ETF"), function(r){ return !held[r.t]; }]].concat(es.map(function(e){ return [HB.etfs[e][0] + " (" + e + ")", function(r){ return !!(held[r.t] && held[r.t][e]); }]; }));
+      return [[kt("Any ETF"), function(r){ return !!held[r.t]; }, "any"], [kt("No ETF"), function(r){ return !held[r.t]; }, "none"]].concat(es.map(function(e){ return [HB.etfs[e][0] + " (" + e + ")", function(r){ return !!(held[r.t] && held[r.t][e]); }, e]; }));
     }
     if (f.dyn === "funds"){
       var fs = {};
       D.forEach(function(r){ (r.funds || []).forEach(function(x){ fs[x[0]] = (fs[x[0]] || 0) + 1; }); });
-      var o = [[kt("Any tracked fund"), function(r){ return r.funds && r.funds.length > 0; }], [kt("2 or more funds"), function(r){ return r.funds && r.funds.length > 1; }], [kt("No tracked fund"), function(r){ return !r.funds || !r.funds.length; }]];
-      Object.keys(fs).sort(function(a, b){ return firm(a).localeCompare(firm(b)); }).forEach(function(n){ o.push([firm(n) + " (" + fs[n] + ")", function(r){ return (r.funds || []).some(function(x){ return x[0] === n; }); }]); });
+      var o = [[kt("Any tracked fund"), function(r){ return r.funds && r.funds.length > 0; }, "any"], [kt("2 or more funds"), function(r){ return r.funds && r.funds.length > 1; }, "2"], [kt("No tracked fund"), function(r){ return !r.funds || !r.funds.length; }, "none"]];
+      Object.keys(fs).sort(function(a, b){ return firm(a).localeCompare(firm(b)); }).forEach(function(n){ o.push([firm(n) + " (" + fs[n] + ")", function(r){ return (r.funds || []).some(function(x){ return x[0] === n; }); }, n]); });
       return o;
     }
     return f.opts;
@@ -685,22 +686,28 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     if (p.get("t")) tick = p.get("t");
     var o = p.get("o"); if (o){ dir = o.charAt(0) === "-" ? "desc" : "asc"; order = o.replace(/^-/, ""); }
     (p.get("f") || "").split(",").forEach(function(x){ var i = x.lastIndexOf("_"); if (i > 0 && /^\d+$/.test(x.slice(i + 1))) F[x.slice(0, i)] = +x.slice(i + 1); });
+    // 목록이 자료에 따라 바뀌는 필터(업종, 테마, 지수, ETF, 펀드)는 순번 대신 값으로 (f.industry=Software): 언어와 날짜가 달라도 같은 화면
+    p.forEach(function(v, k){ if (k.indexOf("f.") === 0) DYNK[k.slice(2)] = v; });
     if (p.get("r")) page = Math.max(1, Math.ceil((+p.get("r")) / per));
   }
   function writeUrl(){
     var p = new URLSearchParams();
     if (view !== "ov") p.set("v", view);
-    var f = Object.keys(F).map(function(k){ return k + "_" + F[k]; }).join(","); if (f) p.set("f", f);
+    var isDyn = function(k){ var o = OPTS[k] && OPTS[k][F[k]]; return o && o[2] != null; };
+    var f = Object.keys(F).filter(function(k){ return !isDyn(k); }).map(function(k){ return k + "_" + F[k]; }).join(","); if (f) p.set("f", f);
+    Object.keys(F).filter(isDyn).forEach(function(k){ p.set("f." + k, OPTS[k][F[k]][2]); });
     if (!(order === "mcap" && dir === "desc")) p.set("o", (dir === "desc" ? "-" : "") + order);
     if (signal) p.set("s", signal);
     if (tick) p.set("t", tick);
     if (ftab !== "desc") p.set("ft", ftab);
     if (page > 1) p.set("r", (page - 1) * per + 1);
+    if (window.KS_CUR && KS_CUR() === "USD") p.set("cur", "usd");
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p.toString().replace(/%2C/g, ",") : ""));
   }
 
   // ── Build controls ──
-  var OPTS = {};
+  var OPTS = {}, DYNK = {};
+  function resolveDyn(){ Object.keys(DYNK).forEach(function(id){ var o = OPTS[id] || []; for (var i = 0; i < o.length; i++) if (o[i][2] != null && String(o[i][2]) === DYNK[id]){ F[id] = i; break; } delete DYNK[id]; }); }
   function buildControls(){
     $("#order").innerHTML = SORTS.map(function(s){ return '<option value="' + s[0] + '">' + kt(s[1]) + '</option>'; }).join("");
     $("#signal").innerHTML = SIGNALS.map(function(s){ return '<option value="' + s[0] + '">' + kt(s[1]) + '</option>'; }).join("");
@@ -711,6 +718,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
       $("#pok").textContent = "저장"; $("#pdel").textContent = "선택 삭제"; $("#pcancel").textContent = "취소"; $("#pname").placeholder = "스크린 이름"; $("#psave").title = "현재 조건을 내 스크린으로 저장";
       document.querySelectorAll("[data-copy]").forEach(function(b){ b.textContent = "표 복사"; }); }
     FILTERS.forEach(function(f){ OPTS[f.id] = f.na ? [] : dynOpts(f); });
+    resolveDyn();
     var lab = function(f){ return kt(f.label.replace(/\n/g, " ")) === f.label.replace(/\n/g, " ") ? esc(f.label).replace(/\n/g, "<br>") : esc(kt(f.label.replace(/\n/g, " "))); };
     $("#fgrid").innerHTML = FILTERS.map(function(f, i){
       var ctl = f.na ? (f.input ? '<input class="ctl" id="f-' + f.id + '" disabled placeholder="' + kt("Not available") + '">' : '<select class="ctl" id="f-' + f.id + '" disabled><option>' + kt("Not available") + '</option></select>')
@@ -939,6 +947,18 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     [].forEach.call($(sel).querySelectorAll("button[data-p]"), function(b){ b.onclick = function(){ page = +b.getAttribute("data-p"); sync(); if (!compact) $("#scr").scrollIntoView(); }; });
   }
   document.addEventListener("ks:cur", function(){ if (D.length) sync(); });
+  // Copy Link: 지금 필터, 정렬, 보기, 통화를 담은 주소 (writeUrl이 주소창에 늘 맞춰 둠)
+  (function(){
+    var b = $("#clink"); if (!b) return;
+    var lab = KO ? "링크 복사" : "Copy Link"; b.textContent = lab;
+    b.addEventListener("click", function(){
+      writeUrl();
+      var u = location.origin + location.pathname + location.search;
+      var done = function(){ b.textContent = KO ? "복사됨" : "Copied"; setTimeout(function(){ b.textContent = lab; }, 1500); if (window.gtag) gtag("event", "share", {method: "copy_link", content_type: ETFM ? "etf_screener" : "screener"}); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function(){ window.prompt(lab, u); });
+      else window.prompt(lab, u);
+    });
+  })();
   // Investor presets (stocks only): one click screens
   (function(){
     var el = document.getElementById("pchips"); if (!el) return;
@@ -954,6 +974,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     fetch("/ewy.json").then(function(r){ return r.json(); }).then(function(j){ var ts = Object.keys(j.w || {}).slice(0, 80); if (ts.length) ew.href = P + "screener.html?t=" + ts.join(","); else ew.remove(); }).catch(function(){ ew.remove(); });
   })();
   function sync(){
+    resolveDyn();
     $("#order").value = order; $("#dir").value = dir; $("#signal").value = signal; if ($("#tickers").value.trim() !== tick) $("#tickers").value = tick;
     Object.keys(F).forEach(function(id){ if (!OPTS[id] || !OPTS[id][F[id]]) delete F[id]; });
     FILTERS.forEach(function(f){ if (f.na) return; var s = $("#f-" + f.id); s.value = F[f.id] != null ? String(F[f.id]) : ""; s.classList.toggle("set", F[f.id] != null); });

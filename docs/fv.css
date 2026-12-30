@@ -173,3 +173,19 @@ button[data-cur] span.on{background:#353945;color:#fff}
 /* Keyboard focus ring (mouse clicks keep the plain look) */
 :focus-visible{outline:2px solid #57aefb;outline-offset:2px}
 .fv-search input:focus-visible{outline:none;border-color:#57aefb}
+
+/* Print and Save as PDF: light page, site chrome hidden, rows and charts kept whole */
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{zoom:.82}
+  :root{--bg:#fff;--bar:#f1f2f4;--line:#c8ccd4;--line2:#d7dae0;--tx:#111;--tx2:#222;--mut:#444;--mut2:#555;--input:#fff;--foot:#fff;--link:#0b57b0}
+  html,body{background:#fff !important;color:#111 !important}
+  *{background-color:transparent !important;color:#111 !important;box-shadow:none !important;text-shadow:none !important;border-color:#c8ccd4 !important}
+  a{color:#0b57b0 !important;text-decoration:none !important}
+  .up,.up *{color:#0a7d33 !important}.dn,.dn *{color:#c62828 !important}
+  .fv-header,.fv-nav,.fv-recent,.fv-foot,footer,.qtabs,.tb,.ks-auth,.fv-sr,ins,.adsbygoogle,.ad,button,input,select,.stf,.cmpa,#elite{display:none !important}
+  tr,img,svg,canvas,.ch,.chart{break-inside:avoid;page-break-inside:avoid}
+  h1,h2,h3,thead{break-after:avoid;page-break-after:avoid}
+  thead{display:table-header-group}
+  table{width:100% !important}
+}

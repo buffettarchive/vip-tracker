@@ -108,6 +108,26 @@ LIST_KW = [("semiconductor-stocks", r"semiconductor|chip"), ("battery-stocks", r
            ("chemical-stocks", r"chemical"), ("display-stocks", r"display"), ("bank-stocks", r"bank|financ")]
 
 
+_ETF_LIST_OF = None
+
+
+def etf_lists_of(t):
+    """ETF 목록 페이지(/list/*-etfs/)에 든 ETF -> [(slug, 제목)]. 목록 페이지의 표에서 읽음"""
+    global _ETF_LIST_OF
+    if _ETF_LIST_OF is None:
+        _ETF_LIST_OF = {}
+        try:
+            for slug, title, _n in json.load(open("docs/list/titles.json", encoding="utf-8")):
+                if not slug.endswith("-etfs"):
+                    continue
+                h = open(f"docs/list/{slug}/index.html", encoding="utf-8").read()
+                for c in dict.fromkeys(re.findall(r'href="stock/([0-9A-Z]{6})/"', h)):
+                    _ETF_LIST_OF.setdefault(c, []).append((slug, title))
+        except Exception as e:
+            print("[build_etfs] ETF 목록 읽기 건너뜀:", e)
+    return _ETF_LIST_OF.get(t, [])
+
+
 def related_list(r):
     """국내 주식 ETF의 테마, 섹터와 맞는 종목 목록 페이지 (/list/)"""
     if (r.get("region") or "").lower() not in ("south korea", "korea", ""):
@@ -231,6 +251,9 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
     rl = related_list(r)
     if rl:
         facts.append(("Related Stocks", f'<a href="/list/{rl}/">{esc(rl.replace("-stocks", "").replace("-", " ").title())} stocks</a>'))
+    el = etf_lists_of(t)[:3]
+    if el:
+        facts.append(("ETF Lists", ", ".join(f'<a href="/list/{a}/">{esc(b)}</a>' for a, b in el)))
     url = (w.get("url") or "").strip()
     if url:
         u = re.sub(r"^(https?)/+", r"\1://", url)                 # 원문에 콜론이 빠진 주소 (http//www.kodex.com/)
@@ -289,7 +312,7 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
   <script type="application/json" id="qd">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </main>
 {footer}
-<script src="fv.js?v=8"></script>
+<script src="fv.js?v=9"></script>
 <script src="stock/stock.js?v=12"></script>
 </body>
 </html>

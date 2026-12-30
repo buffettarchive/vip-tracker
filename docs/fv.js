@@ -156,6 +156,8 @@
   (function(){
     var cur = "KRW", fx = null, busy = false;
     try { cur = localStorage.getItem("ks_cur") === "USD" ? "USD" : "KRW"; } catch (x) {}
+    var qc = (location.search.match(/[?&]cur=(usd|krw)\b/i) || [])[1];      // 공유 주소의 통화(?cur=usd)가 이 화면에서는 우선 (저장된 설정은 그대로)
+    if (qc) cur = qc.toUpperCase();
     var fmt = function(v){ return v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
     window.KS_CUR = function(){ return cur; };
     function apply(){

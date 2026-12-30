@@ -534,7 +534,7 @@ def shell():
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="fv.css?v=7" />
+<link rel="stylesheet" href="fv.css?v=8" />
 """
     header = top("stock", False, "__SELF__")
     return head, header, foot(False)
@@ -1500,7 +1500,7 @@ def sub_pages(r, sd):
   {body}
 </main>
 {FOOTER}
-<script src="fv.js?v=8"></script>
+<script src="fv.js?v=9"></script>
 </body>
 </html>
 """
@@ -1771,7 +1771,7 @@ def compare_pages():
 {(build_shell.top("compare", True, "/compare/") if ko else header.replace("__SELF__", canon.replace(SITE, "")))}
 {body}
 {(build_shell.foot(True) if ko else FOOTER)}
-<script src="fv.js?v=8"></script>
+<script src="fv.js?v=9"></script>
 {CMP_JS}
 </body>
 </html>
@@ -2120,7 +2120,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
   <script type="application/json" id="qd">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 </main>
 {FOOTER}
-<script src="fv.js?v=8"></script>
+<script src="fv.js?v=9"></script>
 <script src="stock/stock.js?v=14"></script>
 </body>
 </html>
