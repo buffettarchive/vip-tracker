@@ -1360,6 +1360,44 @@ def static_tbl(sd, rows):
 
 TITLE_TEST = set((load("ops/title-test.json", {}) or {}).get("tickers") or [])
 TOP300 = set()        # 시가총액 상위 300: 검색 설명문을 숫자 위주로
+def _krw_t(v):
+    a = abs(v)
+    return f"KRW {v / 1e12:,.2f}T" if a >= 1e12 else f"KRW {v / 1e9:,.1f}B" if a >= 1e9 else f"KRW {v / 1e6:,.0f}M"
+
+
+def _cap180(x, tail):
+    return x + tail if len(x + tail) <= 180 else x
+
+
+def fin_desc(name, yt, sd, span):
+    """하위 재무 페이지 설명문: 최근 사업연도 매출, 영업이익, 순이익 먼저"""
+    y0 = ((sd or {}).get("y") or [{}])[0]
+    v = y0.get("v") or {}
+    bits = [f"{lab} {_krw_t(v[k])}" for lab, k in (("revenue", "rev"), ("operating income", "op"), ("net income", "ni")) if v.get(k) is not None]
+    head = f"{name} ({yt}) financials: {y0.get('p') or ''} " + ", ".join(bits) + "." if bits else f"{name} ({yt}) financials."
+    return _cap180(head, f" Income statement, balance sheet and cash flow{', ' + span if span else ''}.")
+
+
+def exp_desc(name, yt, c):
+    mon = lambda ym: f"{['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][ym % 100 - 1]} {ym // 100}"
+    usd_ = lambda v: f"${v / 1e9:,.2f}B" if abs(v) >= 1e9 else f"${v / 1e6:,.1f}M"
+    b = usd_(c["latest_usd"]) if c.get("latest_usd") is not None else "-"
+    head = f"{name} ({yt}) exports: {b} in {mon(c['asof'])}" + (f", {c['yoy_pct']:+.1f}% YoY" if c.get("yoy_pct") is not None else "") + (f", {usd_(c['ttm_usd'])} over 12 months." if c.get("ttm_usd") else ".")
+    return _cap180(head, f" Monthly export estimates, grade {c['grade']}.")
+
+
+def ctr_desc(name, yt, L):
+    n = len(L)
+    head = f"{name} ({yt}) supply contracts: {n} filing{'s' if n != 1 else ''}"
+    c0 = L[0] if L else {}
+    if c0.get("amt") is not None:
+        head += f", latest {_krw_t(float(c0['amt']))} on {date_en((c0.get('d') or '').replace('-', ''))}"
+        if c0.get("pct") is not None:
+            head += f" ({float(c0['pct']):,.2f}% of sales)"
+    head += "."
+    return _cap180(head, " Counterparty, amount, share of sales and term for each filing.")
+
+
 SUBS = {}
 SUB = set()            # 시가총액 상위 200: /stock/<코드>/financials/, /exports/, /contracts/ 하위 주소
 
@@ -1382,15 +1420,15 @@ def sub_pages(r, sd):
                 + (f'<div class="blk"><div class="h">Cash Flow</div><div class="stw"><table class="stt">{cf}</table></div></div>' if cf else "")
                 )
         pages["financials"] = ("Financials", f"{name} ({yt}) Financial Statements: Income Statement, Balance Sheet, Cash Flow",
-                               f"{name} ({ko}, {r['x']}:{t}) annual income statement, balance sheet and cash flow{', ' + span if span else ''}, in KRW billions.", body)
+                               fin_desc(name, yt, sd, span), body)
     if t in EXPFIRM:
         c = EXPFIRM[t][0]
         pages["exports"] = ("Exports", f"{name} ({yt}) Monthly Export Estimates",
-                            f"{name} ({ko}) estimated monthly exports in US dollars, grade {c['grade']}, from Korea Customs Service exports by district and HS code matched to its plants.", exports_html(t))
+                            exp_desc(name, yt, c), exports_html(t))
     if CONTRACTS.get(t):
         L = CONTRACTS[t]
         pages["contracts"] = ("Contracts", f"{name} ({yt}) Supply Contracts",
-                              f"{name} ({ko}) supply contracts: {len(L)} filing{'s' if len(L) != 1 else ''}, with counterparty, amount, share of sales and term.", contracts_html(t, n=200))
+                              ctr_desc(name, yt, L), contracts_html(t, n=200))
     for kind in ("financials", "exports", "contracts"):
         path = f"{OUT_DIR}/{t}/{kind}/index.html"
         if kind not in pages:
