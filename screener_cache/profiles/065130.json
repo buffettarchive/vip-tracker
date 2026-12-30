@@ -1,87 +1,157 @@
 {
  "tagline": {
-  "en": "Makes process equipment for display panels, secondary batteries and camera modules",
-  "ko": "디스플레이 패널, 2차전지, 카메라모듈 공정장비를 제조 판매한다"
+  "en": "Display and battery equipment maker, 33.8% holder of camera module maker Powerlogics",
+  "ko": "디스플레이 및 2차전지 장비를 만들고 카메라모듈 업체 파워로직스 지분 33.8%를 보유한 기업이다"
  },
  "overview": {
   "en": [
-   "Top Engineering manufactures and sells process equipment used to produce TFT-LCD and OLED display panels, secondary batteries and camera modules. Through affiliates, it extends into parts and new materials. Its camera module inspection equipment is supplied mainly to its subsidiary POWERLOGICS, and its battery equipment is supplied to a major domestic customer and to a battery pack assembly line at a subsidiary.",
-   "In the 33rd fiscal year, consolidated revenue was KRW 798.5bn. The camera module segment accounted for KRW 478.6bn (59.93%), the secondary battery and ES segment for KRW 225.4bn (28.23%), the display segment for KRW 22.9bn (2.87%) and other businesses for KRW 71.6bn (8.97%). Exports were 74.5% of total revenue. Sales are made directly to customers in Korea and abroad, and overseas also through agents.",
-   "The display equipment business includes dispensers, GCS, Array Testers and cleaners, and the source states that dispensers and GCS hold a high global share, without giving a figure. Based on this LCD technology, the company has developed OLED equipment including Dam and Fill, Optical Bonding and an OLED Array Tester. The source expects affiliate synergies to strengthen the competitiveness of its battery equipment line."
+   "Top Engineering was founded in Gumi, North Gyeongsang in 1993 and listed on KOSDAQ in 2003. Its own business is equipment for LCD and OLED panel production and for secondary battery cell assembly. Its main equipment includes liquid crystal dispensers and the GCS glass cutting system. It entered secondary battery equipment in 2019 using its display equipment technology.",
+   "Most consolidated revenue comes from subsidiary Powerlogics, which makes smartphone camera modules (CM) and battery components (ES), including battery protection circuits and battery packs. In 3Q26 cumulative consolidated revenue, CM accounted for 68.0%, ES including lead tabs for 20.0%, equipment for 10.2% and other products for 1.8%. Standalone operating profit of the equipment business was KRW 2.0bn in 2023, KRW -11.1bn in 2024 and KRW -30.5bn in 2025.",
+   "FY2025 consolidated revenue was KRW 798.5bn (YoY -2.1%) and operating loss was KRW -35.2bn. In October 2026 the company announced a value-up plan with targets of 10.0% ROE for 2028 and 11.5% for 2030."
   ],
   "ko": [
-   "탑엔지니어링은 TFT-LCD와 OLED 디스플레이 패널, 2차전지, 카메라모듈 생산에 쓰이는 공정장비를 제조하고 판매한다. 계열 회사를 통해 부품과 신소재 관련 제품으로도 사업을 넓히고 있다. 카메라모듈 검사장비는 주로 자회사인 파워로직스에 공급되며, 2차전지 장비는 국내 주요 고객사와 자회사의 배터리팩 조립라인에 공급되고 있다.",
-   "제33기 연결재무제표 기준 매출액은 7,985억원, 즉 KRW 798.5bn이다. 카메라모듈 부문이 4,786억원(59.93%), 2차전지 장비 및 ES 부문이 2,254억원(28.23%), 디스플레이 부문이 229억원(2.87%), 기타 부문이 716억원(8.97%)을 차지했다. 수출 비중은 전체 매출액의 74.5%이다. 판매는 국내외 거래처에 직접 이루어지며, 해외에서는 에이전트를 통한 판매도 병행한다.",
-   "디스플레이 장비에는 디스펜서, GCS, Array Tester, 세정기 등이 있으며, 보고서는 디스펜서와 GCS가 높은 글로벌 점유율을 기록하고 있다고 밝혔으나 구체적인 수치는 제시하지 않았다. 기존 LCD 장비 기술을 바탕으로 Dam and Fill, Optical Bonding, OLED용 Array Tester 등 OLED 공정장비도 개발했다. 보고서는 계열사 간 시너지를 통해 2차전지 장비군의 경쟁력이 강화될 것으로 기대하고 있다고 밝혔다."
+   "탑엔지니어링은 1993년 경북 구미에서 설립되고 2003년 코스닥에 상장된 장비 기업이다. LCD 및 OLED 패널 제조용 장비와 2차전지 셀 조립용 장비를 만들며, 주력 장비로 액정 디스펜서와 패널 절단 장비인 GCS가 있다. 2019년 디스플레이 장비 기술을 바탕으로 2차전지 장비 사업에 진출했다.",
+   "연결 매출의 대부분은 자회사 파워로직스에서 나온다. 파워로직스는 스마트폰용 카메라모듈(CM)과 배터리 보호회로, 배터리팩 등 배터리 부품(ES)을 만든다. 2026년 3분기 누적 연결 매출 비중은 CM 68.0%, ES(리드탭 포함) 20.0%, 장비 10.2%, 기타 1.8%였다. 별도 기준 영업이익은 2023년 20억원, 2024년 -111억원, 2025년 -305억원으로 감소했다.",
+   "2025년 연결 매출액은 7,985억원(YoY -2.1%)이고 영업이익은 -352억원이었다. 탑엔지니어링은 2026년 10월 기업가치 제고 계획을 공시하고 2028년 ROE 10.0%, 2030년 11.5%를 목표로 제시했다."
   ]
  },
  "segments": {
   "basis": {
-   "en": "Revenue share, 33rd fiscal year (consolidated)",
-   "ko": "제33기 매출 비중 (연결재무제표 기준)"
+   "en": "3Q26 cumulative consolidated revenue share",
+   "ko": "2026년 3분기 누적 연결 매출 비중"
   },
   "items": [
    {
-    "en": "Display (LCD and OLED equipment)",
-    "ko": "디스플레이",
-    "pct": 2.87
+    "en": "Camera modules (CM), via Powerlogics",
+    "ko": "카메라모듈(CM), 파워로직스",
+    "pct": 68.0
    },
    {
-    "en": "Secondary battery and ES equipment",
-    "ko": "2차전지 장비 및 ES",
-    "pct": 28.23
+    "en": "Battery components (ES, including lead tabs), via Powerlogics",
+    "ko": "배터리 부품(ES, 리드탭 포함), 파워로직스",
+    "pct": 20.0
    },
    {
-    "en": "CM (camera module)",
-    "ko": "CM 카메라모듈",
-    "pct": 59.93
+    "en": "Equipment, via Top Engineering",
+    "ko": "장비, 탑엔지니어링",
+    "pct": 10.2
    },
    {
     "en": "Other",
     "ko": "기타",
-    "pct": 8.97
+    "pct": 1.8
    }
   ]
  },
  "products": [
   {
-   "en": "LCD equipment: Dispenser, GCS, Array Tester and cleaners, used in LCD panel production",
-   "ko": "LCD 장비: 디스펜서, GCS, Array Tester, 세정기 등으로 LCD 패널 생산에 쓰인다"
+   "en": "Camera modules (CM) made by Powerlogics: lens, image sensor and actuator assembled into smartphone camera modules with autofocus and optical image stabilization",
+   "ko": "파워로직스의 카메라모듈(CM): 렌즈, 이미지센서, 액추에이터를 조립해 스마트폰 카메라에 쓰는 모듈이며 자동초점과 손떨림보정 기능이 들어간다"
   },
   {
-   "en": "OLED equipment: Dam and Fill, Optical Bonding and OLED Array Tester, used in OLED panel production",
-   "ko": "OLED 장비: Dam and Fill, Optical Bonding, OLED용 Array Tester 등으로 OLED 패널 생산에 쓰인다"
+   "en": "Battery protection circuit modules (PCM), BMS and battery packs (ES) made by Powerlogics: protect lithium-ion batteries in phones and laptops, and extended to ESS BMS, e-bus packs and hybrid car packs from 2025",
+   "ko": "파워로직스의 배터리 보호회로(PCM), BMS, 배터리팩(ES): 스마트폰과 노트북 배터리를 보호하며, ESS용 BMS, 전기버스용 팩, 2025년부터 하이브리드 승용차용 팩으로 확대되었다"
   },
   {
-   "en": "Camera module equipment: smartphone camera module inspection equipment, supplied to the subsidiary POWERLOGICS, and CM products for smartphones and vehicles",
-   "ko": "카메라모듈 장비: 스마트폰용 카메라모듈 검사장비이며 자회사 파워로직스에 공급되고, 스마트폰용 및 차량용 CM 제품이 포함된다"
+   "en": "LCD and OLED process equipment: LC and seal dispensers, GCS glass cutting system and array tester, plus Dam and Fill equipment for OLED",
+   "ko": "LCD 및 OLED 공정장비: LC 및 Seal 디스펜서, 패널 절단 장비 GCS, 어레이 테스터와 OLED용 Dam and Fill 장비"
   },
   {
-   "en": "Secondary battery equipment: electrode feeder, folding equipment and Stacking equipment, plus battery pack assembly lines",
-   "ko": "2차전지 장비: 전극공급기, 폴딩장비, Stacking 장비 등이며 배터리팩 조립라인도 공급한다"
+   "en": "Mobile and automotive equipment: optical bonding for cover glass and panel, mobile dispensers, carrier jigs and camera module inspection equipment",
+   "ko": "모바일 및 전장 장비: 커버글라스와 패널 접착용 광학 접합 장비, 모바일용 디스펜서, 캐리어 지그, 카메라모듈 검사장비"
   },
   {
-   "en": "ES products named in the source: PCM and SM",
-   "ko": "보고서에 기재된 ES 품목: PCM, SM"
+   "en": "Secondary battery cell equipment: electrode feeder, folding equipment and Z-stacking equipment used in cell assembly",
+   "ko": "2차전지 셀 장비: 전극공급기, 폴딩 장비, Z-스태킹 장비 등 셀 조립 공정 장비"
+  },
+  {
+   "en": "New industry equipment under development: cosmetics filling and packaging automation, pharmaceutical inspection automation, and TEG wafer test equipment E8000 for semiconductors",
+   "ko": "신규 산업 장비 개발 중: 화장품 충전 및 포장 자동화, 제약 검사 자동화, 반도체 웨이퍼 시험용 TEG 검사장비 E8000"
   }
  ],
  "customers": {
-  "en": "Display panel manufacturers in Korea and overseas for LCD and OLED equipment. One major domestic customer for folding equipment. The subsidiary POWERLOGICS for camera module inspection equipment, and the subsidiary's battery pack assembly line. Sales are made directly to customers and, overseas, also through agents. Exports were 74.5% of total revenue in the 33rd fiscal year.",
-  "ko": "LCD 및 OLED 장비의 국내외 디스플레이 패널 제조사, 폴딩장비의 국내 주요 고객사, 카메라모듈 검사장비와 배터리팩 조립라인의 자회사 파워로직스가 주요 거래처이다. 판매는 거래처에 직접 이루어지며, 해외에서는 에이전트를 통해서도 이루어진다. 제33기 수출 비중은 전체 매출액의 74.5%이다."
+  "en": "Powerlogics supplies camera modules to S company smartphones as a first-tier supplier, covering models from entry-level to top-end, and holds a supplier quality certification from a domestic carmaker for automotive cameras. Its battery protection circuits are supplied to major domestic battery makers. Equipment customers include S company and display maker L, which buy mobile dispensers and carrier jigs, and domestic and overseas automotive electronics makers that buy optical bonding equipment. Development with major domestic cosmetics OEMs is under way, with initial sales expected from 2027.",
+  "ko": "파워로직스는 S사 스마트폰의 1차 협력사로서 보급형부터 최상위 모델까지 카메라모듈을 공급하며, 국내 완성차 업체의 협력사 품질 인증을 취득해 자동차용 카메라로도 공급 범위를 넓히고 있다. 배터리 보호회로는 국내 주요 배터리 업체에 공급한다. 장비 고객으로는 모바일용 디스펜서와 캐리어 지그를 공급하는 S사와 디스플레이 제조사 L사, 광학 접합 장비를 공급하는 국내외 자동차 전장업체가 있다. 국내 주요 화장품 OEM 업체와 자동화 장비를 개발 중이며 2027년부터 초기 매출이 발생할 것으로 예상된다."
  },
  "competition": {
-  "en": "The source states that dispensers and GCS hold a high global share, but gives no figure, basis or ranking. No competitors are named in the source.",
-  "ko": "보고서는 디스펜서와 GCS가 높은 글로벌 점유율을 기록하고 있다고 밝혔으나, 수치와 근거, 순위는 제시하지 않았다. 보고서에 경쟁사는 언급되지 않았다."
+  "en": "The source does not give Top Engineering's own market share or rank. Its LC dispenser and GCS were designated world-class products in 2015. Peer display equipment makers named in the source are Avaco, DMS and SFA. The source says Chinese makers' share of the global display market rose from 41.3% in 2021 to 56.2% in 1H26 by value, while Korean makers' share fell from 33.3% to 28.8%. The report says small-display equipment faces less price competition from Chinese makers than large equipment does. In protection circuits, the report says the safety role makes device makers reluctant to switch suppliers, which acts as an entry barrier.",
+  "ko": "원문에는 탑엔지니어링 자체의 시장점유율이나 순위가 제시되지 않았다. 액정 디스펜서와 GCS는 2015년 세계일류상품으로 선정되었다. 원문이 언급한 동종 디스플레이 장비업체는 아바코, 디엠에스, 에스에프에이다. 금액 기준 글로벌 디스플레이 시장에서 중국 업체 비중은 2021년 41.3%에서 2026년 상반기 56.2%로 상승했고, 한국 업체 비중은 33.3%에서 28.8%로 하락했다. 보고서는 소형 장비가 대형 장비보다 중국 업체와의 저가 경쟁이 제한적이라고 보았다. 보호회로는 안전과 직결돼 단말기 업체가 공급선을 잘 바꾸지 않아 신규 업체의 진입장벽으로 작용한다고 보았다."
  },
- "milestones": [],
- "points": [],
- "risks": [],
- "governance": null,
+ "milestones": [
+  {
+   "year": "1993",
+   "en": "Founded in Gumi, North Gyeongsang as a display process equipment maker",
+   "ko": "경북 구미에서 디스플레이 공정장비 기업으로 설립되었다"
+  },
+  {
+   "year": "2003",
+   "en": "Listed on KOSDAQ",
+   "ko": "코스닥 시장에 상장되었다"
+  },
+  {
+   "year": "2012",
+   "en": "Began supplying camera module equipment",
+   "ko": "카메라모듈 장비 개발 및 공급을 시작했다"
+  },
+  {
+   "year": "2017",
+   "en": "Powerlogics became a subsidiary in December, so camera module and battery component sales began to be consolidated",
+   "ko": "2017년 12월 파워로직스가 종속회사로 편입되어 카메라모듈과 배터리 부품 사업이 연결 실적에 반영되기 시작했다"
+  },
+  {
+   "year": "2019",
+   "en": "Entered the secondary battery equipment business",
+   "ko": "2차전지 장비 사업에 진출했다"
+  },
+  {
+   "year": "2026",
+   "en": "Announced a value-up plan in October",
+   "ko": "10월 기업가치 제고 계획을 공시했다"
+  }
+ ],
+ "points": [
+  {
+   "en": "The report expects 2026 consolidated revenue of KRW 943.6bn (+18.2% YoY), operating profit of KRW 18.8bn turning positive, and net profit attributable to controlling shareholders of KRW 4.5bn turning positive, driven by camera module sales growth and better profitability.",
+   "ko": "보고서는 2026년 연결 매출액 9,436억원(YoY +18.2%), 영업이익 188억원(흑자전환), 지배주주순이익 45억원(흑자전환)을 전망했다. 카메라모듈 매출 확대와 수익성 개선이 근거로 제시되었다."
+  },
+  {
+   "en": "The report expects 2026 ROE of 2.9%, with P/E of 8.7x and P/B of 0.3x on 2026F estimates.",
+   "ko": "보고서는 2026년 ROE를 2.9%로 예상했으며, 2026F 기준 P/E는 8.7배, P/B는 0.3배다."
+  },
+  {
+   "en": "The report says a re-rating would require sustainable controlling-shareholder earnings, cash generation at the head-office equipment business and actual execution of shareholder returns.",
+   "ko": "보고서는 밸류에이션 재평가를 위해 지속 가능한 지배주주 이익 구조, 본사 현금 창출, 주주환원의 실제 집행이 필요하다고 보았다."
+  },
+  {
+   "en": "In its value-up plan, the company set ROE targets of 10.0% for 2028 and 11.5% for 2030, and P/B targets of 0.55x and 0.75x respectively. These are company targets, not report forecasts.",
+   "ko": "회사는 기업가치 제고 계획에서 2028년 ROE 10.0%, 2030년 11.5%를 목표로 제시했고, P/B 지향 수준은 각각 0.55배와 0.75배로 밝혔다. 이는 회사의 목표이며 보고서의 전망이 아니다."
+  }
+ ],
+ "risks": [
+  {
+   "en": "Slowing LCD and secondary battery investment has hurt the head-office equipment business, which posted a standalone operating loss of KRW -30.5bn in FY2025.",
+   "ko": "LCD 및 2차전지 투자 둔화로 본사 장비사업의 수익성이 악화되었으며, 2025년 별도 영업손실은 -305억원이었다."
+  },
+  {
+   "en": "Battery production capacity exceeds demand, and rising competition has increased costs for new equipment development and delayed existing projects.",
+   "ko": "배터리 생산능력이 수요를 웃돌고 경쟁이 심화되어 신규 장비 개발 비용과 기존 수주 프로젝트의 일정 지연 및 원가 부담이 늘었다."
+  },
+  {
+   "en": "S company allocates camera module suppliers by model and camera type, so Powerlogics volumes depend on the models it is assigned.",
+   "ko": "S사는 모델과 카메라 종류별로 공급사를 배정하므로 파워로직스의 물량은 배정받는 모델에 따라 달라진다."
+  }
+ ],
+ "governance": {
+  "en": "Kim Won-nam, board chairman, is the largest shareholder with 15.00% (2,401,000 shares) as of end-September 2026. Related parties are Powerlogics (9.60%, a cross-holding with no voting rights), vice chairman Ryu Do-hyun (3.22%) and CEO Ahn Man-ho (0.53%), for a combined 28.90%. Top Engineering holds 33.75% of Powerlogics, which it consolidates as a subsidiary despite not holding a majority. Treasury shares were 1,182,514 (7.39%), planned for employee stock compensation. In 2025 the company cancelled 1,185,982 treasury shares in two rounds. Under its October 2026 value-up plan, the company plans dividends of 5% of operating profit over three years and a share buyback.",
+  "ko": "김원남 이사회 의장이 2026년 9월 말 기준 2,401,000주(15.00%)를 보유한 최대주주다. 특수관계인은 파워로직스(9.60%, 상호주로 의결권 없음), 류도현 부회장(3.22%), 안만호 대표이사(0.53%)이며 합계 지분율은 28.90%다. 탑엔지니어링은 파워로직스 지분 33.75%를 보유해 과반에는 못 미치지만 사실상의 지배력이 있다고 보고 종속회사로 분류한다. 자기주식은 1,182,514주(7.39%)로 향후 임직원 주식 보상에 활용할 예정이다. 2025년에는 두 차례에 걸쳐 자기주식 1,185,982주를 소각했다. 기업가치 제고 계획에 따라 향후 3년간 영업이익의 5% 배당과 자기주식 매입을 추진한다고 밝혔다."
+ },
  "source": {
-  "type": "dart",
-  "rcept_no": "20260331002196",
-  "checked": "2026-12-25"
+  "type": "kirs",
+  "id": "98961",
+  "date": "2026-12-30",
+  "title": "사업 포트폴리오 재편과 밸류업 추진에 주목",
+  "page": "https://m.stock.naver.com/research/company/98961"
  },
  "model": "claude-haiku-5-5",
- "written": "2026-12-25"
+ "written": "2026-12-31"
 }
