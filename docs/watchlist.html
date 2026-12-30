@@ -80,6 +80,7 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
 .sumb{display:flex;gap:32px;margin:4px 0 14px;font-size:12px;color:#a3a8b9}
 .sumb b{display:block;font-size:20px;line-height:26px;font-weight:600;color:#f3f3f5;font-variant-numeric:tabular-nums}
 .sumb b.up{color:#3fbf72} .sumb b.dn{color:#fb5057}
+.bk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 0;font-size:12px;color:#a3a8b9}.bk .msg{color:#fb5057}.bk .msg.ok{color:#34c062}
 </style>
 <meta name="google-adsense-account" content="ca-pub-6607259439200306" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6607259439200306" crossorigin="anonymous"></script>
@@ -127,6 +128,7 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
 <main class="wrap">
   <h1 style="position:absolute;left:-9999px">Watchlist</h1>
   <div id="app"></div>
+  <div class="bk" id="bk"></div>
 </main>
 <!--fv:foot-->
 <footer class="fv-foot">
@@ -134,8 +136,8 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
-<script src="fv.js?v=10"></script>
-<script src="ks-lists.js?v=2"></script>
+<script src="fv.js?v=11"></script>
+<script src="ks-lists.js?v=3"></script>
 <script>
 (function(){
   var F = window.FV, KO = F.KO, T = F.T, E = F.esc, L = window.KSL, $ = function(s){ return document.querySelector(s); };
@@ -200,6 +202,7 @@ table.wl tr.none td{text-align:center;color:#868ea5;height:60px}
     [].forEach.call(document.querySelectorAll("table.wl .fl"), function(f){ f.onclick = function(){ var p = w.t[+f.getAttribute("data-f")]; p[1] = ((p[1] || 0) + 1) % FLAGS.length; save(); draw(); }; });
     [].forEach.call(document.querySelectorAll("table.wl th[data-k]"), function(th){ th.onclick = function(){ var k = th.getAttribute("data-k"); if (k === "fl" || k === "x") return; if (sortK === k) sortD = -sortD; else { sortK = k; sortD = (k === "t" || k === "name") ? 1 : -1; } draw(); }; });
   }
+  L.backupUI(document.getElementById("bk"));
   L.quotes().then(function(q){ Q = q;
     // from a quote page: watchlist.html?add=005930
     var add = new URLSearchParams(location.search).get("add");

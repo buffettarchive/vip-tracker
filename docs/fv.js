@@ -187,6 +187,24 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   })();
 
+  // 한국어판에서 같은 사이트 링크가 영문판으로 빠지지 않게 (페이지들이 base href="/"라 "screener.html?s=gain" 같은 상대 주소가 영문판을 가리킴).
+  // 한국어판이 있는 화면만 /ko/로 바꾸고, 머리말의 English 전환 링크는 그대로
+  if (KO) (function(){
+    var KOP = {"": 1, "index.html": 1, "account.html": 1, "calendar.html": 1, "charts.html": 1, "dashboard.html": 1, "etf.html": 1, "exports.html": 1, "groups.html": 1, "guru.html": 1,
+      "insider.html": 1, "map.html": 1, "news.html": 1, "portfolio.html": 1, "pricing.html": 1, "screener.html": 1, "vip.html": 1, "watchlist.html": 1, "compare/": 1};
+    function fix(a){
+      if (!a || !a.getAttribute || a.closest(".fv-lang") || a.target === "_blank") return;
+      var raw = a.getAttribute("href"); if (!raw || raw.charAt(0) === "#" || /^[a-z]+:/i.test(raw)) return;
+      var u; try { u = new URL(a.href, location.href); } catch (e) { return; }
+      if (u.origin !== location.origin || u.pathname.indexOf("/ko/") === 0) return;
+      var name = u.pathname.replace(/^\//, "");
+      if (!KOP[name]) return;
+      a.setAttribute("href", "/ko/" + name + u.search + u.hash);
+    }
+    var on = function(e){ var a = e.target && e.target.closest && e.target.closest("a[href]"); if (a) fix(a); };
+    ["pointerdown", "focusin", "click", "auxclick"].forEach(function(ev){ document.addEventListener(ev, on, true); });
+  })();
+
   // Quote page Watchlist button: add or remove in place (first watchlist, this browser) instead of leaving the page.
   // Falls back to the watchlist page when the list is full under the plan limits
   (function(){

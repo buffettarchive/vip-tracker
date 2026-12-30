@@ -41,5 +41,32 @@
     });
     return {ok: out, bad: bad};
   }
-  window.KSL = {get: get, put: put, limits: limits, selling: selling, quotes: quotes, resolve: resolve};
+  // Backup and restore: watchlists and portfolios live only in this browser, so a file keeps them across browsers and devices
+  function backupUI(el){
+    if (!el) return;
+    var KO = document.documentElement.lang === "ko", T = function(e, k){ return KO ? k : e; };
+    el.innerHTML = '<button type="button" class="bt" id="bkb" title="' + T("Download watchlists and portfolios as a file", "관심종목과 포트폴리오를 파일로 받기") + '">' + T("Back Up", "백업") + '</button>'
+      + '<button type="button" class="bt" id="bkr">' + T("Restore", "복원") + '</button><input type="file" id="bkf" accept=".json,application/json" hidden><span class="msg" id="bkm"></span>';
+    var m = function(t, ok){ var x = el.querySelector("#bkm"); x.textContent = t; x.className = "msg" + (ok ? " ok" : ""); };
+    el.querySelector("#bkb").onclick = function(){
+      var d = {app: "koreanstocks", v: 1, saved: new Date().toISOString(), wl: get("wl", []), pf: get("pf", [])};
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], {type: "application/json"}));
+      a.download = "koreanstocks-backup-" + d.saved.slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 3000);
+    };
+    el.querySelector("#bkr").onclick = function(){ el.querySelector("#bkf").click(); };
+    el.querySelector("#bkf").onchange = function(){
+      var f = this.files && this.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function(){
+        var d; try { d = JSON.parse(rd.result); } catch (e) { m(T("This file is not a koreanstocks backup.", "koreanstocks 백업 파일이 아닙니다.")); return; }
+        var okList = function(x, k){ return Array.isArray(x) && x.every(function(l){ return l && typeof l === "object" && typeof l.n === "string" && Array.isArray(l[k]); }); };
+        if (!d || d.app !== "koreanstocks" || !okList(d.wl || [], "t") || !okList(d.pf || [], "tx")){ m(T("This file is not a koreanstocks backup.", "koreanstocks 백업 파일이 아닙니다.")); return; }
+        var nw = (d.wl || []).length, np = (d.pf || []).length;
+        if (!confirm(T("Replace the watchlists and portfolios in this browser with the backup (" + nw + " watchlists, " + np + " portfolios)?", "이 브라우저의 관심종목과 포트폴리오를 백업 내용(관심종목 " + nw + "개, 포트폴리오 " + np + "개)으로 바꿀까요?"))) return;
+        if (put("wl", d.wl || []) && put("pf", d.pf || [])) location.reload(); else m(T("Could not save in this browser.", "이 브라우저에 저장하지 못했습니다."));
+      };
+      rd.readAsText(f);
+    };
+  }
+  window.KSL = {get: get, put: put, limits: limits, selling: selling, quotes: quotes, resolve: resolve, backupUI: backupUI};
 })();
