@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30T13:49+09:00",
+  "updated_at": "2026-12-30T14:09+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261230000448",
+  "last_seen": "20261230000484",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -82,9 +82,50 @@
     "20261230000360",
     "20261230000387",
     "20261230000428",
-    "20261230000448"
+    "20261230000448",
+    "20261230000469",
+    "20261230000474",
+    "20261230000475"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261230000484",
+      "rcept_dt": "2026-12-30",
+      "corp_name": "선진뷰티사이언스",
+      "stock_code": "086710",
+      "market": "KOSDAQ",
+      "corp_code": "00132202",
+      "repror": "이대영",
+      "ofcps": "영업이사",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "500",
+      "total_cnt": "500",
+      "irds_rate": "0.00",
+      "hold_rate": "0.00",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261230000484&dcm_no=11728722",
+      "dcm_no": "11728722"
+    },
+    {
+      "rcept_no": "20261230000477",
+      "rcept_dt": "2026-12-30",
+      "corp_name": "NEW",
+      "stock_code": "160550",
+      "market": "KOSDAQ",
+      "corp_code": "00974927",
+      "repror": "김우택",
+      "ofcps": "회장",
+      "rgist": "등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "41,991",
+      "total_cnt": "10,751,895",
+      "irds_rate": "0.15",
+      "hold_rate": "38.53",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261230000477&dcm_no=11728688",
+      "dcm_no": "11728688"
+    },
     {
       "rcept_no": "20261230000447",
       "rcept_dt": "2026-12-30",
