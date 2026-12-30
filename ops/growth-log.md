@@ -891,3 +891,23 @@ Before -> After
   - 종목 페이지 중복감: 정적 본문의 템플릿 공통 줄 비중 약 20%, 회사 소개 중앙값 635단어(소개 없는 종목 8곳), 고유 내용은 충분. 대신 번역 소개문에 남아 있던 원문 메모성 문구를 정리(종목 페이지 기준 275곳 중 254곳, 남은 21곳은 숫자가 든 정보성 문장): "(unit not stated)", "(period not specified)", ", listed alphabetically", ", without naming the peers", ", though no figure is given", 숫자 없이 "공개되지 않음"만 말하는 문장 등. 그래서 비게 된 항목은 지움. 숫자가 든 정보성 문장은 유지.
   - 스크리너 → 종목 상세, CSV, 공유 동선: 실사용 기록에서 마찰이 보이지 않아 그대로.
 - 검증: 종목 하위 화면 콘솔 32개 오류 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0, em dash 0. 목록 94개.
+
+## 2026-12-30 19차
+- 1 IndexNow(Bing 등) 일괄 제출: i18n 워크플로를 indexnow_all로 실행(52777670603). 사이트맵 전체 4,476건(ETF 1,206, /list/ 98개 전부, 종목과 하위 페이지, 비교 페이지, 정적 화면) 한 번에 제출, 응답 HTTP 200. 평소처럼 이후 바뀐 페이지는 i18n 실행마다 자동 제출.
+- 2 내 스크린 변화(/screener.html, /ko/screener.html, /etf.html 같은 코드):
+  - 저장한 내 스크린과 조건(필터, 신호, 종목)이 같은 화면을 열면, 직전 자료일 결과와 비교해 위에 한 줄: "Chips since Dec 29: 3 new, 1 removed" / "Chips 12월 29일 대비: 신규 3, 제외 1"과 종목 링크(최대 12개씩). 표의 새 종목 티커 옆에 NEW(한국어 신규) 표시.
+  - 정렬, 보기, 통화, 페이지는 비교 조건에서 뺌(같은 스크린으로 봄). 이 브라우저에만 저장(ks_scr_snap, 스크린 30개까지). 처음 연 날은 기록만 하고 표시 없음.
+  - NEW 표시는 CSS로 그려 Copy Table, CSV에 섞이지 않음. 공유 주소, Copy Link와 무관.
+- 3 수출 발표 공유 이미지(1200x630 PNG, sharepng.py):
+  - 왼쪽 품목별 전년 대비 막대(수출액 상위 8개), 오른쪽 가장 큰 품목의 수출 추정 상위 5개 종목, 아래 koreanstocks.net. 영문(share.png), 한국어(share-ko.png).
+  - 산출물: docs/exports-report/2026-12-20/share.png, share-ko.png, 최신 복사본 docs/exports-report/share.png, share-ko.png. 발표 페이지의 og:image도 이 이미지.
+  - 새 발표(1/1 12월 전체 포함)가 나오면 i18n 실행 때 자동 생성. 한국어 글꼴이 없을 때만 그 실행에서 fonts-noto-cjk 설치, Pillow 설치 추가(i18n.yml). 같은 그림이면 파일을 바꾸지 않음.
+  - feed-latest.txt에 이미지 주소 두 줄(Image: ...) 추가. 자동 게시 없음.
+  - 같이 고친 것: 발표 한 줄 요약과 설명의 "Customs data" 문구, 수출 종목 목록 설명의 "from customs data" 삭제. 종목 소개의 자료 근거 문장("These figures are based on ...", "Bases include ...", ", as estimated by the company from customs data", "... is not shown because ...") 정리.
+- 4 질문형 허브 "Korean suppliers to ...":
+  - 규칙 파일 ops/supplier_hubs.json. 공급계약 공시의 계약상대방 이름을 법인 표기, 괄호, 공백을 뺀 뒤 names와 정확히 같을 때만(괄호 속 영문명도 같은 규칙). 자회사, 해외법인, 다른 이름은 넣지 않음. 2023년 이후 공시, 상장 중인 종목, 고객사 자신은 제외. 3곳 미만이면 만들지 않음.
+  - 1차 공개: Samsung Electronics 46곳, SK hynix 33곳, Hanwha Aerospace 21곳, KHNP 26곳(합계 126곳). 최근 계약 순, 칸: 계약 수(종목 공급계약 화면 링크), 최근 계약일, 최근 금액, 합계, 최근 계약명.
+  - Tesla(1건), Apple, Nvidia(0건)는 공시 상대방에 직접 이름이 나온 회사가 3곳 미만이라 만들지 않음.
+  - 사이트맵, 목록 첫 화면(By Customer), titles.json 검색, 종목 페이지 Stock Lists, llms.txt 연결. 목록 94 → 98.
+- 검증: 종목 하위 화면 콘솔 32개 오류 0, 스크린 변화 영문, 한국어 오류 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현(DART, customs data) 0, em dash 0.
+- 커밋: 0f92d79eb1(19차 본 작업), IndexNow 실행은 i18n 52777670603.
