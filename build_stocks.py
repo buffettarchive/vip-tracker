@@ -76,7 +76,7 @@ def filer_en(who):
 
 def org_en(x):
     x = (x or "").strip()
-    v = ORG_EN.get(x) or ORG_EN.get(x.replace(" ", ""))
+    v = ORG_EN.get(x) or ORG_EN.get(x.replace(" ", "")) or ENTITY_EN.get(x)
     if v:
         return v
     # 사전에 없는 국내 기관은 로마자 (영어판에 한글을 내지 않음)
@@ -732,11 +732,16 @@ def stem_en(stem):
 ENT_SUFFIX = re.compile("(" + "|".join(sorted(ENT_EN, key=len, reverse=True)) + ")$")
 
 
+ENTITY_EN = {}         # screener_cache/entity_en.json (fix_entity_names.py): 기관, 펀드 이름 영문
+
+
 def who_en(x):
     """사람 이름은 영문 이름 사전이나 로마자, 법인은 상장사 영문명. 둘 다 아니면 한글 그대로"""
     x = re.sub(r"\s*\(주\s*\d+(?:\s*,\s*\d+)*\)", "", (x or "")).strip()      # 사업보고서 각주 표시 (주1), (주2) 제거
     if not x:
         return ""
+    if x in ENTITY_EN:
+        return ENTITY_EN[x]
     if EN.get("names", {}).get(x):
         return EN["names"][x]
     m_ = ENT_SUFFIX.search(re.sub(r"\s+", "", x))
@@ -1344,6 +1349,7 @@ def static_tbl(sd, rows):
     return h if n else ""
 
 
+TITLE_TEST = set((load("ops/title-test.json", {}) or {}).get("tickers") or [])
 TOP300 = set()        # 시가총액 상위 300: 검색 설명문을 숫자 위주로
 SUBS = {}
 SUB = set()            # 시가총액 상위 200: /stock/<코드>/financials/, /exports/, /contracts/ 하위 주소
@@ -1707,7 +1713,9 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     desc = (f"{name} ({ko}, {r['x']}: {t}) stock price, chart, " + (esc(tagline) + ". " if tagline else "") +
             "Business profile, revenue mix, ownership and governance, financial statements, analyst targets and insider trading, in English.")
     yt = f"{t}.{'KS' if r['x'] == 'KOSPI' else 'KQ'}"
-    title = f"{name} ({yt}) Stock Price and Quote | koreanstocks"      # 모든 종목 같은 형식 (야후식 티커)     # 회사명 + stock 검색어 (GSC: hybe stock, sk square stock)와 거래소:코드 검색어     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
+    title = f"{name} ({yt}) Stock Price and Quote | koreanstocks"      # 모든 종목 같은 형식 (야후식 티커)
+    if t in TITLE_TEST:      # 2주 비교 시험 (ops/title-test.json): 상위 20 대형주만 StockAnalysis 형식
+        title = f"{name} (KRX:{t}) Stock Price, Chart & News | koreanstocks"     # 회사명 + stock 검색어 (GSC: hybe stock, sk square stock)와 거래소:코드 검색어     # 거래소:코드 검색어 (kosdaq: 046120 등), stockanalysis.com의 (KRX:005930) 표기
     # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
     S = lambda v: "static:" + v
     snap_cols = [
@@ -2059,6 +2067,7 @@ def main():
     NAMES.update({r["t"]: r.get("name") or r.get("ko") or "" for r in rows})
     ROWS_T.update({r["t"]: r for r in rows})
     EWY.update(load("docs/ewy.json", {}) or {})
+    ENTITY_EN.update(load(f"{CACHE}/entity_en.json", {}) or {})
     ind_medians(rows)
     for r in rows:
         if r.get("name"):

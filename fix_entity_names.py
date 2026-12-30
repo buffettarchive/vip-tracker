@@ -1,0 +1,56 @@
+"""fix_entity_names.py - 영어판 표에서 로마자로만 바뀐 한국 기관, 펀드 이름을 자연스러운 영문으로
+
+예: 캑터스바이아웃제9호투자조합 -> Kaekteoseubaiautje9Ho ... 대신 Cactus Buyout No. 9 Investment Association
+    건설공제조합 -> Geonseolgongjejohap 대신 Construction Guarantee Cooperative
+대상: 종목 페이지 표 칸 중 원문(title)에 한글이 있고 화면 글자가 로마자 덩어리인 것 (사람 이름 2~4자, 계약 칸 제외)
+결과: screener_cache/entity_en.json {원문: 영문}. build_stocks.who_en, org_en이 먼저 씀
+"""
+import glob
+import html
+import json
+import re
+
+import trlib
+
+OUT = "screener_cache/entity_en.json"
+PROMPT = """Translate these Korean organization names (funds, investment associations, cooperatives, companies, foundations, public institutions) into the natural English names an American financial site would print.
+Rules:
+- Return ONLY a JSON array of strings, same length and order as the input.
+- Translate generic words: 투자조합 Investment Association, 사모투자합자회사 Private Equity Fund, 신기술사업투자조합 New Technology Investment Association, 공제조합 Mutual Aid Association or Guarantee Cooperative (use the established English name if known), 재단 Foundation, 제N호 No. N, (주) or 주식회사 dropped.
+- Brand words that are English loanwords go back to English (캑터스 Cactus, 바이아웃 Buyout, 스페셜시츄에이션 Special Situation, 파트너스 Partners, 인베스트먼트 Investment, 캐피탈 Capital, 그로쓰 Growth, 밸류업 Value-up).
+- Use the official English name when well known (한국거래소 Korea Exchange, 한국예탁결제원 Korea Securities Depository, 국민연금공단 National Pension Service, 매일방송 Maeil Broadcasting Network, 조선방송 TV Chosun).
+- Otherwise romanize proper names with normal capitalization and spaces. No Korean characters, no explanations."""
+
+
+def main():
+    cache = {}
+    try:
+        cache = json.load(open(OUT, encoding="utf-8"))
+    except Exception:
+        pass
+    want = set()
+    for f in glob.glob("docs/stock/*/index.html"):
+        s = open(f, encoding="utf-8").read()
+        for ko, en in re.findall(r'<td class="ell2" title="([^"|]*[가-힣][^"|]*)">([^<]*)</td>', s):
+            ko, en = html.unescape(ko).strip(), html.unescape(en)
+            if re.fullmatch(r"[가-힣]{2,4}", ko):
+                continue
+            if re.search(r"[a-z]{9,}", en) and ko not in cache:
+                want.add(ko)
+    want = sorted(want)
+    print(f"번역할 이름 {len(want)}개 (기존 {len(cache)}개)")
+    for i in range(0, len(want), 200):
+        part = want[i:i + 200]
+        got = trlib.translate(part, chunk_size=25, prompt=PROMPT, gemini_only=True)
+        for k, v in zip(part, got):
+            if v and not re.search(r"[가-힣]", v) and len(v) < 120:
+                cache[k] = v.strip()
+        json.dump(cache, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+        if not any(got):
+            print("번역 경로가 막혀 중단")
+            break
+    print(f"완료: {len(cache)}개")
+
+
+if __name__ == "__main__":
+    main()

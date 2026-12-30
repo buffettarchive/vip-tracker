@@ -1,0 +1,34 @@
+name: 기관, 펀드 영문명
+
+# 영어판 표에서 로마자로만 바뀐 한국 기관, 펀드 이름을 영문으로 (screener_cache/entity_en.json). 수동 실행, 매주 월요일
+on:
+  schedule:
+    - cron: '50 2 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python fix_entity_names.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -e screener_cache/entity_en.json ] && git add screener_cache/entity_en.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "names: Korean organization names in English"
+            for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push && break; git rebase --abort 2>/dev/null || true; sleep 9; done
+          fi

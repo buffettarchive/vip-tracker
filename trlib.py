@@ -79,7 +79,7 @@ def _deepl(chunk):
     return [x.get("text") or None for x in r.json().get("translations", [])]
 
 
-def _gemini(chunk):
+def _gemini(chunk, prompt=None):
     for attempt in range(3):
         if _state["model"] >= len(GEMINI_MODELS):
             _state["gemini"] = False
@@ -90,7 +90,7 @@ def _gemini(chunk):
         _state["last"] = time.time()
         model = GEMINI_MODELS[_state["model"]]
         body = {
-            "contents": [{"role": "user", "parts": [{"text": PROMPT + json.dumps(chunk, ensure_ascii=False)}]}],
+            "contents": [{"role": "user", "parts": [{"text": (prompt or PROMPT) + json.dumps(chunk, ensure_ascii=False)}]}],
             "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json",
                                  "responseSchema": {"type": "ARRAY", "items": {"type": "STRING"}}},
         }
@@ -102,7 +102,7 @@ def _gemini(chunk):
             # 시간 초과는 묶음이 커서인 경우가 많음: 반으로 나눠 다시 (같은 묶음을 그대로 재시도하지 않음)
             if "timed out" in str(e).lower() and len(chunk) > 4:
                 h = len(chunk) // 2
-                return (_gemini(chunk[:h]) or [None] * h) + (_gemini(chunk[h:]) or [None] * (len(chunk) - h))
+                return (_gemini(chunk[:h], prompt) or [None] * h) + (_gemini(chunk[h:], prompt) or [None] * (len(chunk) - h))
             continue
         if r.status_code == 404:
             print(f"[Gemini] {model} 없음, 다음 모델")
@@ -133,27 +133,27 @@ def _gemini(chunk):
             print(f"[Gemini] 개수 불일치 {len(arr) if isinstance(arr, list) else '?'}/{len(chunk)}")
             if len(chunk) > 1:
                 h = len(chunk) // 2
-                return (_gemini(chunk[:h]) or [None] * h) + (_gemini(chunk[h:]) or [None] * (len(chunk) - h))
+                return (_gemini(chunk[:h], prompt) or [None] * h) + (_gemini(chunk[h:], prompt) or [None] * (len(chunk) - h))
             return None
         used["gemini"] += sum(map(len, chunk))
         return [str(x).strip() or None if x is not None else None for x in arr]
     return None
 
 
-def translate(texts, chunk_size=40):
+def translate(texts, chunk_size=40, prompt=None, gemini_only=False):
     """texts와 같은 순서의 번역 리스트 (실패 항목 None). DeepL이 막히면 Gemini로 이어서 번역"""
     out = [None] * len(texts)
     for i in range(0, len(texts), chunk_size):
         chunk = texts[i:i + chunk_size]
         res, src = None, ""
-        if _deepl_ok():
+        if not gemini_only and _deepl_ok():
             try:
                 res, src = _deepl(chunk), "deepl"
             except Exception as e:
                 print("[DeepL] 오류", e)
                 _state["deepl"] = False
         if res is None and GEMINI_KEY and _state["gemini"]:
-            res, src = _gemini(chunk), "gemini"
+            res, src = _gemini(chunk, prompt), "gemini"
         if res is None:
             if not (_state["deepl"] or (GEMINI_KEY and _state["gemini"])):
                 break
