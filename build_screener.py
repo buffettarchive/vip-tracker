@@ -1289,12 +1289,12 @@ def main():
         # 네이버 종가(mvc)가 이 행의 현재가나 전일 종가와 1% 안에서 같을 때만 (같은 날 시가총액이라는 확인). 무상증자, 유상증자, 소각이 반영된 거래소 주식 수
         mvc = (NAV.get(v["stock"]) or {}).get("mvc")
         if nvm and mvc and nvm >= 5e10 and issued and any(x and abs(mvc / x - 1) <= 0.01 for x in (price, tc.get("prev"))):
-            listed = round(nvm / mvc)
-            if 1 / 2.5 <= issued / listed <= 2.5 and abs(issued / listed - 1) > 0.003:
+            krx_n = round(nvm / mvc)
+            if 1 / 2.5 <= issued / krx_n <= 2.5 and abs(issued / krx_n - 1) > 0.003:
                 shs_fix[0] += 1
                 tr_ = sh.get("treasury")
-                sh = dict(sh, issued=listed, treasury=(tr_ if tr_ is not None and tr_ < listed else None))
-                issued = listed
+                sh = dict(sh, issued=krx_n, treasury=(tr_ if tr_ is not None and tr_ < krx_n else None))
+                issued = krx_n
         mcap = price * issued if issued else None
         sales, op, ni = g(a, "sales"), g(a, "op"), g(a, "ni")
         eq, assets, liab = g(r, "equity"), g(r, "assets"), g(r, "liab")
