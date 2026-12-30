@@ -930,7 +930,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
   // Investor presets (stocks only): one click screens
   (function(){
     var el = document.getElementById("pchips"); if (!el) return;
-    if (ETFM){ el.innerHTML = [["Dividend ETFs", "배당 ETF", "/list/korean-dividend-etfs/"], ["Largest ETFs", "순자산 상위 ETF", "/list/largest-korean-etfs/"], ["Biggest Inflows", "자금 유입 상위 ETF", "/list/korean-etf-inflows/"]]
+    if (ETFM){ el.innerHTML = [["Dividend ETFs", "배당 ETF", "/list/korean-dividend-etfs/"], ["Largest ETFs", "순자산 상위 ETF", "/list/largest-korean-etfs/"], ["Biggest Inflows", "자금 유입 상위 ETF", "/list/korean-etf-inflows/"], ["Lowest Fees", "보수 최저 ETF", "/list/low-fee-korean-etfs/"], ["Top 1Y Returns", "1년 수익률 상위 ETF", "/list/top-return-korean-etfs/"], ["Bond ETFs", "채권 ETF", "/list/korean-bond-etfs/"]]
       .map(function(c){ return '<a href="' + c[2] + '">' + (KO ? c[1] : c[0]) + "</a>"; }).join(""); return; }
     var P = KO ? "/ko/" : "/", C = [
       ["High Dividend", "고배당", P + "screener.html?f=fa_div_2&o=-dy"], ["Low P/E", "저PER", P + "screener.html?f=fa_pe_0&o=pe"],

@@ -226,6 +226,12 @@ def main():
          sorted([e for e in ers if e.get("aum_usd")], key=lambda e: -e["aum_usd"])[:50]),
         ("korean-etf-inflows", "Korean Equity ETFs With the Biggest Inflows", "Equity ETFs listed in Korea ranked by one-month fund flows as a percent of assets",
          sorted([e for e in ers if e.get("f1m") is not None and (e.get("aum_usd") or 0) >= 50e6 and (e.get("asset") or "") == "Equity"], key=lambda e: -e["f1m"])[:50]),
+        ("low-fee-korean-etfs", "Lowest Fee Korean ETFs", "Equity ETFs listed in Korea ranked by expense ratio, lowest first",
+         sorted([e for e in ers if e.get("fee") is not None and e["fee"] > 0 and (e.get("asset") or "") == "Equity" and e.get("lev") in (None, 1) and (e.get("aum_usd") or 0) >= 10e6], key=lambda e: (e["fee"], -(e.get("aum_usd") or 0)))[:50]),
+        ("top-return-korean-etfs", "Best Performing Korean ETFs", "ETFs listed in Korea ranked by 1-year total return, excluding leveraged and inverse funds",
+         sorted([e for e in ers if e.get("r1y") is not None and e.get("lev") in (None, 1) and (e.get("aum_usd") or 0) >= 10e6], key=lambda e: -e["r1y"])[:50]),
+        ("korean-bond-etfs", "Korean Bond ETFs", "Bond ETFs listed in Korea ranked by assets under management",
+         sorted([e for e in ers if e.get("tab") == "Bonds" and e.get("aum_usd")], key=lambda e: -e["aum_usd"])[:50]),
     ]
     for slug_, title_, lead_, items_ in ETF_LISTS:
         if not items_:
