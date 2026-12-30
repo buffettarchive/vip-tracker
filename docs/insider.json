@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30T09:04+09:00",
+  "updated_at": "2026-12-30T10:39+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261230000002",
+  "last_seen": "20261230000223",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -80,6 +80,25 @@
     "20261230000002"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261230000223",
+      "rcept_dt": "2026-12-30",
+      "corp_name": "디지틀조선",
+      "stock_code": "033130",
+      "market": "KOSDAQ",
+      "corp_code": "00231442",
+      "repror": "김형모",
+      "ofcps": "이사",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "3,000",
+      "total_cnt": "3,000",
+      "irds_rate": "0.01",
+      "hold_rate": "0.01",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261230000223&dcm_no=11728020",
+      "dcm_no": "11728020"
+    },
     {
       "rcept_no": "20261229000761",
       "rcept_dt": "2026-12-29",
