@@ -916,3 +916,5 @@ Before -> After
 
 - 제안 1 실행: 시가총액 상위 20 종목 title을 StockAnalysis 형식으로 시험. 예: Samsung Biologics (KRX:207940) Stock Price, Chart & News | koreanstocks. 21위 이하는 기존(회사명 (코드.KS) Stock Price and Quote). 1/14 무렵 상위 20과 21~100위 CTR 비교.
 - 제안 3 확인: 최대주주 이름 로마자 표기는 이미 바로잡혀 있음(YM Tech 최대주주 Cactus Buyout No. 9 Investment Association). 종목 페이지 전체에서 je N Ho, Tujajohap, Hapjahoesa류 로마자 0.
+- 제안 2 실행: GSC URL 검사에서 색인 생성 요청 6건. 제목을 바꾼 /stock/006400/, /stock/207940/, /stock/005380/, /stock/373220/(모두 색인됨, 새 제목 반영용), 색인 안 된 허브 /insider.html, /map.html(검사 결과 Google에 알려지지 않은 URL, 사이트맵 sitemap-pages.xml에는 있음). 발견됨 미색인 목록 앞쪽에 calendar.html, charts.html, ko/insider.html도 있음(다음 요청 후보).
+- 배포 확인: /stock/005380/ title Hyundai Motor (KRX:005380) Stock Price, Chart & News, JSON-LD Corporation과 BreadcrumbList, 시세 정상.
