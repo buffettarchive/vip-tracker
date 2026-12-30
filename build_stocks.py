@@ -1446,37 +1446,55 @@ ADR = {"105560": ("KB", "NYSE"), "055550": ("SHG", "NYSE"), "316140": ("WF", "NY
 IND_MED = {}          # 업종 -> {pe, pb, ps, roe, om, n}: 전일 종가 기준 중앙값 (양수만)
 
 
+VAL_SPEC = [("P/E", "pe", "price"), ("P/B", "pb", "price"), ("P/S", "ps", "price"), ("P/FCF", "pfcf", "price"), ("ROE", "roe", "pct"),
+            ("Oper. Margin", "om", "pct"), ("Dividend %", "dy", "yield"), ("Debt/Eq", "de", "ratio")]
+
+
+def _adj(r, f, mode):
+    """전일 종가 기준 값. price: 가격 배수(양수만), yield: 배당수익률(0 포함), pct, ratio: 가격과 무관"""
+    v = r.get(f)
+    if v is None:
+        return None
+    k = (r.get("prev") / r["price"]) if r.get("prev") and r.get("price") else 1
+    if mode == "price":
+        return v * k if v > 0 else None
+    if mode == "yield":
+        return v / k if v >= 0 else None
+    if mode == "ratio":
+        return v if v >= 0 else None
+    return v
+
+
 def ind_medians(rows):
     import statistics
     by = {}
     for r in rows:
         if r.get("ind"):
             by.setdefault(r["ind"], []).append(r)
-    k = lambda r: (r.get("prev") / r["price"]) if r.get("prev") and r.get("price") else 1
     for ind, rs in by.items():
         out = {"n": len(rs)}
-        for f, scale in (("pe", True), ("pb", True), ("ps", True), ("roe", False), ("om", False)):
-            vals = [(r[f] * k(r) if scale else r[f]) for r in rs if r.get(f) is not None and (r[f] > 0 or not scale)]
+        for lab, f, mode in VAL_SPEC:
+            vals = [x for x in (_adj(r, f, mode) for r in rs) if x is not None]
             out[f] = statistics.median(vals) if len(vals) >= 5 else None
         IND_MED[ind] = out
 
 
 def valuation_html(t):
-    """밸류에이션을 같은 업종 중앙값과 나란히 (P/E, P/B, P/S, ROE, 영업이익률). 업종 종목 5곳 이상일 때만"""
+    """밸류에이션을 같은 업종 중앙값과 나란히. 업종 값이 5곳 이상일 때만. 회사 값이 없거나 적자로 뜻이 없으면 -"""
     r = ROWS_T.get(t)
     med = IND_MED.get((r or {}).get("ind"))
     if not r or not med:
         return ""
-    k = (r.get("prev") / r["price"]) if r.get("prev") and r.get("price") else 1
     rows = []
-    for lab, f, scale, pctf in (("P/E", "pe", True, False), ("P/B", "pb", True, False), ("P/S", "ps", True, False), ("ROE", "roe", False, True), ("Oper. Margin", "om", False, True)):
-        v, m = r.get(f), med.get(f)
-        if v is None or m is None or (scale and v <= 0):
+    for lab, f, mode in VAL_SPEC:
+        m = med.get(f)
+        if m is None:
             continue
-        v = v * k if scale else v
-        fmt = (lambda x: f"{x:,.2f}%") if pctf else (lambda x: f"{x:,.2f}")
-        hi = max(abs(v), abs(m)) or 1
-        bar = lambda x, c: f'<i style="width:{min(100, abs(x) / hi * 100):.0f}%;background:{c}"></i>'
+        v = _adj(r, f, mode)
+        pctf = mode in ("pct", "yield")
+        fmt = (lambda x: "-" if x is None else f"{x:,.2f}%") if pctf else (lambda x: "-" if x is None else f"{x:,.2f}")
+        hi = max(abs(v or 0), abs(m)) or 1
+        bar = lambda x, c: "" if x is None else f'<i style="width:{min(100, abs(x) / hi * 100):.0f}%;background:{c}"></i>'
         rows.append(f'<tr><td class="l">{lab}</td><td class="v">{fmt(v)}</td><td class="b">{bar(v, "#57aefb")}</td><td class="v">{fmt(m)}</td><td class="b">{bar(m, "#6b7280")}</td></tr>')
     if not rows:
         return ""
