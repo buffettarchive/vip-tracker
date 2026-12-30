@@ -1444,12 +1444,14 @@ def main():
         nchk = row.pop("ni_ttm_chk", None)
         if et is not None:
             row["eps"] = et
-            # 분기 보고서의 주당이익이 누적, 3개월 열을 섞어 적었거나 단위가 틀린 경우: 같은 4개 분기 순이익과 부호가 다르면
-            # 4분기 합 EPS를 쓰지 않고 네이버 증권 EPS(부호가 순이익과 같을 때), 그것도 아니면 비움 (씨테크 -457원, 순이익 +139억 원 등)
-            if nchk and et and (nchk > 0) != (et > 0):
-                ne_ = (nv or {}).get("eps")
-                row["eps"] = ne_ if (ne_ and (ne_ > 0) == (nchk > 0)) else None
-                eps_fix[0] += 1
+        # 분기 보고서의 주당이익이 누적, 3개월 열을 섞어 적었거나 단위가 틀린 경우: 같은 4개 분기 순이익과 부호가 다르면
+        # 4분기 합 EPS를 쓰지 않고 네이버 증권 EPS(부호가 순이익과 같을 때), 그것도 아니면 비움 (씨테크 -457원, 순이익 +139억 원 등).
+        # 4분기 합 EPS가 없어 사업연도 EPS가 남은 경우도 같음 (팩커스 사업연도 502원, 최근 4분기 순이익 -26억 원)
+        et = row.get("eps")
+        if nchk and et and (nchk > 0) != (et > 0):
+            ne_ = (nv or {}).get("eps")
+            row["eps"] = ne_ if (ne_ and (ne_ > 0) == (nchk > 0)) else None
+            eps_fix[0] += 1
         if row.get("eps") is not None and row.get("mcap"):        # 시가총액 의심으로 배수를 비운 종목은 그대로 둠
             row["pe"] = round(price / row["eps"], 2) if (price and row["eps"] > 0) else None
         elif row.get("eps") is None:
