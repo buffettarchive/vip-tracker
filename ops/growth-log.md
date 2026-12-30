@@ -709,3 +709,9 @@ Before -> After
   - 칸: AUM ($), Expense, Dividend, 1Y Return, Flows 1M. Copy Table 포함.
   - 외국인, 개인 순매수 상위는 ETF별 투자자 수급 자료가 없어 만들지 않음.
 - 검증: ipo null 0, exports_company_check CRIT 0, exports_check CRIT 0.
+
+### 8차 후속 점검 (예약, 02:46 UTC)
+- names.yml 1차(52658710991), 2차(52663460689, 프로필 본문 이름 포함) 모두 성공. screener_cache/entity_en.json 8,853개.
+- 표 칸 로마자 덩어리 이름 7,008 → 0. 프로필 본문도 반영: Kaekteoseubaiautje6Ho PEF → Cactus Buyout No. 6 Private Equity Fund (012700).
+- 애널리스트 기관 서울평가정보가 로마자(Seoulpyeonggajeongbo)로 100페이지에 나가던 것 → Seoul Credit Rating & Information.
+- screener.json ipo null 0. 048550 2001-01-18, 900140 2010-11-30, 489480 2024-12-11 (첫 거래일).
