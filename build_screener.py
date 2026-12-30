@@ -1286,11 +1286,14 @@ def main():
         # 상장주식수: DART 분기, 사업보고서의 발행주식 총수는 보고서 기준일 뒤의 자사주 소각, 유상증자, 전환 상장을 모름
         # (삼성전자 소각 뒤 DART 59.20억 주 대 거래소 58.60억 주, 시가총액 1% 넘게 크게 나옴). 네이버 증권 시가총액 / 같은 응답의 현재가로
         # 거래소 상장주식수를 구해 0.3% 넘게 다르면 그 값. 시가총액이 억 원 단위로 반올림돼 있어 500억 원 이상 종목만 (반올림 오차 0.1% 이하)
+        # 네이버 종가(mvc)가 이 행의 현재가나 전일 종가와 1% 안에서 같을 때만 (같은 날 시가총액이라는 확인). 무상증자, 유상증자, 소각이 반영된 거래소 주식 수
         mvc = (NAV.get(v["stock"]) or {}).get("mvc")
-        if nvm and mvc and nvm >= 5e10 and issued:
+        if nvm and mvc and nvm >= 5e10 and issued and any(x and abs(mvc / x - 1) <= 0.01 for x in (price, tc.get("prev"))):
             listed = round(nvm / mvc)
-            if 0.8 <= issued / listed <= 1.25 and abs(issued / listed - 1) > 0.003:
+            if 1 / 2.5 <= issued / listed <= 2.5 and abs(issued / listed - 1) > 0.003:
                 shs_fix[0] += 1
+                tr_ = sh.get("treasury")
+                sh = dict(sh, issued=listed, treasury=(tr_ if tr_ is not None and tr_ < listed else None))
                 issued = listed
         mcap = price * issued if issued else None
         sales, op, ni = g(a, "sales"), g(a, "op"), g(a, "ni")
