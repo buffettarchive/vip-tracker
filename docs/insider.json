@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30T11:54+09:00",
+  "updated_at": "2026-12-30T11:59+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261230000328",
+  "last_seen": "20261230000348",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -80,6 +80,44 @@
     "20261230000002"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261230000348",
+      "rcept_dt": "2026-12-30",
+      "corp_name": "삼영엠텍",
+      "stock_code": "054540",
+      "market": "KOSDAQ",
+      "corp_code": "00250614",
+      "repror": "조혜진",
+      "ofcps": "이사",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "37,000",
+      "total_cnt": "37,000",
+      "irds_rate": "0.28",
+      "hold_rate": "0.28",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261230000348&dcm_no=11728397",
+      "dcm_no": "11728397"
+    },
+    {
+      "rcept_no": "20261230000346",
+      "rcept_dt": "2026-12-30",
+      "corp_name": "성호전자",
+      "stock_code": "043260",
+      "market": "KOSDAQ",
+      "corp_code": "00317210",
+      "repror": "서룡전자",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "267,523",
+      "total_cnt": "29,728,104",
+      "irds_rate": "-0.72",
+      "hold_rate": "39.40",
+      "method": "장외매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261230000346&dcm_no=11728393",
+      "dcm_no": "11728393"
+    },
     {
       "rcept_no": "20261230000328",
       "rcept_dt": "2026-12-30",
