@@ -568,6 +568,26 @@ def naver_integ(code):
     return out if out["mv"] or out["lc"] else None
 
 
+NAVER_FIRST = {}
+
+
+def naver_first(code):
+    """네이버 월봉 전체 기간의 첫 거래일 (Yahoo 월봉에 없는 종목의 상장일 보충). 실패하면 None"""
+    if code in NAVER_FIRST:
+        return NAVER_FIRST[code]
+    out = None
+    try:
+        j = S.get(f"https://api.stock.naver.com/chart/domestic/item/{code}/month",
+                  params={"startDateTime": "198001010000", "endDateTime": dt.datetime.now(KST).strftime("%Y%m%d") + "2359"}, timeout=20).json()
+        ds = sorted(x["localDate"] for x in (j or []) if x.get("localDate"))
+        if ds:
+            out = f"{ds[0][:4]}-{ds[0][4:6]}-{ds[0][6:8]}"
+    except Exception:
+        out = None
+    NAVER_FIRST[code] = out
+    return out
+
+
 def naver_daily(code):
     """네이버 증권 일봉 1년 (Yahoo 시세가 멈춘 종목 대체). Yahoo와 같은 (시각, 시가, 고가, 저가, 종가, 거래량) 형식, 시각은 KST 09:00"""
     end = dt.datetime.now(KST)
@@ -1393,6 +1413,9 @@ def main():
         # 월봉 전체 기간 자료가 아직 없는 신규 상장: 일봉 첫 거래일 (1년 일봉 범위 안에서 시작한 경우만 상장일로 봄)
         if not row["ipo"] and tc.get("first") and tc["first"] > (TODAY - dt.timedelta(days=330)).isoformat():
             row["ipo"] = tc["first"]
+        # 그래도 없으면 (정리매매, 오래 거래정지 뒤 재개, 상장 직후 Yahoo 누락) 네이버 월봉 전체 기간의 첫 달
+        if not row["ipo"]:
+            row["ipo"] = naver_first(v["stock"])
         row["kw"] = KW.get(v["stock"])
         row["th"] = THEMES.get(v["stock"])
         # 전체 재무제표(DART)로 계산하는 지표: P/C, P/FCF, EV/EBITDA, EV/Sales, ROIC, 매출총이익률, 차입금/자본, 성장률
@@ -1448,7 +1471,7 @@ def main():
                     and not (r_[ic] is not None and abs(r_[ic]) > 30.5)]   # 직전 행 자체가 이상치면 유지하지 않음
             ii = FIELDS.index("ipo")
             for r_ in kept:                      # 상장일은 시세와 따로 받으므로 유지 행에도 최신 값
-                r_[ii] = r_[ii] or (ALLT.get(r_[0]) or {}).get("first")
+                r_[ii] = r_[ii] or (ALLT.get(r_[0]) or {}).get("first") or naver_first(r_[0])
             out_rows.extend(kept)
             if kept:
                 log(f"시세를 받지 못한 {len(want)}곳 중 {len(kept)}곳은 직전 공개본 행 유지: {', '.join(r_[0] for r_ in kept)}")
