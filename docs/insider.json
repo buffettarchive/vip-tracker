@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30T10:39+09:00",
+  "updated_at": "2026-12-30T11:19+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261230000223",
+  "last_seen": "20261230000297",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -80,6 +80,25 @@
     "20261230000002"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261230000297",
+      "rcept_dt": "2026-12-30",
+      "corp_name": "제이에스코퍼레이션",
+      "stock_code": "194370",
+      "market": "KOSPI",
+      "corp_code": "00332927",
+      "repror": "홍종훈",
+      "ofcps": "-",
+      "rgist": "-",
+      "main_shrholdr": "10%이상주주",
+      "irds_cnt": "20,040",
+      "total_cnt": "5,698,177",
+      "irds_rate": "0.07",
+      "hold_rate": "19.64",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261230000297&dcm_no=11728232",
+      "dcm_no": "11728232"
+    },
     {
       "rcept_no": "20261230000223",
       "rcept_dt": "2026-12-30",
