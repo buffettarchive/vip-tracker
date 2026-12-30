@@ -210,10 +210,10 @@ def metrics(c, mcap, shares=None):
     # Finviz의 EPS (ttm): 최근 4개 분기 기본주당이익 합, TTM이 없으면 최근 사업연도
     if g(base, "eps") is not None:
         out["eps_ttm"] = g(base, "eps")
-        # 같은 기간 지배주주 순이익 (없으면 전체 순이익): EPS 부호 점검용 (build_screener가 쓰고 버림)
-        nio = g(base, "ni_own") if g(base, "ni_own") is not None else g(base, "ni")
-        if nio is not None:
-            out["ni_ttm_chk"] = nio
+    # 같은 기간 지배주주 순이익 (없으면 전체 순이익): EPS 부호 점검용 (build_screener가 쓰고 버림). 4분기 합 EPS가 없어도 넣음
+    nio = g(base, "ni_own") if g(base, "ni_own") is not None else g(base, "ni")
+    if nio is not None:
+        out["ni_ttm_chk"] = nio
     ys = [x["v"] for x in y]
     if len(ys) >= 4:
         out["s3"] = cagr(ys[3].get("rev"), ys[0].get("rev"), 3)
