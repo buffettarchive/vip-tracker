@@ -187,6 +187,31 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   })();
 
+  // Quote page Watchlist button: add or remove in place (first watchlist, this browser) instead of leaving the page.
+  // Falls back to the watchlist page when the list is full under the plan limits
+  (function(){
+    var a = document.querySelector('a.btn[href*="watchlist.html?add="]'); if (!a) return;
+    var t = (a.getAttribute("href").match(/add=([0-9A-Z]{6})/) || [])[1]; if (!t) return;
+    var rd = function(){ try { var v = JSON.parse(localStorage.getItem("ks_wl") || "[]"); return Array.isArray(v) ? v : []; } catch (x) { return []; } };
+    var lim = function(){ var c = window.KS_CFG || {}, selling = !!(c.paddleToken && c.api && c.paddleEnv === "production"), elite = !!(window.KS_AUTH && window.KS_AUTH.elite && window.KS_AUTH.elite()); return selling && !elite ? 10 : 100; };
+    var icon = a.querySelector("svg"), txt = function(on){ return on ? T("In Watchlist", "관심종목에 있음") : T("Watchlist", "관심종목"); };
+    function has(){ var W = rd(); return !!(W[0] && (W[0].t || []).some(function(p){ return p[0] === t; })); }
+    function paint(){ var on = has(); a.lastChild.nodeType === 3 ? (a.lastChild.nodeValue = txt(on)) : a.appendChild(document.createTextNode(txt(on))); a.classList.toggle("on", on); a.title = on ? T("Remove from watchlist", "관심종목에서 빼기") : T("Add to watchlist", "관심종목에 추가"); if (icon) icon.style.fill = on ? "#f5c542" : ""; }
+    a.addEventListener("click", function(e){
+      var W = rd(); if (!W.length) W.push({n: T("My watchlist 1", "내 관심종목 1"), d: "", t: []});
+      var w = W[0]; w.t = w.t || [];
+      var i = -1; w.t.forEach(function(p, k){ if (p[0] === t) i = k; });
+      if (i >= 0) w.t.splice(i, 1);
+      else if (w.t.length >= lim()) return;          // 한도: 관심종목 화면에서 안내
+      else w.t.push([t, 0]);
+      e.preventDefault();
+      try { localStorage.setItem("ks_wl", JSON.stringify(W)); } catch (x) { return; }
+      paint();
+      if (window.gtag) gtag("event", i >= 0 ? "watchlist_remove" : "watchlist_add", {ticker: t});
+    });
+    paint();
+  })();
+
   // Recently viewed quotes and the first watchlist, one row under the menu (saved in this browser, no sign in)
   (function(){
     var rd = function(k, d){ try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (x) { return d; } };

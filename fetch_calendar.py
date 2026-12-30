@@ -345,7 +345,15 @@ def main():
             continue
         seen.add(key); earn2.append(r)
     earn2.sort(key=lambda r: r[0], reverse=True)
-    div.sort(key=lambda r: r[0], reverse=True)
+    # 같은 회사, 같은 배당기준일의 배당 결정이 정정 공시로 두 번 있으면 마지막 공시만 (066360 지급일 11/27 → 11/30 정정 등)
+    div.sort(key=lambda r: (r[0], r[7] or ""), reverse=True)
+    seen_d, div2 = set(), []
+    for r in div:
+        key = (r[1], r[5]) if r[5] else (r[1], r[0], r[7])
+        if key in seen_d:
+            continue
+        seen_d.add(key); div2.append(r)
+    div = div2
     rec.sort(key=lambda r: r[0], reverse=True)
     out = {"updated": dt.datetime.now(KST).isoformat(timespec="minutes"),
            "earn_fields": ["date", "t", "period", "basis", "rev", "rev_prev", "rev_yoy", "rev_turn", "op", "op_prev", "op_yoy", "op_turn", "ni", "ni_prev", "ni_yoy", "ni_turn", "rcept"],

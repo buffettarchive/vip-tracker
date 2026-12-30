@@ -1531,7 +1531,7 @@ def main():
     # 홈 화면용 가벼운 자료 (screener.json의 일부 칸만: 시장 통계, 신호 표, 지도, 신규 상장, 실적 발표)
     try:
         HOME_F = ["t", "name", "ko", "x", "sec", "ind", "mcap", "price", "chg", "vol", "relvol", "hi52", "lo52", "high", "low", "sma50", "sma200",
-                  "rsi", "volw", "pat", "i30", "is30", "anu", "and", "nw", "ipo"]
+                  "rsi", "volw", "pat", "i30", "is30", "anu", "and", "nw", "ipo", "mcap_usd", "pw"]       # mcap_usd, pw: 실적, 배당 일정 화면
         ix = [FIELDS.index(k) for k in HOME_F]
         with open("docs/home.json", "w", encoding="utf-8") as f:
             json.dump({"meta": {**meta, "fields": HOME_F}, "rows": [[rr[i] for i in ix] for rr in out_rows]}, f, ensure_ascii=False, separators=(",", ":"))

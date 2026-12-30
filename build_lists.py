@@ -92,7 +92,7 @@ def page(slug, title, desc, body, canon):
 <!--fv:foot-->
 {foot}
 <!--/fv:foot-->
-<script src="fv.js?v=9"></script>
+<script src="fv.js?v=10"></script>
 </body>
 </html>
 """

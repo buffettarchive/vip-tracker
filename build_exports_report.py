@@ -32,6 +32,11 @@ def pct(v):
     return "-" if v is None else f'<span class="{"up" if v > 0 else "dn" if v < 0 else ""}">{v:+.1f}%</span>'
 
 
+def exp_href(code):
+    """종목의 수출 화면으로 바로: 수출 하위 페이지가 있으면 그곳, 없으면 종목 페이지의 수출 칸"""
+    return f"stock/{code}/exports/" if os.path.isfile(f"docs/stock/{code}/exports/index.html") else f"stock/{code}/#exports"
+
+
 def main():
     P = json.load(open("docs/exports_prov.json", encoding="utf-8"))
     A = {(r[0], r[1], r[2]): r[3] for r in P["rows"]}
@@ -73,7 +78,7 @@ def main():
         if not lst:
             continue
         sec.append(f"<h2>{esc(it['en'])} {pct(c)}</h2><table><tr><th>Company</th><th>Ticker</th><th>Grade</th><th>Est. Exports, 12M ($M)</th><th>Est. YoY, Latest Month</th></tr>" + "".join(
-            f'<tr><td><a href="stock/{x["code"]}/">{esc(x["name_en"])}</a></td><td>{x["code"]}</td><td>{x["grade"]}</td><td>{x["ttm_usd"] / 1e6:,.1f}</td><td>{pct(x["yoy_pct"])}</td></tr>' for x in lst) + "</table>")
+            f'<tr><td><a href="{exp_href(x["code"])}">{esc(x["name_en"])}</a></td><td>{x["code"]}</td><td>{x["grade"]}</td><td>{x["ttm_usd"] / 1e6:,.1f}</td><td>{pct(x["yoy_pct"])}</td></tr>' for x in lst) + "</table>")
     big_ = [r for r in rows[1:] if r[3] is not None and (r[1] or 0) >= 300000]
     up_ = sorted(big_, key=lambda r: -r[3])[:3]
     dn_ = [r for r in sorted(big_, key=lambda r: r[3])[:3] if r[3] < 0]
@@ -106,7 +111,7 @@ def main():
 <!--fv:foot-->
 {foot}
 <!--/fv:foot-->
-<script src="fv.js?v=9"></script>
+<script src="fv.js?v=10"></script>
 </body>
 </html>
 """

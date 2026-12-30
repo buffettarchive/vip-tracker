@@ -53,6 +53,7 @@
 .wk a.on{background:#263766;border-color:#2f91ef;color:#f3f3f5;position:relative;z-index:1}
 .wk a:hover{color:#f3f3f5}
 .tools{display:flex;align-items:center;gap:8px}
+.tools .wlc{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#c3c6d0;cursor:pointer;margin-right:4px}.tools .wlc input{margin:0;accent-color:#1c6fd1}
 .tools select,.tools button{height:30px;padding:0 10px;border-radius:4px;border:.67px solid #4c5263;background:#353945;color:#f3f3f5;font:inherit;font-size:13px;cursor:pointer}
 .days{display:flex;gap:8px;margin:10px 0 18px}
 .days a{flex:1 1 0;height:52px;box-sizing:border-box;padding:6px 10px;border:.67px solid #4c5263;border-radius:4px;text-decoration:none;color:#c3c6d0;display:flex;flex-direction:column;justify-content:flex-start;background:transparent}
@@ -135,7 +136,7 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
   <p>Copyright &copy; 2026 koreanstocks.net. All Rights Reserved.</p>
 </footer>
 <!--/fv:foot-->
-<script src="fv.js?v=9"></script>
+<script src="fv.js?v=10"></script>
 <script>
 (function(){
   var F = window.FV, KO = F.KO, T = F.T, E = F.esc, $ = function(s){ return document.querySelector(s); };
@@ -155,7 +156,8 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
   function dow(s){ var d = new Date(s + "T00:00:00Z").getUTCDay(); return KO ? DOWK[d] : DOW[d]; }
   function url(o){ var p = new URLSearchParams(); var v = o.v || view, w = o.w || wk, d = o.d === undefined ? day : o.d, c = o.c || ctry;
     if (v !== "earnings") p.set("v", v); if (w !== thisMon) p.set("w", w); if (d) p.set("d", d); if (v === "economic" && c !== "KR") p.set("c", c);
-    return "calendar.html" + (p.toString() ? "?" + p.toString() : ""); }
+    var wq = o.wl !== undefined ? o.wl : (typeof wlOnly !== "undefined" && wlOnly ? "1" : null); if (wq && v !== "economic") p.set("wl", wq);
+    return (KO ? "ko/" : "") + "calendar.html" + (p.toString() ? "?" + p.toString() : ""); }
   var TABS = [["earnings","Earnings","실적"],["dividends","Dividends","배당"],["economic","Economic","경제지표"]];
   $("#ctabs").innerHTML = TABS.map(function(t){ return '<a href="' + url({v: t[0], d: null}) + '"' + (t[0] === view ? ' class="on"' : '') + '>' + T(t[1], t[2]) + '</a>'; }).join("");
   $("#ttl").textContent = T({earnings: "Earnings Calendar", dividends: "Dividends Calendar", economic: "Economic Calendar"}[view], {earnings: "실적 발표 일정", dividends: "배당 일정", economic: "경제지표 일정"}[view]);
@@ -170,17 +172,62 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
   function yoy(p, turn){ if (turn === "to profit") return '<span class="up">' + T("Turned profit", "흑자전환") + '</span>'; if (turn === "to loss") return '<span class="dn">' + T("Turned loss", "적자전환") + '</span>'; if (turn === "loss") return '<span class="dn">' + T("Loss", "적자") + '</span>';
     return p == null ? "-" : '<span class="' + cls(p) + '">' + (p > 0 ? "+" : "") + p.toFixed(1) + '%</span>'; }
   function dayBoxes(counts){
-    if (!day || days5.indexOf(day) < 0){ day = days5.indexOf(today) >= 0 ? today : (days5.filter(function(d){ return counts[d]; })[0] || days5[0]); }
+    if (!day || days5.indexOf(day) < 0){ day = days5.indexOf(today) >= 0 && (!wlOnly || counts[today]) ? today : (days5.filter(function(d){ return counts[d] && (!wlOnly || d >= today); })[0] || days5.filter(function(d){ return counts[d]; })[0] || (days5.indexOf(today) >= 0 ? today : days5[0])); }
     $("#days").innerHTML = days5.map(function(d){ return '<a href="' + url({d: d}) + '"' + (d === day ? ' class="on"' : '') + '><b>' + dow(d) + (counts[d] ? '<i>' + counts[d] + '</i>' : '') + '</b><span>' + full(d) + '</span></a>'; }).join("");
   }
   var SCR = null;
-  function names(){ if (SCR) return Promise.resolve(SCR); return j("screener.json").then(function(s){ var f = s.meta.fields, o = {}; s.rows.forEach(function(r){ var x = {}; f.forEach(function(k, i){ x[k] = r[i]; }); o[x.t] = x; }); SCR = o; return o; }).catch(function(){ SCR = {}; return SCR; }); }
+  // My Watchlist: 관심종목(이 브라우저에 저장된 모든 목록)만 보기. 주소(?wl=1)와 브라우저에 기억
+  var WL = {}, nWL = 0;
+  try { (JSON.parse(localStorage.getItem("ks_wl") || "[]") || []).forEach(function(l){ (l.t || []).forEach(function(x){ var k = x && (x[0] || x); if (k && !WL[k]){ WL[k] = 1; nWL++; } }); }); } catch (e) {}
+  var wlOnly = P.get("wl") === "1" || (P.get("wl") !== "0" && (function(){ try { return localStorage.getItem("ks_cal_wl") === "1"; } catch (e) { return false; } })());
+  if (!nWL) wlOnly = false;
+  function keep(t){ return !wlOnly || !!WL[t]; }
+  function tools(expFn){
+    $("#tools").innerHTML = (nWL ? '<label class="wlc"><input type="checkbox" id="wlc"' + (wlOnly ? " checked" : "") + '> ' + T("My Watchlist", "내 관심종목") + '</label>' : '<a class="wlc" href="watchlist.html">' + T("Add a watchlist", "관심종목 만들기") + '</a>')
+      + '<button type="button" id="ics" title="' + E(T("Upcoming record dates, payment dates and investor events as a calendar file (Google, Apple, Outlook)", "다가오는 배당기준일, 지급일, 기업설명회를 캘린더 파일로 (구글, 애플, 아웃룩)")) + '">' + T("Add to Calendar", "캘린더에 추가") + '</button>'
+      + '<button type="button" id="exp">' + T("Export", "내보내기") + '</button>';
+    $("#exp").onclick = expFn;
+    $("#ics").onclick = icsDownload;
+    var c = $("#wlc"); if (c && c.type === "checkbox") c.onchange = function(){ try { localStorage.setItem("ks_cal_wl", this.checked ? "1" : "0"); } catch (e) {} location.href = url({wl: this.checked ? "1" : "0", d: null}); };
+  }
+  // .ics: 오늘 이후 일정. 관심종목만 보기면 관심종목 전체, 아니면 보고 있는 주(월~금)
+  var CAL = null;
+  function icsDownload(){
+    var C = CAL || {}, N = SCR || {}, ev = [], from = wlOnly ? today : (wk > today ? wk : today), to = wlOnly ? "9999-12-31" : addD(wk, 6);
+    var nm = function(t){ var n = N[t] || {}; return (KO ? (n.ko || n.name) : (n.name || n.ko)) || t; };
+    var ok = function(t, d){ return d && d >= from && d <= to && keep(t); };
+    var KIND = {call: T("Conference call", "컨퍼런스콜"), ndr: T("Non-deal roadshow", "NDR"), conf: T("Investor conference", "투자 콘퍼런스"), meet: T("Investor meeting", "기업설명회")};
+    (C.ir || []).forEach(function(x){ if (ok(x[1], x[0])) ev.push({d: x[0], tm: x[2], t: x[1], k: "ir", s: nm(x[1]) + " (" + x[1] + ") " + (x[3] ? T("earnings call", "실적 발표") : (KIND[x[4]] || T("Investor meeting", "기업설명회")))}); });
+    var seen = {};
+    (C.dividends || []).forEach(function(x){
+      if (ok(x[1], x[5])){ seen[x[1] + x[5]] = 1; ev.push({d: x[5], t: x[1], k: "rec", s: nm(x[1]) + " (" + x[1] + ") " + T("dividend record date", "배당기준일") + (x[3] != null ? ", \u20a9" + x[3].toLocaleString("en-US") + T(" per share", "/주") : "")}); }
+      if (ok(x[1], x[6])) ev.push({d: x[6], t: x[1], k: "pay", s: nm(x[1]) + " (" + x[1] + ") " + T("dividend payment", "배당금 지급") + (x[3] != null ? ", \u20a9" + x[3].toLocaleString("en-US") + T(" per share", "/주") : "")});
+    });
+    (C.records || []).forEach(function(x){ if (ok(x[1], x[3]) && !seen[x[1] + x[3]]) ev.push({d: x[3], t: x[1], k: "rec", s: nm(x[1]) + " (" + x[1] + ") " + T("record date", "기준일")}); });
+    if (!ev.length){ alertBox(T("No upcoming events for this selection.", "이 조건에 다가오는 일정이 없습니다.")); return; }
+    var esc = function(v){ return String(v).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n"); };
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//koreanstocks.net//Calendar//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:" + esc(T("Korean stocks", "한국 주식 일정"))];
+    ev.forEach(function(e){
+      var d = e.d.replace(/-/g, ""), u = "https://koreanstocks.net/stock/" + e.t + "/";
+      L.push("BEGIN:VEVENT", "UID:" + e.k + "-" + e.t + "-" + d + "@koreanstocks.net", "DTSTAMP:" + stamp);
+      if (e.tm && /^\d{2}:\d{2}$/.test(e.tm)){ var t0 = new Date(e.d + "T" + e.tm + ":00+09:00"); L.push("DTSTART:" + t0.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DURATION:PT1H"); }
+      else L.push("DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + addD(e.d, 1).replace(/-/g, ""));
+      L.push("SUMMARY:" + esc(e.s), "URL:" + u, "DESCRIPTION:" + esc(u), "END:VEVENT");
+    });
+    L.push("END:VCALENDAR");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([L.join("\r\n") + "\r\n"], {type: "text/calendar"}));
+    a.download = "korea-stock-calendar-" + (wlOnly ? "watchlist" : wk) + ".ics"; a.click();
+    if (window.gtag) gtag("event", "calendar_ics", {events: ev.length, watchlist: wlOnly ? 1 : 0});
+  }
+  function alertBox(m){ var b = $("#ics"); if (!b) return; var t = b.textContent; b.textContent = m; b.disabled = true; setTimeout(function(){ b.textContent = t; b.disabled = false; }, 2500); }
+  function names(){ if (SCR) return Promise.resolve(SCR); return j("home.json").then(function(h){ if (h.meta.fields.indexOf("pw") < 0) throw 0; return h; }).catch(function(){ return j("screener.json"); }).then(function(s){ var f = s.meta.fields, o = {}; s.rows.forEach(function(r){ var x = {}; f.forEach(function(k, i){ x[k] = r[i]; }); o[x.t] = x; }); SCR = o; return o; }).catch(function(){ SCR = {}; return SCR; }); }
   function exportCsv(head, rows, name){ var csv = [head].concat(rows).map(function(r){ return r.map(function(v){ v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\n");
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = name; a.click(); }
 
   if (view === "earnings"){
     Promise.all([j("calendar.json"), names()]).then(function(r){
-      var C = r[0], N = r[1], L = C.earnings || [], IR = C.ir || [];
+      var C = r[0], N = r[1], L = (C.earnings || []).filter(function(x){ return keep(x[1]); }), IR = (C.ir || []).filter(function(x){ return keep(x[1]); }); CAL = C;
       var counts = {}; L.forEach(function(x){ counts[x[0]] = (counts[x[0]] || 0) + 1; }); IR.forEach(function(x){ counts[x[0]] = (counts[x[0]] || 0) + 1; });
       dayBoxes(counts);
       var list = L.filter(function(x){ return x[0] === day; }).sort(function(a, b){ return ((N[b[1]] || {}).mcap || 0) - ((N[a[1]] || {}).mcap || 0); });
@@ -190,7 +237,7 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
         return '<tr><td class="tk"><a href="/stock/' + x[1] + '/">' + x[1] + '</a></td><td>' + E(KO ? (n.ko || n.name || "") : (n.name || n.ko || "")) + '</td><td>' + E(x[2] || "-") + (x[3] === "S" ? ' <span class="mut" title="' + T("Separate (parent only) statements", "별도 기준") + '">' + T("sep.", "별도") + '</span>' : '') + '</td>'
           + '<td class="r">' + (n.mcap_usd ? "$" + bn(n.mcap_usd) : "-") + '</td><td class="r">\u20a9' + bn(x[4]) + '</td><td class="r">' + yoy(x[6], x[7]) + '</td><td class="r">\u20a9' + bn(x[8]) + '</td><td class="r">' + yoy(x[10], x[11]) + '</td><td class="r">\u20a9' + bn(x[12]) + '</td><td class="r">' + yoy(x[14], x[15]) + '</td>'
           + '<td class="r">' + (n.chg != null ? '<span class="' + cls(n.chg) + '">' + n.chg.toFixed(2) + '%</span>' : "-") + '</td><td class="r"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + x[16] + '" target="_blank" rel="noopener">' + T("Filing", "원문") + '</a></td></tr>'; }).join("")
-        || '<tr class="none"><td colspan="12">' + T("No preliminary earnings filed on this day.", "이날 제출된 잠정실적 공시가 없습니다.") + '</td></tr>';
+        || '<tr class="none"><td colspan="12">' + (wlOnly ? T("None of your watchlist stocks filed preliminary earnings on this day.", "이날 관심종목의 잠정실적 공시가 없습니다.") : T("No preliminary earnings filed on this day.", "이날 제출된 잠정실적 공시가 없습니다.")) + '</td></tr>';
       // IR events of the day: earnings calls first, then by market cap
       var KIND = {call: T("Conference call", "컨퍼런스콜"), ndr: T("Non-deal roadshow", "NDR"), conf: T("Investor conference", "투자 콘퍼런스"), meet: T("Investor meeting", "기업설명회")};
       var irs = IR.filter(function(x){ return x[0] === day; }).sort(function(a, b){ return (b[3] - a[3]) || (((N[b[1]] || {}).mcap || 0) - ((N[a[1]] || {}).mcap || 0)); });
@@ -201,18 +248,18 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
           + '<td class="r">' + (n.mcap_usd ? "$" + bn(n.mcap_usd) : "-") + '</td><td class="r">' + (n.pw != null ? '<span class="' + cls(n.pw) + '">' + n.pw.toFixed(2) + '%</span>' : "-") + '</td><td class="c">' + (x[5] ? T("Yes", "예") : "") + '</td><td class="r"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + x[7] + '" target="_blank" rel="noopener">' + T("Filing", "원문") + '</a></td></tr>'; }).join("");
       $("#out").innerHTML = '<table class="ct">' + cols + head + '<tbody>' + body + '</tbody></table>'
         + (irs.length ? '<h2 style="margin:22px 0 6px;font-size:16px;line-height:24px;font-weight:600;color:#f3f3f5">' + T("Earnings Calls and Investor Meetings", "실적 발표회와 기업설명회") + '</h2><table class="ct">' + ircols + irhead + '<tbody>' + irbody + '</tbody></table>' : '');
-      $("#tools").innerHTML = '<button type="button" id="exp">' + T("Export", "내보내기") + '</button>';
-      $("#exp").onclick = function(){ exportCsv(["date","ticker","company","period","revenue_krw","revenue_yoy_pct","op_income_krw","op_income_yoy_pct","net_income_krw","net_income_yoy_pct","dart"], list.map(function(x){ var n = N[x[1]] || {}; return [x[0], x[1], n.name || "", x[2], x[4], x[6], x[8], x[10], x[12], x[14], x[16]]; }), "korea-earnings-" + day + ".csv"); };
+      tools(function(){ exportCsv(["date","ticker","company","period","revenue_krw","revenue_yoy_pct","op_income_krw","op_income_yoy_pct","net_income_krw","net_income_yoy_pct","dart"], list.map(function(x){ var n = N[x[1]] || {}; return [x[0], x[1], n.name || "", x[2], x[4], x[6], x[8], x[10], x[12], x[14], x[16]]; }), "korea-earnings-" + day + ".csv"); });
     }).catch(function(){ dayBoxes({}); $("#out").innerHTML = '<table class="ct"><tbody><tr class="none"><td>' + T("The earnings calendar is loading with the next update.", "다음 갱신 때 불러옵니다.") + '</td></tr></tbody></table>'; });
   }
 
   if (view === "dividends"){
     Promise.all([j("calendar.json"), names()]).then(function(r){
-      var C = r[0], N = r[1];
+      var C = r[0], N = r[1]; CAL = C;
       // one row per record date: cash dividend decisions, plus record dates fixed before the amount is decided
       var rows = (C.dividends || []).filter(function(x){ return x[5]; }).map(function(x){ return {t: x[1], rec: x[5], dps: x[3], yld: x[4], kind: x[2], pay: x[6], no: x[7], decl: x[0]}; });
       var have = {}; rows.forEach(function(x){ have[x.t + x.rec] = 1; });
       (C.records || []).forEach(function(x){ if (!have[x[1] + x[3]]) rows.push({t: x[1], rec: x[3], dps: null, yld: null, kind: x[2], pay: null, no: x[4], decl: x[0]}); });
+      rows = rows.filter(function(x){ return keep(x.t); });
       var counts = {}; rows.forEach(function(x){ counts[x.rec] = (counts[x.rec] || 0) + 1; });
       dayBoxes(counts);
       var list = rows.filter(function(x){ return x.rec === day; }).sort(function(a, b){ return ((N[b.t] || {}).mcap || 0) - ((N[a.t] || {}).mcap || 0); });
@@ -222,10 +269,9 @@ table.ct.ec th:first-child{color:#f3f3f5;font-weight:600}
       var body = list.map(function(x){ var n = N[x.t] || {};
         return '<tr><td class="tk"><a href="/stock/' + x.t + '/">' + x.t + '</a></td><td>' + E(KO ? (n.ko || n.name || "") : (n.name || n.ko || "")) + '</td><td>' + full(x.rec) + '</td><td class="r">' + (x.dps != null ? "\u20a9" + x.dps.toLocaleString("en-US") : '<span class="mut" title="' + T("Record date set; amount not yet decided", "기준일만 정해짐, 금액 미정") + '">' + T("TBD", "미정") + '</span>') + '</td><td>' + E(KIND[x.kind] || x.kind || "-") + '</td>'
           + '<td class="r">' + (x.yld != null ? x.yld.toFixed(2) + "%" : "-") + '</td><td>' + (x.pay ? full(x.pay) : "-") + '</td><td class="r"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + x.no + '" target="_blank" rel="noopener">' + T("Filing", "원문") + '</a></td></tr>'; }).join("")
-        || '<tr class="none"><td colspan="8">' + T("No dividend record dates on this day.", "이날 배당기준일이 없습니다.") + '</td></tr>';
+        || '<tr class="none"><td colspan="8">' + (wlOnly ? T("None of your watchlist stocks has a record date on this day.", "이날 관심종목의 배당기준일이 없습니다.") : T("No dividend record dates on this day.", "이날 배당기준일이 없습니다.")) + '</td></tr>';
       $("#out").innerHTML = '<table class="ct">' + cols + head + '<tbody>' + body + '</tbody></table>';
-      $("#tools").innerHTML = '<button type="button" id="exp">' + T("Export", "내보내기") + '</button>';
-      $("#exp").onclick = function(){ exportCsv(["record_date","ticker","company","dividend_krw","type","yield_pct","payment_date","dart"], list.map(function(x){ var n = N[x.t] || {}; return [x.rec, x.t, n.name || "", x.dps, x.kind, x.yld, x.pay, x.no]; }), "korea-dividends-" + day + ".csv"); };
+      tools(function(){ exportCsv(["record_date","ticker","company","dividend_krw","type","yield_pct","payment_date","dart"], list.map(function(x){ var n = N[x.t] || {}; return [x.rec, x.t, n.name || "", x.dps, x.kind, x.yld, x.pay, x.no]; }), "korea-dividends-" + day + ".csv"); });
     }).catch(function(){ dayBoxes({}); $("#out").innerHTML = '<table class="ct"><tbody><tr class="none"><td>' + T("The dividend calendar is loading with the next update.", "다음 갱신 때 불러옵니다.") + '</td></tr></tbody></table>'; });
   }
 
