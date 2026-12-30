@@ -1854,7 +1854,7 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     # 스냅숏 표: 6개 표, 각 14행. data-k 칸은 stock.js가 시세 파일과 재무 자료로 채움
     S = lambda v: "static:" + v
     snap_cols = [
-        [("Index", S(", ".join(k for k in ("KOSPI 200", "KOSDAQ 150", "KRX 300") if t in IDXSET.get(k, ())) or "-")), ("Market Cap", "mcap"), ("Enterprise Value", "ev"), ("Income FY", "ni"), ("Sales FY", "sales"), ("Book/sh", "bvps"), ("Cash/sh", "cps"),
+        [("Index", S(", ".join(k for k in ("KOSPI 200", "KOSDAQ 150", "KRX 300") if t in IDXSET.get(k, ())) or "-")), ("Market Cap", "mcap"), ("Enterprise Value", "ev"), ("Income", "ni"), ("Sales", "sales"), ("Book/sh", "bvps"), ("Cash/sh", "cps"),
          ("Dividend FY", S(f"{div['dps']:,.0f}" if div and div.get("dps") else "-")), ("Dividend %", "dy"), ("Dividend Gr. 1Y", "dg1"), ("Payout", "pay"),
          ("Market Cap ($)", "mcap_usd"), ("Fiscal Year End", S(fye or "-")), ("Founded", S(date_en(est) if re.fullmatch(r"\d{8}", est) else "-"))],
         [("P/E", "pe"), ("Industry P/E", "medpe"), ("P/S", "ps"), ("P/B", "pb"), ("P/C", "pc"), ("P/FCF", "pfcf"), ("EV/EBITDA", "evebitda"), ("EV/Sales", "evsales"),

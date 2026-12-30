@@ -788,7 +788,7 @@ Before -> After
   - 표본 36건을 네이버 증권 EPS와 대조: 33건은 네이버 EPS 부호가 같은 기간 순이익과 같음.
   - 파이프라인 수정(build_screener, stmtlib): EPS 부호가 같은 기간 지배주주 순이익과 다르면 네이버 EPS(부호가 맞을 때)로 바꾸고, 아니면 비움(P/E도 비움). 4분기 합 EPS가 없어 사업연도 EPS가 남은 경우도 같은 점검. 적자 쪽 EPS도 네이버와 3배 넘게 차이 나면 네이버 값(Hyosung Chemical -159,710원 → -2,860원). 실행마다 보정 종목 수를 로그에 남김(최종 57종목, 팩커스처럼 사업연도 EPS만 남던 1종목 포함).
   - ops/ks_data_qa.py 새로 만듦. screener.yml에서 스크리너 빌드 뒤 실행. CRIT: 상장일 없음, EPS 0 이하인데 P/E 있음, P/E와 현재가/EPS 불일치. WARN: EPS와 같은 기간 순이익 부호 불일치. 결과: CRIT 0, WARN 56 → 0(스크리너 재실행 52677463639).
-  - 남은 기간 차이 약 300건은 오류가 아님. 라벨을 맞춤: 스크리너 EPS FY → EPS (ttm)(값이 원래 최근 4분기), Sales, Op Inc, Net Inc → Sales FY, Op Inc FY, Net Inc FY, 매출, 순이익 증가율 → Sales Y/Y FY, Net Inc Y/Y FY. 종목 페이지 Income → Income FY, Sales → Sales FY, EPS Y/Y TTM과 Sales Y/Y TTM(값은 사업연도) → EPS Y/Y FY, Sales Y/Y FY. 한국어판 라벨도 같이(EPS(최근 4분기), 순이익(사업연도, 십억원) 등).
+  - 남은 기간 차이 약 300건은 오류가 아님. 라벨을 맞춤: 스크리너 EPS FY → EPS (ttm)(값이 원래 최근 4분기), Sales, Op Inc, Net Inc → Sales FY, Op Inc FY, Net Inc FY, 매출, 순이익 증가율 → Sales Y/Y FY, Net Inc Y/Y FY. 종목 페이지 EPS Y/Y TTM과 Sales Y/Y TTM(값은 사업연도) → EPS Y/Y FY, Sales Y/Y FY, Income Y/Y → Income Y/Y FY. 종목 페이지 Income, Sales는 값이 최근 4분기라 Finviz와 같은 이름 그대로. 한국어판 라벨도 같이(EPS(최근 4분기), 순이익(사업연도, 십억원) 등).
 - 2-1 팩터 목록 4개 추가(목록 86 → 90, titles.json 검색, 사이트맵, 종목 페이지 Stock Lists 자동):
   - net-cash-korean-stocks: 금융 제외, 최근 분기 재무상태표의 현금성자산 + 단기금융상품 - 차입금, 사채 순(P/C, Debt/Eq와 같은 계정). Net Cash, % of Market Cap 칸.
   - low-debt-korean-stocks: 금융 제외, Debt/Eq 0.1 이하, 시가총액 순.
