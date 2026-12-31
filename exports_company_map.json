@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"updated": "2026-12-30T17:37+09:00",
+"updated": "2026-12-31T17:35+09:00",
 "basis": "관세청 15134343 + DART 사업보고서(생산 및 설비, 주요 제품, 지역별 매출) + HS부호, HSK 2026 파일",
 "sources": [
 "data.go.kr 15134343",
@@ -23871,7 +23871,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 17"
+"n_mapped 16"
 ],
 "sector": "Technology",
 "dart_rcept": "20260320000895",
@@ -43874,7 +43874,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 17",
+"n_mapped 16",
 "small_share_of_cell"
 ],
 "sector": "Technology",
@@ -43975,57 +43975,6 @@
 "sido_cd": "41",
 "sgg": "수원시",
 "hs6": "850760",
-"from": 202412,
-"to": 202611
-}
-]
-},
-{
-"code": "054220",
-"name": "비츠로시스",
-"status": "active",
-"grade": "C",
-"grade_reasons": [
-"hq_address_only"
-],
-"sector": "Technology",
-"dart_rcept": "20260316001630",
-"hs6": [
-{
-"hs6": "900110",
-"rule": "fiber",
-"item": "광섬유, 광케이블",
-"hs_name": "",
-"nature": "44204"
-},
-{
-"hs6": "854470",
-"rule": "fiber",
-"item": "광섬유, 광케이블",
-"hs_name": "",
-"nature": "44Z01"
-}
-],
-"hs6_used": [
-"854470"
-],
-"cells": [
-"11|금천구|854470"
-],
-"sites": [
-{
-"sido_cd": "11",
-"sgg": "금천구",
-"how": "sido+sgg",
-"at": "서울특별시 금천구"
-}
-],
-"site_basis": "hq",
-"query_plan": [
-{
-"sido_cd": "11",
-"sgg": "금천구",
-"hs6": "854470",
 "from": 202412,
 "to": 202611
 }
@@ -44243,7 +44192,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 17"
+"n_mapped 16"
 ],
 "sector": "Industrials",
 "dart_rcept": "20260610000400",
@@ -50040,7 +49989,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 17"
+"n_mapped 16"
 ],
 "sector": "Technology",
 "dart_rcept": "20260323001026",
@@ -60091,7 +60040,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 17",
+"n_mapped 16",
 "small_share_of_cell"
 ],
 "sector": "Basic Materials",
@@ -65185,7 +65134,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 17",
+"n_mapped 16",
 "cell_above_1.5x_revenue",
 "small_share_of_cell"
 ],
@@ -69145,7 +69094,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 17"
+"n_mapped 16"
 ],
 "sector": "Industrials",
 "dart_rcept": "20260323000925",
@@ -70223,7 +70172,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 12"
+"n_mapped 11"
 ],
 "sector": "Technology",
 "dart_rcept": "20260318000926",
@@ -74212,7 +74161,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 12",
+"n_mapped 11",
 "cell_above_1.5x_revenue"
 ],
 "sector": "Technology",
@@ -74668,7 +74617,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 12"
+"n_mapped 11"
 ],
 "sector": "Technology",
 "dart_rcept": "20260323001255",
@@ -75103,7 +75052,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 17",
+"n_mapped 16",
 "above_1.5x_disclosed_exports"
 ],
 "sector": "Industrials",
@@ -87846,7 +87795,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 17"
+"n_mapped 16"
 ],
 "sector": "Technology",
 "dart_rcept": "20260319001249",
@@ -87921,7 +87870,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 12"
+"n_mapped 11"
 ],
 "sector": "Consumer Cyclical",
 "dart_rcept": "20260318001678",
@@ -89549,7 +89498,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 17"
+"n_mapped 16"
 ],
 "sector": "Technology",
 "dart_rcept": "20260323001468",
@@ -89894,7 +89843,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 12"
+"n_mapped 11"
 ],
 "sector": "Industrials",
 "dart_rcept": "20260318000494",
@@ -90944,7 +90893,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 17",
+"n_mapped 16",
 "cell_above_1.5x_revenue"
 ],
 "sector": "Technology",
@@ -91061,7 +91010,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 12",
+"n_mapped 11",
 "cell_above_1.5x_revenue",
 "small_share_of_cell"
 ],
@@ -92263,65 +92212,6 @@
 ]
 },
 {
-"code": "299030",
-"name": "하나기술",
-"status": "active",
-"grade": "C",
-"grade_reasons": [
-"shared_cell",
-"n_mapped 17"
-],
-"sector": "Technology",
-"dart_rcept": "20260323001585",
-"hs6": [
-{
-"hs6": "850760",
-"rule": "liion",
-"item": "리튬이온 축전지",
-"hs_name": "리튬이온 축전지",
-"nature": "44403"
-}
-],
-"hs6_used": [
-"850760"
-],
-"cells": [
-"41|용인시|850760",
-"41|화성시|850760"
-],
-"sites": [
-{
-"sido_cd": "41",
-"sgg": "용인시",
-"how": "sido+sgg",
-"at": "경기도 용인시"
-},
-{
-"sido_cd": "41",
-"sgg": "화성시",
-"how": "sido+sgg",
-"at": "경기도 화성시"
-}
-],
-"site_basis": "factory",
-"query_plan": [
-{
-"sido_cd": "41",
-"sgg": "용인시",
-"hs6": "850760",
-"from": 202412,
-"to": 202611
-},
-{
-"sido_cd": "41",
-"sgg": "화성시",
-"hs6": "850760",
-"from": 202412,
-"to": 202611
-}
-]
-},
-{
 "code": "302430",
 "name": "이노메트리",
 "status": "active",
@@ -92329,7 +92219,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 17",
+"n_mapped 16",
 "cell_above_1.5x_revenue"
 ],
 "sector": "Industrials",
@@ -101813,7 +101703,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 17",
+"n_mapped 16",
 "cell_above_1.5x_revenue",
 "small_share_of_cell"
 ],
@@ -104540,7 +104430,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 17",
+"n_mapped 16",
 "cell_above_1.5x_revenue"
 ],
 "sector": "Technology",
@@ -105489,7 +105379,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 12",
+"n_mapped 11",
 "cell_above_1.5x_revenue"
 ],
 "sector": "Technology",
@@ -106334,7 +106224,7 @@
 "grade_reasons": [
 "hq_address_only",
 "shared_cell",
-"n_mapped 17",
+"n_mapped 16",
 "above_1.5x_disclosed_exports",
 "cell_above_1.5x_revenue"
 ],
@@ -108498,7 +108388,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 12",
+"n_mapped 11",
 "cell_above_1.5x_revenue",
 "small_share_of_cell"
 ],
@@ -109340,7 +109230,7 @@
 "grade": "C",
 "grade_reasons": [
 "shared_cell",
-"n_mapped 12"
+"n_mapped 11"
 ],
 "sector": "Industrials",
 "dart_rcept": "20260320001407",
