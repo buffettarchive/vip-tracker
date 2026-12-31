@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31T15:49+09:00",
+  "updated_at": "2026-12-31T15:59+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261231000487",
+  "last_seen": "20261231000502",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -217,9 +217,29 @@
     "20261231000433",
     "20261231000466",
     "20261231000467",
-    "20261231000487"
+    "20261231000487",
+    "20261231000501"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261231000502",
+      "rcept_dt": "2026-12-31",
+      "corp_name": "삼립",
+      "stock_code": "005610",
+      "market": "KOSPI",
+      "corp_code": "00125530",
+      "repror": "최미로",
+      "ofcps": "전무",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "403",
+      "total_cnt": "1,000",
+      "irds_rate": "0.00",
+      "hold_rate": "0.01",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261231000502&dcm_no=11731981",
+      "dcm_no": "11731981"
+    },
     {
       "rcept_no": "20261231000403",
       "rcept_dt": "2026-12-31",
