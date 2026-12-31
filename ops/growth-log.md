@@ -940,6 +940,26 @@ Before -> After
 - 검증: 사이트맵 4,496 주소, 중복 0, 404 0. 종목 하위 화면 콘솔 32개 오류 0, 스크린 변화 영문, 한국어 오류 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0, em dash 0.
 - 커밋: a46dd1dece, e48b1a7e54(LIG 상호 변경 반영).
 
+## 2026-12-31 21차
+- 1 12월 전월 수출 발표(2027-01-01) 자동화 사전 점검(임시 복사본에서만, 라이브 데이터는 건드리지 않음):
+  - 예상 형식 샘플(202612 full, 20일치 x 1.45)로 build_exports_report → /exports-report/2026-12-full/ 생성, share.png, share-ko.png(제목 "Korea exports, December 2026", "한국 수출, 2026년 12월", 품목 막대, 반도체 상위 5종목, 출처 문구 없음) 정상, og:image 연결, /exports-report/ 첫 화면도 새 발표로 바뀜.
+  - build_feed: feed-latest.txt 첫 줄 수출 요약과 Image 두 줄 정상. IndexNow(--dry): /exports-report/2026-12-full/, /exports-report/ 2건이 제출 대상으로 잡힘, noindex 아님. 사이트맵은 i18n의 build_stocks가 새 폴더를 자동 추가.
+  - 고친 것: exports.yml에 pillow와 한국어 글꼴 설치(새 발표 이미지가 없을 때만)를 넣어, 발표 첫 커밋부터 공유 이미지와 og:image가 같이 나가게 함(전에는 다음 i18n 실행까지 최대 약 15분 이미지 없음).
+  - 자동: 수출 수집(exports.yml 매일 10:10, 16:10 KST) → 보고서, 이미지, 검증(exports_check CRIT이면 커밋 안 함) → i18n(15분마다) 사이트맵, 피드, IndexNow.
+  - 수동: 공유 게시만(화진 님). 참고: data.go.kr API에 월간 확정치가 올라오는 시점은 산업부 1일 발표보다 늦을 수 있어, 1일 당일이 아니라 API 반영 뒤 첫 수집 회차에 페이지가 생김. 빨리 확인하려면 exports.yml 수동 실행.
+- 2 영문 화면 점검(홈, 스크리너, ETF, 종목, /list/, /exports-report/, 뉴스, 내부자, 캘린더 등, 1200·1280·1440px):
+  - 고친 것: 공급사 허브와 export-stocks 표가 1280px에서 화면 밖으로 밀리던 것(최대 1,960px) → 계약명, 주요 수출품, 회사명 칸 줄바꿈 + 표 가로 스크롤 상자. 목록 119개 모두 1280px에 맞음.
+  - 홈 시장 지표 5칸이 1200~1400px 화면에서 좌우로 45px 잘리던 것 → 그 폭에서만 칸 간격 축소.
+  - ETF 종목 스냅숏 첫 표의 긴 값(분류, 운용사 등) 때문에 1280px에서 가로 스크롤이 생기던 ETF 109개 → 긴 값은 말줄임 + 마우스 올리면 전체(1개만 남음: 475630, 가격 100만원대 머니마켓 ETF의 Day Range, 10px).
+  - 영문 뉴스의 출처 표시에 한글 두 글자(강원, 더팩 등)가 나가던 것 → 영문 이름, 약자 추가, 모르는 출처는 NW.
+  - 이상 없음: 남은 한글(언어 전환 '한국어' 제외) 0, 빈 섹션 0, 내부 링크 깨짐 0(약 2.5만 링크). 모바일은 고정 폭(1440) 설계라 손대지 않음.
+- 3 질문형 허브 5개 추가(같은 엄격 규칙, 계약상대방 원문 표기 전부 확인): Samsung C&T 15, Hyundai E&C 16(컨소시엄, '외 n개사' 표기는 제외), KT 12(케이티앤지, 케이티클라우드 등 제외), LG Uplus 17(엘지유플러스, LG유플러스 두 표기), Korean Studios With Netflix Contracts 7(Netflix Worldwide Entertainment, LLC만). 목록 114 → 119, 사이트맵, /list/, llms.txt(허브 25개) 연결.
+  - 보류: 조달청, LH, 국가철도공단, 한국도로공사 등 공공기관(질문형 검색 수요 낮음), BOE(중국 법인이 여러 이름으로 나뉘어 한 회사로 묶을 수 없음).
+  - IndexNow: 3,176개 주소 제출(ETF 페이지 1,206개, 새 허브 포함), HTTP 200(i18n 52978512402).
+- 4 ks_data_qa: 2,558종목 CRIT 0, WARN 0(002410 포함 새 CRIT 없음).
+- 검증: ipo null 0, exports_check CRIT 0, exports_company_check CRIT 0, 출처 표현 0, em dash 0. 라이브 /list/korean-suppliers-to-lg-uplus/ 17곳 확인.
+- 커밋: 9d772af757, 배포 pages build 52978448384 성공.
+
 ## 2026-12-31 일일 성장 업무
 
 - 해외 실제 이용자(GA4, 12/30 하루): 엄격 기준 1명(Montreal, 캐나다, 참여 세션 1, 1분 44초). 같은 날 AI Assistant 채널 1세션 1분 44초, /stock/067900/(Y-entec) 1분 44초 이벤트 4건으로 수치가 일치. 제외: (not set) 국가 1명(25초), Council Bluffs(데이터센터), 미국 Glenview, 인도 Hyderabad(비참여 0~1초). 전일(12/29) 0명. 채널: Direct 19, AI Assistant 1, Organic Social 1, google/organic 0.
