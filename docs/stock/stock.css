@@ -88,6 +88,7 @@
 .snapw td.l{color:#868ea5;width:1%}
 .snapw td.v{font-weight:500;color:var(--tx)}
 .snapw td.v small{font-weight:500}
+.snapw .tx{display:inline-block;max-width:110px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
 .snapw tr:hover td{background:#2c303b}
 
 /* Fundamental bar charts */

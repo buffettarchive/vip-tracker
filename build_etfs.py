@@ -209,7 +209,7 @@ def page(r, raw, D, ko_t, ko_en, by_cat, head, header, footer, meta):
     per = -(-len(cells) // 6)
     snap = '<div class="snapw">' + "".join(
         "<table><tbody>" + "".join(
-            (f'<tr><td class="l">{esc(lab)}</td><td class="v">{k[1]}</td></tr>' if isinstance(k, tuple) else f'<tr><td class="l">{esc(lab)}</td><td class="v" data-k="{k}">-</td></tr>')
+            (f'<tr><td class="l">{esc(lab)}</td><td class="v"><span class="tx" title="{re.sub(r"<[^>]+>", "", k[1])}">{k[1]}</span></td></tr>' if isinstance(k, tuple) else f'<tr><td class="l">{esc(lab)}</td><td class="v" data-k="{k}">-</td></tr>')
             for lab, k in cells[i * per:(i + 1) * per]) + "</tbody></table>" for i in range(6)) + "</div>"
     # 구성 비중과 상위 종목
     asset_b = bars((raw.get("asset") or {}).items(), ASSET_LABEL)

@@ -39,6 +39,9 @@ CSS = """<style>
 .lw td{padding:5px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid #2c303b}
 .lw th:nth-child(-n+3),.lw td:nth-child(-n+3){text-align:left}
 .lw tbody tr:hover td{background:#2c303b}
+.lw .tw{overflow-x:auto}
+.lw #lt td:nth-child(3){white-space:normal;min-width:130px}
+.lw td.cn,.lw th.cn{white-space:normal;text-align:left;min-width:150px}
 .lw .rel{margin:18px 0 0;font-size:13px;line-height:22px;color:var(--mut)}
 .lw .rel a{margin-right:14px}
 .lw .up{color:var(--up)}.lw .dn{color:var(--dn)}
@@ -131,7 +134,7 @@ def main():
                       f'<td>{won(mc) if mc else "-"}</td><td>{usd(mu) if mu else "-"}</td><td>{r["prev"]:,.0f}</td><td>{f"{pe:,.2f}" if pe else "-"}</td>'
                       f'<td>{won(r["sales"]) if r.get("sales") else "-"}</td><td class="{"up" if py and py > 0 else "dn" if py and py < 0 else ""}">{f"{py:,.2f}%" if py is not None else "-"}</td>'
                       + (extra[1](r) if extra else "") + "</tr>")
-        return f'<table id="lt"><thead>{th}</thead><tbody>{"".join(tr)}</tbody></table><p class="rel"><button class="ex" type="button" data-copy="#lt">Copy Table</button></p>'
+        return f'<div class="tw"><table id="lt"><thead>{th}</thead><tbody>{"".join(tr)}</tbody></table></div><p class="rel"><button class="ex" type="button" data-copy="#lt">Copy Table</button></p>'
 
     # 지수 구성(지수 추종 ETF 보유 종목), 네이버 AI 테마, 시가총액 구간으로 만드는 주제 목록
     try:
@@ -211,8 +214,8 @@ def main():
         def ex_cells(r):
             c = ex[r["t"]]
             y = f'{c["yoy_pct"]:,.2f}%' if c["yoy_pct"] is not None else "-"
-            return f'<td>{usd(c["ttm_usd"])}</td><td>{y}</td><td>{esc(c["hs6"][0]["item_en"])}</td>'
-        extra = ("<th>Exports, 12M ($)</th><th>Exports YoY</th><th>Main Export</th>", ex_cells)
+            return f'<td>{usd(c["ttm_usd"])}</td><td>{y}</td><td class="cn">{esc(c["hs6"][0]["item_en"])}</td>'
+        extra = ("<th>Exports, 12M ($)</th><th>Exports YoY</th><th class='cn'>Main Export</th>", ex_cells)
         ym = f"{ex_asof // 100}-{ex_asof % 100:02d}"
         lead = f"The {len(items)} Korean listed companies with the largest estimated exports over the last 12 months, through {ym}."
         body = f"<h1>Korean Export Stocks</h1><p class=\"lead\">{lead}</p>" + table(items, extra) + f'<p class="rel"><a href="exports.html?v=firm">All company export estimates</a></p>' + rel("export-stocks")
@@ -304,7 +307,7 @@ def main():
         th = "<tr><th>No.</th><th>Symbol</th><th>ETF Name</th>" + "".join(f"<th>{c[0]}</th>" for c in cols) + "</tr>"
         tr = "".join(f'<tr><td>{i}</td><td><a href="stock/{e["t"]}/">{e["t"]}</a></td><td><a href="stock/{e["t"]}/">{esc(e.get("name") or e["t"])}</a></td>'
                      + "".join(f"<td>{c[1](e)}</td>" for c in cols) + "</tr>" for i, e in enumerate(items, 1))
-        return f'<table id="lt"><thead>{th}</thead><tbody>{tr}</tbody></table><p class="rel"><button class="ex" type="button" data-copy="#lt">Copy Table</button></p>'
+        return f'<div class="tw"><table id="lt"><thead>{th}</thead><tbody>{tr}</tbody></table></div><p class="rel"><button class="ex" type="button" data-copy="#lt">Copy Table</button></p>'
     pc_ = lambda v: "-" if v is None else f"{v:+,.2f}%"
     pn_ = lambda v: "-" if v is None else f"{v:,.2f}%"
     au_ = lambda e: usd(e["aum_usd"]) if e.get("aum_usd") else "-"
@@ -369,8 +372,8 @@ def main():
             tot = sum(c.get("amt") or 0 for c in cs)
             href_ = f'stock/{r["t"]}/contracts/' if os.path.isfile(f'docs/stock/{r["t"]}/contracts/index.html') else f'stock/{r["t"]}/#contracts'
             return (f'<td><a href="{href_}">{len(cs)}</a></td><td>{cs[0]["d"]}</td><td>{won(cs[0]["amt"]) if cs[0].get("amt") else "-"}</td>'
-                    f'<td>{won(tot) if tot else "-"}</td><td>{esc(cs[0].get("name") or "-")}</td>')
-        extra_ = ("<th>Contracts</th><th>Latest</th><th>Latest Amount</th><th>Total Amount</th><th>Latest Contract</th>", cells)
+                    f'<td>{won(tot) if tot else "-"}</td><td class="cn">{esc(cs[0].get("name") or "-")}</td>')
+        extra_ = ("<th>Contracts</th><th>Latest</th><th>Latest Amount</th><th>Total Amount</th><th class='cn'>Latest Contract</th>", cells)
         cust = hb["customer"]
         title_ = hb.get("title") or f"Korean Suppliers to {cust}"
         rs_ = [rowmap[t] for t in items_]
@@ -381,7 +384,7 @@ def main():
         others = "".join(f'<a href="list/{x[0]}/">{esc(x[1])}</a>' for x in sup_made)
         body = f"<h1>{esc(title_)}</h1><p class=\"lead\">{lead}</p>" + table(rs_, extra_) + f'<p class="rel">More lists: {others}<a href="list/">All lists</a></p>'
         os.makedirs(f"docs/list/{hb['slug']}", exist_ok=True)
-        write_if_changed(f"docs/list/{hb['slug']}/index.html", page(hb["slug"], f"{title_}: {len(rs_)} Companies With Contracts",
+        write_if_changed(f"docs/list/{hb['slug']}/index.html", page(hb["slug"], (f"{title_}: {len(rs_)} Companies" if "Contracts" in title_ else f"{title_}: {len(rs_)} Companies With Contracts"),
                          f"{title_}: {top3_} and {len(rs_) - 3} more KRX-listed companies with reported supply contracts, with contract dates and amounts.", body, f"{SITE}/list/{hb['slug']}/"))
         sup_made.append((hb["slug"], title_, len(rs_)))
         groups.setdefault("Customer", []).append((hb["slug"], title_, len(rs_)))

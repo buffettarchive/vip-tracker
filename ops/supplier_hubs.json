@@ -260,6 +260,59 @@
         "066570",
         "066575"
       ]
+    },
+    {
+      "slug": "korean-studios-with-netflix-contracts",
+      "customer": "Netflix (Netflix Worldwide Entertainment)",
+      "title": "Korean Studios With Netflix Contracts",
+      "names": [
+        "Netflix Worldwide Entertainment, LLC"
+      ],
+      "exclude_t": []
+    },
+    {
+      "slug": "korean-suppliers-to-samsung-c-and-t",
+      "customer": "Samsung C&T",
+      "names": [
+        "삼성물산",
+        "Samsung C&T Corporation"
+      ],
+      "exclude_t": [
+        "028260"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-hyundai-e-and-c",
+      "customer": "Hyundai E&C",
+      "names": [
+        "현대건설",
+        "Hyundai Engineering & Construction Co., Ltd."
+      ],
+      "exclude_t": [
+        "000720",
+        "000725"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-kt",
+      "customer": "KT",
+      "names": [
+        "케이티"
+      ],
+      "exclude_t": [
+        "030200"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-lg-uplus",
+      "customer": "LG Uplus",
+      "names": [
+        "엘지유플러스",
+        "LG유플러스"
+      ],
+      "exclude_t": [
+        "032640"
+      ]
     }
   ]
 }
