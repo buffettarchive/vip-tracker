@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31T17:19+09:00",
+  "updated_at": "2026-12-31T17:52+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261231000611",
+  "last_seen": "20261231000624",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -250,6 +250,44 @@
     "20261231000611"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261231000624",
+      "rcept_dt": "2026-12-31",
+      "corp_name": "메리츠금융지주",
+      "stock_code": "138040",
+      "market": "KOSPI",
+      "corp_code": "00860332",
+      "repror": "권동찬",
+      "ofcps": "전무",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "59",
+      "total_cnt": "4,330",
+      "irds_rate": "0.00",
+      "hold_rate": "0.00",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261231000624&dcm_no=11732340",
+      "dcm_no": "11732340"
+    },
+    {
+      "rcept_no": "20261231000620",
+      "rcept_dt": "2026-12-31",
+      "corp_name": "메리츠금융지주",
+      "stock_code": "138040",
+      "market": "KOSPI",
+      "corp_code": "00860332",
+      "repror": "여은석",
+      "ofcps": "부사장",
+      "rgist": "비등기임원",
+      "main_shrholdr": "-",
+      "irds_cnt": "17",
+      "total_cnt": "5,085",
+      "irds_rate": "0.00",
+      "hold_rate": "0.00",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261231000620&dcm_no=11732333",
+      "dcm_no": "11732333"
+    },
     {
       "rcept_no": "20261231000569",
       "rcept_dt": "2026-12-31",
