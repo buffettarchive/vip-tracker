@@ -918,3 +918,24 @@ Before -> After
 - 제안 3 확인: 최대주주 이름 로마자 표기는 이미 바로잡혀 있음(YM Tech 최대주주 Cactus Buyout No. 9 Investment Association). 종목 페이지 전체에서 je N Ho, Tujajohap, Hapjahoesa류 로마자 0.
 - 제안 2 실행: GSC URL 검사에서 색인 생성 요청 6건. 제목을 바꾼 /stock/006400/, /stock/207940/, /stock/005380/, /stock/373220/(모두 색인됨, 새 제목 반영용), 색인 안 된 허브 /insider.html, /map.html(검사 결과 Google에 알려지지 않은 URL, 사이트맵 sitemap-pages.xml에는 있음). 발견됨 미색인 목록 앞쪽에 calendar.html, charts.html, ko/insider.html도 있음(다음 요청 후보).
 - 배포 확인: /stock/005380/ title Hyundai Motor (KRX:005380) Stock Price, Chart & News, JSON-LD Corporation과 BreadcrumbList, 시세 정상.
+
+## 2026-12-31 20차
+- 1 스크리너 GA4 계측(/screener.html, /etf.html, /ko/ 같은 코드):
+  - screener_export, share(copy_link)에 맥락을 붙임: mode(stock, etf), lang(en, ko), tab(보기), signal, sort(-pe처럼), filters(필터 키:선택지 키, 예 industry:Semiconductors & Equipment, 100자 이내), filter_count, tickers(직접 넣은 종목 수만, 목록은 보내지 않음), currency, rows.
+  - 새 이벤트 screener_filter: 조건(필터, 신호, 종목, 보기, 정렬)이 바뀌고 3초 동안 그대로일 때 한 번, 같은 조건은 다시 보내지 않음. 조건이 하나도 없으면 보내지 않음.
+  - 확인: 반도체 업종 + 정렬 -pe에서 CSV, 링크 복사 때 위 값이 그대로 들어감(rows 176). 영문, 한국어 같음.
+  - GA4 관리 화면에서 맞춤 측정기준 등록이 필요(아래 수동 단계).
+- 2 질문형 허브 확장(ops/supplier_hubs.json, 같은 엄격 규칙: 공시 계약상대방 이름 정확히 일치, 자회사, 해외법인 제외, 2023년 이후, 3곳 이상):
+  - 새로 16개: Hyundai Motor 11, LG Energy Solution 3, Samsung SDI 9, Samsung Display 18, Doosan Enerbility 12(옛 이름 두산중공업(두산에너빌리티) 표기 포함), POSCO 10, HD Hyundai Heavy Industries 6, Hanwha Ocean 14, Samsung Heavy Industries 9, Hyundai Rotem 16, Hanwha Systems 17, LIG Nex1 15, Korea Aerospace Industries 9, Korean Defense Contractors With DAPA Contracts 24, KEPCO 26, LG Electronics 9.
+  - 규칙에 넣었지만 3곳 미만이라 만들지 않음: Kia 2, Samsung Biologics 2.
+  - 허브별로 실제로 걸린 계약상대방 원문 표기를 모두 확인(예: POSCO는 '주식회사 포스코', '(주)포스코'만, 포스코이앤씨, 포스코홀딩스는 안 걸림).
+  - 재무, 수출 기반 목록(3년 연속 배당 증가 등)은 원자료로 연속 증가를 확인할 수 없어 만들지 않음.
+  - 목록 98 → 114. 사이트맵, 목록 첫 화면(By Customer), titles.json 검색, 종목 페이지 Stock Lists, llms.txt(허브 20개 링크) 연결.
+  - IndexNow: 이번 배포에서 바뀐 1,780개 주소(새 허브 포함) 제출, HTTP 200(i18n 52869885006).
+- 3 네이버 서치어드바이저 준비 상태:
+  - 이미 있음: 영문, 한국어 첫 화면의 naver-site-verification 메타(사이트 소유 확인용), robots.txt는 모든 수집기 허용(User-agent: *, Yeti 포함, 화면 주소의 조건 쿼리만 막음), 영문, 한국어 화면의 hreflang en, ko 쌍.
+  - 보완: 사이트맵에 빠져 있던 한국어 화면 4개 추가(/ko/etf.html, /ko/news.html, /ko/calendar.html, /ko/charts.html, 한국어 주소 7 → 11). hreflang x-default(영문) 추가(11개 화면과 ETF 스크리너, 한국어판에도 같이).
+  - 수동 단계(화진 님 또는 피클, 계정 필요): 네이버 서치어드바이저에서 사이트 등록 여부 확인, 요청 > 사이트맵 제출에 https://koreanstocks.net/sitemap-pages.xml(필요하면 sitemap.xml도), 요청 > RSS 제출에 https://koreanstocks.net/feed.xml, 요청 > 웹 페이지 수집에 /ko/, /ko/screener.html, /ko/etf.html, /ko/exports.html, /ko/insider.html.
+  - GA4 수동 단계: 관리 > 맞춤 정의 > 맞춤 측정기준(이벤트 범위)으로 mode, lang, tab, signal, sort, filters, currency, 맞춤 측정항목으로 rows, filter_count, tickers 등록. 등록 전 값은 보고서에 나오지 않음(등록 뒤부터 집계).
+- 검증: 사이트맵 4,496 주소, 중복 0, 404 0. 종목 하위 화면 콘솔 32개 오류 0, 스크린 변화 영문, 한국어 오류 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0, em dash 0.
+- 커밋: a46dd1dece.
