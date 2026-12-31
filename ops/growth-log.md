@@ -926,7 +926,7 @@ Before -> After
   - 확인: 반도체 업종 + 정렬 -pe에서 CSV, 링크 복사 때 위 값이 그대로 들어감(rows 176). 영문, 한국어 같음.
   - GA4 관리 화면에서 맞춤 측정기준 등록이 필요(아래 수동 단계).
 - 2 질문형 허브 확장(ops/supplier_hubs.json, 같은 엄격 규칙: 공시 계약상대방 이름 정확히 일치, 자회사, 해외법인 제외, 2023년 이후, 3곳 이상):
-  - 새로 16개: Hyundai Motor 11, LG Energy Solution 3, Samsung SDI 9, Samsung Display 18, Doosan Enerbility 12(옛 이름 두산중공업(두산에너빌리티) 표기 포함), POSCO 10, HD Hyundai Heavy Industries 6, Hanwha Ocean 14, Samsung Heavy Industries 9, Hyundai Rotem 16, Hanwha Systems 17, LIG Nex1 15, Korea Aerospace Industries 9, Korean Defense Contractors With DAPA Contracts 24, KEPCO 26, LG Electronics 9.
+  - 새로 16개: Hyundai Motor 11, LG Energy Solution 3, Samsung SDI 9, Samsung Display 18, Doosan Enerbility 12(옛 이름 두산중공업(두산에너빌리티) 표기 포함), POSCO 10, HD Hyundai Heavy Industries 6, Hanwha Ocean 14, Samsung Heavy Industries 9, Hyundai Rotem 16, Hanwha Systems 17, LIG Defense & Aerospace(LIG Nex1) 18(새 상호 엘아이지디펜스앤에어로스페이스 표기 포함, 같은 종목코드 079550), Korea Aerospace Industries 9, Korean Defense Contractors With DAPA Contracts 24, KEPCO 26, LG Electronics 9.
   - 규칙에 넣었지만 3곳 미만이라 만들지 않음: Kia 2, Samsung Biologics 2.
   - 허브별로 실제로 걸린 계약상대방 원문 표기를 모두 확인(예: POSCO는 '주식회사 포스코', '(주)포스코'만, 포스코이앤씨, 포스코홀딩스는 안 걸림).
   - 재무, 수출 기반 목록(3년 연속 배당 증가 등)은 원자료로 연속 증가를 확인할 수 없어 만들지 않음.
@@ -938,4 +938,4 @@ Before -> After
   - 수동 단계(화진 님 또는 피클, 계정 필요): 네이버 서치어드바이저에서 사이트 등록 여부 확인, 요청 > 사이트맵 제출에 https://koreanstocks.net/sitemap-pages.xml(필요하면 sitemap.xml도), 요청 > RSS 제출에 https://koreanstocks.net/feed.xml, 요청 > 웹 페이지 수집에 /ko/, /ko/screener.html, /ko/etf.html, /ko/exports.html, /ko/insider.html.
   - GA4 수동 단계: 관리 > 맞춤 정의 > 맞춤 측정기준(이벤트 범위)으로 mode, lang, tab, signal, sort, filters, currency, 맞춤 측정항목으로 rows, filter_count, tickers 등록. 등록 전 값은 보고서에 나오지 않음(등록 뒤부터 집계).
 - 검증: 사이트맵 4,496 주소, 중복 0, 404 0. 종목 하위 화면 콘솔 32개 오류 0, 스크린 변화 영문, 한국어 오류 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0, em dash 0.
-- 커밋: a46dd1dece.
+- 커밋: a46dd1dece, e48b1a7e54(LIG 상호 변경 반영).
