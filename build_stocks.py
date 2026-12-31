@@ -2316,7 +2316,8 @@ def main():
     # 3) 사이트맵: 기본 페이지 + 종목 페이지
     base = [("/", "hourly", "1.0"), ("/screener.html", "daily", "0.9"), ("/etf.html", "daily", "0.9"), ("/news.html", "hourly", "0.8"), ("/calendar.html", "daily", "0.8"), ("/charts.html", "weekly", "0.6"), ("/map.html", "hourly", "0.9"), ("/groups.html", "daily", "0.8"), ("/exports.html", "daily", "0.8"), ("/ko/exports.html", "daily", "0.7"),
             ("/insider.html", "hourly", "0.9"), ("/ko/", "hourly", "0.8"), ("/ko/screener.html", "daily", "0.7"), ("/ko/map.html", "hourly", "0.7"),
-            ("/ko/groups.html", "daily", "0.7"), ("/ko/insider.html", "hourly", "0.8"), ("/pricing.html", "monthly", "0.4"), ("/contact.html", "yearly", "0.3")]
+            ("/ko/groups.html", "daily", "0.7"), ("/ko/insider.html", "hourly", "0.8"), ("/ko/etf.html", "daily", "0.7"), ("/ko/news.html", "hourly", "0.6"),
+            ("/ko/calendar.html", "daily", "0.6"), ("/ko/charts.html", "weekly", "0.5"), ("/pricing.html", "monthly", "0.4"), ("/contact.html", "yearly", "0.3")]
     # 사이트맵을 페이지, 종목, ETF 세 파일로 나누고 sitemap.xml은 색인(index) 파일. ETF는 순자산 큰 순서, 상위 200개만 우선순위를 높임
     # lastmod: 파일 내용이 실제로 바뀐 날 (주소별 내용 해시를 저장해 두고 비교). 종목 페이지는 기존 page_lastmod.json
     import hashlib

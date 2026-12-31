@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://koreanstocks.net/screener.html" />
 <link rel="alternate" hreflang="en" href="https://koreanstocks.net/screener.html" />
 <link rel="alternate" hreflang="ko" href="https://koreanstocks.net/ko/screener.html" />
+<link rel="alternate" hreflang="x-default" href="https://koreanstocks.net/screener.html" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <meta name="theme-color" content="#353945" />
 <meta property="og:type" content="website" />
@@ -708,6 +709,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     if (page > 1) p.set("r", (page - 1) * per + 1);
     if (window.KS_CUR && KS_CUR() === "USD") p.set("cur", "usd");
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p.toString().replace(/%2C/g, ",") : ""));
+    gaFilters();
   }
 
   // ── Build controls ──
@@ -783,6 +785,23 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     return out;
   }
   var LAST = [];
+  // GA4 맥락: 어떤 조건으로 CSV를 받고 링크를 나눴는지 (값은 필터 키와 선택지 키만, 종목 목록과 검색어 원문은 보내지 않음, 각 100자 이내)
+  function gaCtx(){
+    var fl = Object.keys(F).sort().map(function(k){ var o = OPTS[k] && OPTS[k][F[k]]; return k + ":" + (o && o[2] != null ? String(o[2]) : F[k]); });
+    var cut = function(v){ v = String(v || ""); return v.length > 100 ? v.slice(0, 97) + "..." : v; };
+    return {mode: ETFM ? "etf" : "stock", lang: KO ? "ko" : "en", tab: view, signal: signal || "none", sort: (dir === "desc" ? "-" : "") + order,
+      filters: cut(fl.join(",") || "none"), filter_count: fl.length, tickers: tick ? tick.split(/[\s,]+/).filter(Boolean).length : 0,
+      currency: (window.KS_CUR && KS_CUR()) || "KRW", rows: (LAST && LAST.length) || 0};
+  }
+  // 조건이 바뀌고 3초 동안 그대로면 한 번 (같은 조건은 다시 보내지 않음)
+  var gaLastKey = "", gaTimer = null;
+  function gaFilters(){
+    if (!window.gtag) return;
+    var k = critKey(location.search) + "|" + view + "|" + order + dir;
+    if (k === gaLastKey) return;
+    clearTimeout(gaTimer);
+    gaTimer = setTimeout(function(){ if (k === gaLastKey) return; gaLastKey = k; if (Object.keys(F).length || signal || tick) gtag("event", "screener_filter", gaCtx()); }, 3000);
+  }
   // 내 스크린 변화: 저장한 스크린을 다시 열면 직전 자료일 결과와 비교해 새로 들어온 종목(NEW)과 빠진 종목 (이 브라우저에만 저장)
   var NEWT = {};
   function critKey(q){ var p = new URLSearchParams(q || ""), o = []; p.forEach(function(v, k){ if (k === "f" || k === "s" || k === "t" || k.indexOf("f.") === 0) o.push(k + "=" + (k === "f" ? v.split(",").sort().join(",") : v)); }); return o.sort().join("&"); }
@@ -988,7 +1007,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     b.addEventListener("click", function(){
       writeUrl();
       var u = location.origin + location.pathname + location.search;
-      var done = function(){ b.textContent = KO ? "복사됨" : "Copied"; setTimeout(function(){ b.textContent = lab; }, 1500); if (window.gtag) gtag("event", "share", {method: "copy_link", content_type: ETFM ? "etf_screener" : "screener"}); };
+      var done = function(){ b.textContent = KO ? "복사됨" : "Copied"; setTimeout(function(){ b.textContent = lab; }, 1500); if (window.gtag) gtag("event", "share", Object.assign({method: "copy_link", content_type: ETFM ? "etf_screener" : "screener"}, gaCtx())); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function(){ window.prompt(lab, u); });
       else window.prompt(lab, u);
     });
@@ -1031,7 +1050,7 @@ table.res{width:100%;border-collapse:collapse;font-size:12px;line-height:20px;fo
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], {type:"text/csv"}));
     a.download = (ETFM ? "korean-etf-screener-" : "korean-stocks-screener-") + String(META.updated || META.asof || new Date().toISOString()).slice(0, 10) + ".csv"; document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 5000);
-    if (window.gtag) gtag("event", "screener_export", { rows: LAST.length });
+    if (window.gtag) gtag("event", "screener_export", gaCtx());
   }
 
   function notes(){

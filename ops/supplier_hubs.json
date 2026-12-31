@@ -1,10 +1,262 @@
 {
-  "_comment": "질문형 허브 'Korean suppliers to X'. 공급계약 공시의 계약상대방 이름이 아래 names와 정확히 같은 경우만 (법인 표기, 괄호 영문명, 공백 제거 뒤 비교). 자회사, 해외법인, 사업장이 다른 이름은 넣지 않음. 확장은 항목을 추가하거나 names에 확인한 표기를 추가.",
+  "_comment": "질문형 허브 'Korean suppliers to X'. 공급계약 공시의 계약상대방 이름이 아래 names와 정확히 같은 경우만 (법인 표기, 괄호 영문명, 공백 제거 뒤 비교). 자회사, 해외법인, 사업장이 다른 이름은 넣지 않음. 확장은 항목을 추가하거나 names에 확인한 표기를 추가. title을 주면 그 제목, 없으면 'Korean Suppliers to <customer>'.",
   "since": "2023-01-01",
   "hubs": [
-    {"slug": "korean-suppliers-to-samsung-electronics", "customer": "Samsung Electronics", "names": ["삼성전자", "SamsungElectronics"], "exclude_t": ["005930", "005935"]},
-    {"slug": "korean-suppliers-to-sk-hynix", "customer": "SK hynix", "names": ["SK하이닉스", "에스케이하이닉스", "SKhynix"], "exclude_t": ["000660"]},
-    {"slug": "korean-suppliers-to-hanwha-aerospace", "customer": "Hanwha Aerospace", "names": ["한화에어로스페이스", "HanwhaAerospace"], "exclude_t": ["012450"]},
-    {"slug": "korean-suppliers-to-khnp", "customer": "Korea Hydro & Nuclear Power (KHNP)", "names": ["한국수력원자력", "KoreaHydro&NuclearPower", "KHNP"], "exclude_t": []}
+    {
+      "slug": "korean-suppliers-to-samsung-electronics",
+      "customer": "Samsung Electronics",
+      "names": [
+        "삼성전자",
+        "SamsungElectronics"
+      ],
+      "exclude_t": [
+        "005930",
+        "005935"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-sk-hynix",
+      "customer": "SK hynix",
+      "names": [
+        "SK하이닉스",
+        "에스케이하이닉스",
+        "SKhynix"
+      ],
+      "exclude_t": [
+        "000660"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-hanwha-aerospace",
+      "customer": "Hanwha Aerospace",
+      "names": [
+        "한화에어로스페이스",
+        "HanwhaAerospace"
+      ],
+      "exclude_t": [
+        "012450"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-khnp",
+      "customer": "Korea Hydro & Nuclear Power (KHNP)",
+      "names": [
+        "한국수력원자력",
+        "KoreaHydro&NuclearPower",
+        "KHNP"
+      ],
+      "exclude_t": []
+    },
+    {
+      "slug": "korean-suppliers-to-hyundai-motor",
+      "customer": "Hyundai Motor",
+      "names": [
+        "현대자동차",
+        "HyundaiMotorCompany",
+        "HyundaiMotor"
+      ],
+      "exclude_t": [
+        "005380",
+        "005385",
+        "005387",
+        "005389"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-kia",
+      "customer": "Kia",
+      "names": [
+        "기아",
+        "KiaCorporation",
+        "Kia"
+      ],
+      "exclude_t": [
+        "000270"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-lg-energy-solution",
+      "customer": "LG Energy Solution",
+      "names": [
+        "LG에너지솔루션",
+        "엘지에너지솔루션",
+        "LGEnergySolution"
+      ],
+      "exclude_t": [
+        "373220"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-samsung-sdi",
+      "customer": "Samsung SDI",
+      "names": [
+        "삼성SDI",
+        "삼성에스디아이",
+        "SamsungSDI"
+      ],
+      "exclude_t": [
+        "006400",
+        "006405"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-samsung-display",
+      "customer": "Samsung Display",
+      "names": [
+        "삼성디스플레이",
+        "SamsungDisplay"
+      ],
+      "exclude_t": []
+    },
+    {
+      "slug": "korean-suppliers-to-samsung-biologics",
+      "customer": "Samsung Biologics",
+      "names": [
+        "삼성바이오로직스",
+        "SamsungBiologics"
+      ],
+      "exclude_t": [
+        "207940"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-doosan-enerbility",
+      "customer": "Doosan Enerbility",
+      "names": [
+        "두산에너빌리티",
+        "DoosanEnerbility"
+      ],
+      "exclude_t": [
+        "034020"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-posco",
+      "customer": "POSCO",
+      "names": [
+        "포스코",
+        "POSCO"
+      ],
+      "exclude_t": [
+        "005490"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-hd-hyundai-heavy-industries",
+      "customer": "HD Hyundai Heavy Industries",
+      "names": [
+        "HD현대중공업",
+        "에이치디현대중공업",
+        "HDHyundaiHeavyIndustries"
+      ],
+      "exclude_t": [
+        "329180"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-hanwha-ocean",
+      "customer": "Hanwha Ocean",
+      "names": [
+        "한화오션",
+        "HanwhaOcean"
+      ],
+      "exclude_t": [
+        "042660"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-samsung-heavy-industries",
+      "customer": "Samsung Heavy Industries",
+      "names": [
+        "삼성중공업",
+        "SamsungHeavyIndustries"
+      ],
+      "exclude_t": [
+        "010140"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-hyundai-rotem",
+      "customer": "Hyundai Rotem",
+      "names": [
+        "현대로템",
+        "HyundaiRotem",
+        "HyundaiRotemCompany"
+      ],
+      "exclude_t": [
+        "064350"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-hanwha-systems",
+      "customer": "Hanwha Systems",
+      "names": [
+        "한화시스템",
+        "HanwhaSystems"
+      ],
+      "exclude_t": [
+        "272210"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-lig-nex1",
+      "customer": "LIG Nex1",
+      "names": [
+        "LIG넥스원",
+        "엘아이지넥스원",
+        "LIGNex1"
+      ],
+      "exclude_t": [
+        "079550"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-korea-aerospace-industries",
+      "customer": "Korea Aerospace Industries (KAI)",
+      "names": [
+        "한국항공우주산업",
+        "KoreaAerospaceIndustries"
+      ],
+      "exclude_t": [
+        "047810"
+      ]
+    },
+    {
+      "slug": "korean-defense-contractors-dapa",
+      "customer": "Defense Acquisition Program Administration (DAPA)",
+      "names": [
+        "방위사업청",
+        "DefenseAcquisitionProgramAdministration",
+        "DefenseAcquisitionProgramAdministation",
+        "대한민국방위사업청"
+      ],
+      "exclude_t": [],
+      "title": "Korean Defense Contractors With DAPA Contracts"
+    },
+    {
+      "slug": "korean-suppliers-to-kepco",
+      "customer": "Korea Electric Power (KEPCO)",
+      "names": [
+        "한국전력공사",
+        "KoreaElectricPowerCorporation",
+        "KEPCO"
+      ],
+      "exclude_t": [
+        "015760"
+      ]
+    },
+    {
+      "slug": "korean-suppliers-to-lg-electronics",
+      "customer": "LG Electronics",
+      "names": [
+        "LG전자",
+        "엘지전자",
+        "LGElectronics"
+      ],
+      "exclude_t": [
+        "066570",
+        "066575"
+      ]
+    }
   ]
 }

@@ -372,7 +372,7 @@ def main():
                     f'<td>{won(tot) if tot else "-"}</td><td>{esc(cs[0].get("name") or "-")}</td>')
         extra_ = ("<th>Contracts</th><th>Latest</th><th>Latest Amount</th><th>Total Amount</th><th>Latest Contract</th>", cells)
         cust = hb["customer"]
-        title_ = f"Korean Suppliers to {cust}"
+        title_ = hb.get("title") or f"Korean Suppliers to {cust}"
         rs_ = [rowmap[t] for t in items_]
         n3 = [r["name"] for r in rs_[:3]]
         top3_ = ", ".join(n3[:-1]) + " and " + n3[-1]
