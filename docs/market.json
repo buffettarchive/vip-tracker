@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T08:34:42Z",
+  "updated_at": "2026-12-31T09:34:41Z",
   "quotes": {
     "KOSPI": {
       "price": 5177.8,
@@ -20,10 +20,10 @@
       "change_pct": -0.84
     },
     "USD/KRW": {
-      "price": 1330.04,
+      "price": 1331.09,
       "prev_close": 1330.55,
-      "change": -0.51,
-      "change_pct": -0.04
+      "change": 0.54,
+      "change_pct": 0.04
     },
     "KOSPI 200": {
       "price": 786.79,
@@ -38,9 +38,9 @@
       "change_pct": -0.72
     },
     "Dow": {
-      "price": 49962.5,
+      "price": 49962.51,
       "prev_close": 50455.94,
-      "change": -493.44,
+      "change": -493.43,
       "change_pct": -0.98
     },
     "Nikkei 225": {
@@ -62,40 +62,40 @@
       "change_pct": 0.76
     },
     "Crude Oil": {
-      "price": 79.85,
+      "price": 80.64,
       "prev_close": 76.36,
-      "change": 3.49,
-      "change_pct": 4.57
+      "change": 4.28,
+      "change_pct": 5.61
     },
     "Gold": {
-      "price": 3572.0,
+      "price": 3575.3,
       "prev_close": 3533.6,
-      "change": 38.4,
-      "change_pct": 1.09
+      "change": 41.7,
+      "change_pct": 1.18
     },
     "JPY/KRW": {
-      "price": 8.16,
+      "price": 8.17,
       "prev_close": 8.18,
-      "change": -0.02,
-      "change_pct": -0.25
+      "change": -0.01,
+      "change_pct": -0.06
     },
     "EUR/KRW": {
-      "price": 1405.0,
+      "price": 1410.1,
       "prev_close": 1413.63,
-      "change": -8.63,
-      "change_pct": -0.61
+      "change": -3.53,
+      "change_pct": -0.25
     },
     "CNY/KRW": {
-      "price": 199.38,
+      "price": 199.76,
       "prev_close": 200.27,
-      "change": -0.88,
-      "change_pct": -0.44
+      "change": -0.51,
+      "change_pct": -0.25
     },
     "USD/JPY": {
-      "price": 162.51,
+      "price": 162.49,
       "prev_close": 162.74,
-      "change": -0.23,
-      "change_pct": -0.14
+      "change": -0.25,
+      "change_pct": -0.15
     },
     "10-Year Treasury": {
       "price": 5.06,
@@ -2106,7 +2106,7 @@
         1333.25,
         1337.14,
         1330.55,
-        1330.04
+        1331.11
       ],
       "src": "Yahoo Finance"
     },
@@ -3787,7 +3787,7 @@
         1333.25,
         1337.14,
         1330.55,
-        1330.04
+        1331.11
       ],
       "src": "Yahoo Finance"
     }
