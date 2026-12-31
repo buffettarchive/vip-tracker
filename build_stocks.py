@@ -1886,7 +1886,8 @@ def page(r, c, ifo, ft, ins, funds, bbs, div, hold, q_slug):
     S = lambda v: "static:" + v
     snap_cols = [
         [("Index", S(", ".join(k for k in ("KOSPI 200", "KOSDAQ 150", "KRX 300") if t in IDXSET.get(k, ())) or "-")), ("Market Cap", "mcap"), ("Enterprise Value", "ev"), ("Income", "ni"), ("Sales", "sales"), ("Book/sh", "bvps"), ("Cash/sh", "cps"),
-         ("Dividend FY", S(f"{div['dps']:,.0f}" if div and div.get("dps") else "-")), ("Dividend %", "dy"), ("Dividend Gr. 1Y", "dg1"), ("Payout", "pay"),
+         # 주당 배당금이 주가의 25%를 넘으면 단위 오류(배당총액 기재)나 분할 전 배당으로 보고 뺌 (스크리너 dy와 같은 규칙)
+         ("Dividend FY", S(f"{div['dps']:,.0f}" if div and div.get("dps") and not (r.get("price") and div["dps"] / r["price"] > 0.25) else "-")), ("Dividend %", "dy"), ("Dividend Gr. 1Y", "dg1"), ("Payout", "pay"),
          ("Market Cap ($)", "mcap_usd"), ("Fiscal Year End", S(fye or "-")), ("Founded", S(date_en(est) if re.fullmatch(r"\d{8}", est) else "-"))],
         [("P/E", "pe"), ("Industry P/E", "medpe"), ("P/S", "ps"), ("P/B", "pb"), ("P/C", "pc"), ("P/FCF", "pfcf"), ("EV/EBITDA", "evebitda"), ("EV/Sales", "evsales"),
          ("Quick Ratio", "qr"), ("Current Ratio", "cur"), ("Debt/Eq", "de"), ("LT Debt/Eq", "ltde"), ("Treasury %", "tsy"), ("Float %", "flt")],
