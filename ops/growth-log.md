@@ -939,3 +939,14 @@ Before -> After
   - GA4 수동 단계: 관리 > 맞춤 정의 > 맞춤 측정기준(이벤트 범위)으로 mode, lang, tab, signal, sort, filters, currency, 맞춤 측정항목으로 rows, filter_count, tickers 등록. 등록 전 값은 보고서에 나오지 않음(등록 뒤부터 집계).
 - 검증: 사이트맵 4,496 주소, 중복 0, 404 0. 종목 하위 화면 콘솔 32개 오류 0, 스크린 변화 영문, 한국어 오류 0, ipo null 0, ks_data_qa CRIT 0 WARN 0, exports_check CRIT 0, exports_company_check CRIT 0, 화면 출처 표현 0, em dash 0.
 - 커밋: a46dd1dece, e48b1a7e54(LIG 상호 변경 반영).
+
+## 2026-12-31 일일 성장 업무
+
+- 해외 실제 이용자(GA4, 12/30 하루): 엄격 기준 1명(Montreal, 캐나다, 참여 세션 1, 1분 44초). 같은 날 AI Assistant 채널 1세션 1분 44초, /stock/067900/(Y-entec) 1분 44초 이벤트 4건으로 수치가 일치. 제외: (not set) 국가 1명(25초), Council Bluffs(데이터센터), 미국 Glenview, 인도 Hyderabad(비참여 0~1초). 전일(12/29) 0명. 채널: Direct 19, AI Assistant 1, Organic Social 1, google/organic 0.
+- 28일(12/3~12/30): 활성 228, 참여 세션 128 중 한국 97, 해외 31. 미국 99명 중 참여 10(평균 3초).
+- 한국(12/30): 활성 9, 참여 세션 8, 평균 4분 45초. /ko/screener.html 6명 6분 34초.
+- Search Console: 12/29(최신) 클릭 0, 노출 17, 순위 19.2. 12/28 클릭 0, 노출 34, 순위 23.4. 국가(12/29): 미국 12(26.3위), 폴란드 2, 멕시코 1, 말레이시아 1, 인도 1. 검색어: samsung stock 1위(노출 1), samsung biologics 2위, krx: 373220 3위. 페이지: /stock/005930/ 1.0위 노출 2, /stock/373220/ 2.3위 노출 3. 28일(12/2~12/29) 클릭 18, 노출 4.18천, CTR 0.4%, 순위 11.8.
+- 색인(보고서 12/28 기준): 생성 2.54천, 미생성 1.29천(발견됨 미색인 1,264, 대체 표준 21, robots 3, 리디렉션 2).
+- 벤치마크: Finviz MU 스냅숏의 배당 칸(Dividend Est. 0.75 (0.11%), Dividend TTM, Ex-Date, Gr. 3/5Y, Payout)은 모두 주당 값이고 배당 차트 보기(?ty=dv)로 연결. StockAnalysis 삼성전자 배당 하위 페이지 /quote/krx/005930/dividend/ title Samsung Electronics (KRX:005930) Dividend History, Dates & Yield, 표 열 Ex-Dividend Date, Cash Amount, Record Date, Pay Date 20행.
+- 한 일: 해외 이용자가 들어온 /stock/067900/ 스냅숏 Dividend FY에 1,809,965,900(공시 주당배당금 칸에 배당총액이 적힌 값)이 그대로 나가던 것을 고침. 주당배당금이 주가의 25%를 넘으면 표시하지 않음(스크리너 Dividend % 규칙과 같음). 해당 6종목: 067900, 015360, 001130, 035810, 134380, 381970. 커밋 976d614d, 6f47781b(동시 실행된 i18n 빌드가 덮어써 다시 반영).
+- 제안: 1) 종목별 배당 하위 주소 /stock/<code>/dividend/(StockAnalysis 형식, calendar.json 배당 결정 공시 기반) 2) 메인 페이지 05930 등 1~3위 노출 페이지 meta description을 숫자 우선으로(상위 20 포함) 3) AI Assistant 유입 대비 llms.txt에 종목 페이지 하위 주소 안내 추가.
