@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T01:34:43Z",
+  "updated_at": "2026-12-31T02:35:01Z",
   "quotes": {
     "KOSPI": {
       "price": 5177.8,
@@ -20,10 +20,10 @@
       "change_pct": -0.84
     },
     "USD/KRW": {
-      "price": 1332.6,
+      "price": 1330.79,
       "prev_close": 1330.55,
-      "change": 2.05,
-      "change_pct": 0.15
+      "change": 0.24,
+      "change_pct": 0.02
     },
     "KOSPI 200": {
       "price": 786.79,
@@ -50,52 +50,52 @@
       "change_pct": 0.5
     },
     "Hang Seng": {
-      "price": 22723.81,
+      "price": 22603.66,
       "prev_close": 22496.09,
-      "change": 227.72,
-      "change_pct": 1.01
+      "change": 107.57,
+      "change_pct": 0.48
     },
     "Shanghai": {
-      "price": 3583.57,
+      "price": 3582.02,
       "prev_close": 3562.5,
-      "change": 21.07,
-      "change_pct": 0.59
+      "change": 19.52,
+      "change_pct": 0.55
     },
     "Crude Oil": {
-      "price": 77.74,
-      "prev_close": 78.93,
-      "change": -1.19,
-      "change_pct": -1.51
+      "price": 78.49,
+      "prev_close": 76.36,
+      "change": 2.13,
+      "change_pct": 2.79
     },
     "Gold": {
-      "price": 3521.6,
-      "prev_close": 3564.2,
-      "change": -42.6,
-      "change_pct": -1.2
+      "price": 3541.7,
+      "prev_close": 3533.6,
+      "change": 8.1,
+      "change_pct": 0.23
     },
     "JPY/KRW": {
       "price": 8.18,
       "prev_close": 8.18,
-      "change": 0.01,
-      "change_pct": 0.1
+      "change": 0.0,
+      "change_pct": 0.01
     },
     "EUR/KRW": {
-      "price": 1410.6,
+      "price": 1409.1,
       "prev_close": 1413.63,
-      "change": -3.03,
-      "change_pct": -0.21
+      "change": -4.53,
+      "change_pct": -0.32
     },
     "CNY/KRW": {
-      "price": 199.83,
+      "price": 199.84,
       "prev_close": 200.27,
-      "change": -0.44,
-      "change_pct": -0.22
+      "change": -0.43,
+      "change_pct": -0.21
     },
     "USD/JPY": {
-      "price": 162.3,
+      "price": 162.34,
       "prev_close": 162.74,
-      "change": -0.43,
-      "change_pct": -0.27
+      "change": -0.39,
+      "change_pct": -0.24
     },
     "10-Year Treasury": {
       "price": 5.06,
@@ -1979,7 +1979,7 @@
         1333.13,
         1327.73,
         1326.5,
-        1330.39
+        1330.26
       ],
       "c": [
         1503.35,
@@ -2106,7 +2106,7 @@
         1333.25,
         1337.14,
         1330.55,
-        1332.51
+        1330.79
       ],
       "src": "Yahoo Finance"
     },
@@ -3787,7 +3787,7 @@
         1333.25,
         1337.14,
         1330.55,
-        1332.51
+        1330.84
       ],
       "src": "Yahoo Finance"
     }
