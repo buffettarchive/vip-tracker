@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31T14:49+09:00",
+  "updated_at": "2026-12-31T14:59+09:00",
   "market": "KOSPI+KOSDAQ",
-  "last_seen": "20261231000392",
+  "last_seen": "20261231000403",
   "done": [
     "20261228000160",
     "20261228000180",
@@ -211,6 +211,25 @@
     "20261231000392"
   ],
   "disclosures": [
+    {
+      "rcept_no": "20261231000403",
+      "rcept_dt": "2026-12-31",
+      "corp_name": "HD현대",
+      "stock_code": "267250",
+      "market": "KOSPI",
+      "corp_code": "01205709",
+      "repror": "정기선",
+      "ofcps": "회장",
+      "rgist": "등기임원",
+      "main_shrholdr": "사실상지배주주",
+      "irds_cnt": "30,818",
+      "total_cnt": "7,668,803",
+      "irds_rate": "0.04",
+      "hold_rate": "9.71",
+      "method": "장내매수",
+      "pdf_url": "https://dart.fss.or.kr/pdf/download/pdf.do?rcp_no=20261231000403&dcm_no=11731699",
+      "dcm_no": "11731699"
+    },
     {
       "rcept_no": "20261231000381",
       "rcept_dt": "2026-12-31",
