@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T10:34:34Z",
+  "updated_at": "2026-12-31T11:35:05Z",
   "quotes": {
     "KOSPI": {
       "price": 5177.8,
@@ -20,10 +20,10 @@
       "change_pct": -0.84
     },
     "USD/KRW": {
-      "price": 1330.98,
+      "price": 1329.28,
       "prev_close": 1330.55,
-      "change": 0.43,
-      "change_pct": 0.03
+      "change": -1.27,
+      "change_pct": -0.1
     },
     "KOSPI 200": {
       "price": 786.79,
@@ -62,40 +62,40 @@
       "change_pct": 0.76
     },
     "Crude Oil": {
-      "price": 80.55,
+      "price": 81.06,
       "prev_close": 76.36,
-      "change": 4.19,
-      "change_pct": 5.49
+      "change": 4.7,
+      "change_pct": 6.16
     },
     "Gold": {
-      "price": 3574.9,
+      "price": 3563.6,
       "prev_close": 3533.6,
-      "change": 41.3,
-      "change_pct": 1.17
+      "change": 30.0,
+      "change_pct": 0.85
     },
     "JPY/KRW": {
-      "price": 8.17,
+      "price": 8.16,
       "prev_close": 8.18,
-      "change": -0.0,
-      "change_pct": -0.04
+      "change": -0.02,
+      "change_pct": -0.21
     },
     "EUR/KRW": {
-      "price": 1410.5,
+      "price": 1407.6,
       "prev_close": 1413.63,
-      "change": -3.13,
-      "change_pct": -0.22
+      "change": -6.03,
+      "change_pct": -0.43
     },
     "CNY/KRW": {
-      "price": 199.88,
+      "price": 199.49,
       "prev_close": 200.27,
-      "change": -0.39,
-      "change_pct": -0.19
+      "change": -0.78,
+      "change_pct": -0.39
     },
     "USD/JPY": {
-      "price": 162.52,
+      "price": 162.49,
       "prev_close": 162.74,
-      "change": -0.21,
-      "change_pct": -0.13
+      "change": -0.25,
+      "change_pct": -0.15
     },
     "10-Year Treasury": {
       "price": 5.06,
@@ -2106,7 +2106,7 @@
         1333.25,
         1337.14,
         1330.55,
-        1330.98
+        1329.44
       ],
       "src": "Yahoo Finance"
     },
@@ -3787,7 +3787,7 @@
         1333.25,
         1337.14,
         1330.55,
-        1330.98
+        1329.44
       ],
       "src": "Yahoo Finance"
     }
