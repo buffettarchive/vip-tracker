@@ -25,11 +25,15 @@ CSS = """<style>
 .rw .tl span{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
 .rw .tl b{font-weight:500}
 .rw .m13{border:1px solid #444a58;border-radius:12px;overflow:hidden;margin:6px 0 0}
+.rw .m13 table{table-layout:fixed}
+.rw .m13 th.mo{width:11%}
 .rw .m13 table{border-collapse:collapse}
-.rw .m13 th{padding:7px 12px;border-bottom:0}
+.rw .m13 th{padding:8px 16px;border-bottom:0}
 .rw .m13 th.grp{text-align:center;border-bottom:1px solid #444a58}
 .rw .m13 thead{border-bottom:1px solid #444a58}
-.rw .m13 td{padding:6px 12px;border-bottom:0;border-top:1px solid #2c303b}
+.rw .m13 td{padding:7px 16px;border-bottom:0;border-top:1px solid #2c303b}
+.rw .m13 thead tr:first-child th:nth-child(3),.rw .m13 thead tr:nth-child(2) th:nth-child(4),.rw .m13 tbody td:nth-child(5){border-left:1px solid #444a58}
+.rw .m13 thead tr:first-child th:nth-child(2),.rw .m13 thead tr:nth-child(2) th:nth-child(1),.rw .m13 tbody td:nth-child(2){border-left:1px solid #353945}
 .rw .m13 .mo,.rw .m13 th:first-child,.rw .m13 td:first-child{text-align:center}
 .rw .m13 .g1{background:#2a2e38}
 .rw .m13 tr.pv td{background:#3a3428}
