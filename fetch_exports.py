@@ -20,6 +20,7 @@
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -263,17 +264,48 @@ def fetch_trade():
             "rows": [[int(k)] + v for k, v in tr.items()]}
 
 
-# ── 국가별 수출입실적(nationtrade): 활용신청 승인 여부만 확인 (아직 저장, 표시하지 않음) ──
-def nation_ready():
-    try:
-        r = S.get(f"{BASE}/nationtrade/getNationtradeList", params={"serviceKey": KEY, "strtYymm": str(ym_add(CUR, -2)), "endYymm": str(ym_add(CUR, -2)), "cntyCd": "US"}, timeout=(20, 60))
-        root = ET.fromstring(r.text)
-        if root.tag == "OpenAPI_ServiceResponse":
-            log("국가별 API 미사용:", root.findtext(".//returnReasonCode"), root.findtext(".//returnAuthMsg"))
-        else:
-            log("국가별 API 사용 가능:", root.findtext(".//resultCode"), len(list(root.iter("item"))), "행")
-    except Exception as e:
-        log("국가별 API 확인 실패", type(e).__name__)
+# ── 국가별 수출입실적(15101612, nationtrade): 나라별 월간 수출, 수입, 무역수지 (달러, 원자료 그대로) ──
+NAT_START = 202301
+REGIONS = [   # 회원국이 분명한 묶음만 (산업부 9대 지역 중 중동, 중남미, CIS는 구성국 정의를 확인할 수 없어 묶지 않음)
+    {"id": "asean", "ko": "아세안 10개국", "en": "ASEAN (10)", "codes": ["BN", "KH", "ID", "LA", "MY", "MM", "PH", "SG", "TH", "VN"]},
+    {"id": "eu", "ko": "EU 27개국", "en": "EU (27)", "codes": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]},
+]
+
+
+def fetch_nation():
+    cache = load("exports_cache/nation.json", {})
+    names = load("exports_cache/nation_names.json", {})
+    last = ym_add(CUR, -1)
+    start = NAT_START if not cache else max(NAT_START, ym_add(last, -11))   # 처음이면 2023-01부터, 이후 최근 12개월 (정정, 늦은 공표 반영)
+    for s, e in windows(start, last, 3):
+        got = {}
+        for it in call("nationtrade/getNationtradeList", strtYymm=str(s), endYymm=str(e)):
+            y = (it.get("year") or "").strip()
+            cd = (it.get("statCd") or "").strip().upper()
+            if not re.fullmatch(r"\d{4}\.\d{2}", y) or not cd:
+                continue
+            ym = int(y.replace(".", ""))
+            if ym >= CUR:
+                continue
+            got.setdefault(str(ym), {})[cd] = [num(it.get("expDlr")), num(it.get("impDlr")), num(it.get("balPayments"))]
+            if it.get("statCdCntnKor1"):
+                names[cd] = it["statCdCntnKor1"].strip()
+        for ym, v in got.items():            # 받은 달은 통째로 바꿈. 아직 공표 전(0행)인 달은 없는 그대로 둠
+            cache[ym] = v
+    cache = dict(sorted(cache.items()))
+    json.dump(cache, open("exports_cache/nation.json", "w"), separators=(",", ":"), sort_keys=True)
+    json.dump(names, open("exports_cache/nation_names.json", "w"), ensure_ascii=False, indent=0, sort_keys=True)
+    en = json.load(open("exports_countries.json", encoding="utf-8"))["names"]
+    rows = [[int(ym), cd] + v for ym, m in cache.items() for cd, v in sorted(m.items()) if (v[0] or 0) or (v[1] or 0)]
+    used = sorted({r[1] for r in rows})
+    miss = [cd for cd in used if cd not in en]
+    if miss:
+        log("영문명 없는 국가 코드(코드로 표시):", ",".join(miss))
+    log(f"국가별 {start}~{last}: {len(cache)}개월, {len(used)}개 국가")
+    return {"meta": {"schema": 1, "updated": NOW.isoformat(timespec="minutes"), "source": "Korea Customs Service, data.go.kr 15101612 (by country)",
+                     "unit": "usd", "start": int(min(cache)), "asof": int(max(cache)), "fields": ["ym", "cd", "exp", "imp", "bal"],
+                     "countries": {cd: {"ko": names.get(cd, cd), "en": en.get(cd, cd)} for cd in used}, "regions": REGIONS},
+            "rows": rows}
 
 
 def main():
@@ -289,7 +321,12 @@ def main():
     trd = fetch_trade()
     c = save_if_changed("docs/exports_trade.json", trd)
     log(f"수출입 {trd['meta']['start']}~{trd['meta']['asof']}, 변경 {c}")
-    nation_ready()
+    try:                                     # 국가별은 새로 붙인 자료라 실패해도 나머지 수출 통계 갱신은 그대로
+        nat = fetch_nation()
+        d = save_if_changed("docs/exports_nation.json", nat)
+        log(f"국가별 {nat['meta']['start']}~{nat['meta']['asof']}, 행 {len(nat['rows'])}, 변경 {d}")
+    except (SystemExit, Exception) as e:
+        log("국가별 수집 실패, 이전 자료 유지:", str(e)[:200])
     log(f"잠정 최신 {prov['meta']['latest']}, 월별 {mon['meta']['start']}~{mon['meta']['asof']} 확정 {mon['meta']['final_through']}, "
         f"행 {len(prov['rows'])}/{len(mon['rows'])}, 변경 {a}/{b}, 호출 {CALLS[0]}회")
 

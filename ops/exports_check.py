@@ -173,6 +173,37 @@ if os.path.exists("docs/exports_trade.json"):
 else:
     warn("docs/exports_trade.json 없음")
 
+# ── 8c. 국가별 (나라 합 = 수출입총괄, 무역수지 = 수출 - 수입) ─────────
+if os.path.exists("docs/exports_nation.json"):
+    NT = load("docs/exports_nation.json")
+    if NT["meta"].get("fields") != ["ym", "cd", "exp", "imp", "bal"]:
+        crit(f"국가별 필드 {NT['meta'].get('fields')}")
+    TRm = {r[0]: r for r in TR["rows"]} if os.path.exists("docs/exports_trade.json") else {}
+    se, si, keys = {}, {}, set()
+    for ym, cd, ex, im, bal in NT["rows"]:
+        if (ym, cd) in keys:
+            crit(f"국가별 중복 {ym} {cd}")
+        keys.add((ym, cd))
+        if cd not in NT["meta"]["countries"]:
+            crit(f"국가 이름 없음 {cd}")
+        elif HANGUL.search(NT["meta"]["countries"][cd]["en"]):
+            crit(f"국가 영문명에 한글 {cd}")
+        if ex is not None and im is not None and bal is not None and abs(ex - im - bal) > 1:
+            crit(f"국가별 무역수지 != 수출 - 수입 {ym} {cd}")
+        se[ym] = se.get(ym, 0) + (ex or 0)
+        si[ym] = si.get(ym, 0) + (im or 0)
+    for ym in se:
+        t = TRm.get(ym)
+        if t is None:
+            warn(f"국가별 {ym}의 수출입총괄 값 없음")
+        elif abs(se[ym] - t[1]) > 1000 or abs(si[ym] - t[2]) > 1000:
+            crit(f"국가별 합 != 수출입총괄 {ym}: 수출 {se[ym]:,} vs {t[1]:,}, 수입 {si[ym]:,} vs {t[2]:,}")
+    for rg in NT["meta"].get("regions", []):
+        if not rg.get("ko") or not rg.get("en") or HANGUL.search(rg["en"]) or len(set(rg["codes"])) != len(rg["codes"]):
+            crit(f"지역 정의 {rg.get('id')}")
+    if se and NT["meta"]["asof"] != max(se):
+        crit(f"국가별 asof {NT['meta']['asof']} != 마지막 달 {max(se)}")
+
 # ── 9~10. 분류, 라벨 ──────────────────────────────────────────
 seen = {}
 for d in TAX["industries"]:
