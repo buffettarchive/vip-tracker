@@ -60,11 +60,21 @@ def main():
         rows.append((it, v, p, (v / p - 1) * 100 if (v and p) else None))
     MOM = {it["id"]: ((A[(ym, sp, it["id"])] / A[(pmo, sp, it["id"])] - 1) * 100 if A.get((ym, sp, it["id"])) and A.get((pmo, sp, it["id"])) else None) for it in items}
     tot = rows[0]
+    # 12월 월간 발표면 같은 A 자료의 1~12월 월간치 합으로 연간 (12개월이 모두 있는 품목만)
+    yr = []
+    if sp == "full" and m == 12:
+        for it in items:
+            cur_ = [A.get((y * 100 + k, "full", it["id"])) for k in range(1, 13)]
+            pre_ = [A.get(((y - 1) * 100 + k, "full", it["id"])) for k in range(1, 13)]
+            if all(cur_) and all(pre_):
+                yr.append((it, sum(cur_), sum(pre_), (sum(cur_) / sum(pre_) - 1) * 100))
+    yt = yr[0] if yr and yr[0][0]["id"] == "total" else None
     movers = sorted([r for r in rows[1:] if r[3] is not None and r[1] >= 300000], key=lambda r: -r[3])
     lead_item = movers[0] if movers else None
     title = f"Korea Exports {span_txt}: {tot[3]:+.1f}% Year on Year" if tot[3] is not None else f"Korea Exports {span_txt}"
     one = (f"Korea exports {span_txt}: ${tot[1] / 1e6:,.1f}B, {tot[3]:+.1f}% y/y. "
            + (f"{lead_item[0]['en']} {lead_item[3]:+.1f}%. " if lead_item else "")
+           + (f"Full year {y}: ${yt[1] / 1e6:,.1f}B, {yt[3]:+.1f}%. " if yt else "")
            + "The KRX stocks most exposed:")
     t = "<tr><th>Item</th><th>Exports ($M)</th><th>Year Ago ($M)</th><th>YoY</th><th>MoM</th><th>Share</th></tr>" + "".join(
         f'<tr><td>{esc(it["en"])}</td><td>{v / 1e3:,.1f}</td><td>{p / 1e3:,.1f}</td><td>{pct(c)}</td><td>{pct(MOM.get(it["id"]))}</td><td>{"" if it["id"] == "total" else f"{v / tot[1] * 100:.1f}%"}</td></tr>'
@@ -87,9 +97,15 @@ def main():
     summary = ('<div class="tiles">' + tile("Exports", f"${tot[1] / 1e6:,.1f}B") + tile("YoY", pct(tot[3])) + tile(f"vs {pmn}", pct(MOM.get("total")))
                + tile("Top Gainers, YoY", "<br>".join(f"{esc(r[0]['en'])} {pct(r[3])}" for r in up_) or "-")
                + tile("Top Decliners, YoY", "<br>".join(f"{esc(r[0]['en'])} {pct(r[3])}" for r in dn_) or "-") + "</div>")
+    year_html = ""
+    if yt:
+        year_html = (f"<h2>Full Year {y}</h2><p>Exports for {y} were ${yt[1] / 1e6:,.1f}B against ${yt[2] / 1e6:,.1f}B in {y - 1}, {yt[3]:+.1f}%, the sum of the twelve monthly figures.</p>"
+                     + '<table id="yt"><tr><th>Item</th><th>' + str(y) + ' ($M)</th><th>' + str(y - 1) + ' ($M)</th><th>YoY</th><th>Share</th></tr>' + "".join(
+                         f'<tr><td>{esc(it["en"])}</td><td>{v / 1e3:,.1f}</td><td>{p / 1e3:,.1f}</td><td>{pct(c)}</td><td>{"" if it["id"] == "total" else f"{v / yt[1] * 100:.1f}%"}</td></tr>' for it, v, p, c in yr)
+                     + '</table><p class="sm"><button class="ex" type="button" data-copy="#yt">Copy Table</button></p>')
     body = (f"<h1>{esc(title)}</h1>" + summary + f"<p>Exports for {span_txt} were ${tot[1] / 1e6:,.1f}B against ${tot[2] / 1e6:,.1f}B a year earlier. "
             f"</p>"
-            f'<table id="rt">{t}</table><p class="sm"><button class="ex" type="button" data-copy="#rt">Copy Table</button></p>' + "".join(sec) +
+            f'<table id="rt">{t}</table><p class="sm"><button class="ex" type="button" data-copy="#rt">Copy Table</button></p>' + year_html + "".join(sec) +
             '<p class="sm"><a href="exports.html">All Export Data</a></p>')
     head, header, foot = shell()
     key = f"{ym // 100}-{ym % 100:02d}-{sp}"
