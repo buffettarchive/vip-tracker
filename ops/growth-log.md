@@ -983,3 +983,14 @@ Before -> After
 - 벤치마크: Finviz MU 스냅숏의 배당 칸(Dividend Est. 0.75 (0.11%), Dividend TTM, Ex-Date, Gr. 3/5Y, Payout)은 모두 주당 값이고 배당 차트 보기(?ty=dv)로 연결. StockAnalysis 삼성전자 배당 하위 페이지 /quote/krx/005930/dividend/ title Samsung Electronics (KRX:005930) Dividend History, Dates & Yield, 표 열 Ex-Dividend Date, Cash Amount, Record Date, Pay Date 20행.
 - 한 일: 해외 이용자가 들어온 /stock/067900/ 스냅숏 Dividend FY에 1,809,965,900(공시 주당배당금 칸에 배당총액이 적힌 값)이 그대로 나가던 것을 고침. 주당배당금이 주가의 25%를 넘으면 표시하지 않음(스크리너 Dividend % 규칙과 같음). 해당 6종목: 067900, 015360, 001130, 035810, 134380, 381970. 커밋 976d614d, 6f47781b(동시 실행된 i18n 빌드가 덮어써 다시 반영).
 - 제안: 1) 종목별 배당 하위 주소 /stock/<code>/dividend/(StockAnalysis 형식, calendar.json 배당 결정 공시 기반) 2) 메인 페이지 05930 등 1~3위 노출 페이지 meta description을 숫자 우선으로(상위 20 포함) 3) AI Assistant 유입 대비 llms.txt에 종목 페이지 하위 주소 안내 추가.
+
+## 2027-01-01 일일 성장 업무
+
+- 해외 실제 이용자(GA4, 12/31 하루): 참여 사용자 4명(미국 Port Orchard 20초, Sandy Springs 45초, Springfield 19초, 인도 Hyderabad 7초), 도시별 평균 단순평균 약 23초. 제외: Glenview 3, Council Bluffs 1, Karachi 1, (not set) 1(모두 비참여). 전일(12/30) 1명(Montreal 1분 44초). 소스: direct 19세션, chatgpt.com/ai-assistant 4(참여 2, 8초), ig/social 3, m.facebook.com 1, google/organic 0.
+- 페이지(12/31 전체): / 10명 4초, /screener.html 5명 5분 13초, /stock/040160/ 2명 10초.
+- 28일(12/4~12/31): 활성 234, 참여 세션 136 중 한국 101, 해외 35. 미국 98명 중 참여 13(평균 4초).
+- 한국(12/31): 활성 9, 참여 세션 6, 평균 4분 47초.
+- Search Console: 12/30(최신 완결) 클릭 0, 노출 8, 순위 8.8. 12/29 노출 17, 19.2. 12/31 잠정 노출 4, 6.8. 국가(12/30): 미국 5(10.4위), 아르헨티나, 폴란드, 호주 각 1. 검색어: how much is samsung worth 1위, hymtf stock price 1위(/stock/005380/ 노출 3, 1.0위), samsung stock 4위, hyundai motor group ticker 2위(12/31). 28일(12/3~12/30) 클릭 18, 노출 4.18천, CTR 0.4%, 순위 11.7. 색인(12/28 기준) 생성 2.54천, 미생성 1.29천(변화 없음).
+- 벤치마크: Finviz 홈(신호 표, Headlines, Earnings Release, Insider 표) 우리 홈과 구성 동일 확인. StockAnalysis 현대차 /quote/krx/005380/ title Hyundai Motor Company (KRX:005380) Stock Price, Chart & News, 영문 News 헤드라인 20건, HYMTF 등 미국 OTC 심볼 언급 없음.
+- 한 일: 머리말 시장 상태가 1/1 휴장일에 Market Open으로 나가던 것 수정(docs/fv.js). 확인된 휴장일만 반영: 2026-12-31(연말 휴장), 2027-01-01, 02-08, 02-09, 03-01, 05-03, 05-05, 07-19, 09-14~16. 1/4 첫 거래일 10:00 개장 반영. 커밋 23cd3cde, 라이브 /ko/ 장 마감 표시 확인, 콘솔 오류 없음. 부처님오신날, 광복절, 개천절, 한글날, 성탄절 대체공휴일과 2027 연말 휴장은 확인 못해 미반영.
+- 제안: 1) /stock/005380/ 등 미국 OTC 심볼 검색(hymtf) 대응, OTC Markets에서 확인된 심볼만 Listing 줄에 표기 2) 종목 페이지 영문 뉴스 헤드라인 보강(StockAnalysis News 섹션) 3) 홈 / 체류 4초 개선: 첫 화면 신호 표 종목 링크에 Finviz식 호버 미니 차트 여부 측정 후 복제 검토.
