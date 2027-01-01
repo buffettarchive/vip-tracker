@@ -71,15 +71,15 @@ def num(s):
 def call(path, **params):
     if CALLS[0] >= MAX_CALLS:
         raise SystemExit(f"호출 상한 {MAX_CALLS}회 도달")
-    for attempt in range(3):
+    for attempt in range(5):                 # data.go.kr 연결 시간 초과가 잦아 간격을 늘려 5회
         CALLS[0] += 1
         time.sleep(0.25)
         try:
-            r = S.get(f"{BASE}/{path}", params={"serviceKey": KEY, **params}, timeout=90)
+            r = S.get(f"{BASE}/{path}", params={"serviceKey": KEY, **params}, timeout=(20, 90))
             root = ET.fromstring(r.text)
         except Exception as e:
             log("요청 실패", path, params, type(e).__name__)
-            time.sleep(3 * (attempt + 1))
+            time.sleep(min(60, 15 * (attempt + 1)))
             continue
         if root.tag == "OpenAPI_ServiceResponse":
             raise SystemExit(f"게이트웨이 오류 {root.findtext('.//returnReasonCode')} {root.findtext('.//returnAuthMsg')}")
@@ -87,7 +87,7 @@ def call(path, **params):
         if code != "00":
             raise SystemExit(f"API 오류 {path} {params}: {code} {root.findtext('.//resultMsg')}")
         return [{c.tag: (c.text or "").strip() for c in it} for it in root.iter("item")]
-    raise SystemExit(f"3회 실패 {path} {params}")
+    raise SystemExit(f"5회 실패 {path} {params}")
 
 
 def ym_add(ym, n):
