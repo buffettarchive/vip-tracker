@@ -63,6 +63,20 @@ table.gt td:first-child{padding-left:6px;border-left:1px solid var(--line)}
 table.gt td:last-child{border-right:1px solid var(--line)}
 table.gt td:nth-child(2){text-align:left}
 .gt.tr td:nth-child(2),.gt.tr th:nth-child(2){text-align:right}
+.m13h{font-size:16px;line-height:24px;font-weight:600;color:var(--tx);margin:22px 0 10px}
+.m13{border:1px solid #444a58;border-radius:12px;overflow:hidden;max-width:860px}
+.m13 table{width:100%;border-collapse:collapse;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
+.m13 th{font-weight:500;color:#c3c6d0;padding:7px 12px;text-align:right;white-space:nowrap}
+.m13 th.grp{text-align:center;border-bottom:1px solid #444a58}
+.m13 thead{border-bottom:1px solid #444a58}
+.m13 td{padding:6px 12px;text-align:right;color:var(--tx);border-top:1px solid #2c303b;white-space:nowrap}
+.m13 .mo{text-align:center}
+.m13 .g1{background:#2a2e38}
+.m13 tr.pv td{background:#3a3428}
+.m13 tr.pv td.g1{background:#413a2c}
+.m13 .up{color:#34c062}.m13 .dn{color:#fb5057}
+.m13n{font-size:12px;line-height:18px;color:#868ea5;margin:8px 0 0}
+.gt.geo td:nth-child(2) a.rg{font-weight:600}
 table.gt tbody tr:first-child td{border-top:1px solid var(--line)}
 table.gt tbody tr:first-child td:first-child{border-radius:6px 0 0 0}
 table.gt tbody tr:first-child td:last-child{border-radius:0 6px 0 0}
@@ -170,10 +184,10 @@ table.gt tr.tot td{font-weight:600}
 <script>
 (function(){
   var F = window.FV, T = F.T, E = F.esc, KO = F.KO, $ = function(s){ return document.querySelector(s); };
-  var P = new URLSearchParams(location.search), V0 = {ind: 1, prov: 1, hs: 1, firm: 1, tr: 1}, view = V0[P.get("v")] ? P.get("v") : "co";
+  var P = new URLSearchParams(location.search), V0 = {ind: 1, prov: 1, hs: 1, firm: 1, tr: 1, geo: 1}, view = V0[P.get("v")] ? P.get("v") : "co";
   var cQ = P.get("v") ? "" : (P.get("q") || "");
   var FIRM = null, FA = {}, fSort = ({yoy: "yoy", y3: "y3", ttm: "ttm"})[P.get("fo")] || "latest_usd", fDir = -1, fQ = P.get("q") || "", fG = P.get("g") || "", fS = "", selFirm = P.get("code") || "";
-  var TRD = null, TA = {}, trS = ({imp: "imp", bal: "bal"})[P.get("s")] || "exp", CO, CA = {}, HSD, PROV, MON, PA = {}, MA = {}, ITEMS, INDS, sortKey = null, sortDir = -1, selItem = P.get("i") || "total", rng = "all";
+  var NTD = null, NA = {}, gSel = P.get("c") || "", TRD = null, TA = {}, trS = ({imp: "imp", bal: "bal"})[P.get("s")] || "exp", CO, CA = {}, HSD, PROV, MON, PA = {}, MA = {}, ITEMS, INDS, sortKey = null, sortDir = -1, selItem = P.get("i") || "total", rng = "all";
 
   function ym_add(ym, n){ var t = Math.floor(ym / 100) * 12 + ym % 100 - 1 + n; return Math.floor(t / 12) * 100 + t % 12 + 1; }
   function ymTxt(ym){ return Math.floor(ym / 100) + "-" + String(ym % 100).padStart(2, "0"); }
@@ -188,7 +202,7 @@ table.gt tr.tot td{font-weight:600}
   function nm(x){ return KO ? x.ko : x.en; }
 
   function tabs(){
-    $("#tabs").innerHTML = [["co", "By Company", "종목별"], ["firm", "Company Estimates (Region)", "기업별 추정 (지역)"], ["prov", "10-Day Provisional", "10일 잠정"], ["tr", "Exports and Imports", "수출입, 무역수지"], ["ind", "Monthly by Industry", "업종별 월간"], ["hs", "Monthly by Product (HS)", "품목별 월간 (HS)"]].filter(function(t){ return (t[0] !== "co" || CO) && (t[0] !== "hs" || HSD) && (t[0] !== "firm" || FIRM) && (t[0] !== "tr" || TRD); }).map(function(t){
+    $("#tabs").innerHTML = [["co", "By Company", "종목별"], ["firm", "Company Estimates (Region)", "기업별 추정 (지역)"], ["prov", "10-Day Provisional", "10일 잠정"], ["tr", "Exports and Imports", "수출입, 무역수지"], ["geo", "By Country", "국가별"], ["ind", "Monthly by Industry", "업종별 월간"], ["hs", "Monthly by Product (HS)", "품목별 월간 (HS)"]].filter(function(t){ return (t[0] !== "co" || CO) && (t[0] !== "hs" || HSD) && (t[0] !== "firm" || FIRM) && (t[0] !== "tr" || TRD) && (t[0] !== "geo" || NTD); }).map(function(t){
       return '<a href="' + T("", "ko/") + 'exports.html' + (t[0] === "co" ? "" : "?v=" + t[0]) + '"' + (t[0] === view ? ' class="on"' : "") + ' data-v="' + t[0] + '">' + T(t[1], t[2]) + "</a>";
     }).join("");
     [].forEach.call($("#tabs").querySelectorAll("a"), function(a){ a.addEventListener("click", function(e){ e.preventDefault(); view = a.dataset.v; selItem = view === "hs" ? HSD.meta.products[0].id : view === "co" ? "" : "total"; sortKey = null; P = new URLSearchParams(a.getAttribute("href").split("?")[1] || ""); history.replaceState(null, "", a.getAttribute("href")); render(); }); });
@@ -235,6 +249,30 @@ table.gt tr.tot td{font-weight:600}
     var pts = [];
     for (var m = PROV.meta.start; m <= PROV.meta.latest.ym; m = ym_add(m, 1)){ var v = PA[m + "|full|" + it.id]; if (v != null) pts.push([m, v * 1000]); }
     chart(nm(it) + T(", full month exports", ", 월간 수출액"), pts, T("Full month values of the 10-day provisional series (", "10일 잠정 통계의 월간 값 (") + UNIT + ")");
+    var lf = PROV.meta.latest.span === "full" ? PROV.meta.latest.ym : ym_add(PROV.meta.latest.ym, -1);
+    $("#qt").innerHTML = m13(nm(it), function(ym){ var v = PA[ym + "|full|" + it.id]; return v == null ? null : v * 1000; }, lf, MON.meta.final_through);
+  }
+
+  // ── Monthly exports, last 13 months (monthly and 12-month totals, computed from the raw series) ──
+  var MONL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function m13(subject, get, last, fin){
+    function ttm(ym){ var s = 0; for (var i = 0; i < 12; i++){ var v = get(ym_add(ym, -i)); if (v == null) return null; s += v; } return s; }
+    function pf(x){ return x == null || !isFinite(x) ? "-" : (x > 0 ? "+" : "") + x.toFixed(1); }
+    function td(x, g){ return '<td class="' + (g ? "g1 " : "") + cls(x) + '">' + pf(x) + "</td>"; }
+    var rows = [], pv = null;
+    for (var i = 12; i >= 0; i--){
+      var ym = ym_add(last, -i), v = get(ym); if (v == null) continue;
+      var t = ttm(ym), prov = ym > fin; if (prov) pv = ym;
+      rows.push('<tr' + (prov ? ' class="pv"' : "") + '><td class="mo">' + String(Math.floor(ym / 100)).slice(2) + "." + String(ym % 100).padStart(2, "0") + (prov ? "*" : "") + "</td>" +
+        '<td class="g1">' + Math.round(v / 1e6).toLocaleString("en-US") + "</td>" + td(chg(v, get(ym_add(ym, -12))) , 1) + td(chg(v, get(ym_add(ym, -1))), 1) +
+        "<td>" + (t == null ? "-" : Math.round(t / 1e6).toLocaleString("en-US")) + "</td>" + td(chg(t, ttm(ym_add(ym, -12)))) + td(chg(t, ttm(ym_add(ym, -1)))) + "</tr>");
+    }
+    if (!rows.length) return "";
+    var u = T("$M", "M USD");
+    return '<h3 class="m13h">' + T("Monthly Exports (Last 13 Months)", "월간 수출 실적 (최근 13월)") + (subject ? ": " + E(subject) : "") + "</h3>" +
+      '<div class="m13"><table><thead><tr><th rowspan="2" class="mo">' + T("Month", "월") + '</th><th colspan="3" class="grp g1">' + T("Monthly (", "월간 (") + u + ')</th><th colspan="3" class="grp">' + T("12-Month Total (", "12개월 누적 (") + u + ")</th></tr>" +
+      '<tr><th class="g1">' + T("Exports", "수출액") + '</th><th class="g1">YoY (%)</th><th class="g1">MoM (%)</th><th>' + T("Exports", "수출액") + "</th><th>YoY (%)</th><th>MoM (%)</th></tr></thead><tbody>" + rows.join("") + "</tbody></table></div>" +
+      (pv ? '<p class="m13n">' + T("* Provisional as of end-" + MONL[pv % 100 - 1], "※ *" + (pv % 100) + "월 말 기준 잠정치") + "</p>" : "");
   }
 
   // ── Exports, imports and trade balance (customs totals) ──────
@@ -263,6 +301,40 @@ table.gt tr.tot td{font-weight:600}
     var sel = S3.filter(function(x){ return x[0] === trS; })[0] || S3[0], pts = [];
     for (var mm = TRD.meta.start; mm <= asof; mm = ym_add(mm, 1)){ var v = tv(mm, sel[2]); if (v != null) pts.push([mm, v]); }
     chart(sel[1] + T(", monthly", ", 월간"), pts, T("Monthly exports, imports and trade balance (", "월간 수출, 수입, 무역수지 (") + UNIT + ")");
+    $("#qt").innerHTML = m13(T("Total", "전체"), function(ym){ return tv(ym, 0); }, asof, MON.meta.final_through);
+  }
+
+  // ── By country (customs by-country series) ───────────────────
+  function gUnits(){
+    var u = NTD.meta.regions.map(function(r){ return {id: "r:" + r.id, ko: r.ko, en: r.en, codes: r.codes, rg: 1}; });
+    Object.keys(NTD.meta.countries).forEach(function(cd){ u.push({id: cd, ko: NTD.meta.countries[cd].ko, en: NTD.meta.countries[cd].en, codes: [cd]}); });
+    return u;
+  }
+  function gv(ym, u, j){ var s = 0, any = false; u.codes.forEach(function(cd){ var r = NA[ym + "|" + cd]; if (r && r[j] != null){ s += r[j]; any = true; } }); return any ? s : null; }
+  function geoView(){
+    var asof = NTD.meta.asof, months = [];
+    for (var m = asof; months.length < 36 && m >= NTD.meta.start; m = ym_add(m, -1)) months.push(m);
+    var gm = +(P.get("m") || asof); if (months.indexOf(gm) < 0) gm = asof;
+    $("#filt").innerHTML = '<label for="gm">' + T("Month", "월") + '</label><select id="gm">' + months.map(function(m){ return '<option value="' + m + '"' + (m === gm ? " selected" : "") + ">" + ymTxt(m) + "</option>"; }).join("") + "</select>" +
+      '<span class="st">' + T("Latest by-country data: ", "국가별 최신 자료: ") + ymTxt(asof) + T(". Unit: ", ". 단위: ") + UNIT + "</span>";
+    $("#gm").onchange = function(){ P.set("m", this.value); P.set("v", "geo"); history.replaceState(null, "", location.pathname + "?" + P.toString()); render(); };
+    var U = gUnits(), tot = TA[gm] ? TA[gm][0] : null, py = ym_add(gm, -12);
+    var rows = U.map(function(u){ var e = gv(gm, u, 0), i = gv(gm, u, 1); return {u: u, e: e, ey: chg(e, gv(py, u, 0)), i: i, iy: chg(i, gv(py, u, 1)), b: gv(gm, u, 2), sh: e != null && tot ? e / tot * 100 : null}; })
+      .filter(function(r){ return r.e; }).sort(function(a, b){ return b.e - a.e; }).slice(0, 52);
+    if (!gSel || !U.some(function(u){ return u.id === gSel; })) gSel = rows.length ? rows.filter(function(r){ return !r.u.rg; })[0].u.id : "";
+    var cols = [T("No.", "번호"), T("Country or Region", "국가, 지역"), T("Exports", "수출"), T("YoY", "전년 대비"), T("Imports", "수입"), T("YoY", "전년 대비"), T("Trade Balance", "무역수지"), T("Share of Exports", "수출 비중")];
+    $("#view").innerHTML = '<table class="gt geo"><thead><tr>' + cols.map(function(c){ return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.map(function(r, k){
+      return '<tr class="' + (r.u.id === gSel ? "sel" : "") + '"><td>' + (k + 1) + '</td><td><a data-g="' + E(r.u.id) + '"' + (r.u.rg ? ' class="rg" title="' + E(r.u.codes.map(function(cd){ var c = NTD.meta.countries[cd]; return c ? nm(c) : cd; }).join(", ")) + '"' : "") + ">" + E(nm(r.u)) + "</a></td>" +
+        '<td title="' + raw(r.e) + '">' + amt(r.e) + '</td><td class="' + cls(r.ey) + '">' + pct(r.ey) + "</td>" +
+        "<td" + (r.i != null ? ' title="' + raw(r.i) + '"' : "") + ">" + amt(r.i) + '</td><td class="' + cls(r.iy) + '">' + pct(r.iy) + "</td>" +
+        '<td class="' + cls(r.b) + '">' + amt(r.b) + "</td><td>" + pct(r.sh) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+    [].forEach.call($("#view").querySelectorAll("a[data-g]"), function(a){ a.addEventListener("click", function(){ gSel = a.dataset.g; P.set("c", gSel); history.replaceState(null, "", location.pathname + "?" + P.toString()); render(); }); });
+    var su = U.filter(function(u){ return u.id === gSel; })[0], pts = [];
+    if (!su) return;
+    for (var mm = NTD.meta.start; mm <= asof; mm = ym_add(mm, 1)){ var v = gv(mm, su, 0); if (v != null) pts.push([mm, v]); }
+    chart(nm(su) + T(", monthly exports", ", 월간 수출액"), pts, T("Monthly exports by destination (", "국가별 월간 수출 (") + UNIT + ")");
+    $("#qt").innerHTML = m13(nm(su), function(ym){ return gv(ym, su, 0); }, asof, MON.meta.final_through);
   }
 
   // ── Monthly industries ───────────────────────────────────────
@@ -311,6 +383,7 @@ table.gt tr.tot td{font-weight:600}
     var pts = [];
     for (var m = MON.meta.start; m <= asof; m = ym_add(m, 1)){ var v = mv(m, d.id); if (v != null) pts.push([m, v]); }
     var note = KO ? d.note_ko : d.note_en;
+    $("#qt").innerHTML = m13(nm(d), function(ym){ return mv(ym, d.id); }, asof, fin);
     chart(nm(d) + T(", monthly exports", ", 월간 수출액"), pts, (view === "hs" ? T("Monthly exports by HS code (", "HS 품목별 월간 수출 (") : T("Monthly exports by nature classification (", "성질별 월간 수출 (")) + UNIT + ")" + (note ? ". " + note : ""));
   }
 
@@ -485,11 +558,11 @@ table.gt tr.tot td{font-weight:600}
   function render(){
     $("#tabs").querySelectorAll("a").forEach(function(a){ a.classList.toggle("on", a.dataset.v === view); });
     $("#qt").innerHTML = "";
-    if (view === "co") coView(); else if (view === "firm") firmView(); else if (view === "prov") provView(); else if (view === "tr") trView(); else indView();
+    if (view === "co") coView(); else if (view === "firm") firmView(); else if (view === "prov") provView(); else if (view === "tr") trView(); else if (view === "geo") geoView(); else indView();
   }
 
   var bust = Math.floor(Date.now() / 300000);
-  Promise.all([fetch("exports_prov.json?t=" + bust).then(function(r){ return r.json(); }), fetch("exports_monthly.json?t=" + bust).then(function(r){ return r.json(); })].concat(["exports_co.json", "exports_hs.json", "exports_company.json", "exports_trade.json"].map(function(u){ return fetch(u + "?t=" + bust).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }))).then(function(res){
+  Promise.all([fetch("exports_prov.json?t=" + bust).then(function(r){ return r.json(); }), fetch("exports_monthly.json?t=" + bust).then(function(r){ return r.json(); })].concat(["exports_co.json", "exports_hs.json", "exports_company.json", "exports_trade.json", "exports_nation.json"].map(function(u){ return fetch(u + "?t=" + bust).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }))).then(function(res){
     PROV = res[0]; MON = res[1];
     PROV.rows.forEach(function(r){ PA[r[0] + "|" + r[1] + "|" + r[2]] = r[3]; });
     MON.rows.forEach(function(r){ MA[r[0] + "|" + r[1]] = r[2]; });
@@ -498,8 +571,10 @@ table.gt tr.tot td{font-weight:600}
     if (CO) CO.rows.forEach(function(r){ CA[r[0] + "|" + r[1]] = r[2]; });
     TRD = res[5] && res[5].rows && res[5].rows.length ? res[5] : null;
     if (TRD) TRD.rows.forEach(function(r){ TA[r[0]] = r.slice(1); });
+    NTD = res[6] && res[6].rows && res[6].rows.length && TRD ? res[6] : null;
+    if (NTD) NTD.rows.forEach(function(r){ NA[r[0] + "|" + r[1]] = r.slice(2); });
     if (HSD) HSD.rows.forEach(function(r){ MA[r[0] + "|" + r[1]] = r[2]; });
-    if (view === "co" && !CO || view === "hs" && !HSD || view === "firm" && !FIRM || view === "tr" && !TRD) view = "prov";
+    if (view === "co" && !CO || view === "hs" && !HSD || view === "firm" && !FIRM || view === "tr" && !TRD || view === "geo" && !NTD) view = "prov";
     ITEMS = PROV.meta.items; INDS = MON.meta.industries;
     tabs(); notes(); render();
   }).catch(function(){ $("#view").innerHTML = '<div class="empty">' + T("Export data could not be loaded.", "수출 통계를 불러오지 못했습니다.") + "</div>"; });

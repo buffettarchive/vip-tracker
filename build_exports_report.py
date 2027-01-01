@@ -24,6 +24,19 @@ CSS = """<style>
 .rw .tl{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#22262f;font-size:13px;line-height:19px}
 .rw .tl span{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
 .rw .tl b{font-weight:500}
+.rw .m13{border:1px solid #444a58;border-radius:12px;overflow:hidden;margin:6px 0 0}
+.rw .m13 table{border-collapse:collapse}
+.rw .m13 th{padding:7px 12px;border-bottom:0}
+.rw .m13 th.grp{text-align:center;border-bottom:1px solid #444a58}
+.rw .m13 thead{border-bottom:1px solid #444a58}
+.rw .m13 td{padding:6px 12px;border-bottom:0;border-top:1px solid #2c303b}
+.rw .m13 .mo,.rw .m13 th:first-child,.rw .m13 td:first-child{text-align:center}
+.rw .m13 .g1{background:#2a2e38}
+.rw .m13 tr.pv td{background:#3a3428}
+.rw .m13 tr.pv td.g1{background:#413a2c}
+.rw .m13n{font-size:12px;color:#868ea5;margin:8px 0 0}
+.rw details{margin:6px 0}
+.rw summary{cursor:pointer;color:var(--tx2)}
 </style>
 """
 
@@ -35,6 +48,42 @@ def pct(v):
 def exp_href(code):
     """종목의 수출 화면으로 바로: 수출 하위 페이지가 있으면 그곳, 없으면 종목 페이지의 수출 칸"""
     return f"stock/{code}/exports/" if os.path.isfile(f"docs/stock/{code}/exports/index.html") else f"stock/{code}/#exports"
+
+
+def ym_add(ym, n):
+    y_, m_ = divmod(ym // 100 * 12 + ym % 100 - 1 + n, 12)
+    return y_ * 100 + m_ + 1
+
+
+def m13_html(get, last, fin):
+    """월간 수출 실적 (최근 13월): 월간 수출액, 전년 대비, 전월 대비와 12개월 누적, 누적 전년 대비, 누적 전월 대비. get(ym)은 달러 또는 None"""
+    def ttm(ym):
+        v_ = [get(ym_add(ym, -i)) for i in range(12)]
+        return None if any(x is None for x in v_) else sum(v_)
+
+    def ch(a, b):
+        return (a / b - 1) * 100 if a is not None and b else None
+
+    def td(x, g=False):
+        c_ = "up" if x is not None and x > 0 else "dn" if x is not None and x < 0 else ""
+        return f'<td class="{"g1 " if g else ""}{c_}">{"-" if x is None else f"{x:+.1f}"}</td>'
+    rows_, pv = [], None
+    for i in range(12, -1, -1):
+        ym_ = ym_add(last, -i)
+        v = get(ym_)
+        if v is None:
+            continue
+        t_, prov = ttm(ym_), ym_ > fin
+        if prov:
+            pv = ym_
+        rows_.append(f'<tr{" class=\"pv\"" if prov else ""}><td class="mo">{str(ym_ // 100)[2:]}.{ym_ % 100:02d}{"*" if prov else ""}</td>'
+                     f'<td class="g1">{round(v / 1e6):,}</td>{td(ch(v, get(ym_add(ym_, -12))), True)}{td(ch(v, get(ym_add(ym_, -1))), True)}'
+                     f'<td>{"-" if t_ is None else f"{round(t_ / 1e6):,}"}</td>{td(ch(t_, ttm(ym_add(ym_, -12))))}{td(ch(t_, ttm(ym_add(ym_, -1))))}</tr>')
+    if not rows_:
+        return ""
+    return ('<div class="m13"><table><thead><tr><th rowspan="2" class="mo">Month</th><th colspan="3" class="grp g1">Monthly ($M)</th><th colspan="3" class="grp">12-Month Total ($M)</th></tr>'
+            '<tr><th class="g1">Exports</th><th class="g1">YoY (%)</th><th class="g1">MoM (%)</th><th>Exports</th><th>YoY (%)</th><th>MoM (%)</th></tr></thead><tbody>'
+            + "".join(rows_) + "</tbody></table></div>" + (f'<p class="m13n">* Provisional as of end-{MON[pv % 100 - 1]}</p>' if pv else ""))
 
 
 def main():
@@ -119,6 +168,57 @@ def main():
         c_, p_ = tm
         trade_html = (f"<h2>Exports, Imports and Trade Balance</h2><p>Imports for {span_txt} were ${c_[1] / 1e9:,.1f}B, {(c_[1] / p_[1] - 1) * 100:+.1f}% year on year, "
                       f"for a {bal_txt(c_[2])} against a {bal_txt(p_[2])} a year earlier.</p>" + trade_table("tt", c_, p_, MON[m - 1][:3] + f" {y}", MON[m - 1][:3] + f" {y - 1}"))
+    # 월간 수출 실적 (최근 13월): 같은 A 자료의 월간 값(full)으로, 확정 전 달은 * 잠정
+    try:
+        fin = json.load(open("docs/exports_monthly.json", encoding="utf-8"))["meta"]["final_through"]
+    except Exception:
+        fin = 0
+    lastf = ym if sp == "full" else ym_add(ym, -1)
+    getA = lambda iid: (lambda q: (A[(q, "full", iid)] * 1000) if A.get((q, "full", iid)) is not None else None)
+    m13_total = m13_html(getA("total"), lastf, fin)
+    m13_html_ = ""
+    if m13_total:
+        m13_html_ = ("<h2>Monthly Exports (Last 13 Months)</h2>" + m13_total
+                     + "".join(f"<details><summary>{esc(it['en'])}</summary>{m13_html(getA(it['id']), lastf, fin)}</details>" for it in items[1:] if A.get((lastf, "full", it["id"])) is not None))
+    # 국가별 (관세청 국가별 수출입실적): 가장 최근 공표 달, 전년 같은 달과 비교. 연간은 12개월이 모두 있을 때만
+    geo_html = ""
+    try:
+        NT = json.load(open("docs/exports_nation.json", encoding="utf-8"))
+    except Exception:
+        NT = None
+    if NT and NT["rows"]:
+        NA_ = {(r[0], r[1]): r[2:] for r in NT["rows"]}
+        gm_ = NT["meta"]["asof"]
+        units = [{"id": "r:" + r_["id"], "en": r_["en"], "codes": r_["codes"]} for r_ in NT["meta"]["regions"]] + [{"id": cd, "en": c_["en"], "codes": [cd]} for cd, c_ in NT["meta"]["countries"].items()]
+
+        def gsum(q, u, j):
+            vals = [NA_[(q, cd)][j] for cd in u["codes"] if (q, cd) in NA_ and NA_[(q, cd)][j] is not None]
+            return sum(vals) if vals else None
+        tot_g = TRD.get(gm_, [None])[0]
+
+        def gtable(tid, getv, gett, lab_c, lab_p):
+            rs = []
+            for u in units:
+                e = getv(u, 0)
+                if e:
+                    rs.append((u, e, gett(u, 0), getv(u, 1), gett(u, 2)))   # 수출, 전년 수출, 수입, 무역수지
+            rs.sort(key=lambda x: -x[1])
+            tot_ = getv({"codes": list(NT["meta"]["countries"])}, 0)
+            return (f'<table id="{tid}"><tr><th>Country or Region</th><th>Exports {lab_c} ($M)</th><th>{lab_p} ($M)</th><th>YoY</th><th>Imports {lab_c} ($M)</th><th>Trade Balance ($M)</th><th>Share of Exports</th></tr>' + "".join(
+                f'<tr><td>{"<b>" + esc(u["en"]) + "</b>" if u["id"].startswith("r:") else esc(u["en"])}</td><td>{e / 1e6:,.1f}</td><td>{"-" if not p_ else f"{p_ / 1e6:,.1f}"}</td><td>{pct((e / p_ - 1) * 100) if p_ else "-"}</td>'
+                f'<td>{"-" if im is None else f"{im / 1e6:,.1f}"}</td><td>{"-" if b_ is None else f"{b_ / 1e6:,.1f}"}</td><td>{e / tot_ * 100:.1f}%</td></tr>' for u, e, p_, im, b_ in rs[:15])
+                + f'</table><p class="sm"><button class="ex" type="button" data-copy="#{tid}">Copy Table</button></p>')
+        gy, gmo = divmod(gm_, 100)
+        lag = "" if gm_ == ym and sp == "full" else f" By-country figures are published later than the monthly total, so this table shows {MON[gmo - 1]} {gy}, the latest month available."
+        geo_html = (f"<h2>Exports by Destination, {MON[gmo - 1]} {gy}</h2><p>The 15 largest destinations, with ASEAN (10) and EU (27) shown as groups.{lag}</p>"
+                    + gtable("gt1", lambda u, j: gsum(gm_, u, [0, 1][j]) if j in (0, 1) else None, lambda u, j: gsum(gm_ - 100, u, 0) if j == 0 else gsum(gm_, u, 2),
+                             MON[gmo - 1][:3] + f" {gy}", MON[gmo - 1][:3] + f" {gy - 1}"))
+        if sp == "full" and m == 12 and all((y * 100 + k) in {r[0] for r in NT["rows"]} for k in range(1, 13)):
+            def ysum(yy, u, j):
+                vs = [gsum(yy * 100 + k, u, j) for k in range(1, 13)]
+                return None if any(v is None for v in vs) else sum(vs)
+            geo_html += (f"<h2>Exports by Destination, Full Year {y}</h2>"
+                         + gtable("gt2", lambda u, j: ysum(y, u, j), lambda u, j: ysum(y - 1, u, 0) if j == 0 else ysum(y, u, 2), str(y), str(y - 1)))
     year_html = ""
     if yt:
         year_html = (f"<h2>Full Year {y}</h2><p>Exports for {y} were ${yt[1] / 1e6:,.1f}B against ${yt[2] / 1e6:,.1f}B in {y - 1}, {yt[3]:+.1f}%, the sum of the twelve monthly figures.</p>"
@@ -130,7 +230,7 @@ def main():
                           + trade_table("yq", ty[0], ty[1], str(y), str(y - 1)))
     body = (f"<h1>{esc(title)}</h1>" + summary + f"<p>Exports for {span_txt} were ${tot[1] / 1e6:,.1f}B against ${tot[2] / 1e6:,.1f}B a year earlier. "
             f"</p>"
-            f'<table id="rt">{t}</table><p class="sm"><button class="ex" type="button" data-copy="#rt">Copy Table</button></p>' + trade_html + year_html + "".join(sec) +
+            f'<table id="rt">{t}</table><p class="sm"><button class="ex" type="button" data-copy="#rt">Copy Table</button></p>' + m13_html_ + trade_html + year_html + geo_html + "".join(sec) +
             '<p class="sm"><a href="exports.html">All Export Data</a></p>')
     head, header, foot = shell()
     key = f"{ym // 100}-{ym % 100:02d}-{sp}"
