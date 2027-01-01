@@ -16,10 +16,15 @@
 
   // Market status, Korea Exchange regular session 09:00 to 15:30 KST on weekdays
   function kst(){ var d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000); }
+  // Korea Exchange market holidays (weekdays only). Verified dates only: KRX year-end closing Dec 31, 2026
+  // and public holidays announced for 2027. First session of the year opens at 10:00 KST.
+  var CLOSED = {"2026-12-31":1,"2027-01-01":1,"2027-02-08":1,"2027-02-09":1,"2027-03-01":1,"2027-05-03":1,"2027-05-05":1,"2027-07-19":1,"2027-09-14":1,"2027-09-15":1,"2027-09-16":1};
+  var LATE = {"2027-01-04":600};
   function status(){
     var el = document.getElementById("fv-status"); if (!el) return;
     var k = kst(), m = k.getHours() * 60 + k.getMinutes(), wd = k.getDay();
-    var open = wd > 0 && wd < 6 && m >= 540 && m < 930;
+    var ymd = k.getFullYear() + "-" + ("0" + (k.getMonth() + 1)).slice(-2) + "-" + ("0" + k.getDate()).slice(-2);
+    var open = wd > 0 && wd < 6 && !CLOSED[ymd] && m >= (LATE[ymd] || 540) && m < 930;
     var MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"], DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
     var h = k.getHours() % 12 || 12, mm = ("0" + k.getMinutes()).slice(-2);
     var when = KO ? (k.getMonth() + 1) + "월 " + k.getDate() + "일 (" + "일월화수목금토".charAt(wd) + ") " + (k.getHours() < 12 ? "오전 " : "오후 ") + h + ":" + mm + " KST"
