@@ -161,7 +161,9 @@ def fetch_monthly(backfill):
                 tc[str(ym)] = num(it.get("expDlr"))
         log(f"성질별, 총괄 {s}~{e}: {len(got)}개월")
     nat = dict(sorted(nat.items()))
-    tc = dict(sorted(tc.items()))
+    # 총괄(C)은 성질별(B1)보다 먼저 그 달을 내줄 때가 있음(예: 1일 0시 직후 전월). B1에 아직 없는 달은 버리고 다음 수집에서 같이 받음
+    top = max(nat) if nat else None
+    tc = {k: v for k, v in sorted(tc.items()) if top is None or int(k) <= int(top)}
     json.dump(nat, open("exports_cache/nature.json", "w"), separators=(",", ":"), sort_keys=True)
     json.dump(tc, open("exports_cache/total_c.json", "w"), indent=0, sort_keys=True)
 
