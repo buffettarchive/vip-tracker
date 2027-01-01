@@ -243,6 +243,39 @@ def fetch_hs(backfill, meta):
         "fields": ["ym", "id", "usd", "kg"]}, "rows": rows}
 
 
+# ── 수출입총괄(15102108): 월별 수출, 수입, 무역수지 (달러, 원자료 그대로) ──
+def fetch_trade():
+    tr = load("exports_cache/trade_c.json", {})
+    last = ym_add(CUR, -1)
+    start = START_B if len(tr) < 24 else ym_add(last, -11)      # 처음이면 2010-01부터, 이후 최근 12개월 (정정 반영)
+    for s, e in windows(start, last, 12):
+        for it in call("Newtrade/getNewtradeList", strtYymm=str(s), endYymm=str(e)):
+            if it.get("year") == "총계":
+                continue
+            ym = int(it["year"].replace(".", ""))
+            if ym < CUR:                                             # 진행 중인 달은 넣지 않음
+                tr[str(ym)] = [num(it.get("expDlr")), num(it.get("impDlr")), num(it.get("balPayments"))]
+    tr = dict(sorted(tr.items()))
+    json.dump(tr, open("exports_cache/trade_c.json", "w"), indent=0, sort_keys=True)
+    log(f"수출입총괄 {start}~{last}: {len(tr)}개월")
+    return {"meta": {"schema": 1, "updated": NOW.isoformat(timespec="minutes"), "source": "Korea Customs Service, data.go.kr 15102108 (totals)",
+                     "unit": "usd", "start": int(min(tr)), "asof": int(max(tr)), "fields": ["ym", "exp", "imp", "bal"]},
+            "rows": [[int(k)] + v for k, v in tr.items()]}
+
+
+# ── 국가별 수출입실적(nationtrade): 활용신청 승인 여부만 확인 (아직 저장, 표시하지 않음) ──
+def nation_ready():
+    try:
+        r = S.get(f"{BASE}/nationtrade/getNationtradeList", params={"serviceKey": KEY, "strtYymm": str(ym_add(CUR, -2)), "endYymm": str(ym_add(CUR, -2)), "cntyCd": "US"}, timeout=(20, 60))
+        root = ET.fromstring(r.text)
+        if root.tag == "OpenAPI_ServiceResponse":
+            log("국가별 API 미사용:", root.findtext(".//returnReasonCode"), root.findtext(".//returnAuthMsg"))
+        else:
+            log("국가별 API 사용 가능:", root.findtext(".//resultCode"), len(list(root.iter("item"))), "행")
+    except Exception as e:
+        log("국가별 API 확인 실패", type(e).__name__)
+
+
 def main():
     if not KEY:
         sys.exit("DATA_GO_KR_KEY 없음")
@@ -253,6 +286,10 @@ def main():
     save_if_changed("docs/exports_hs.json", hs)
     a = save_if_changed("docs/exports_prov.json", prov)
     b = save_if_changed("docs/exports_monthly.json", mon)
+    trd = fetch_trade()
+    c = save_if_changed("docs/exports_trade.json", trd)
+    log(f"수출입 {trd['meta']['start']}~{trd['meta']['asof']}, 변경 {c}")
+    nation_ready()
     log(f"잠정 최신 {prov['meta']['latest']}, 월별 {mon['meta']['start']}~{mon['meta']['asof']} 확정 {mon['meta']['final_through']}, "
         f"행 {len(prov['rows'])}/{len(mon['rows'])}, 변경 {a}/{b}, 호출 {CALLS[0]}회")
 

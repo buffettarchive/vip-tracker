@@ -69,6 +69,15 @@ def main():
             if all(cur_) and all(pre_):
                 yr.append((it, sum(cur_), sum(pre_), (sum(cur_) / sum(pre_) - 1) * 100))
     yt = yr[0] if yr and yr[0][0]["id"] == "total" else None
+    # 수출입총괄(15102108) 원자료: 월간 발표에만 (10일, 20일 구간 값은 없음)
+    try:
+        TRD = {r[0]: r[1:] for r in json.load(open("docs/exports_trade.json", encoding="utf-8"))["rows"]}
+    except Exception:
+        TRD = {}
+    tm = (TRD.get(ym), TRD.get(py)) if sp == "full" and TRD.get(ym) and TRD.get(py) else None
+    ty = None
+    if yt and all(TRD.get(y * 100 + k) for k in range(1, 13)) and all(TRD.get((y - 1) * 100 + k) for k in range(1, 13)):
+        ty = tuple([sum(TRD[yy * 100 + k][j] for k in range(1, 13)) for j in range(3)] for yy in (y, y - 1))
     movers = sorted([r for r in rows[1:] if r[3] is not None and r[1] >= 300000], key=lambda r: -r[3])
     lead_item = movers[0] if movers else None
     title = f"Korea Exports {span_txt}: {tot[3]:+.1f}% Year on Year" if tot[3] is not None else f"Korea Exports {span_txt}"
@@ -97,15 +106,31 @@ def main():
     summary = ('<div class="tiles">' + tile("Exports", f"${tot[1] / 1e6:,.1f}B") + tile("YoY", pct(tot[3])) + tile(f"vs {pmn}", pct(MOM.get("total")))
                + tile("Top Gainers, YoY", "<br>".join(f"{esc(r[0]['en'])} {pct(r[3])}" for r in up_) or "-")
                + tile("Top Decliners, YoY", "<br>".join(f"{esc(r[0]['en'])} {pct(r[3])}" for r in dn_) or "-") + "</div>")
+    def bal_txt(b):
+        return f"trade surplus of ${b / 1e9:,.1f}B" if b > 0 else f"trade deficit of ${-b / 1e9:,.1f}B" if b < 0 else "balanced trade"
+
+    def trade_table(tid, cur_, pre_, c_lab, p_lab):
+        r_ = [("Exports", cur_[0], pre_[0]), ("Imports", cur_[1], pre_[1]), ("Trade Balance", cur_[2], pre_[2])]
+        return (f'<table id="{tid}"><tr><th>Item</th><th>{c_lab} ($M)</th><th>{p_lab} ($M)</th><th>YoY</th></tr>' + "".join(
+            f'<tr><td>{lab}</td><td>{v / 1e6:,.1f}</td><td>{q / 1e6:,.1f}</td><td>{pct((v / q - 1) * 100) if lab != "Trade Balance" and q else "-"}</td></tr>' for lab, v, q in r_)
+            + f'</table><p class="sm"><button class="ex" type="button" data-copy="#{tid}">Copy Table</button></p>')
+    trade_html = ""
+    if tm:
+        c_, p_ = tm
+        trade_html = (f"<h2>Exports, Imports and Trade Balance</h2><p>Imports for {span_txt} were ${c_[1] / 1e9:,.1f}B, {(c_[1] / p_[1] - 1) * 100:+.1f}% year on year, "
+                      f"for a {bal_txt(c_[2])} against a {bal_txt(p_[2])} a year earlier.</p>" + trade_table("tt", c_, p_, MON[m - 1][:3] + f" {y}", MON[m - 1][:3] + f" {y - 1}"))
     year_html = ""
     if yt:
         year_html = (f"<h2>Full Year {y}</h2><p>Exports for {y} were ${yt[1] / 1e6:,.1f}B against ${yt[2] / 1e6:,.1f}B in {y - 1}, {yt[3]:+.1f}%, the sum of the twelve monthly figures.</p>"
                      + '<table id="yt"><tr><th>Item</th><th>' + str(y) + ' ($M)</th><th>' + str(y - 1) + ' ($M)</th><th>YoY</th><th>Share</th></tr>' + "".join(
                          f'<tr><td>{esc(it["en"])}</td><td>{v / 1e3:,.1f}</td><td>{p / 1e3:,.1f}</td><td>{pct(c)}</td><td>{"" if it["id"] == "total" else f"{v / yt[1] * 100:.1f}%"}</td></tr>' for it, v, p, c in yr)
                      + '</table><p class="sm"><button class="ex" type="button" data-copy="#yt">Copy Table</button></p>')
+        if ty:
+            year_html += (f"<p>Imports for {y} were ${ty[0][1] / 1e9:,.1f}B, {(ty[0][1] / ty[1][1] - 1) * 100:+.1f}%, for a {bal_txt(ty[0][2])} against a {bal_txt(ty[1][2])} in {y - 1}.</p>"
+                          + trade_table("yq", ty[0], ty[1], str(y), str(y - 1)))
     body = (f"<h1>{esc(title)}</h1>" + summary + f"<p>Exports for {span_txt} were ${tot[1] / 1e6:,.1f}B against ${tot[2] / 1e6:,.1f}B a year earlier. "
             f"</p>"
-            f'<table id="rt">{t}</table><p class="sm"><button class="ex" type="button" data-copy="#rt">Copy Table</button></p>' + year_html + "".join(sec) +
+            f'<table id="rt">{t}</table><p class="sm"><button class="ex" type="button" data-copy="#rt">Copy Table</button></p>' + trade_html + year_html + "".join(sec) +
             '<p class="sm"><a href="exports.html">All Export Data</a></p>')
     head, header, foot = shell()
     key = f"{ym // 100}-{ym % 100:02d}-{sp}"

@@ -145,6 +145,34 @@ for ym in C:
     if ym > M["meta"]["asof"]:
         crit(f"C에 asof 이후 달 {ym} (진행 중인 달 차단 실패)")
 
+# ── 8b. 수출입총괄 (수출, 수입, 무역수지 원자료) ─────────────────
+if os.path.exists("docs/exports_trade.json"):
+    TR = load("docs/exports_trade.json")
+    if TR["meta"].get("fields") != ["ym", "exp", "imp", "bal"]:
+        crit(f"수출입 필드 {TR['meta'].get('fields')}")
+    seen_t = set()
+    for r in TR["rows"]:
+        ym, ex, im, bal = r
+        if ym in seen_t:
+            crit(f"수출입 중복 {ym}")
+        seen_t.add(ym)
+        if None in (ex, im, bal) or ex <= 0 or im <= 0:
+            crit(f"수출입 값 없음 또는 0 이하 {ym}: {r}")
+            continue
+        if abs(ex - im - bal) > 1:
+            crit(f"무역수지 != 수출 - 수입 {ym}: {bal:,} vs {ex - im:,}")
+        if C.get(ym) is not None and C[ym] != ex:
+            crit(f"수출입총괄 수출 {ex:,} != C 총계 {C[ym]:,} ({ym})")
+        a = A.get((ym, "full", "total"))
+        if a is not None and abs(a * 1000 - ex) > ex * 0.02:
+            warn(f"수출입총괄 수출과 A 월간 차 2% 초과 {ym}: {ex:,} vs {a * 1000:,}")
+    if TR["rows"] and TR["meta"]["asof"] != max(seen_t):
+        crit(f"수출입 asof {TR['meta']['asof']} != 마지막 달 {max(seen_t)}")
+    if P["meta"]["latest"]["span"] == "full" and P["meta"]["latest"]["ym"] not in seen_t:
+        warn(f"A 월간 {P['meta']['latest']['ym']}의 수출입총괄 값이 아직 없음")
+else:
+    warn("docs/exports_trade.json 없음")
+
 # ── 9~10. 분류, 라벨 ──────────────────────────────────────────
 seen = {}
 for d in TAX["industries"]:
